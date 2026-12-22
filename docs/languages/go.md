@@ -112,11 +112,10 @@ pprof.Lookup("goroutine").WriteTo(f, 0)
 
 ## Goroutine leak profiling
 
-Captures stack traces of leaked goroutines: goroutines blocked on a channel,
-mutex, or other concurrency primitive that no runnable goroutine can reach.
-Requires Go 1.27, though Go 1.26 supports it behind
-`GOEXPERIMENT=goroutineleakprofile`. Writing the profile first runs a garbage
-collection cycle that detects the leaks.
+Captures stack traces of leaked goroutines: those blocked on a concurrency
+primitive, such as a channel or a mutex, that no runnable goroutine can reach.
+Requires Go 1.27, or Go 1.26 with `GOEXPERIMENT=goroutineleakprofile`. Writing
+the profile first runs a garbage collection.
 
 ### CLI
 
@@ -137,10 +136,9 @@ Captures stack traces that led to blocking on synchronization primitives
 (channel ops, `sync.Mutex`, `sync.RWMutex`, `sync.WaitGroup`, etc.). Useful for
 diagnosing synchronization bottlenecks.
 
-Disabled by default. Call `runtime.SetBlockProfileRate(rate)` in your program
-before the code to profile. This applies whether you collect via HTTP or the
-programmatic API. Rate is in nanoseconds. `1` captures every blocking event, and
-higher values sample less.
+Disabled by default. Call `runtime.SetBlockProfileRate(rate)` before the code to
+profile, whether you collect over HTTP or from code. The rate is in nanoseconds.
+`1` captures every blocking event, and higher values sample less.
 
 ```go
 runtime.SetBlockProfileRate(1)
@@ -168,10 +166,9 @@ pprof.Lookup("block").WriteTo(f, 0)
 Captures stack traces of goroutines holding a contended mutex when another
 goroutine tries to acquire it. Useful for finding lock contention hot spots.
 
-Disabled by default. Call `runtime.SetMutexProfileFraction(rate)` in your
-program before the code to profile. This applies whether you collect via HTTP or
-the programmatic API. `1` captures every contended event, and `n` samples
-roughly `1/n` events.
+Disabled by default. Call `runtime.SetMutexProfileFraction(rate)` before the
+code to profile, whether you collect over HTTP or from code. `1` captures every
+contended event, and `n` samples roughly `1/n` events.
 
 ```go
 runtime.SetMutexProfileFraction(1)

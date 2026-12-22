@@ -44,13 +44,12 @@ is the line the command starts on.
 
 ### Proofs
 
-Rocq's kernel checks the proof term that the tactics built when it reaches the
-proof's `Qed`, so a proof with fast tactics can still have a slow `Qed.`
-command.
+Rocq's kernel checks a whole proof at its `Qed`, so a proof with fast tactics
+can still have a slow `Qed.` command.
 
 ### Allocation
 
-`major_words` and `minor_words` are the words the OCaml runtime allocated on its
+`major_words` and `minor_words` are the words allocated on the OCaml runtime's
 major and minor heaps during a span, including the spans nested in it. An object
-that outlives a minor collection moves to the major heap and counts in both. On
-a 64-bit machine, a word is 8 bytes.
+that outlives a minor collection counts in both. On a 64-bit machine, a word is
+8 bytes.

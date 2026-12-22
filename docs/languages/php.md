@@ -5,15 +5,14 @@
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
 The [Excimer](https://github.com/wikimedia/php-excimer) extension samples from a
-PHP-controlled timer, so start and stop it within the program or a prepended
-bootstrap script.
+timer that PHP code controls, so start and stop it within the program or a
+prepended bootstrap script.
 
-A new `ExcimerProfiler` samples wall-clock time every 0.1 seconds, so the
-Excimer recipes set the event type and the period.
+Set the event type and the period, because Excimer samples wall-clock time every
+0.1 seconds by default.
 
-Excimer defines `EXCIMER_CPU` only where POSIX timers provide a CPU clock, so
-the constant is undefined on macOS, where Excimer uses kqueue instead. Check
-with `defined('EXCIMER_CPU')` and fall back to wall-clock profiling.
+`EXCIMER_CPU` is undefined on macOS. Check with `defined('EXCIMER_CPU')` and
+fall back to wall-clock profiling.
 
 ### Programmatic API
 
@@ -114,7 +113,7 @@ bytes as memory growth.
 ### Xdebug
 
 [Xdebug](https://xdebug.org/docs/profiler) profiles a whole program without
-changes to its code, and records the file and line of each function.
+changes to its code.
 
 ```sh
 php -d zend_extension=xdebug -d xdebug.mode=profile \
@@ -125,8 +124,8 @@ It writes `cachegrind.out.<pid>.gz` to the temporary directory. A call that
 frees more memory than it allocates records 0 bytes, so the memory growth of a
 profile can exceed the memory the program used.
 
-Xdebug records each cost at the line its function is defined at instead of the
-line that incurred it, so its profiles have no per-line costs.
+Xdebug records each cost at its function's definition line, so its profiles have
+no per-line costs.
 
 Composer restarts itself without Xdebug. Set `COMPOSER_ALLOW_XDEBUG=1` to
 profile it.
@@ -152,8 +151,7 @@ Write the profile where the program should hold little memory:
 memprof_dump_callgrind(fopen('memory.callgrind', 'w'));
 ```
 
-memprof records no line for an allocation, so its profiles have no per-line
-costs.
+memprof records no lines, so its profiles have no per-line costs.
 
 Set `MEMPROF_PROFILE=dump_on_limit` to write the profile to `/tmp` when the
 program reaches its memory limit.
@@ -182,10 +180,9 @@ php -d auto_prepend_file=prepend.php existing_program.phar dump-autoload --optim
 
 ## Excimer output formats
 
-`getSpeedscopeData()` writes the sampled time alongside each frame's file, and
-`formatCollapsed()` writes sample counts with each frame's file packed into its
-name. Prefer speedscope, because a collapsed frame names a method by its
-declaring class rather than its file.
+Prefer `getSpeedscopeData()`, which writes times and each frame's file.
+`formatCollapsed()` writes sample counts, and locates a method by its declaring
+class instead of its file.
 
 ```php
 file_put_contents('wall.collapsed', $prof->getLog()->formatCollapsed());

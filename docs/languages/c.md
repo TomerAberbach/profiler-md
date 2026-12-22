@@ -48,13 +48,11 @@ ProfilerStop();
 
 ### Linux perf
 
-[Linux `perf`](https://perfwiki.github.io/main/) samples any native program
-through the kernel's `perf_event` counters, across user and kernel code, and
-writes `perf.data`. It needs a Linux kernel and a
-`/proc/sys/kernel/perf_event_paranoid` low enough to permit sampling (`1` or
-below for kernel stacks).
+[Linux `perf`](https://perfwiki.github.io/main/) samples the user and kernel
+code of any native program and writes `perf.data`. It requires Linux, and a
+`/proc/sys/kernel/perf_event_paranoid` of `1` or below to record kernel stacks.
 
-Build with frame pointers so perf's unwinder can walk the stack:
+Build with frame pointers so `perf` can walk the stack:
 
 ```sh
 gcc -O2 -g -fno-omit-frame-pointer -o program program.c    # C
@@ -70,7 +68,7 @@ perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
 ```
 
 To see function names, convert the recording in the working directory to a Gecko
-profile. It needs `perf` 6.6 or later, built with Python support:
+profile. This requires `perf` 6.6 or later, built with Python support:
 
 ```sh
 perf script report gecko --save-only=profile.gecko-profile.json
@@ -89,19 +87,18 @@ samply record ./program args
 samply record --duration 30 --pid <pid>
 ```
 
-Save the profile from the Firefox Profiler, which names the functions before it
-saves. `samply record --save-only -o cpu.json.gz` skips the web app and writes
-addresses in place of names.
+Save the profile from the Firefox Profiler, which resolves the function names.
+`samply record --save-only -o cpu.json.gz` skips the web app, so its profile
+contains addresses instead of names.
 
 ### sample
 
 macOS includes `sample`, which records the call stack of every thread of a
-running process, whether the thread is running or blocked. It needs no setup in
-the program.
+running process, whether the thread is running or blocked.
 
-Build with debug info and extract it, so the report contains source files and
-lines. Stop the linker from merging functions that compile to the same code,
-because the report names each such group `<deduplicated_symbol>`:
+Extract debug info, so the report contains source files and lines. Stop the
+linker from merging identical functions, which the report otherwise names
+`<deduplicated_symbol>`:
 
 ```sh
 clang -O2 -g -Wl,-no_deduplicate -o program program.c      # C
@@ -120,10 +117,10 @@ sample program 10 -wait -mayDie -fullPaths -file profile.sample.txt
 ### simpleperf
 
 [simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md)
-samples a native Android program, or any program on an aarch64 Linux kernel,
-through the same `perf_event` counters as `perf` and writes the same `perf.data`
-layout. The Android NDK includes it (`simpleperf/bin/android/<abi>/simpleperf`)
-as a static executable. Build with frame pointers as for `perf`.
+samples a native Android program, or any program on aarch64 Linux, and writes
+`perf.data`. The Android NDK includes it as a static executable,
+`simpleperf/bin/android/<abi>/simpleperf`. Build with frame pointers as for
+`perf`.
 
 ```sh
 # On the device, sample a command at 999 Hz, recording call chains
@@ -143,10 +140,10 @@ in the NDK's `simpleperf` directory:
 gecko_profile_generator.py -i perf.data > profile.gecko-profile.json
 ```
 
-`perf` and simpleperf write a `perf.data` that contains addresses rather than
-function names. See `profiler-md --help perf` for how frames are named and how
-to symbolize them. A caller's offset in a simpleperf recording is already inside
-the call instruction, so resolve it without subtracting 1.
+A `perf.data` file contains addresses instead of function names. See
+`profiler-md --help perf` for how to symbolize them. A caller's offset in a
+simpleperf recording is already inside the call instruction, so resolve it
+without subtracting 1.
 
 ## Linux perf CLI flags
 
@@ -233,9 +230,9 @@ HeapProfilerStop();
 
 [DHAT](https://valgrind.org/docs/manual/dh-manual.html) is the
 [Valgrind](https://valgrind.org) tool that records every heap block, the blocks
-live at the peak, and those never freed. Exact instead of sampled, but runs the
-program many times slower. Requires Linux or another Valgrind-supported
-platform.
+live at the peak, and those never freed. It is exact instead of sampled, but
+runs the program many times slower. Requires a platform Valgrind supports, such
+as Linux.
 
 Build with debug info (`-g`) so functions resolve to source files and lines.
 
@@ -244,16 +241,15 @@ valgrind --tool=dhat --fullpath-after= --num-callers=50 \
   --dhat-out-file=program.dhat.json ./program
 ```
 
-Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
-of each source path. Raise `--num-callers`, because Valgrind drops the callers
-past it and a stack then begins below `main`.
+Pass `--fullpath-after=` to record whole source paths. Raise `--num-callers` so
+call stacks reach `main`.
 
 ### Massif
 
 [Massif](https://valgrind.org/docs/manual/ms-manual.html) is the Valgrind tool
 that records how much memory the program holds over time, and which call stacks
-hold it at the peak. Runs the program many times slower. Requires Linux or
-another Valgrind-supported platform.
+hold it at the peak. It runs the program many times slower. Requires a platform
+Valgrind supports, such as Linux.
 
 Build with debug info (`-g`) so functions resolve to source files and lines.
 
@@ -262,17 +258,16 @@ valgrind --tool=massif --fullpath-after= --time-unit=ms \
   --massif-out-file=program.massif ./program
 ```
 
-Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
-of each source path, and `--time-unit=ms`, because Massif otherwise times its
-snapshots in instructions.
+Pass `--fullpath-after=` to record whole source paths, and `--time-unit=ms` to
+time snapshots in milliseconds instead of instructions.
 
 ### Memcheck
 
 [Memcheck](https://valgrind.org/docs/manual/mc-manual.html) is the Valgrind tool
 that finds memory errors. It can also record how many bytes and blocks each
-function allocated and freed, and how many were still allocated at exit. Runs
-the program many times slower. Requires Linux or another Valgrind-supported
-platform.
+function allocated and freed, and how many were still allocated at exit. It runs
+the program many times slower. Requires a platform Valgrind supports, such as
+Linux.
 
 Build with debug info (`-g`) so functions resolve to source files and lines.
 
@@ -281,9 +276,8 @@ valgrind --fullpath-after= --num-callers=50 --xtree-memory=full \
   --xtree-memory-file=program.callgrind ./program
 ```
 
-Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
-of each source path. Raise `--num-callers`, because Valgrind drops the callers
-past it.
+Pass `--fullpath-after=` to record whole source paths. Raise `--num-callers` to
+record more callers.
 
 ## DHAT CLI flags
 
@@ -330,9 +324,9 @@ past it.
 ## Callgrind profiling
 
 [Callgrind](https://valgrind.org/docs/manual/cl-manual.html) counts every
-executed instruction and records the call graph. Exact instead of sampled, but
-runs the program ~20–100× slower. Requires Linux or another Valgrind-supported
-platform.
+executed instruction and records the call graph. It is exact instead of sampled,
+but runs the program ~20–100× slower. Requires a platform Valgrind supports,
+such as Linux.
 
 Build with debug info so functions resolve to source files and lines:
 
@@ -368,8 +362,7 @@ valgrind --tool=callgrind --cache-sim=yes --branch-sim=yes \
 Compares the heap state before and after a region of code to detect memory
 leaks. Useful for confirming a code path frees everything it allocates.
 
-gperftools 2.17 removed the heap leak checker. On 2.17 and later
-`HeapLeakChecker` is an empty stub and `HEAPCHECK` does nothing, so use
+From gperftools 2.17, `HeapLeakChecker` and `HEAPCHECK` do nothing. Use
 AddressSanitizer's `LeakSanitizer` (`-fsanitize=address`) instead.
 
 Link with `-ltcmalloc`:
@@ -417,10 +410,10 @@ and kernel code. Useful for costs outside the process: off-CPU waits, syscall
 time, and contention across the whole node.
 
 [systing](https://github.com/josefbacik/systing) is a Linux eBPF profiler. It
-needs root (BPF) and a kernel with BTF (`/sys/kernel/btf/vmlinux`).
+requires root and a kernel with BTF (`/sys/kernel/btf/vmlinux`).
 
-Build what you profile with frame pointers so systing's unwinder can walk the
-stack, and with symbols for readable frames:
+Build with frame pointers so systing can walk the stack, and with symbols for
+readable frames:
 
 ```sh
 gcc -O2 -g -fno-omit-frame-pointer -o program program.c
@@ -476,22 +469,18 @@ Clang writes the trace beside the object file, as `program.json`.
 
 ### Symbols
 
-gperftools symbolizes addresses from the binary's and its shared libraries'
-symbol tables, so build and link what you profile with symbols (`-g`, not
-stripped). If the hot code is in a stripped shared library, statically link an
-unstripped build instead.
+gperftools names functions from the symbol tables of the binary and its shared
+libraries, so build with symbols (`-g`, not stripped). If the hot code is in a
+stripped shared library, statically link an unstripped build instead.
 
 ### Linking
 
 Modern toolchains link with `--as-needed` by default, so the linker drops
-`-lprofiler`/`-ltcmalloc` when the program references no symbol from them. That
-is the case when you enable profiling through environment variables instead of
-the programmatic API. Force the link with `-Wl,--no-as-needed`, or preload the
-library at runtime with `LD_PRELOAD`. The programmatic API (`ProfilerStart`,
-etc.) references the symbols, so plain `-lprofiler`/`-ltcmalloc` works there.
+`-lprofiler` and `-ltcmalloc` unless the program calls the programmatic API. To
+profile through environment variables, link with `-Wl,--no-as-needed`, or
+preload the library with `LD_PRELOAD`.
 
 ### Converting
 
-`pprof --proto` requires the Go `pprof`. gperftools stopped shipping a `pprof`
-of its own in 2.17, and the Perl `pprof`/`google-pprof` that earlier releases
-and the distro packages built from them install has no protobuf output.
+`pprof --proto` requires the Go `pprof`. The Perl `pprof` or `google-pprof` that
+gperftools installed before 2.17 has no protobuf output.

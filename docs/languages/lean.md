@@ -7,8 +7,7 @@ command and tactic, each type class search, each comparison of two terms, and
 each declaration the kernel checks. Useful for finding what makes a file slow to
 build. It requires Lean 4.
 
-The profile covers Lean itself at work. It excludes the time a compiled Lean
-program takes to run.
+The profile excludes the time a compiled Lean program takes to run.
 
 ### CLI
 
@@ -31,10 +30,9 @@ Build the file first, because `lean` imports compiled modules.
 | `-Dtrace.profiler.threshold=<ms>`   | `10`    | Shortest step to record, in milliseconds                           |
 | `-Dtrace.profiler.output.pp=<bool>` | `false` | Add what a step ran on, such as the terms it compared, to its name |
 
-Leave `trace.profiler.output.pp` off to rank the kinds of steps, because turning
-it on makes each step a function of its own. Leave
-`trace.profiler.useHeartbeats` off, because it writes allocation counts where
-the profile states milliseconds.
+Leave `trace.profiler.output.pp` off to rank the kinds of steps, because it
+makes each step a function of its own. Leave `trace.profiler.useHeartbeats` off,
+because it writes allocation counts in place of milliseconds.
 
 ## Tips
 
@@ -61,8 +59,8 @@ The name after a colon is the syntax or the linter the step was for, so
 ### Threads
 
 Lean elaborates proofs on several threads at once. The profile adds up every
-thread's time, so it can exceed the recording's duration. A step's time is
-elapsed time and includes the time its thread waited for a processor.
+thread's time, so it can exceed the recording's duration. A step's time includes
+the time its thread waited for a processor.
 
 ### Short steps
 

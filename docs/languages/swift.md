@@ -8,8 +8,7 @@ Periodically samples the call stack. Useful for finding CPU hot spots.
 
 [gperftools](https://github.com/gperftools/gperftools) profiles a program on
 Linux. Build with debug info so frames resolve to source files and lines, and
-link `-lprofiler` with `--as-needed` disabled, because the linker would
-otherwise drop a library the program references no symbol from:
+disable `--as-needed`, because the linker otherwise drops `-lprofiler`:
 
 ```sh
 # A single file
@@ -49,12 +48,11 @@ ProfilerStop()
 ### sample
 
 macOS includes `sample`, which records the call stack of every thread of a
-running process, whether the thread is running or blocked. It needs no setup in
-the program.
+running process, whether the thread is running or blocked.
 
-Build with debug info and extract it, so the report contains source files and
-lines. Stop the linker from merging functions that compile to the same code,
-because the report names each such group `<deduplicated_symbol>`:
+Extract debug info, so the report contains source files and lines. Stop the
+linker from merging identical functions, which the report otherwise names
+`<deduplicated_symbol>`:
 
 ```sh
 # A single file
@@ -153,9 +151,8 @@ TCMALLOC_STACKTRACE_METHOD=libgcc HEAPPROFILE=heap.prof LD_PRELOAD=/usr/lib/x86_
 
 ### Symbols
 
-SwiftPM statically links a package and its dependencies into the executable, so
-one binary contains their symbols. The Swift runtime (`libswiftCore.so` and the
-rest of `/usr/lib/swift/linux`) stays dynamic. `pprof` needs those libraries
+SwiftPM links dependencies statically and the Swift runtime
+(`/usr/lib/swift/linux`) dynamically. `pprof` needs the runtime's libraries
 present to symbolize frames inside them.
 
 ### Optimization
@@ -166,6 +163,5 @@ samples to the caller or to a specialized copy of the callee.
 
 ### Converting
 
-`pprof --proto` requires the Go `pprof`. gperftools stopped shipping a `pprof`
-of its own in 2.17, and the Perl `pprof`/`google-pprof` that earlier releases
-and the distro packages built from them install has no protobuf output.
+`pprof --proto` requires the Go `pprof`. The Perl `pprof` or `google-pprof` that
+gperftools installed before 2.17 has no protobuf output.

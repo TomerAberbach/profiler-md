@@ -26,10 +26,10 @@ The recorded values include the callee's own callees, so the output shows a
 function's self cost as its value minus those of the calls it made. A function's
 total counts recursive calls once.
 
-Memory growth is how much more memory PHP had in use after the calls than before
-them, so it is negative for a function that freed more than it allocated. Peak
-memory growth is how far the calls raised the highest memory use so far, so it
-is zero for calls that stayed below an earlier peak.
+Memory growth is how much more memory PHP used after the calls than before them.
+It is negative for a function that freed more than it allocated. Peak memory
+growth is how far the calls raised the highest memory use so far. It is zero for
+calls that stayed below an earlier peak.
 
 XHProf names the compilation of a file `load::` with the end of the file's path.
 

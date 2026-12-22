@@ -1,9 +1,8 @@
 # GHC JSON profile
 
-The GHC JSON profile is the machine-readable report
+The GHC JSON profile is the report
 [GHC](https://downloads.haskell.org/ghc/latest/docs/users_guide/profiling.html)'s
-runtime writes for a program compiled with `-prof` and run with `+RTS -pj`. It
-contains the same measurements as the text report `+RTS -p` writes.
+runtime writes for a program compiled with `-prof` and run with `+RTS -pj`.
 
 ## Contents
 
@@ -19,13 +18,12 @@ allocation are measured differently.
 
 ## Reading the output
 
-A tick is one sample of the time profile, taken every millisecond by default.
-The tick timer samples every capability whether or not it is running Haskell, so
-the time profile measures wall time and attributes the idle ticks to the
-built-in `IDLE` cost centre.
+A tick is one sample, taken every millisecond by default. The timer runs whether
+or not the program is running Haskell, so the time profile measures wall time
+and attributes idle ticks to the built-in `IDLE` cost centre.
 
 The runtime counts bytes and entries exactly and independently, so the
-allocation profile reports both as measured quantities and states no rate.
+allocation profile states no rate.
 
 ## Files
 

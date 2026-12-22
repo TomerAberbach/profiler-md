@@ -17,9 +17,8 @@ The cost-centre samples of a file convert to one time profile.
 
 ## Reading the output
 
-The samples are the cost-centre stacks the profiler observed. A log omits the
-allocation totals that the JSON report (`profiler-md --help ghc-json-profile`)
-contains.
+A log omits the allocation totals that the JSON report
+(`profiler-md --help ghc-json-profile`) contains.
 
 ## Files
 
