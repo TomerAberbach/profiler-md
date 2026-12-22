@@ -83,13 +83,16 @@ export type HeapSnapshotNode =
       fullValue?: string
     }
 
-/**
- * The entity a node with a declared type aggregates into: a constructor, named
- * by the node when {@link name} is undefined, or a string whose value is the
- * node's name.
- */
-export type HeapSnapshotDeclaredTypeEntity =
-  { type: `constructor`; name?: string } | { type: `string` }
+/** What a declared type states about its nodes. */
+export type HeapSnapshotDeclaredType = {
+  category: HeapSnapshotNodeCategory
+
+  /**
+   * The entity the nodes aggregate into: a constructor, named by the node when
+   * `name` is undefined, or a string whose value is the node's name.
+   */
+  entity: { type: `constructor`; name?: string } | { type: `string` }
+}
 
 /**
  * How much of a string's value a profiler recorded: all of it, possibly only its

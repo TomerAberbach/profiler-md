@@ -1,4 +1,7 @@
-import type { HeapSnapshotNodeCategory } from '../../modalities/heap-snapshot/type.ts'
+import type {
+  HeapSnapshotDeclaredType,
+  HeapSnapshotNodeCategory,
+} from '../../modalities/heap-snapshot/type.ts'
 import { categorizeGenericEntry } from '../categorize.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -19,21 +22,26 @@ export const profileJlOriginSpec = {
     name !== undefined &&
     JULIA_MEMORY_NODES.has(name),
   categorizeEntry: categorizeGenericEntry,
-  categorizeHeapSnapshotDeclaredType: declaredType =>
+  heapSnapshotDeclaredType: declaredType => ({
     // A type no rule matches is a struct.
-    juliaTypeCategory(declaredType) ?? `object`,
-  heapSnapshotDeclaredTypeEntity: declaredType => {
-    if (declaredType === `String`) {
-      return { type: `string` }
-    }
-    return VALUE_NAMED_TYPES.has(declaredType)
-      ? { type: `constructor`, name: declaredType }
-      : { type: `constructor` }
-  },
+    category: juliaTypeCategory(declaredType) ?? `object`,
+    entity: juliaTypeEntity(declaredType),
+  }),
   // Julia cuts a string at its first NUL, which the value doesn't show.
   heapSnapshotStringValueType: value =>
     value === `<redacted>` ? `unknown` : `prefix`,
 } as const satisfies OriginSpec
+
+const juliaTypeEntity = (
+  declaredType: string,
+): HeapSnapshotDeclaredType[`entity`] => {
+  if (declaredType === `String`) {
+    return { type: `string` }
+  }
+  return VALUE_NAMED_TYPES.has(declaredType)
+    ? { type: `constructor`, name: declaredType }
+    : { type: `constructor` }
+}
 
 /**
  * The types whose nodes Julia names by value. It names any other node by its

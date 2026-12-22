@@ -5,7 +5,7 @@ import type { SourceReferenceNormalizer } from '../location.ts'
 import type { SelfCostLine } from '../modalities/call-graph/type.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type {
-  HeapSnapshotDeclaredTypeEntity,
+  HeapSnapshotDeclaredType,
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
@@ -131,18 +131,6 @@ export type OriginSpec = {
   ) => HeapSnapshotNodeCategory | undefined
 
   /**
-   * Returns the category of a heap snapshot node whose declared type name the
-   * format's own type table doesn't name, or `undefined` for `unknown`.
-   *
-   * Applies to an origin whose language writes its own type names into a
-   * format's type table (Julia into V8's `meta.node_types`), so the names are
-   * that language's rather than the engine's.
-   */
-  categorizeHeapSnapshotDeclaredType?: (
-    declaredType: string,
-  ) => HeapSnapshotNodeCategory | undefined
-
-  /**
    * What one unit of {@link format}'s count measures (a call stack profile's
    * observation count, or a call graph's call count), overriding the format's
    * own answer for an origin that counts something else. For example, eflambe
@@ -191,15 +179,20 @@ export type OriginSpec = {
   matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
 
   /**
-   * Returns the entity that nodes of {@link declaredType} aggregate into, where
-   * the format's own type table doesn't name the type, or `undefined` when they
-   * aggregate into none.
+   * Returns the category of the heap snapshot nodes of {@link declaredType} and
+   * the entity they aggregate into, where the format's own type table doesn't
+   * name the type. Returns `undefined` for nodes that are `unknown` and
+   * aggregate into no entity.
    *
-   * Defaults to none when omitted.
+   * Applies to an origin whose language writes its own type names into a
+   * format's type table (Julia into V8's `meta.node_types`), so the names are
+   * that language's rather than the engine's.
+   *
+   * Defaults to `undefined` for every type when omitted.
    */
-  heapSnapshotDeclaredTypeEntity?: (
+  heapSnapshotDeclaredType?: (
     declaredType: string,
-  ) => HeapSnapshotDeclaredTypeEntity | undefined
+  ) => HeapSnapshotDeclaredType | undefined
 
   /**
    * Returns how much of a heap snapshot string's value this origin's profiler
