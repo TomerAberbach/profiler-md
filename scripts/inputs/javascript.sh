@@ -32,6 +32,7 @@ FULL_NODE_IMAGE=node:22.18.0
 FIREFOX_BUILD="https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-14-09-57-40-mozilla-central/firefox-164.0a1.en-US.linux-aarch64"
 FIREFOX_SHA256="7ec011de24335b80cbea69e7cf245dea66c9ead1754ffe61178450231e17d9b6"
 FIREFOX_SYMBOLS_SHA256="71c0c812390b15d4732b0aa3d1772f27b9c86708b4fbe56a7b9faf9312fae52b"
+FIREFOX_NODE_IMAGE=node:24-bookworm
 # Base and current build TodoMVC's React app with consecutive webpack releases.
 declare -A WEBPACK_VERSION=([base]=5.112.2 [current]=5.113.0)
 # The app's webpack configuration requires the plugin, which webpack stopped
@@ -410,6 +411,16 @@ capture_webpack() {
 
 ensure_docker
 
+# stage_firefox <dir>
+#   Copies Firefox, the script that installs it in a container, and the module
+#   that launches it.
+stage_firefox() {
+  fetch_asset "Firefox nightly" "$FIREFOX_BUILD.tar.xz" "$FIREFOX_SHA256" \
+    "$WORKDIR/firefox.tar.xz" || return 1
+  cp "$WORKDIR/firefox.tar.xz" "$assets/install-firefox.sh" \
+    "$assets/firefox-page.mjs" "$1/"
+}
+
 # Firefox writes a raw Gecko profile of addresses. The Firefox Profiler web app
 # turns it into a processed profile and symbolicates it with a server, so this
 # runs the app's code against a local server.
@@ -420,23 +431,18 @@ run_firefox() {
   fetch_twitter_json || return 1
   stage_container_samply "$dir" || return 1
   stage_profiler_edit "$dir" || return 1
-  fetch_asset "Firefox nightly" "$FIREFOX_BUILD.tar.xz" "$FIREFOX_SHA256" \
-    "$WORKDIR/firefox.tar.xz" || return 1
+  stage_firefox "$dir" || return 1
   fetch_asset "Firefox nightly symbols" "$FIREFOX_BUILD.crashreporter-symbols.zip" \
     "$FIREFOX_SYMBOLS_SHA256" "$WORKDIR/firefox-symbols.zip" || return 1
-  cp "$TWITTER_JSON" "$WORKDIR/firefox.tar.xz" "$WORKDIR/firefox-symbols.zip" \
-    "$assets/firefox.mjs" "$assets/firefox-page.mjs" \
-    "$assets/firefox-heap-snapshot.mjs" \
+  cp "$TWITTER_JSON" "$WORKDIR/firefox-symbols.zip" \
+    "$assets/firefox.mjs" "$assets/firefox-heap-snapshot.mjs" \
     "$assets/chrome-workload.mjs" "$dir/" || return 1
 
   notice "Profiling d3 charting twitter.json using Firefox ($side)"
-  DOCKER_IMAGE="node:24-bookworm" docker_capture "$dir" '
-      export DEBIAN_FRONTEND=noninteractive
-      apt-get update -qq
-      apt-get install -y -qq --no-install-recommends \
-        libasound2 libdbus-glib-1-2 libgtk-3-0 libx11-xcb1 libxt6 unzip >/dev/null
-      mkdir -p /opt /symbols /work
-      tar -xJf /out/firefox.tar.xz -C /opt
+  DOCKER_IMAGE="$FIREFOX_NODE_IMAGE" docker_capture "$dir" '
+      bash /out/install-firefox.sh
+      apt-get install -y -qq --no-install-recommends unzip >/dev/null
+      mkdir -p /symbols /work
       unzip -q /out/firefox-symbols.zip -d /symbols
       cd /work
       npm install --silent --no-audit --no-fund "d3@$D3_VERSION"

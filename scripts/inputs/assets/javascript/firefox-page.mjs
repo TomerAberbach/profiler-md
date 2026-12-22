@@ -13,26 +13,11 @@ import { serveWorkloadPage, workloadScript } from './chrome-workload.mjs'
  * caller quits it with the returned function.
  */
 export const launchWorkloadPage = async firefox => {
-  const browser = spawn(
+  const { browser, exitWhenBrowserStops } = launchFirefox(
     firefox,
-    [
-      `--headless`,
-      `--no-remote`,
-      `--marionette`,
-      `--profile`,
-      mkdtempSync(join(tmpdir(), `firefox-profile-`)),
-    ],
-    {
-      stdio: `inherit`,
-      // Marionette otherwise refuses to run a script in the browser itself.
-      env: { ...env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: `1` },
-    },
+    mkdtempSync(join(tmpdir(), `firefox-profile-`)),
+    [`--marionette`],
   )
-  const exitWhenBrowserStops = () => {
-    console.error(`Firefox stopped before the capture ended`)
-    exit(1)
-  }
-  browser.once(`exit`, exitWhenBrowserStops)
   const marionette = await Marionette.connect()
   await marionette.send(`WebDriver:NewSession`)
   await marionette.send(`WebDriver:SetTimeouts`, { script: 600_000 })
@@ -48,6 +33,28 @@ export const launchWorkloadPage = async firefox => {
     await browserExit
   }
   return { marionette, quit }
+}
+
+/**
+ * Launches a headless Firefox with the profile directory, and exits if the
+ * browser stops while `exitWhenBrowserStops` listens for its exit.
+ */
+export const launchFirefox = (firefox, profile, args) => {
+  const browser = spawn(
+    firefox,
+    [`--headless`, `--no-remote`, `--profile`, profile, ...args],
+    {
+      stdio: `inherit`,
+      // Marionette otherwise refuses to run a script in the browser itself.
+      env: { ...env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: `1` },
+    },
+  )
+  const exitWhenBrowserStops = () => {
+    console.error(`Firefox stopped before the capture ended`)
+    exit(1)
+  }
+  browser.once(`exit`, exitWhenBrowserStops)
+  return { browser, exitWhenBrowserStops }
 }
 
 /** Runs the workload on the page {@link launchWorkloadPage} opened. */
