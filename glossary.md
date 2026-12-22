@@ -73,7 +73,7 @@ of any modality.
 
 | Term                            | Definition                                                                                                 | Aliases to avoid               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| **Location**                    | A source reference identifying a function, with an optional 1-based line and column                        | position, path                 |
+| **Location**                    | A source reference with an optional 1-based line and column, such as the one identifying a function        | position, path                 |
 | **Source reference**            | A file reference or a logical reference                                                                    | path, source                   |
 | **Unresolved source reference** | A source reference as the parser records it, before resolution                                             | —                              |
 | **Position**                    | A 1-based line and optional column within a referenced source                                              | —                              |
@@ -206,7 +206,7 @@ of any modality.
 | **Argument**           | A key and a value a format records on an event, before the origin turns it into an attribute or a reading                                              | arg, parameter                       |
 | **Parent**             | The span another span is nested directly in                                                                                                            | caller, enclosing span               |
 | **Child**              | A span nested directly in another                                                                                                                      | callee, nested span                  |
-| **Attribute**          | A key and a value on an event: a string, or an amount                                                                                                  | tag, label                           |
+| **Attribute**          | A key and a value on an event: a string, a location, or an amount                                                                                      | tag, label                           |
 | **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, including the events nested in it                               | —                                    |
 | **Declared category**  | A category name a format records for an event, which the origin maps to a category                                                                     | raw category                         |
 | **Exclusive category** | A category whose spans stop every other activity of their thread                                                                                       | blocking category, covering category |
@@ -424,10 +424,11 @@ of any modality.
   **argument** left holding a string becomes an **attribute**
 - **Amounts** sum across events. A **span** nested in another of its name adds
   nothing to their sum, because the outer **span**'s **amount** includes it
-- An **attribute**'s value is a string or an **amount**. A level is a
-  **gauge**'s **reading**, because levels do not sum
+- An **attribute**'s value is a string, a **location**, or an **amount**. A
+  level is a **gauge**'s **reading**, because levels do not sum
 - A **diff** pairs **events** by **match key**, **attribute** values by key and
-  value, **threads** by name, and **gauges** by **thread** and name
+  value, or by **source reference** and **position** where the value is a
+  **location**, **threads** by name, and **gauges** by **thread** and name
 - An **example** has exactly one **language**, one **origin**, and an optional
   **configuration**. An **example pair** produces exactly one `diff` **variant**
 - Each committed **input** comes from exactly one **capture** of a **workload**

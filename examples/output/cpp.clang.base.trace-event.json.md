@@ -405,13 +405,18 @@ Attribute values with the largest contribution to each span's total time.
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|    % |   Time | Count |   Mean |    Max | Attribute | Value                                                                                     |
-| ---: | -----: | ----: | -----: | -----: | --------- | ----------------------------------------------------------------------------------------- |
-| 7.2% | 48.1ms |     1 | 48.1ms | 48.1ms | `detail`  | `/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
-| 4.4% | 29.5ms |     1 | 29.5ms | 29.5ms | `detail`  | `/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
-| 4.2% | 28.2ms |     1 | 28.2ms | 28.2ms | `detail`  | `/src/fmt/test/format-test.cc:950:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
-| 3.6% | 24.2ms |     1 | 24.2ms | 24.2ms | `detail`  | `/usr/include/math.h:34:1 <Spelling=/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24>`   |
-| 3.2% | 21.2ms |     1 | 21.2ms | 21.2ms | `detail`  | `/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
+|     % |    Time | Count |   Mean |    Max | Attribute  | Value                                                           |
+| ----: | ------: | ----: | -----: | -----: | ---------- | --------------------------------------------------------------- |
+| 60.9% | 409.3ms |   110 |  3.7ms | 29.5ms | `spelling` | `/src/fmt/test/gtest/gtest/gtest.h:4936:3`                      |
+|  7.4% |  49.5ms |    15 |  3.3ms | 24.2ms | `spelling` | `/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24`             |
+|  0.6% |   3.9ms |     2 |  1.9ms |  2.0ms | `spelling` | `/usr/include/aarch64-linux-gnu/c++/14/bits/c++config.h:148:33` |
+|  0.4% |   2.9ms |     3 |  1.0ms |  1.6ms | `spelling` | `/src/fmt/test/gtest/gtest/gtest.h:4925:3`                      |
+|  0.1% |   0.7ms |     1 |  0.7ms |  0.7ms | `spelling` | `/src/fmt/include/fmt/base.h:111:25`                            |
+|  7.2% |  48.1ms |     1 | 48.1ms | 48.1ms | `detail`   | `/usr/include/c++/14/cmath:83:1`                                |
+|  4.4% |  29.5ms |     1 | 29.5ms | 29.5ms | `detail`   | `/src/fmt/test/format-test.cc:1108:1`                           |
+|  4.2% |  28.2ms |     1 | 28.2ms | 28.2ms | `detail`   | `/src/fmt/test/format-test.cc:950:1`                            |
+|  3.6% |  24.2ms |     1 | 24.2ms | 24.2ms | `detail`   | `/usr/include/math.h:34:1`                                      |
+|  3.2% |  21.2ms |     1 | 21.2ms | 21.2ms | `detail`   | `/src/fmt/test/format-test.cc:891:1`                            |
 
 ##### `ParseFunctionDefinition`
 
@@ -1064,13 +1069,13 @@ Instances of each span with the most time.
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|    % |   Time |   Start | Thread    | Attributes                                                                                       |
-| ---: | -----: | ------: | --------- | ------------------------------------------------------------------------------------------------ |
-| 7.2% | 48.1ms |  71.4ms | `clang++` | `detail=/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
-| 4.4% | 29.5ms |   1.06s | `clang++` | `detail=/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
-| 4.2% | 28.2ms |   1.02s | `clang++` | `detail=/src/fmt/test/format-test.cc:950:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
-| 3.6% | 24.2ms |  42.1ms | `clang++` | `detail=/usr/include/math.h:34:1 <Spelling=/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24>`   |
-| 3.2% | 21.2ms | 991.1ms | `clang++` | `detail=/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
+|    % |   Time |   Start | Thread    | Attributes                                                                                      |
+| ---: | -----: | ------: | --------- | ----------------------------------------------------------------------------------------------- |
+| 7.2% | 48.1ms |  71.4ms | `clang++` | `detail=/usr/include/c++/14/cmath:83:1`                                                         |
+| 4.4% | 29.5ms |   1.06s | `clang++` | `detail=/src/fmt/test/format-test.cc:1108:1, spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3` |
+| 4.2% | 28.2ms |   1.02s | `clang++` | `detail=/src/fmt/test/format-test.cc:950:1, spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3`  |
+| 3.6% | 24.2ms |  42.1ms | `clang++` | `detail=/usr/include/math.h:34:1, spelling=/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24`   |
+| 3.2% | 21.2ms | 991.1ms | `clang++` | `detail=/src/fmt/test/format-test.cc:891:1, spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3`  |
 
 ##### `ParseFunctionDefinition`
 

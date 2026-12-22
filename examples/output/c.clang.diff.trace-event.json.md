@@ -412,13 +412,15 @@ Attribute values with the largest change in contribution to each span's total ti
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|  Change |   Delta |             % |          Time | Count |          Mean |           Max | Attribute | Value                                           |
-| ------: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | --------- | ----------------------------------------------- |
-|  +71.1% | +1.62ms | 13.0% → 14.1% | 2.3ms → 3.9ms |     1 | 2.3ms → 3.9ms | 2.3ms → 3.9ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:770:1`  |
-|     new | +1.55ms |   0.0% → 5.6% |   0ms → 1.6ms | 0 → 1 |   0ms → 1.6ms |   0ms → 1.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:6103:1` |
-|     new | +1.42ms |   0.0% → 5.1% |   0ms → 1.4ms | 0 → 1 |   0ms → 1.4ms |   0ms → 1.4ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:2100:1` |
-|     new | +1.28ms |   0.0% → 4.6% |   0ms → 1.3ms | 0 → 1 |   0ms → 1.3ms |   0ms → 1.3ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:5061:1` |
-| removed | -1.21ms |   6.9% → 0.0% |   1.2ms → 0ms | 1 → 0 |   1.2ms → 0ms |   1.2ms → 0ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:2090:1` |
+|  Change |   Delta |             % |          Time | Count |          Mean |           Max | Attribute  | Value                                                     |
+| ------: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | ---------- | --------------------------------------------------------- |
+|  +71.1% | +1.62ms | 13.0% → 14.1% | 2.3ms → 3.9ms |     1 | 2.3ms → 3.9ms | 2.3ms → 3.9ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:770:1`            |
+|     new | +1.55ms |   0.0% → 5.6% |   0ms → 1.6ms | 0 → 1 |   0ms → 1.6ms |   0ms → 1.6ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:6103:1`           |
+|     new | +1.28ms |   0.0% → 4.6% |   0ms → 1.3ms | 0 → 1 |   0ms → 1.3ms |   0ms → 1.3ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:5061:1`           |
+| removed | -1.15ms |   6.5% → 0.0% |   1.1ms → 0ms | 1 → 0 |   1.1ms → 0ms |   1.1ms → 0ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:5976:1`           |
+|     new | +1.07ms |   0.0% → 3.8% |   0ms → 1.1ms | 0 → 1 |   0ms → 1.1ms |   0ms → 1.1ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:3264:1`           |
+|  -24.3% | -0.42ms |   9.8% → 4.7% | 1.7ms → 1.3ms |     2 | 0.9ms → 0.6ms | 1.0ms → 0.7ms | `spelling` | `/src/zstd/lib/common/compiler.h:97:22`                   |
+|   +2.1% | +0.05ms |  14.3% → 9.2% | 2.5ms → 2.6ms |     2 |         1.3ms |         1.3ms | `spelling` | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:124:14` |
 
 ##### `ParseFunctionDefinition`
 

@@ -1,6 +1,7 @@
 import type { TraceEventCategory } from '../../modalities/trace/type.ts'
 import { categorizeGenericEntry } from '../categorize.ts'
 import type { OriginSpec } from '../spec.ts'
+import { locateArgument } from '../trace-locations.ts'
 
 /**
  * CMake's `--profiling-format=google-trace`, which traces CMake configuring a
@@ -19,6 +20,7 @@ export const cmakeOriginSpec = {
     typeof args?.functionArgs === `string` &&
     typeof args.location === `string`,
   categorizeEntry: categorizeGenericEntry,
+  normalizeTraceEvent: event => locateArgument(event, `location`),
   categorizeTraceEvent: ({ name, declaredCategories }) => {
     if (declaredCategories?.includes(`script`)) {
       return COMMAND_CATEGORIES.get(name) ?? `script`

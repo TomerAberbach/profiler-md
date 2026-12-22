@@ -631,13 +631,18 @@ Attribute values with the largest change in contribution to each span's total ti
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|  Change |    Delta |           % |         Time | Count |         Mean |          Max | Attribute | Value                                                                                     |
-| ------: | -------: | ----------: | -----------: | ----: | -----------: | -----------: | --------- | ----------------------------------------------------------------------------------------- |
-|     new | +40.05ms | 0.0% → 5.7% | 0ms → 40.1ms | 0 → 1 | 0ms → 40.1ms | 0ms → 40.1ms | `detail`  | `/src/fmt/test/format-test.cc:1210:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
-|     new | +32.09ms | 0.0% → 4.6% | 0ms → 32.1ms | 0 → 1 | 0ms → 32.1ms | 0ms → 32.1ms | `detail`  | `/src/fmt/test/format-test.cc:1030:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
-| removed | -29.47ms | 4.4% → 0.0% | 29.5ms → 0ms | 1 → 0 | 29.5ms → 0ms | 29.5ms → 0ms | `detail`  | `/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
-| removed | -28.18ms | 4.2% → 0.0% | 28.2ms → 0ms | 1 → 0 | 28.2ms → 0ms | 28.2ms → 0ms | `detail`  | `/src/fmt/test/format-test.cc:950:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
-|     new | +23.46ms | 0.0% → 3.4% | 0ms → 23.5ms | 0 → 1 | 0ms → 23.5ms | 0ms → 23.5ms | `detail`  | `/src/fmt/test/format-test.cc:971:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
+|  Change |    Delta |             % |              Time |     Count |            Mean |             Max | Attribute  | Value                                                           |
+| ------: | -------: | ------------: | ----------------: | --------: | --------------: | --------------: | ---------- | --------------------------------------------------------------- |
+|   +9.1% | +37.38ms | 60.9% → 63.9% | 409.3ms → 446.6ms | 110 → 117 |   3.7ms → 3.8ms | 29.5ms → 40.1ms | `spelling` | `/src/fmt/test/gtest/gtest/gtest.h:4936:3`                      |
+| removed |  -2.89ms |   0.4% → 0.0% |       2.9ms → 0ms |     3 → 0 |     1.0ms → 0ms |     1.6ms → 0ms | `spelling` | `/src/fmt/test/gtest/gtest/gtest.h:4925:3`                      |
+|   +2.1% |  +1.06ms |   7.4% → 7.2% |   49.5ms → 50.6ms |        15 |   3.3ms → 3.4ms | 24.2ms → 25.5ms | `spelling` | `/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24`             |
+| removed |  -0.65ms |   0.1% → 0.0% |       0.7ms → 0ms |     1 → 0 |     0.7ms → 0ms |     0.7ms → 0ms | `spelling` | `/src/fmt/include/fmt/base.h:111:25`                            |
+|  -14.1% |  -0.54ms |   0.6% → 0.5% |     3.9ms → 3.3ms |         2 |   1.9ms → 1.7ms |   2.0ms → 1.7ms | `spelling` | `/usr/include/aarch64-linux-gnu/c++/14/bits/c++config.h:148:33` |
+|  +35.9% | +10.58ms |   4.4% → 5.7% |   29.5ms → 40.1ms |         1 | 29.5ms → 40.1ms | 29.5ms → 40.1ms | `detail`   | `/src/fmt/test/format-test.cc:1108:1 → 1210:1`                  |
+|     new |  +5.04ms |   0.0% → 0.7% |       0ms → 5.0ms |     0 → 1 |     0ms → 5.0ms |     0ms → 5.0ms | `detail`   | `/src/fmt/test/format-test.cc:942:1`                            |
+|  -75.5% |  -4.96ms |   1.0% → 0.2% |     6.6ms → 1.6ms |         1 |   6.6ms → 1.6ms |   6.6ms → 1.6ms | `detail`   | `/src/fmt/test/format-test.cc:1230:1 → 1332:1`                  |
+|     new |  +4.45ms |   0.0% → 0.6% |       0ms → 4.5ms |     0 → 1 |     0ms → 4.5ms |     0ms → 4.5ms | `detail`   | `/src/fmt/test/format-test.cc:1179:1`                           |
+|  -35.4% |  -4.35ms |   1.8% → 1.1% |    12.3ms → 7.9ms |     2 → 1 |   6.1ms → 7.9ms |  10.7ms → 7.9ms | `detail`   | `/src/fmt/test/format-test.cc:1258:1 → 1360:1`                  |
 
 ##### `CodeGen Function`
 

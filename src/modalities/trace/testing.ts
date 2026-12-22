@@ -22,15 +22,16 @@ import type {
   TraceAttribute,
   TraceEvent,
   TraceInstant,
+  TraceLocation,
   TraceReading,
   TraceSpan,
 } from './type.ts'
 
 /**
- * An event's attributes by key: a string value, or a number of bytes for an
- * amount.
+ * An event's attributes by key: a string value, a location, or a number of bytes
+ * for an amount.
  */
-type Attributes = Record<string, string | number>
+type Attributes = Record<string, string | TraceLocation | number>
 
 export const span = (
   name: string,
@@ -79,9 +80,9 @@ const makeAttributes = (
   Object.entries(attributes).map(([key, value]) => ({
     key,
     value:
-      typeof value === `string`
-        ? value
-        : { amount: value, metric: BYTES_METRIC },
+      typeof value === `number`
+        ? { amount: value, metric: BYTES_METRIC }
+        : value,
   }))
 
 /**

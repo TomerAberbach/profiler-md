@@ -101,4 +101,32 @@ describe(`normalizeTraceEvent`, () => {
 
     expect(normalizeTraceEvent(event)).toBe(event)
   })
+
+  test(`splits a macro's use from where its token is spelled`, () => {
+    const event = normalizeTraceEvent(
+      span(`ParseDeclaration`, {
+        detail: `/a.c:100:1 <Spelling=/b.h:97:22>`,
+      }),
+    )
+
+    expect(event).toStrictEqual({
+      ...span(`ParseDeclaration`, {}),
+      attributes: [
+        {
+          key: `detail`,
+          value: {
+            source: { type: `file`, urlOrPath: `/a.c` },
+            position: { line: 100, column: 1 },
+          },
+        },
+        {
+          key: `spelling`,
+          value: {
+            source: { type: `file`, urlOrPath: `/b.h` },
+            position: { line: 97, column: 22 },
+          },
+        },
+      ],
+    })
+  })
 })
