@@ -281,6 +281,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
     `javascript:HEAP_SNAPSHOT_COPIES`,
     `it pins how many parsed copies of a document each side retains`,
   ],
+  [`javascript:D8_VERSION`, TRACE_REASON],
   [`javascript:SHARP_VERSION`, `perf records addresses, which have no line`],
   [`elixir:JASON_PIN`, `eflambe records module names, which identify no file`],
   [`dart:SASS_VERSION`, TRACE_REASON],

@@ -86,14 +86,20 @@ export const parseTraceEvent = (
   if (!isArray(events)) {
     throw new FormatParseError(`traceEvents must be an array`)
   }
-  const { trace, calls, cpuProfiles } = new TraceEventParser(recordTally).parse(
-    events,
-  )
+  const { trace, calls, cpuProfiles, processName } = new TraceEventParser(
+    recordTally,
+  ).parse(events)
   const hasCalls = calls.length > 0
   const originHint =
+    // First, because the process's name is the traced program's where the writer
+    // is a library inside that program.
     documentOrigin(file) ??
     // VizTracer writes its own keys last, so an input cut short lacks them.
-    (hasCalls ? `viztracer` : trace.originHint)
+    (hasCalls ? `viztracer` : undefined) ??
+    // The process's name is the writer's own, so it is a hint only where an
+    // origin accepts it.
+    processName?.toLowerCase() ??
+    (!recordTally.isCutShort && isFromV8Writer(events) ? `d8` : undefined)
   return [
     ...(hasCalls ? [{ ...functionCallStackProfile(calls), originHint }] : []),
     ...(hasCalls && trace.events.length === 0
@@ -103,12 +109,7 @@ export const parseTraceEvent = (
   ]
 }
 
-/**
- * The ID of the origin whose own keys the document has beside its events.
- *
- * Takes precedence over the process's name, which is the traced program's
- * where the writer is a library inside that program.
- */
+/** The ID of the origin whose own keys the document has beside its events. */
 const documentOrigin = (file: unknown): string | undefined =>
   DOCUMENT_ORIGINS.find(([isWrittenBy]) => isWrittenBy(file))?.[1]
 
@@ -126,6 +127,21 @@ const DOCUMENT_ORIGINS: readonly (readonly [Decoder<unknown>, string])[] = [
     `bazel`,
   ],
 ]
+
+/**
+ * Returns whether the events are from V8's own trace writer, which spells an
+ * event's fields in a fixed order.
+ *
+ * Both V8's shell, d8, and Node.js use the writer. d8 names no process. Node.js
+ * names its process in one of the last events, which an input cut short lacks.
+ *
+ * @see https://github.com/v8/v8/blob/14.8.180/src/libplatform/tracing/trace-writer.cc
+ * @see https://github.com/nodejs/node/blob/v22.18.0/src/tracing/node_trace_writer.cc
+ */
+const isFromV8Writer = ([event]: readonly unknown[]): boolean =>
+  isRecord(event) && Object.keys(event).join(`,`).startsWith(V8_WRITER_FIELDS)
+
+const V8_WRITER_FIELDS = `pid,tid,ts,tts,ph,cat,name,dur,tdur,`
 
 class TraceEventParser {
   readonly #recordTally: RecordTally
@@ -168,6 +184,9 @@ class TraceEventParser {
     /** The function calls, which {@link trace} excludes. */
     calls: TraceSpan[]
     cpuProfiles: CallStackProfile[]
+
+    /** The name of the first process that has one. */
+    processName: string | undefined
   } {
     for (const event of events) {
       if (isTraceEvent(event)) {
@@ -200,15 +219,13 @@ class TraceEventParser {
     return {
       trace: {
         type: `trace`,
-        // The process's name is the writer's own, so it is a hint only where an
-        // origin accepts it.
-        originHint: processName?.toLowerCase(),
         millisecondsPerTimeUnit: 0.001,
         threads,
         events: traceEvents,
       },
       calls,
       cpuProfiles: this.#cpuProfiles,
+      processName,
     }
   }
 

@@ -7,6 +7,7 @@ import {
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
+import { profileToMd } from '../index.ts'
 import {
   makeV8CallFrame,
   makeV8CpuProfileRoot,
@@ -27,6 +28,12 @@ const hintedOriginLogs = (origin: string) => [
   ORIGIN_CANDIDATES_LOG,
   `info: detected origin: ${origin}`,
   `debug: ${origin} is named by the format's metadata`,
+]
+
+const FALLBACK_ORIGIN_LOGS = [
+  ORIGIN_CANDIDATES_LOG,
+  `info: fallback origin: chrome`,
+  `debug: no entry marked another origin`,
 ]
 
 /** The cells of a row of one span that took {@link time}. */
@@ -1188,4 +1195,50 @@ describe(`convert`, () => {
       expectLogs(hintedOriginLogs(origin))
     },
   )
+
+  describe(`with events in the field order of V8's trace writer`, () => {
+    const v8Event = {
+      pid: 1,
+      tid: 1,
+      ts: 0,
+      tts: 0,
+      ph: `X`,
+      cat: `v8`,
+      name: `V8.GCScavenger`,
+      dur: 1000,
+      tdur: 1000,
+      args: {},
+    }
+
+    test(`hints d8 where no process has a name`, () => {
+      convertTraceEvents([v8Event])
+
+      expectLogs(hintedOriginLogs(`d8`))
+    })
+
+    test(`hints the origin by the name of a process that has one`, () => {
+      convertTraceEvents([v8Event, processName(1, `node`)])
+
+      expectLogs(hintedOriginLogs(`node`))
+    })
+
+    test(`hints no origin where the input is cut short`, () => {
+      const json = JSON.stringify({ traceEvents: [v8Event, v8Event] })
+
+      profileToMd(json.slice(0, -10))
+
+      expectLogs([
+        `info: detected format: trace-event`,
+        ...FALLBACK_ORIGIN_LOGS,
+        `warn: the input ends before the end of its JSON document`,
+      ])
+    })
+
+    test(`hints no origin where another writer orders the fields`, () => {
+      const { name, ...fields } = v8Event
+      convertTraceEvents([{ name, ...fields }])
+
+      expectLogs(FALLBACK_ORIGIN_LOGS)
+    })
+  })
 })
