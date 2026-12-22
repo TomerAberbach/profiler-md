@@ -14,8 +14,8 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = dhatRsOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = dhatRsOriginSpec
 
   test.each([
     {
@@ -76,7 +76,7 @@ describe(`categorizeEntry`, () => {
       category: `native`,
     },
   ])(`$scenario is $category`, ({ entry, category }) => {
-    expect(categorizeEntry(entry)).toBe(category)
+    expect(categorizeFunction(entry)).toBe(category)
   })
 })
 

@@ -97,12 +97,12 @@ export type OriginSpec = {
    * conventions, e.g. which module specifiers denote builtins (`stdlib`) and
    * which denote external dependencies (`third-party`).
    */
-  categorizeEntry: (entry: DeepReadonly<ProfileEntry>) => FunctionCategory
+  categorizeFunction: (entry: DeepReadonly<ProfileEntry>) => FunctionCategory
 
   /**
    * Returns a function from a {@link StackFrame.module} of a raw input to its
    * category, or to `undefined` where the input doesn't determine one.
-   * {@link categorizeEntry} receives the category in `entry.module.category`.
+   * {@link categorizeFunction} receives the category in `entry.module.category`.
    *
    * Receives every normalized frame of the input, because a module's category
    * can depend on another frame, such as the program's entry point. A thread's
@@ -110,7 +110,7 @@ export type OriginSpec = {
    *
    * Defaults to categorizing no module when omitted.
    */
-  categorizeModules?: (
+  moduleCategorizer?: (
     frames: readonly (StackFrame | null)[],
   ) => ModuleCategorizer
 
@@ -250,16 +250,15 @@ export type OriginSpec = {
   normalizeStackFrame?: (input: StackFrame, format: Format) => StackFrame | null
 
   /**
-   * Whether a call stack's root frame is the marker the profiler writes in
-   * place of the outermost frames it dropped (e.g. Excimer's
-   * `excimer_truncated`). The aggregator removes the marker and marks the call
-   * stack as truncated.
+   * Whether a call stack's root frame is the one the profiler writes in place
+   * of the outermost frames it dropped (e.g. Excimer's `excimer_truncated`). The
+   * aggregator removes the frame and marks the call stack as truncated.
    *
    * Receives the raw frame, before {@link normalizeStackFrame}.
    *
-   * Defaults to no frame being a marker when omitted.
+   * Defaults to no frame being a truncation frame when omitted.
    */
-  isTruncationMarker?: (input: StackFrame) => boolean
+  isTruncationFrame?: (input: StackFrame) => boolean
 
   /**
    * Which recorded position identifies and locates this origin's functions.
@@ -340,7 +339,7 @@ export type OriginSpec = {
    *
    * Defaults to every gauge being the program's when omitted.
    */
-  gaugeOwners?: (
+  gaugeOwnerOf?: (
     events: Iterable<DeepReadonly<TraceEvent | TraceReading>>,
   ) => (event: DeepReadonly<TraceEvent>) => string | undefined
 }

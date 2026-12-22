@@ -21,7 +21,7 @@ export const profileJlOriginSpec = {
     location === undefined &&
     name !== undefined &&
     JULIA_MEMORY_NODES.has(name),
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   heapSnapshotDeclaredType: declaredType => ({
     // A type no rule matches is a struct.
     category: juliaTypeCategory(declaredType) ?? `object`,

@@ -333,7 +333,7 @@ class EventsAggregator {
   readonly #categorize: ResolvedOriginSpec[`categorizeTraceEvent`]
   readonly #isThreadWork: ResolvedOriginSpec[`isThreadWork`]
   readonly #gaugeMetric: ResolvedOriginSpec[`gaugeMetric`]
-  readonly #gaugeOwnerOf: ReturnType<ResolvedOriginSpec[`gaugeOwners`]>
+  readonly #gaugeOwnerOf: ReturnType<ResolvedOriginSpec[`gaugeOwnerOf`]>
   readonly #scale: number
 
   /**
@@ -397,10 +397,10 @@ class EventsAggregator {
       categorizeTraceEvent,
       isThreadWork,
       gaugeMetric,
-      gaugeOwners,
+      gaugeOwnerOf,
     } = originSpecOf(context.origin)
     this.#gaugeMetric = gaugeMetric
-    this.#gaugeOwnerOf = gaugeOwners(trace.events)
+    this.#gaugeOwnerOf = gaugeOwnerOf(trace.events)
     this.#normalize = normalizeTraceEvent
     this.#categorize = categorizeTraceEvent
     this.#isThreadWork = isThreadWork

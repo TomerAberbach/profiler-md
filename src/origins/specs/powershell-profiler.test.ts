@@ -83,7 +83,7 @@ describe(`normalizeStackFrame`, () => {
   )
 })
 
-describe(`categorizeEntry`, () => {
+describe(`categorizeFunction`, () => {
   test.each([
     {
       scenario: `a brace in a module installed for every user`,
@@ -149,6 +149,8 @@ describe(`categorizeEntry`, () => {
       expected: `unknown`,
     },
   ])(`categorizes $scenario as $expected`, ({ entry, expected }) => {
-    expect(powershellProfilerOriginSpec.categorizeEntry(entry)).toBe(expected)
+    expect(powershellProfilerOriginSpec.categorizeFunction(entry)).toBe(
+      expected,
+    )
   })
 })

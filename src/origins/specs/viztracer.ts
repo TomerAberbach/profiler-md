@@ -13,7 +13,7 @@ export const viztracerOriginSpec = {
   id: `viztracer`,
   title: `VizTracer`,
   formats: [`trace-event`],
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     entry.location?.type === `logical`
       ? `native`
       : categorizeCPythonEntry(entry),

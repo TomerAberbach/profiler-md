@@ -23,15 +23,17 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = viztracerOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = viztracerOriginSpec
 
   test(`a C function located in a module is native`, () => {
-    expect(categorizeEntry(logicalEntry(`len`, `builtins`))).toBe(`native`)
+    expect(categorizeFunction(logicalEntry(`len`, `builtins`))).toBe(`native`)
   })
 
   test(`a function of the program is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`main`, `/app/main.py`))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(`main`, `/app/main.py`))).toBe(
+      `ours`,
+    )
   })
 })
 

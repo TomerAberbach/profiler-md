@@ -169,9 +169,9 @@ export class StackFrameTable {
 
   #normalize(context: ProfileToMdContext): StackFrameFunctionTable {
     const {
-      categorizeModules,
+      moduleCategorizer,
       functionIdentity,
-      isTruncationMarker,
+      isTruncationFrame,
       normalizeStackFrame,
       normalizeSourceReference,
     } = originSpecOf(context.origin)
@@ -193,9 +193,9 @@ export class StackFrameTable {
         frames,
         functionIdentity,
         normalizeSourceReference,
-        categorizeModules(frames),
+        moduleCategorizer(frames),
       ),
-      index => isTruncationMarker(this.#frames[index]!),
+      index => isTruncationFrame(this.#frames[index]!),
     )
   }
 }
@@ -295,17 +295,17 @@ export class StackFrameFunctionTable {
 
   #linelessFunctionKeys: Set<string> | undefined
 
-  /** Whether the raw frame at an index is the origin's truncation marker. */
-  readonly #isTruncationMarker: (index: number) => boolean
+  /** Whether the raw frame at an index is a truncation frame. */
+  readonly #isTruncationFrame: (index: number) => boolean
 
   public constructor(
     frames: (StackFrame | null)[],
     functions: StackFrameFunctions,
-    isTruncationMarker: (index: number) => boolean,
+    isTruncationFrame: (index: number) => boolean,
   ) {
     this.#frames = frames
     this.#functions = functions
-    this.#isTruncationMarker = isTruncationMarker
+    this.#isTruncationFrame = isTruncationFrame
   }
 
   /** Returns the frame's function, or `undefined` for a dropped frame. */
@@ -330,8 +330,8 @@ export class StackFrameFunctionTable {
     return this.#frames[index]?.executing?.line
   }
 
-  public isTruncationMarker(index: number): boolean {
-    return this.#isTruncationMarker(index)
+  public isTruncationFrame(index: number): boolean {
+    return this.#isTruncationFrame(index)
   }
 }
 

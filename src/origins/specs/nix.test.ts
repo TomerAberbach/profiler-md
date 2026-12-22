@@ -102,8 +102,8 @@ const locatedEntry = (name: string | undefined, path: string): ProfileEntry =>
     ? absoluteEntry(name ?? `(anonymous)`, `file://${path}`)
     : relativeEntry(name ?? `(anonymous)`, path)
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = nixOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = nixOriginSpec
 
   test.each([
     locatedEntry(`primop getAttr`, `«nix-internal»/derivation-internal.nix`),
@@ -114,14 +114,14 @@ describe(`categorizeEntry`, () => {
     ),
     relativeEntry(`primop getAttr`),
   ])(`a builtin is native wherever it was called from ($name)`, entry => {
-    expect(categorizeEntry(entry)).toBe(`native`)
+    expect(categorizeFunction(entry)).toBe(`native`)
   })
 
   test.each([
     locatedEntry(undefined, `«nix-internal»/derivation-internal.nix`),
     locatedEntry(undefined, `<nix/fetchurl.nix>`),
   ])(`the evaluator's embedded Nix code is stdlib ($location.path)`, entry => {
-    expect(categorizeEntry(entry)).toBe(`stdlib`)
+    expect(categorizeFunction(entry)).toBe(`stdlib`)
   })
 
   test.each([
@@ -129,12 +129,12 @@ describe(`categorizeEntry`, () => {
     locatedEntry(`functor`, `${NIXPKGS}/lib/fixed-points.nix`),
     locatedEntry(undefined, `/home/alice/dotfiles/flake.nix`),
   ])(`Nix code is ours ($location.url)`, entry => {
-    expect(categorizeEntry(entry)).toBe(`ours`)
+    expect(categorizeFunction(entry)).toBe(`ours`)
   })
 
   test(`a frame whose position the evaluator could not resolve is unknown`, () => {
-    expect(categorizeEntry(relativeEntry(`(anonymous)`))).toBe(`unknown`)
-    expect(categorizeEntry(relativeEntry(`functor`))).toBe(`unknown`)
+    expect(categorizeFunction(relativeEntry(`(anonymous)`))).toBe(`unknown`)
+    expect(categorizeFunction(relativeEntry(`functor`))).toBe(`unknown`)
   })
 })
 

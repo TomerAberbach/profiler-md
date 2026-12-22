@@ -77,7 +77,7 @@ export type Observation = {
    * Whether the profiler dropped the call stack's outermost frames, so its
    * last frame is not where the program's execution started. Set only where
    * the format records it, defaulting to `false`. A root frame the
-   * origin recognizes as a truncation marker also sets it.
+   * origin recognizes as a truncation frame also sets it.
    */
   truncated?: boolean
 

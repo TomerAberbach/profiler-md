@@ -11,8 +11,8 @@ test(`a file with no evidence of its writer resolves to cProfile`, () => {
   ).toBe(`cprofile`)
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = cprofileOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = cprofileOriginSpec
 
   test.each([
     {
@@ -39,6 +39,6 @@ describe(`categorizeEntry`, () => {
       category: `ours`,
     },
   ])(`categorizes $scenario as $category`, ({ entry, category }) => {
-    expect(categorizeEntry(entry)).toBe(category)
+    expect(categorizeFunction(entry)).toBe(category)
   })
 })

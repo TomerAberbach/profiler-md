@@ -24,7 +24,7 @@ export const goOriginSpec = {
     (entry.name?.startsWith(`runtime.`) ?? false) &&
     isStdlibLocated(entry.location),
   matchEntry: matchEntryFromRules({ location: GO_LOCATION_MATCH_RULES }),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     lostStackCategory(entry) ??
     goCollectorCategory(entry) ??
     goDependencyCategory(entry) ??

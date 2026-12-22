@@ -236,26 +236,26 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = dotnetTraceOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = dotnetTraceOriginSpec
 
   test.each([
     `System.AppContext`,
     `System.Collections.Generic.Dictionary\`2[System.__Canon,System.__Canon]`,
     `Microsoft.FSharp.Collections.SeqModule`,
   ])(`the runtime/framework %s type is stdlib`, type => {
-    expect(categorizeEntry(logicalEntry(`f`, type))).toBe(`stdlib`)
+    expect(categorizeFunction(logicalEntry(`f`, type))).toBe(`stdlib`)
   })
 
   test(`application namespaces are ours`, () => {
-    expect(categorizeEntry(logicalEntry(`Main`, `Profile.Program`))).toBe(
+    expect(categorizeFunction(logicalEntry(`Main`, `Profile.Program`))).toBe(
       `ours`,
     )
   })
 
   test(`a type of an uncategorized assembly outside the framework's namespaces is ours`, () => {
     expect(
-      categorizeEntry({
+      categorizeFunction({
         ...logicalEntry(`ParseValue`, `Newtonsoft.Json.JsonTextReader`),
         module: { name: `newtonsoft.json` },
       }),
@@ -263,22 +263,24 @@ describe(`categorizeEntry`, () => {
   })
 
   test(`a framework-prefix lookalike type is not stdlib`, () => {
-    expect(categorizeEntry(logicalEntry(`Run`, `SystemUtils`))).toBe(`ours`)
+    expect(categorizeFunction(logicalEntry(`Run`, `SystemUtils`))).toBe(`ours`)
   })
 
   // CoreCLR's own compiled code, outside the managed stack.
   test(`the location-less UNMANAGED_CODE_TIME frame is native`, () => {
-    expect(categorizeEntry(logicalEntry(`UNMANAGED_CODE_TIME`))).toBe(`native`)
+    expect(categorizeFunction(logicalEntry(`UNMANAGED_CODE_TIME`))).toBe(
+      `native`,
+    )
   })
 
   // TraceEvent resolved neither the assembly nor the method, which says
   // nothing about what the code is.
   test(`the unknown-assembly ?!? frame is unknown`, () => {
-    expect(categorizeEntry(logicalEntry(`?!?`))).toBe(`unknown`)
+    expect(categorizeFunction(logicalEntry(`?!?`))).toBe(`unknown`)
   })
 
   test(`an address no method or mapped file contains is unknown`, () => {
-    expect(categorizeEntry(logicalEntry(`0x10a4a44ec`))).toBe(`unknown`)
+    expect(categorizeFunction(logicalEntry(`0x10a4a44ec`))).toBe(`unknown`)
   })
 
   test.each([
@@ -286,7 +288,7 @@ describe(`categorizeEntry`, () => {
     logicalEntry(`Go(Regex, Span\`1<char>)`, `dynamicClass.Regex1`),
     relativeEntry(`0x3c`, `/memfd:doublemapper`),
   ])(`$name in memory the runtime generates code in is jit`, entry => {
-    expect(categorizeEntry(entry)).toBe(`jit`)
+    expect(categorizeFunction(entry)).toBe(`jit`)
   })
 
   test.each([
@@ -294,15 +296,17 @@ describe(`categorizeEntry`, () => {
     `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.0/libcoreclr.so`,
     `/usr/lib/aarch64-linux-gnu/libc.so.6`,
   ])(`an address in %s is native`, path => {
-    expect(categorizeEntry(relativeEntry(`0x1234`, path))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`0x1234`, path))).toBe(`native`)
   })
 
   test(`a kernel function is kernel`, () => {
-    expect(categorizeEntry(logicalEntry(`do_futex`, `vmlinux`))).toBe(`kernel`)
+    expect(categorizeFunction(logicalEntry(`do_futex`, `vmlinux`))).toBe(
+      `kernel`,
+    )
   })
 })
 
-describe(`categorizeModules`, () => {
+describe(`moduleCategorizer`, () => {
   const options = normalizeProfileToMdOptions({ baseURL: `/project` })
 
   test.each([

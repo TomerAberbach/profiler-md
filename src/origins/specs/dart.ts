@@ -25,7 +25,7 @@ export const dartOriginSpec = {
   isMarkerTraceEvent: ({ arguments: args }) =>
     hasIdOf(args?.isolateId, `isolates`) ||
     hasIdOf(args?.isolateGroupId, `isolateGroups`),
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   categorizeTraceEvent: event => {
     switch (streamOf(event)) {
       case `Compiler`:
@@ -58,7 +58,7 @@ export const dartOriginSpec = {
   },
   // https://github.com/dart-lang/sdk/blob/3.14.4/runtime/vm/heap/heap.cc#L983
   gaugeMetric: gauge => (gauge === `RSS` ? BYTES_METRIC : undefined),
-  gaugeOwners: events => {
+  gaugeOwnerOf: events => {
     const groupToName = isolateGroupNames(events)
     return event => groupToName.get(isolateGroupOf(event))
   },

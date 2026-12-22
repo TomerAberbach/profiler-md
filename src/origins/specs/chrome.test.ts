@@ -97,25 +97,25 @@ describe(`detection`, () => {
   )
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = chromeOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = chromeOriginSpec
 
   test(`a web-page script is ours`, () => {
     expect(
-      categorizeEntry(absoluteEntry(`f`, `https://example.com/app.js`)),
+      categorizeFunction(absoluteEntry(`f`, `https://example.com/app.js`)),
     ).toBe(`ours`)
   })
 
   test(`an extension script is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(`f`, `chrome-extension://abcdefgh/content.js`),
       ),
     ).toBe(`third-party`)
   })
 
   test(`a frame V8 names after a regular expression is regexp`, () => {
-    expect(categorizeEntry(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
+    expect(categorizeFunction(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
   })
 })
 

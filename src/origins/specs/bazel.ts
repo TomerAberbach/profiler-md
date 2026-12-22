@@ -72,7 +72,7 @@ export const bazelOriginSpec = {
   // A record's value is its ticks multiplied by the period, and Bazel records no
   // count of them.
   countMetric: () => null,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     bazelOwnCategory(entry) ??
     pathCategory(entry, `stdlib`, BAZEL_TOOLS_REPOSITORY) ??
     pathCategory(entry, `third-party`, DEPENDENCY_SOURCE) ??

@@ -27,7 +27,7 @@ export const valgrindOriginSpec = {
   // callgrind or of an `--xtree-memory` report, or the mode of a DHAT profile.
   isOriginHint: hint =>
     hint.startsWith(`callgrind`) || hint.startsWith(`xtree-`),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     glibcCategory(entry) ?? categorizeGenericEntry(entry),
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: (frame, format) =>

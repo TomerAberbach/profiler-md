@@ -28,10 +28,10 @@ export const excimerOriginSpec = {
   // frame whose function is not `ZEND_USER_CODE`. A frame with no location is a
   // global function whose file the collapsed format dropped rather than
   // compiled code, so it is `unknown` rather than `native`.
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     vendorCategory(entry) ?? oursIfLocatedCategory(entry),
   matchEntry: matchPhpEntry,
-  isTruncationMarker: ({ name }) => name === TRUNCATION_FRAME,
+  isTruncationFrame: ({ name }) => name === TRUNCATION_FRAME,
   normalizeStackFrame: input => {
     const { name, definition } = input
     if (name === undefined) {

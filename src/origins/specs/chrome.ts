@@ -38,7 +38,7 @@ export const chromeOriginSpec = {
     (location === undefined &&
       name !== undefined &&
       (BLINK_INTERNAL_CLASSES.has(name) || BLINK_DOM_FUNCTIONS.has(name))),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     v8JavaScriptCategory(entry) ??
     protocolCategory(entry, `third-party`, [EXTENSION_PROTOCOL]) ??
     `ours`,

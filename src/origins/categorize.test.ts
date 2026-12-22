@@ -96,7 +96,7 @@ describe(`every origin`, () => {
     `%s categorizes a named frame with no location as native or unknown`,
     origin => {
       expect(
-        originSpecOf(origin).categorizeEntry(relativeEntry(`native`)),
+        originSpecOf(origin).categorizeFunction(relativeEntry(`native`)),
       ).toBeOneOf([`native`, `unknown`])
     },
   )
@@ -105,18 +105,18 @@ describe(`every origin`, () => {
     `%s categorizes a frame with neither a name nor a location as unknown`,
     origin => {
       expect(
-        originSpecOf(origin).categorizeEntry(relativeEntry(`(anonymous)`)),
+        originSpecOf(origin).categorizeFunction(relativeEntry(`(anonymous)`)),
       ).toBe(`unknown`)
     },
   )
 
   test.each(origins)(`%s categorizes a project source as ours`, origin => {
-    const { categorizeEntry } = originSpecOf(origin)
+    const { categorizeFunction } = originSpecOf(origin)
 
     expect(
-      categorizeEntry(absoluteEntry(`f`, `file:///app/src/index.ts`)),
+      categorizeFunction(absoluteEntry(`f`, `file:///app/src/index.ts`)),
     ).toBe(`ours`)
-    expect(categorizeEntry(relativeEntry(`f`, `src/index.ts`))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(`f`, `src/index.ts`))).toBe(`ours`)
   })
 })
 
@@ -134,7 +134,7 @@ describe(`every origin observing a JavaScript engine`, () => {
     `%s categorizes a synthetic frame by its label`,
     origin => {
       expect(
-        originSpecOf(origin).categorizeEntry(relativeEntry(`(idle)`)),
+        originSpecOf(origin).categorizeFunction(relativeEntry(`(idle)`)),
       ).toBe(`idle`)
     },
   )
@@ -143,7 +143,7 @@ describe(`every origin observing a JavaScript engine`, () => {
     `%s categorizes a node_modules source as third-party`,
     origin => {
       expect(
-        originSpecOf(origin).categorizeEntry(
+        originSpecOf(origin).categorizeFunction(
           absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
         ),
       ).toBe(`third-party`)

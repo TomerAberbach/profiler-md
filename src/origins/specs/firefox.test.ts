@@ -53,8 +53,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = firefoxOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = firefoxOriginSpec
 
   test.each([
     {
@@ -140,7 +140,7 @@ describe(`categorizeEntry`, () => {
       expected: `ours`,
     },
   ])(`$scenario`, ({ entry, expected }) => {
-    expect(categorizeEntry(entry)).toBe(expected)
+    expect(categorizeFunction(entry)).toBe(expected)
   })
 })
 

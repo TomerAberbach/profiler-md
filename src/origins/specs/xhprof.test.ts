@@ -68,8 +68,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = xhprofOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = xhprofOriginSpec
 
   test.each([
     { name: `load::src/Report.php`, category: `compiler` },
@@ -90,7 +90,7 @@ describe(`categorizeEntry`, () => {
     { name: `{closure:pad_rows():5}`, category: `ours` },
     { name: `render_report`, category: `unknown` },
   ])(`$name is $category`, ({ name, category }) => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(category)
+    expect(categorizeFunction(relativeEntry(name))).toBe(category)
   })
 
   test.each([
@@ -103,6 +103,6 @@ describe(`categorizeEntry`, () => {
     },
     { className: String.raw`App\Text`, name: `strlen`, category: `ours` },
   ])(`$name of $className is $category`, ({ className, name, category }) => {
-    expect(categorizeEntry(logicalEntry(name, className))).toBe(category)
+    expect(categorizeFunction(logicalEntry(name, className))).toBe(category)
   })
 })

@@ -13,7 +13,7 @@ export const yappiOriginSpec = {
   id: `yappi`,
   formats: [`pstats`],
   matchEntry: cpythonMatchEntry,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     entry.location?.type === `logical`
       ? `native`
       : categorizeCPythonEntry(entry),

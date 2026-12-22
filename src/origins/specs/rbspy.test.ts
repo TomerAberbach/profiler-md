@@ -160,18 +160,18 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = rbspyOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = rbspyOriginSpec
 
   test(`native [c function] frames are native`, () => {
-    expect(categorizeEntry(relativeEntry(`(unknown) [c function]`))).toBe(
+    expect(categorizeFunction(relativeEntry(`(unknown) [c function]`))).toBe(
       `native`,
     )
   })
 
   test(`application code is ours`, () => {
     expect(
-      categorizeEntry(relativeEntry(`<main>`, `/usr/local/bin/rubocop`)),
+      categorizeFunction(relativeEntry(`<main>`, `/usr/local/bin/rubocop`)),
     ).toBe(`ours`)
   })
 })

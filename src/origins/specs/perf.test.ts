@@ -13,12 +13,14 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = perfOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = perfOriginSpec
 
   test(`an address in the kernel's own mapping is kernel`, () => {
     expect(
-      categorizeEntry(logicalEntry(`0xffff800081000000`, `[kernel.kallsyms]`)),
+      categorizeFunction(
+        logicalEntry(`0xffff800081000000`, `[kernel.kallsyms]`),
+      ),
     ).toBe(`kernel`)
   })
 })

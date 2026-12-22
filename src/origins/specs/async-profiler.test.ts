@@ -218,10 +218,10 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
+describe(`categorizeFunction`, () => {
   test(`a HotSpot stub is jit`, () => {
     expect(
-      asyncProfilerOriginSpec.categorizeEntry(logicalEntry(`vtable stub`)),
+      asyncProfilerOriginSpec.categorizeFunction(logicalEntry(`vtable stub`)),
     ).toBe(`jit`)
   })
 })

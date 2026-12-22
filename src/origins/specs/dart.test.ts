@@ -220,8 +220,8 @@ test(`the resident set size is in bytes`, () => {
   expect(gaugeMetric(`requests`)).toBeUndefined()
 })
 
-describe(`gaugeOwners`, () => {
-  const { gaugeOwners } = dartOriginSpec
+describe(`gaugeOwnerOf`, () => {
+  const { gaugeOwnerOf } = dartOriginSpec
 
   const groupSpan = (
     name: string,
@@ -239,7 +239,7 @@ describe(`gaugeOwners`, () => {
     const main = groupSpan(`CollectNewGeneration`, `isolateGroups/2`)
     const compiler = groupSpan(`CollectOldGeneration`, `isolateGroups/1`)
 
-    const ownerOf = gaugeOwners([
+    const ownerOf = gaugeOwnerOf([
       groupSpan(`InitializeIsolate`, `isolateGroups/3`, {
         start: 9,
         isolateName: `main`,
@@ -275,8 +275,8 @@ describe(`gaugeOwners`, () => {
     const main = groupSpan(`CollectNewGeneration`, `isolateGroups/1`)
     const other = groupSpan(`CollectNewGeneration`, `isolateGroups/2`)
 
-    const ownerAlone = gaugeOwners([start, main])(main)
-    const ownerBesideAnother = gaugeOwners([start, main, other])(main)
+    const ownerAlone = gaugeOwnerOf([start, main])(main)
+    const ownerBesideAnother = gaugeOwnerOf([start, main, other])(main)
 
     expect(ownerAlone).toBe(`main`)
     expect(ownerBesideAnother).toBe(`main`)
@@ -286,7 +286,7 @@ describe(`gaugeOwners`, () => {
     const first = groupSpan(`CollectNewGeneration`, `isolateGroups/1`)
     const second = groupSpan(`CollectNewGeneration`, `isolateGroups/2`)
 
-    const ownerOf = gaugeOwners([first, second])
+    const ownerOf = gaugeOwnerOf([first, second])
 
     expect([first, second].map(ownerOf)).toStrictEqual([
       `(unnamed)`,

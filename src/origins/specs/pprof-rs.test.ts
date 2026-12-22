@@ -33,19 +33,19 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = pprofRsOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = pprofRsOriginSpec
 
   test.each([
     `file:///rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/rt.rs`,
     `file:///home/u/.rustup/toolchains/stable/lib/rustlib/src/rust/library/core/src/ops/function.rs`,
   ])(`the %s stdlib source is stdlib`, url => {
-    expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(`stdlib`)
+    expect(categorizeFunction(absoluteEntry(`f`, url))).toBe(`stdlib`)
   })
 
   test(`Cargo registry dependencies are third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(
           `f`,
           `file:///home/u/.cargo/registry/src/index.crates.io-abc/lalrpop-0.20/src/lib.rs`,

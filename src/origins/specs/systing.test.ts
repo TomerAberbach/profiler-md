@@ -135,8 +135,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = systingOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = systingOriginSpec
 
   // Normalization keeps systing's `name (module)` form for source-less
   // frames, so the label module is the category signal.
@@ -149,14 +149,16 @@ describe(`categorizeEntry`, () => {
     [`unknown ([gvisor:guest])`, `native`],
     [`unknown ([jit:node])`, `jit`],
   ])(`the %s label module marks %s`, (name, expected) => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(expected)
+    expect(categorizeFunction(relativeEntry(name))).toBe(expected)
   })
 
   test(`a located kernel frame keeps its label's category`, () => {
     // Kernel debuginfo symbolizes kernel frames with a source location; the
     // label survives normalization in the name and still marks the category.
     expect(
-      categorizeEntry(relativeEntry(`handle_mm_fault ([kernel])`, `memory.c`)),
+      categorizeFunction(
+        relativeEntry(`handle_mm_fault ([kernel])`, `memory.c`),
+      ),
     ).toBe(`kernel`)
   })
 
@@ -165,7 +167,7 @@ describe(`categorizeEntry`, () => {
     [`/usr/lib/python3/dist-packages/yaml/loader.py`, `third-party`],
     [`/usr/lib/python3.11/json/decoder.py`, `stdlib`],
   ])(`the pystack source %s is %s`, (path, expected) => {
-    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(expected)
+    expect(categorizeFunction(relativeEntry(`f`, path))).toBe(expected)
   })
 
   // A system profiler samples plenty of app code with no debug info, so a
@@ -173,13 +175,13 @@ describe(`categorizeEntry`, () => {
   test.each([`unknown ([exited])`, `memcpy (libc.so.6)`, `0x7f95bfdb6e12`])(
     `the source-less %s frame is native, not stdlib`,
     name => {
-      expect(categorizeEntry(relativeEntry(name))).toBe(`native`)
+      expect(categorizeFunction(relativeEntry(name))).toBe(`native`)
     },
   )
 
   test(`a Zig toolchain source is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(`mem.copyForwards`, `file:///opt/zig/lib/std/mem.zig`),
       ),
     ).toBe(`stdlib`)
@@ -187,7 +189,7 @@ describe(`categorizeEntry`, () => {
 
   test(`a system-directory source is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(`f`, `file:///usr/include/c++/12/bits/basic_string.tcc`),
       ),
     ).toBe(`stdlib`)

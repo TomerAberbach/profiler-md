@@ -19,7 +19,7 @@ export const tidewaysOriginSpec = {
   formats: [`xhprof`],
   isMarkerEntry: ({ name }) =>
     name !== undefined && DISABLE_FUNCTIONS.has(name),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     phpProfilerCategory(entry, DISABLE_FUNCTIONS) ?? phpFunctionCategory(entry),
   matchEntry: matchPhpEntry,
   normalizeStackFrame: splitPhpFunctionName,

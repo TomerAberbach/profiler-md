@@ -44,7 +44,7 @@ export const firefoxOriginSpec = {
     `gecko-profile`,
     `spidermonkey-heap-snapshot`,
   ],
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     generatedCodeCategory(entry) ??
     activityLabelCategory(entry) ??
     javaScriptCategory(entry) ??

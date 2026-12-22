@@ -22,7 +22,7 @@ export const dotnetGcdumpOriginSpec = {
   id: `dotnet-gcdump`,
   formats: [`gcdump`],
   // A dump contains no functions to categorize by .NET's conventions.
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   categorizeHeapSnapshotConstructor: name => TYPE_NAME_TO_CATEGORY.get(name),
   matchEntry: matchEntryFromRules({ name: [[CALLABLE_WRAPPER_ADDRESS, ``]] }),
 } as const satisfies OriginSpec

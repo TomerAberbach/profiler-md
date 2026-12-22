@@ -307,14 +307,14 @@ const ORIGIN_SPEC_DEFAULTS = {
   matchHeapSnapshotEdgeName: () => undefined,
   normalizeSourceReference: reference => reference,
   normalizeStackFrame: frame => frame,
-  isTruncationMarker: () => false,
+  isTruncationFrame: () => false,
   functionIdentity: `definition`,
   selfCostLine: `executing`,
-  categorizeModules: () => () => undefined,
+  moduleCategorizer: () => () => undefined,
   categorizeTraceEvent: () => undefined,
   normalizeTraceEvent: event => event,
   gaugeMetric: () => undefined,
-  gaugeOwners: () => () => undefined,
+  gaugeOwnerOf: () => () => undefined,
 } as const satisfies Partial<OriginSpec>
 
 const resolveOriginSpec = (

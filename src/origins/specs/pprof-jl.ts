@@ -40,7 +40,7 @@ export const pprofJlOriginSpec = {
   // and every Julia profile touches `Base` or standard-library code from
   // there.
   isMarkerEntry: entry => juliaInstallCategory(entry) !== undefined,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     juliaInstallCategory(entry) ??
     juliaDepotPackageCategory(entry) ??
     juliaRuntimeNativeCategory(entry) ??

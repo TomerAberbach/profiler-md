@@ -18,7 +18,7 @@ export const cmakeOriginSpec = {
     declaredCategories?.includes(`script`) === true &&
     typeof args?.functionArgs === `string` &&
     typeof args.location === `string`,
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   normalizeTraceEvent: event => locateArgument(event, `location`),
   categorizeTraceEvent: ({ name, declaredCategories }) => {
     if (declaredCategories?.includes(`script`)) {

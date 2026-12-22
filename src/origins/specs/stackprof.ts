@@ -16,7 +16,7 @@ export const stackprofOriginSpec = {
   title: `StackProf`,
   formats: [`stackprof`],
   matchEntry: matchRubyEntry,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     garbageCollectionPhaseCategory(entry) ??
     syntheticFrameCategory(entry) ??
     rubyLibraryCategory(entry) ??

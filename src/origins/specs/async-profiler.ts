@@ -22,8 +22,8 @@ export const asyncProfilerOriginSpec = {
     isJvmStdlibNameStackFrame(entry.name) ||
     hotspotRuntimeCategory(entry) !== undefined ||
     isNativeLibraryStackFrame(entry),
-  categorizeEntry: categorizeJvmEntry,
-  categorizeModules: () => categorizeJvmModule,
+  categorizeFunction: categorizeJvmEntry,
+  moduleCategorizer: () => categorizeJvmModule,
   matchEntry: jvmMatchEntry,
   normalizeStackFrame: input => {
     // A sourced (JFR) frame already has its declaring class. Only collapsed

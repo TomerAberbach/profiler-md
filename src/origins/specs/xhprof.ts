@@ -15,7 +15,7 @@ export const xhprofOriginSpec = {
   isMarkerEntry: ({ name }) =>
     name !== undefined &&
     (DISABLE_FUNCTIONS.has(name) || CODE_LOADING.test(name)),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     phpProfilerCategory(entry, DISABLE_FUNCTIONS) ??
     codeLoadingCategory(entry) ??
     phpFunctionCategory({ ...entry, name: withoutCallDetail(entry.name) }),

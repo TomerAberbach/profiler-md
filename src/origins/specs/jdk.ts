@@ -20,8 +20,8 @@ export const jdkOriginSpec = {
   id: `jdk`,
   title: `JDK`,
   formats: [`jfr`, `hprof`, `hotspot-gc-log`],
-  categorizeEntry: categorizeJvmEntry,
-  categorizeModules: () => categorizeJvmModule,
+  categorizeFunction: categorizeJvmEntry,
+  moduleCategorizer: () => categorizeJvmModule,
   categorizeHeapSnapshotConstructor: jvmConstructorCategory,
   matchEntry: jvmMatchEntry,
 } as const satisfies OriginSpec

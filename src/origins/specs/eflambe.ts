@@ -21,7 +21,7 @@ export const eflambeOriginSpec = {
     // microsecond of wall time on that stack rather than one sample of it.
     // The traced time includes the sleeping eflambe records as its own frame.
     format === `collapsed` ? WALL_TIME_METRIC : undefined,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     sleepCategory(entry) ??
     beamModuleCategory(entry) ??
     locationlessCategory(entry) ??

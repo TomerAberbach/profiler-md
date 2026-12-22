@@ -105,8 +105,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = valgrindOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = valgrindOriginSpec
 
   test.each([
     `elf/dl-map-segments.h`,
@@ -116,7 +116,7 @@ describe(`categorizeEntry`, () => {
     `sysdeps/aarch64/dl-start.S`,
     `sysdeps/unix/sysv/linux/mmap64.c`,
   ])(`glibc's own %s is native`, path => {
-    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`f`, path))).toBe(`native`)
   })
 
   test.each([
@@ -126,15 +126,17 @@ describe(`categorizeEntry`, () => {
     `sysdeps/clock.c`,
     `/src/elf/reader.c`,
   ])(`the program's own %s is ours`, path => {
-    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(`f`, path))).toBe(`ours`)
   })
 
   // `below main` names where the frame is on the stack rather than what the
   // code is, so it categorizes by location like any other frame.
   test(`the below main pseudo-frame is not a category of its own`, () => {
-    expect(categorizeEntry(relativeEntry(`(below main)`))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`(below main)`))).toBe(`native`)
     expect(
-      categorizeEntry(relativeEntry(`(below main)`, `/src/csu/libc-start.c`)),
+      categorizeFunction(
+        relativeEntry(`(below main)`, `/src/csu/libc-start.c`),
+      ),
     ).toBe(`ours`)
   })
 })

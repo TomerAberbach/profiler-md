@@ -12,15 +12,17 @@ test(`detects yappi by the parser's origin hint`, () => {
   ).toBe(`yappi`)
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = yappiOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = yappiOriginSpec
 
   test(`a C function located in a module is native`, () => {
-    expect(categorizeEntry(logicalEntry(`exec`, `builtins`))).toBe(`native`)
+    expect(categorizeFunction(logicalEntry(`exec`, `builtins`))).toBe(`native`)
   })
 
   test(`a function of the program is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`main`, `/src/app.py`))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(`main`, `/src/app.py`))).toBe(
+      `ours`,
+    )
   })
 })
 

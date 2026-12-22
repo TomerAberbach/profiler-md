@@ -13,12 +13,12 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = memrayOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = memrayOriginSpec
 
   test(`an installed package's frame is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `format_str`,
           `/venv/lib/python3.11/site-packages/black/__init__.py`,

@@ -7,7 +7,7 @@ export const denoOriginSpec = {
   title: `Deno`,
   formats: [`v8-cpu-profile`],
   isMarkerEntry: ({ location }) => hasProtocol(location, DENO_DETECT_PROTOCOLS),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     v8JavaScriptCategory(entry) ??
     protocolCategory(entry, `stdlib`, DENO_STDLIB_PROTOCOLS) ??
     protocolCategory(entry, `third-party`, DENO_THIRD_PARTY_PROTOCOLS) ??

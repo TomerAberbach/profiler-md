@@ -17,7 +17,7 @@ export const pyinstrumentOriginSpec = {
   formats: [`pstats`, `speedscope`],
   isMarkerEntry: entry =>
     isSelfTimeFrame(entry.name) || builtInCategory(entry) !== undefined,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     builtInCategory(entry) ?? categorizeCPythonEntry(entry),
   normalizeStackFrame: input => {
     const { name, definition } = input

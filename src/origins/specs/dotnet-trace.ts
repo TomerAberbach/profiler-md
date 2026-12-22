@@ -40,7 +40,7 @@ export const dotnetTraceOriginSpec = {
   // TraceEvent.
   isOriginHint: hint =>
     hint.startsWith(`Microsoft.Diagnostics.Tracing.TraceEvent`),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     dotnetFrameworkCategory(entry) ??
     generatedCodeCategory(entry) ??
     entry.module?.category ??
@@ -49,7 +49,7 @@ export const dotnetTraceOriginSpec = {
     nativeLibraryCategory(entry) ??
     hostCategory(entry) ??
     categorizeLinuxEntry(entry),
-  categorizeModules: frames => categorizeAssemblies(frames),
+  moduleCategorizer: frames => categorizeAssemblies(frames),
   matchEntry: matchEntryFromRules({ name: DOTNET_NAME_MATCH_RULES }),
   normalizeStackFrame: input => {
     const name = input.name ?? ``

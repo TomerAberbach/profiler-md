@@ -25,11 +25,11 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = ghcOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = ghcOriginSpec
 
   test(`a cost centre with a source is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`summarize`, `Profile.hs`))).toBe(
+    expect(categorizeFunction(relativeEntry(`summarize`, `Profile.hs`))).toBe(
       `ours`,
     )
   })
@@ -40,24 +40,24 @@ describe(`categorizeEntry`, () => {
     [`Main.CAF:main1`, `ours`],
     [`GHC.Internal.IO.Handle.FD.CAF`, `stdlib`],
   ])(`a module's CAF %s is %s`, (name, expected) => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(expected)
+    expect(categorizeFunction(relativeEntry(name))).toBe(expected)
   })
 
   test(`a cost centre with a placeholder source is native`, () => {
-    expect(categorizeEntry(relativeEntry(`MAIN.MAIN`))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`MAIN.MAIN`))).toBe(`native`)
   })
 
   test(`the runtime's collector is its own category`, () => {
-    expect(categorizeEntry(relativeEntry(`GC.GC`))).toBe(`garbage-collector`)
+    expect(categorizeFunction(relativeEntry(`GC.GC`))).toBe(`garbage-collector`)
   })
 
   test(`the runtime's idle centre is its own category`, () => {
-    expect(categorizeEntry(relativeEntry(`IDLE.IDLE`))).toBe(`idle`)
+    expect(categorizeFunction(relativeEntry(`IDLE.IDLE`))).toBe(`idle`)
   })
 
   test(`a boot library GHC ships is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(`Data.Text.pack`, `libraries/text/src/Data/Text.hs`),
       ),
     ).toBe(`stdlib`)
@@ -67,13 +67,13 @@ describe(`categorizeEntry`, () => {
     // Cabal compiles a dependency from paths relative to its own root, so
     // nothing separates aeson's modules from the program's.
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(`Data.Aeson.KeyMap.fromList`, `src/Data/Aeson/KeyMap.hs`),
       ),
     ).toBe(`ours`)
   })
 
   test(`a binding of the program's named GC is not the collector`, () => {
-    expect(categorizeEntry(relativeEntry(`GC`, `src/Gc.hs`))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(`GC`, `src/Gc.hs`))).toBe(`ours`)
   })
 })
