@@ -1,13 +1,9 @@
 import type { CategoryRule } from '../categorize.ts'
-import {
-  ANONYMOUS_FUNCTION_NAME,
-  hasProtocol,
-  protocolCategory,
-} from '../categorize.ts'
+import { ANONYMOUS_FUNCTION_NAME, hasProtocol } from '../categorize.ts'
 import {
   hasNodeModulesPath,
   NODE_PROTOCOLS,
-  v8JavaScriptCategory,
+  nodeJavaScriptCategory,
 } from '../javascript.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -37,12 +33,7 @@ export const nodePprofOriginSpec = {
     hasProtocol(location, NODE_PROTOCOLS) ||
     hasNodeModulesPath(location),
   categorizeEntry: entry =>
-    garbageCollectionCategory(entry) ??
-    // Its profiles come from the same engine the `node` origin observes, so
-    // they contain V8's pseudo-frames and regular-expression frames too.
-    v8JavaScriptCategory(entry) ??
-    protocolCategory(entry, `stdlib`, NODE_PROTOCOLS) ??
-    `ours`,
+    garbageCollectionCategory(entry) ?? nodeJavaScriptCategory(entry),
   normalizeStackFrame: input => {
     // The serializer packs an anonymous function's `Line.line`, and its column
     // when known, into its name as `(anonymous:L#122135:C#9)`. Move it into the

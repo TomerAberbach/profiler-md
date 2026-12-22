@@ -2,12 +2,18 @@ import globals from 'globals'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
+import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type {
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
+import type { ProfileEntry } from '../options.ts'
 import type { CategoryRule } from './categorize.ts'
-import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
+import {
+  locationlessCategory,
+  protocolCategory,
+  syntheticFrameCategory,
+} from './categorize.ts'
 
 /**
  * Compose an origin's own rules (module-specifier protocols) after it with
@@ -15,6 +21,14 @@ import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
  */
 export const v8JavaScriptCategory: CategoryRule = entry =>
   v8RegExpCategory(entry) ?? javaScriptCategory(entry)
+
+/** Categorizes an entry of a program that Node.js ran. */
+export const nodeJavaScriptCategory = (
+  entry: DeepReadonly<ProfileEntry>,
+): FunctionCategory =>
+  v8JavaScriptCategory(entry) ??
+  protocolCategory(entry, `stdlib`, NODE_PROTOCOLS) ??
+  `ours`
 
 /** Compose an origin's own rules after it with `??`. */
 export const javaScriptCategory: CategoryRule = entry =>

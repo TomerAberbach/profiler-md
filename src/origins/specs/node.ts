@@ -4,13 +4,13 @@ import type {
   TraceEvent,
   TraceEventCategory,
 } from '../../modalities/trace/type.ts'
-import { hasProtocol, protocolCategory } from '../categorize.ts'
+import { hasProtocol } from '../categorize.ts'
 import {
   hasNodeModulesPath,
   javaScriptConstructorCategory,
   javaScriptMatchHeapSnapshotEdgeName,
   NODE_PROTOCOLS,
-  v8JavaScriptCategory,
+  nodeJavaScriptCategory,
   v8StringValueType,
 } from '../javascript.ts'
 import type { OriginSpec } from '../spec.ts'
@@ -40,10 +40,7 @@ export const nodeOriginSpec = {
     // `http:` or `https:`, which a development server may serve from a
     // `node_modules/` path (Vite's `/node_modules/.vite/deps/`)
     (isFileLocated(location) && hasNodeModulesPath(location)),
-  categorizeEntry: entry =>
-    v8JavaScriptCategory(entry) ??
-    protocolCategory(entry, `stdlib`, NODE_PROTOCOLS) ??
-    `ours`,
+  categorizeEntry: nodeJavaScriptCategory,
   categorizeHeapSnapshotConstructor: javaScriptConstructorCategory,
   heapSnapshotStringValueType: v8StringValueType,
   matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,
