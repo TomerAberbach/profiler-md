@@ -49,6 +49,7 @@ import { valgrindOriginSpec } from './valgrind.ts'
 import { vernierOriginSpec } from './vernier.ts'
 import { viztracerOriginSpec } from './viztracer.ts'
 import { wasmtimeOriginSpec } from './wasmtime.ts'
+import { webpackOriginSpec } from './webpack.ts'
 import { xdebugOriginSpec } from './xdebug.ts'
 import { xhprofOriginSpec } from './xhprof.ts'
 import { yappiOriginSpec } from './yappi.ts'
@@ -64,6 +65,9 @@ import { yappiOriginSpec } from './yappi.ts'
 export const originSpecs = [
   denoOriginSpec,
   bunOriginSpec,
+  // Before node: the CPU profile webpack writes beside its trace is of a Node.js
+  // process, so its entries mark node.
+  webpackOriginSpec,
   nodeOriginSpec,
   // After the V8 runtimes: their runtime-specific markers must outrank
   // chrome's web-page URL markers.

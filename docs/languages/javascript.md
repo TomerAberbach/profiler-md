@@ -466,6 +466,31 @@ directory. It records a type comparison only when the comparison is running at
 one of its 10 ms sampling points, so an event's count excludes the comparisons
 that ran between sampling points.
 
+## Bundle tracing
+
+Traces webpack building a bundle: each call webpack makes to a plugin, beside a
+CPU profile of the build. Useful for finding the plugins and loaders that slow a
+build.
+
+### Programmatic API
+
+Add webpack's
+[`ProfilingPlugin`](https://webpack.js.org/plugins/profiling-plugin/) to
+`webpack.config.js`, then run a build without `--watch`, because the plugin
+writes the CPU profile when the build ends:
+
+```js
+const webpack = require(`webpack`)
+
+module.exports = {
+  // ...
+  plugins: [new webpack.debug.ProfilingPlugin({ outputPath: `events.json` })],
+}
+```
+
+A loader has no span, so find it in the CPU profile by its package's path. Time
+that a minimizer's worker processes spend shows as idle in the CPU profile.
+
 ## Timeline recording
 
 Records a timeline that combines CPU sampling, browser activity, and optionally

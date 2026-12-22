@@ -70,6 +70,7 @@ javascript.node.all-allocations.heapprofile	1242	1242	1242	100.0%	100.0%
 javascript.node.cpuprofile	1246	1247	1246	100.0%	100.0%
 javascript.node.heapprofile	123	123	123	100.0%	100.0%
 javascript.node.prof.v8.log	1396	1397	1396	100.0%	100.0%
+javascript.webpack.trace-event.json	1431	1419	1400	96.5%	99.1%
 julia.pprof-jl.alloc.pprof	112	113	112	100.0%	100.0%
 julia.pprof-jl.cpu.pprof	271	274	271	100.0%	100.0%
 julia.pprof-jl.wall.pprof	279	280	279	100.0%	100.0%
@@ -144,6 +145,7 @@ javascript.node.all-allocations.heapprofile	118	118	118	100.0%	100.0%
 javascript.node.cpuprofile	103	103	103	100.0%	100.0%
 javascript.node.heapprofile	17	17	17	100.0%	100.0%
 javascript.node.prof.v8.log	129	129	129	100.0%	100.0%
+javascript.webpack.trace-event.json	358	327	327	90.2%	100.0%
 julia.pprof-jl.alloc.pprof	26	26	26	100.0%	100.0%
 julia.pprof-jl.cpu.pprof	131	131	131	100.0%	100.0%
 julia.pprof-jl.wall.pprof	127	128	127	100.0%	100.0%
@@ -193,6 +195,7 @@ javascript.node-pprof.cpu-lines.pprof	1936	1897	1867	96.5%	98.3%
 javascript.node-pprof.cpu.pprof	1069	1061	1061	99.3%	100.0%
 javascript.node-pprof.heap.pprof	77	71	71	97.1%	100.0%
 javascript.node.cpuprofile	323	317	315	98.2%	99.8%
+javascript.webpack.trace-event.json	222	216	214	98.9%	99.8%
 julia.pprof-jl.cpu.pprof	163	163	163	100.0%	100.0%
 julia.pprof-jl.wall.pprof	174	174	174	100.0%	100.0%
 python.memray.aggregated.memray.bin	802	782	782	99.9%	100.0%
