@@ -98,7 +98,7 @@ of any modality.
 | **Self**                  | Aggregated from a function's body, excluding its callees                                                                                     | exclusive, direction             |
 | **Total**                 | Aggregated from a function's body and its transitive callees                                                                                 | inclusive, cumulative, direction |
 | **Absolute total**        | The sum of an input's values for one metric, ignoring their signs                                                                            | —                                |
-| **Function**              | A unique function, identified by name and location, aggregating every observation or cost recorded for it                                    | node, call frame, function node  |
+| **Function**              | A unique function, identified by name and location, aggregating every observation, cost, or event recorded for it                            | node, call frame, function node  |
 | **Display name**          | The name the Markdown shows a function by: its name, ended with text that tells it apart where several functions share its name and location | full name, label                 |
 | **Caller**                | A function that calls another                                                                                                                | parent                           |
 | **Callee**                | A function another calls                                                                                                                     | child                            |
@@ -123,6 +123,7 @@ of any modality.
 | **Frame record**         | A parser's record of one function reference, its name and positions, which observations, functions, and events reference by index                              | frame universe               |
 | **Stack frame**          | A function's position within a specific call stack                                                                                                             | call frame                   |
 | **Pseudo-frame**         | A stack entry the profiler inserted that is not a function of the program, dropped during normalization                                                        | scaffolding, wrapper         |
+| **Label frame**          | A frame Firefox's native code adds to a call stack to name what it is doing                                                                                    | —                            |
 | **Hidden frame**         | A stack frame whose function the entry filter hides, which the Markdown omits                                                                                  | —                            |
 | **Omitted frame**        | A stack frame the Markdown leaves out, because the entry filter hides it or a call tree line stands in for it, shown as `…`                                    | elided frame, skipped frame  |
 | **Common call stack**    | The longest run of root-side callers shared by every complete call stack a ranking shows, printed once above its table                                         | shared suffix, common prefix |
@@ -146,12 +147,13 @@ of any modality.
 
 ## Call graph
 
-| Term                     | Definition                                                                                                  | Aliases to avoid |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ---------------- |
-| **Arc**                  | A directed caller→callee record of the calls' count, and of their total cost where the profiler records one | edge, call       |
-| **Call count**           | The number of calls an arc records                                                                          | —                |
-| **Recursion cycle**      | A strongly connected component of the parsed call graph                                                     | —                |
-| **Runtime-inserted arc** | An arc an origin marks as coming from the runtime rather than the profiled program                          | —                |
+| Term                     | Definition                                                                                                             | Aliases to avoid |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Arc**                  | A directed caller→callee record of the calls' count, and of their total cost where the profiler records one            | edge, call       |
+| **Call count**           | The number of calls an arc records                                                                                     | —                |
+| **Recursion cycle**      | A strongly connected component of the parsed call graph                                                                | —                |
+| **Runtime-inserted arc** | An arc an origin marks as coming from the runtime rather than the profiled program                                     | —                |
+| **Self cost line**       | The line a call graph records a function's self cost at, which is an executing line unless the origin states otherwise | —                |
 
 ## Heap snapshot
 
@@ -187,33 +189,37 @@ of any modality.
 
 ## Trace
 
-| Term                   | Definition                                                                                                               | Aliases to avoid                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| **Event**              | A span or an instant. As an entity, every span or every instant sharing a name                                           | record, entry                        |
-| **Span**               | A named event with a duration                                                                                            | slice, interval, duration event      |
-| **Thread span**        | A span recorded on one thread, timed by that thread's time between its start and end                                     | sync span, duration event            |
-| **Async span**         | A span of an operation that stays pending while threads do other work, timed by the time that elapsed                    | async event                          |
-| **Thread work**        | An async span that is its thread's own work, so the thread's time in it counts toward its category                       | —                                    |
-| **Instant**            | A named event at a moment, with no duration                                                                              | mark, point event                    |
-| **Gauge**              | A named quantity whose level the input records over time                                                                 | counter, series                      |
-| **Reading**            | One recorded value of a gauge                                                                                            | sample, point                        |
-| **Level**              | The value a gauge has at a moment, which stays the same until its next reading                                           | value (of a gauge)                   |
-| **Trend**              | A gauge's level across the trace: the highest reading in each equal part of the recorded duration                        | sparkline, line graph                |
-| **Argument**           | A key and a value a format records on an event, before the origin turns it into an attribute or a reading                | arg, parameter                       |
-| **Parent**             | The span another span is nested directly in                                                                              | caller, enclosing span               |
-| **Child**              | A span nested directly in another                                                                                        | callee, nested span                  |
-| **Attribute**          | A key and a value on an event: a string, or an amount                                                                    | tag, label                           |
-| **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, including the events nested in it | —                                    |
-| **Declared category**  | A category name a format records for an event, which the origin maps to a category                                       | raw category                         |
-| **Exclusive category** | A category whose spans stop every other activity of their thread                                                         | blocking category, covering category |
-| **Safepoint**          | A period in which the JVM stopped every thread of the program, as a collection's pause requires                          | pause, stop-the-world                |
-| **Stall**              | A period in which one thread of the program waited for the garbage collector                                             | pause                                |
-| **Thread**             | The thread an event was recorded on, named with its process where a trace records several processes                      | track, lane                          |
-| **Elapsed time**       | The time from an async span's start to its end                                                                           | wall time                            |
-| **CPU time**           | The time a thread spent executing during a span, where the input records it                                              | thread time                          |
-| **Untimed**            | Describes a span with no duration or a reading with no time, which counts but adds to no time measure                    | unended, open                        |
-| **Most frequent**      | Describes the instants with the highest count in a trace                                                                 | top, hottest                         |
-| **Longest**            | Describes the spans with the highest time in a trace                                                                     | top, hottest                         |
+| Term                   | Definition                                                                                                                                             | Aliases to avoid                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| **Event**              | A span or an instant. As an entity, every span or every instant sharing a name                                                                         | record, entry                        |
+| **Span**               | A named event with a duration                                                                                                                          | slice, interval, duration event      |
+| **Thread span**        | A span recorded on one thread, timed by that thread's time between its start and end                                                                   | sync span, duration event            |
+| **Async span**         | A span of an operation that stays pending while threads do other work, timed by the time that elapsed                                                  | async event                          |
+| **Thread work**        | An async span that is its thread's own work, so the thread's time in it counts toward its category                                                     | —                                    |
+| **Phase**              | A part of a garbage collection that an input times on its own, as a span nested in the collection's                                                    | —                                    |
+| **Instant**            | A named event at a moment, with no duration                                                                                                            | mark, point event                    |
+| **Gauge**              | A named quantity whose level the input records over time                                                                                               | counter, series                      |
+| **Gauge owner**        | What a gauge's quantity is of, such as one of several heaps, where the origin names it. Shown before the gauge's name                                  | —                                    |
+| **Reading**            | One recorded value of a gauge                                                                                                                          | sample, point                        |
+| **Level**              | The value a gauge has at a moment, which stays the same until its next reading                                                                         | value (of a gauge)                   |
+| **Trend**              | A gauge's level across the trace: the highest reading in each equal part of the recorded duration                                                      | sparkline, line graph                |
+| **Argument**           | A key and a value a format records on an event, before the origin turns it into an attribute or a reading                                              | arg, parameter                       |
+| **Parent**             | The span another span is nested directly in                                                                                                            | caller, enclosing span               |
+| **Child**              | A span nested directly in another                                                                                                                      | callee, nested span                  |
+| **Attribute**          | A key and a value on an event: a string, or an amount                                                                                                  | tag, label                           |
+| **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, including the events nested in it                               | —                                    |
+| **Declared category**  | A category name a format records for an event, which the origin maps to a category                                                                     | raw category                         |
+| **Exclusive category** | A category whose spans stop every other activity of their thread                                                                                       | blocking category, covering category |
+| **Safepoint**          | A period in which the JVM stopped every thread of the program, as a collection's pause requires                                                        | pause, stop-the-world                |
+| **Stall**              | A period in which one thread of the program waited for the garbage collector                                                                           | pause                                |
+| **Deoptimization**     | The engine's discarding of a function's optimized code, after which the function runs unoptimized code                                                 | —                                    |
+| **Thread**             | The thread an event was recorded on, named with its process where a trace records several processes                                                    | track, lane                          |
+| **Isolate**            | An independent execution of V8 or of a Dart program, which shares no mutable objects with another. The Dart isolates of one isolate group share a heap | —                                    |
+| **Elapsed time**       | The time from an async span's start to its end                                                                                                         | wall time                            |
+| **CPU time**           | The time a thread spent executing during a span, where the input records it                                                                            | thread time                          |
+| **Untimed**            | Describes a span with no duration or a reading with no time, which counts but adds to no time measure                                                  | unended, open                        |
+| **Most frequent**      | Describes the instants with the highest count in a trace                                                                                               | top, hottest                         |
+| **Longest**            | Describes the spans with the highest time in a trace                                                                                                   | top, hottest                         |
 
 ## Diffing
 
@@ -409,6 +415,8 @@ of any modality.
 - A **gauge** has one or more **readings**. **Readings** sharing a name are one
   **gauge**, or one per **thread** where they state the **thread** the quantity
   is of
+- A **gauge** has at most one **gauge owner**. **Readings** with different
+  **gauge owners** are different **gauges**
 - A **gauge** has exactly one **level** at a moment, and exactly one **trend**
 - A **span** nested in a **span** of an **exclusive category** counts toward
   that **category**, whatever its own
