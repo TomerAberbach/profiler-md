@@ -71,16 +71,16 @@ Functions with the largest increase in samples collected within the function bod
 | +38.4% |  +104 | 13.9% → 18.5% | 271 → 375 | `ZSTD_compressBlock_opt2`                  | `./zstd`            |
 | +60.0% |    +3 |   0.3% → 0.4% |     5 → 8 | `ZSTD_insertBt1`                           | `./zstd`            |
 |    new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_recordFingerprint_1`                 | `./zstd`            |
-| +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_updateStats`                         | `./zstd`            |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow`                          | `./zstd`            |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `free_pcppages_bulk`                       | `[kernel.kallsyms]` |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `count_memcg_events`                       | `[kernel.kallsyms]` |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_simple`                        | `./zstd`            |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_writeCTable_wksp`                     | `./zstd`            |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_encodeSequences`                     | `./zstd`            |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd`            |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_setBasePrices`                       | `./zstd`            |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow`                          | `./zstd`            |
+| +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_updateStats`                         | `./zstd`            |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `count_memcg_events`                       | `[kernel.kallsyms]` |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `free_pcppages_bulk`                       | `[kernel.kallsyms]` |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `memcpy@plt`                               | `./zstd`            |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_encodeSequences`                     | `./zstd`            |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_simple`                        | `./zstd`            |
 
 ##### Ours
 
@@ -89,14 +89,14 @@ Functions with the largest increase in samples collected within the function bod
 | +38.4% |  +104 | 13.9% → 18.5% | 271 → 375 | `ZSTD_compressBlock_opt2`                  | `./zstd` |
 | +60.0% |    +3 |   0.3% → 0.4% |     5 → 8 | `ZSTD_insertBt1`                           | `./zstd` |
 |    new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_recordFingerprint_1`                 | `./zstd` |
-| +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_updateStats`                         | `./zstd` |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow`                          | `./zstd` |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_simple`                        | `./zstd` |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_writeCTable_wksp`                     | `./zstd` |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_encodeSequences`                     | `./zstd` |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd` |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_setBasePrices`                       | `./zstd` |
+|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow`                          | `./zstd` |
+| +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_updateStats`                         | `./zstd` |
 |    new |    +1 |  0.0% → <0.1% |     0 → 1 | `memcpy@plt`                               | `./zstd` |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_encodeSequences`                     | `./zstd` |
-|    new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_simple`                        | `./zstd` |
 
 #### Improvements
 
@@ -107,15 +107,15 @@ Functions with the largest decrease in samples collected within the function bod
 |   -1.2% |   -20 | 83.0% → 78.7% | 1,616 → 1,596 | `ZSTD_btGetAllMatches_noDict_3`                 | `./zstd`            |
 |  -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`                    | `./zstd`            |
 |  -42.9% |    -3 |   0.4% → 0.2% |         7 → 4 | `HIST_count_parallel_wksp`                      | `./zstd`            |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `ZSTDMT_compressStream_generic`                 | `./zstd`            |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `__arch_copy_to_user`                           | `[kernel.kallsyms]` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                             | `./zstd`            |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `sched_balance_domains`                         | `[kernel.kallsyms]` |
 |  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_buildCTable_wksp`                          | `./zstd`            |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `ZSTDMT_compressStream_generic`                 | `./zstd`            |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                             | `./zstd`            |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressSeqStore_singleBlock`             | `./zstd`            |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd`            |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd`            |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes`                               | `./zstd`            |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd`            |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `__arch_copy_to_user`                           | `[kernel.kallsyms]` |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `sched_balance_domains`                         | `[kernel.kallsyms]` |
 
 ##### Ours
 
@@ -124,13 +124,13 @@ Functions with the largest decrease in samples collected within the function bod
 |   -1.2% |   -20 | 83.0% → 78.7% | 1,616 → 1,596 | `ZSTD_btGetAllMatches_noDict_3`                 | `./zstd` |
 |  -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`                    | `./zstd` |
 |  -42.9% |    -3 |   0.4% → 0.2% |         7 → 4 | `HIST_count_parallel_wksp`                      | `./zstd` |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_buildCTable_wksp`                          | `./zstd` |
 |  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `ZSTDMT_compressStream_generic`                 | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                             | `./zstd` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_buildCTable_wksp`                          | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressSeqStore_singleBlock`             | `./zstd` |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes`                               | `./zstd` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd` |
 
 #### Callers
 
@@ -155,35 +155,23 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ----------------- | -------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_splitBlock` | `./zstd` |
 
-##### `ZSTD_updateStats` (`./zstd`)
+##### `HIST_count_simple` (`./zstd`)
 
-| Change | Delta |      % | Samples | Caller                    | Location |
-| -----: | ----: | -----: | ------: | ------------------------- | -------- |
-| +50.0% |    +1 | 100.0% |   2 → 3 | `ZSTD_compressBlock_opt2` | `./zstd` |
-
-##### `ZSTD_toFlushNow` (`./zstd`)
-
-| Change | Delta |             % | Samples | Caller                         | Location |
-| -----: | ----: | ------------: | ------: | ------------------------------ | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `FIO_compressFilename_srcFile` | `./zstd` |
-
-##### `free_pcppages_bulk` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller                           | Location            |
-| -----: | ----: | ------------: | ------: | -------------------------------- | ------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `free_frozen_page_commit.isra.0` | `[kernel.kallsyms]` |
-
-##### `count_memcg_events` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller            | Location            |
-| -----: | ----: | ------------: | ------: | ----------------- | ------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `handle_mm_fault` | `[kernel.kallsyms]` |
+| Change | Delta |             % | Samples | Caller            | Location |
+| -----: | ----: | ------------: | ------: | ----------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `HIST_count_wksp` | `./zstd` |
 
 ##### `HUF_writeCTable_wksp` (`./zstd`)
 
 | Change | Delta |             % | Samples | Caller                        | Location |
 | -----: | ----: | ------------: | ------: | ----------------------------- | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_buildBlockEntropyStats` | `./zstd` |
+
+##### `ZSTD_encodeSequences` (`./zstd`)
+
+| Change | Delta |             % | Samples | Caller                                  | Location |
+| -----: | ----: | ------------: | ------: | --------------------------------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_entropyCompressSeqStore_internal` | `./zstd` |
 
 ##### `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`)
 
@@ -197,23 +185,35 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ------------------------- | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_compressBlock_opt2` | `./zstd` |
 
+##### `ZSTD_toFlushNow` (`./zstd`)
+
+| Change | Delta |             % | Samples | Caller                         | Location |
+| -----: | ----: | ------------: | ------: | ------------------------------ | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `FIO_compressFilename_srcFile` | `./zstd` |
+
+##### `ZSTD_updateStats` (`./zstd`)
+
+| Change | Delta |      % | Samples | Caller                    | Location |
+| -----: | ----: | -----: | ------: | ------------------------- | -------- |
+| +50.0% |    +1 | 100.0% |   2 → 3 | `ZSTD_compressBlock_opt2` | `./zstd` |
+
+##### `count_memcg_events` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Caller            | Location            |
+| -----: | ----: | ------------: | ------: | ----------------- | ------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `handle_mm_fault` | `[kernel.kallsyms]` |
+
+##### `free_pcppages_bulk` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Caller                           | Location            |
+| -----: | ----: | ------------: | ------: | -------------------------------- | ------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `free_frozen_page_commit.isra.0` | `[kernel.kallsyms]` |
+
 ##### `memcpy@plt` (`./zstd`)
 
 | Change | Delta |             % | Samples | Caller               | Location |
 | -----: | ----: | ------------: | ------: | -------------------- | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_buildSeqStore` | `./zstd` |
-
-##### `ZSTD_encodeSequences` (`./zstd`)
-
-| Change | Delta |             % | Samples | Caller                                  | Location |
-| -----: | ----: | ------------: | ------: | --------------------------------------- | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_entropyCompressSeqStore_internal` | `./zstd` |
-
-##### `HIST_count_simple` (`./zstd`)
-
-| Change | Delta |             % | Samples | Caller            | Location |
-| -----: | ----: | ------------: | ------: | ----------------- | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `HIST_count_wksp` | `./zstd` |
 
 ##### `ZSTD_btGetAllMatches_noDict_3` (`./zstd`)
 
@@ -235,17 +235,17 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -2 |  28.6% → 0.0% |   2 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 |     new |    +1 |  0.0% → 25.0% |   0 → 1 | `ZSTD_estimateBlockSize_symbolType.isra.0`      | `./zstd` |
 
+##### `HUF_buildCTable_wksp` (`./zstd`)
+
+| Change | Delta |      % | Samples | Caller                | Location |
+| -----: | ----: | -----: | ------: | --------------------- | -------- |
+| -50.0% |    -1 | 100.0% |   2 → 1 | `HUF_optimalTableLog` | `./zstd` |
+
 ##### `ZSTDMT_compressStream_generic` (`./zstd`)
 
 | Change | Delta |      % | Samples | Caller                 | Location |
 | -----: | ----: | -----: | ------: | ---------------------- | -------- |
 | -50.0% |    -1 | 100.0% |   2 → 1 | `ZSTD_compressStream2` | `./zstd` |
-
-##### `__arch_copy_to_user` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller              | Location            |
-| -----: | ----: | -----: | ------: | ------------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `copy_page_to_iter` | `[kernel.kallsyms]` |
 
 ##### `ZSTD_XXH64_update` (`./zstd`)
 
@@ -253,23 +253,17 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ----------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTDMT_compressionJob` | `./zstd` |
 
-##### `sched_balance_domains` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller                  | Location            |
-| ------: | ----: | ------------: | ------: | ----------------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `sched_balance_softirq` | `[kernel.kallsyms]` |
-
-##### `HUF_buildCTable_wksp` (`./zstd`)
-
-| Change | Delta |      % | Samples | Caller                | Location |
-| -----: | ----: | -----: | ------: | --------------------- | -------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `HUF_optimalTableLog` | `./zstd` |
-
 ##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller                           | Location |
 | ------: | ----: | ------------: | ------: | -------------------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_compressContinue_internal` | `./zstd` |
+
+##### `ZSTD_deriveSeqStoreChunk` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Caller                         | Location |
+| ------: | ----: | ------------: | ------: | ------------------------------ | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_deriveBlockSplitsHelper` | `./zstd` |
 
 ##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
 
@@ -283,11 +277,17 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ------------------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_buildSequencesStatistics` | `./zstd` |
 
-##### `ZSTD_deriveSeqStoreChunk` (`./zstd`)
+##### `__arch_copy_to_user` (`[kernel.kallsyms]`)
 
-|  Change | Delta |             % | Samples | Caller                         | Location |
-| ------: | ----: | ------------: | ------: | ------------------------------ | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_deriveBlockSplitsHelper` | `./zstd` |
+| Change | Delta |      % | Samples | Caller              | Location            |
+| -----: | ----: | -----: | ------: | ------------------- | ------------------- |
+| -50.0% |    -1 | 100.0% |   2 → 1 | `copy_page_to_iter` | `[kernel.kallsyms]` |
+
+##### `sched_balance_domains` (`[kernel.kallsyms]`)
+
+|  Change | Delta |             % | Samples | Caller                  | Location            |
+| ------: | ----: | ------------: | ------: | ----------------------- | ------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `sched_balance_softirq` | `[kernel.kallsyms]` |
 
 ### Total samples
 
@@ -304,19 +304,19 @@ Functions with the largest increase in samples collected within the function and
 |  +4.1% |   +79 |         99.8% | 1,944 → 2,023 | `POOL_thread`                              | `./zstd`            |
 | +16.9% |   +51 | 15.5% → 17.4% |     301 → 352 | `ZSTD_compressEnd_public`                  | `./zstd`            |
 | +16.7% |    +3 |   0.9% → 1.0% |       18 → 21 | `ZSTD_compressBlock_btultra2`              | `./zstd`            |
-| +60.0% |    +3 |   0.3% → 0.4% |         5 → 8 | `ZSTD_insertBt1`                           | `./zstd`            |
-|    new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore_internal`    | `./zstd`            |
 |    new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore`             | `./zstd`            |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `handle_mm_fault`                          | `[kernel.kallsyms]` |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_page_fault`                            | `[kernel.kallsyms]` |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_translation_fault`                     | `[kernel.kallsyms]` |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_mem_abort`                             | `[kernel.kallsyms]` |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `el0_da`                                   | `[kernel.kallsyms]` |
+|    new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore_internal`    | `./zstd`            |
+| +60.0% |    +3 |   0.3% → 0.4% |         5 → 8 | `ZSTD_insertBt1`                           | `./zstd`            |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd`            |
 |    new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_recordFingerprint_1`                 | `./zstd`            |
 |    new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_splitBlock`                          | `./zstd`            |
-|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd`            |
-| +50.0% |    +1 |          0.1% |         2 → 3 | `FIO_compressFilename_srcFile`             | `./zstd`            |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_mem_abort`                             | `[kernel.kallsyms]` |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_page_fault`                            | `[kernel.kallsyms]` |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `do_translation_fault`                     | `[kernel.kallsyms]` |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `el0_da`                                   | `[kernel.kallsyms]` |
+|    new |    +2 |   0.0% → 0.1% |         0 → 2 | `handle_mm_fault`                          | `[kernel.kallsyms]` |
 | +33.3% |    +1 |          0.2% |         3 → 4 | `FIO_compressFilename`                     | `./zstd`            |
+| +50.0% |    +1 |          0.1% |         2 → 3 | `FIO_compressFilename_srcFile`             | `./zstd`            |
 
 ##### Ours
 
@@ -329,46 +329,46 @@ Functions with the largest increase in samples collected within the function and
 |   +4.1% |   +79 |         99.8% | 1,944 → 2,023 | `POOL_thread`                              | `./zstd` |
 |  +16.9% |   +51 | 15.5% → 17.4% |     301 → 352 | `ZSTD_compressEnd_public`                  | `./zstd` |
 |  +16.7% |    +3 |   0.9% → 1.0% |       18 → 21 | `ZSTD_compressBlock_btultra2`              | `./zstd` |
-|  +60.0% |    +3 |   0.3% → 0.4% |         5 → 8 | `ZSTD_insertBt1`                           | `./zstd` |
-|     new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore_internal`    | `./zstd` |
 |     new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore`             | `./zstd` |
+|     new |    +3 |   0.0% → 0.1% |         0 → 3 | `ZSTD_entropyCompressSeqStore_internal`    | `./zstd` |
+|  +60.0% |    +3 |   0.3% → 0.4% |         5 → 8 | `ZSTD_insertBt1`                           | `./zstd` |
+|     new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd` |
 |     new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_recordFingerprint_1`                 | `./zstd` |
 |     new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_splitBlock`                          | `./zstd` |
-|     new |    +2 |   0.0% → 0.1% |         0 → 2 | `ZSTD_estimateBlockSize_symbolType.isra.0` | `./zstd` |
-|  +50.0% |    +1 |          0.1% |         2 → 3 | `FIO_compressFilename_srcFile`             | `./zstd` |
 |  +33.3% |    +1 |          0.2% |         3 → 4 | `FIO_compressFilename`                     | `./zstd` |
-|  +33.3% |    +1 |          0.2% |         3 → 4 | `main`                                     | `./zstd` |
-|  +33.3% |    +1 |          0.2% |         3 → 4 | `_start`                                   | `./zstd` |
-| +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_reset_matchState`                    | `./zstd` |
-| +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_resetCCtx_internal`                  | `./zstd` |
+|  +50.0% |    +1 |          0.1% |         2 → 3 | `FIO_compressFilename_srcFile`             | `./zstd` |
+|     new |    +1 |  0.0% → <0.1% |         0 → 1 | `HIST_count_simple`                        | `./zstd` |
+|     new |    +1 |  0.0% → <0.1% |         0 → 1 | `HIST_count_wksp`                          | `./zstd` |
+|     new |    +1 |  0.0% → <0.1% |         0 → 1 | `HUF_writeCTable_wksp`                     | `./zstd` |
+| +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_compressBegin_advanced_internal`     | `./zstd` |
 | +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_compressBegin_internal`              | `./zstd` |
 
 #### Improvements
 
 Functions with the largest decrease in samples collected within the function and its callees. Categories account for at least 1.0% of self samples on the base or the current side.
 
-|  Change | Delta |             % |       Samples | Function                                             | Location            |
-| ------: | ----: | ------------: | ------------: | ---------------------------------------------------- | ------------------- |
-|   -1.1% |   -18 | 83.7% → 79.5% | 1,629 → 1,611 | `ZSTD_btGetAllMatches_noDict_3`                      | `./zstd`            |
-|  -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`                         | `./zstd`            |
-|  -33.3% |    -3 |   0.5% → 0.3% |         9 → 6 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd`            |
-|  -42.9% |    -3 |   0.4% → 0.2% |         7 → 4 | `HIST_count_parallel_wksp`                           | `./zstd`            |
-|  -50.0% |    -3 |   0.3% → 0.1% |         6 → 3 | `ZSTD_buildSequencesStatistics`                      | `./zstd`            |
-| removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd`            |
-| removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd`            |
-|  -25.0% |    -2 |   0.4% → 0.3% |         8 → 6 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd`            |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `percpu_counter_add_batch`                           | `[kernel.kallsyms]` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `zap_huge_pmd`                                       | `[kernel.kallsyms]` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `unmap_page_range`                                   | `[kernel.kallsyms]` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `unmap_single_vma`                                   | `[kernel.kallsyms]` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `unmap_vmas`                                         | `[kernel.kallsyms]` |
-|  -33.3% |    -1 |   0.2% → 0.1% |         3 → 2 | `invoke_syscall.constprop.0`                         | `[kernel.kallsyms]` |
-|  -33.3% |    -1 |   0.2% → 0.1% |         3 → 2 | `do_el0_svc`                                         | `[kernel.kallsyms]` |
-|  -33.3% |    -1 |   0.2% → 0.1% |         3 → 2 | `el0_svc`                                            | `[kernel.kallsyms]` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `__arch_copy_to_user`                                | `[kernel.kallsyms]` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `copy_page_to_iter`                                  | `[kernel.kallsyms]` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `filemap_read`                                       | `[kernel.kallsyms]` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `generic_file_read_iter`                             | `[kernel.kallsyms]` |
+|  Change | Delta |             % |       Samples | Function                                             | Location                               |
+| ------: | ----: | ------------: | ------------: | ---------------------------------------------------- | -------------------------------------- |
+|   -1.1% |   -18 | 83.7% → 79.5% | 1,629 → 1,611 | `ZSTD_btGetAllMatches_noDict_3`                      | `./zstd`                               |
+|  -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`                         | `./zstd`                               |
+|  -42.9% |    -3 |   0.4% → 0.2% |         7 → 4 | `HIST_count_parallel_wksp`                           | `./zstd`                               |
+|  -50.0% |    -3 |   0.3% → 0.1% |         6 → 3 | `ZSTD_buildSequencesStatistics`                      | `./zstd`                               |
+|  -33.3% |    -3 |   0.5% → 0.3% |         9 → 6 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd`                               |
+| removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd`                               |
+| removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd`                               |
+|  -25.0% |    -2 |   0.4% → 0.3% |         8 → 6 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd`                               |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `AIO_ReadPool_executeReadJob`                        | `./zstd`                               |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_buildCTable_wksp`                               | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_compress4X_repeat`                              | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_compress_internal`                              | `./zstd`                               |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_optimalTableLog`                                | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                                  | `./zstd`                               |
+|  -20.0% |    -1 |   0.3% → 0.2% |         5 → 4 | `ZSTD_buildBlockEntropyStats`                        | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressLiterals`                              | `./zstd`                               |
+|  -25.0% |    -1 |   0.2% → 0.1% |         4 → 3 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                           | `./zstd`                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes`                                    | `./zstd`                               |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `_IO_fread`                                          | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### Ours
 
@@ -376,23 +376,23 @@ Functions with the largest decrease in samples collected within the function and
 | ------: | ----: | ------------: | ------------: | ---------------------------------------------------- | -------- |
 |   -1.1% |   -18 | 83.7% → 79.5% | 1,629 → 1,611 | `ZSTD_btGetAllMatches_noDict_3`                      | `./zstd` |
 |  -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`                         | `./zstd` |
-|  -33.3% |    -3 |   0.5% → 0.3% |         9 → 6 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd` |
 |  -42.9% |    -3 |   0.4% → 0.2% |         7 → 4 | `HIST_count_parallel_wksp`                           | `./zstd` |
 |  -50.0% |    -3 |   0.3% → 0.1% |         6 → 3 | `ZSTD_buildSequencesStatistics`                      | `./zstd` |
+|  -33.3% |    -3 |   0.5% → 0.3% |         9 → 6 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd` |
 | removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd` |
 | removed |    -3 |   0.2% → 0.0% |         3 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd` |
 |  -25.0% |    -2 |   0.4% → 0.3% |         8 → 6 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 |  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `AIO_ReadPool_executeReadJob`                        | `./zstd` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                                  | `./zstd` |
 |  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_buildCTable_wksp`                               | `./zstd` |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_optimalTableLog`                                | `./zstd` |
-|  -20.0% |    -1 |   0.3% → 0.2% |         5 → 4 | `ZSTD_buildBlockEntropyStats`                        | `./zstd` |
-|  -25.0% |    -1 |   0.2% → 0.1% |         4 → 3 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_compress_internal`                              | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_compress4X_repeat`                              | `./zstd` |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_compress_internal`                              | `./zstd` |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `HUF_optimalTableLog`                                | `./zstd` |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                                  | `./zstd` |
+|  -20.0% |    -1 |   0.3% → 0.2% |         5 → 4 | `ZSTD_buildBlockEntropyStats`                        | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressLiterals`                              | `./zstd` |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes`                                    | `./zstd` |
+|  -25.0% |    -1 |   0.2% → 0.1% |         4 → 3 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk`                           | `./zstd` |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes`                                    | `./zstd` |
 
 #### Callers
 
@@ -436,11 +436,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | -------------------- | -------- |
 | +16.7% |    +3 | 100.0% | 18 → 21 | `ZSTD_buildSeqStore` | `./zstd` |
 
-##### `ZSTD_insertBt1` (`./zstd`)
+##### `ZSTD_entropyCompressSeqStore` (`./zstd`)
 
-| Change | Delta |      % | Samples | Caller                          | Location |
-| -----: | ----: | -----: | ------: | ------------------------------- | -------- |
-| +60.0% |    +3 | 100.0% |   5 → 8 | `ZSTD_btGetAllMatches_noDict_3` | `./zstd` |
+| Change | Delta |             % | Samples | Caller                              | Location |
+| -----: | ----: | ------------: | ------: | ----------------------------------- | -------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_compressSeqStore_singleBlock` | `./zstd` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal` (`./zstd`)
 
@@ -448,41 +448,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | ------------------------------ | -------- |
 |    new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_entropyCompressSeqStore` | `./zstd` |
 
-##### `ZSTD_entropyCompressSeqStore` (`./zstd`)
+##### `ZSTD_insertBt1` (`./zstd`)
 
-| Change | Delta |             % | Samples | Caller                              | Location |
-| -----: | ----: | ------------: | ------: | ----------------------------------- | -------- |
-|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_compressSeqStore_singleBlock` | `./zstd` |
+| Change | Delta |      % | Samples | Caller                          | Location |
+| -----: | ----: | -----: | ------: | ------------------------------- | -------- |
+| +60.0% |    +3 | 100.0% |   5 → 8 | `ZSTD_btGetAllMatches_noDict_3` | `./zstd` |
 
-##### `handle_mm_fault` (`[kernel.kallsyms]`)
+##### `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`)
 
-| Change | Delta |             % | Samples | Caller          | Location            |
-| -----: | ----: | ------------: | ------: | --------------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_page_fault` | `[kernel.kallsyms]` |
-
-##### `do_page_fault` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller                 | Location            |
-| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_translation_fault` | `[kernel.kallsyms]` |
-
-##### `do_translation_fault` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller         | Location            |
-| -----: | ----: | ------------: | ------: | -------------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_mem_abort` | `[kernel.kallsyms]` |
-
-##### `do_mem_abort` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller   | Location            |
-| -----: | ----: | ------------: | ------: | -------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `el0_da` | `[kernel.kallsyms]` |
-
-##### `el0_da` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Caller                 | Location            |
-| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `el0t_64_sync_handler` | `[kernel.kallsyms]` |
+| Change | Delta |             % | Samples | Caller                                               | Location |
+| -----: | ----: | ------------: | ------: | ---------------------------------------------------- | -------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 
 ##### `ZSTD_recordFingerprint_1` (`./zstd`)
 
@@ -496,17 +472,35 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | -------------------------------- | -------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_compressContinue_internal` | `./zstd` |
 
-##### `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`)
+##### `do_mem_abort` (`[kernel.kallsyms]`)
 
-| Change | Delta |             % | Samples | Caller                                               | Location |
-| -----: | ----: | ------------: | ------: | ---------------------------------------------------- | -------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
+| Change | Delta |             % | Samples | Caller   | Location            |
+| -----: | ----: | ------------: | ------: | -------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `el0_da` | `[kernel.kallsyms]` |
 
-##### `FIO_compressFilename_srcFile` (`./zstd`)
+##### `do_page_fault` (`[kernel.kallsyms]`)
 
-| Change | Delta |      % | Samples | Caller                 | Location |
-| -----: | ----: | -----: | ------: | ---------------------- | -------- |
-| +50.0% |    +1 | 100.0% |   2 → 3 | `FIO_compressFilename` | `./zstd` |
+| Change | Delta |             % | Samples | Caller                 | Location            |
+| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_translation_fault` | `[kernel.kallsyms]` |
+
+##### `do_translation_fault` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Caller         | Location            |
+| -----: | ----: | ------------: | ------: | -------------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_mem_abort` | `[kernel.kallsyms]` |
+
+##### `el0_da` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Caller                 | Location            |
+| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `el0t_64_sync_handler` | `[kernel.kallsyms]` |
+
+##### `handle_mm_fault` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Caller          | Location            |
+| -----: | ----: | ------------: | ------: | --------------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_page_fault` | `[kernel.kallsyms]` |
 
 ##### `FIO_compressFilename` (`./zstd`)
 
@@ -514,23 +508,35 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------ | -------- |
 | +33.3% |    +1 | 100.0% |   3 → 4 | `main` | `./zstd` |
 
-##### `main` (`./zstd`)
+##### `FIO_compressFilename_srcFile` (`./zstd`)
 
-| Change | Delta |      % | Samples | Caller              | Location                               |
-| -----: | ----: | -----: | ------: | ------------------- | -------------------------------------- |
-| +33.3% |    +1 | 100.0% |   3 → 4 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| Change | Delta |      % | Samples | Caller                 | Location |
+| -----: | ----: | -----: | ------: | ---------------------- | -------- |
+| +50.0% |    +1 | 100.0% |   2 → 3 | `FIO_compressFilename` | `./zstd` |
 
-##### `ZSTD_reset_matchState` (`./zstd`)
+##### `HIST_count_simple` (`./zstd`)
 
-|  Change | Delta |      % | Samples | Caller                    | Location |
-| ------: | ----: | -----: | ------: | ------------------------- | -------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | `ZSTD_resetCCtx_internal` | `./zstd` |
+| Change | Delta |             % | Samples | Caller            | Location |
+| -----: | ----: | ------------: | ------: | ----------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `HIST_count_wksp` | `./zstd` |
 
-##### `ZSTD_resetCCtx_internal` (`./zstd`)
+##### `HIST_count_wksp` (`./zstd`)
 
-|  Change | Delta |      % | Samples | Caller                        | Location |
-| ------: | ----: | -----: | ------: | ----------------------------- | -------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | `ZSTD_compressBegin_internal` | `./zstd` |
+| Change | Delta |             % | Samples | Caller                        | Location |
+| -----: | ----: | ------------: | ------: | ----------------------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_buildBlockEntropyStats` | `./zstd` |
+
+##### `HUF_writeCTable_wksp` (`./zstd`)
+
+| Change | Delta |             % | Samples | Caller                        | Location |
+| -----: | ----: | ------------: | ------: | ----------------------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ZSTD_buildBlockEntropyStats` | `./zstd` |
+
+##### `ZSTD_compressBegin_advanced_internal` (`./zstd`)
+
+|  Change | Delta |      % | Samples | Caller                  | Location |
+| ------: | ----: | -----: | ------: | ----------------------- | -------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | `ZSTDMT_compressionJob` | `./zstd` |
 
 ##### `ZSTD_compressBegin_internal` (`./zstd`)
 
@@ -550,12 +556,6 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------------------------- | -------- |
 | -28.0% |    -7 | 100.0% | 25 → 18 | `ZSTD_compressBlock_opt2` | `./zstd` |
 
-##### `ZSTD_deriveBlockSplitsHelper` (`./zstd`)
-
-| Change | Delta |      % | Samples | Caller                           | Location |
-| -----: | ----: | -----: | ------: | -------------------------------- | -------- |
-| -33.3% |    -3 | 100.0% |   9 → 6 | `ZSTD_compressContinue_internal` | `./zstd` |
-
 ##### `HIST_count_parallel_wksp` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller                                          | Location |
@@ -569,8 +569,14 @@ Callers with the largest change in contribution to each function's total samples
 |  Change | Delta |             % | Samples | Caller                                              | Location |
 | ------: | ----: | ------------: | ------: | --------------------------------------------------- | -------- |
 |  -75.0% |    -3 | 66.7% → 33.3% |   4 → 1 | `ZSTD_buildBlockEntropyStats`                       | `./zstd` |
-| removed |    -2 |  33.3% → 0.0% |   2 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
 |     new |    +2 |  0.0% → 66.7% |   0 → 2 | `ZSTD_entropyCompressSeqStore_internal`             | `./zstd` |
+| removed |    -2 |  33.3% → 0.0% |   2 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
+
+##### `ZSTD_deriveBlockSplitsHelper` (`./zstd`)
+
+| Change | Delta |      % | Samples | Caller                           | Location |
+| -----: | ----: | -----: | ------: | -------------------------------- | -------- |
+| -33.3% |    -3 | 100.0% |   9 → 6 | `ZSTD_compressContinue_internal` | `./zstd` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal.constprop.0` (`./zstd`)
 
@@ -590,89 +596,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------------------------------ | -------- |
 | -25.0% |    -2 | 100.0% |   8 → 6 | `ZSTD_deriveBlockSplitsHelper` | `./zstd` |
 
-##### `percpu_counter_add_batch` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller         | Location            |
-| ------: | ----: | ------------: | ------: | -------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `zap_huge_pmd` | `[kernel.kallsyms]` |
-
-##### `zap_huge_pmd` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller             | Location            |
-| ------: | ----: | ------------: | ------: | ------------------ | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_page_range` | `[kernel.kallsyms]` |
-
-##### `unmap_page_range` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller             | Location            |
-| ------: | ----: | ------------: | ------: | ------------------ | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_single_vma` | `[kernel.kallsyms]` |
-
-##### `unmap_single_vma` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller       | Location            |
-| ------: | ----: | ------------: | ------: | ------------ | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_vmas` | `[kernel.kallsyms]` |
-
-##### `unmap_vmas` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Caller         | Location            |
-| ------: | ----: | ------------: | ------: | -------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_region` | `[kernel.kallsyms]` |
-
-##### `invoke_syscall.constprop.0` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller       | Location            |
-| -----: | ----: | -----: | ------: | ------------ | ------------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `do_el0_svc` | `[kernel.kallsyms]` |
-
-##### `do_el0_svc` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller    | Location            |
-| -----: | ----: | -----: | ------: | --------- | ------------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `el0_svc` | `[kernel.kallsyms]` |
-
-##### `el0_svc` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller                 | Location            |
-| -----: | ----: | -----: | ------: | ---------------------- | ------------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `el0t_64_sync_handler` | `[kernel.kallsyms]` |
-
-##### `__arch_copy_to_user` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller              | Location            |
-| -----: | ----: | -----: | ------: | ------------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `copy_page_to_iter` | `[kernel.kallsyms]` |
-
-##### `copy_page_to_iter` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller         | Location            |
-| -----: | ----: | -----: | ------: | -------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `filemap_read` | `[kernel.kallsyms]` |
-
-##### `filemap_read` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller                   | Location            |
-| -----: | ----: | -----: | ------: | ------------------------ | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `generic_file_read_iter` | `[kernel.kallsyms]` |
-
-##### `generic_file_read_iter` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Caller                | Location            |
-| -----: | ----: | -----: | ------: | --------------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `ext4_file_read_iter` | `[kernel.kallsyms]` |
-
 ##### `AIO_ReadPool_executeReadJob` (`./zstd`)
 
 | Change | Delta |      % | Samples | Caller        | Location |
 | -----: | ----: | -----: | ------: | ------------- | -------- |
 | -50.0% |    -1 | 100.0% |   2 → 1 | `POOL_thread` | `./zstd` |
-
-##### `ZSTD_XXH64_update` (`./zstd`)
-
-|  Change | Delta |             % | Samples | Caller                  | Location |
-| ------: | ----: | ------------: | ------: | ----------------------- | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTDMT_compressionJob` | `./zstd` |
 
 ##### `HUF_buildCTable_wksp` (`./zstd`)
 
@@ -680,23 +608,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | --------------------- | -------- |
 | -50.0% |    -1 | 100.0% |   2 → 1 | `HUF_optimalTableLog` | `./zstd` |
 
-##### `HUF_optimalTableLog` (`./zstd`)
+##### `HUF_compress4X_repeat` (`./zstd`)
 
-|  Change | Delta |            % | Samples | Caller                  | Location |
-| ------: | ----: | -----------: | ------: | ----------------------- | -------- |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `HUF_compress_internal` | `./zstd` |
-
-##### `ZSTD_buildBlockEntropyStats` (`./zstd`)
-
-| Change | Delta |      % | Samples | Caller                                               | Location |
-| -----: | ----: | -----: | ------: | ---------------------------------------------------- | -------- |
-| -20.0% |    -1 | 100.0% |   5 → 4 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
-
-##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
-
-| Change | Delta |      % | Samples | Caller                           | Location |
-| -----: | ----: | -----: | ------: | -------------------------------- | -------- |
-| -25.0% |    -1 | 100.0% |   4 → 3 | `ZSTD_compressContinue_internal` | `./zstd` |
+|  Change | Delta |             % | Samples | Caller                  | Location |
+| ------: | ----: | ------------: | ------: | ----------------------- | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_compressLiterals` | `./zstd` |
 
 ##### `HUF_compress_internal` (`./zstd`)
 
@@ -704,11 +620,23 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ----------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_compress4X_repeat` | `./zstd` |
 
-##### `HUF_compress4X_repeat` (`./zstd`)
+##### `HUF_optimalTableLog` (`./zstd`)
+
+|  Change | Delta |            % | Samples | Caller                  | Location |
+| ------: | ----: | -----------: | ------: | ----------------------- | -------- |
+| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `HUF_compress_internal` | `./zstd` |
+
+##### `ZSTD_XXH64_update` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller                  | Location |
 | ------: | ----: | ------------: | ------: | ----------------------- | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_compressLiterals` | `./zstd` |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTDMT_compressionJob` | `./zstd` |
+
+##### `ZSTD_buildBlockEntropyStats` (`./zstd`)
+
+| Change | Delta |      % | Samples | Caller                                               | Location |
+| -----: | ----: | -----: | ------: | ---------------------------------------------------- | -------- |
+| -20.0% |    -1 | 100.0% |   5 → 4 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 
 ##### `ZSTD_compressLiterals` (`./zstd`)
 
@@ -716,17 +644,29 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | --------------------------------------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
 
-##### `ZSTD_seqToCodes` (`./zstd`)
+##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
 
-|  Change | Delta |             % | Samples | Caller                          | Location |
-| ------: | ----: | ------------: | ------: | ------------------------------- | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_buildSequencesStatistics` | `./zstd` |
+| Change | Delta |      % | Samples | Caller                           | Location |
+| -----: | ----: | -----: | ------: | -------------------------------- | -------- |
+| -25.0% |    -1 | 100.0% |   4 → 3 | `ZSTD_compressContinue_internal` | `./zstd` |
 
 ##### `ZSTD_deriveSeqStoreChunk` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller                         | Location |
 | ------: | ----: | ------------: | ------: | ------------------------------ | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_deriveBlockSplitsHelper` | `./zstd` |
+
+##### `ZSTD_seqToCodes` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Caller                          | Location |
+| ------: | ----: | ------------: | ------: | ------------------------------- | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ZSTD_buildSequencesStatistics` | `./zstd` |
+
+##### `_IO_fread` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change | Delta |      % | Samples | Caller                        | Location |
+| -----: | ----: | -----: | ------: | ----------------------------- | -------- |
+| -50.0% |    -1 | 100.0% |   2 → 1 | `AIO_ReadPool_executeReadJob` | `./zstd` |
 
 #### Callees
 
@@ -746,8 +686,8 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------------: | ------------------------------- | -------- |
 |  -1.1% |   -18 | 84.5% → 80.2% | 1,629 → 1,611 | `ZSTD_btGetAllMatches_noDict_3` | `./zstd` |
 | -28.0% |    -7 |   1.3% → 0.9% |       25 → 18 | `ZSTD_litLengthPrice.isra.0`    | `./zstd` |
-| +50.0% |    +1 |          0.1% |         2 → 3 | `ZSTD_updateStats`              | `./zstd` |
 |    new |    +1 |  0.0% → <0.1% |         0 → 1 | `ZSTD_setBasePrices`            | `./zstd` |
+| +50.0% |    +1 |          0.1% |         2 → 3 | `ZSTD_updateStats`              | `./zstd` |
 
 ##### `ZSTDMT_compressionJob` (`./zstd`)
 
@@ -755,8 +695,8 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------------: | -------------------------------------- | -------- |
 |  +16.9% |   +51 | 15.5% → 17.4% |     301 → 352 | `ZSTD_compressEnd_public`              | `./zstd` |
 |   +1.8% |   +29 | 84.4% → 82.5% | 1,639 → 1,668 | `ZSTD_compressContinue_internal`       | `./zstd` |
-| +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_compressBegin_advanced_internal` | `./zstd` |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update`                    | `./zstd` |
+| +100.0% |    +1 |          0.1% |         1 → 2 | `ZSTD_compressBegin_advanced_internal` | `./zstd` |
 
 ##### `ZSTD_compressContinue_internal` (`./zstd`)
 
@@ -786,6 +726,12 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------------------------- | -------- |
 | +16.7% |    +3 | 100.0% | 18 → 21 | `ZSTD_compressBlock_opt2` | `./zstd` |
 
+##### `ZSTD_entropyCompressSeqStore` (`./zstd`)
+
+| Change | Delta |             % | Samples | Callee                                  | Location |
+| -----: | ----: | ------------: | ------: | --------------------------------------- | -------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./zstd` |
+
 ##### `ZSTD_entropyCompressSeqStore_internal` (`./zstd`)
 
 | Change | Delta |            % | Samples | Callee                          | Location |
@@ -793,18 +739,23 @@ Callees with the largest change in contribution to each function's total samples
 |    new |    +2 | 0.0% → 66.7% |   0 → 2 | `ZSTD_buildSequencesStatistics` | `./zstd` |
 |    new |    +1 | 0.0% → 33.3% |   0 → 1 | `ZSTD_encodeSequences`          | `./zstd` |
 
-##### `ZSTD_entropyCompressSeqStore` (`./zstd`)
+##### `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`)
 
-| Change | Delta |             % | Samples | Callee                                  | Location |
-| -----: | ----: | ------------: | ------: | --------------------------------------- | -------- |
-|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./zstd` |
+| Change | Delta |            % | Samples | Callee                     | Location |
+| -----: | ----: | -----------: | ------: | -------------------------- | -------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `HIST_count_parallel_wksp` | `./zstd` |
 
-##### `handle_mm_fault` (`[kernel.kallsyms]`)
+##### `ZSTD_splitBlock` (`./zstd`)
 
-| Change | Delta |            % | Samples | Callee               | Location            |
-| -----: | ----: | -----------: | ------: | -------------------- | ------------------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `__handle_mm_fault`  | `[kernel.kallsyms]` |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `count_memcg_events` | `[kernel.kallsyms]` |
+| Change | Delta |             % | Samples | Callee                     | Location |
+| -----: | ----: | ------------: | ------: | -------------------------- | -------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_recordFingerprint_1` | `./zstd` |
+
+##### `do_mem_abort` (`[kernel.kallsyms]`)
+
+| Change | Delta |             % | Samples | Callee                 | Location            |
+| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_translation_fault` | `[kernel.kallsyms]` |
 
 ##### `do_page_fault` (`[kernel.kallsyms]`)
 
@@ -818,35 +769,18 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | --------------- | ------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_page_fault` | `[kernel.kallsyms]` |
 
-##### `do_mem_abort` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Callee                 | Location            |
-| -----: | ----: | ------------: | ------: | ---------------------- | ------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_translation_fault` | `[kernel.kallsyms]` |
-
 ##### `el0_da` (`[kernel.kallsyms]`)
 
 | Change | Delta |             % | Samples | Callee         | Location            |
 | -----: | ----: | ------------: | ------: | -------------- | ------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `do_mem_abort` | `[kernel.kallsyms]` |
 
-##### `ZSTD_splitBlock` (`./zstd`)
+##### `handle_mm_fault` (`[kernel.kallsyms]`)
 
-| Change | Delta |             % | Samples | Callee                     | Location |
-| -----: | ----: | ------------: | ------: | -------------------------- | -------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ZSTD_recordFingerprint_1` | `./zstd` |
-
-##### `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`)
-
-| Change | Delta |            % | Samples | Callee                     | Location |
-| -----: | ----: | -----------: | ------: | -------------------------- | -------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `HIST_count_parallel_wksp` | `./zstd` |
-
-##### `FIO_compressFilename_srcFile` (`./zstd`)
-
-| Change | Delta |            % | Samples | Callee            | Location |
-| -----: | ----: | -----------: | ------: | ----------------- | -------- |
-|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `ZSTD_toFlushNow` | `./zstd` |
+| Change | Delta |            % | Samples | Callee               | Location            |
+| -----: | ----: | -----------: | ------: | -------------------- | ------------------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `__handle_mm_fault`  | `[kernel.kallsyms]` |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `count_memcg_events` | `[kernel.kallsyms]` |
 
 ##### `FIO_compressFilename` (`./zstd`)
 
@@ -854,29 +788,23 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | ------------------------------ | -------- |
 | +50.0% |    +1 | 66.7% → 75.0% |   2 → 3 | `FIO_compressFilename_srcFile` | `./zstd` |
 
-##### `main` (`./zstd`)
+##### `FIO_compressFilename_srcFile` (`./zstd`)
 
-| Change | Delta |      % | Samples | Callee                 | Location |
-| -----: | ----: | -----: | ------: | ---------------------- | -------- |
-| +33.3% |    +1 | 100.0% |   3 → 4 | `FIO_compressFilename` | `./zstd` |
+| Change | Delta |            % | Samples | Callee            | Location |
+| -----: | ----: | -----------: | ------: | ----------------- | -------- |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `ZSTD_toFlushNow` | `./zstd` |
 
-##### `_start` (`./zstd`)
+##### `HIST_count_wksp` (`./zstd`)
 
-| Change | Delta |      % | Samples | Callee              | Location                               |
-| -----: | ----: | -----: | ------: | ------------------- | -------------------------------------- |
-| +33.3% |    +1 | 100.0% |   3 → 4 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| Change | Delta |             % | Samples | Callee              | Location |
+| -----: | ----: | ------------: | ------: | ------------------- | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `HIST_count_simple` | `./zstd` |
 
-##### `ZSTD_reset_matchState` (`./zstd`)
+##### `ZSTD_compressBegin_advanced_internal` (`./zstd`)
 
-| Change | Delta |            % | Samples | Callee         | Location            |
-| -----: | ----: | -----------: | ------: | -------------- | ------------------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `el0t_64_sync` | `[kernel.kallsyms]` |
-
-##### `ZSTD_resetCCtx_internal` (`./zstd`)
-
-|  Change | Delta |      % | Samples | Callee                  | Location |
-| ------: | ----: | -----: | ------: | ----------------------- | -------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | `ZSTD_reset_matchState` | `./zstd` |
+|  Change | Delta |      % | Samples | Callee                        | Location |
+| ------: | ----: | -----: | ------: | ----------------------------- | -------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | `ZSTD_compressBegin_internal` | `./zstd` |
 
 ##### `ZSTD_compressBegin_internal` (`./zstd`)
 
@@ -891,19 +819,19 @@ Callees with the largest change in contribution to each function's total samples
 |  +60.0% |    +3 | 0.3% → 0.5% |   5 → 8 | `ZSTD_insertBt1` | `./zstd`            |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `el0t_64_irq`    | `[kernel.kallsyms]` |
 
-##### `ZSTD_deriveBlockSplitsHelper` (`./zstd`)
-
-|  Change | Delta |              % | Samples | Callee                                               | Location |
-| ------: | ----: | -------------: | ------: | ---------------------------------------------------- | -------- |
-|  -25.0% |    -2 | 88.9% → 100.0% |   8 → 6 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
-| removed |    -1 |   11.1% → 0.0% |   1 → 0 | `ZSTD_deriveSeqStoreChunk`                           | `./zstd` |
-
 ##### `ZSTD_buildSequencesStatistics` (`./zstd`)
 
 |  Change | Delta |              % | Samples | Callee                     | Location |
 | ------: | ----: | -------------: | ------: | -------------------------- | -------- |
 |  -40.0% |    -2 | 83.3% → 100.0% |   5 → 3 | `HIST_count_parallel_wksp` | `./zstd` |
 | removed |    -1 |   16.7% → 0.0% |   1 → 0 | `ZSTD_seqToCodes`          | `./zstd` |
+
+##### `ZSTD_deriveBlockSplitsHelper` (`./zstd`)
+
+|  Change | Delta |              % | Samples | Callee                                               | Location |
+| ------: | ----: | -------------: | ------: | ---------------------------------------------------- | -------- |
+|  -25.0% |    -2 | 88.9% → 100.0% |   8 → 6 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
+| removed |    -1 |   11.1% → 0.0% |   1 → 0 | `ZSTD_deriveSeqStoreChunk`                           | `./zstd` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal.constprop.0` (`./zstd`)
 
@@ -926,77 +854,23 @@ Callees with the largest change in contribution to each function's total samples
 |     new |    +2 |  0.0% → 33.3% |   0 → 2 | `ZSTD_estimateBlockSize_symbolType.isra.0`      | `./zstd` |
 |  -20.0% |    -1 | 62.5% → 66.7% |   5 → 4 | `ZSTD_buildBlockEntropyStats`                   | `./zstd` |
 
-##### `percpu_counter_add_batch` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Callee                        | Location            |
-| ------: | ----: | ------------: | ------: | ----------------------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `_raw_spin_unlock_irqrestore` | `[kernel.kallsyms]` |
-
-##### `zap_huge_pmd` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Callee                     | Location            |
-| ------: | ----: | ------------: | ------: | -------------------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `percpu_counter_add_batch` | `[kernel.kallsyms]` |
-
-##### `unmap_page_range` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Callee         | Location            |
-| ------: | ----: | ------------: | ------: | -------------- | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `zap_huge_pmd` | `[kernel.kallsyms]` |
-
-##### `unmap_single_vma` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Callee             | Location            |
-| ------: | ----: | ------------: | ------: | ------------------ | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_page_range` | `[kernel.kallsyms]` |
-
-##### `unmap_vmas` (`[kernel.kallsyms]`)
-
-|  Change | Delta |             % | Samples | Callee             | Location            |
-| ------: | ----: | ------------: | ------: | ------------------ | ------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `unmap_single_vma` | `[kernel.kallsyms]` |
-
-##### `invoke_syscall.constprop.0` (`[kernel.kallsyms]`)
-
-| Change | Delta |             % | Samples | Callee             | Location            |
-| -----: | ----: | ------------: | ------: | ------------------ | ------------------- |
-| -50.0% |    -1 | 66.7% → 50.0% |   2 → 1 | `__arm64_sys_read` | `[kernel.kallsyms]` |
-
-##### `do_el0_svc` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Callee                       | Location            |
-| -----: | ----: | -----: | ------: | ---------------------------- | ------------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `invoke_syscall.constprop.0` | `[kernel.kallsyms]` |
-
-##### `el0_svc` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Callee       | Location            |
-| -----: | ----: | -----: | ------: | ------------ | ------------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `do_el0_svc` | `[kernel.kallsyms]` |
-
-##### `copy_page_to_iter` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Callee                | Location            |
-| -----: | ----: | -----: | ------: | --------------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `__arch_copy_to_user` | `[kernel.kallsyms]` |
-
-##### `filemap_read` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Callee              | Location            |
-| -----: | ----: | -----: | ------: | ------------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `copy_page_to_iter` | `[kernel.kallsyms]` |
-
-##### `generic_file_read_iter` (`[kernel.kallsyms]`)
-
-| Change | Delta |      % | Samples | Callee         | Location            |
-| -----: | ----: | -----: | ------: | -------------- | ------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `filemap_read` | `[kernel.kallsyms]` |
-
 ##### `AIO_ReadPool_executeReadJob` (`./zstd`)
 
 | Change | Delta |      % | Samples | Callee      | Location                               |
 | -----: | ----: | -----: | ------: | ----------- | -------------------------------------- |
 | -50.0% |    -1 | 100.0% |   2 → 1 | `_IO_fread` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `HUF_compress4X_repeat` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Callee                  | Location |
+| ------: | ----: | ------------: | ------: | ----------------------- | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_compress_internal` | `./zstd` |
+
+##### `HUF_compress_internal` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Callee                | Location |
+| ------: | ----: | ------------: | ------: | --------------------- | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_optimalTableLog` | `./zstd` |
 
 ##### `HUF_optimalTableLog` (`./zstd`)
 
@@ -1009,27 +883,8 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Callee                          | Location |
 | -----: | ----: | ------------: | ------: | ------------------------------- | -------- |
 | -75.0% |    -3 | 80.0% → 25.0% |   4 → 1 | `ZSTD_buildSequencesStatistics` | `./zstd` |
-|    new |    +1 |  0.0% → 25.0% |   0 → 1 | `HUF_writeCTable_wksp`          | `./zstd` |
 |    new |    +1 |  0.0% → 25.0% |   0 → 1 | `HIST_count_wksp`               | `./zstd` |
-
-##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
-
-|  Change | Delta |             % | Samples | Callee                                              | Location |
-| ------: | ----: | ------------: | ------: | --------------------------------------------------- | -------- |
-| removed |    -3 |  75.0% → 0.0% |   3 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
-|     new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_entropyCompressSeqStore`                      | `./zstd` |
-
-##### `HUF_compress_internal` (`./zstd`)
-
-|  Change | Delta |             % | Samples | Callee                | Location |
-| ------: | ----: | ------------: | ------: | --------------------- | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_optimalTableLog` | `./zstd` |
-
-##### `HUF_compress4X_repeat` (`./zstd`)
-
-|  Change | Delta |             % | Samples | Callee                  | Location |
-| ------: | ----: | ------------: | ------: | ----------------------- | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_compress_internal` | `./zstd` |
+|    new |    +1 |  0.0% → 25.0% |   0 → 1 | `HUF_writeCTable_wksp`          | `./zstd` |
 
 ##### `ZSTD_compressLiterals` (`./zstd`)
 
@@ -1037,34 +892,47 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ----------------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HUF_compress4X_repeat` | `./zstd` |
 
+##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Callee                                              | Location |
+| ------: | ----: | ------------: | ------: | --------------------------------------------------- | -------- |
+|     new |    +3 | 0.0% → 100.0% |   0 → 3 | `ZSTD_entropyCompressSeqStore`                      | `./zstd` |
+| removed |    -3 |  75.0% → 0.0% |   3 → 0 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
+
+##### `_IO_fread` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change | Delta |      % | Samples | Callee         | Location            |
+| -----: | ----: | -----: | ------: | -------------- | ------------------- |
+| -50.0% |    -1 | 100.0% |   2 → 1 | `el0t_64_sync` | `[kernel.kallsyms]` |
+
 ## Hottest call stacks
 
 ### Regressions
 
 Call stacks with the largest increase in samples collected in their leaf frame.
 
-|  Change | Delta |             % |   Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------: | ----: | ------------: | --------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|  +40.8% |   +91 | 11.5% → 15.5% | 223 → 314 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  +15.1% |   +38 | 12.9% → 14.3% | 252 → 290 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  +26.8% |   +11 |   2.1% → 2.6% |   41 → 52 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  +37.5% |    +3 |   0.4% → 0.5% |    8 → 11 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  +28.6% |    +2 |          0.4% |     7 → 9 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| +200.0% |    +2 |          0.1% |     1 → 3 | `ZSTD_updateStats` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  +66.7% |    +2 |          0.2% |     3 → 5 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_recordFingerprint_1` (`./zstd`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow` (`./zstd`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `_raw_spin_unlock_irqrestore` (`[kernel.kallsyms]`) ← `folio_batch_move_lru` ← `__folio_batch_add_and_move` ← `folio_add_lru` ← `folio_add_lru_vma` ← `__handle_mm_fault` ← `handle_mm_fault` ← `do_page_fault` ← `do_translation_fault` ← `do_mem_abort` ← `el0_da` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `ZSTDMT_compressStream_generic` (`./zstd`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`)                                                                                                                                                                                   |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `free_pcppages_bulk` (`[kernel.kallsyms]`) ← `free_frozen_page_commit.isra.0` ← `free_unref_folios` ← `folios_put_refs` ← `free_pages_and_swap_cache` ← `tlb_batch_pages_flush` ← `tlb_finish_mmu` ← `unmap_region` ← `vms_complete_munmap_vmas` ← `do_vmi_align_munmap` ← `do_vmi_munmap` ← `__vm_munmap` ← `__arm64_sys_munmap` ← `invoke_syscall.constprop.0` ← `do_el0_svc` ← `el0_svc` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `__munmap` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `cfree` ← `ZSTD_freeCCtx` (`./zstd`) ← `ZSTDMT_freeCCtxPool.part.0` ← `ZSTDMT_freeCCtx` ← `ZSTD_freeCCtx` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`) |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `count_memcg_events` (`[kernel.kallsyms]`) ← `handle_mm_fault` ← `do_page_fault` ← `do_translation_fault` ← `do_mem_abort` ← `el0_da` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `ZSTD_reset_matchState` (`./zstd`) ← `ZSTD_resetCCtx_internal` ← `ZSTD_compressBegin_internal` ← `ZSTD_compressBegin_advanced_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                            |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_writeCTable_wksp` (`./zstd`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_estimateBlockSize_symbolType.isra.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_setBasePrices` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|  Change | Delta |             % |   Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------: | ----: | ------------: | --------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  +40.8% |   +91 | 11.5% → 15.5% | 223 → 314 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  +15.1% |   +38 | 12.9% → 14.3% | 252 → 290 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                       |
+|  +26.8% |   +11 |   2.1% → 2.6% |   41 → 52 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                         |
+|  +37.5% |    +3 |   0.4% → 0.5% |    8 → 11 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                   |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                        |
+|  +28.6% |    +2 |          0.4% |     7 → 9 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                     |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                 |
+|  +66.7% |    +2 |          0.2% |     3 → 5 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                    |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `ZSTD_recordFingerprint_1` (`./zstd`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                       |
+| +200.0% |    +2 |          0.1% |     1 → 3 | `ZSTD_updateStats` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_estimateBlockSize_symbolType.isra.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                      |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HIST_count_simple` (`./zstd`) ← `HIST_count_wksp` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                      |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                               |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `HUF_writeCTable_wksp` (`./zstd`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                      |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_encodeSequences` (`./zstd`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                              |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_estimateBlockSize_symbolType.isra.0` (`./zstd`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                   |
+|  +50.0% |    +1 |          0.1% |     2 → 3 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_setBasePrices` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                              |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `ZSTD_toFlushNow` (`./zstd`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`)                                                                                                                                                                                                                                                                                                                                                         |
+|     new |    +1 |  0.0% → <0.1% |     0 → 1 | `_raw_spin_unlock_irqrestore` (`[kernel.kallsyms]`) ← `folio_batch_move_lru` ← `__folio_batch_add_and_move` ← `folio_add_lru` ← `folio_add_lru_vma` ← `__handle_mm_fault` ← `handle_mm_fault` ← `do_page_fault` ← `do_translation_fault` ← `do_mem_abort` ← `el0_da` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `ZSTDMT_compressStream_generic` (`./zstd`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`) |
 
 ### Improvements
 
@@ -1074,20 +942,20 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 | ------: | ----: | ------------: | ------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |   -4.5% |   -61 | 69.6% → 63.9% | 1,356 → 1,295 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  -30.0% |    -6 |   1.0% → 0.7% |       20 → 14 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|  -28.6% |    -2 |   0.4% → 0.2% |         7 → 5 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  -66.7% |    -2 |  0.2% → <0.1% |         3 → 1 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                           |
 | removed |    -2 |   0.1% → 0.0% |         2 → 0 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_entropyCompressSeqStore_internal.constprop.0` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | removed |    -2 |   0.1% → 0.0% |         2 → 0 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_estimateBlockSize_symbolType.constprop.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `ZSTDMT_compressStream_generic` (`./zstd`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`)                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `_raw_spin_unlock_irqrestore` (`[kernel.kallsyms]`) ← `percpu_counter_add_batch` ← `zap_huge_pmd` ← `unmap_page_range` ← `unmap_single_vma` ← `unmap_vmas` ← `unmap_region` ← `vms_complete_munmap_vmas` ← `do_vmi_align_munmap` ← `do_vmi_munmap` ← `__vm_munmap` ← `__arm64_sys_munmap` ← `invoke_syscall.constprop.0` ← `do_el0_svc` ← `el0_svc` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `__munmap` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `cfree` ← `ZSTD_freeCCtx` (`./zstd`) ← `ZSTDMT_freeCCtxPool.part.0` ← `ZSTDMT_freeCCtx` ← `ZSTD_freeCCtx` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`) |
-|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `__arch_copy_to_user` (`[kernel.kallsyms]`) ← `copy_page_to_iter` ← `filemap_read` ← `generic_file_read_iter` ← `ext4_file_read_iter` ← `do_iter_readv_writev` ← `vfs_iter_read` ← `backing_file_read_iter` ← `ovl_read_iter` ← `vfs_read` ← `ksys_read` ← `__arm64_sys_read` ← `invoke_syscall.constprop.0` ← `do_el0_svc` ← `el0_svc` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `_IO_fread` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `AIO_ReadPool_executeReadJob` (`./zstd`) ← `POOL_thread`                                                                                                                                                                                    |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update` (`./zstd`) ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_updateStats` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `sched_balance_domains` (`[kernel.kallsyms]`) ← `sched_balance_softirq` ← `handle_softirqs` ← `__do_softirq` ← `____do_softirq` ← `call_on_irq_stack` ← `do_softirq_own_stack` ← `__irq_exit_rcu` ← `irq_exit_rcu` ← `el0_interrupt` ← `__el0_irq_handler_common` ← `el0t_64_irq_handler` ← `el0t_64_irq` ← `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                 |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                      |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressSeqStore_singleBlock` (`./zstd`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  -28.6% |    -2 |   0.4% → 0.2% |         7 → 5 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `HUF_compress_internal` ← `HUF_compress4X_repeat` ← `ZSTD_compressLiterals` ← `ZSTD_entropyCompressSeqStore_internal.constprop.0` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                       |
-| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                      |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `ZSTDMT_compressStream_generic` (`./zstd`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`)                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_XXH64_update` (`./zstd`) ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_compressSeqStore_singleBlock` (`./zstd`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_deriveSeqStoreChunk` (`./zstd`) ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|  -25.0% |    -1 |   0.2% → 0.1% |         4 → 3 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  -25.0% |    -1 |   0.2% → 0.1% |         4 → 3 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_seqToCodes` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `ZSTD_updateStats` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|  -50.0% |    -1 |  0.1% → <0.1% |         2 → 1 | `__arch_copy_to_user` (`[kernel.kallsyms]`) ← `copy_page_to_iter` ← `filemap_read` ← `generic_file_read_iter` ← `ext4_file_read_iter` ← `do_iter_readv_writev` ← `vfs_iter_read` ← `backing_file_read_iter` ← `ovl_read_iter` ← `vfs_read` ← `ksys_read` ← `__arm64_sys_read` ← `invoke_syscall.constprop.0` ← `do_el0_svc` ← `el0_svc` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `_IO_fread` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `AIO_ReadPool_executeReadJob` (`./zstd`) ← `POOL_thread`                                                                                                                                                                                    |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `_raw_spin_unlock_irqrestore` (`[kernel.kallsyms]`) ← `percpu_counter_add_batch` ← `zap_huge_pmd` ← `unmap_page_range` ← `unmap_single_vma` ← `unmap_vmas` ← `unmap_region` ← `vms_complete_munmap_vmas` ← `do_vmi_align_munmap` ← `do_vmi_munmap` ← `__vm_munmap` ← `__arm64_sys_munmap` ← `invoke_syscall.constprop.0` ← `do_el0_svc` ← `el0_svc` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `__munmap` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `cfree` ← `ZSTD_freeCCtx` (`./zstd`) ← `ZSTDMT_freeCCtxPool.part.0` ← `ZSTDMT_freeCCtx` ← `ZSTD_freeCCtx` ← `FIO_compressFilename` ← `main` ← `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_start` (`./zstd`) |
+| removed |    -1 |   0.1% → 0.0% |         1 → 0 | `sched_balance_domains` (`[kernel.kallsyms]`) ← `sched_balance_softirq` ← `handle_softirqs` ← `__do_softirq` ← `____do_softirq` ← `call_on_irq_stack` ← `do_softirq_own_stack` ← `__irq_exit_rcu` ← `irq_exit_rcu` ← `el0_interrupt` ← `__el0_irq_handler_common` ← `el0t_64_irq_handler` ← `el0t_64_irq` ← `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` ← `POOL_thread`                                                                                                                                                                 |

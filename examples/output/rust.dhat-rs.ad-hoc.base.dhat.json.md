@@ -88,26 +88,26 @@ Functions with the most units recorded within the function and its callees. Ever
 
 |      % |   Units | Events | Function                                                                                            | Location                                  |
 | -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str_contents`                                                      | `serde_json-1.0.140/src/ser.rs`           |
-| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str`                                                               | `serde_json-1.0.140/src/ser.rs`           |
 | 100.0% | 464,389 | 52,225 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str`             | `serde_json-1.0.140/src/ser.rs`           |
-| 100.0% | 464,389 | 52,225 | `serde_core::ser::SerializeMap::serialize_entry`                                                    | `src/ser/mod.rs`                          |
-| 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`                        |
-| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses`                                                                         | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}`                                                                      | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                       | `src/sync/once_lock.rs`                   |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                        | `src/sync/once_lock.rs`                   |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}`                                               | `src/sync/once.rs`                        |
 | 100.0% | 464,389 | 52,225 | `<std::sys::sync::once::queue::Once>::call`                                                         | `<unknown>`                               |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force`                                                            | `src/sync/once.rs`                        |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize`                                                     | `src/sync/once_lock.rs`                   |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                | `src/sync/once_lock.rs`                   |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                    | `src/sync/once_lock.rs`                   |
 | 100.0% | 464,389 | 52,225 | `json_dhat::main`                                                                                   | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}`                                                                      | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses`                                                                         | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 464,389 | 52,225 | `serde_core::ser::SerializeMap::serialize_entry`                                                    | `src/ser/mod.rs`                          |
+| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str`                                                               | `serde_json-1.0.140/src/ser.rs`           |
+| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str_contents`                                                      | `serde_json-1.0.140/src/ser.rs`           |
+| 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`                        |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force`                                                            | `src/sync/once.rs`                        |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}`                                               | `src/sync/once.rs`                        |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                    | `src/sync/once_lock.rs`                   |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                       | `src/sync/once_lock.rs`                   |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                | `src/sync/once_lock.rs`                   |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize`                                                     | `src/sync/once_lock.rs`                   |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                        | `src/sync/once_lock.rs`                   |
 |  99.5% | 461,933 | 50,997 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment`                  | `profiler-md-rust-profile/src/profile.rs` |
 |  94.3% | 438,151 | 49,837 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_value`                | `serde_json-1.0.140/src/ser.rs`           |
 |  41.1% | 190,908 | 31,818 | `json_dhat::write_unicode_escape`                                                                   | `profiler-md-rust-profile/src/profile.rs` |
-|  36.0% | 167,097 | 13,334 | `<serde_json::ser::MapKeySerializer<W,F> as serde_core::ser::Serializer>::serialize_str`            | `serde_json-1.0.140/src/ser.rs`           |
+|  36.0% | 167,097 | 13,334 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_key`                  | `serde_json-1.0.140/src/ser.rs`           |
 
 #### Categories
 
@@ -117,35 +117,23 @@ Categories accounting for at least 1.0% of self units.
 
 |      % |   Units | Events | Function                                                                                            | Location                                  |
 | -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main`                                                                                   | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}`                                                                      | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses`                                                                         | `profiler-md-rust-profile/src/profile.rs` |
 | 100.0% | 464,389 | 52,225 | `serde_core::ser::SerializeMap::serialize_entry`                                                    | `src/ser/mod.rs`                          |
 | 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`                        |
-| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses`                                                                         | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}`                                                                      | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main`                                                                                   | `profiler-md-rust-profile/src/profile.rs` |
 |  99.5% | 461,933 | 50,997 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment`                  | `profiler-md-rust-profile/src/profile.rs` |
 |  41.1% | 190,908 | 31,818 | `json_dhat::write_unicode_escape`                                                                   | `profiler-md-rust-profile/src/profile.rs` |
 |  36.0% | 167,097 | 13,334 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::string::String>::serialize`    | `src/ser/impls.rs`                        |
-|   3.8% |  17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize`                       | `src/ser/impls.rs`                        |
-|   3.8% |  17,786 |  1,975 | `serde_core::ser::Serializer::collect_seq::{{closure}}`                                             | `src/ser/mod.rs`                          |
 |   3.8% |  17,786 |  1,975 | `serde_core::ser::Serializer::collect_seq`                                                          | `src/ser/mod.rs`                          |
+|   3.8% |  17,786 |  1,975 | `serde_core::ser::Serializer::collect_seq::{{closure}}`                                             | `src/ser/mod.rs`                          |
+|   3.8% |  17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize`                       | `src/ser/impls.rs`                        |
 |   3.8% |  17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize`       | `src/ser/impls.rs`                        |
 |   0.5% |   2,456 |  1,228 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_char_escape`                      | `profiler-md-rust-profile/src/profile.rs` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total units. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `serde_json::ser::format_escaped_str_contents` (`serde_json-1.0.140/src/ser.rs`)
-
-|      % |   Units | Events | Caller                                | Location                        |
-| -----: | ------: | -----: | ------------------------------------- | ------------------------------- |
-| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str` | `serde_json-1.0.140/src/ser.rs` |
-
-##### `serde_json::ser::format_escaped_str` (`serde_json-1.0.140/src/ser.rs`)
-
-|      % |   Units | Events | Caller                                                                                  | Location                        |
-| -----: | ------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
-| 100.0% | 464,389 | 52,225 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str` (`serde_json-1.0.140/src/ser.rs`)
 
@@ -154,11 +142,41 @@ Callers with the largest contribution to each function's total units. Inlining c
 | 64.0% | 297,292 | 38,891 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_value`     | `serde_json-1.0.140/src/ser.rs` |
 | 36.0% | 167,097 | 13,334 | `<serde_json::ser::MapKeySerializer<W,F> as serde_core::ser::Serializer>::serialize_str` | `serde_json-1.0.140/src/ser.rs` |
 
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |   Units | Events | Caller                                   | Location           |
+| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+
+##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |   Units | Events | Caller                                                        | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
+
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |   Units | Events | Caller                         | Location                                  |
+| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
+
 ##### `serde_core::ser::SerializeMap::serialize_entry` (`src/ser/mod.rs`)
 
 |      % |   Units | Events | Caller                                                                                              | Location           |
 | -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
 | 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
+
+##### `serde_json::ser::format_escaped_str` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |   Units | Events | Caller                                                                                  | Location                        |
+| -----: | ------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
+| 100.0% | 464,389 | 52,225 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str` | `serde_json-1.0.140/src/ser.rs` |
+
+##### `serde_json::ser::format_escaped_str_contents` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |   Units | Events | Caller                                | Location                        |
+| -----: | ------: | -----: | ------------------------------------- | ------------------------------- |
+| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` (`src/value/ser.rs`)
 
@@ -168,29 +186,11 @@ Callers with the largest contribution to each function's total units. Inlining c
 |  78.3% | 363,569 | 38,235 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_value` | `serde_json-1.0.140/src/ser.rs`           |
 |   3.8% |  17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize`        | `src/ser/impls.rs`                        |
 
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
-|      % |   Units | Events | Caller                         | Location                                  |
-| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
-
-|      % |   Units | Events | Caller                                                        | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Caller                                                       | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Caller                                                | Location           |
-| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+|      % |   Units | Events | Caller                                          | Location                |
+| -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
 ##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
@@ -198,23 +198,17 @@ Callers with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ------------------------------------------- | ----------- |
 | 100.0% | 464,389 | 52,225 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Caller                                   | Location           |
-| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |   Units | Events | Caller            | Location                                  |
+| -----: | ------: | -----: | ----------------- | ----------------------------------------- |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
 
-##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Caller                                          | Location                |
-| -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Caller                                               | Location                |
-| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |   Units | Events | Caller                                                       | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -222,11 +216,17 @@ Callers with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
 | 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Caller            | Location                                  |
-| -----: | ------: | -----: | ----------------- | ----------------------------------------- |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |   Units | Events | Caller                                               | Location                |
+| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
+
+|      % |   Units | Events | Caller                                                | Location           |
+| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
 
 ##### `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment` (`profiler-md-rust-profile/src/profile.rs`)
 
@@ -246,11 +246,11 @@ Callers with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ---------------------------------------------------------------------------------- | ----------------------------------------- |
 | 100.0% | 190,908 | 31,818 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment` | `profiler-md-rust-profile/src/profile.rs` |
 
-##### `<serde_json::ser::MapKeySerializer<W,F> as serde_core::ser::Serializer>::serialize_str` (`serde_json-1.0.140/src/ser.rs`)
+##### `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_key` (`serde_json-1.0.140/src/ser.rs`)
 
-|      % |   Units | Events | Caller                                                                                           | Location           |
-| -----: | ------: | -----: | ------------------------------------------------------------------------------------------------ | ------------------ |
-| 100.0% | 167,097 | 13,334 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::string::String>::serialize` | `src/ser/impls.rs` |
+|      % |   Units | Events | Caller                                           | Location         |
+| -----: | ------: | -----: | ------------------------------------------------ | ---------------- |
+| 100.0% | 167,097 | 13,334 | `serde_core::ser::SerializeMap::serialize_entry` | `src/ser/mod.rs` |
 
 ##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::string::String>::serialize` (`src/ser/impls.rs`)
 
@@ -258,11 +258,11 @@ Callers with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ---------------------------------------------------------------------------------- | ------------------------------- |
 | 100.0% | 167,097 | 13,334 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_key` | `serde_json-1.0.140/src/ser.rs` |
 
-##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize` (`src/ser/impls.rs`)
+##### `serde_core::ser::Serializer::collect_seq` (`src/ser/mod.rs`)
 
-|      % |  Units | Events | Caller                                                                                 | Location                        |
-| -----: | -----: | -----: | -------------------------------------------------------------------------------------- | ------------------------------- |
-| 100.0% | 17,786 |  1,975 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeSeq>::serialize_element` | `serde_json-1.0.140/src/ser.rs` |
+|      % |  Units | Events | Caller                                                                                        | Location           |
+| -----: | -----: | -----: | --------------------------------------------------------------------------------------------- | ------------------ |
+| 100.0% | 17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize` | `src/ser/impls.rs` |
 
 ##### `serde_core::ser::Serializer::collect_seq::{{closure}}` (`src/ser/mod.rs`)
 
@@ -270,11 +270,11 @@ Callers with the largest contribution to each function's total units. Inlining c
 | -----: | -----: | -----: | ------------------------------------------------------------------------- | ------------------------- |
 | 100.0% | 17,786 |  1,975 | `core::iter::traits::iterator::Iterator::try_for_each::call::{{closure}}` | `iter/traits/iterator.rs` |
 
-##### `serde_core::ser::Serializer::collect_seq` (`src/ser/mod.rs`)
+##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize` (`src/ser/impls.rs`)
 
-|      % |  Units | Events | Caller                                                                                        | Location           |
-| -----: | -----: | -----: | --------------------------------------------------------------------------------------------- | ------------------ |
-| 100.0% | 17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize` | `src/ser/impls.rs` |
+|      % |  Units | Events | Caller                                                                                 | Location                        |
+| -----: | -----: | -----: | -------------------------------------------------------------------------------------- | ------------------------------- |
+| 100.0% | 17,786 |  1,975 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeSeq>::serialize_element` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize` (`src/ser/impls.rs`)
 
@@ -292,24 +292,35 @@ Callers with the largest contribution to each function's total units. Inlining c
 
 Callees with the largest contribution to each function's total units. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `serde_json::ser::format_escaped_str_contents` (`serde_json-1.0.140/src/ser.rs`)
-
-|     % |   Units | Events | Callee                                                                             | Location                                  |
-| ----: | ------: | -----: | ---------------------------------------------------------------------------------- | ----------------------------------------- |
-| 99.5% | 461,933 | 50,997 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment` | `profiler-md-rust-profile/src/profile.rs` |
-|  0.5% |   2,456 |  1,228 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_char_escape`     | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `serde_json::ser::format_escaped_str` (`serde_json-1.0.140/src/ser.rs`)
-
-|      % |   Units | Events | Callee                                         | Location                        |
-| -----: | ------: | -----: | ---------------------------------------------- | ------------------------------- |
-| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str_contents` | `serde_json-1.0.140/src/ser.rs` |
-
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str` (`serde_json-1.0.140/src/ser.rs`)
 
 |      % |   Units | Events | Callee                                | Location                        |
 | -----: | ------: | -----: | ------------------------------------- | ------------------------------- |
 | 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str` | `serde_json-1.0.140/src/ser.rs` |
+
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |   Units | Events | Callee                                                | Location           |
+| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+
+##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |   Units | Events | Callee                                           | Location                |
+| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+
+##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |   Units | Events | Callee                      | Location                                  |
+| -----: | ------: | -----: | --------------------------- | ----------------------------------------- |
+| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
+
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |   Units | Events | Callee                                                                                              | Location           |
+| -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
+| 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
 
 ##### `serde_core::ser::SerializeMap::serialize_entry` (`src/ser/mod.rs`)
 
@@ -318,6 +329,19 @@ Callees with the largest contribution to each function's total units. Inlining c
 | 94.3% | 438,151 | 49,837 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_value` | `serde_json-1.0.140/src/ser.rs` |
 | 36.0% | 167,097 | 13,334 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_key`   | `serde_json-1.0.140/src/ser.rs` |
 
+##### `serde_json::ser::format_escaped_str` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |   Units | Events | Callee                                         | Location                        |
+| -----: | ------: | -----: | ---------------------------------------------- | ------------------------------- |
+| 100.0% | 464,389 | 52,225 | `serde_json::ser::format_escaped_str_contents` | `serde_json-1.0.140/src/ser.rs` |
+
+##### `serde_json::ser::format_escaped_str_contents` (`serde_json-1.0.140/src/ser.rs`)
+
+|     % |   Units | Events | Callee                                                                             | Location                                  |
+| ----: | ------: | -----: | ---------------------------------------------------------------------------------- | ----------------------------------------- |
+| 99.5% | 461,933 | 50,997 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment` | `profiler-md-rust-profile/src/profile.rs` |
+|  0.5% |   2,456 |  1,228 | `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_char_escape`     | `profiler-md-rust-profile/src/profile.rs` |
+
 ##### `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` (`src/value/ser.rs`)
 
 |      % |   Units | Events | Callee                                                                                        | Location           |
@@ -325,29 +349,11 @@ Callees with the largest contribution to each function's total units. Inlining c
 | 100.0% | 464,389 | 52,225 | `serde_core::ser::SerializeMap::serialize_entry`                                              | `src/ser/mod.rs`   |
 |   3.8% |  17,786 |  1,975 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize` | `src/ser/impls.rs` |
 
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
-|      % |   Units | Events | Callee                                                                                              | Location           |
-| -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
-| 100.0% | 464,389 | 52,225 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
-
-##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
-
-|      % |   Units | Events | Callee                      | Location                                  |
-| -----: | ------: | -----: | --------------------------- | ----------------------------------------- |
-| 100.0% | 464,389 | 52,225 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Callee                         | Location                                  |
-| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Callee                                                        | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
+|      % |   Units | Events | Callee                                      | Location    |
+| -----: | ------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 464,389 | 52,225 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
 ##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
@@ -355,23 +361,17 @@ Callees with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
 | 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Callee                                                | Location           |
-| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+|      % |   Units | Events | Callee                                               | Location                |
+| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Callee                                      | Location    |
-| -----: | ------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 464,389 | 52,225 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
-
-|      % |   Units | Events | Callee                                   | Location           |
-| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |   Units | Events | Callee                         | Location                                  |
+| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 464,389 | 52,225 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -379,17 +379,17 @@ Callees with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Callee                                               | Location                |
-| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |   Units | Events | Callee                                   | Location           |
+| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 464,389 | 52,225 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
-##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |   Units | Events | Callee                                           | Location                |
-| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
-| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+|      % |   Units | Events | Callee                                                        | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 464,389 | 52,225 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `<json_dhat::AsciiFormatter as serde_json::ser::Formatter>::write_string_fragment` (`profiler-md-rust-profile/src/profile.rs`)
 
@@ -404,11 +404,11 @@ Callees with the largest contribution to each function's total units. Inlining c
 | 83.0% | 363,569 | 38,235 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`              |
 | 67.9% | 297,292 | 38,891 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str`             | `serde_json-1.0.140/src/ser.rs` |
 
-##### `<serde_json::ser::MapKeySerializer<W,F> as serde_core::ser::Serializer>::serialize_str` (`serde_json-1.0.140/src/ser.rs`)
+##### `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeMap>::serialize_key` (`serde_json-1.0.140/src/ser.rs`)
 
-|      % |   Units | Events | Callee                                                                                  | Location                        |
-| -----: | ------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
-| 100.0% | 167,097 | 13,334 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_str` | `serde_json-1.0.140/src/ser.rs` |
+|      % |   Units | Events | Callee                                                                                           | Location           |
+| -----: | ------: | -----: | ------------------------------------------------------------------------------------------------ | ------------------ |
+| 100.0% | 167,097 | 13,334 | `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::string::String>::serialize` | `src/ser/impls.rs` |
 
 ##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::string::String>::serialize` (`src/ser/impls.rs`)
 
@@ -416,11 +416,11 @@ Callees with the largest contribution to each function's total units. Inlining c
 | -----: | ------: | -----: | ---------------------------------------------------------------------------------------- | ------------------------------- |
 | 100.0% | 167,097 | 13,334 | `<serde_json::ser::MapKeySerializer<W,F> as serde_core::ser::Serializer>::serialize_str` | `serde_json-1.0.140/src/ser.rs` |
 
-##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize` (`src/ser/impls.rs`)
+##### `serde_core::ser::Serializer::collect_seq` (`src/ser/mod.rs`)
 
-|      % |  Units | Events | Callee                                                                                              | Location           |
-| -----: | -----: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
-| 100.0% | 17,786 |  1,975 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
+|      % |  Units | Events | Callee                                                 | Location                  |
+| -----: | -----: | -----: | ------------------------------------------------------ | ------------------------- |
+| 100.0% | 17,786 |  1,975 | `core::iter::traits::iterator::Iterator::try_for_each` | `iter/traits/iterator.rs` |
 
 ##### `serde_core::ser::Serializer::collect_seq::{{closure}}` (`src/ser/mod.rs`)
 
@@ -428,11 +428,11 @@ Callees with the largest contribution to each function's total units. Inlining c
 | -----: | -----: | -----: | -------------------------------------------------------------------------------------- | ------------------------------- |
 | 100.0% | 17,786 |  1,975 | `<serde_json::ser::Compound<W,F> as serde_core::ser::SerializeSeq>::serialize_element` | `serde_json-1.0.140/src/ser.rs` |
 
-##### `serde_core::ser::Serializer::collect_seq` (`src/ser/mod.rs`)
+##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for &T>::serialize` (`src/ser/impls.rs`)
 
-|      % |  Units | Events | Callee                                                 | Location                  |
-| -----: | -----: | -----: | ------------------------------------------------------ | ------------------------- |
-| 100.0% | 17,786 |  1,975 | `core::iter::traits::iterator::Iterator::try_for_each` | `iter/traits/iterator.rs` |
+|      % |  Units | Events | Callee                                                                                              | Location           |
+| -----: | -----: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
+| 100.0% | 17,786 |  1,975 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
 
 ##### `serde_core::ser::impls::<impl serde_core::ser::Serialize for alloc::vec::Vec<T>>::serialize` (`src/ser/impls.rs`)
 

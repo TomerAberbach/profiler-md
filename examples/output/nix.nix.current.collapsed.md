@@ -22,29 +22,29 @@ Call paths to the hottest functions.
 │   ├── … 521 samples (53.5%) (anonymous) at ./lib/attrsets.nix:1193:85
 │   │   └── … 521 samples (53.5%) primop addErrorContext at ./lib/modules.nix:1147:15
 │   │       ├── … 276 samples (28.3%) primop getAttr at «nix-internal»/derivation-internal.nix:50:17
-│   │       │   ├── … 12 samples (1.2%, self 0.9%) filter at ./nixos/modules/misc/documentation.nix:126:13
+│   │       │   ├── 19 samples (2.0%) primop derivationStrict:system-path at 37:12
+│   │       │   │   └── 18 samples (1.8%) (anonymous) at ./pkgs/build-support/buildenv/default.nix:113:30
 │   │       │   ├── … 8 samples (0.8%) primop derivationStrict:pandoc-3.7.0.2 at «nix-internal»/derivation-internal.nix:37:12
 │   │       │   │   └── 6 samples (0.6%, self 7.3% globally) (anonymous) at ./pkgs/stdenv/generic/make-derivation.nix:631:18
 │   │       │   ├── … 3 samples (0.3%) primop derivationStrict:python3.13-wheel-0.46.1 at «nix-internal»/derivation-internal.nix:37:12
 │   │       │   │   └── 3 samples (0.3%, self 6.9% globally) (anonymous) at ./pkgs/stdenv/generic/make-derivation.nix:563:18
-│   │       │   └── 247 samples (25.4%) 177 more callees, led by (2.0%) primop derivationStrict:system-path at 37:12
+│   │       │   ├── … 1 sample (0.1%) primop derivationStrict:adler2-2.0.1 at «nix-internal»/derivation-internal.nix:37:12
+│   │       │   │   └── 1 sample (0.1%, self 3.6% globally) optionals at ./pkgs/stdenv/generic/make-derivation.nix:542:26
+│   │       │   └── 243 samples (24.9%) 176 more callees, led by (1.6%) primop derivationStrict:lazy-options.json at «nix-internal»/derivation-internal.nix:37:12
 │   │       ├── 95 samples (9.8%) primop all at 1253:17
 │   │       │   └── … 90 samples (9.2%) primop getAttr at «nix-internal»/derivation-internal.nix:50:17
 │   │       │       ├── … 17 samples (1.7%, self 1.6%, self 2.7% globally) mkCrate at ./pkgs/build-support/rust/import-cargo-lock.nix:156:5
 │   │       │       ├── … 9 samples (0.9%) primop derivationStrict:gst-plugins-bad-1.26.11 at «nix-internal»/derivation-internal.nix:37:12
 │   │       │       │   └── 7 samples (0.7%, self 14.0% globally) (anonymous) at ./pkgs/stdenv/generic/make-derivation.nix:582:18
 │   │       │       └── 63 samples (6.5%) 52 more callees, led by (0.5%) primop derivationStrict:pipewire-1.6.5 at «nix-internal»/derivation-internal.nix:37:12
-│   │       ├── 53 samples (5.4%) primop any at 1209:14
-│   │       │   ├── 32 samples (3.3%) (anonymous) at 1204:24 …
-│   │       │   └── 21 samples (2.2%) (anonymous) at 1209:19
-│   │       │       └── 20 samples (2.1%) primop getAttr at «nix-internal»/derivation-internal.nix:50:17
-│   │       │           ├── 1 sample (0.1%) primop derivationStrict:shadow-4.19.4 at 37:12
-│   │       │           │   └── 1 sample (0.1%, self 3.7% globally) makeCMakeFlags at ./pkgs/stdenv/generic/make-derivation.nix:970:24
-│   │       │           └── 19 samples (2.0%) 18 more callees, led by (0.2%) primop derivationStrict:openssh-10.3p1 at 37:12
-│   │       └── 96 samples (9.9%) 7 more callees, led by (8.0%) primop addErrorContext at 1227:11
+│   │       └── 149 samples (15.3%) 8 more callees, led by (8.0%) primop addErrorContext at 1227:11
 │   ├── … 130 samples (13.3%) primop addErrorContext at ./lib/modules.nix:1147:15
 │   │   ├── … 78 samples (8.0%) dischargeProperties at ./lib/modules.nix:1200:80
-│   │   │   └── 78 samples (8.0%) 6 more callees, led by (3.3%) primop getAttr at «nix-internal»/derivation-internal.nix:50:17
+│   │   │   ├── 32 samples (3.3%) primop getAttr at «nix-internal»/derivation-internal.nix:50:17
+│   │   │   │   ├── … 1 sample (0.1%) primop derivationStrict:aws-c-cal-0.9.2 at «nix-internal»/derivation-internal.nix:37:12
+│   │   │   │   │   └── 1 sample (0.1%, self 3.7% globally) makeCMakeFlags at ./pkgs/stdenv/generic/make-derivation.nix:970:24
+│   │   │   │   └── 31 samples (3.2%) 28 more callees, led by (0.2%) primop derivationStrict:nix-2.34.7 at 37:12
+│   │   │   └── 46 samples (4.7%) 5 more callees, led by (2.9%) primop concatStringsSep at ./nixos/modules/security/wrappers/default.nix:343:11
 │   │   └── 51 samples (5.2%) 2 more callees, led by (5.1%) primop mapAttrs at ./lib/types.nix:1025:21
 │   ├── … 2 samples (0.2%, self 2.3% globally) primop functionArgs at ./lib/trivial.nix:1109:86
 │   └── 97 samples (10.0%) 12 more callees, led by (4.2%) optional at ./nixos/modules/system/boot/systemd/tmpfiles.nix:218:15
@@ -82,12 +82,12 @@ Functions with the most samples collected within the function body, excluding ca
 |  1.3% |      13 | `optionalString`      | `./pkgs/development/interpreters/python/mk-python-derivation.nix:400:9` |
 |  1.1% |      11 | `optionalString`      | `./pkgs/development/haskell-modules/generic-builder.nix:686:11`         |
 |  1.0% |      10 | `makeMesonFlags`      | `./pkgs/stdenv/generic/make-derivation.nix:971:24`                      |
-|  0.9% |       9 | `primop dirOf`        | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:86:24`            |
 |  0.9% |       9 | `(anonymous)`         | `./lib/lists.nix:1939:20`                                               |
 |  0.9% |       9 | `filter`              | `./nixos/modules/misc/documentation.nix:126:13`                         |
+|  0.9% |       9 | `primop dirOf`        | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:86:24`            |
 |  0.8% |       8 | `(anonymous)`         | `./pkgs/stdenv/generic/make-derivation.nix:983:18`                      |
-|  0.7% |       7 | `getRes`              | `./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`     |
 |  0.7% |       7 | `binaryMerge`         | `./lib/attrsets.nix:1628:11`                                            |
+|  0.7% |       7 | `getRes`              | `./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`     |
 
 #### Categories
 
@@ -112,8 +112,8 @@ Categories accounting for at least 1.0% of self samples.
 |  0.9% |       9 | `(anonymous)`      | `./lib/lists.nix:1939:20`                                               |
 |  0.9% |       9 | `filter`           | `./nixos/modules/misc/documentation.nix:126:13`                         |
 |  0.8% |       8 | `(anonymous)`      | `./pkgs/stdenv/generic/make-derivation.nix:983:18`                      |
-|  0.7% |       7 | `getRes`           | `./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`     |
 |  0.7% |       7 | `binaryMerge`      | `./lib/attrsets.nix:1628:11`                                            |
+|  0.7% |       7 | `getRes`           | `./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`     |
 |  0.6% |       6 | `(anonymous)`      | `./lib/attrsets.nix:667:53`                                             |
 |  0.6% |       6 | `makeOutputChecks` | `./pkgs/stdenv/generic/make-derivation.nix:867:35`                      |
 |  0.4% |       4 | `(anonymous)`      | `./lib/modules.nix:537:34`                                              |
@@ -125,23 +125,23 @@ Categories accounting for at least 1.0% of self samples.
 | 2.3% |      22 | `primop functionArgs` | `./lib/trivial.nix:1109:86`                                     |
 | 0.9% |       9 | `primop dirOf`        | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:86:24`    |
 | 0.5% |       5 | `primop map`          | `./pkgs/stdenv/generic/make-derivation.nix:631:13`              |
-| 0.4% |       4 | `primop getAttr`      | `«nix-internal»/derivation-internal.nix:50:17`                  |
-| 0.4% |       4 | `primop elemAt`       | `./lib/lists.nix:141:48`                                        |
 | 0.4% |       4 | `primop all`          | `./lib/modules.nix:1253:17`                                     |
+| 0.4% |       4 | `primop elemAt`       | `./lib/lists.nix:141:48`                                        |
+| 0.4% |       4 | `primop getAttr`      | `«nix-internal»/derivation-internal.nix:50:17`                  |
 | 0.4% |       4 | `primop mapAttrs`     | `./pkgs/stdenv/generic/make-derivation.nix:1006:9`              |
 | 0.4% |       4 | `primop toString`     | `./pkgs/development/haskell-modules/generic-builder.nix:698:49` |
-| 0.3% |       3 | `primop mapAttrs`     | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:42:19`    |
 | 0.3% |       3 | `primop any`          | `./pkgs/stdenv/generic/make-derivation.nix:519:7`               |
 | 0.3% |       3 | `primop isList`       | `./pkgs/build-support/trivial-builders/default.nix:566:21`      |
 | 0.3% |       3 | `primop map`          | `./lib/modules.nix:1426:18`                                     |
+| 0.3% |       3 | `primop mapAttrs`     | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:42:19`    |
 | 0.2% |       2 | `primop any`          | `./lib/modules.nix:1209:14`                                     |
-| 0.2% |       2 | `primop removeAttrs`  | `./pkgs/stdenv/generic/make-derivation.nix:650:25`              |
-| 0.2% |       2 | `primop import`       | `./pkgs/stdenv/generic/make-derivation.nix:199:12`              |
-| 0.2% |       2 | `primop head`         | `«nix-internal»/derivation-internal.nix:60:2`                   |
-| 0.2% |       2 | `primop length`       | `./lib/modules.nix:886:34`                                      |
 | 0.2% |       2 | `primop concatMap`    | `./lib/modules.nix:1434:18`                                     |
+| 0.2% |       2 | `primop head`         | `«nix-internal»/derivation-internal.nix:60:2`                   |
+| 0.2% |       2 | `primop import`       | `./pkgs/stdenv/generic/make-derivation.nix:199:12`              |
+| 0.2% |       2 | `primop length`       | `./lib/modules.nix:886:34`                                      |
 | 0.2% |       2 | `primop lessThan`     | `./lib/strings.nix:2910:28`                                     |
-| 0.1% |       1 | `primop concatMap`    | `./lib/modules.nix:495:26`                                      |
+| 0.2% |       2 | `primop removeAttrs`  | `./pkgs/stdenv/generic/make-derivation.nix:650:25`              |
+| 0.1% |       1 | `primop any`          | `./pkgs/stdenv/generic/make-derivation.nix:519:42`              |
 
 ##### Unknown
 
@@ -155,13 +155,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`)
 
-|    % | Samples | Caller                                            | Location                                       |
-| ---: | ------: | ------------------------------------------------- | ---------------------------------------------- |
-| 5.1% |       7 | `primop derivationStrict:gst-plugins-bad-1.26.11` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.2% |       3 | `primop derivationStrict:xvfb-21.1.23`            | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.2% |       3 | `primop derivationStrict:pipewire-1.6.5`          | `«nix-internal»/derivation-internal.nix:37:12` |
-| 1.5% |       2 | `primop derivationStrict:nginx-1.30.3`            | `«nix-internal»/derivation-internal.nix:37:12` |
-| 1.5% |       2 | `primop derivationStrict:xauth-1.1.5`             | `«nix-internal»/derivation-internal.nix:37:12` |
+|    % | Samples | Caller                                              | Location                                       |
+| ---: | ------: | --------------------------------------------------- | ---------------------------------------------- |
+| 5.1% |       7 | `primop derivationStrict:gst-plugins-bad-1.26.11`   | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.2% |       3 | `primop derivationStrict:pipewire-1.6.5`            | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.2% |       3 | `primop derivationStrict:xvfb-21.1.23`              | `«nix-internal»/derivation-internal.nix:37:12` |
+| 1.5% |       2 | `primop derivationStrict:ffmpeg-headless-8.1.1`     | `«nix-internal»/derivation-internal.nix:37:12` |
+| 1.5% |       2 | `primop derivationStrict:gnome-control-center-50.2` | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:631:18`)
 
@@ -171,47 +171,47 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 4.2% |       3 | `primop derivationStrict:quickcheck-instances-0.3.33` | `«nix-internal»/derivation-internal.nix:37:12` |
 | 2.8% |       2 | `primop derivationStrict:curl-8.20.0`                 | `«nix-internal»/derivation-internal.nix:37:12` |
 | 2.8% |       2 | `primop derivationStrict:gtk+3-3.24.52`               | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.8% |       2 | `primop derivationStrict:qtbase-6.11.1`               | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.8% |       2 | `primop derivationStrict:lens-5.3.6`                  | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:563:18`)
 
-|    % | Samples | Caller                                                | Location                                       |
-| ---: | ------: | ----------------------------------------------------- | ---------------------------------------------- |
-| 4.5% |       3 | `primop derivationStrict:python3.13-wheel-0.46.1`     | `«nix-internal»/derivation-internal.nix:37:12` |
-| 3.0% |       2 | `primop derivationStrict:python3.13-mypy-1.20.1`      | `«nix-internal»/derivation-internal.nix:37:12` |
-| 3.0% |       2 | `primop derivationStrict:python3.13-filelock-3.20.3`  | `«nix-internal»/derivation-internal.nix:37:12` |
-| 3.0% |       2 | `primop derivationStrict:python3.13-installer-1.0.0`  | `«nix-internal»/derivation-internal.nix:37:12` |
-| 3.0% |       2 | `primop derivationStrict:python3.13-flit-core-3.12.0` | `«nix-internal»/derivation-internal.nix:37:12` |
+|    % | Samples | Caller                                                     | Location                                       |
+| ---: | ------: | ---------------------------------------------------------- | ---------------------------------------------- |
+| 4.5% |       3 | `primop derivationStrict:python3.13-wheel-0.46.1`          | `«nix-internal»/derivation-internal.nix:37:12` |
+| 3.0% |       2 | `primop derivationStrict:glib-2.88.1`                      | `«nix-internal»/derivation-internal.nix:37:12` |
+| 3.0% |       2 | `primop derivationStrict:nix-functional-tests-2.34.7`      | `«nix-internal»/derivation-internal.nix:37:12` |
+| 3.0% |       2 | `primop derivationStrict:python3.13-anyio-4.13.0`          | `«nix-internal»/derivation-internal.nix:37:12` |
+| 3.0% |       2 | `primop derivationStrict:python3.13-beautifulsoup4-4.14.3` | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `(anonymous)` (`<unknown>`)
 
-|     % | Samples | Caller                                    | Location                                       |
-| ----: | ------: | ----------------------------------------- | ---------------------------------------------- |
-| 62.5% |      25 | `primop toString`                         | `./nixos/lib/systemd-lib.nix:463:11`           |
-|  7.5% |       3 | `primop concatLists`                      | `./nixos/lib/systemd-lib.nix:359:7`            |
-|  5.0% |       2 | `primop concatLists`                      | `./lib/modules.nix:944:11`                     |
-|  2.5% |       1 | `(anonymous)`                             | `<unknown>`                                    |
-|  2.5% |       1 | `primop derivationStrict:python3-3.13.13` | `«nix-internal»/derivation-internal.nix:37:12` |
+|     % | Samples | Caller                                          | Location                                       |
+| ----: | ------: | ----------------------------------------------- | ---------------------------------------------- |
+| 62.5% |      25 | `primop toString`                               | `./nixos/lib/systemd-lib.nix:463:11`           |
+|  7.5% |       3 | `primop concatLists`                            | `./nixos/lib/systemd-lib.nix:359:7`            |
+|  5.0% |       2 | `primop concatLists`                            | `./lib/modules.nix:944:11`                     |
+|  2.5% |       1 | `(anonymous)`                                   | `<unknown>`                                    |
+|  2.5% |       1 | `primop derivationStrict:binutils-wrapper-2.46` | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `makeCMakeFlags` (`./pkgs/stdenv/generic/make-derivation.nix:970:24`)
 
 |    % | Samples | Caller                                                        | Location                                       |
 | ---: | ------: | ------------------------------------------------------------- | ---------------------------------------------- |
 | 5.6% |       2 | `primop derivationStrict:bootstrap-stage4-gcc-wrapper-15.2.0` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.8% |       1 | `primop derivationStrict:shadow-4.19.4`                       | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.8% |       1 | `primop derivationStrict:python3.13-packaging-26.1`           | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.8% |       1 | `primop derivationStrict:pkg-config-0.29.2`                   | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.8% |       1 | `primop derivationStrict:nixos-init-0.1.0`                    | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.8% |       1 | `primop derivationStrict:aws-c-cal-0.9.2`                     | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.8% |       1 | `primop derivationStrict:c-dvar-1.2.0`                        | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.8% |       1 | `primop derivationStrict:clang-wrapper-21.1.8`                | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.8% |       1 | `primop derivationStrict:dav1d-1.5.3`                         | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `optionals` (`./pkgs/stdenv/generic/make-derivation.nix:542:26`)
 
 |    % | Samples | Caller                                                        | Location                                       |
 | ---: | ------: | ------------------------------------------------------------- | ---------------------------------------------- |
-| 2.9% |       1 | `primop derivationStrict:binutils-wrapper-2.46`               | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.9% |       1 | `primop derivationStrict:adler2-2.0.1`                        | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.9% |       1 | `primop derivationStrict:anstyle-wincon-3.0.11`               | `«nix-internal»/derivation-internal.nix:37:12` |
 | 2.9% |       1 | `primop derivationStrict:binutils-patchelfed-ld-wrapper-2.46` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.9% |       1 | `primop derivationStrict:env_filter-0.1.3`                    | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.9% |       1 | `primop derivationStrict:rustversion-1.0.22`                  | `«nix-internal»/derivation-internal.nix:37:12` |
-| 2.9% |       1 | `primop derivationStrict:static_assertions-1.1.0`             | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.9% |       1 | `primop derivationStrict:binutils-wrapper-2.46`               | `«nix-internal»/derivation-internal.nix:37:12` |
+| 2.9% |       1 | `primop derivationStrict:bitflags-1.3.2`                      | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `mergeEqualOption` (`./lib/modules.nix:1254:11`)
 
@@ -219,8 +219,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ------------------------ | ------------------------------------------------- |
 | 91.2% |      31 | `primop addErrorContext` | `./lib/modules.nix:1147:15`                       |
 |  2.9% |       1 | `(anonymous)`            | `./lib/attrsets.nix:1937:9`                       |
-|  2.9% |       1 | `(anonymous)`            | `./nixos/modules/services/x11/xserver.nix:213:34` |
 |  2.9% |       1 | `(anonymous)`            | `./lib/types.nix:743:26`                          |
+|  2.9% |       1 | `(anonymous)`            | `./nixos/modules/services/x11/xserver.nix:213:34` |
 
 ##### `applyModuleArgs` (`./lib/modules.nix:705:56`)
 
@@ -252,40 +252,30 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                               | Location                                       |
 | ----: | ------: | ---------------------------------------------------- | ---------------------------------------------- |
 | 23.1% |       3 | `primop derivationStrict:python3.13-pygments-2.20.0` | `«nix-internal»/derivation-internal.nix:37:12` |
-|  7.7% |       1 | `primop derivationStrict:python3.13-gevent-25.9.1`   | `«nix-internal»/derivation-internal.nix:37:12` |
-|  7.7% |       1 | `primop derivationStrict:meson-1.10.2`               | `«nix-internal»/derivation-internal.nix:37:12` |
 |  7.7% |       1 | `primop derivationStrict:asciidoc-10.2.1`            | `«nix-internal»/derivation-internal.nix:37:12` |
+|  7.7% |       1 | `primop derivationStrict:meson-1.10.2`               | `«nix-internal»/derivation-internal.nix:37:12` |
 |  7.7% |       1 | `primop derivationStrict:python3.13-babel-2.17.0`    | `«nix-internal»/derivation-internal.nix:37:12` |
+|  7.7% |       1 | `primop derivationStrict:python3.13-gevent-25.9.1`   | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `optionalString` (`./pkgs/development/haskell-modules/generic-builder.nix:686:11`)
 
-|    % | Samples | Caller                                              | Location                                       |
-| ---: | ------: | --------------------------------------------------- | ---------------------------------------------- |
-| 9.1% |       1 | `primop derivationStrict:hspec-expectations-0.8.4`  | `«nix-internal»/derivation-internal.nix:37:12` |
-| 9.1% |       1 | `primop derivationStrict:base16-bytestring-1.0.2.0` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 9.1% |       1 | `primop derivationStrict:xml-1.3.14`                | `«nix-internal»/derivation-internal.nix:37:12` |
-| 9.1% |       1 | `primop derivationStrict:generically-0.1.1`         | `«nix-internal»/derivation-internal.nix:37:12` |
-| 9.1% |       1 | `primop derivationStrict:ChasingBottoms-1.3.1.17`   | `«nix-internal»/derivation-internal.nix:37:12` |
+|    % | Samples | Caller                                                   | Location                                       |
+| ---: | ------: | -------------------------------------------------------- | ---------------------------------------------- |
+| 9.1% |       1 | `primop derivationStrict:ChasingBottoms-1.3.1.17`        | `«nix-internal»/derivation-internal.nix:37:12` |
+| 9.1% |       1 | `primop derivationStrict:attoparsec-0.14.4`              | `«nix-internal»/derivation-internal.nix:37:12` |
+| 9.1% |       1 | `primop derivationStrict:base16-bytestring-1.0.2.0`      | `«nix-internal»/derivation-internal.nix:37:12` |
+| 9.1% |       1 | `primop derivationStrict:crypton-x509-validation-1.6.14` | `«nix-internal»/derivation-internal.nix:37:12` |
+| 9.1% |       1 | `primop derivationStrict:fgl-5.8.3.0`                    | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `makeMesonFlags` (`./pkgs/stdenv/generic/make-derivation.nix:971:24`)
 
-|     % | Samples | Caller                                                             | Location                                       |
-| ----: | ------: | ------------------------------------------------------------------ | ---------------------------------------------- |
-| 10.0% |       1 | `primop derivationStrict:python-runtime-deps-check-hook.sh`        | `«nix-internal»/derivation-internal.nix:37:12` |
-| 10.0% |       1 | `primop derivationStrict:pkg-config-wrapper-0.29.2`                | `«nix-internal»/derivation-internal.nix:37:12` |
-| 10.0% |       1 | `primop derivationStrict:qtbase-6.11.1`                            | `«nix-internal»/derivation-internal.nix:37:12` |
-| 10.0% |       1 | `primop derivationStrict:spirv-tools-1.4.341.0`                    | `«nix-internal»/derivation-internal.nix:37:12` |
-| 10.0% |       1 | `primop derivationStrict:update-autotools-gnu-config-scripts-hook` | `«nix-internal»/derivation-internal.nix:37:12` |
-
-##### `primop dirOf` (`./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:86:24`)
-
-|     % | Samples | Caller                                            | Location                                       |
-| ----: | ------: | ------------------------------------------------- | ---------------------------------------------- |
-| 11.1% |       1 | `primop derivationStrict:__getdirentries-builder` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 11.1% |       1 | `primop derivationStrict:setenv-builder`          | `«nix-internal»/derivation-internal.nix:37:12` |
-| 11.1% |       1 | `primop derivationStrict:__init_io-builder`       | `«nix-internal»/derivation-internal.nix:37:12` |
-| 11.1% |       1 | `primop derivationStrict:libc.a-builder`          | `«nix-internal»/derivation-internal.nix:37:12` |
-| 11.1% |       1 | `primop derivationStrict:putchar-builder`         | `«nix-internal»/derivation-internal.nix:37:12` |
+|     % | Samples | Caller                                              | Location                                       |
+| ----: | ------: | --------------------------------------------------- | ---------------------------------------------- |
+| 10.0% |       1 | `primop derivationStrict:Python-3.13.13.tar.xz`     | `«nix-internal»/derivation-internal.nix:37:12` |
+| 10.0% |       1 | `primop derivationStrict:lazy-options.json`         | `«nix-internal»/derivation-internal.nix:37:12` |
+| 10.0% |       1 | `primop derivationStrict:libffi-3.5.2.tar.gz`       | `«nix-internal»/derivation-internal.nix:37:12` |
+| 10.0% |       1 | `primop derivationStrict:nixos-manual-html`         | `«nix-internal»/derivation-internal.nix:37:12` |
+| 10.0% |       1 | `primop derivationStrict:pkg-config-wrapper-0.29.2` | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `(anonymous)` (`./lib/lists.nix:1939:20`)
 
@@ -299,21 +289,25 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ----------------------------------------------- |
 | 100.0% |       9 | `primop path` | `./nixos/modules/misc/documentation.nix:122:27` |
 
+##### `primop dirOf` (`./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:86:24`)
+
+|     % | Samples | Caller                                            | Location                                       |
+| ----: | ------: | ------------------------------------------------- | ---------------------------------------------- |
+| 11.1% |       1 | `primop derivationStrict:__getdirentries-builder` | `«nix-internal»/derivation-internal.nix:37:12` |
+| 11.1% |       1 | `primop derivationStrict:__init_io-builder`       | `«nix-internal»/derivation-internal.nix:37:12` |
+| 11.1% |       1 | `primop derivationStrict:crt-builder`             | `«nix-internal»/derivation-internal.nix:37:12` |
+| 11.1% |       1 | `primop derivationStrict:libc.a-builder`          | `«nix-internal»/derivation-internal.nix:37:12` |
+| 11.1% |       1 | `primop derivationStrict:lseek-builder`           | `«nix-internal»/derivation-internal.nix:37:12` |
+
 ##### `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:983:18`)
 
-|     % | Samples | Caller                                                      | Location                                                                |
-| ----: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 12.5% |       1 | `primop derivationStrict:asciidoc-10.2.1`                   | `«nix-internal»/derivation-internal.nix:37:12`                          |
-| 12.5% |       1 | `(anonymous)`                                               | `./pkgs/development/libraries/gobject-introspection/wrapper.nix:110:31` |
-| 12.5% |       1 | `primop derivationStrict:python3.13-setuptools-rust-1.12.0` | `«nix-internal»/derivation-internal.nix:37:12`                          |
-| 12.5% |       1 | `primop derivationStrict:tasty-golden-2.3.6`                | `«nix-internal»/derivation-internal.nix:37:12`                          |
-| 12.5% |       1 | `primop derivationStrict:either-1.15.0`                     | `«nix-internal»/derivation-internal.nix:37:12`                          |
-
-##### `getRes` (`./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`)
-
-|      % | Samples | Caller                    | Location                  |
-| -----: | ------: | ------------------------- | ------------------------- |
-| 100.0% |       7 | `primop concatStringsSep` | `./lib/strings.nix:262:5` |
+|     % | Samples | Caller                                    | Location                                                                |
+| ----: | ------: | ----------------------------------------- | ----------------------------------------------------------------------- |
+| 12.5% |       1 | `(anonymous)`                             | `./pkgs/development/libraries/gobject-introspection/wrapper.nix:110:31` |
+| 12.5% |       1 | `primop derivationStrict:asciidoc-10.2.1` | `«nix-internal»/derivation-internal.nix:37:12`                          |
+| 12.5% |       1 | `primop derivationStrict:dleyna-0.8.3`    | `«nix-internal»/derivation-internal.nix:37:12`                          |
+| 12.5% |       1 | `primop derivationStrict:either-1.15.0`   | `«nix-internal»/derivation-internal.nix:37:12`                          |
+| 12.5% |       1 | `primop derivationStrict:gvfs-1.60.0`     | `«nix-internal»/derivation-internal.nix:37:12`                          |
 
 ##### `binaryMerge` (`./lib/attrsets.nix:1628:11`)
 
@@ -321,6 +315,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ------------- | ---------------------------- |
 | 71.4% |       5 | `binaryMerge` | `./lib/attrsets.nix:1628:11` |
 | 28.6% |       2 | `binaryMerge` | `./lib/attrsets.nix:1628:52` |
+
+##### `getRes` (`./pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix:269:20`)
+
+|      % | Samples | Caller                    | Location                  |
+| -----: | ------: | ------------------------- | ------------------------- |
+| 100.0% |       7 | `primop concatStringsSep` | `./lib/strings.nix:262:5` |
 
 ##### `(anonymous)` (`./lib/attrsets.nix:667:53`)
 
@@ -330,21 +330,21 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `makeOutputChecks` (`./pkgs/stdenv/generic/make-derivation.nix:867:35`)
 
-|     % | Samples | Caller                                             | Location                                       |
-| ----: | ------: | -------------------------------------------------- | ---------------------------------------------- |
-| 16.7% |       1 | `primop derivationStrict:patch-ev.c`               | `«nix-internal»/derivation-internal.nix:37:12` |
-| 16.7% |       1 | `primop derivationStrict:pkg-config-0.29.2.tar.gz` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 16.7% |       1 | `primop derivationStrict:nginx.conf`               | `«nix-internal»/derivation-internal.nix:37:12` |
-| 16.7% |       1 | `primop derivationStrict:docbook-xml-4.4.zip`      | `«nix-internal»/derivation-internal.nix:37:12` |
-| 16.7% |       1 | `primop derivationStrict:lazy-options.json`        | `«nix-internal»/derivation-internal.nix:37:12` |
+|     % | Samples | Caller                                              | Location                                       |
+| ----: | ------: | --------------------------------------------------- | ---------------------------------------------- |
+| 16.7% |       1 | `primop derivationStrict:crate-cfg-if-1.0.4.tar.gz` | `«nix-internal»/derivation-internal.nix:37:12` |
+| 16.7% |       1 | `primop derivationStrict:docbook-xml-4.4.zip`       | `«nix-internal»/derivation-internal.nix:37:12` |
+| 16.7% |       1 | `primop derivationStrict:lazy-options.json`         | `«nix-internal»/derivation-internal.nix:37:12` |
+| 16.7% |       1 | `primop derivationStrict:nginx.conf`                | `«nix-internal»/derivation-internal.nix:37:12` |
+| 16.7% |       1 | `primop derivationStrict:patch-ev.c`                | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `primop map` (`./pkgs/stdenv/generic/make-derivation.nix:631:13`)
 
 |     % | Samples | Caller                                                 | Location                                       |
 | ----: | ------: | ------------------------------------------------------ | ---------------------------------------------- |
 | 20.0% |       1 | `primop derivationStrict:bison-3.8.2`                  | `«nix-internal»/derivation-internal.nix:37:12` |
-| 20.0% |       1 | `primop derivationStrict:mpfr-4.2.2`                   | `«nix-internal»/derivation-internal.nix:37:12` |
 | 20.0% |       1 | `primop derivationStrict:libavif-1.4.1`                | `«nix-internal»/derivation-internal.nix:37:12` |
+| 20.0% |       1 | `primop derivationStrict:mpfr-4.2.2`                   | `«nix-internal»/derivation-internal.nix:37:12` |
 | 20.0% |       1 | `primop derivationStrict:perl5.42.0-DBD-SQLite-1.74`   | `«nix-internal»/derivation-internal.nix:37:12` |
 | 20.0% |       1 | `primop derivationStrict:perl5.42.0-File-BaseDir-0.09` | `«nix-internal»/derivation-internal.nix:37:12` |
 
@@ -354,14 +354,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | -------------------------- |
 | 100.0% |       4 | `primop concatLists` | `./lib/modules.nix:527:24` |
 
-##### `primop getAttr` (`«nix-internal»/derivation-internal.nix:50:17`)
+##### `primop all` (`./lib/modules.nix:1253:17`)
 
-|     % | Samples | Caller                                                 | Location                                       |
-| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------- |
-| 25.0% |       1 | `primop derivationStrict:libedit-20251016-3.1`         | `«nix-internal»/derivation-internal.nix:37:12` |
-| 25.0% |       1 | `primop derivationStrict:gnu-config-2024-01-01`        | `«nix-internal»/derivation-internal.nix:37:12` |
-| 25.0% |       1 | `primop derivationStrict:postgresql-and-plugins-16.14` | `«nix-internal»/derivation-internal.nix:37:12` |
-| 25.0% |       1 | `primop derivationStrict:system-path`                  | `«nix-internal»/derivation-internal.nix:37:12` |
+|      % | Samples | Caller                   | Location                    |
+| -----: | ------: | ------------------------ | --------------------------- |
+| 100.0% |       4 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
 
 ##### `primop elemAt` (`./lib/lists.nix:141:48`)
 
@@ -369,11 +366,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------- | ------------------------------- |
 | 100.0% |       4 | `composeExtensions` | `./lib/fixed-points.nix:346:17` |
 
-##### `primop all` (`./lib/modules.nix:1253:17`)
+##### `primop getAttr` (`«nix-internal»/derivation-internal.nix:50:17`)
 
-|      % | Samples | Caller                   | Location                    |
-| -----: | ------: | ------------------------ | --------------------------- |
-| 100.0% |       4 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
+|     % | Samples | Caller                                                 | Location                                       |
+| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------- |
+| 25.0% |       1 | `primop derivationStrict:gnu-config-2024-01-01`        | `«nix-internal»/derivation-internal.nix:37:12` |
+| 25.0% |       1 | `primop derivationStrict:libedit-20251016-3.1`         | `«nix-internal»/derivation-internal.nix:37:12` |
+| 25.0% |       1 | `primop derivationStrict:postgresql-and-plugins-16.14` | `«nix-internal»/derivation-internal.nix:37:12` |
+| 25.0% |       1 | `primop derivationStrict:system-path`                  | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `primop mapAttrs` (`./pkgs/stdenv/generic/make-derivation.nix:1006:9`)
 
@@ -386,15 +386,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                                  | Location                                       |
 | ----: | ------: | ------------------------------------------------------- | ---------------------------------------------- |
 | 25.0% |       1 | `primop derivationStrict:ansi-wl-pprint-1.0.2`          | `«nix-internal»/derivation-internal.nix:37:12` |
-| 25.0% |       1 | `primop derivationStrict:optparse-applicative-0.18.1.0` | `«nix-internal»/derivation-internal.nix:37:12` |
 | 25.0% |       1 | `primop derivationStrict:network-uri-2.6.4.2`           | `«nix-internal»/derivation-internal.nix:37:12` |
+| 25.0% |       1 | `primop derivationStrict:optparse-applicative-0.18.1.0` | `«nix-internal»/derivation-internal.nix:37:12` |
 | 25.0% |       1 | `primop derivationStrict:singleton-bool-0.1.8`          | `«nix-internal»/derivation-internal.nix:37:12` |
-
-##### `primop mapAttrs` (`./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:42:19`)
-
-|      % | Samples | Caller                                                   | Location                                       |
-| -----: | ------: | -------------------------------------------------------- | ---------------------------------------------- |
-| 100.0% |       3 | `primop derivationStrict:minimal-bootstrap-test-builder` | `«nix-internal»/derivation-internal.nix:37:12` |
 
 ##### `primop any` (`./pkgs/stdenv/generic/make-derivation.nix:519:7`)
 
@@ -414,18 +408,31 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------ | --------------------------- |
 | 100.0% |       3 | `primop any` | `./lib/modules.nix:1209:14` |
 
+##### `primop mapAttrs` (`./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:42:19`)
+
+|      % | Samples | Caller                                                   | Location                                       |
+| -----: | ------: | -------------------------------------------------------- | ---------------------------------------------- |
+| 100.0% |       3 | `primop derivationStrict:minimal-bootstrap-test-builder` | `«nix-internal»/derivation-internal.nix:37:12` |
+
 ##### `primop any` (`./lib/modules.nix:1209:14`)
 
 |     % | Samples | Caller                   | Location                    |
 | ----: | ------: | ------------------------ | --------------------------- |
-| 50.0% |       1 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
 | 50.0% |       1 | `(anonymous)`            | `./lib/asserts.nix:195:54`  |
+| 50.0% |       1 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
 
-##### `primop removeAttrs` (`./pkgs/stdenv/generic/make-derivation.nix:650:25`)
+##### `primop concatMap` (`./lib/modules.nix:1434:18`)
 
-|      % | Samples | Caller                   | Location                                           |
-| -----: | ------: | ------------------------ | -------------------------------------------------- |
-| 100.0% |       2 | `makeDerivationArgument` | `./pkgs/stdenv/generic/make-derivation.nix:966:23` |
+|      % | Samples | Caller       | Location                    |
+| -----: | ------: | ------------ | --------------------------- |
+| 100.0% |       2 | `primop any` | `./lib/modules.nix:1209:14` |
+
+##### `primop head` (`«nix-internal»/derivation-internal.nix:60:2`)
+
+|     % | Samples | Caller        | Location                                                     |
+| ----: | ------: | ------------- | ------------------------------------------------------------ |
+| 50.0% |       1 | `(anonymous)` | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:28:17` |
+| 50.0% |       1 | `(anonymous)` | `./pkgs/stdenv/generic/make-derivation.nix:1071:8`           |
 
 ##### `primop import` (`./pkgs/stdenv/generic/make-derivation.nix:199:12`)
 
@@ -434,24 +441,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `primop derivationStrict:libxml2-2.15.3`           | `«nix-internal»/derivation-internal.nix:37:12` |
 | 50.0% |       1 | `primop derivationStrict:webkitgtk-2.52.4+abi=6.0` | `«nix-internal»/derivation-internal.nix:37:12` |
 
-##### `primop head` (`«nix-internal»/derivation-internal.nix:60:2`)
-
-|     % | Samples | Caller        | Location                                                     |
-| ----: | ------: | ------------- | ------------------------------------------------------------ |
-| 50.0% |       1 | `(anonymous)` | `./pkgs/stdenv/generic/make-derivation.nix:1071:8`           |
-| 50.0% |       1 | `(anonymous)` | `./pkgs/os-specific/linux/minimal-bootstrap/utils.nix:28:17` |
-
 ##### `primop length` (`./lib/modules.nix:886:34`)
 
 |      % | Samples | Caller        | Location                   |
 | -----: | ------: | ------------- | -------------------------- |
 | 100.0% |       2 | `(anonymous)` | `./lib/modules.nix:925:40` |
-
-##### `primop concatMap` (`./lib/modules.nix:1434:18`)
-
-|      % | Samples | Caller       | Location                    |
-| -----: | ------: | ------------ | --------------------------- |
-| 100.0% |       2 | `primop any` | `./lib/modules.nix:1209:14` |
 
 ##### `primop lessThan` (`./lib/strings.nix:2910:28`)
 
@@ -459,11 +453,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | -------------------------------------------------- |
 | 100.0% |       2 | `(anonymous)` | `./pkgs/stdenv/generic/make-derivation.nix:682:13` |
 
-##### `primop concatMap` (`./lib/modules.nix:495:26`)
+##### `primop removeAttrs` (`./pkgs/stdenv/generic/make-derivation.nix:650:25`)
 
-|      % | Samples | Caller        | Location                   |
-| -----: | ------: | ------------- | -------------------------- |
-| 100.0% |       1 | `primop elem` | `./lib/modules.nix:497:27` |
+|      % | Samples | Caller                   | Location                                           |
+| -----: | ------: | ------------------------ | -------------------------------------------------- |
+| 100.0% |       2 | `makeDerivationArgument` | `./pkgs/stdenv/generic/make-derivation.nix:966:23` |
+
+##### `primop any` (`./pkgs/stdenv/generic/make-derivation.nix:519:42`)
+
+|      % | Samples | Caller                   | Location                                           |
+| -----: | ------: | ------------------------ | -------------------------------------------------- |
+| 100.0% |       1 | `makeDerivationArgument` | `./pkgs/stdenv/generic/make-derivation.nix:966:23` |
 
 ### Total samples
 
@@ -471,15 +471,15 @@ Functions with the most samples collected within the function and its callees.
 
 |     % | Samples | Function                   | Location                                                |
 | ----: | ------: | -------------------------- | ------------------------------------------------------- |
-| 92.3% |     899 | `primop addErrorContext`   | `./lib/modules.nix:1147:15`                             |
 | 92.3% |     899 | `(anonymous)`              | `./lib/attrsets.nix:1193:85`                            |
+| 92.3% |     899 | `primop addErrorContext`   | `./lib/modules.nix:1147:15`                             |
 | 91.1% |     887 | `primop getAttr`           | `«nix-internal»/derivation-internal.nix:50:17`          |
 | 87.4% |     851 | `(anonymous)`              | `<unknown>`                                             |
-| 80.3% |     782 | `primop isAttrs`           | `./lib/modules.nix:1228:15`                             |
 | 80.3% |     782 | `primop addErrorContext`   | `./lib/modules.nix:1227:11`                             |
+| 80.3% |     782 | `primop isAttrs`           | `./lib/modules.nix:1228:15`                             |
 | 77.9% |     759 | `primop head`              | `./lib/attrsets.nix:1719:13`                            |
-| 77.8% |     758 | `checkAssertWarn`          | `./nixos/modules/system/activation/top-level.nix:78:26` |
 | 77.8% |     758 | `(anonymous)`              | `./nixos/default.nix:21:12`                             |
+| 77.8% |     758 | `checkAssertWarn`          | `./nixos/modules/system/activation/top-level.nix:78:26` |
 | 60.4% |     588 | `fold'`                    | `./lib/lists.nix:143:5`                                 |
 | 60.3% |     587 | `foldr`                    | `./lib/trivial.nix:1051:33`                             |
 | 60.3% |     587 | `showWarnings`             | `./lib/asserts.nix:200:7`                               |
@@ -489,8 +489,8 @@ Functions with the most samples collected within the function and its callees.
 | 46.6% |     454 | `(anonymous)`              | `./lib/attrsets.nix:667:60`                             |
 | 46.6% |     454 | `filterAttrs`              | `./lib/types.nix:1019:17`                               |
 | 46.6% |     454 | `primop mapAttrs`          | `./lib/types.nix:1025:21`                               |
-| 41.7% |     406 | `mkDerivationSimple`       | `./pkgs/stdenv/generic/make-derivation.nix:308:22`      |
 | 41.7% |     406 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:225:29`      |
+| 41.7% |     406 | `mkDerivationSimple`       | `./pkgs/stdenv/generic/make-derivation.nix:308:22`      |
 
 #### Categories
 
@@ -501,25 +501,25 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Samples | Function                   | Location                                                |
 | ----: | ------: | -------------------------- | ------------------------------------------------------- |
 | 92.3% |     899 | `(anonymous)`              | `./lib/attrsets.nix:1193:85`                            |
-| 77.8% |     758 | `checkAssertWarn`          | `./nixos/modules/system/activation/top-level.nix:78:26` |
 | 77.8% |     758 | `(anonymous)`              | `./nixos/default.nix:21:12`                             |
+| 77.8% |     758 | `checkAssertWarn`          | `./nixos/modules/system/activation/top-level.nix:78:26` |
 | 60.4% |     588 | `fold'`                    | `./lib/lists.nix:143:5`                                 |
 | 60.3% |     587 | `foldr`                    | `./lib/trivial.nix:1051:33`                             |
 | 60.3% |     587 | `showWarnings`             | `./lib/asserts.nix:200:7`                               |
 | 47.1% |     459 | `(anonymous)`              | `./lib/attrsets.nix:667:53`                             |
 | 46.6% |     454 | `(anonymous)`              | `./lib/attrsets.nix:667:60`                             |
 | 46.6% |     454 | `filterAttrs`              | `./lib/types.nix:1019:17`                               |
-| 41.7% |     406 | `mkDerivationSimple`       | `./pkgs/stdenv/generic/make-derivation.nix:308:22`      |
 | 41.7% |     406 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:225:29`      |
+| 41.7% |     406 | `mkDerivationSimple`       | `./pkgs/stdenv/generic/make-derivation.nix:308:22`      |
 | 39.8% |     388 | `(anonymous)`              | `./lib/trivial.nix:1211:22`                             |
 | 39.8% |     388 | `toFunction`               | `./pkgs/stdenv/generic/make-derivation.nix:225:55`      |
-| 39.7% |     387 | `filterAttrs`              | `./nixos/modules/config/shells-environment.nix:94:11`   |
 | 39.7% |     387 | `(anonymous)`              | `./lib/modules.nix:1136:35`                             |
 | 39.7% |     387 | `(anonymous)`              | `./nixos/modules/system/activation/top-level.nix:71:8`  |
+| 39.7% |     387 | `filterAttrs`              | `./nixos/modules/config/shells-environment.nix:94:11`   |
 | 39.7% |     387 | `mkDerivation`             | `./nixos/modules/system/activation/top-level.nix:58:16` |
 | 39.6% |     386 | `(anonymous)`              | `./nixos/modules/services/x11/xserver.nix:968:13`       |
 | 39.6% |     386 | `optionalString`           | `./nixos/modules/services/x11/xserver.nix:967:13`       |
-| 34.9% |     340 | `dischargeProperties`      | `./lib/modules.nix:1200:80`                             |
+| 34.9% |     340 | `(anonymous)`              | `./lib/modules.nix:1190:11`                             |
 
 ##### Native
 
@@ -527,22 +527,22 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | --------------------------------------- | -------------------------------------------------------- |
 | 92.3% |     899 | `primop addErrorContext`                | `./lib/modules.nix:1147:15`                              |
 | 91.1% |     887 | `primop getAttr`                        | `«nix-internal»/derivation-internal.nix:50:17`           |
-| 80.3% |     782 | `primop isAttrs`                        | `./lib/modules.nix:1228:15`                              |
 | 80.3% |     782 | `primop addErrorContext`                | `./lib/modules.nix:1227:11`                              |
+| 80.3% |     782 | `primop isAttrs`                        | `./lib/modules.nix:1228:15`                              |
 | 77.9% |     759 | `primop head`                           | `./lib/attrsets.nix:1719:13`                             |
 | 47.4% |     462 | `primop removeAttrs`                    | `./lib/attrsets.nix:667:28`                              |
 | 47.2% |     460 | `primop filter`                         | `./lib/attrsets.nix:667:45`                              |
 | 46.6% |     454 | `primop mapAttrs`                       | `./lib/types.nix:1025:21`                                |
 | 41.3% |     402 | `primop any`                            | `./lib/modules.nix:1209:14`                              |
 | 39.8% |     388 | `primop isFunction`                     | `./lib/trivial.nix:1131:8`                               |
-| 39.7% |     387 | `primop mapAttrs`                       | `./nixos/modules/config/shells-environment.nix:93:9`     |
 | 39.7% |     387 | `primop concatStringsSep`               | `./nixos/modules/system/activation/top-level.nix:376:22` |
+| 39.7% |     387 | `primop mapAttrs`                       | `./nixos/modules/config/shells-environment.nix:93:9`     |
 | 39.6% |     386 | `primop derivationStrict:xkb-validated` | `«nix-internal»/derivation-internal.nix:37:12`           |
 | 39.5% |     385 | `primop derivationStrict:system-path`   | `«nix-internal»/derivation-internal.nix:37:12`           |
 | 34.9% |     340 | `primop addErrorContext`                | `./lib/modules.nix:1200:14`                              |
-| 34.9% |     340 | `primop map`                            | `./lib/modules.nix:1191:11`                              |
 | 34.9% |     340 | `primop concatMap`                      | `./lib/modules.nix:1189:26`                              |
 | 34.9% |     340 | `primop length`                         | `./lib/modules.nix:1424:8`                               |
+| 34.9% |     340 | `primop map`                            | `./lib/modules.nix:1191:11`                              |
 | 22.8% |     222 | `primop all`                            | `./lib/modules.nix:1253:17`                              |
 | 20.6% |     201 | `primop length`                         | `./lib/lists.nix:140:13`                                 |
 
@@ -556,12 +556,6 @@ Categories accounting for at least 1.0% of self samples.
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `primop addErrorContext` (`./lib/modules.nix:1147:15`)
-
-|      % | Samples | Caller        | Location                     |
-| -----: | ------: | ------------- | ---------------------------- |
-| 100.0% |     899 | `(anonymous)` | `./lib/attrsets.nix:1193:85` |
-
 ##### `(anonymous)` (`./lib/attrsets.nix:1193:85`)
 
 |     % | Samples | Caller        | Location                                                |
@@ -571,6 +565,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 42.9% |     386 | `(anonymous)` | `./nixos/modules/services/x11/xserver.nix:968:13`       |
 | 22.2% |     200 | `(anonymous)` | `./nixos/modules/system/activation/top-level.nix:78:72` |
 | 15.7% |     141 | `(anonymous)` | `./nixos/modules/system/boot/systemd.nix:551:20`        |
+
+##### `primop addErrorContext` (`./lib/modules.nix:1147:15`)
+
+|      % | Samples | Caller        | Location                     |
+| -----: | ------: | ------------- | ---------------------------- |
+| 100.0% |     899 | `(anonymous)` | `./lib/attrsets.nix:1193:85` |
 
 ##### `primop getAttr` (`«nix-internal»/derivation-internal.nix:50:17`)
 
@@ -589,14 +589,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 89.2% |     759 | `primop head`        | `./lib/attrsets.nix:1719:13`                    |
 | 16.6% |     141 | `primop concatLists` | `./nixos/modules/system/boot/systemd.nix:547:7` |
 |  4.9% |      42 | `primop isList`      | `./lib/lists.nix:448:19`                        |
-|  4.7% |      40 | `primop map`         | `./lib/modules.nix:947:15`                      |
 |  4.7% |      40 | `primop concatLists` | `./lib/modules.nix:944:11`                      |
-
-##### `primop isAttrs` (`./lib/modules.nix:1228:15`)
-
-|      % | Samples | Caller                   | Location                    |
-| -----: | ------: | ------------------------ | --------------------------- |
-| 100.0% |     782 | `primop addErrorContext` | `./lib/modules.nix:1227:11` |
+|  4.7% |      40 | `primop map`         | `./lib/modules.nix:947:15`                      |
 
 ##### `primop addErrorContext` (`./lib/modules.nix:1227:11`)
 
@@ -605,8 +599,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 99.4% |     777 | `primop addErrorContext` | `./lib/modules.nix:1147:15`                      |
 | 56.9% |     445 | `(anonymous)`            | `./lib/attrsets.nix:667:60`                      |
 | 12.7% |      99 | `(anonymous)`            | `./lib/types.nix:724:29`                         |
-|  0.1% |       1 | `primop stringLength`    | `./nixos/modules/config/users-groups.nix:149:15` |
 |  0.1% |       1 | `(anonymous)`            | `<unknown>`                                      |
+|  0.1% |       1 | `primop stringLength`    | `./nixos/modules/config/users-groups.nix:149:15` |
+
+##### `primop isAttrs` (`./lib/modules.nix:1228:15`)
+
+|      % | Samples | Caller                   | Location                    |
+| -----: | ------: | ------------------------ | --------------------------- |
+| 100.0% |     782 | `primop addErrorContext` | `./lib/modules.nix:1227:11` |
 
 ##### `primop head` (`./lib/attrsets.nix:1719:13`)
 
@@ -648,7 +648,7 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 83.8% |     387 | `filterAttrs` | `./nixos/modules/config/shells-environment.nix:94:11`            |
 |  0.9% |       4 | `filterAttrs` | `./nixos/lib/systemd-lib.nix:465:15`                             |
 |  0.4% |       2 | `filterAttrs` | `./nixos/modules/services/desktops/pipewire/pipewire.nix:378:15` |
-|  0.2% |       1 | `filterAttrs` | `./nixos/modules/config/users-groups.nix:624:41`                 |
+|  0.2% |       1 | `filterAttrs` | `./nixos/modules/config/users-groups.nix:541:11`                 |
 
 ##### `primop filter` (`./lib/attrsets.nix:667:45`)
 
@@ -682,13 +682,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 85.2% |     387 | `primop removeAttrs`     | `./lib/attrsets.nix:667:28` |
 |  0.2% |       1 | `functor`                | `./lib/modules.nix:293:42`  |
 
-##### `mkDerivationSimple` (`./pkgs/stdenv/generic/make-derivation.nix:308:22`)
-
-|      % | Samples | Caller                     | Location                                           |
-| -----: | ------: | -------------------------- | -------------------------------------------------- |
-| 100.0% |     406 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:225:29` |
-|   0.2% |       1 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:245:9`  |
-
 ##### `makeDerivationExtensible` (`./pkgs/stdenv/generic/make-derivation.nix:225:29`)
 
 |     % | Samples | Caller         | Location                                                 |
@@ -698,6 +691,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  1.0% |       4 | `mkDerivation` | `./pkgs/build-support/trivial-builders/default.nix:78:5` |
 |  0.7% |       3 | `mkDerivation` | `./pkgs/development/tools/shellcheck/default.nix:28:16`  |
 |  0.5% |       2 | `mkDerivation` | `./pkgs/stdenv/adapters.nix:40:8`                        |
+
+##### `mkDerivationSimple` (`./pkgs/stdenv/generic/make-derivation.nix:308:22`)
+
+|      % | Samples | Caller                     | Location                                           |
+| -----: | ------: | -------------------------- | -------------------------------------------------- |
+| 100.0% |     406 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:225:29` |
+|   0.2% |       1 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:245:9`  |
 
 ##### `primop any` (`./lib/modules.nix:1209:14`)
 
@@ -726,12 +726,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | --------------------------- |
 | 100.0% |     388 | `(anonymous)` | `./lib/trivial.nix:1211:22` |
 
-##### `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`)
-
-|      % | Samples | Caller            | Location                                             |
-| -----: | ------: | ----------------- | ---------------------------------------------------- |
-| 100.0% |     387 | `primop mapAttrs` | `./nixos/modules/config/shells-environment.nix:93:9` |
-
 ##### `(anonymous)` (`./lib/modules.nix:1136:35`)
 
 |      % | Samples | Caller                   | Location                    |
@@ -744,23 +738,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------- | -------------------------- |
 | 100.0% |     387 | `primop isFunction` | `./lib/trivial.nix:1131:8` |
 
+##### `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`)
+
+|      % | Samples | Caller            | Location                                             |
+| -----: | ------: | ----------------- | ---------------------------------------------------- |
+| 100.0% |     387 | `primop mapAttrs` | `./nixos/modules/config/shells-environment.nix:93:9` |
+
 ##### `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`)
 
 |      % | Samples | Caller  | Location                |
 | -----: | ------: | ------- | ----------------------- |
 | 100.0% |     387 | `fold'` | `./lib/lists.nix:143:5` |
 
-##### `primop mapAttrs` (`./nixos/modules/config/shells-environment.nix:93:9`)
-
-|      % | Samples | Caller        | Location                    |
-| -----: | ------: | ------------- | --------------------------- |
-| 100.0% |     387 | `(anonymous)` | `./lib/modules.nix:1136:35` |
-
 ##### `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`)
 
 |      % | Samples | Caller           | Location                    |
 | -----: | ------: | ---------------- | --------------------------- |
 | 100.0% |     387 | `primop isAttrs` | `./lib/modules.nix:1228:15` |
+
+##### `primop mapAttrs` (`./nixos/modules/config/shells-environment.nix:93:9`)
+
+|      % | Samples | Caller        | Location                    |
+| -----: | ------: | ------------- | --------------------------- |
+| 100.0% |     387 | `(anonymous)` | `./lib/modules.nix:1136:35` |
 
 ##### `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`)
 
@@ -786,23 +786,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ---------------------------------------------- |
 | 100.0% |     385 | `primop getAttr` | `«nix-internal»/derivation-internal.nix:50:17` |
 
-##### `dischargeProperties` (`./lib/modules.nix:1200:80`)
+##### `(anonymous)` (`./lib/modules.nix:1190:11`)
 
-|      % | Samples | Caller                   | Location                    |
-| -----: | ------: | ------------------------ | --------------------------- |
-| 100.0% |     340 | `primop addErrorContext` | `./lib/modules.nix:1200:14` |
+|      % | Samples | Caller             | Location                    |
+| -----: | ------: | ------------------ | --------------------------- |
+| 100.0% |     340 | `primop concatMap` | `./lib/modules.nix:1189:26` |
 
 ##### `primop addErrorContext` (`./lib/modules.nix:1200:14`)
 
 |      % | Samples | Caller       | Location                    |
 | -----: | ------: | ------------ | --------------------------- |
 | 100.0% |     340 | `primop map` | `./lib/modules.nix:1191:11` |
-
-##### `primop map` (`./lib/modules.nix:1191:11`)
-
-|      % | Samples | Caller        | Location                    |
-| -----: | ------: | ------------- | --------------------------- |
-| 100.0% |     340 | `(anonymous)` | `./lib/modules.nix:1190:11` |
 
 ##### `primop concatMap` (`./lib/modules.nix:1189:26`)
 
@@ -815,6 +809,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller        | Location                    |
 | -----: | ------: | ------------- | --------------------------- |
 | 100.0% |     340 | `(anonymous)` | `./lib/modules.nix:1204:24` |
+
+##### `primop map` (`./lib/modules.nix:1191:11`)
+
+|      % | Samples | Caller        | Location                    |
+| -----: | ------: | ------------- | --------------------------- |
+| 100.0% |     340 | `(anonymous)` | `./lib/modules.nix:1190:11` |
 
 ##### `primop all` (`./lib/modules.nix:1253:17`)
 
@@ -835,6 +835,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `(anonymous)` (`./lib/attrsets.nix:1193:85`)
+
+|      % | Samples | Callee                   | Location                    |
+| -----: | ------: | ------------------------ | --------------------------- |
+| 100.0% |     899 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
+
 ##### `primop addErrorContext` (`./lib/modules.nix:1147:15`)
 
 |     % | Samples | Callee                   | Location                    |
@@ -844,12 +850,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 43.0% |     387 | `(anonymous)`            | `./lib/modules.nix:1136:35` |
 | 40.9% |     368 | `primop any`             | `./lib/modules.nix:1209:14` |
 | 19.7% |     177 | `primop all`             | `./lib/modules.nix:1253:17` |
-
-##### `(anonymous)` (`./lib/attrsets.nix:1193:85`)
-
-|      % | Samples | Callee                   | Location                    |
-| -----: | ------: | ------------------------ | --------------------------- |
-| 100.0% |     899 | `primop addErrorContext` | `./lib/modules.nix:1147:15` |
 
 ##### `primop getAttr` (`«nix-internal»/derivation-internal.nix:50:17`)
 
@@ -871,6 +871,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  4.7% |      40 | `primop map`         | `./lib/modules.nix:947:15`                                |
 |  4.5% |      38 | `primop concatLists` | `./lib/modules.nix:944:11`                                |
 
+##### `primop addErrorContext` (`./lib/modules.nix:1227:11`)
+
+|      % | Samples | Callee           | Location                    |
+| -----: | ------: | ---------------- | --------------------------- |
+| 100.0% |     782 | `primop isAttrs` | `./lib/modules.nix:1228:15` |
+
 ##### `primop isAttrs` (`./lib/modules.nix:1228:15`)
 
 |     % | Samples | Callee                    | Location                                                 |
@@ -881,17 +887,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 12.7% |      99 | `primop elemAt`           | `./lib/lists.nix:350:43`                                 |
 |  5.6% |      44 | `makeJobScript`           | `./nixos/lib/systemd-unit-options.nix:498:24`            |
 
-##### `primop addErrorContext` (`./lib/modules.nix:1227:11`)
-
-|      % | Samples | Callee           | Location                    |
-| -----: | ------: | ---------------- | --------------------------- |
-| 100.0% |     782 | `primop isAttrs` | `./lib/modules.nix:1228:15` |
-
 ##### `primop head` (`./lib/attrsets.nix:1719:13`)
 
 |      % | Samples | Callee        | Location    |
 | -----: | ------: | ------------- | ----------- |
 | 100.0% |     759 | `(anonymous)` | `<unknown>` |
+
+##### `(anonymous)` (`./nixos/default.nix:21:12`)
+
+|      % | Samples | Callee        | Location                     |
+| -----: | ------: | ------------- | ---------------------------- |
+| 100.0% |     758 | `primop head` | `./lib/attrsets.nix:1719:13` |
 
 ##### `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`)
 
@@ -899,12 +905,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------- | -------------------------- |
 | 77.4% |     587 | `showWarnings` | `./lib/asserts.nix:200:7`  |
 | 22.6% |     171 | `primop map`   | `./lib/asserts.nix:195:26` |
-
-##### `(anonymous)` (`./nixos/default.nix:21:12`)
-
-|      % | Samples | Callee        | Location                     |
-| -----: | ------: | ------------- | ---------------------------- |
-| 100.0% |     758 | `primop head` | `./lib/attrsets.nix:1719:13` |
 
 ##### `fold'` (`./lib/lists.nix:143:5`)
 
@@ -927,13 +927,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `primop removeAttrs` (`./lib/attrsets.nix:667:28`)
 
-|     % | Samples | Callee               | Location                                                         |
-| ----: | ------: | -------------------- | ---------------------------------------------------------------- |
-| 99.6% |     460 | `primop filter`      | `./lib/attrsets.nix:667:45`                                      |
-| 83.8% |     387 | `primop mapAttrs`    | `./lib/types.nix:1025:21`                                        |
-|  0.4% |       2 | `(anonymous)`        | `./nixos/modules/services/desktops/pipewire/pipewire.nix:378:91` |
-|  0.2% |       1 | `(anonymous)`        | `./nixos/modules/services/databases/postgresql.nix:60:86`        |
-|  0.2% |       1 | `primop removeAttrs` | `./nixos/modules/system/boot/systemd.nix:652:24`                 |
+|     % | Samples | Callee            | Location                                                         |
+| ----: | ------: | ----------------- | ---------------------------------------------------------------- |
+| 99.6% |     460 | `primop filter`   | `./lib/attrsets.nix:667:45`                                      |
+| 83.8% |     387 | `primop mapAttrs` | `./lib/types.nix:1025:21`                                        |
+|  0.4% |       2 | `(anonymous)`     | `./nixos/modules/services/desktops/pipewire/pipewire.nix:378:91` |
+|  0.2% |       1 | `(anonymous)`     | `./nixos/modules/services/databases/postgresql.nix:60:86`        |
+|  0.2% |       1 | `(anonymous)`     | `./nixos/modules/system/boot/systemd/user.nix:210:23`            |
 
 ##### `primop filter` (`./lib/attrsets.nix:667:45`)
 
@@ -968,6 +968,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | ------------------------- |
 | 100.0% |     454 | `filterAttrs` | `./lib/types.nix:1019:17` |
 
+##### `makeDerivationExtensible` (`./pkgs/stdenv/generic/make-derivation.nix:225:29`)
+
+|      % | Samples | Callee               | Location                                           |
+| -----: | ------: | -------------------- | -------------------------------------------------- |
+| 100.0% |     406 | `mkDerivationSimple` | `./pkgs/stdenv/generic/make-derivation.nix:308:22` |
+
 ##### `mkDerivationSimple` (`./pkgs/stdenv/generic/make-derivation.nix:308:22`)
 
 |     % | Samples | Callee             | Location                                           |
@@ -975,12 +981,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 95.6% |     388 | `toFunction`       | `./pkgs/stdenv/generic/make-derivation.nix:225:55` |
 |  6.7% |      27 | `extendDerivation` | `./pkgs/stdenv/generic/make-derivation.nix:1015:5` |
 |  0.5% |       2 | `(anonymous)`      | `./pkgs/stdenv/generic/make-derivation.nix:236:14` |
-
-##### `makeDerivationExtensible` (`./pkgs/stdenv/generic/make-derivation.nix:225:29`)
-
-|      % | Samples | Callee               | Location                                           |
-| -----: | ------: | -------------------- | -------------------------------------------------- |
-| 100.0% |     406 | `mkDerivationSimple` | `./pkgs/stdenv/generic/make-derivation.nix:308:22` |
 
 ##### `primop any` (`./lib/modules.nix:1209:14`)
 
@@ -1010,12 +1010,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.7% |     387 | `(anonymous)`   | `./nixos/modules/system/activation/top-level.nix:71:8`          |
 |  0.3% |       1 | `optionalAttrs` | `./pkgs/development/haskell-modules/generic-builder.nix:1115:8` |
 
-##### `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`)
-
-|      % | Samples | Callee               | Location                    |
-| -----: | ------: | -------------------- | --------------------------- |
-| 100.0% |     387 | `primop removeAttrs` | `./lib/attrsets.nix:667:28` |
-
 ##### `(anonymous)` (`./lib/modules.nix:1136:35`)
 
 |      % | Samples | Callee            | Location                                             |
@@ -1028,17 +1022,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | ---------------------------- |
 | 100.0% |     387 | `(anonymous)` | `./lib/attrsets.nix:1193:85` |
 
+##### `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`)
+
+|      % | Samples | Callee               | Location                    |
+| -----: | ------: | -------------------- | --------------------------- |
+| 100.0% |     387 | `primop removeAttrs` | `./lib/attrsets.nix:667:28` |
+
 ##### `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`)
 
 |      % | Samples | Callee                     | Location                                           |
 | -----: | ------: | -------------------------- | -------------------------------------------------- |
 | 100.0% |     387 | `makeDerivationExtensible` | `./pkgs/stdenv/generic/make-derivation.nix:225:29` |
-
-##### `primop mapAttrs` (`./nixos/modules/config/shells-environment.nix:93:9`)
-
-|      % | Samples | Callee        | Location                                              |
-| -----: | ------: | ------------- | ----------------------------------------------------- |
-| 100.0% |     387 | `filterAttrs` | `./nixos/modules/config/shells-environment.nix:94:11` |
 
 ##### `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`)
 
@@ -1046,6 +1040,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------- | ---------------------------------------------- |
 | 99.7% |     386 | `primop getAttr` | `«nix-internal»/derivation-internal.nix:50:17` |
 |  0.3% |       1 | `(anonymous)`    | `./lib/types.nix:743:26`                       |
+
+##### `primop mapAttrs` (`./nixos/modules/config/shells-environment.nix:93:9`)
+
+|      % | Samples | Callee        | Location                                              |
+| -----: | ------: | ------------- | ----------------------------------------------------- |
+| 100.0% |     387 | `filterAttrs` | `./nixos/modules/config/shells-environment.nix:94:11` |
 
 ##### `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`)
 
@@ -1074,27 +1074,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  4.7% |      18 | `(anonymous)`    | `./pkgs/build-support/buildenv/default.nix:113:30` |
 |  0.3% |       1 | `(anonymous)`    | `./pkgs/build-support/buildenv/default.nix:114:11` |
 
-##### `dischargeProperties` (`./lib/modules.nix:1200:80`)
+##### `(anonymous)` (`./lib/modules.nix:1190:11`)
 
-|     % | Samples | Callee                | Location                                                  |
-| ----: | ------: | --------------------- | --------------------------------------------------------- |
-| 49.1% |     167 | `primop isBool`       | `./lib/modules.nix:1380:10`                               |
-| 41.5% |     141 | `primop concatLists`  | `./nixos/modules/system/boot/systemd.nix:547:7`           |
-| 31.8% |     108 | `primop getAttr`      | `«nix-internal»/derivation-internal.nix:50:17`            |
-| 16.5% |      56 | `dischargeProperties` | `./lib/modules.nix:1381:31`                               |
-| 12.4% |      42 | `flatten`             | `./nixos/modules/system/boot/systemd/tmpfiles.nix:211:11` |
+|      % | Samples | Callee       | Location                    |
+| -----: | ------: | ------------ | --------------------------- |
+| 100.0% |     340 | `primop map` | `./lib/modules.nix:1191:11` |
 
 ##### `primop addErrorContext` (`./lib/modules.nix:1200:14`)
 
 |      % | Samples | Callee                | Location                    |
 | -----: | ------: | --------------------- | --------------------------- |
 | 100.0% |     340 | `dischargeProperties` | `./lib/modules.nix:1200:80` |
-
-##### `primop map` (`./lib/modules.nix:1191:11`)
-
-|      % | Samples | Callee                   | Location                    |
-| -----: | ------: | ------------------------ | --------------------------- |
-| 100.0% |     340 | `primop addErrorContext` | `./lib/modules.nix:1200:14` |
 
 ##### `primop concatMap` (`./lib/modules.nix:1189:26`)
 
@@ -1107,6 +1097,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee             | Location                    |
 | -----: | ------: | ------------------ | --------------------------- |
 | 100.0% |     340 | `primop concatMap` | `./lib/modules.nix:1189:26` |
+
+##### `primop map` (`./lib/modules.nix:1191:11`)
+
+|      % | Samples | Callee                   | Location                    |
+| -----: | ------: | ------------------------ | --------------------------- |
+| 100.0% |     340 | `primop addErrorContext` | `./lib/modules.nix:1200:14` |
 
 ##### `primop all` (`./lib/modules.nix:1253:17`)
 
@@ -1137,13 +1133,13 @@ Call stacks with the most samples collected in their leaf frame.
 | 0.6% |       6 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:631:18`) ← `primop derivationStrict:pandoc-3.7.0.2` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:pandoc-cli-3.7.0.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:nuspell-5.1.7` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:enchant-2.6.9` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:webkitgtk-2.52.4+abi=6.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:evolution-data-server-3.60.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gnome-shell-50.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:system-path` (37:12) ← `primop getAttr` (50:17) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop removeAttrs` (`./lib/attrsets.nix:667:28`) ← `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`) ← `primop mapAttrs` (93:9) ← `(anonymous)` (`./lib/modules.nix:1136:35`) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`) ← `optionalString` (967:13) ← `primop derivationStrict:xkb-validated` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:71:8`) ← `primop isFunction` (`./lib/trivial.nix:1131:8`) ← `(anonymous)` (1211:22) ← `toFunction` (`./pkgs/stdenv/generic/make-derivation.nix:225:55`) ← `mkDerivationSimple` (308:22) ← `makeDerivationExtensible` (225:29) ← `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`) ← `fold'` (`./lib/lists.nix:143:5`) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 0.5% |       5 | `mkCrate` (`./pkgs/build-support/rust/import-cargo-lock.nix:156:5`) ← `primop toString` (318:28) ← `primop derivationStrict:cargo-vendor-dir` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:switch-to-configuration-0.1.0` (37:12) ← `primop getAttr` (50:17) ← `getExe'` (`./lib/meta.nix:528:5`) ← `getExe` (`./nixos/modules/system/activation/switchable-system.nix:54:20`) ← `dischargeProperties` (`./lib/modules.nix:1381:31`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/activatable-system.nix:82:73`) ← `dischargeProperties` (`./lib/modules.nix:1381:31`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:43:7`) ← `primop derivationStrict:nixos-system-profiler-26.11pre-git` (`«nix-internal»/derivation-internal.nix:37:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 0.4% |       4 | `(anonymous)` ← `primop toString` (`./nixos/lib/systemd-lib.nix:463:11`) ← `primop derivationStrict:initrd-units` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop toString` (`./lib/types.nix:695:41`) ← `primop substring` (695:26) ← `check` (`./lib/modules.nix:1253:27`) ← `(anonymous)` (1253:22) ← `primop all` (1253:17) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./lib/modules.nix:849:21`) ← `primop isAttrs` (1228:15) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop toJSON` (`./pkgs/build-support/kernel/make-initrd-ng.nix:80:18`) ← `primop derivationStrict:initrd-linux-6.18.37` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `optionalString` (`./nixos/modules/system/boot/kernel.nix:411:13`) ← `dischargeProperties` (`./lib/modules.nix:1381:31`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:43:7`) ← `primop derivationStrict:nixos-system-profiler-26.11pre-git` (`«nix-internal»/derivation-internal.nix:37:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| 0.3% |       3 | `mkCrate` (`./pkgs/build-support/rust/import-cargo-lock.nix:156:5`) ← `primop toString` (318:28) ← `primop derivationStrict:cargo-vendor-dir` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:nixos-init-0.1.0` (37:12) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./lib/strings.nix:612:5`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/initrd.nix:706:15`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/lib/systemd-unit-options.nix:497:16`) ← `primop isBool` (`./lib/modules.nix:1380:10`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/initrd.nix:125:30`) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd/initrd.nix:124:16`) ← `dischargeProperties` (`./lib/modules.nix:1381:31`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:199:35`) ← `primop map` (199:11) ← `primop filter` (198:17) ← `primop length` (202:21) ← `primop lessThan` (202:38) ← `optional` (202:7) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 0.3% |       3 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`) ← `primop derivationStrict:xvfb-21.1.23` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:libxkbcommon-1.13.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gtk+3-3.24.52` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qtbase-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qt5compat-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:v4l-utils-1.32.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libdisplay-info-0.3.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:mesa-26.1.3` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:graphics-drivers` (37:12) ← `primop getAttr` (50:17) ← `primop toString` (`./nixos/modules/hardware/graphics.nix:134:44`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:218:73`) ← `primop match` (218:29) ← `optional` (218:15) ← `(anonymous)` ← `primop isList` (`./lib/lists.nix:448:19`) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:211:11`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 0.3% |       3 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`) ← `primop derivationStrict:pipewire-1.6.5` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:openal-soft-1.24.3` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gst-plugins-bad-1.26.11` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gtk4-4.22.4` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:ibus-1.5.33` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:ibus-with-plugins-1.5.33` (37:12) ← `primop getAttr` (50:17) ← `primop toString` (`./lib/types.nix:695:41`) ← `primop substring` (695:26) ← `check` (1220:31) ← `check` (`./lib/modules.nix:1253:27`) ← `(anonymous)` (1253:22) ← `primop all` (1253:17) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/i18n/input-method/default.nix:106:7`) ← `primop elemAt` (`./lib/lists.nix:350:43`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/types.nix:724:29`) ← `primop filter` (724:21) ← `primop map` (743:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/config/system-path.nix:209:15`) ← `primop map` (`./pkgs/build-support/buildenv/default.nix:113:25`) ← `primop derivationStrict:system-path` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop removeAttrs` (`./lib/attrsets.nix:667:28`) ← `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`) ← `primop mapAttrs` (93:9) ← `(anonymous)` (`./lib/modules.nix:1136:35`) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`) ← `optionalString` (967:13) ← `primop derivationStrict:xkb-validated` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:71:8`) ← `primop isFunction` (`./lib/trivial.nix:1131:8`) ← `(anonymous)` (1211:22) ← `toFunction` (`./pkgs/stdenv/generic/make-derivation.nix:225:55`) ← `mkDerivationSimple` (308:22) ← `makeDerivationExtensible` (225:29) ← `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`) ← `fold'` (`./lib/lists.nix:143:5`) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 0.3% |       3 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`) ← `primop derivationStrict:xvfb-21.1.23` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:libxkbcommon-1.13.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gtk+3-3.24.52` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qtbase-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qt5compat-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:v4l-utils-1.32.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libdisplay-info-0.3.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:mesa-26.1.3` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:graphics-drivers` (37:12) ← `primop getAttr` (50:17) ← `primop toString` (`./nixos/modules/hardware/graphics.nix:134:44`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:218:73`) ← `primop match` (218:29) ← `optional` (218:15) ← `(anonymous)` ← `primop isList` (`./lib/lists.nix:448:19`) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:211:11`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 0.3% |       3 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:631:18`) ← `primop derivationStrict:quickcheck-instances-0.3.33` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:aeson-2.2.4.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:ShellCheck-0.11.0` (37:12) ← `primop getAttr` (50:17) ← `getExe'` (`./lib/meta.nix:528:5`) ← `getExe` (`./pkgs/build-support/trivial-builders/default.nix:330:15`) ← `optionalString` (327:31) ← `primop derivationStrict:unit-script-wpa_supplicant-start` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `getExe'` (`./lib/meta.nix:528:5`) ← `getExe` (`./nixos/lib/systemd-lib.nix:587:5`) ← `makeJobScript` (`./nixos/lib/systemd-unit-options.nix:498:24`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd.nix:551:20`) ← `optional` (556:14) ← `primop concatLists` (555:11) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd.nix:547:7`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`) ← `primop derivationStrict:nginx-1.30.3` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/lib/systemd-unit-options.nix:489:16`) ← `primop isBool` (`./lib/modules.nix:1380:10`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/security/acme/mk-cert-ownership-assertion.nix:11:18`) ← `svcUser` (20:5) ← `(anonymous)` (19:5) ← `primop all` (18:15) ← `(anonymous)` (`./lib/asserts.nix:195:54`) ← `primop filter` (195:46) ← `primop map` (195:26) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:582:18`) ← `primop derivationStrict:xauth-1.1.5` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `getExe'` (`./lib/meta.nix:528:5`) ← `getExe` (`./nixos/modules/services/networking/ssh/sshd.nix:903:66`) ← `primop concatStringsSep` (894:9) ← `primop isString` (`./lib/modules.nix:1253:27`) ← `(anonymous)` (1253:22) ← `primop all` (1253:17) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/services/networking/ssh/sshd.nix:944:168`) ← `primop match` (944:14) ← `(anonymous)` (`./lib/asserts.nix:195:54`) ← `primop filter` (195:46) ← `primop map` (195:26) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:631:18`) ← `primop derivationStrict:gtk+3-3.24.52` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:qtbase-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qt5compat-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:v4l-utils-1.32.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libdisplay-info-0.3.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:mesa-26.1.3` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:graphics-drivers` (37:12) ← `primop getAttr` (50:17) ← `primop toString` (`./nixos/modules/hardware/graphics.nix:134:44`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:218:73`) ← `primop match` (218:29) ← `optional` (218:15) ← `(anonymous)` ← `primop isList` (`./lib/lists.nix:448:19`) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:211:11`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:631:18`) ← `primop derivationStrict:qtbase-6.11.1` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:qttools-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qttranslations-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qtbase-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:qt5compat-6.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:v4l-utils-1.32.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libdisplay-info-0.3.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:mesa-26.1.3` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:graphics-drivers` (37:12) ← `primop getAttr` (50:17) ← `primop toString` (`./nixos/modules/hardware/graphics.nix:134:44`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:218:73`) ← `primop match` (218:29) ← `optional` (218:15) ← `(anonymous)` ← `primop isList` (`./lib/lists.nix:448:19`) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (448:13) ← `primop concatMap` (448:33) ← `flatten` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:211:11`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 0.2% |       2 | `mkCrate` (`./pkgs/build-support/rust/import-cargo-lock.nix:156:5`) ← `primop toString` (318:28) ← `primop derivationStrict:cargo-vendor-dir` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:make-initrd-ng-0.1.0` (37:12) ← `primop getAttr` (50:17) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd.nix:551:20`) ← `optional` (556:14) ← `primop concatLists` (555:11) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd.nix:547:7`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 0.3% |       3 | `mkCrate` (`./pkgs/build-support/rust/import-cargo-lock.nix:156:5`) ← `primop toString` (318:28) ← `primop derivationStrict:cargo-vendor-dir` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:nixos-init-0.1.0` (37:12) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./lib/strings.nix:612:5`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/initrd.nix:706:15`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/lib/systemd-unit-options.nix:497:16`) ← `primop isBool` (`./lib/modules.nix:1380:10`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/initrd.nix:125:30`) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd/initrd.nix:124:16`) ← `dischargeProperties` (`./lib/modules.nix:1381:31`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd/tmpfiles.nix:199:35`) ← `primop map` (199:11) ← `primop filter` (198:17) ← `primop length` (202:21) ← `primop lessThan` (202:38) ← `optional` (202:7) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 0.2% |       2 | `(anonymous)` ← `primop toString` (`./nixos/lib/systemd-lib.nix:463:11`) ← `primop derivationStrict:user-units` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop toString` (`./lib/types.nix:695:41`) ← `primop substring` (695:26) ← `check` (`./lib/modules.nix:1253:27`) ← `(anonymous)` (1253:22) ← `primop all` (1253:17) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/etc/etc.nix:61:16`) ← `primop toString` (`./lib/strings.nix:1220:16`) ← `primop match` (1222:8) ← `escapeShellArg` (1218:5) ← `primop concatStringsSep` (262:5) ← `concatMapStringsSep` (`./nixos/modules/system/etc/etc.nix:58:11`) ← `(anonymous)` (57:11) ← `primop concatStringsSep` (`./lib/strings.nix:262:5`) ← `concatMapStringsSep` (`./nixos/modules/system/etc/etc.nix:56:11`) ← `primop derivationStrict:etc` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:nixos-system-profiler-26.11pre-git` (37:12)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 0.2% |       2 | `(anonymous)` (`./pkgs/build-support/buildenv/default.nix:113:30`) ← `primop derivationStrict:asciidoctor-2.0.26` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `(anonymous)` (`./pkgs/development/ruby-modules/bundler-app/default.nix:80:28`) ← `primop concatStringsSep` (`./lib/strings.nix:124:31`) ← `concatMapStrings` (`./pkgs/development/ruby-modules/bundler-app/default.nix:80:6`) ← `primop derivationStrict:asciidoctor-2.0.26` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:libndctl-83` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libblockdev-3.5.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:udisks-2.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gvfs-1.60.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gnome-online-accounts-3.58.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:evolution-data-server-3.60.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gnome-shell-50.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:system-path` (37:12) ← `primop getAttr` (50:17) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop removeAttrs` (`./lib/attrsets.nix:667:28`) ← `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`) ← `primop mapAttrs` (93:9) ← `(anonymous)` (`./lib/modules.nix:1136:35`) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`) ← `optionalString` (967:13) ← `primop derivationStrict:xkb-validated` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:71:8`) ← `primop isFunction` (`./lib/trivial.nix:1131:8`) ← `(anonymous)` (1211:22) ← `toFunction` (`./pkgs/stdenv/generic/make-derivation.nix:225:55`) ← `mkDerivationSimple` (308:22) ← `makeDerivationExtensible` (225:29) ← `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`) ← `fold'` (`./lib/lists.nix:143:5`) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 0.2% |       2 | `(anonymous)` (`./pkgs/development/ruby-modules/bundled-common/functions.nix:152:24`) ← `primop derivationStrict:ruby3.4-asciidoctor-pdf-2.3.24` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:asciidoctor-2.0.26` (37:12) ← `primop getAttr` (50:17) ← `(anonymous)` (`./pkgs/development/ruby-modules/bundler-app/default.nix:80:28`) ← `primop concatStringsSep` (`./lib/strings.nix:124:31`) ← `concatMapStrings` (`./pkgs/development/ruby-modules/bundler-app/default.nix:80:6`) ← `primop derivationStrict:asciidoctor-2.0.26` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:libndctl-83` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:libblockdev-3.5.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:udisks-2.11.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gvfs-1.60.0` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gnome-online-accounts-3.58.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:evolution-data-server-3.60.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:gnome-shell-50.2` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:system-path` (37:12) ← `primop getAttr` (50:17) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop removeAttrs` (`./lib/attrsets.nix:667:28`) ← `filterAttrs` (`./nixos/modules/config/shells-environment.nix:94:11`) ← `primop mapAttrs` (93:9) ← `(anonymous)` (`./lib/modules.nix:1136:35`) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/services/x11/xserver.nix:968:13`) ← `optionalString` (967:13) ← `primop derivationStrict:xkb-validated` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop concatStringsSep` (`./nixos/modules/system/activation/top-level.nix:376:22`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `(anonymous)` (`./lib/attrsets.nix:667:60`) ← `(anonymous)` (667:53) ← `primop filter` (667:45) ← `primop removeAttrs` (667:28) ← `filterAttrs` (`./lib/types.nix:1019:17`) ← `primop mapAttrs` (1025:21) ← `primop addErrorContext` (`./lib/modules.nix:1147:15`) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:71:8`) ← `primop isFunction` (`./lib/trivial.nix:1131:8`) ← `(anonymous)` (1211:22) ← `toFunction` (`./pkgs/stdenv/generic/make-derivation.nix:225:55`) ← `mkDerivationSimple` (308:22) ← `makeDerivationExtensible` (225:29) ← `mkDerivation` (`./nixos/modules/system/activation/top-level.nix:58:16`) ← `fold'` (`./lib/lists.nix:143:5`) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:563:18`) ← `primop derivationStrict:nix-functional-tests-2.34.7` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:nix-2.34.7` (37:12) ← `primop getAttr` (50:17) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/lib/systemd-unit-options.nix:497:16`) ← `primop isBool` (`./lib/modules.nix:1380:10`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd.nix:551:20`) ← `optional` (556:14) ← `primop concatLists` (555:11) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd.nix:547:7`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:563:18`) ← `primop derivationStrict:python3.13-anyio-4.13.0` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:python3.13-pytest-subprocess-1.5.4` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:python3.13-xonsh-0.23.7` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:xonsh-0.23.7` (37:12) ← `primop getAttr` (50:17) ← `(anonymous)` (`./lib/asserts.nix:195:54`) ← `primop filter` (195:46) ← `primop map` (195:26) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 0.2% |       2 | `(anonymous)` (`./pkgs/stdenv/generic/make-derivation.nix:563:18`) ← `primop derivationStrict:python3.13-beautifulsoup4-4.14.3` (`«nix-internal»/derivation-internal.nix:37:12`) ← `primop getAttr` (50:17) ← `primop derivationStrict:python3.13-json-schema-for-humans-1.5.1` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:nix-manual-2.34.7` (37:12) ← `primop getAttr` (50:17) ← `primop derivationStrict:nix-2.34.7` (37:12) ← `primop getAttr` (50:17) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/lib/systemd-unit-options.nix:497:16`) ← `primop isBool` (`./lib/modules.nix:1380:10`) ← `dischargeProperties` (1200:80) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/boot/systemd.nix:551:20`) ← `optional` (556:14) ← `primop concatLists` (555:11) ← `(anonymous)` ← `primop concatLists` (`./nixos/modules/system/boot/systemd.nix:547:7`) ← `dischargeProperties` (`./lib/modules.nix:1200:80`) ← `primop addErrorContext` (1200:14) ← `primop map` (1191:11) ← `(anonymous)` (1190:11) ← `primop concatMap` (1189:26) ← `primop length` (1424:8) ← `(anonymous)` (1204:24) ← `primop any` (1209:14) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` (`./nixos/modules/system/activation/top-level.nix:78:72`) ← `primop length` (`./lib/lists.nix:140:13`) ← `fold'` (143:5) ← `foldr` (`./lib/trivial.nix:1051:33`) ← `showWarnings` (`./lib/asserts.nix:200:7`) ← `checkAssertWarn` (`./nixos/modules/system/activation/top-level.nix:78:26`) ← `primop isAttrs` (`./lib/modules.nix:1228:15`) ← `primop addErrorContext` (1227:11) ← `primop addErrorContext` (1147:15) ← `(anonymous)` (`./lib/attrsets.nix:1193:85`) ← `(anonymous)` ← `primop head` (`./lib/attrsets.nix:1719:13`) ← `(anonymous)` (`./nixos/default.nix:21:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

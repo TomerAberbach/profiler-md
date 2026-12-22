@@ -454,9 +454,9 @@ Categories accounting for at least 1.0% of self size.
 |  2.3% | 5.42 MiB |  72,559 | `0x10b28f`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  1.8% | 4.27 MiB |  34,979 | `0x112ecb`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  1.6% | 3.84 MiB |  41,853 | `0x1c24b`           | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  1.6% | 3.83 MiB |  41,821 | `0x10c847`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  1.6% | 3.83 MiB |  41,821 | `0x10ab63`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  1.6% | 3.83 MiB |  41,821 | `0x10b283`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  1.6% | 3.83 MiB |  41,821 | `0x10c847`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.5% | 1.25 MiB |      40 | `_gfortran_st_open` | `<unknown>`                                       |
 |  0.5% | 1.25 MiB |      30 | `0x1029eb`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.5% | 1.25 MiB |      10 | `0x10be83`          | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
@@ -481,10 +481,10 @@ Categories accounting for at least 1.0% of self size.
 | 19.2% | 45.4 MiB |   470,458 | `__json_value_module_MOD_parse_string`             | `./json_value_module.F90:11052`      |
 |  7.8% | 18.4 MiB |   220,471 | `__json_value_module_MOD_parse_value`              | `./json_value_module.F90:10117`      |
 |  6.2% | 14.6 MiB |   137,064 | `__json_value_module_MOD_json_value_create`        | `./json_value_module.F90:2204`       |
-|  1.7% | 4.13 MiB |    12,744 | `__json_value_module_MOD_json_get_string_by_path`  | `./json_get_scalar_by_path.inc:9182` |
 |  1.7% | 4.13 MiB |    12,744 | `__json_file_module_MOD_json_file_get_string`      | `./json_file_module.F90:1837`        |
-|  1.6% | 3.86 MiB |    10,008 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787`       |
+|  1.7% | 4.13 MiB |    12,744 | `__json_value_module_MOD_json_get_string_by_path`  | `./json_get_scalar_by_path.inc:9182` |
 |  1.6% | 3.86 MiB |    10,008 | `__json_value_module_MOD_json_get_by_path`         | `./json_value_module.F90:6495`       |
+|  1.6% | 3.86 MiB |    10,008 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787`       |
 |  0.5% |  1.1 MiB |     8,165 | `__json_string_utilities_MOD_unescape_string`      | `./json_string_utilities.F90:483`    |
 |  0.1% |  270 KiB |     1,800 | `__json_value_module_MOD_json_get_string`          | `./json_value_module.F90:9078`       |
 |  0.1% |  155 KiB |    19,834 | `__json_value_module_MOD_to_integer`               | `./json_value_module.F90:10690`      |
@@ -629,29 +629,29 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 4.27 MiB |  34,979 | `0x10b28f` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
-
-|      % |     Size | Objects | Caller                                        | Location                      |
-| -----: | -------: | ------: | --------------------------------------------- | ----------------------------- |
-| 100.0% | 4.13 MiB |  12,744 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837` |
-
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
 
 |      % |     Size | Objects | Caller   | Location             |
 | -----: | -------: | ------: | -------- | -------------------- |
 | 100.0% | 4.13 MiB |  12,744 | `MAIN__` | `/out/profile.f90:5` |
 
-##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6787`)
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
 
-|      % |     Size | Objects | Caller                                     | Location                       |
-| -----: | -------: | ------: | ------------------------------------------ | ------------------------------ |
-| 100.0% | 3.86 MiB |  10,008 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495` |
+|      % |     Size | Objects | Caller                                        | Location                      |
+| -----: | -------: | ------: | --------------------------------------------- | ----------------------------- |
+| 100.0% | 4.13 MiB |  12,744 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837` |
 
 ##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
 
 |      % |     Size | Objects | Caller                                            | Location                             |
 | -----: | -------: | ------: | ------------------------------------------------- | ------------------------------------ |
 | 100.0% | 3.86 MiB |  10,008 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182` |
+
+##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6787`)
+
+|      % |     Size | Objects | Caller                                     | Location                       |
+| -----: | -------: | ------: | ------------------------------------------ | ------------------------------ |
+| 100.0% | 3.86 MiB |  10,008 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495` |
 
 ##### `0x1c24b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -662,12 +662,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  0.1% | 2.93 KiB |      10 | `0xfc787`  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |    960 B |      10 | `0x10bd7b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |     16 B |       1 | `0x10b1fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
-##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-|      % |     Size | Objects | Caller     | Location                                          |
-| -----: | -------: | ------: | ---------- | ------------------------------------------------- |
-| 100.0% | 3.83 MiB |  41,821 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x10ab63` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -680,6 +674,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Caller     | Location                                          |
 | -----: | -------: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 3.83 MiB |  41,821 | `0x1093fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % |     Size | Objects | Caller     | Location                                          |
+| -----: | -------: | ------: | ---------- | ------------------------------------------------- |
+| 100.0% | 3.83 MiB |  41,821 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `_gfortran_st_open` (`<unknown>`)
 
@@ -892,6 +892,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | --------- | ------------------------------------------------- |
 | 100.0% | 4.27 MiB |  34,979 | `0x1c1b3` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
+##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
+
+|      % |     Size | Objects | Callee                                            | Location                             |
+| -----: | -------: | ------: | ------------------------------------------------- | ------------------------------------ |
+| 100.0% | 4.13 MiB |  12,744 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182` |
+
 ##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
 
 |     % |     Size | Objects | Callee                                         | Location                       |
@@ -901,11 +907,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | <0.1% |    684 B |       9 | `__json_value_module_MOD_json_throw_exception` | `./json_value_module.F90:2003` |
 | <0.1% |    162 B |       9 | `_gfortran_string_trim`                        | `<unknown>`                    |
 
-##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
+##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
 
-|      % |     Size | Objects | Callee                                            | Location                             |
-| -----: | -------: | ------: | ------------------------------------------------- | ------------------------------------ |
-| 100.0% | 4.13 MiB |  12,744 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182` |
+|      % |     Size | Objects | Callee                                             | Location                       |
+| -----: | -------: | ------: | -------------------------------------------------- | ------------------------------ |
+| 100.0% | 3.86 MiB |  10,008 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787` |
 
 ##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6787`)
 
@@ -913,18 +919,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------------------------------------------- | --------------------------------- |
 | 100.0% | 3.86 MiB |   9,999 | `__json_string_utilities_MOD_string_to_integer`         | `./json_string_utilities.F90:116` |
 |  <0.1% |    540 B |       9 | `__json_value_module_MOD_json_value_get_child_by_index` | `./json_value_module.F90:5439`    |
-
-##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
-
-|      % |     Size | Objects | Callee                                             | Location                       |
-| -----: | -------: | ------: | -------------------------------------------------- | ------------------------------ |
-| 100.0% | 3.86 MiB |  10,008 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787` |
-
-##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-|      % |     Size | Objects | Callee    | Location                                          |
-| -----: | -------: | ------: | --------- | ------------------------------------------------- |
-| 100.0% | 3.83 MiB |  41,821 | `0x1c24b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x10ab63` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -937,6 +931,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Callee     | Location                                          |
 | -----: | -------: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 3.83 MiB |  41,821 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % |     Size | Objects | Callee    | Location                                          |
+| -----: | -------: | ------: | --------- | ------------------------------------------------- |
+| 100.0% | 3.83 MiB |  41,821 | `0x1c24b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `_gfortran_st_open` (`<unknown>`)
 
@@ -986,11 +986,11 @@ Call stacks with the most bytes allocated in their leaf frame.
 | 24.8% | 58.6 MiB |  14,721 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)                          |
 |  5.9% |   14 MiB | 165,952 | `__json_value_module_MOD_parse_string` (`./json_value_module.F90:11052`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)     |
 |  5.8% | 13.7 MiB |   3,432 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)                            |
+|  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                    |
 |  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714)                         |
 |  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                           |
 |  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987)                           |
-|  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  3.2% | 7.48 MiB |   1,878 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                    |
 |  3.2% | 7.47 MiB |   1,876 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)                                                |
 |  2.9% | 6.88 MiB |  64,204 | `__json_value_module_MOD_parse_string` (`./json_value_module.F90:11052`) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)      |
 |  2.9% | 6.83 MiB |   1,716 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)                           |
@@ -1035,17 +1035,17 @@ Call paths to the hottest functions.
 │       └── 350 KiB (39.1%) 0x27743 at /usr/lib/aarch64-linux-gnu/libc.so.6
 │           └── 350 KiB (39.1%) main at /out/profile.f90:6
 │               └── 350 KiB (39.1%) MAIN__ at 5
-│                   └── 349 KiB (39.0%) __json_file_module_MOD_json_file_load at ./json_file_module.F90:842
-│                       └── 349 KiB (39.0%) __json_value_module_MOD_json_parse_file at ./json_value_module.F90:9714
-│                           ├── 221 KiB (24.7%, self 1.9%) __json_value_module_MOD_parse_object at 10882
-│                           │   ├── … 170 KiB (19.0%) __json_value_module_MOD_json_value_create at ./json_value_module.F90:2204
-│                           │   ├── … 27.3 KiB (3.1%, self 3.0%) __json_value_module_MOD_parse_value at ./json_value_module.F90:10117
-│                           │   ├── 4.38 KiB (0.5%) __json_value_module_MOD_parse_array at 10987
-│                           │   └── … 760 B (0.1%) 0x1c24b at /usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0
-│                           └── 128 KiB (14.3%) _gfortran_st_open
-│                               └── 128 KiB (14.3%) 0x1029eb at /usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0
-│                                   └── 128 KiB (14.3%) 0x10be83
-│                                       └── 128 KiB (14.3%) 0x1c1b3
+│                   ├── 349 KiB (39.0%) __json_file_module_MOD_json_file_load at ./json_file_module.F90:842
+│                   │   └── 349 KiB (39.0%) __json_value_module_MOD_json_parse_file at ./json_value_module.F90:9714
+│                   │       ├── 221 KiB (24.7%, self 1.9%) __json_value_module_MOD_parse_object at 10882
+│                   │       │   ├── … 170 KiB (19.0%) __json_value_module_MOD_json_value_create at ./json_value_module.F90:2204
+│                   │       │   ├── … 27.3 KiB (3.1%, self 3.0%) __json_value_module_MOD_parse_value at ./json_value_module.F90:10117
+│                   │       │   └── 4.38 KiB (0.5%) __json_value_module_MOD_parse_array at 10987
+│                   │       └── 128 KiB (14.3%) _gfortran_st_open
+│                   │           └── 128 KiB (14.3%) 0x1029eb at /usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0
+│                   │               └── 128 KiB (14.3%) 0x10be83
+│                   │                   └── 128 KiB (14.3%) 0x1c1b3
+│                   └── … 760 B (0.1%) 0x1c24b at /usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0
 ├── … 32.6 KiB (3.6%) __json_value_module_MOD_parse_object at ./json_value_module.F90:10882
 │   ├── … 20.7 KiB (2.3%) __json_value_module_MOD_json_value_create at ./json_value_module.F90:2204
 │   └── … 10.5 KiB (1.2%) __json_value_module_MOD_parse_value at ./json_value_module.F90:10117
@@ -1083,8 +1083,8 @@ Functions with the most bytes retained within the function body, excluding calle
 | <0.1% |    256 B |       1 | `__json_value_module_MOD_parse_string`            | `./json_value_module.F90:11052`                   |
 | <0.1% |     52 B |      52 | `__json_value_module_MOD_to_string`               | `./json_value_module.F90:10755`                   |
 | <0.1% |     18 B |       1 | `strndup`                                         | `<unknown>`                                       |
-| <0.1% |     17 B |       1 | `__json_value_module_MOD_json_parse_file`         | `./json_value_module.F90:9714`                    |
 | <0.1% |     17 B |       1 | `0x1c1f3`                                         | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+| <0.1% |     17 B |       1 | `__json_value_module_MOD_json_parse_file`         | `./json_value_module.F90:9714`                    |
 | <0.1% |      3 B |       1 | `__json_value_module_MOD_json_prepare_parser`     | `./json_value_module.F90:9671`                    |
 | <0.1% |      1 B |       1 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182`              |
 
@@ -1264,17 +1264,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ---: | ------: | --------- | ------------------------------------------------- |
 | 100.0% | 18 B |       1 | `0x1c3fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `__json_value_module_MOD_json_parse_file` (`./json_value_module.F90:9714`)
-
-|      % | Size | Objects | Caller                                  | Location                     |
-| -----: | ---: | ------: | --------------------------------------- | ---------------------------- |
-| 100.0% | 17 B |       1 | `__json_file_module_MOD_json_file_load` | `./json_file_module.F90:842` |
-
 ##### `0x1c1f3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 |      % | Size | Objects | Caller                  | Location    |
 | -----: | ---: | ------: | ----------------------- | ----------- |
 | 100.0% | 17 B |       1 | `_gfortran_string_trim` | `<unknown>` |
+
+##### `__json_value_module_MOD_json_parse_file` (`./json_value_module.F90:9714`)
+
+|      % | Size | Objects | Caller                                  | Location                     |
+| -----: | ---: | ------: | --------------------------------------- | ---------------------------- |
+| 100.0% | 17 B |       1 | `__json_file_module_MOD_json_file_load` | `./json_file_module.F90:842` |
 
 ##### `__json_value_module_MOD_json_prepare_parser` (`./json_value_module.F90:9671`)
 
@@ -1306,8 +1306,8 @@ Functions with the most bytes retained within the function and its callees. Ever
 | 39.1% |  350 KiB |   4,220 | `_start`                                    | `<unknown>`                                       |
 | 14.3% |  128 KiB |       3 | `_gfortran_st_open`                         | `<unknown>`                                       |
 | 14.3% |  128 KiB |       2 | `0x1029eb`                                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-| 14.3% |  128 KiB |       1 | `0x1c1b3`                                   | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | 14.3% |  128 KiB |       1 | `0x10be83`                                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+| 14.3% |  128 KiB |       1 | `0x1c1b3`                                   | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  8.7% | 77.5 KiB |   1,917 | `__json_value_module_MOD_parse_value`       | `./json_value_module.F90:10117`                   |
 |  0.8% | 7.55 KiB |     872 | `__json_value_module_MOD_parse_number`      | `./json_value_module.F90:11192`                   |
 |  0.8% |  6.8 KiB |     871 | `__json_value_module_MOD_to_integer`        | `./json_value_module.F90:10690`                   |
@@ -1336,13 +1336,13 @@ Categories accounting for at least 1.0% of self size.
 |  0.5% | 4.29 KiB |   1,098 | `__json_value_module_MOD_to_logical`                  | `./json_value_module.F90:10659`      |
 |  0.1% |    760 B |       1 | `__json_string_utilities_MOD_string_to_integer`       | `./json_string_utilities.F90:116`    |
 |  0.1% |    760 B |       1 | `__json_value_module_MOD_string_to_int`               | `./json_value_module.F90:8074`       |
-| <0.1% |    269 B |       2 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016`       |
 | <0.1% |    269 B |       2 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504`         |
+| <0.1% |    269 B |       2 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016`       |
 | <0.1% |    256 B |       1 | `__json_value_module_MOD_parse_string`                | `./json_value_module.F90:11052`      |
 | <0.1% |     52 B |      52 | `__json_value_module_MOD_to_string`                   | `./json_value_module.F90:10755`      |
 | <0.1% |      3 B |       1 | `__json_value_module_MOD_json_prepare_parser`         | `./json_value_module.F90:9671`       |
-| <0.1% |      1 B |       1 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182` |
 | <0.1% |      1 B |       1 | `__json_file_module_MOD_json_file_get_string`         | `./json_file_module.F90:1837`        |
+| <0.1% |      1 B |       1 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182` |
 
 ##### Native
 
@@ -1353,17 +1353,17 @@ Categories accounting for at least 1.0% of self size.
 | 39.1% |  350 KiB |   4,220 | `_start`                | `<unknown>`                                       |
 | 14.3% |  128 KiB |       3 | `_gfortran_st_open`     | `<unknown>`                                       |
 | 14.3% |  128 KiB |       2 | `0x1029eb`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-| 14.3% |  128 KiB |       1 | `0x1c1b3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | 14.3% |  128 KiB |       1 | `0x10be83`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+| 14.3% |  128 KiB |       1 | `0x1c1b3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.2% | 1.59 KiB |       4 | `0x1c24b`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.2% |  1.5 KiB |       3 | `0x1093fb`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.2% | 1.48 KiB |       2 | `0x10a85b`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.2% | 1.48 KiB |       2 | `0x10aa0f`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.2% | 1.48 KiB |       2 | `0x10b26f`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |     96 B |       1 | `0x10bd7b`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-| <0.1% |     18 B |       1 | `strndup`               | `<unknown>`                                       |
-| <0.1% |     18 B |       1 | `0x1c3fb`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |     18 B |       1 | `0x102ac7`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+| <0.1% |     18 B |       1 | `0x1c3fb`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+| <0.1% |     18 B |       1 | `strndup`               | `<unknown>`                                       |
 | <0.1% |     17 B |       1 | `0x1c1f3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |     17 B |       1 | `_gfortran_string_trim` | `<unknown>`                                       |
 | <0.1% |     16 B |       1 | `0x10b1fb`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
@@ -1443,17 +1443,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------- | ----------- |
 | 100.0% | 128 KiB |       2 | `_gfortran_st_open` | `<unknown>` |
 
-##### `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-|      % |    Size | Objects | Caller     | Location                                          |
-| -----: | ------: | ------: | ---------- | ------------------------------------------------- |
-| 100.0% | 128 KiB |       1 | `0x10be83` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
 ##### `0x10be83` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 |      % |    Size | Objects | Caller     | Location                                          |
 | -----: | ------: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 128 KiB |       1 | `0x1029eb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % |    Size | Objects | Caller     | Location                                          |
+| -----: | ------: | ------: | ---------- | ------------------------------------------------- |
+| 100.0% | 128 KiB |       1 | `0x10be83` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `__json_value_module_MOD_parse_value` (`./json_value_module.F90:10117`)
 
@@ -1525,17 +1525,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 760 B |       1 | `__json_value_module_MOD_parse_number` | `./json_value_module.F90:11192` |
 
-##### `__json_value_module_MOD_json_initialize` (`./json_value_module.F90:1016`)
-
-|      % |  Size | Objects | Caller                                                | Location                     |
-| -----: | ----: | ------: | ----------------------------------------------------- | ---------------------------- |
-| 100.0% | 269 B |       2 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504` |
-
 ##### `__json_file_module_MOD_initialize_json_core_in_file` (`./json_file_module.F90:504`)
 
 |      % |  Size | Objects | Caller   | Location             |
 | -----: | ----: | ------: | -------- | -------------------- |
 | 100.0% | 269 B |       2 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_initialize` (`./json_value_module.F90:1016`)
+
+|      % |  Size | Objects | Caller                                                | Location                     |
+| -----: | ----: | ------: | ----------------------------------------------------- | ---------------------------- |
+| 100.0% | 269 B |       2 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504` |
 
 ##### `__json_value_module_MOD_parse_string` (`./json_value_module.F90:11052`)
 
@@ -1555,11 +1555,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ---: | ------: | ------------------------------------- | ------------------------------- |
 | 100.0% | 52 B |      52 | `__json_value_module_MOD_parse_value` | `./json_value_module.F90:10117` |
 
-##### `strndup` (`<unknown>`)
+##### `0x102ac7` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
-|      % | Size | Objects | Caller    | Location                                          |
-| -----: | ---: | ------: | --------- | ------------------------------------------------- |
-| 100.0% | 18 B |       1 | `0x1c3fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|      % | Size | Objects | Caller              | Location    |
+| -----: | ---: | ------: | ------------------- | ----------- |
+| 100.0% | 18 B |       1 | `_gfortran_st_open` | `<unknown>` |
 
 ##### `0x1c3fb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -1567,11 +1567,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ---: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 18 B |       1 | `0x102ac7` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `0x102ac7` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+##### `strndup` (`<unknown>`)
 
-|      % | Size | Objects | Caller              | Location    |
-| -----: | ---: | ------: | ------------------- | ----------- |
-| 100.0% | 18 B |       1 | `_gfortran_st_open` | `<unknown>` |
+|      % | Size | Objects | Caller    | Location                                          |
+| -----: | ---: | ------: | --------- | ------------------------------------------------- |
+| 100.0% | 18 B |       1 | `0x1c3fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x1c1f3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -1603,17 +1603,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ---: | ------: | ----------------------------------------- | ------------------------------ |
 | 100.0% |  3 B |       1 | `__json_value_module_MOD_json_parse_file` | `./json_value_module.F90:9714` |
 
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
-
-|      % | Size | Objects | Caller                                        | Location                      |
-| -----: | ---: | ------: | --------------------------------------------- | ----------------------------- |
-| 100.0% |  1 B |       1 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837` |
-
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
 
 |      % | Size | Objects | Caller   | Location             |
 | -----: | ---: | ------: | -------- | -------------------- |
 | 100.0% |  1 B |       1 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
+
+|      % | Size | Objects | Caller                                        | Location                      |
+| -----: | ---: | ------: | --------------------------------------------- | ----------------------------- |
+| 100.0% |  1 B |       1 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837` |
 
 #### Callees
 
@@ -1768,17 +1768,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ---: | ------: | --------- | ------------------------------------------------- |
 | 100.0% | 96 B |       1 | `0x1c24b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `0x1c3fb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-|      % | Size | Objects | Callee    | Location    |
-| -----: | ---: | ------: | --------- | ----------- |
-| 100.0% | 18 B |       1 | `strndup` | `<unknown>` |
-
 ##### `0x102ac7` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 |      % | Size | Objects | Callee    | Location                                          |
 | -----: | ---: | ------: | --------- | ------------------------------------------------- |
 | 100.0% | 18 B |       1 | `0x1c3fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x1c3fb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % | Size | Objects | Callee    | Location    |
+| -----: | ---: | ------: | --------- | ----------- |
+| 100.0% | 18 B |       1 | `strndup` | `<unknown>` |
 
 ##### `_gfortran_string_trim` (`<unknown>`)
 
@@ -1824,9 +1824,9 @@ Call stacks with the most bytes retained in their leaf frame.
 |  1.2% | 11.1 KiB |      39 | `__json_value_module_MOD_parse_value` (`./json_value_module.F90:10117`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.2% | 10.5 KiB |      39 | `__json_value_module_MOD_parse_value` (`./json_value_module.F90:10117`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main`                                                       |
 |  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882)   |
-|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                              |
-|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                            |
 |  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                              |
+|  1.0% | 8.53 KiB |      78 | `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                             |

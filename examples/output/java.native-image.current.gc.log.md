@@ -65,7 +65,7 @@ Instances of each span with the most time.
 
 |    % |   Time |   Start | Attributes                                        |
 | ---: | -----: | ------: | ------------------------------------------------- |
-| 4.4% | 63.3ms |   3.27s | `cause=Collect on allocation, reclaimed=66.9 MiB` |
+| 4.4% | 63.3ms |   3.27s | `cause=Collect on allocation, reclaimed=66.8 MiB` |
 | 3.6% | 51.7ms |   3.86s | `cause=Collect on allocation, reclaimed=74.1 MiB` |
 | 3.5% | 49.7ms |   4.03s | `cause=Collect on allocation, reclaimed=66.5 MiB` |
 | 3.4% | 49.1ms | 270.1ms | `cause=Collect on allocation, reclaimed=68.8 MiB` |
@@ -102,5 +102,5 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                         | Readings |                 Min |     Mean |               Max |    First |     Last | Trend                  |
 | ----------------------------- | -------: | ------------------: | -------: | ----------------: | -------: | -------: | ---------------------- |
-| `Heap used before collection` |      163 |     48.4 MiB at 0ms | 94.4 MiB |  123 MiB at 4.95s | 48.4 MiB |  112 MiB | `▅▅▆█▄▃▆▇▇▆██▆▇▇▇▇█▇▇` |
 | `Heap used after collection`  |      163 | 5.87 MiB at 736.2ms | 26.7 MiB | 52.2 MiB at 3.79s | 14.1 MiB | 36.1 MiB | `▃▃▆█▄▄▅▇██▇▇▄▅▆▆▆▇▅▆` |
+| `Heap used before collection` |      163 |     48.4 MiB at 0ms | 94.4 MiB |  123 MiB at 4.95s | 48.4 MiB |  112 MiB | `▅▅▆█▄▃▆▇▇▆██▆▇▇▇▇█▇▇` |

@@ -24,10 +24,11 @@ Call paths to the hottest functions.
     │   │   │       ├── 151 samples (30.0%, self 5.4%, self 6.4% globally) CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__
     │   │   │       │   ├── … 46 samples (9.1%, self 1.0%, self 1.8% globally) CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__ at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
     │   │   │       │   │   ├── 12 samples (2.4%, self 1.6%, self 2.8% globally) CPyDef_comments___generate_comments_gen_____mypyc_generator_helper__
-    │   │   │       │   │   │   └── 4 samples (0.8%, self 0.8% globally) CPyDef_comments___normalize_trailing_prefix
-    │   │   │       │   │   │       └── 3 samples (0.6%) CPyDef_nodes___make_simple_prefix
+    │   │   │       │   │   │   └── 4 samples (0.8%) CPyDef_comments___normalize_trailing_prefix …
     │   │   │       │   │   └── 29 samples (5.8%) 3 more callees, led by (4.4%) CPyDef_lines___Line___append
-    │   │   │       │   └── 78 samples (15.5%) 18 more callees, led by (3.0%) CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__ at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
+    │   │   │       │   ├── … 5 samples (1.0%) CPyDef_linegen___visit_simple_stmt_LineGenerator_gen_____mypyc_generator_helper__ at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
+    │   │   │       │   │   └── 3 samples (0.6%, self 1.4% globally) CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__
+    │   │   │       │   └── 73 samples (14.5%) 17 more callees, led by (3.0%) CPyDef_linegen___visit_STRING_LineGenerator_gen_____mypyc_generator_helper__ at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
     │   │   │       ├── … 120 samples (23.9%, self 3.0%, self 3.6% globally) CPyDef_driver___Driver___parse_tokens at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
     │   │   │       │   ├── 73 samples (14.5%) CPyDef_parse___Parser___addtoken
     │   │   │       │   │   └── 70 samples (13.9%, self 3.2%, self 4.0% globally) CPyDef_parse___Parser____addtoken
@@ -52,8 +53,7 @@ Call paths to the hottest functions.
     │   │       │       └── 73 samples (14.5%) 6 more callees, led by (6.8%) CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__
     │   │       └── 32 samples (6.4%) CPyDef_black___assert_equivalent
     │   │           ├── … 17 samples (3.4%, self 3.2%) parse at /usr/lib/python3.11/ast.py
-    │   │           └── 13 samples (2.6%, self 1.4%) CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__
-    │   │               └── 6 samples (1.2%) 4 more callees, led by (0.4%) CPyDef_parsing____stringify_ast_with_new_parent_gen_____mypyc_generator_helper__ at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
+    │   │           └── 14 samples (2.8%) 2 more callees, led by (2.6%) CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__
     │   └── 21 samples (4.2%) _get_module_details …
     └── 1 sample (0.2%) pytree___Leaf_traverse at /venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so
 ```
@@ -79,13 +79,13 @@ Functions with the most samples collected within the function body, excluding ca
 | 1.6% |       8 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.6% |       8 | `CPyDef_lines___Line_____str__`                                                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.6% |       8 | `CPyDef_strings___sub_twice`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.4% |       7 | `CPyDef_nodes___whitespace`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.4% |       7 | `CPyDef_black___get_features_used`                                              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.4% |       7 | `CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.4% |       7 | `CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__`          | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.4% |       7 | `CPyDef_nodes___whitespace`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.4% |       7 | `CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.0% |       5 | `0x7f647db8924a`                                                                | `/usr/lib/x86_64-linux-gnu/libc.so.6`                                                            |
+| 1.0% |       5 | `CPyDef_lines___Line___contains_implicit_multiline_string_with_comments`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.0% |       5 | `CPyDef_nodes___make_simple_prefix`                                             | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.0% |       5 | `CPyStr_Build`                                                                  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 #### Categories
 
@@ -107,14 +107,14 @@ Categories accounting for at least 1.0% of self samples.
 | 1.6% |       8 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.6% |       8 | `CPyDef_lines___Line_____str__`                                                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.6% |       8 | `CPyDef_strings___sub_twice`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.4% |       7 | `CPyDef_nodes___whitespace`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.4% |       7 | `CPyDef_black___get_features_used`                                              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.4% |       7 | `CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.4% |       7 | `CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__`          | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.0% |       5 | `CPyDef_nodes___make_simple_prefix`                                             | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.0% |       5 | `CPyStr_Build`                                                                  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 1.0% |       5 | `CPyDef_parse___Parser___shift`                                                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.4% |       7 | `CPyDef_nodes___whitespace`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.4% |       7 | `CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__`              | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 1.0% |       5 | `CPyDef_lines___Line___contains_implicit_multiline_string_with_comments`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.0% |       5 | `CPyDef_nodes___make_simple_prefix`                                             | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.0% |       5 | `CPyDef_parse___Parser___shift`                                                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 1.0% |       5 | `CPyStr_Build`                                                                  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### Standard library
 
@@ -124,18 +124,18 @@ Categories accounting for at least 1.0% of self samples.
 | 0.6% |       3 | `__hash__`                  | `/usr/lib/python3.11/enum.py`                 |
 | 0.6% |       3 | `_parse`                    | `/usr/lib/python3.11/re/_parser.py`           |
 | 0.4% |       2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`               |
-| 0.4% |       2 | `_compile_bytecode`         | `<frozen importlib._bootstrap_external>`      |
 | 0.4% |       2 | `_compile`                  | `/usr/lib/python3.11/re/_compiler.py`         |
+| 0.4% |       2 | `_compile_bytecode`         | `<frozen importlib._bootstrap_external>`      |
 | 0.4% |       2 | `debug`                     | `/usr/lib/python3.11/logging/__init__.py`     |
 | 0.4% |       2 | `split`                     | `/usr/lib/python3.11/re/__init__.py`          |
-| 0.2% |       1 | `__prepare__`               | `/usr/lib/python3.11/enum.py`                 |
-| 0.2% |       1 | `update_wrapper`            | `/usr/lib/python3.11/functools.py`            |
-| 0.2% |       1 | `namedtuple`                | `/usr/lib/python3.11/collections/__init__.py` |
-| 0.2% |       1 | `get_data`                  | `<frozen importlib._bootstrap_external>`      |
-| 0.2% |       1 | `find_spec`                 | `<frozen importlib._bootstrap_external>`      |
-| 0.2% |       1 | `_get_module_lock`          | `<frozen importlib._bootstrap>`               |
 | 0.2% |       1 | `<module>`                  | `/usr/lib/python3.11/base64.py`               |
+| 0.2% |       1 | `__prepare__`               | `/usr/lib/python3.11/enum.py`                 |
 | 0.2% |       1 | `_bytes_to_codes`           | `/usr/lib/python3.11/re/_compiler.py`         |
+| 0.2% |       1 | `_get_module_lock`          | `<frozen importlib._bootstrap>`               |
+| 0.2% |       1 | `find_spec`                 | `<frozen importlib._bootstrap_external>`      |
+| 0.2% |       1 | `get_data`                  | `<frozen importlib._bootstrap_external>`      |
+| 0.2% |       1 | `namedtuple`                | `/usr/lib/python3.11/collections/__init__.py` |
+| 0.2% |       1 | `update_wrapper`            | `/usr/lib/python3.11/functools.py`            |
 
 ##### Native
 
@@ -143,16 +143,16 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ---------------- | ------------------------------------- |
 | 1.0% |       5 | `0x7f647db8924a` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.4% |       2 | `0x7f647dcb5480` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-| 0.2% |       1 | `0x7f647dcb4600` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-| 0.2% |       1 | `malloc`         | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `0x7f647dbf82cf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+| 0.2% |       1 | `0x7f647dbf9668` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+| 0.2% |       1 | `0x7f647dcb4600` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+| 0.2% |       1 | `0x7f647dcb4aa1` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `0x7f647dcb4ad2` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `0x7f647dcb4c53` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-| 0.2% |       1 | `realloc`        | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-| 0.2% |       1 | `0x7f647dcb4aa1` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-| 0.2% |       1 | `0x7f647dbf9668` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `0x7f647dcb8230` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `__libc_malloc`  | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+| 0.2% |       1 | `malloc`         | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+| 0.2% |       1 | `realloc`        | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 | 0.2% |       1 | `tcgetattr`      | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 #### Lines
@@ -175,9 +175,9 @@ Lines with the largest contribution to each function's self samples.
 
 |     % | Samples | Location                                |
 | ----: | ------: | --------------------------------------- |
+| 33.3% |       1 | `/usr/lib/python3.11/re/_parser.py:512` |
 | 33.3% |       1 | `/usr/lib/python3.11/re/_parser.py:525` |
 | 33.3% |       1 | `/usr/lib/python3.11/re/_parser.py:885` |
-| 33.3% |       1 | `/usr/lib/python3.11/re/_parser.py:512` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -185,18 +185,18 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------------------- |
 | 100.0% |       2 | `<frozen importlib._bootstrap>:241` |
 
+##### `_compile` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|     % | Samples | Location                                  |
+| ----: | ------: | ----------------------------------------- |
+| 50.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:57`  |
+| 50.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:103` |
+
 ##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Location                                     |
 | -----: | ------: | -------------------------------------------- |
 | 100.0% |       2 | `<frozen importlib._bootstrap_external>:729` |
-
-##### `_compile` (`/usr/lib/python3.11/re/_compiler.py`)
-
-|     % | Samples | Location                                  |
-| ----: | ------: | ----------------------------------------- |
-| 50.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:103` |
-| 50.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:57`  |
 
 ##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
 
@@ -210,35 +210,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ---------------------------------------- |
 | 100.0% |       2 | `/usr/lib/python3.11/re/__init__.py:206` |
 
+##### `<module>` (`/usr/lib/python3.11/base64.py`)
+
+|      % | Samples | Location                            |
+| -----: | ------: | ----------------------------------- |
+| 100.0% |       1 | `/usr/lib/python3.11/base64.py:265` |
+
 ##### `__prepare__` (`/usr/lib/python3.11/enum.py`)
 
 |      % | Samples | Location                          |
 | -----: | ------: | --------------------------------- |
 | 100.0% |       1 | `/usr/lib/python3.11/enum.py:473` |
 
-##### `update_wrapper` (`/usr/lib/python3.11/functools.py`)
+##### `_bytes_to_codes` (`/usr/lib/python3.11/re/_compiler.py`)
 
-|      % | Samples | Location                              |
-| -----: | ------: | ------------------------------------- |
-| 100.0% |       1 | `/usr/lib/python3.11/functools.py:56` |
-
-##### `namedtuple` (`/usr/lib/python3.11/collections/__init__.py`)
-
-|      % | Samples | Location                                          |
-| -----: | ------: | ------------------------------------------------- |
-| 100.0% |       1 | `/usr/lib/python3.11/collections/__init__.py:434` |
-
-##### `get_data` (`<frozen importlib._bootstrap_external>`)
-
-|      % | Samples | Location                                      |
-| -----: | ------: | --------------------------------------------- |
-| 100.0% |       1 | `<frozen importlib._bootstrap_external>:1130` |
-
-##### `find_spec` (`<frozen importlib._bootstrap_external>`)
-
-|      % | Samples | Location                                      |
-| -----: | ------: | --------------------------------------------- |
-| 100.0% |       1 | `<frozen importlib._bootstrap_external>:1643` |
+|      % | Samples | Location                                  |
+| -----: | ------: | ----------------------------------------- |
+| 100.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:389` |
 
 ##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
 
@@ -246,17 +234,29 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------------------- |
 | 100.0% |       1 | `<frozen importlib._bootstrap>:196` |
 
-##### `<module>` (`/usr/lib/python3.11/base64.py`)
+##### `find_spec` (`<frozen importlib._bootstrap_external>`)
 
-|      % | Samples | Location                            |
-| -----: | ------: | ----------------------------------- |
-| 100.0% |       1 | `/usr/lib/python3.11/base64.py:265` |
+|      % | Samples | Location                                      |
+| -----: | ------: | --------------------------------------------- |
+| 100.0% |       1 | `<frozen importlib._bootstrap_external>:1643` |
 
-##### `_bytes_to_codes` (`/usr/lib/python3.11/re/_compiler.py`)
+##### `get_data` (`<frozen importlib._bootstrap_external>`)
 
-|      % | Samples | Location                                  |
-| -----: | ------: | ----------------------------------------- |
-| 100.0% |       1 | `/usr/lib/python3.11/re/_compiler.py:389` |
+|      % | Samples | Location                                      |
+| -----: | ------: | --------------------------------------------- |
+| 100.0% |       1 | `<frozen importlib._bootstrap_external>:1130` |
+
+##### `namedtuple` (`/usr/lib/python3.11/collections/__init__.py`)
+
+|      % | Samples | Location                                          |
+| -----: | ------: | ------------------------------------------------- |
+| 100.0% |       1 | `/usr/lib/python3.11/collections/__init__.py:434` |
+
+##### `update_wrapper` (`/usr/lib/python3.11/functools.py`)
+
+|      % | Samples | Location                              |
+| -----: | ------: | ------------------------------------- |
+| 100.0% |       1 | `/usr/lib/python3.11/functools.py:56` |
 
 #### Callers
 
@@ -284,13 +284,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `CPy_AddTraceback` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|     % | Samples | Caller                                                             | Location                                                                                         |
-| ----: | ------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 60.0% |      12 | `CPyDef_linegen___run_transformer`                                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 10.0% |       2 | `CPyDef_linegen____hugging_power_ops_line_to_string`               | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 10.0% |       2 | `CPyDef_trans___hug_power_op_gen_____mypyc_generator_helper__`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 10.0% |       2 | `CPyDef_lines___Line___is_def`                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-|  5.0% |       1 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|     % | Samples | Caller                                                               | Location                                                                                         |
+| ----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 60.0% |      12 | `CPyDef_linegen___run_transformer`                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 10.0% |       2 | `CPyDef_linegen____hugging_power_ops_line_to_string`                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 10.0% |       2 | `CPyDef_lines___Line___is_def`                                       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 10.0% |       2 | `CPyDef_trans___hug_power_op_gen_____mypyc_generator_helper__`       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|  5.0% |       1 | `CPyDef_linegen___right_hand_split_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_driver___Driver___parse_tokens` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -327,8 +327,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                                                         | Location                                                                                         |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 77.8% |       7 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__`                | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 11.1% |       1 | `CPyDef_linegen___visit_power_LineGenerator_gen_____mypyc_generator_helper__`  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 11.1% |       1 | `CPyDef_linegen___visit_NUMBER_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 11.1% |       1 | `CPyDef_linegen___visit_power_LineGenerator_gen_____mypyc_generator_helper__`  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -350,17 +350,27 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       8 | `CPyDef_strings___normalize_string_quotes` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_nodes___whitespace` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller                         | Location                                                                                         |
-| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       7 | `CPyDef_lines___Line___append` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
 ##### `CPyDef_black___get_features_used` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Caller                                  | Location                                                                                         |
 | -----: | ------: | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       7 | `CPyDef_black___detect_target_versions` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|     % | Samples | Caller                                                                              | Location                                                                                         |
+| ----: | ------: | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 28.6% |       2 | `CPyDef_linegen___visit_INDENT_LineGenerator_gen_____mypyc_generator_helper__`      | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 28.6% |       2 | `CPyDef_linegen___visit_simple_stmt_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 14.3% |       1 | `CPyDef_linegen___visit_DEDENT_LineGenerator_gen_____mypyc_generator_helper__`      | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 14.3% |       1 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 14.3% |       1 | `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `CPyDef_nodes___whitespace` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Caller                         | Location                                                                                         |
+| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       7 | `CPyDef_lines___Line___append` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_parsing____stringify_ast_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -368,15 +378,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       7 | `CPyDef_parsing____stringify_ast_with_new_parent_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+##### `CPyDef_lines___Line___contains_implicit_multiline_string_with_comments` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|     % | Samples | Caller                                                                              | Location                                                                                         |
-| ----: | ------: | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 28.6% |       2 | `CPyDef_linegen___visit_simple_stmt_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 28.6% |       2 | `CPyDef_linegen___visit_INDENT_LineGenerator_gen_____mypyc_generator_helper__`      | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 14.3% |       1 | `CPyDef_linegen___visit_DEDENT_LineGenerator_gen_____mypyc_generator_helper__`      | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 14.3% |       1 | `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 14.3% |       1 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|      % | Samples | Caller                                                             | Location                                                                                         |
+| -----: | ------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_nodes___make_simple_prefix` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -384,23 +390,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       5 | `CPyDef_comments___normalize_trailing_prefix` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyStr_Build` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller                                                          | Location                                                                                         |
-| -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
 ##### `CPyDef_parse___Parser___shift` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Caller                              | Location                                                                                         |
 | -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       5 | `CPyDef_parse___Parser____addtoken` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_lines___Line___contains_implicit_multiline_string_with_comments` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+##### `CPyStr_Build` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|      % | Samples | Caller                                                             | Location                                                                                         |
-| -----: | ------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|      % | Samples | Caller                                                          | Location                                                                                         |
+| -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `__hash__` (`/usr/lib/python3.11/enum.py`)
 
@@ -418,20 +418,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller          | Location                                 |
 | ----: | ------: | --------------- | ---------------------------------------- |
-| 50.0% |       1 | `exec_module`   | `<frozen importlib._bootstrap_external>` |
 | 50.0% |       1 | `create_module` | `<frozen importlib._bootstrap>`          |
-
-##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
-
-|      % | Samples | Caller     | Location                                 |
-| -----: | ------: | ---------- | ---------------------------------------- |
-| 100.0% |       2 | `get_code` | `<frozen importlib._bootstrap_external>` |
+| 50.0% |       1 | `exec_module`   | `<frozen importlib._bootstrap_external>` |
 
 ##### `_compile` (`/usr/lib/python3.11/re/_compiler.py`)
 
 |      % | Samples | Caller     | Location                              |
 | -----: | ------: | ---------- | ------------------------------------- |
 | 100.0% |       2 | `_compile` | `/usr/lib/python3.11/re/_compiler.py` |
+
+##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
+
+|      % | Samples | Caller     | Location                                 |
+| -----: | ------: | ---------- | ---------------------------------------- |
+| 100.0% |       2 | `get_code` | `<frozen importlib._bootstrap_external>` |
 
 ##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
 
@@ -449,44 +449,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                             | Location                                                                                         |
 | ----: | ------: | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 50.0% |       1 | `CPyDef_pytree___Leaf___leaves`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 50.0% |       1 | `CPyDef_black___get_features_used` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `__prepare__` (`/usr/lib/python3.11/enum.py`)
-
-|      % | Samples | Caller     | Location                                             |
-| -----: | ------: | ---------- | ---------------------------------------------------- |
-| 100.0% |       1 | `<module>` | `/venv/lib/python3.11/site-packages/click/_utils.py` |
-
-##### `update_wrapper` (`/usr/lib/python3.11/functools.py`)
-
-|      % | Samples | Caller           | Location                            |
-| -----: | ------: | ---------------- | ----------------------------------- |
-| 100.0% |       1 | `contextmanager` | `/usr/lib/python3.11/contextlib.py` |
-
-##### `namedtuple` (`/usr/lib/python3.11/collections/__init__.py`)
-
-|      % | Samples | Caller     | Location                           |
-| -----: | ------: | ---------- | ---------------------------------- |
-| 100.0% |       1 | `<module>` | `/usr/lib/python3.11/traceback.py` |
-
-##### `get_data` (`<frozen importlib._bootstrap_external>`)
-
-|      % | Samples | Caller     | Location                                 |
-| -----: | ------: | ---------- | ---------------------------------------- |
-| 100.0% |       1 | `get_code` | `<frozen importlib._bootstrap_external>` |
-
-##### `find_spec` (`<frozen importlib._bootstrap_external>`)
-
-|      % | Samples | Caller      | Location                                 |
-| -----: | ------: | ----------- | ---------------------------------------- |
-| 100.0% |       1 | `_get_spec` | `<frozen importlib._bootstrap_external>` |
-
-##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |       1 | `__enter__` | `<frozen importlib._bootstrap>` |
+| 50.0% |       1 | `CPyDef_pytree___Leaf___leaves`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `<module>` (`/usr/lib/python3.11/base64.py`)
 
@@ -494,11 +458,59 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------- | ------------------------------- |
 | 100.0% |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
+##### `__prepare__` (`/usr/lib/python3.11/enum.py`)
+
+|      % | Samples | Caller     | Location                                             |
+| -----: | ------: | ---------- | ---------------------------------------------------- |
+| 100.0% |       1 | `<module>` | `/venv/lib/python3.11/site-packages/click/_utils.py` |
+
 ##### `_bytes_to_codes` (`/usr/lib/python3.11/re/_compiler.py`)
 
 |      % | Samples | Caller              | Location                              |
 | -----: | ------: | ------------------- | ------------------------------------- |
 | 100.0% |       1 | `_optimize_charset` | `/usr/lib/python3.11/re/_compiler.py` |
+
+##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |       1 | `__enter__` | `<frozen importlib._bootstrap>` |
+
+##### `find_spec` (`<frozen importlib._bootstrap_external>`)
+
+|      % | Samples | Caller      | Location                                 |
+| -----: | ------: | ----------- | ---------------------------------------- |
+| 100.0% |       1 | `_get_spec` | `<frozen importlib._bootstrap_external>` |
+
+##### `get_data` (`<frozen importlib._bootstrap_external>`)
+
+|      % | Samples | Caller     | Location                                 |
+| -----: | ------: | ---------- | ---------------------------------------- |
+| 100.0% |       1 | `get_code` | `<frozen importlib._bootstrap_external>` |
+
+##### `namedtuple` (`/usr/lib/python3.11/collections/__init__.py`)
+
+|      % | Samples | Caller     | Location                           |
+| -----: | ------: | ---------- | ---------------------------------- |
+| 100.0% |       1 | `<module>` | `/usr/lib/python3.11/traceback.py` |
+
+##### `update_wrapper` (`/usr/lib/python3.11/functools.py`)
+
+|      % | Samples | Caller           | Location                            |
+| -----: | ------: | ---------------- | ----------------------------------- |
+| 100.0% |       1 | `contextmanager` | `/usr/lib/python3.11/contextlib.py` |
+
+##### `0x7f647dbf82cf` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller | Location                              |
+| -----: | ------: | ------ | ------------------------------------- |
+| 100.0% |       1 | `free` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+
+##### `0x7f647dbf9668` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller   | Location                              |
+| -----: | ------: | -------- | ------------------------------------- |
+| 100.0% |       1 | `malloc` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `0x7f647dcb4600` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -506,17 +518,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `CPyDef_linegen___normalize_invisible_parens` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+##### `0x7f647dcb4aa1` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
-|      % | Samples | Caller                                                               | Location                                                                                         |
-| -----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `0x7f647dbf82cf` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller | Location                              |
-| -----: | ------: | ------ | ------------------------------------- |
-| 100.0% |       1 | `free` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|      % | Samples | Caller                             | Location                                                                                         |
+| -----: | ------: | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_black___assert_equivalent` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `0x7f647dcb4ad2` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -530,24 +536,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------- | ------------------------------------- |
 | 100.0% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
-##### `realloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller                         | Location                                                                                         |
-| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_parse___Parser___push` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `0x7f647dcb4aa1` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller                             | Location                                                                                         |
-| -----: | ------: | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_black___assert_equivalent` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `0x7f647dbf9668` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller   | Location                              |
-| -----: | ------: | -------- | ------------------------------------- |
-| 100.0% |       1 | `malloc` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-
 ##### `0x7f647dcb8230` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |      % | Samples | Caller                                                          | Location                                                                                         |
@@ -559,6 +547,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                                     | Location                                                                                         |
 | -----: | ------: | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `CPyDef_strings___normalize_string_prefix` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller                                                               | Location                                                                                         |
+| -----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `realloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller                         | Location                                                                                         |
+| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_parse___Parser___push` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `tcgetattr` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -574,20 +574,20 @@ Functions with the most samples collected within the function and its callees.
 | ----: | ------: | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 99.6% |     501 | `0x7f647db8924a`                                                                | `/usr/lib/x86_64-linux-gnu/libc.so.6`                                                            |
 | 98.4% |     495 | `_run_module_as_main`                                                           | `<frozen runpy>`                                                                                 |
+| 93.8% |     472 | `<module>`                                                                      | `/venv/lib/python3.11/site-packages/black/__main__.py`                                           |
 | 93.8% |     472 | `CPyDef_black___format_file_contents`                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyDef_black___format_file_in_place`                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyDef_black___reformat_one`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyPy_black___reformat_one`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyDef_black___main`                                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyDef_black___patched_main`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyDef_black___reformat_one`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyPy_black___main`                                                            | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `new_func`                                                                      | `/venv/lib/python3.11/site-packages/click/decorators.py`                                         |
+| 93.8% |     472 | `CPyPy_black___patched_main`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyPy_black___reformat_one`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `__call__`                                                                      | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
+| 93.8% |     472 | `_run_code`                                                                     | `<frozen runpy>`                                                                                 |
 | 93.8% |     472 | `invoke`                                                                        | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
 | 93.8% |     472 | `main`                                                                          | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
-| 93.8% |     472 | `__call__`                                                                      | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
-| 93.8% |     472 | `CPyDef_black___patched_main`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyPy_black___patched_main`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `<module>`                                                                      | `/venv/lib/python3.11/site-packages/black/__main__.py`                                           |
-| 93.8% |     472 | `_run_code`                                                                     | `<frozen runpy>`                                                                                 |
+| 93.8% |     472 | `new_func`                                                                      | `/venv/lib/python3.11/site-packages/click/decorators.py`                                         |
 | 87.5% |     440 | `CPyDef_black____format_str_once`                                               | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 73.0% |     367 | `CPyDef_black___format_str`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 36.8% |     185 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
@@ -601,26 +601,26 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                                                                        | Location                                                                                         |
 | ----: | ------: | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 93.8% |     472 | `<module>`                                                                      | `/venv/lib/python3.11/site-packages/black/__main__.py`                                           |
 | 93.8% |     472 | `CPyDef_black___format_file_contents`                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyDef_black___format_file_in_place`                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyDef_black___reformat_one`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyPy_black___reformat_one`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyDef_black___main`                                                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyDef_black___patched_main`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyDef_black___reformat_one`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 93.8% |     472 | `CPyPy_black___main`                                                            | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `new_func`                                                                      | `/venv/lib/python3.11/site-packages/click/decorators.py`                                         |
+| 93.8% |     472 | `CPyPy_black___patched_main`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `CPyPy_black___reformat_one`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 93.8% |     472 | `__call__`                                                                      | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
 | 93.8% |     472 | `invoke`                                                                        | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
 | 93.8% |     472 | `main`                                                                          | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
-| 93.8% |     472 | `__call__`                                                                      | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
-| 93.8% |     472 | `CPyDef_black___patched_main`                                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `CPyPy_black___patched_main`                                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 93.8% |     472 | `<module>`                                                                      | `/venv/lib/python3.11/site-packages/black/__main__.py`                                           |
+| 93.8% |     472 | `new_func`                                                                      | `/venv/lib/python3.11/site-packages/click/decorators.py`                                         |
 | 87.5% |     440 | `CPyDef_black____format_str_once`                                               | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 73.0% |     367 | `CPyDef_black___format_str`                                                     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 36.8% |     185 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 36.8% |     185 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__`                 | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 36.8% |     185 | `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__`         | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 36.0% |     181 | `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 34.6% |     174 | `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__`   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 34.6% |     174 | `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### Standard library
 
@@ -629,23 +629,23 @@ Categories accounting for at least 1.0% of self samples.
 | 98.4% |     495 | `_run_module_as_main`       | `<frozen runpy>`                         |
 | 93.8% |     472 | `_run_code`                 | `<frozen runpy>`                         |
 |  4.6% |      23 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
-|  4.6% |      23 | `_load_unlocked`            | `<frozen importlib._bootstrap>`          |
-|  4.6% |      23 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
 |  4.6% |      23 | `_find_and_load`            | `<frozen importlib._bootstrap>`          |
+|  4.6% |      23 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
+|  4.6% |      23 | `_get_module_details`       | `<frozen runpy>`                         |
+|  4.6% |      23 | `_load_unlocked`            | `<frozen importlib._bootstrap>`          |
 |  4.6% |      23 | `create_module`             | `<frozen importlib._bootstrap_external>` |
 |  4.6% |      23 | `module_from_spec`          | `<frozen importlib._bootstrap>`          |
-|  4.6% |      23 | `_get_module_details`       | `<frozen runpy>`                         |
 |  3.4% |      17 | `parse`                     | `/usr/lib/python3.11/ast.py`             |
 |  3.0% |      15 | `exec_module`               | `<frozen importlib._bootstrap_external>` |
 |  1.6% |       8 | `_handle_fromlist`          | `<frozen importlib._bootstrap>`          |
-|  1.2% |       6 | `compile`                   | `/usr/lib/python3.11/re/_compiler.py`    |
 |  1.2% |       6 | `_compile`                  | `/usr/lib/python3.11/re/__init__.py`     |
 |  1.2% |       6 | `compile`                   | `/usr/lib/python3.11/re/__init__.py`     |
+|  1.2% |       6 | `compile`                   | `/usr/lib/python3.11/re/_compiler.py`    |
 |  1.0% |       5 | `get_code`                  | `<frozen importlib._bootstrap_external>` |
 |  0.6% |       3 | `__hash__`                  | `/usr/lib/python3.11/enum.py`            |
+|  0.6% |       3 | `_code`                     | `/usr/lib/python3.11/re/_compiler.py`    |
+|  0.6% |       3 | `_compile`                  | `/usr/lib/python3.11/re/_compiler.py`    |
 |  0.6% |       3 | `_parse`                    | `/usr/lib/python3.11/re/_parser.py`      |
-|  0.6% |       3 | `_parse_sub`                | `/usr/lib/python3.11/re/_parser.py`      |
-|  0.6% |       3 | `parse`                     | `/usr/lib/python3.11/re/_parser.py`      |
 
 ##### Native
 
@@ -653,22 +653,22 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | ---------------- | ------------------------------------- |
 | 99.6% |     501 | `0x7f647db8924a` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.4% |       2 | `0x7f647dcb5480` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.4% |       2 | `malloc`         | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.4% |       2 | `clock_gettime`  | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.4% |       2 | `malloc`         | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.4% |       2 | `realloc`        | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `0x7f647dcb4600` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `0x7f647dbf82cf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `free`           | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `0x7f647dcb4ad2` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.2% |       1 | `0x3392d340`     | `<unknown>`                           |
-|  0.2% |       1 | `0x7f647dcb4c53` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `0x7f647dcb4aa1` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dbf82cf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.2% |       1 | `0x7f647dbf9668` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dcb4600` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dcb4aa1` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dcb4ad2` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `0x7f647dcb4c53` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.2% |       1 | `0x7f647dcb8230` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.2% |       1 | `__libc_malloc`  | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-|  0.2% |       1 | `tcgetattr`      | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `free`           | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 |  0.2% |       1 | `isatty`         | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|  0.2% |       1 | `tcgetattr`      | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 #### Callers
 
@@ -679,6 +679,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller           | Location                              |
 | ----: | ------: | ---------------- | ------------------------------------- |
 | 99.6% |     493 | `0x7f647db8924a` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+
+##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+
+|      % | Samples | Caller      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |     472 | `_run_code` | `<frozen runpy>` |
 
 ##### `CPyDef_black___format_file_contents` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -692,23 +698,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     472 | `CPyDef_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller                       | Location                                                                                         |
-| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyPy_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `CPyPy_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller                | Location                                                                                         |
-| -----: | ------: | --------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyDef_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
 ##### `CPyDef_black___main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Caller               | Location                                                                                         |
 | -----: | ------: | -------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     472 | `CPyPy_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `CPyDef_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Caller                       | Location                                                                                         |
+| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyPy_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `CPyDef_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Caller                       | Location                                                                                         |
+| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyPy_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyPy_black___main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -716,11 +722,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | -------------------------------------------------------- |
 | 100.0% |     472 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
 
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
+##### `CPyPy_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|      % | Samples | Caller   | Location                                           |
-| -----: | ------: | -------- | -------------------------------------------------- |
-| 100.0% |     472 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
+|      % | Samples | Caller     | Location                                               |
+| -----: | ------: | ---------- | ------------------------------------------------------ |
+| 100.0% |     472 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
+
+##### `CPyPy_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Caller                | Location                                                                                         |
+| -----: | ------: | --------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyDef_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % | Samples | Caller                        | Location                                                                                         |
+| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyDef_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `_run_code` (`<frozen runpy>`)
+
+|      % | Samples | Caller                | Location         |
+| -----: | ------: | --------------------- | ---------------- |
+| 100.0% |     472 | `_run_module_as_main` | `<frozen runpy>` |
 
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
 
@@ -735,35 +759,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | -------------------------------------------------- |
 | 100.0% |     472 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
 
-|      % | Samples | Caller                        | Location                                                                                         |
-| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyDef_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `CPyDef_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller                       | Location                                                                                         |
-| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyPy_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `CPyPy_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Caller     | Location                                               |
-| -----: | ------: | ---------- | ------------------------------------------------------ |
-| 100.0% |     472 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
-
-##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
-
-|      % | Samples | Caller      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |     472 | `_run_code` | `<frozen runpy>` |
-
-##### `_run_code` (`<frozen runpy>`)
-
-|      % | Samples | Caller                | Location         |
-| -----: | ------: | --------------------- | ---------------- |
-| 100.0% |     472 | `_run_module_as_main` | `<frozen runpy>` |
+|      % | Samples | Caller   | Location                                           |
+| -----: | ------: | -------- | -------------------------------------------------- |
+| 100.0% |     472 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
 ##### `CPyDef_black____format_str_once` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -792,8 +792,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Caller                                                                             | Location                                                                                         |
 | -----: | ------: | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     185 | `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__`            | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 100.0% |     185 | `CPyDef_black____format_str_once`                                                  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 100.0% |     185 | `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__`            | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  95.7% |     177 | `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__`       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  93.5% |     173 | `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |   1.1% |       2 | `CPyDef_linegen___visit_decorators_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
@@ -810,7 +810,7 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     181 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+##### `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Caller                                                          | Location                                                                                         |
 | -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -826,18 +826,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |   8.7% |       2 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>`          |
 |   4.3% |       1 | `create_module`           | `<frozen importlib._bootstrap>`          |
 
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller                    | Location                        |
-| -----: | ------: | ------------------------- | ------------------------------- |
-| 100.0% |      23 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller           | Location                        |
-| -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% |      23 | `_find_and_load` | `<frozen importlib._bootstrap>` |
-
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
 |      % | Samples | Caller                      | Location                                                                                         |
@@ -846,7 +834,26 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  65.2% |      15 | `CPyImport_ImportFromMany`  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  47.8% |      11 | `CPyImport_ImportMany`      | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  47.8% |      11 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`                                                                  |
-|  13.0% |       3 | `<module>`                  | `/venv/lib/python3.11/site-packages/click/core.py`                                               |
+|  13.0% |       3 | `<module>`                  | `/venv/lib/python3.11/site-packages/black/files.py`                                              |
+
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller           | Location                        |
+| -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% |      23 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
+##### `_get_module_details` (`<frozen runpy>`)
+
+|      % | Samples | Caller                | Location         |
+| -----: | ------: | --------------------- | ---------------- |
+| 100.0% |      23 | `_get_module_details` | `<frozen runpy>` |
+| 100.0% |      23 | `_run_module_as_main` | `<frozen runpy>` |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller                    | Location                        |
+| -----: | ------: | ------------------------- | ------------------------------- |
+| 100.0% |      23 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `create_module` (`<frozen importlib._bootstrap_external>`)
 
@@ -859,13 +866,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller           | Location                        |
 | -----: | ------: | ---------------- | ------------------------------- |
 | 100.0% |      23 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
-
-##### `_get_module_details` (`<frozen runpy>`)
-
-|      % | Samples | Caller                | Location         |
-| -----: | ------: | --------------------- | ---------------- |
-| 100.0% |      23 | `_get_module_details` | `<frozen runpy>` |
-| 100.0% |      23 | `_run_module_as_main` | `<frozen runpy>` |
 
 ##### `parse` (`/usr/lib/python3.11/ast.py`)
 
@@ -885,12 +885,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       8 | `CPyImport_ImportFromMany` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `compile` (`/usr/lib/python3.11/re/_compiler.py`)
-
-|      % | Samples | Caller     | Location                             |
-| -----: | ------: | ---------- | ------------------------------------ |
-| 100.0% |       6 | `_compile` | `/usr/lib/python3.11/re/__init__.py` |
-
 ##### `_compile` (`/usr/lib/python3.11/re/__init__.py`)
 
 |      % | Samples | Caller    | Location                             |
@@ -903,9 +897,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 33.3% |       2 | `CPyDef_tokenize_____top_level__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 16.7% |       1 | `CPyDef_strings_____top_level__`  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 16.7% |       1 | `PercentStyle`                    | `/usr/lib/python3.11/logging/__init__.py`                                                        |
 | 16.7% |       1 | `StrFormatStyle`                  | `/usr/lib/python3.11/logging/__init__.py`                                                        |
 | 16.7% |       1 | `TextWrapper`                     | `/usr/lib/python3.11/textwrap.py`                                                                |
-| 16.7% |       1 | `PercentStyle`                    | `/usr/lib/python3.11/logging/__init__.py`                                                        |
+
+##### `compile` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|      % | Samples | Caller     | Location                             |
+| -----: | ------: | ---------- | ------------------------------------ |
+| 100.0% |       6 | `_compile` | `/usr/lib/python3.11/re/__init__.py` |
 
 ##### `get_code` (`<frozen importlib._bootstrap_external>`)
 
@@ -919,45 +919,45 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       3 | `CPyDef_mode___Mode_____contains__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
+##### `_code` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|      % | Samples | Caller    | Location                              |
+| -----: | ------: | --------- | ------------------------------------- |
+| 100.0% |       3 | `compile` | `/usr/lib/python3.11/re/_compiler.py` |
+
+##### `_compile` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|      % | Samples | Caller     | Location                              |
+| -----: | ------: | ---------- | ------------------------------------- |
+| 100.0% |       3 | `_code`    | `/usr/lib/python3.11/re/_compiler.py` |
+|  66.7% |       2 | `_compile` | `/usr/lib/python3.11/re/_compiler.py` |
+
 ##### `_parse` (`/usr/lib/python3.11/re/_parser.py`)
 
 |      % | Samples | Caller       | Location                            |
 | -----: | ------: | ------------ | ----------------------------------- |
 | 100.0% |       3 | `_parse_sub` | `/usr/lib/python3.11/re/_parser.py` |
 
-##### `_parse_sub` (`/usr/lib/python3.11/re/_parser.py`)
-
-|      % | Samples | Caller   | Location                            |
-| -----: | ------: | -------- | ----------------------------------- |
-| 100.0% |       3 | `_parse` | `/usr/lib/python3.11/re/_parser.py` |
-| 100.0% |       3 | `parse`  | `/usr/lib/python3.11/re/_parser.py` |
-
-##### `parse` (`/usr/lib/python3.11/re/_parser.py`)
-
-|      % | Samples | Caller    | Location                              |
-| -----: | ------: | --------- | ------------------------------------- |
-| 100.0% |       3 | `compile` | `/usr/lib/python3.11/re/_compiler.py` |
-
 ##### `0x7f647dcb5480` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Caller                             | Location                                                                                         |
 | ----: | ------: | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 50.0% |       1 | `CPyDef_pytree___Leaf___leaves`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 50.0% |       1 | `CPyDef_black___get_features_used` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|     % | Samples | Caller                                                               | Location                                                                                         |
-| ----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 50.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-| 50.0% |       1 | `CPyDef_strings___normalize_string_prefix`                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 50.0% |       1 | `CPyDef_pytree___Leaf___leaves`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `clock_gettime` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Caller       | Location                                 |
 | ----: | ------: | ------------ | ---------------------------------------- |
-| 50.0% |       1 | `get_data`   | `<frozen importlib._bootstrap_external>` |
 | 50.0% |       1 | `0x3392d340` | `<unknown>`                              |
+| 50.0% |       1 | `get_data`   | `<frozen importlib._bootstrap_external>` |
+
+##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|     % | Samples | Caller                                                               | Location                                                                                         |
+| ----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 50.0% |       1 | `CPyDef_strings___normalize_string_prefix`                           | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 50.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `realloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -965,11 +965,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       2 | `CPyDef_parse___Parser___push` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `0x7f647dcb4600` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+##### `0x3392d340` (`<unknown>`)
 
-|      % | Samples | Caller                                        | Location                                                                                         |
-| -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_linegen___normalize_invisible_parens` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |       1 | `__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `0x7f647dbf82cf` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -977,29 +977,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------ | ------------------------------------- |
 | 100.0% |       1 | `free` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
-##### `free` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+##### `0x7f647dbf9668` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
-|      % | Samples | Caller                                                               | Location                                                                                         |
-| -----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `0x7f647dcb4ad2` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller                                                          | Location                                                                                         |
-| -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `0x3392d340` (`<unknown>`)
-
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |       1 | `__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `0x7f647dcb4c53` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller           | Location                              |
-| -----: | ------: | ---------------- | ------------------------------------- |
-| 100.0% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|      % | Samples | Caller   | Location                              |
+| -----: | ------: | -------- | ------------------------------------- |
+| 100.0% |       1 | `malloc` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `0x7f647dbfa462` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -1007,17 +989,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | ------------------------------------- |
 | 100.0% |       1 | `realloc` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
+##### `0x7f647dcb4600` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller                                        | Location                                                                                         |
+| -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_linegen___normalize_invisible_parens` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
 ##### `0x7f647dcb4aa1` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |      % | Samples | Caller                             | Location                                                                                         |
 | -----: | ------: | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `CPyDef_black___assert_equivalent` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `0x7f647dbf9668` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+##### `0x7f647dcb4ad2` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
-|      % | Samples | Caller   | Location                              |
-| -----: | ------: | -------- | ------------------------------------- |
-| 100.0% |       1 | `malloc` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|      % | Samples | Caller                                                          | Location                                                                                         |
+| -----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `0x7f647dcb4c53` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller           | Location                              |
+| -----: | ------: | ---------------- | ------------------------------------- |
+| 100.0% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `0x7f647dcb8230` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -1031,17 +1025,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `CPyDef_strings___normalize_string_prefix` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `tcgetattr` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+##### `free` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
-|      % | Samples | Caller   | Location                              |
-| -----: | ------: | -------- | ------------------------------------- |
-| 100.0% |       1 | `isatty` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+|      % | Samples | Caller                                                               | Location                                                                                         |
+| -----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `isatty` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |      % | Samples | Caller     | Location                                 |
 | -----: | ------: | ---------- | ---------------------------------------- |
 | 100.0% |       1 | `get_data` | `<frozen importlib._bootstrap_external>` |
+
+##### `tcgetattr` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller   | Location                              |
+| -----: | ------: | -------- | ------------------------------------- |
+| 100.0% |       1 | `isatty` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 #### Callees
 
@@ -1063,6 +1063,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 95.4% |     472 | `_run_code`           | `<frozen runpy>` |
 |  4.6% |      23 | `_get_module_details` | `<frozen runpy>` |
 
+##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+
+|      % | Samples | Callee                       | Location                                                                                         |
+| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyPy_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
 ##### `CPyDef_black___format_file_contents` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |     % | Samples | Callee                                           | Location                                                                                         |
@@ -1076,54 +1082,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     472 | `CPyDef_black___format_file_contents` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Callee                                | Location                                                                                         |
-| -----: | ------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyDef_black___format_file_in_place` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `CPyPy_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Callee                        | Location                                                                                         |
-| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyDef_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
 ##### `CPyDef_black___main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Callee                       | Location                                                                                         |
 | -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     472 | `CPyPy_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `CPyPy_black___main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
-
-|      % | Samples | Callee                | Location                                                                                         |
-| -----: | ------: | --------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyDef_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
-
-|      % | Samples | Callee               | Location                                                                                         |
-| -----: | ------: | -------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyPy_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
-
-|      % | Samples | Callee     | Location                                                 |
-| -----: | ------: | ---------- | -------------------------------------------------------- |
-| 100.0% |     472 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
-| 100.0% |     472 | `invoke`   | `/venv/lib/python3.11/site-packages/click/core.py`       |
-
-##### `main` (`/venv/lib/python3.11/site-packages/click/core.py`)
-
-|      % | Samples | Callee   | Location                                           |
-| -----: | ------: | -------- | -------------------------------------------------- |
-| 100.0% |     472 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
-
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
-
-|      % | Samples | Callee | Location                                           |
-| -----: | ------: | ------ | -------------------------------------------------- |
-| 100.0% |     472 | `main` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
 ##### `CPyDef_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -1131,23 +1094,60 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | -------------------------------------------------- |
 | 100.0% |     472 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
+##### `CPyDef_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Callee                                | Location                                                                                         |
+| -----: | ------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyDef_black___format_file_in_place` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `CPyPy_black___main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+
+|      % | Samples | Callee                | Location                                                                                         |
+| -----: | ------: | --------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyDef_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
 ##### `CPyPy_black___patched_main` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
 |      % | Samples | Callee                        | Location                                                                                         |
 | -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     472 | `CPyDef_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+##### `CPyPy_black___reformat_one` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|      % | Samples | Callee                       | Location                                                                                         |
-| -----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     472 | `CPyPy_black___patched_main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|      % | Samples | Callee                        | Location                                                                                         |
+| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyDef_black___reformat_one` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % | Samples | Callee | Location                                           |
+| -----: | ------: | ------ | -------------------------------------------------- |
+| 100.0% |     472 | `main` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
 ##### `_run_code` (`<frozen runpy>`)
 
 |      % | Samples | Callee     | Location                                               |
 | -----: | ------: | ---------- | ------------------------------------------------------ |
 | 100.0% |     472 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
+
+##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % | Samples | Callee     | Location                                                 |
+| -----: | ------: | ---------- | -------------------------------------------------------- |
+| 100.0% |     472 | `invoke`   | `/venv/lib/python3.11/site-packages/click/core.py`       |
+| 100.0% |     472 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
+
+##### `main` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % | Samples | Callee   | Location                                           |
+| -----: | ------: | -------- | -------------------------------------------------- |
+| 100.0% |     472 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
+
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
+
+|      % | Samples | Callee               | Location                                                                                         |
+| -----: | ------: | -------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% |     472 | `CPyPy_black___main` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_black____format_str_once` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -1156,8 +1156,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 42.0% |     185 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__`    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 32.3% |     142 | `CPyDef_parsing___lib2to3_parse`                                   | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 13.6% |      60 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-|  3.2% |      14 | `CPyDef_comments___convert_one_fmt_off_pair`                       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  3.2% |      14 | `CPyDef_black___detect_target_versions`                            | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|  3.2% |      14 | `CPyDef_comments___convert_one_fmt_off_pair`                       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_black___format_str` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
@@ -1181,8 +1181,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% |     185 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  97.8% |     181 | `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-|  94.1% |     174 | `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__`       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  94.1% |     174 | `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|  94.1% |     174 | `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__`       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  53.5% |      99 | `CPyDef_linegen___visit_simple_stmt_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
@@ -1200,16 +1200,16 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 97.8% |     177 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__`        | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  5.0% |       9 | `CPyDef_linegen___normalize_invisible_parens`                          | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-|  1.1% |       2 | `nodes___visit_Visitor_gen_dealloc`                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  1.1% |       2 | `CPyDef_linegen___line_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|  1.1% |       2 | `nodes___visit_Visitor_gen_dealloc`                                    | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 |  0.6% |       1 | `0x7f647d090b40`                                                       | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
-##### `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
+##### `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`)
 
-|      % | Samples | Callee                                                                          | Location                                                                                         |
-| -----: | ------: | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% |     174 | `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-|   0.6% |       1 | `CPyDef_nodes___is_stub_suite`                                                  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|     % | Samples | Callee                                                          | Location                                                                                         |
+| ----: | ------: | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 99.4% |     173 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+|  0.6% |       1 | `nodes___visit_Visitor_gen_dealloc`                             | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -1217,24 +1217,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | 91.3% |      21 | `CPyInit_black`             | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 47.8% |      11 | `_find_and_load`            | `<frozen importlib._bootstrap>`                                                                  |
-| 43.5% |      10 | `CPyInit_black___nodes`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 43.5% |      10 | `CPyInit_black___comments`  | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
+| 43.5% |      10 | `CPyInit_black___nodes`     | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
 | 30.4% |       7 | `CPyInit_blib2to3___pygram` | `/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee             | Location                                 |
-| -----: | ------: | ------------------ | ---------------------------------------- |
-| 100.0% |      23 | `module_from_spec` | `<frozen importlib._bootstrap>`          |
-|  65.2% |      15 | `exec_module`      | `<frozen importlib._bootstrap_external>` |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee                      | Location                        |
-| -----: | ------: | --------------------------- | ------------------------------- |
-| 100.0% |      23 | `_load_unlocked`            | `<frozen importlib._bootstrap>` |
-|   8.7% |       2 | `_find_spec`                | `<frozen importlib._bootstrap>` |
-|   8.7% |       2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
@@ -1242,6 +1227,28 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------- | ------------------------------- |
 | 100.0% |      23 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 |   4.3% |       1 | `__enter__`               | `<frozen importlib._bootstrap>` |
+
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee                      | Location                        |
+| -----: | ------: | --------------------------- | ------------------------------- |
+| 100.0% |      23 | `_load_unlocked`            | `<frozen importlib._bootstrap>` |
+|   8.7% |       2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|   8.7% |       2 | `_find_spec`                | `<frozen importlib._bootstrap>` |
+
+##### `_get_module_details` (`<frozen runpy>`)
+
+|      % | Samples | Callee                | Location                        |
+| -----: | ------: | --------------------- | ------------------------------- |
+| 100.0% |      23 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
+| 100.0% |      23 | `_get_module_details` | `<frozen runpy>`                |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee             | Location                                 |
+| -----: | ------: | ------------------ | ---------------------------------------- |
+| 100.0% |      23 | `module_from_spec` | `<frozen importlib._bootstrap>`          |
+|  65.2% |      15 | `exec_module`      | `<frozen importlib._bootstrap_external>` |
 
 ##### `create_module` (`<frozen importlib._bootstrap_external>`)
 
@@ -1255,13 +1262,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------- | ---------------------------------------- |
 | 100.0% |      23 | `create_module` | `<frozen importlib._bootstrap_external>` |
 |   4.3% |       1 | `create_module` | `<frozen importlib._bootstrap>`          |
-
-##### `_get_module_details` (`<frozen runpy>`)
-
-|      % | Samples | Callee                | Location                        |
-| -----: | ------: | --------------------- | ------------------------------- |
-| 100.0% |      23 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
-| 100.0% |      23 | `_get_module_details` | `<frozen runpy>`                |
 
 ##### `parse` (`/usr/lib/python3.11/ast.py`)
 
@@ -1282,13 +1282,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | ------------------------------- |
 | 100.0% |       8 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
-##### `compile` (`/usr/lib/python3.11/re/_compiler.py`)
-
-|     % | Samples | Callee  | Location                              |
-| ----: | ------: | ------- | ------------------------------------- |
-| 50.0% |       3 | `parse` | `/usr/lib/python3.11/re/_parser.py`   |
-| 50.0% |       3 | `_code` | `/usr/lib/python3.11/re/_compiler.py` |
-
 ##### `_compile` (`/usr/lib/python3.11/re/__init__.py`)
 
 |      % | Samples | Callee    | Location                              |
@@ -1301,6 +1294,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | ------------------------------------ |
 | 100.0% |       6 | `_compile` | `/usr/lib/python3.11/re/__init__.py` |
 
+##### `compile` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|     % | Samples | Callee  | Location                              |
+| ----: | ------: | ------- | ------------------------------------- |
+| 50.0% |       3 | `_code` | `/usr/lib/python3.11/re/_compiler.py` |
+| 50.0% |       3 | `parse` | `/usr/lib/python3.11/re/_parser.py`   |
+
 ##### `get_code` (`<frozen importlib._bootstrap_external>`)
 
 |     % | Samples | Callee              | Location                                 |
@@ -1308,29 +1308,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 60.0% |       3 | `get_data`          | `<frozen importlib._bootstrap_external>` |
 | 40.0% |       2 | `_compile_bytecode` | `<frozen importlib._bootstrap_external>` |
 
+##### `_code` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|      % | Samples | Callee     | Location                              |
+| -----: | ------: | ---------- | ------------------------------------- |
+| 100.0% |       3 | `_compile` | `/usr/lib/python3.11/re/_compiler.py` |
+
+##### `_compile` (`/usr/lib/python3.11/re/_compiler.py`)
+
+|     % | Samples | Callee              | Location                              |
+| ----: | ------: | ------------------- | ------------------------------------- |
+| 66.7% |       2 | `_compile`          | `/usr/lib/python3.11/re/_compiler.py` |
+| 33.3% |       1 | `_optimize_charset` | `/usr/lib/python3.11/re/_compiler.py` |
+
 ##### `_parse` (`/usr/lib/python3.11/re/_parser.py`)
 
 |      % | Samples | Callee       | Location                            |
 | -----: | ------: | ------------ | ----------------------------------- |
 | 100.0% |       3 | `_parse_sub` | `/usr/lib/python3.11/re/_parser.py` |
-
-##### `_parse_sub` (`/usr/lib/python3.11/re/_parser.py`)
-
-|      % | Samples | Callee   | Location                            |
-| -----: | ------: | -------- | ----------------------------------- |
-| 100.0% |       3 | `_parse` | `/usr/lib/python3.11/re/_parser.py` |
-
-##### `parse` (`/usr/lib/python3.11/re/_parser.py`)
-
-|      % | Samples | Callee       | Location                            |
-| -----: | ------: | ------------ | ----------------------------------- |
-| 100.0% |       3 | `_parse_sub` | `/usr/lib/python3.11/re/_parser.py` |
-
-##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|     % | Samples | Callee           | Location                              |
-| ----: | ------: | ---------------- | ------------------------------------- |
-| 50.0% |       1 | `0x7f647dbf9668` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `clock_gettime` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -1338,17 +1333,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | -------- |
 | 100.0% |       2 | `0x7ffdae94da29` | `[vdso]` |
 
+##### `malloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|     % | Samples | Callee           | Location                              |
+| ----: | ------: | ---------------- | ------------------------------------- |
+| 50.0% |       1 | `0x7f647dbf9668` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+
 ##### `realloc` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Callee           | Location                              |
 | ----: | ------: | ---------------- | ------------------------------------- |
 | 50.0% |       1 | `0x7f647dbfa462` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
-
-##### `free` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Callee           | Location                              |
-| -----: | ------: | ---------------- | ------------------------------------- |
-| 100.0% |       1 | `0x7f647dbf82cf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `0x3392d340` (`<unknown>`)
 
@@ -1361,6 +1356,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee           | Location                              |
 | -----: | ------: | ---------------- | ------------------------------------- |
 | 100.0% |       1 | `0x7f647dcb4c53` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
+
+##### `free` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Callee           | Location                              |
+| -----: | ------: | ---------------- | ------------------------------------- |
+| 100.0% |       1 | `0x7f647dbf82cf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` |
 
 ##### `isatty` (`/usr/lib/x86_64-linux-gnu/libc.so.6`)
 
@@ -1385,14 +1386,14 @@ Common call stack: `CPyDef_black___format_file_contents` (`/venv/lib/python3.11/
 | 2.2% |      11 | `CPy_AddTraceback` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_linegen___run_transformer` ← `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___run_transformer` ← `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___run_transformer` ← `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___run_transformer` ← `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 1.2% |       6 | `CPyDef_black___get_features_used` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_black___detect_target_versions` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 1.2% |       6 | `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| 1.0% |       5 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_driver___TokenProxy_____next__` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___assert_stable` ← `CPyDef_black___check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 1.0% |       5 | `CPyDef_lines___Line_____str__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 0.8% |       4 | `CPyDef_parse___Parser___shift` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 0.8% |       4 | `CPyDef_parse___Parser____addtoken` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___assert_stable` ← `CPyDef_black___check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 0.8% |       4 | `CPyDef_pytree___Leaf_____init__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_pytree___convert` ← `CPyDef_parse___Parser___shift` ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 1.0% |       5 | `CPyDef_tokenize___generate_tokens_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_driver___TokenProxy_____next__` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___assert_stable` ← `CPyDef_black___check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 0.8% |       4 | `CPyDef_lines___Line___contains_implicit_multiline_string_with_comments` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_linegen___transform_line_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 0.8% |       4 | `CPyDef_parse___Parser____addtoken` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___assert_stable` ← `CPyDef_black___check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 0.8% |       4 | `CPyDef_parse___Parser___shift` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 0.8% |       4 | `CPyDef_pytree___Leaf_____init__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_pytree___convert` ← `CPyDef_parse___Parser___shift` ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 0.6% |       3 | `CPyDef_driver___Driver___parse_tokens` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___assert_stable` ← `CPyDef_black___check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 0.6% |       3 | `CPyDef_pytree___Node_____init__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_pytree___convert` ← `CPyDef_parse___Parser___pop` ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 0.6% |       3 | `CPyDef_linegen___normalize_invisible_parens` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 0.6% |       3 | `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 0.6% |       3 | `CPyDef_nodes___whitespace` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_lines___Line___append` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_simple_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str` |
-| 0.6% |       3 | `CPyDef_linegen___normalize_invisible_parens` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_funcdef_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_suite_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_stmt_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_default_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_linegen___visit_default_LineGenerator_gen_____mypyc_generator_helper__` ← `CPyDef_nodes___visit_Visitor_gen_____mypyc_generator_helper__` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 0.6% |       3 | `CPyDef_pytree___Node_____init__` (`/venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`) ← `CPyDef_pytree___convert` ← `CPyDef_parse___Parser___pop` ← `CPyDef_parse___Parser____addtoken` ← `CPyDef_parse___Parser___addtoken` ← `CPyDef_driver___Driver___parse_tokens` ← `CPyDef_driver___Driver___parse_string` ← `CPyDef_parsing___lib2to3_parse` ← `CPyDef_black____format_str_once` ← `CPyDef_black___format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |

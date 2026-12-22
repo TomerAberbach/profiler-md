@@ -1,12 +1,20 @@
+import {
+  compareLargestFirst,
+  roundSum,
+  subtractSums,
+} from '../../../helpers/compare.ts'
 import { PERCENT_RESOLUTION } from '../../../helpers/format.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import type { Measure } from '../../function/index.ts'
 import type { Metric } from '../../metric.ts'
+import { compareNamed } from '../../ranking.ts'
 import { NEGLIGIBLE_SHARE, shareOf } from '../measure.ts'
 import type { CallTreeInput } from './build.ts'
 import {
   calleesOf,
+  isCallTreeNode,
   isFunctionNode,
+  keyOf,
   sidesOf,
   sideUndrawnValuesOf,
 } from './node.ts'
@@ -63,6 +71,42 @@ export const magnitudeOf = (
     ? Math.abs(node[field])
     : Math.abs(shareOf(node[field], measures[0]!)) +
       Math.abs(shareOf(node.current[field], measures[1]!))
+
+/** Compares nodes by the size of their value, largest first. */
+export const compareNodes = (
+  tree: DrawnCallTree,
+  left: CallTreeNode,
+  right: CallTreeNode,
+): number =>
+  compareLargestFirst(
+    magnitudeOf(tree, left, `value`),
+    magnitudeOf(tree, right, `value`),
+  ) || compareTiedNodes(left, right)
+
+/** Compares nodes by the innermost function that differs on their call paths. */
+export const compareTiedNodes = (
+  left: CallTreeNode,
+  right: CallTreeNode,
+): number => {
+  let leftNode: CallTreeRoot = left
+  let rightNode: CallTreeRoot = right
+  while (
+    leftNode !== rightNode &&
+    isCallTreeNode(leftNode) &&
+    isCallTreeNode(rightNode)
+  ) {
+    const order =
+      keyOf(leftNode.func) === keyOf(rightNode.func)
+        ? 0
+        : compareNamed(leftNode.func, rightNode.func)
+    if (order !== 0) {
+      return order
+    }
+    leftNode = leftNode.caller
+    rightNode = rightNode.caller
+  }
+  return Number(isCallTreeNode(leftNode)) - Number(isCallTreeNode(rightNode))
+}
 
 /** Whether a line stating {@link node}'s value would state `<0.1%` on every side. */
 export const isBelowResolution = (
@@ -162,7 +206,7 @@ export const runFrom = (node: CallTreeNode, tree: DrawnCallTree): Run => {
 export const sideDifferences = (
   left: readonly number[],
   right: readonly number[],
-): number[] => left.map((value, side) => value - right[side]!)
+): number[] => left.map((value, side) => subtractSums(value, right[side]!))
 
 /**
  * The callees of a node on no drawn path: how many functions they are, and the
@@ -187,13 +231,17 @@ export const undrawnBranchesOf = (
     if (callee.drawn) {
       continue
     }
-    const magnitude = magnitudeOf(tree, callee, `value`)
+    const magnitude = roundSum(magnitudeOf(tree, callee, `value`))
     // A recursion collapse can leave a node no stack's path kept, with no value.
     if (magnitude === 0) {
       continue
     }
     count++
-    if (magnitude > hottestMagnitude) {
+    if (
+      hottest === undefined ||
+      magnitude > hottestMagnitude ||
+      (magnitude === hottestMagnitude && compareTiedNodes(callee, hottest) < 0)
+    ) {
       hottest = callee
       hottestMagnitude = magnitude
     }

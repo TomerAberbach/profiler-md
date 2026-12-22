@@ -39,15 +39,15 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +750.0% |   +3.00ms |        <0.1% |     0.4ms → 3.4ms |         2 |     0.2ms → 1.7ms |     0.4ms → 3.4ms | `sweep.old`                             |
 |   +47.2% |   +2.44ms | <0.1% → 0.1% |     5.2ms → 7.6ms | 121 → 122 |    42.7µs → 0.1ms |     0.5ms → 0.7ms | `scavenge.free_remembered_set`          |
 |   +77.8% |   +0.70ms |        <0.1% |     0.9ms → 1.6ms |         2 |     0.5ms → 0.8ms |     0.5ms → 1.2ms | `evacuate.update_pointers.to_new_roots` |
-|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |     0.3ms → 0.5ms |     0.3ms → 0.7ms | `mark.roots`                            |
 |  +250.0% |   +0.50ms |        <0.1% |     0.2ms → 0.7ms |         2 |     0.1ms → 0.4ms |     0.2ms → 0.7ms | `incremental.embedder_tracing`          |
+|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |     0.3ms → 0.5ms |     0.3ms → 0.7ms | `mark.roots`                            |
 |      new |   +0.47ms | 0.0% → <0.1% |       0ms → 0.5ms |         2 |       0ms → 0.2ms |       0ms → 0.5ms | `Mark-Compact`                          |
 |   +23.5% |   +0.40ms |        <0.1% |     1.7ms → 2.1ms |         2 |     0.9ms → 1.1ms |     1.7ms → 1.9ms | `background.evacuate.copy`              |
 |   +14.8% |   +0.40ms |        <0.1% |     2.7ms → 3.1ms |         2 |     1.4ms → 1.6ms |     1.6ms → 2.8ms | `evacuate.rebalance`                    |
 |      new |   +0.30ms | 0.0% → <0.1% |       0ms → 0.3ms |         2 |       0ms → 0.2ms |       0ms → 0.3ms | `background.sweep`                      |
+|  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |             0.1ms |     0.1ms → 0.2ms | `clear`                                 |
 |      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |       0ms → 0.1ms |       0ms → 0.1ms | `evacuate.update_pointers`              |
-|   +50.0% |   +0.10ms |        <0.1% |     0.2ms → 0.3ms |         2 |     0.1ms → 0.2ms |     0.1ms → 0.2ms | `evacuate.prologue`                     |
-|  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |             0.1ms |             0.1ms | `mark.ephemeron.marking`                |
+|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |       0ms → 0.1ms |       0ms → 0.1ms | `mark.embedder_prologue`                |
 
 ##### Garbage collection
 
@@ -71,15 +71,15 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +750.0% |   +3.00ms |        <0.1% |     0.4ms → 3.4ms |         2 |  0.2ms → 1.7ms |   0.4ms → 3.4ms | `sweep.old`                             |
 |   +47.2% |   +2.44ms | <0.1% → 0.1% |     5.2ms → 7.6ms | 121 → 122 | 42.7µs → 0.1ms |   0.5ms → 0.7ms | `scavenge.free_remembered_set`          |
 |   +77.8% |   +0.70ms |        <0.1% |     0.9ms → 1.6ms |         2 |  0.5ms → 0.8ms |   0.5ms → 1.2ms | `evacuate.update_pointers.to_new_roots` |
-|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |  0.3ms → 0.5ms |   0.3ms → 0.7ms | `mark.roots`                            |
 |  +250.0% |   +0.50ms |        <0.1% |     0.2ms → 0.7ms |         2 |  0.1ms → 0.4ms |   0.2ms → 0.7ms | `incremental.embedder_tracing`          |
+|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |  0.3ms → 0.5ms |   0.3ms → 0.7ms | `mark.roots`                            |
 |      new |   +0.47ms | 0.0% → <0.1% |       0ms → 0.5ms |         2 |    0ms → 0.2ms |     0ms → 0.5ms | `Mark-Compact`                          |
 |   +14.8% |   +0.40ms |        <0.1% |     2.7ms → 3.1ms |         2 |  1.4ms → 1.6ms |   1.6ms → 2.8ms | `evacuate.rebalance`                    |
-|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |    0ms → 0.1ms |     0ms → 0.1ms | `evacuate.update_pointers`              |
-|   +50.0% |   +0.10ms |        <0.1% |     0.2ms → 0.3ms |         2 |  0.1ms → 0.2ms |   0.1ms → 0.2ms | `evacuate.prologue`                     |
-|  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |          0.1ms |           0.1ms | `mark.ephemeron.marking`                |
-|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |    0ms → 0.1ms |     0ms → 0.1ms | `mark.embedder_prologue`                |
 |  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |          0.1ms |   0.1ms → 0.2ms | `clear`                                 |
+|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |    0ms → 0.1ms |     0ms → 0.1ms | `evacuate.update_pointers`              |
+|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |    0ms → 0.1ms |     0ms → 0.1ms | `mark.embedder_prologue`                |
+|  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |          0.1ms |           0.1ms | `mark.ephemeron.marking`                |
+|   +50.0% |   +0.10ms |        <0.1% |     0.2ms → 0.3ms |         2 |  0.1ms → 0.2ms |   0.1ms → 0.2ms | `evacuate.prologue`                     |
 |      new |  +10.00µs | 0.0% → <0.1% |      0ms → 10.0µs | 123 → 124 |    0ms → 0.1µs |    0ms → 10.0µs | `heap.prologue`                         |
 |      new |  +<0.01µs | 0.0% → <0.1% |      0ms → <0.1µs |         2 |   0ms → <0.1µs |    0ms → <0.1µs | `evacuate`                              |
 
@@ -95,17 +95,17 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -14.8% |   -7.27ms |   0.4% → 0.3% |   49.0ms → 41.8ms |     121 → 122 |   0.4ms → 0.3ms |    6.8ms → 5.5ms | `Scavenge`                            |
 |  -67.0% |   -6.50ms |  0.1% → <0.1% |     9.7ms → 3.2ms |             2 |   4.9ms → 1.6ms |    7.8ms → 2.1ms | `evacuate.copy`                       |
 |  -90.0% |   -5.93ms |  0.1% → <0.1% |     6.6ms → 0.7ms |     121 → 122 |   0.1ms → 5.4µs |    3.7ms → 0.5ms | `scavenge.sweep_array_buffers`        |
-| removed |   -5.00ms |  <0.1% → 0.0% |       5.0ms → 0ms |             2 |     2.5ms → 0ms |      5.0ms → 0ms | `sweep.start_jobs`                    |
 |  -89.3% |   -5.00ms |         <0.1% |     5.6ms → 0.6ms |             2 |   2.8ms → 0.3ms |    5.1ms → 0.4ms | `finish`                              |
+| removed |   -5.00ms |  <0.1% → 0.0% |       5.0ms → 0ms |             2 |     2.5ms → 0ms |      5.0ms → 0ms | `sweep.start_jobs`                    |
 |  -58.0% |   -4.00ms |  0.1% → <0.1% |     6.9ms → 2.9ms |             2 |   3.5ms → 1.5ms |    6.5ms → 2.5ms | `incremental.sweep_array_buffers`     |
 |  -86.1% |   -3.10ms |         <0.1% |     3.6ms → 0.5ms |             2 |   1.8ms → 0.3ms |    3.6ms → 0.4ms | `sweep`                               |
 |  -35.5% |   -1.50ms |         <0.1% |     4.2ms → 2.7ms |             2 |   2.1ms → 1.4ms |    2.4ms → 1.7ms | `turbofan OSR`                        |
 |  -66.7% |   -0.80ms |         <0.1% |     1.2ms → 0.4ms |             2 |   0.6ms → 0.2ms |    0.6ms → 0.4ms | `clear.join_job`                      |
 |  -40.0% |   -0.20ms |         <0.1% |     0.5ms → 0.3ms |             2 |   0.3ms → 0.2ms |    0.5ms → 0.2ms | `clear.maps`                          |
-|  -16.7% |   -0.20ms |         <0.1% |     1.2ms → 1.0ms |             2 |   0.6ms → 0.5ms |    0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
 | removed |   -0.20ms |  <0.1% → 0.0% |       0.2ms → 0ms |             2 |     0.1ms → 0ms |      0.2ms → 0ms | `mark`                                |
-| removed |   -0.10ms |  <0.1% → 0.0% |       0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `mark.full_closure`                   |
+|  -16.7% |   -0.20ms |         <0.1% |     1.2ms → 1.0ms |             2 |   0.6ms → 0.5ms |    0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
 | removed |   -0.10ms |  <0.1% → 0.0% |       0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `background.evacuate.update_pointers` |
+| removed |   -0.10ms |  <0.1% → 0.0% |       0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `mark.full_closure`                   |
 | removed |  -30.00µs |  <0.1% → 0.0% |      30.0µs → 0ms |     123 → 124 |     0.2µs → 0ms |     30.0µs → 0ms | `time_to_safepoint`                   |
 |  -20.0% |  -10.00µs |         <0.1% |    0.1ms → 40.0µs |             2 | 25.0µs → 20.0µs |  30.0µs → 20.0µs | `heap.embedder_tracing_epilogue`      |
 
@@ -131,14 +131,14 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -14.8% |  -7.27ms |  0.4% → 0.3% |   49.0ms → 41.8ms | 121 → 122 |   0.4ms → 0.3ms |   6.8ms → 5.5ms | `Scavenge`                            |
 |  -67.0% |  -6.50ms | 0.1% → <0.1% |     9.7ms → 3.2ms |         2 |   4.9ms → 1.6ms |   7.8ms → 2.1ms | `evacuate.copy`                       |
 |  -90.0% |  -5.93ms | 0.1% → <0.1% |     6.6ms → 0.7ms | 121 → 122 |   0.1ms → 5.4µs |   3.7ms → 0.5ms | `scavenge.sweep_array_buffers`        |
-| removed |  -5.00ms | <0.1% → 0.0% |       5.0ms → 0ms |         2 |     2.5ms → 0ms |     5.0ms → 0ms | `sweep.start_jobs`                    |
 |  -89.3% |  -5.00ms |        <0.1% |     5.6ms → 0.6ms |         2 |   2.8ms → 0.3ms |   5.1ms → 0.4ms | `finish`                              |
+| removed |  -5.00ms | <0.1% → 0.0% |       5.0ms → 0ms |         2 |     2.5ms → 0ms |     5.0ms → 0ms | `sweep.start_jobs`                    |
 |  -58.0% |  -4.00ms | 0.1% → <0.1% |     6.9ms → 2.9ms |         2 |   3.5ms → 1.5ms |   6.5ms → 2.5ms | `incremental.sweep_array_buffers`     |
 |  -86.1% |  -3.10ms |        <0.1% |     3.6ms → 0.5ms |         2 |   1.8ms → 0.3ms |   3.6ms → 0.4ms | `sweep`                               |
 |  -66.7% |  -0.80ms |        <0.1% |     1.2ms → 0.4ms |         2 |   0.6ms → 0.2ms |   0.6ms → 0.4ms | `clear.join_job`                      |
 |  -40.0% |  -0.20ms |        <0.1% |     0.5ms → 0.3ms |         2 |   0.3ms → 0.2ms |   0.5ms → 0.2ms | `clear.maps`                          |
-|  -16.7% |  -0.20ms |        <0.1% |     1.2ms → 1.0ms |         2 |   0.6ms → 0.5ms |   0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
 | removed |  -0.20ms | <0.1% → 0.0% |       0.2ms → 0ms |         2 |     0.1ms → 0ms |     0.2ms → 0ms | `mark`                                |
+|  -16.7% |  -0.20ms |        <0.1% |     1.2ms → 1.0ms |         2 |   0.6ms → 0.5ms |   0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
 | removed |  -0.10ms | <0.1% → 0.0% |       0.1ms → 0ms |         2 |     0.1ms → 0ms |     0.1ms → 0ms | `mark.full_closure`                   |
 | removed | -30.00µs | <0.1% → 0.0% |      30.0µs → 0ms | 123 → 124 |     0.2µs → 0ms |    30.0µs → 0ms | `time_to_safepoint`                   |
 |  -20.0% | -10.00µs |        <0.1% |    0.1ms → 40.0µs |         2 | 25.0µs → 20.0µs | 30.0µs → 20.0µs | `heap.embedder_tracing_epilogue`      |
@@ -195,17 +195,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------------------- |
 | +77.8% | +0.70ms | 100.0% | 0.9ms → 1.6ms |     2 | 0.5ms → 0.8ms | 0.5ms → 1.2ms | `evacuate.update_pointers` |
 
-##### `mark.roots`
-
-|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent |
-| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------ |
-| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `mark` |
-
 ##### `incremental.embedder_tracing`
 
 |  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                |
 | ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------------------- |
 | +250.0% | +0.50ms | 100.0% | 0.2ms → 0.7ms |     2 | 0.1ms → 0.4ms | 0.2ms → 0.7ms | `Incremental marking` |
+
+##### `mark.roots`
+
+|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent |
+| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------ |
+| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `mark` |
 
 ##### `evacuate.rebalance`
 
@@ -213,23 +213,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
 | +14.8% | +0.40ms | 100.0% | 2.7ms → 3.1ms |     2 | 1.4ms → 1.6ms | 1.6ms → 2.8ms | `evacuate` |
 
+##### `clear`
+
+|  Change |   Delta |      % |          Time | Count |  Mean |           Max | Parent         |
+| ------: | ------: | -----: | ------------: | ----: | ----: | ------------: | -------------- |
+| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms → 0.2ms | `Mark-Compact` |
+
 ##### `evacuate.update_pointers`
 
 | Change |   Delta |             % |        Time | Count |        Mean |         Max | Parent     |
 | -----: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ---------- |
 |    new | +0.10ms | 0.0% → 100.0% | 0ms → 0.1ms |     2 | 0ms → 0.1ms | 0ms → 0.1ms | `evacuate` |
-
-##### `evacuate.prologue`
-
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent     |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
-| +50.0% | +0.10ms | 100.0% | 0.2ms → 0.3ms |     2 | 0.1ms → 0.2ms | 0.1ms → 0.2ms | `evacuate` |
-
-##### `mark.ephemeron.marking`
-
-|  Change |   Delta |      % |          Time | Count |  Mean |   Max | Parent |
-| ------: | ------: | -----: | ------------: | ----: | ----: | ----: | ------ |
-| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms | `mark` |
 
 ##### `mark.embedder_prologue`
 
@@ -237,11 +231,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ------ |
 |    new | +0.10ms | 0.0% → 100.0% | 0ms → 0.1ms |     2 | 0ms → 0.1ms | 0ms → 0.1ms | `mark` |
 
-##### `clear`
+##### `mark.ephemeron.marking`
 
-|  Change |   Delta |      % |          Time | Count |  Mean |           Max | Parent         |
-| ------: | ------: | -----: | ------------: | ----: | ----: | ------------: | -------------- |
-| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms → 0.2ms | `Mark-Compact` |
+|  Change |   Delta |      % |          Time | Count |  Mean |   Max | Parent |
+| ------: | ------: | -----: | ------------: | ----: | ----: | ----: | ------ |
+| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms | `mark` |
+
+##### `evacuate.prologue`
+
+| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent     |
+| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
+| +50.0% | +0.10ms | 100.0% | 0.2ms → 0.3ms |     2 | 0.1ms → 0.2ms | 0.1ms → 0.2ms | `evacuate` |
 
 ##### `heap.prologue`
 
@@ -279,17 +279,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | ------------: | --------: | ------------: | ------------: | ---------- |
 | -90.0% | -5.93ms | 100.0% | 6.6ms → 0.7ms | 121 → 122 | 0.1ms → 5.4µs | 3.7ms → 0.5ms | `scavenge` |
 
-##### `sweep.start_jobs`
-
-|  Change |   Delta |             % |        Time | Count |        Mean |         Max | Parent  |
-| ------: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ------- |
-| removed | -5.00ms | 100.0% → 0.0% | 5.0ms → 0ms |     2 | 2.5ms → 0ms | 5.0ms → 0ms | `sweep` |
-
 ##### `finish`
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent         |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------- |
 | -89.3% | -5.00ms | 100.0% | 5.6ms → 0.6ms |     2 | 2.8ms → 0.3ms | 5.1ms → 0.4ms | `Mark-Compact` |
+
+##### `sweep.start_jobs`
+
+|  Change |   Delta |             % |        Time | Count |        Mean |         Max | Parent  |
+| ------: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ------- |
+| removed | -5.00ms | 100.0% → 0.0% | 5.0ms → 0ms |     2 | 2.5ms → 0ms | 5.0ms → 0ms | `sweep` |
 
 ##### `incremental.sweep_array_buffers`
 
@@ -315,17 +315,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------- |
 | -40.0% | -0.20ms | 100.0% | 0.5ms → 0.3ms |     2 | 0.3ms → 0.2ms | 0.5ms → 0.2ms | `clear` |
 
-##### `evacuate.update_pointers.slots.main`
-
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                     |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------------------- |
-| -16.7% | -0.20ms | 100.0% | 1.2ms → 1.0ms |     2 | 0.6ms → 0.5ms | 0.9ms → 0.8ms | `evacuate.update_pointers` |
-
 ##### `mark`
 
 |  Change |   Delta |             % |        Time | Count |        Mean |         Max | Parent         |
 | ------: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | -------------- |
 | removed | -0.20ms | 100.0% → 0.0% | 0.2ms → 0ms |     2 | 0.1ms → 0ms | 0.2ms → 0ms | `Mark-Compact` |
+
+##### `evacuate.update_pointers.slots.main`
+
+| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                     |
+| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------------------- |
+| -16.7% | -0.20ms | 100.0% | 1.2ms → 1.0ms |     2 | 0.6ms → 0.5ms | 0.9ms → 0.8ms | `evacuate.update_pointers` |
 
 ##### `mark.full_closure`
 
@@ -370,8 +370,8 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |   +47.2% |   +2.44ms | <0.1% → 0.1% |     5.2ms → 7.6ms | 121 → 122 |    42.7µs → 0.1ms |     0.5ms → 0.7ms | `scavenge.free_remembered_set`          |
 |   +77.8% |   +0.70ms |        <0.1% |     0.9ms → 1.6ms |         2 |     0.5ms → 0.8ms |     0.5ms → 1.2ms | `evacuate.update_pointers.to_new_roots` |
 |   +28.6% |   +0.60ms |        <0.1% |     2.1ms → 2.7ms |         2 |     1.1ms → 1.4ms |     1.4ms → 2.1ms | `evacuate.update_pointers`              |
-|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |     0.3ms → 0.5ms |     0.3ms → 0.7ms | `mark.roots`                            |
 |  +250.0% |   +0.50ms |        <0.1% |     0.2ms → 0.7ms |         2 |     0.1ms → 0.4ms |     0.2ms → 0.7ms | `incremental.embedder_tracing`          |
+|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |     0.3ms → 0.5ms |     0.3ms → 0.7ms | `mark.roots`                            |
 |   +23.5% |   +0.40ms |        <0.1% |     1.7ms → 2.1ms |         2 |     0.9ms → 1.1ms |     1.7ms → 1.9ms | `background.evacuate.copy`              |
 
 ##### Garbage collection
@@ -402,11 +402,11 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |   +47.2% |   +2.44ms | <0.1% → 0.1% |     5.2ms → 7.6ms | 121 → 122 |  42.7µs → 0.1ms |   0.5ms → 0.7ms | `scavenge.free_remembered_set`          |
 |   +77.8% |   +0.70ms |        <0.1% |     0.9ms → 1.6ms |         2 |   0.5ms → 0.8ms |   0.5ms → 1.2ms | `evacuate.update_pointers.to_new_roots` |
 |   +28.6% |   +0.60ms |        <0.1% |     2.1ms → 2.7ms |         2 |   1.1ms → 1.4ms |   1.4ms → 2.1ms | `evacuate.update_pointers`              |
-|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |   0.3ms → 0.5ms |   0.3ms → 0.7ms | `mark.roots`                            |
 |  +250.0% |   +0.50ms |        <0.1% |     0.2ms → 0.7ms |         2 |   0.1ms → 0.4ms |   0.2ms → 0.7ms | `incremental.embedder_tracing`          |
+|  +100.0% |   +0.50ms |        <0.1% |     0.5ms → 1.0ms |         2 |   0.3ms → 0.5ms |   0.3ms → 0.7ms | `mark.roots`                            |
 |   +14.8% |   +0.40ms |        <0.1% |     2.7ms → 3.1ms |         2 |   1.4ms → 1.6ms |   1.6ms → 2.8ms | `evacuate.rebalance`                    |
-|    +1.8% |   +0.10ms |        <0.1% |     5.6ms → 5.7ms |         2 |   2.8ms → 2.9ms |   5.1ms → 5.5ms | `finish`                                |
-|   +50.0% |   +0.10ms |        <0.1% |     0.2ms → 0.3ms |         2 |   0.1ms → 0.2ms |   0.1ms → 0.2ms | `evacuate.prologue`                     |
+|      new |   +0.10ms | 0.0% → <0.1% |       0ms → 0.1ms |         2 |     0ms → 0.1ms |     0ms → 0.1ms | `mark.embedder_prologue`                |
+|  +100.0% |   +0.10ms |        <0.1% |     0.1ms → 0.2ms |         2 |           0.1ms |           0.1ms | `mark.ephemeron.marking`                |
 
 #### Improvements
 
@@ -423,11 +423,11 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 |  -58.0% |   -4.00ms |  0.1% → <0.1% |   6.9ms → 2.9ms |             2 |   3.5ms → 1.5ms |    6.5ms → 2.5ms | `incremental.sweep_array_buffers`     |
 |  -35.5% |   -1.50ms |         <0.1% |   4.2ms → 2.7ms |             2 |   2.1ms → 1.4ms |    2.4ms → 1.7ms | `turbofan OSR`                        |
 |  -66.7% |   -0.80ms |         <0.1% |   1.2ms → 0.4ms |             2 |   0.6ms → 0.2ms |    0.6ms → 0.4ms | `clear.join_job`                      |
+|   -4.9% |   -0.20ms |         <0.1% |   4.1ms → 3.9ms |             2 |   2.1ms → 2.0ms |    4.0ms → 3.8ms | `sweep`                               |
 |  -40.0% |   -0.20ms |         <0.1% |   0.5ms → 0.3ms |             2 |   0.3ms → 0.2ms |    0.5ms → 0.2ms | `clear.maps`                          |
 |  -16.7% |   -0.20ms |         <0.1% |   1.2ms → 1.0ms |             2 |   0.6ms → 0.5ms |    0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
-|   -4.9% |   -0.20ms |         <0.1% |   4.1ms → 3.9ms |             2 |   2.1ms → 2.0ms |    4.0ms → 3.8ms | `sweep`                               |
-| removed |   -0.10ms |  <0.1% → 0.0% |     0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `mark.full_closure`                   |
 | removed |   -0.10ms |  <0.1% → 0.0% |     0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `background.evacuate.update_pointers` |
+| removed |   -0.10ms |  <0.1% → 0.0% |     0.1ms → 0ms |             2 |     0.1ms → 0ms |      0.1ms → 0ms | `mark.full_closure`                   |
 | removed |  -30.00µs |  <0.1% → 0.0% |    30.0µs → 0ms |     123 → 124 |     0.2µs → 0ms |     30.0µs → 0ms | `time_to_safepoint`                   |
 |  -20.0% |  -10.00µs |         <0.1% |  0.1ms → 40.0µs |             2 | 25.0µs → 20.0µs |  30.0µs → 20.0µs | `heap.embedder_tracing_epilogue`      |
 
@@ -455,9 +455,9 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 | removed |  -5.00ms | <0.1% → 0.0% |     5.0ms → 0ms |         2 |     2.5ms → 0ms |     5.0ms → 0ms | `sweep.start_jobs`                    |
 |  -58.0% |  -4.00ms | 0.1% → <0.1% |   6.9ms → 2.9ms |         2 |   3.5ms → 1.5ms |   6.5ms → 2.5ms | `incremental.sweep_array_buffers`     |
 |  -66.7% |  -0.80ms |        <0.1% |   1.2ms → 0.4ms |         2 |   0.6ms → 0.2ms |   0.6ms → 0.4ms | `clear.join_job`                      |
+|   -4.9% |  -0.20ms |        <0.1% |   4.1ms → 3.9ms |         2 |   2.1ms → 2.0ms |   4.0ms → 3.8ms | `sweep`                               |
 |  -40.0% |  -0.20ms |        <0.1% |   0.5ms → 0.3ms |         2 |   0.3ms → 0.2ms |   0.5ms → 0.2ms | `clear.maps`                          |
 |  -16.7% |  -0.20ms |        <0.1% |   1.2ms → 1.0ms |         2 |   0.6ms → 0.5ms |   0.9ms → 0.8ms | `evacuate.update_pointers.slots.main` |
-|   -4.9% |  -0.20ms |        <0.1% |   4.1ms → 3.9ms |         2 |   2.1ms → 2.0ms |   4.0ms → 3.8ms | `sweep`                               |
 | removed |  -0.10ms | <0.1% → 0.0% |     0.1ms → 0ms |         2 |     0.1ms → 0ms |     0.1ms → 0ms | `mark.full_closure`                   |
 | removed | -30.00µs | <0.1% → 0.0% |    30.0µs → 0ms | 123 → 124 |     0.2µs → 0ms |    30.0µs → 0ms | `time_to_safepoint`                   |
 |  -20.0% | -10.00µs |        <0.1% |  0.1ms → 40.0µs |         2 | 25.0µs → 20.0µs | 30.0µs → 20.0µs | `heap.embedder_tracing_epilogue`      |
@@ -618,17 +618,17 @@ Threads with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
 | +28.6% | +0.60ms | 100.0% | 2.1ms → 2.7ms |     2 | 1.1ms → 1.4ms | 1.4ms → 2.1ms | `Isolate 1` |
 
-##### `mark.roots`
-
-|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
-| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `Isolate 1` |
-
 ##### `incremental.embedder_tracing`
 
 |  Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
 | ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
 | +250.0% | +0.50ms | 100.0% | 0.2ms → 0.7ms |     2 | 0.1ms → 0.4ms | 0.2ms → 0.7ms | `Isolate 1` |
+
+##### `mark.roots`
+
+|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
+| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
+| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `Isolate 1` |
 
 ##### `evacuate.rebalance`
 
@@ -636,17 +636,17 @@ Threads with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
 | +14.8% | +0.40ms | 100.0% | 2.7ms → 3.1ms |     2 | 1.4ms → 1.6ms | 1.6ms → 2.8ms | `Isolate 1` |
 
-##### `finish`
+##### `mark.embedder_prologue`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-|  +1.8% | +0.10ms | 100.0% | 5.6ms → 5.7ms |     2 | 2.8ms → 2.9ms | 5.1ms → 5.5ms | `Isolate 1` |
+| Change |   Delta |             % |        Time | Count |        Mean |         Max | Thread      |
+| -----: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ----------- |
+|    new | +0.10ms | 0.0% → 100.0% | 0ms → 0.1ms |     2 | 0ms → 0.1ms | 0ms → 0.1ms | `Isolate 1` |
 
-##### `evacuate.prologue`
+##### `mark.ephemeron.marking`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-| +50.0% | +0.10ms | 100.0% | 0.2ms → 0.3ms |     2 | 0.1ms → 0.2ms | 0.1ms → 0.2ms | `Isolate 1` |
+|  Change |   Delta |      % |          Time | Count |  Mean |   Max | Thread      |
+| ------: | ------: | -----: | ------------: | ----: | ----: | ----: | ----------- |
+| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms | `Isolate 1` |
 
 ##### `scavenge.roots`
 
@@ -690,6 +690,12 @@ Threads with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
 | -66.7% | -0.80ms | 100.0% | 1.2ms → 0.4ms |     2 | 0.6ms → 0.2ms | 0.6ms → 0.4ms | `Isolate 1` |
 
+##### `sweep`
+
+| Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
+| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
+|  -4.9% | -0.20ms | 100.0% | 4.1ms → 3.9ms |     2 | 2.1ms → 2.0ms | 4.0ms → 3.8ms | `Isolate 1` |
+
 ##### `clear.maps`
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
@@ -701,12 +707,6 @@ Threads with the largest change in contribution to each span's total time.
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
 | -16.7% | -0.20ms | 100.0% | 1.2ms → 1.0ms |     2 | 0.6ms → 0.5ms | 0.9ms → 0.8ms | `Isolate 1` |
-
-##### `sweep`
-
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread      |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-|  -4.9% | -0.20ms | 100.0% | 4.1ms → 3.9ms |     2 | 2.1ms → 2.0ms | 4.0ms → 3.8ms | `Isolate 1` |
 
 ##### `mark.full_closure`
 
@@ -802,17 +802,17 @@ Parent spans with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
 | +28.6% | +0.60ms | 100.0% | 2.1ms → 2.7ms |     2 | 1.1ms → 1.4ms | 1.4ms → 2.1ms | `evacuate` |
 
-##### `mark.roots`
-
-|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent |
-| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------ |
-| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `mark` |
-
 ##### `incremental.embedder_tracing`
 
 |  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                |
 | ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------------------- |
 | +250.0% | +0.50ms | 100.0% | 0.2ms → 0.7ms |     2 | 0.1ms → 0.4ms | 0.2ms → 0.7ms | `Incremental marking` |
+
+##### `mark.roots`
+
+|  Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent |
+| ------: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------ |
+| +100.0% | +0.50ms | 100.0% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `mark` |
 
 ##### `evacuate.rebalance`
 
@@ -820,17 +820,17 @@ Parent spans with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
 | +14.8% | +0.40ms | 100.0% | 2.7ms → 3.1ms |     2 | 1.4ms → 1.6ms | 1.6ms → 2.8ms | `evacuate` |
 
-##### `finish`
+##### `mark.embedder_prologue`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent         |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------- |
-|  +1.8% | +0.10ms | 100.0% | 5.6ms → 5.7ms |     2 | 2.8ms → 2.9ms | 5.1ms → 5.5ms | `Mark-Compact` |
+| Change |   Delta |             % |        Time | Count |        Mean |         Max | Parent |
+| -----: | ------: | ------------: | ----------: | ----: | ----------: | ----------: | ------ |
+|    new | +0.10ms | 0.0% → 100.0% | 0ms → 0.1ms |     2 | 0ms → 0.1ms | 0ms → 0.1ms | `mark` |
 
-##### `evacuate.prologue`
+##### `mark.ephemeron.marking`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent     |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ---------- |
-| +50.0% | +0.10ms | 100.0% | 0.2ms → 0.3ms |     2 | 0.1ms → 0.2ms | 0.1ms → 0.2ms | `evacuate` |
+|  Change |   Delta |      % |          Time | Count |  Mean |   Max | Parent |
+| ------: | ------: | -----: | ------------: | ----: | ----: | ----: | ------ |
+| +100.0% | +0.10ms | 100.0% | 0.1ms → 0.2ms |     2 | 0.1ms | 0.1ms | `mark` |
 
 ##### `scavenge.roots`
 
@@ -874,6 +874,12 @@ Parent spans with the largest change in contribution to each span's total time.
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------- |
 | -66.7% | -0.80ms | 100.0% | 1.2ms → 0.4ms |     2 | 0.6ms → 0.2ms | 0.6ms → 0.4ms | `clear` |
 
+##### `sweep`
+
+| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent         |
+| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------- |
+|  -4.9% | -0.20ms | 100.0% | 4.1ms → 3.9ms |     2 | 2.1ms → 2.0ms | 4.0ms → 3.8ms | `Mark-Compact` |
+
 ##### `clear.maps`
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent  |
@@ -885,12 +891,6 @@ Parent spans with the largest change in contribution to each span's total time.
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                     |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------------------- |
 | -16.7% | -0.20ms | 100.0% | 1.2ms → 1.0ms |     2 | 0.6ms → 0.5ms | 0.9ms → 0.8ms | `evacuate.update_pointers` |
-
-##### `sweep`
-
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent         |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | -------------- |
-|  -4.9% | -0.20ms | 100.0% | 4.1ms → 3.9ms |     2 | 2.1ms → 2.0ms | 4.0ms → 3.8ms | `Mark-Compact` |
 
 ##### `mark.full_closure`
 
@@ -961,9 +961,9 @@ Child spans with the largest change in contribution to each span's total time.
 | ------: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | ---------------------------- |
 | +600.0% | +7.20ms | 57.1% → 89.4% | 1.2ms → 8.4ms |     2 | 0.6ms → 4.2ms | 1.1ms → 7.3ms | `mark.full_closure_parallel` |
 | +100.0% | +0.50ms | 23.8% → 10.6% | 0.5ms → 1.0ms |     2 | 0.3ms → 0.5ms | 0.3ms → 0.7ms | `mark.roots`                 |
-| removed | -0.10ms |   4.8% → 0.0% |   0.1ms → 0ms |     2 |   0.1ms → 0ms |   0.1ms → 0ms | `mark.full_closure`          |
-| +100.0% | +0.10ms |   4.8% → 2.1% | 0.1ms → 0.2ms |     2 |         0.1ms |         0.1ms | `mark.ephemeron.marking`     |
 |     new | +0.10ms |   0.0% → 1.1% |   0ms → 0.1ms |     2 |   0ms → 0.1ms |   0ms → 0.1ms | `mark.embedder_prologue`     |
+| +100.0% | +0.10ms |   4.8% → 2.1% | 0.1ms → 0.2ms |     2 |         0.1ms |         0.1ms | `mark.ephemeron.marking`     |
+| removed | -0.10ms |   4.8% → 0.0% |   0.1ms → 0ms |     2 |   0.1ms → 0ms |   0.1ms → 0ms | `mark.full_closure`          |
 
 ##### `evacuate.update_pointers`
 
@@ -971,12 +971,6 @@ Child spans with the largest change in contribution to each span's total time.
 | -----: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | --------------------------------------- |
 | +77.8% | +0.70ms | 42.9% → 59.3% | 0.9ms → 1.6ms |     2 | 0.5ms → 0.8ms | 0.5ms → 1.2ms | `evacuate.update_pointers.to_new_roots` |
 | -16.7% | -0.20ms | 57.1% → 37.0% | 1.2ms → 1.0ms |     2 | 0.6ms → 0.5ms | 0.9ms → 0.8ms | `evacuate.update_pointers.slots.main`   |
-
-##### `finish`
-
-| Change |   Delta |            % |        Time | Count |        Mean |         Max | Child                        |
-| -----: | ------: | -----------: | ----------: | ----: | ----------: | ----------: | ---------------------------- |
-|    new | +5.10ms | 0.0% → 89.5% | 0ms → 5.1ms |     2 | 0ms → 2.6ms | 0ms → 5.1ms | `finish.sweep_array_buffers` |
 
 ##### `evacuate`
 
@@ -1003,24 +997,24 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | Change | Delta |    % |     Count | Span                                    |
 | -----: | ----: | ---: | --------: | --------------------------------------- |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `Scavenge`                              |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `time_to_safepoint`                     |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.prologue`                         |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `background.scavenge.parallel`          |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `complete.sweep_array_buffers`          |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.epilogue`                         |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.epilogue.reduce_new_space`        |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.prologue`                |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.epilogue`                |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.prologue`                |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `heap.external_weak_global_handles`     |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `complete.sweep_array_buffers`          |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.prologue`                         |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge`                              |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.free_remembered_set`          |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.parallel`                     |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.roots`                        |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.sweep_array_buffers`          |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.update_refs`                  |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak`                         |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak_global_handles.identify` |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak_global_handles.process`  |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.parallel`                     |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.update_refs`                  |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.sweep_array_buffers`          |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `background.scavenge.parallel`          |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `time_to_safepoint`                     |
 
 ##### Garbage collection
 
@@ -1033,23 +1027,23 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | Change | Delta |    % |     Count | Span                                    |
 | -----: | ----: | ---: | --------: | --------------------------------------- |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `Scavenge`                              |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `time_to_safepoint`                     |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.prologue`                         |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `complete.sweep_array_buffers`          |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.epilogue`                         |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.epilogue.reduce_new_space`        |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.prologue`                |
 |  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.epilogue`                |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.external.prologue`                |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `heap.external_weak_global_handles`     |
-|  +0.8% |    +1 | 3.1% | 123 → 124 | `complete.sweep_array_buffers`          |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `heap.prologue`                         |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge`                              |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.free_remembered_set`          |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.parallel`                     |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.roots`                        |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.sweep_array_buffers`          |
+|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.update_refs`                  |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak`                         |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak_global_handles.identify` |
 |  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.weak_global_handles.process`  |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.parallel`                     |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.update_refs`                  |
-|  +0.8% |    +1 | 3.0% | 121 → 122 | `scavenge.sweep_array_buffers`          |
+|  +0.8% |    +1 | 3.1% | 123 → 124 | `time_to_safepoint`                     |
 
 #### Improvements
 
@@ -1083,8 +1077,8 @@ Attribute values with the largest change in contribution to each instant's count
 
 | Change | Delta |      % |         Count | Attribute | Value            |
 | -----: | ----: | -----: | ------------: | --------- | ---------------- |
-|  +0.1% |    +2 | 100.0% | 1,599 → 1,601 | `tier`    | `turbofan`       |
 |  +0.1% |    +2 | 100.0% | 1,599 → 1,601 | `reason`  | `hot and stable` |
+|  +0.1% |    +2 | 100.0% | 1,599 → 1,601 | `tier`    | `turbofan`       |
 
 #### Functions
 
@@ -1092,13 +1086,13 @@ Functions with the largest change in contribution to each instant's count.
 
 ##### `marking for optimization`
 
-|  Change | Delta |           % |   Count | Function                        | Location                                         |
-| ------: | ----: | ----------: | ------: | ------------------------------- | ------------------------------------------------ |
-|   -2.7% |    -2 | 4.6% → 4.4% | 73 → 71 | `(anonymous)`                   | `/zod/node_modules/typescript/lib/typescript.js` |
-|  -11.1% |    -1 | 0.6% → 0.5% |   9 → 8 | `scan`                          | `/zod/node_modules/typescript/lib/typescript.js` |
-|  +33.3% |    +1 |        0.2% |   3 → 4 | `TokenOrIdentifierObject`       | `/zod/node_modules/typescript/lib/typescript.js` |
-| +100.0% |    +1 |        0.1% |   1 → 2 | `parseIdentifierName`           | `/zod/node_modules/typescript/lib/typescript.js` |
-|  -50.0% |    -1 |        0.1% |   2 → 1 | `parseMemberExpressionOrHigher` | `/zod/node_modules/typescript/lib/typescript.js` |
+| Change | Delta |           % |   Count | Function                         | Location                                         |
+| -----: | ----: | ----------: | ------: | -------------------------------- | ------------------------------------------------ |
+|  -2.7% |    -2 | 4.6% → 4.4% | 73 → 71 | `(anonymous)`                    | `/zod/node_modules/typescript/lib/typescript.js` |
+| +33.3% |    +1 |        0.2% |   3 → 4 | `TokenOrIdentifierObject`        | `/zod/node_modules/typescript/lib/typescript.js` |
+| -10.0% |    -1 |        0.6% |  10 → 9 | `bindChildren`                   | `/zod/node_modules/typescript/lib/typescript.js` |
+| -33.3% |    -1 | 0.2% → 0.1% |   3 → 2 | `bindPropertyOrMethodOrAccessor` | `/zod/node_modules/typescript/lib/typescript.js` |
+| +33.3% |    +1 |        0.2% |   3 → 4 | `checkContextualIdentifier`      | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ## Gauges
 

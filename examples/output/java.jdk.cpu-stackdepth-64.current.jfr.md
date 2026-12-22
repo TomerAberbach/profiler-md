@@ -18,31 +18,34 @@ Call paths to the hottest functions.
 ```
 ├── 953 samples (66.5%) run() at java.util.concurrent.ForkJoinWorkerThread
 │   └── 953 samples (66.5%) runWorker(ForkJoinPool$WorkQueue) at java.util.concurrent.ForkJoinPool
-│       └── … 948 samples (66.2%) doExec() at java.util.concurrent.ForkJoinTask
-│           └── … 945 samples (65.9%) exec() at java.util.concurrent.RecursiveTask
-│               └── 945 samples (65.9%) compute() at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
-│                   ├── 540 samples (37.7%) computeDirectly(): Object at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
-│                   │   └── 540 samples (37.7%, self 1.4%, self 2.0% globally) computeDirectly(): Map
-│                   │       ├── 346 samples (24.1%, self 12.1%, self 16.0% globally) findNearestCentroid()
-│                   │       │   └── 172 samples (12.0%, self 17.8% globally) distance(Double[], Double[])
-│                   │       └── 174 samples (12.1%, self 6.4%, self 8.2% globally) collectClusters(int[])
-│                   │           ├── 44 samples (3.1%, self 2.9%, self 4.5% globally) computeIfAbsent(Object, Function) at java.util.HashMap
-│                   │           │   └── 1 sample (0.1%) resize()
-│                   │           └── … 39 samples (2.7%, self 3.8% globally) copyOf(Object[], int) at java.util.Arrays
-│                   ├── … 365 samples (25.5%) vectorSum() at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
-│                   │   └── 362 samples (25.3%, self 43.8% globally) accumulate(Double[], double[])
-│                   ├── … 18 samples (1.3%) merge(Map, Map) at org.renaissance.jdk.concurrent.JavaKMeans
-│                   │   ├── … 9 samples (0.6%) merge(Object, Object, BiFunction) at java.util.HashMap
-│                   │   └── 8 samples (0.6%) <init>(Map) at java.util.HashMap
-│                   │       └── 8 samples (0.6%) putMapEntries(Map, boolean)
-│                   │           ├── … 2 samples (0.1%) <init>(HashMap) at java.util.HashMap$HashIterator
-│                   │           ├── 2 samples (0.1%) putVal(int, Object, Object, boolean, boolean)
-│                   │           └── … 2 samples (0.1%) nextNode() at java.util.HashMap$HashIterator
-│                   ├── … 7 samples (0.5%) helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean) at java.util.concurrent.ForkJoinPool
-│                   └── … 2 samples (0.1%) add(double[], double[]) at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│       ├── … 948 samples (66.2%) doExec() at java.util.concurrent.ForkJoinTask
+│       │   └── … 945 samples (65.9%) exec() at java.util.concurrent.RecursiveTask
+│       │       └── 945 samples (65.9%) compute() at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
+│       │           ├── 540 samples (37.7%) computeDirectly(): Object at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
+│       │           │   └── 540 samples (37.7%, self 1.4%, self 2.0% globally) computeDirectly(): Map
+│       │           │       ├── 346 samples (24.1%, self 12.1%, self 16.0% globally) findNearestCentroid()
+│       │           │       │   └── 172 samples (12.0%, self 17.8% globally) distance(Double[], Double[])
+│       │           │       └── 174 samples (12.1%, self 6.4%, self 8.2% globally) collectClusters(int[])
+│       │           │           ├── 44 samples (3.1%, self 2.9%, self 4.5% globally) computeIfAbsent(Object, Function) at java.util.HashMap
+│       │           │           │   └── 1 sample (0.1%) apply(Object) at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60
+│       │           │           └── … 39 samples (2.7%, self 3.8% globally) copyOf(Object[], int) at java.util.Arrays
+│       │           ├── … 365 samples (25.5%) vectorSum() at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│       │           │   └── 362 samples (25.3%, self 43.8% globally) accumulate(Double[], double[])
+│       │           ├── … 18 samples (1.3%) merge(Map, Map) at org.renaissance.jdk.concurrent.JavaKMeans
+│       │           │   ├── … 9 samples (0.6%) merge(Object, Object, BiFunction) at java.util.HashMap
+│       │           │   └── 8 samples (0.6%) <init>(Map) at java.util.HashMap
+│       │           │       └── 8 samples (0.6%) putMapEntries(Map, boolean)
+│       │           │           ├── … 2 samples (0.1%) <init>(HashMap) at java.util.HashMap$HashIterator
+│       │           │           ├── … 2 samples (0.1%) nextNode() at java.util.HashMap$HashIterator
+│       │           │           └── 2 samples (0.1%) putVal(int, Object, Object, boolean, boolean)
+│       │           ├── … 7 samples (0.5%) helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean) at java.util.concurrent.ForkJoinPool
+│       │           ├── … 3 samples (0.2%) boxed(double[]) at org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask
+│       │           │   ├── … 1 sample (0.1%) <init>(AbstractPipeline, int) at java.util.stream.AbstractPipeline
+│       │           │   └── … 1 sample (0.1%) accept(Object) at java.util.stream.Nodes$FixedNodeBuilder
+│       │           └── … 2 samples (0.1%) add(double[], double[]) at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│       └── 2 samples (0.1%) awaitWork(ForkJoinPool$WorkQueue)
 ├── 475 samples (33.1%) truncated
-│   ├── 137 samples (9.6%) tryRemoveAndExec(ForkJoinTask, boolean) at java.util.concurrent.ForkJoinPool$WorkQueue
-│   │   └── … 135 samples (9.4%) accumulate(Double[], double[]) at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│   ├── … 135 samples (9.4%) accumulate(Double[], double[]) at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
 │   ├── 92 samples (6.4%) join() at java.util.concurrent.ForkJoinTask
 │   │   └── … 92 samples (6.4%) awaitDone(int, long) at java.util.concurrent.ForkJoinTask
 │   │       └── … 90 samples (6.3%) compute() at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
@@ -51,11 +54,8 @@ Call paths to the hottest functions.
 │   │           └── 13 samples (0.9%) computeDirectly(): Object at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask …
 │   ├── … 81 samples (5.7%) computeDirectly(): Map at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
 │   │   └── 81 samples (5.7%) 2 more callees, led by (3.8%) findNearestCentroid()
-│   ├── … 1 sample (0.1%) apply(Object) at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60
-│   └── 159 samples (11.1%) 8 more root frames, led by (3.5%) topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue) at java.util.concurrent.ForkJoinPool$WorkQueue
-└── … 5 samples (0.3%) main(String[]) at org.renaissance.harness.RenaissanceSuite$
-    ├── … 4 samples (0.3%) accept(Object) at java.util.stream.ReduceOps$3ReducingSink
-    └── … 1 sample (0.1%) split(char, int, boolean) at java.lang.String
+│   └── 165 samples (11.5%) 9 more root frames, led by (3.5%) topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue) at java.util.concurrent.ForkJoinPool$WorkQueue
+└── … 4 samples (0.3%) accept(Object) at java.util.stream.ReduceOps$3ReducingSink
 ```
 
 ## Hottest functions
@@ -76,15 +76,15 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.5% |       7 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                                                   |
 |  0.3% |       4 | `accept(Object)`                                          | `java.util.stream.ReduceOps$3ReducingSink`                                            |
 |  0.3% |       4 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`                                                   |
-|  0.2% |       3 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
 |  0.2% |       3 | `add(double[], double[])`                                 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
 |  0.2% |       3 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                                                                   |
-|  0.1% |       2 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`                                                   |
-|  0.1% |       2 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`                                                   |
-|  0.1% |       2 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                                                   |
+|  0.2% |       3 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
 |  0.1% |       2 | `<init>(HashMap)`                                         | `java.util.HashMap$HashIterator`                                                      |
-|  0.1% |       2 | `putMapEntries(Map, boolean)`                             | `java.util.HashMap`                                                                   |
 |  0.1% |       2 | `apply(Object)`                                           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60` |
+|  0.1% |       2 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`                                                   |
+|  0.1% |       2 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`                                                   |
+|  0.1% |       2 | `nextNode()`                                              | `java.util.HashMap$HashIterator`                                                      |
+|  0.1% |       2 | `putMapEntries(Map, boolean)`                             | `java.util.HashMap`                                                                   |
 |  0.1% |       2 | `putVal(int, Object, Object, boolean, boolean)`           | `java.util.HashMap`                                                                   |
 
 #### Categories
@@ -100,40 +100,40 @@ Categories accounting for at least 1.0% of self samples.
 | 16.0% |     229 | `findNearestCentroid()`              | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
 |  8.2% |     117 | `collectClusters(int[])`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
 |  2.0% |      28 | `computeDirectly(): Map`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
-|  0.2% |       3 | `vectorSum()`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
 |  0.2% |       3 | `add(double[], double[])`            | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
+|  0.2% |       3 | `vectorSum()`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`                             |
 |  0.1% |       2 | `apply(Object)`                      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60` |
-|  0.1% |       1 | `compute()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                                |
 |  0.1% |       1 | `average(List)`                      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                                |
-|  0.1% |       1 | `merge(Map, Map)`                    | `org.renaissance.jdk.concurrent.JavaKMeans`                                           |
-|  0.1% |       1 | `lambda$merge$7(Map, Object, List)`  | `org.renaissance.jdk.concurrent.JavaKMeans`                                           |
-|  0.1% |       1 | `lambda$collectClusters$0(Double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
+|  0.1% |       1 | `compute()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                                |
 |  0.1% |       1 | `createSubtask(int, int)`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
+|  0.1% |       1 | `lambda$collectClusters$0(Double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                            |
+|  0.1% |       1 | `lambda$merge$7(Map, Object, List)`  | `org.renaissance.jdk.concurrent.JavaKMeans`                                           |
+|  0.1% |       1 | `merge(Map, Map)`                    | `org.renaissance.jdk.concurrent.JavaKMeans`                                           |
 
 ##### Standard library
 
-|    % | Samples | Function                                                  | Location                                      |
-| ---: | ------: | --------------------------------------------------------- | --------------------------------------------- |
-| 4.5% |      64 | `computeIfAbsent(Object, Function)`                       | `java.util.HashMap`                           |
-| 3.8% |      55 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                            |
-| 0.5% |       7 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`           |
-| 0.3% |       4 | `accept(Object)`                                          | `java.util.stream.ReduceOps$3ReducingSink`    |
-| 0.3% |       4 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`           |
-| 0.2% |       3 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                           |
-| 0.1% |       2 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`           |
-| 0.1% |       2 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`           |
-| 0.1% |       2 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
-| 0.1% |       2 | `<init>(HashMap)`                                         | `java.util.HashMap$HashIterator`              |
-| 0.1% |       2 | `putMapEntries(Map, boolean)`                             | `java.util.HashMap`                           |
-| 0.1% |       2 | `putVal(int, Object, Object, boolean, boolean)`           | `java.util.HashMap`                           |
-| 0.1% |       2 | `nextNode()`                                              | `java.util.HashMap$HashIterator`              |
-| 0.1% |       1 | `split(char, int, boolean)`                               | `java.lang.String`                            |
-| 0.1% |       1 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-| 0.1% |       1 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-| 0.1% |       1 | `resize()`                                                | `java.util.HashMap`                           |
-| 0.1% |       1 | `spliterator(double[], int, int, int)`                    | `java.util.Spliterators`                      |
-| 0.1% |       1 | `uncompensate()`                                          | `java.util.concurrent.ForkJoinPool`           |
-| 0.1% |       1 | `<init>(AbstractPipeline, int)`                           | `java.util.stream.AbstractPipeline`           |
+|    % | Samples | Function                                                  | Location                                   |
+| ---: | ------: | --------------------------------------------------------- | ------------------------------------------ |
+| 4.5% |      64 | `computeIfAbsent(Object, Function)`                       | `java.util.HashMap`                        |
+| 3.8% |      55 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                         |
+| 0.5% |       7 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`        |
+| 0.3% |       4 | `accept(Object)`                                          | `java.util.stream.ReduceOps$3ReducingSink` |
+| 0.3% |       4 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`        |
+| 0.2% |       3 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                        |
+| 0.1% |       2 | `<init>(HashMap)`                                         | `java.util.HashMap$HashIterator`           |
+| 0.1% |       2 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`        |
+| 0.1% |       2 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`        |
+| 0.1% |       2 | `nextNode()`                                              | `java.util.HashMap$HashIterator`           |
+| 0.1% |       2 | `putMapEntries(Map, boolean)`                             | `java.util.HashMap`                        |
+| 0.1% |       2 | `putVal(int, Object, Object, boolean, boolean)`           | `java.util.HashMap`                        |
+| 0.1% |       2 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`        |
+| 0.1% |       1 | `<init>(AbstractPipeline, int)`                           | `java.util.stream.AbstractPipeline`        |
+| 0.1% |       1 | `accept(Object)`                                          | `java.util.stream.Nodes$FixedNodeBuilder`  |
+| 0.1% |       1 | `awaitWork(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`        |
+| 0.1% |       1 | `park()`                                                  | `java.util.concurrent.locks.LockSupport`   |
+| 0.1% |       1 | `resize()`                                                | `java.util.HashMap`                        |
+| 0.1% |       1 | `split(char, int, boolean)`                               | `java.lang.String`                         |
+| 0.1% |       1 | `spliterator(double[], int, int, int)`                    | `java.util.Spliterators`                   |
 
 #### Lines
 
@@ -203,15 +203,8 @@ Lines with the largest contribution to each function's self samples.
 
 |     % | Samples | Location                                |
 | ----: | ------: | --------------------------------------- |
-| 50.0% |       2 | `java.util.concurrent.ForkJoinTask:654` |
 | 50.0% |       2 | `java.util.concurrent.ForkJoinTask:651` |
-
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
-
-|     % | Samples | Location                                                      |
-| ----: | ------: | ------------------------------------------------------------- |
-| 66.7% |       2 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:403` |
-| 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:402` |
+| 50.0% |       2 | `java.util.concurrent.ForkJoinTask:654` |
 
 ##### `add(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -226,11 +219,18 @@ Lines with the largest contribution to each function's self samples.
 | 66.7% |       2 | `java.util.HashMap:1384` |
 | 33.3% |       1 | `java.util.HashMap:1409` |
 
-##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Location                                |
-| -----: | ------: | --------------------------------------- |
-| 100.0% |       2 | `java.util.concurrent.ForkJoinTask:387` |
+|     % | Samples | Location                                                      |
+| ----: | ------: | ------------------------------------------------------------- |
+| 66.7% |       2 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:403` |
+| 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:402` |
+
+##### `<init>(HashMap)` (`java.util.HashMap$HashIterator`)
+
+|      % | Samples | Location                              |
+| -----: | ------: | ------------------------------------- |
+| 100.0% |       2 | `java.util.HashMap$HashIterator:1593` |
 
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
@@ -238,18 +238,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | --------------------------------------- |
 | 100.0% |       2 | `java.util.concurrent.ForkJoinTask:437` |
 
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
-|     % | Samples | Location                                 |
-| ----: | ------: | ---------------------------------------- |
-| 50.0% |       1 | `java.util.concurrent.ForkJoinPool:1808` |
-| 50.0% |       1 | `java.util.concurrent.ForkJoinPool:1809` |
+|      % | Samples | Location                                |
+| -----: | ------: | --------------------------------------- |
+| 100.0% |       2 | `java.util.concurrent.ForkJoinTask:387` |
 
-##### `<init>(HashMap)` (`java.util.HashMap$HashIterator`)
+##### `nextNode()` (`java.util.HashMap$HashIterator`)
 
 |      % | Samples | Location                              |
 | -----: | ------: | ------------------------------------- |
-| 100.0% |       2 | `java.util.HashMap$HashIterator:1593` |
+| 100.0% |       2 | `java.util.HashMap$HashIterator:1609` |
 
 ##### `putMapEntries(Map, boolean)` (`java.util.HashMap`)
 
@@ -261,20 +260,15 @@ Lines with the largest contribution to each function's self samples.
 
 |     % | Samples | Location                |
 | ----: | ------: | ----------------------- |
-| 50.0% |       1 | `java.util.HashMap:646` |
 | 50.0% |       1 | `java.util.HashMap:641` |
+| 50.0% |       1 | `java.util.HashMap:646` |
 
-##### `nextNode()` (`java.util.HashMap$HashIterator`)
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
-|      % | Samples | Location                              |
-| -----: | ------: | ------------------------------------- |
-| 100.0% |       2 | `java.util.HashMap$HashIterator:1609` |
-
-##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
-
-|      % | Samples | Location                                                   |
-| -----: | ------: | ---------------------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:150` |
+|     % | Samples | Location                                 |
+| ----: | ------: | ---------------------------------------- |
+| 50.0% |       1 | `java.util.concurrent.ForkJoinPool:1808` |
+| 50.0% |       1 | `java.util.concurrent.ForkJoinPool:1809` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -282,23 +276,11 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ---------------------------------------------------------- |
 | 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:332` |
 
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
-|      % | Samples | Location                                        |
-| -----: | ------: | ----------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:110` |
-
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Location                                        |
-| -----: | ------: | ----------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:112` |
-
-##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
-
-|      % | Samples | Location                                                       |
-| -----: | ------: | -------------------------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:215` |
+|      % | Samples | Location                                                   |
+| -----: | ------: | ---------------------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:150` |
 
 ##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -306,23 +288,47 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------------------------------------------------------------- |
 | 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:261` |
 
-##### `split(char, int, boolean)` (`java.lang.String`)
+##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Location                |
-| -----: | ------: | ----------------------- |
-| 100.0% |       1 | `java.lang.String:3385` |
+|      % | Samples | Location                                                       |
+| -----: | ------: | -------------------------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:215` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Location                                           |
-| -----: | ------: | -------------------------------------------------- |
-| 100.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1332` |
+|      % | Samples | Location                                        |
+| -----: | ------: | ----------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:112` |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Location                                           |
-| -----: | ------: | -------------------------------------------------- |
-| 100.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1314` |
+|      % | Samples | Location                                        |
+| -----: | ------: | ----------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:110` |
+
+##### `<init>(AbstractPipeline, int)` (`java.util.stream.AbstractPipeline`)
+
+|      % | Samples | Location                                |
+| -----: | ------: | --------------------------------------- |
+| 100.0% |       1 | `java.util.stream.AbstractPipeline:211` |
+
+##### `accept(Object)` (`java.util.stream.Nodes$FixedNodeBuilder`)
+
+|      % | Samples | Location                                       |
+| -----: | ------: | ---------------------------------------------- |
+| 100.0% |       1 | `java.util.stream.Nodes$FixedNodeBuilder:1231` |
+
+##### `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Location                                 |
+| -----: | ------: | ---------------------------------------- |
+| 100.0% |       1 | `java.util.concurrent.ForkJoinPool:1881` |
+
+##### `park()` (`java.util.concurrent.locks.LockSupport`)
+
+|      % | Samples | Location                                     |
+| -----: | ------: | -------------------------------------------- |
+| 100.0% |       1 | `java.util.concurrent.locks.LockSupport:371` |
 
 ##### `resize()` (`java.util.HashMap`)
 
@@ -330,23 +336,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------- |
 | 100.0% |       1 | `java.util.HashMap:741` |
 
+##### `split(char, int, boolean)` (`java.lang.String`)
+
+|      % | Samples | Location                |
+| -----: | ------: | ----------------------- |
+| 100.0% |       1 | `java.lang.String:3385` |
+
 ##### `spliterator(double[], int, int, int)` (`java.util.Spliterators`)
 
 |      % | Samples | Location                     |
 | -----: | ------: | ---------------------------- |
 | 100.0% |       1 | `java.util.Spliterators:371` |
-
-##### `uncompensate()` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Samples | Location                                 |
-| -----: | ------: | ---------------------------------------- |
-| 100.0% |       1 | `java.util.concurrent.ForkJoinPool:2008` |
-
-##### `<init>(AbstractPipeline, int)` (`java.util.stream.AbstractPipeline`)
-
-|      % | Samples | Location                                |
-| -----: | ------: | --------------------------------------- |
-| 100.0% |       1 | `java.util.stream.AbstractPipeline:211` |
 
 #### Callers
 
@@ -413,12 +413,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       4 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
-
-|      % | Samples | Caller                        | Location                                                  |
-| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |       3 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
-
 ##### `add(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
 |      % | Samples | Caller                               | Location                                                  |
@@ -431,24 +425,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------- | ------------------------------------------- |
 | 100.0% |       3 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|     % | Samples | Caller                                               | Location                                      |
-| ----: | ------: | ---------------------------------------------------- | --------------------------------------------- |
-| 50.0% |       1 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-| 50.0% |       1 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-
-##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
-
-|      % | Samples | Caller   | Location                            |
-| -----: | ------: | -------- | ----------------------------------- |
-| 100.0% |       2 | `join()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Samples | Caller  | Location                                    |
-| -----: | ------: | ------- | ------------------------------------------- |
-| 100.0% |       2 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
+|      % | Samples | Caller                        | Location                                                  |
+| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |       3 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `<init>(HashMap)` (`java.util.HashMap$HashIterator`)
 
@@ -456,23 +437,24 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------- | --------------------------------- |
 | 100.0% |       2 | `<init>(HashMap)` | `java.util.HashMap$EntryIterator` |
 
-##### `putMapEntries(Map, boolean)` (`java.util.HashMap`)
-
-|      % | Samples | Caller        | Location            |
-| -----: | ------: | ------------- | ------------------- |
-| 100.0% |       2 | `<init>(Map)` | `java.util.HashMap` |
-
 ##### `apply(Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60`)
 
 |      % | Samples | Caller                              | Location            |
 | -----: | ------: | ----------------------------------- | ------------------- |
 | 100.0% |       2 | `computeIfAbsent(Object, Function)` | `java.util.HashMap` |
 
-##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
+##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
-|      % | Samples | Caller                        | Location            |
-| -----: | ------: | ----------------------------- | ------------------- |
-| 100.0% |       2 | `putMapEntries(Map, boolean)` | `java.util.HashMap` |
+|      % | Samples | Caller   | Location                            |
+| -----: | ------: | -------- | ----------------------------------- |
+| 100.0% |       2 | `join()` | `java.util.concurrent.ForkJoinTask` |
+
+##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
+
+|     % | Samples | Caller                                               | Location                                      |
+| ----: | ------: | ---------------------------------------------------- | --------------------------------------------- |
+| 50.0% |       1 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+| 50.0% |       1 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 
 ##### `nextNode()` (`java.util.HashMap$HashIterator`)
 
@@ -480,11 +462,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------- | --------------------------------- |
 | 100.0% |       2 | `next(): Map$Entry` | `java.util.HashMap$EntryIterator` |
 
-##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+##### `putMapEntries(Map, boolean)` (`java.util.HashMap`)
 
-|      % | Samples | Caller   | Location                             |
-| -----: | ------: | -------- | ------------------------------------ |
-| 100.0% |       1 | `exec()` | `java.util.concurrent.RecursiveTask` |
+|      % | Samples | Caller        | Location            |
+| -----: | ------: | ------------- | ------------------- |
+| 100.0% |       2 | `<init>(Map)` | `java.util.HashMap` |
+
+##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
+
+|      % | Samples | Caller                        | Location            |
+| -----: | ------: | ----------------------------- | ------------------- |
+| 100.0% |       2 | `putMapEntries(Map, boolean)` | `java.util.HashMap` |
+
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Caller  | Location                                    |
+| -----: | ------: | ------- | ------------------------------------------- |
+| 100.0% |       2 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -492,23 +486,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------- | ------------------------------------------------------ |
 | 100.0% |       1 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
-|      % | Samples | Caller                     | Location                                                   |
-| -----: | ------: | -------------------------- | ---------------------------------------------------------- |
-| 100.0% |       1 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller                   | Location                                                               |
-| -----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
-| 100.0% |       1 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
-
-##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
-
-|      % | Samples | Caller          | Location                                                                              |
-| -----: | ------: | --------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `apply(Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60` |
+|      % | Samples | Caller   | Location                             |
+| -----: | ------: | -------- | ------------------------------------ |
+| 100.0% |       1 | `exec()` | `java.util.concurrent.RecursiveTask` |
 
 ##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -516,23 +498,47 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `split(char, int, boolean)` (`java.lang.String`)
+##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Caller                        | Location           |
-| -----: | ------: | ----------------------------- | ------------------ |
-| 100.0% |       1 | `split(String, int, boolean)` | `java.lang.String` |
+|      % | Samples | Caller          | Location                                                                              |
+| -----: | ------: | --------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `apply(Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                 | Location                            |
-| -----: | ------: | ---------------------- | ----------------------------------- |
-| 100.0% |       1 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
+|      % | Samples | Caller                   | Location                                                               |
+| -----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
+| 100.0% |       1 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                                   | Location                            |
-| -----: | ------: | ---------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+|      % | Samples | Caller                     | Location                                                   |
+| -----: | ------: | -------------------------- | ---------------------------------------------------------- |
+| 100.0% |       1 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
+##### `<init>(AbstractPipeline, int)` (`java.util.stream.AbstractPipeline`)
+
+|      % | Samples | Caller                          | Location                             |
+| -----: | ------: | ------------------------------- | ------------------------------------ |
+| 100.0% |       1 | `<init>(AbstractPipeline, int)` | `java.util.stream.ReferencePipeline` |
+
+##### `accept(Object)` (`java.util.stream.Nodes$FixedNodeBuilder`)
+
+|      % | Samples | Caller                     | Location                                                  |
+| -----: | ------: | -------------------------- | --------------------------------------------------------- |
+| 100.0% |       1 | `<init>(JavaKMeans, List)` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+
+##### `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Caller                              | Location                            |
+| -----: | ------: | ----------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `park()` (`java.util.concurrent.locks.LockSupport`)
+
+|      % | Samples | Caller                              | Location                            |
+| -----: | ------: | ----------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `awaitWork(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `resize()` (`java.util.HashMap`)
 
@@ -540,23 +546,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------- | ------------------- |
 | 100.0% |       1 | `computeIfAbsent(Object, Function)` | `java.util.HashMap` |
 
+##### `split(char, int, boolean)` (`java.lang.String`)
+
+|      % | Samples | Caller                        | Location           |
+| -----: | ------: | ----------------------------- | ------------------ |
+| 100.0% |       1 | `split(String, int, boolean)` | `java.lang.String` |
+
 ##### `spliterator(double[], int, int, int)` (`java.util.Spliterators`)
 
 |      % | Samples | Caller                            | Location           |
 | -----: | ------: | --------------------------------- | ------------------ |
 | 100.0% |       1 | `spliterator(double[], int, int)` | `java.util.Arrays` |
-
-##### `uncompensate()` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Samples | Caller                 | Location                            |
-| -----: | ------: | ---------------------- | ----------------------------------- |
-| 100.0% |       1 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
-
-##### `<init>(AbstractPipeline, int)` (`java.util.stream.AbstractPipeline`)
-
-|      % | Samples | Caller                          | Location                             |
-| -----: | ------: | ------------------------------- | ------------------------------------ |
-| 100.0% |       1 | `<init>(AbstractPipeline, int)` | `java.util.stream.ReferencePipeline` |
 
 ### Total samples
 
@@ -576,9 +576,9 @@ Functions with the most samples collected within the function and its callees.
 | 66.5% |     953 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`                |
 | 52.0% |     745 | `computeDirectly(): Map`                             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 52.0% |     745 | `computeDirectly(): Object`                          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-| 44.0% |     631 | `vectorSum()`                                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
-| 44.0% |     631 | `computeDirectly(): double[]`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | 44.0% |     631 | `computeDirectly(): Object`                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
+| 44.0% |     631 | `computeDirectly(): double[]`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
+| 44.0% |     631 | `vectorSum()`                                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | 43.8% |     628 | `accumulate(Double[], double[])`                     | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | 33.8% |     484 | `findNearestCentroid()`                              | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 26.3% |     377 | `invoke()`                                           | `java.util.concurrent.ForkJoinTask`                        |
@@ -591,28 +591,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Ours
 
-|     % | Samples | Function                            | Location                                                               |
-| ----: | ------: | ----------------------------------- | ---------------------------------------------------------------------- |
-| 99.2% |   1,422 | `compute()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
-| 52.0% |     745 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 52.0% |     745 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 44.0% |     631 | `vectorSum()`                       | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 44.0% |     631 | `computeDirectly(): double[]`       | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 44.0% |     631 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 43.8% |     628 | `accumulate(Double[], double[])`    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 33.8% |     484 | `findNearestCentroid()`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 24.6% |     353 | `computeClusterAverages()`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 24.6% |     352 | `average(List)`                     | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 24.1% |     345 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 24.1% |     345 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 17.8% |     255 | `distance(Double[], Double[])`      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 16.3% |     233 | `collectClusters(int[])`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  2.6% |      37 | `lambda$run$0(int, List, int)`      | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-|  2.6% |      37 | `call()`                            | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
-|  1.4% |      20 | `merge(Map, Map)`                   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-|  1.4% |      20 | `combineResults(Map, Map)`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  1.4% |      20 | `combineResults(Object, Object)`    | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  0.8% |      11 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|     % | Samples | Function                         | Location                                                               |
+| ----: | ------: | -------------------------------- | ---------------------------------------------------------------------- |
+| 99.2% |   1,422 | `compute()`                      | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
+| 52.0% |     745 | `computeDirectly(): Map`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 52.0% |     745 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 44.0% |     631 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 44.0% |     631 | `computeDirectly(): double[]`    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 44.0% |     631 | `vectorSum()`                    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 43.8% |     628 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 33.8% |     484 | `findNearestCentroid()`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 24.6% |     353 | `computeClusterAverages()`       | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 24.6% |     352 | `average(List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 24.1% |     345 | `computeDirectly(): Map`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 24.1% |     345 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 17.8% |     255 | `distance(Double[], Double[])`   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 16.3% |     233 | `collectClusters(int[])`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  2.6% |      37 | `call()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
+|  2.6% |      37 | `lambda$run$0(int, List, int)`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|  1.4% |      20 | `combineResults(Map, Map)`       | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  1.4% |      20 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  1.4% |      20 | `merge(Map, Map)`                | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|  0.8% |      11 | `accept(Object, Object)`         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
 
 ##### Standard library
 
@@ -631,10 +631,10 @@ Categories accounting for at least 1.0% of self samples.
 | 20.4% |     293 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                 |
 |  4.7% |      68 | `computeIfAbsent(Object, Function)`                       | `java.util.HashMap`                                 |
 |  3.8% |      55 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                                  |
-|  3.3% |      48 | `grow(int)`                                               | `java.util.ArrayList`                               |
-|  3.3% |      48 | `grow()`                                                  | `java.util.ArrayList`                               |
-|  3.3% |      48 | `add(Object, Object[], int)`                              | `java.util.ArrayList`                               |
 |  3.3% |      48 | `add(Object)`                                             | `java.util.ArrayList`                               |
+|  3.3% |      48 | `add(Object, Object[], int)`                              | `java.util.ArrayList`                               |
+|  3.3% |      48 | `grow()`                                                  | `java.util.ArrayList`                               |
+|  3.3% |      48 | `grow(int)`                                               | `java.util.ArrayList`                               |
 |  2.4% |      35 | `exec()`                                                  | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 |  0.8% |      11 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                                 |
 |  0.7% |      10 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                                 |
@@ -712,11 +712,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |     745 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller                        | Location                                                  |
-| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |     631 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |     631 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -724,11 +724,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | --------------------------------------------------------- |
 | 100.0% |     631 | `computeDirectly(): Object` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |     631 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|      % | Samples | Caller                        | Location                                                  |
+| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |     631 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -804,17 +804,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 87.3% |      48 | `grow(int)` | `java.util.ArrayList` |
 | 12.7% |       7 | `toArray()` | `java.util.ArrayList` |
 
-##### `grow(int)` (`java.util.ArrayList`)
+##### `add(Object)` (`java.util.ArrayList`)
 
-|      % | Samples | Caller   | Location              |
-| -----: | ------: | -------- | --------------------- |
-| 100.0% |      48 | `grow()` | `java.util.ArrayList` |
-
-##### `grow()` (`java.util.ArrayList`)
-
-|      % | Samples | Caller                       | Location              |
-| -----: | ------: | ---------------------------- | --------------------- |
-| 100.0% |      48 | `add(Object, Object[], int)` | `java.util.ArrayList` |
+|      % | Samples | Caller                   | Location                                                   |
+| -----: | ------: | ------------------------ | ---------------------------------------------------------- |
+| 100.0% |      48 | `collectClusters(int[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `add(Object, Object[], int)` (`java.util.ArrayList`)
 
@@ -822,17 +816,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | --------------------- |
 | 100.0% |      48 | `add(Object)` | `java.util.ArrayList` |
 
-##### `add(Object)` (`java.util.ArrayList`)
+##### `grow()` (`java.util.ArrayList`)
 
-|      % | Samples | Caller                   | Location                                                   |
-| -----: | ------: | ------------------------ | ---------------------------------------------------------- |
-| 100.0% |      48 | `collectClusters(int[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+|      % | Samples | Caller                       | Location              |
+| -----: | ------: | ---------------------------- | --------------------- |
+| 100.0% |      48 | `add(Object, Object[], int)` | `java.util.ArrayList` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `grow(int)` (`java.util.ArrayList`)
 
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |      37 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
+|      % | Samples | Caller   | Location              |
+| -----: | ------: | -------- | --------------------- |
+| 100.0% |      48 | `grow()` | `java.util.ArrayList` |
 
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`)
 
@@ -840,17 +834,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------- | --------------------------------------------------- |
 | 94.6% |      35 | `exec()` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |      37 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
+
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
 |      % | Samples | Caller     | Location                            |
 | -----: | ------: | ---------- | ----------------------------------- |
 | 100.0% |      35 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller                     | Location                                                   |
-| -----: | ------: | -------------------------- | ---------------------------------------------------------- |
-| 100.0% |      20 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -864,11 +858,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |      20 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                   | Location                                                               |
-| -----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
-| 100.0% |      11 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+|      % | Samples | Caller                     | Location                                                   |
+| -----: | ------: | -------------------------- | ---------------------------------------------------------- |
+| 100.0% |      20 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
+##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00`)
+
+|      % | Samples | Caller                | Location            |
+| -----: | ------: | --------------------- | ------------------- |
+| 100.0% |      11 | `forEach(BiConsumer)` | `java.util.HashMap` |
 
 ##### `forEach(BiConsumer)` (`java.util.HashMap`)
 
@@ -968,11 +968,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------ | ---------------------------------------------------------- |
 | 100.0% |     745 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|     % | Samples | Callee                           | Location                                                  |
-| ----: | ------: | -------------------------------- | --------------------------------------------------------- |
-| 99.5% |     628 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Samples | Callee                        | Location                                                  |
+| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |     631 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -980,11 +980,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | --------------------------------------------------------- |
 | 100.0% |     631 | `vectorSum()` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Callee                        | Location                                                  |
-| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |     631 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|     % | Samples | Callee                           | Location                                                  |
+| ----: | ------: | -------------------------------- | --------------------------------------------------------- |
+| 99.5% |     628 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1043,17 +1043,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 4.4% |       3 | `apply(Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011faa60` |
 | 1.5% |       1 | `resize()`      | `java.util.HashMap`                                                                   |
 
-##### `grow(int)` (`java.util.ArrayList`)
+##### `add(Object)` (`java.util.ArrayList`)
 
-|      % | Samples | Callee                  | Location           |
-| -----: | ------: | ----------------------- | ------------------ |
-| 100.0% |      48 | `copyOf(Object[], int)` | `java.util.Arrays` |
-
-##### `grow()` (`java.util.ArrayList`)
-
-|      % | Samples | Callee      | Location              |
-| -----: | ------: | ----------- | --------------------- |
-| 100.0% |      48 | `grow(int)` | `java.util.ArrayList` |
+|      % | Samples | Callee                       | Location              |
+| -----: | ------: | ---------------------------- | --------------------- |
+| 100.0% |      48 | `add(Object, Object[], int)` | `java.util.ArrayList` |
 
 ##### `add(Object, Object[], int)` (`java.util.ArrayList`)
 
@@ -1061,17 +1055,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | --------------------- |
 | 100.0% |      48 | `grow()` | `java.util.ArrayList` |
 
-##### `add(Object)` (`java.util.ArrayList`)
+##### `grow()` (`java.util.ArrayList`)
 
-|      % | Samples | Callee                       | Location              |
-| -----: | ------: | ---------------------------- | --------------------- |
-| 100.0% |      48 | `add(Object, Object[], int)` | `java.util.ArrayList` |
+|      % | Samples | Callee      | Location              |
+| -----: | ------: | ----------- | --------------------- |
+| 100.0% |      48 | `grow(int)` | `java.util.ArrayList` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `grow(int)` (`java.util.ArrayList`)
 
-|      % | Samples | Callee     | Location                            |
-| -----: | ------: | ---------- | ----------------------------------- |
-| 100.0% |      37 | `invoke()` | `java.util.concurrent.ForkJoinTask` |
+|      % | Samples | Callee                  | Location           |
+| -----: | ------: | ----------------------- | ------------------ |
+| 100.0% |      48 | `copyOf(Object[], int)` | `java.util.Arrays` |
 
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`)
 
@@ -1079,18 +1073,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------ | ------------------------------------------- |
 | 100.0% |      37 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Callee     | Location                            |
+| -----: | ------: | ---------- | ----------------------------------- |
+| 100.0% |      37 | `invoke()` | `java.util.concurrent.ForkJoinTask` |
+
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
 |      % | Samples | Callee   | Location                                                               |
 | -----: | ------: | -------- | ---------------------------------------------------------------------- |
 | 100.0% |      35 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
-
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|     % | Samples | Callee                | Location            |
-| ----: | ------: | --------------------- | ------------------- |
-| 55.0% |      11 | `forEach(BiConsumer)` | `java.util.HashMap` |
-| 40.0% |       8 | `<init>(Map)`         | `java.util.HashMap` |
 
 ##### `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1104,11 +1097,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | ---------------------------------------------------------- |
 | 100.0% |      20 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|     % | Samples | Callee                              | Location            |
-| ----: | ------: | ----------------------------------- | ------------------- |
-| 90.9% |      10 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
+|     % | Samples | Callee                | Location            |
+| ----: | ------: | --------------------- | ------------------- |
+| 55.0% |      11 | `forEach(BiConsumer)` | `java.util.HashMap` |
+| 40.0% |       8 | `<init>(Map)`         | `java.util.HashMap` |
+
+##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00`)
+
+|      % | Samples | Callee                              | Location                                    |
+| -----: | ------: | ----------------------------------- | ------------------------------------------- |
+| 100.0% |      11 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `forEach(BiConsumer)` (`java.util.HashMap`)
 
@@ -1143,8 +1143,8 @@ Common call stack: `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$Range
 | 2.1% |      30 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2.0% |      29 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 2.0% |      28 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← truncated                                                                                                  |
-| 1.8% |      26 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 1.8% |      26 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 1.8% |      26 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 1.7% |      25 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 1.6% |      23 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 1.6% |      23 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -1175,7 +1175,10 @@ Call paths to the hottest functions.
 │       │   │   ├── 6 samples (28.6%) runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)
 │       │   │   │   ├── … 5 samples (23.8%) runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor) at org.renaissance.harness.RenaissanceSuite$
 │       │   │   │   │   ├── … 4 samples (19.0%) transferTo(OutputStream) at java.io.InputStream
-│       │   │   │   │   │   ├── … 3 samples (14.3%, self 42.9% globally) inflateBytesBytes(long, byte[], int, int, byte[], int, int) at java.util.zip.Inflater
+│       │   │   │   │   │   ├── 3 samples (14.3%) read(byte[], int, int) at java.io.FilterInputStream
+│       │   │   │   │   │   │   └── 3 samples (14.3%) read(byte[], int, int) at java.util.zip.InflaterInputStream
+│       │   │   │   │   │   │       └── 3 samples (14.3%) inflate(byte[], int, int) at java.util.zip.Inflater
+│       │   │   │   │   │   │           └── 3 samples (14.3%, self 42.9% globally) inflateBytesBytes(long, byte[], int, int, byte[], int, int)
 │       │   │   │   │   │   └── … 1 sample (4.8%) write0(FileDescriptor, long, int) at sun.nio.ch.UnixFileDispatcherImpl
 │       │   │   │   │   └── … 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int) at java.util.zip.Inflater
 │       │   │   │   └── 1 sample (4.8%) getVmStartNanos()
@@ -1185,27 +1188,24 @@ Call paths to the hottest functions.
 │       │   │   │   └── … 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int) at java.util.zip.Inflater
 │       │   │   └── … 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int) at java.util.zip.Inflater
 │       │   └── … 4 samples (19.0%) transferTo(OutputStream) at java.io.InputStream
-│       │       ├── … 2 samples (9.5%, self 14.3% globally) write0(FileDescriptor, long, int) at sun.nio.ch.UnixFileDispatcherImpl
-│       │       └── 2 samples (9.5%) read(byte[], int, int) at java.io.FilterInputStream
-│       │           └── 2 samples (9.5%) read(byte[], int, int) at java.util.zip.InflaterInputStream
-│       │               ├── … 1 sample (4.8%) readBytes0(byte[], int, int) at java.io.RandomAccessFile
-│       │               └── 1 sample (4.8%) inflate(byte[], int, int) at java.util.zip.Inflater
-│       │                   └── 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int)
+│       │       ├── 2 samples (9.5%) read(byte[], int, int) at java.io.FilterInputStream
+│       │       │   └── 2 samples (9.5%) read(byte[], int, int) at java.util.zip.InflaterInputStream
+│       │       │       ├── … 1 sample (4.8%) readBytes0(byte[], int, int) at java.io.RandomAccessFile
+│       │       │       └── 1 sample (4.8%) inflate(byte[], int, int) at java.util.zip.Inflater
+│       │       │           └── 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int)
+│       │       └── … 2 samples (9.5%, self 14.3% globally) write0(FileDescriptor, long, int) at sun.nio.ch.UnixFileDispatcherImpl
 │       └── … 1 sample (4.8%) inflateBytesBytes(long, byte[], int, int, byte[], int, int) at java.util.zip.Inflater
 ├── 6 samples (28.6%) run() at java.util.concurrent.ForkJoinWorkerThread
 │   └── 6 samples (28.6%) runWorker(ForkJoinPool$WorkQueue) at java.util.concurrent.ForkJoinPool
 │       ├── 5 samples (23.8%) scan(ForkJoinPool$WorkQueue, int, int)
 │       │   └── 5 samples (23.8%) topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue) at java.util.concurrent.ForkJoinPool$WorkQueue
 │       │       └── 5 samples (23.8%) doExec() at java.util.concurrent.ForkJoinTask
-│       │           ├── … 3 samples (14.3%) setDone() at java.util.concurrent.ForkJoinTask
-│       │           │   └── 3 samples (14.3%) signalWaiters()
-│       │           │       └── 3 samples (14.3%) unpark(Thread) at java.util.concurrent.locks.LockSupport
-│       │           │           └── 3 samples (14.3%) unpark(Object) at jdk.internal.misc.Unsafe
+│       │           ├── … 3 samples (14.3%) unpark(Object) at jdk.internal.misc.Unsafe
 │       │           └── … 2 samples (9.5%) exec() at java.util.concurrent.RecursiveTask
 │       │               └── 2 samples (9.5%) compute() at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
-│       │                   ├── … 1 sample (4.8%) park(boolean, long) at jdk.internal.misc.Unsafe
-│       │                   └── … 1 sample (4.8%) hashCode() at java.lang.Object
-│       └── … 1 sample (4.8%, self 9.5% globally) park(boolean, long) at jdk.internal.misc.Unsafe
+│       │                   ├── … 1 sample (4.8%) hashCode() at java.lang.Object
+│       │                   └── … 1 sample (4.8%, self 9.5% globally) park(boolean, long) at jdk.internal.misc.Unsafe
+│       └── … 1 sample (4.8%) park(boolean, long) at jdk.internal.misc.Unsafe
 └── 1 sample (4.8%) truncated
     └── … 1 sample (4.8%) getClass() at java.lang.Object
 ```
@@ -1225,13 +1225,13 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Native method samples | Function                                                      | Location                            |
 | ----: | --------------------: | ------------------------------------------------------------- | ----------------------------------- |
 | 42.9% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater`            |
-| 14.3% |                     3 | `write0(FileDescriptor, long, int)`                           | `sun.nio.ch.UnixFileDispatcherImpl` |
 | 14.3% |                     3 | `unpark(Object)`                                              | `jdk.internal.misc.Unsafe`          |
+| 14.3% |                     3 | `write0(FileDescriptor, long, int)`                           | `sun.nio.ch.UnixFileDispatcherImpl` |
 |  9.5% |                     2 | `park(boolean, long)`                                         | `jdk.internal.misc.Unsafe`          |
-|  4.8% |                     1 | `readBytes0(byte[], int, int)`                                | `java.io.RandomAccessFile`          |
-|  4.8% |                     1 | `nanoTime()`                                                  | `java.lang.System`                  |
 |  4.8% |                     1 | `getClass()`                                                  | `java.lang.Object`                  |
 |  4.8% |                     1 | `hashCode()`                                                  | `java.lang.Object`                  |
+|  4.8% |                     1 | `nanoTime()`                                                  | `java.lang.System`                  |
+|  4.8% |                     1 | `readBytes0(byte[], int, int)`                                | `java.io.RandomAccessFile`          |
 
 #### Callers
 
@@ -1243,35 +1243,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | --------------------: | --------------------------- | ------------------------ |
 | 100.0% |                     9 | `inflate(byte[], int, int)` | `java.util.zip.Inflater` |
 
-##### `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`)
-
-|      % | Native method samples | Caller                             | Location                            |
-| -----: | --------------------: | ---------------------------------- | ----------------------------------- |
-| 100.0% |                     3 | `write(FileDescriptor, long, int)` | `sun.nio.ch.UnixFileDispatcherImpl` |
-
 ##### `unpark(Object)` (`jdk.internal.misc.Unsafe`)
 
 |      % | Native method samples | Caller           | Location                                 |
 | -----: | --------------------: | ---------------- | ---------------------------------------- |
 | 100.0% |                     3 | `unpark(Thread)` | `java.util.concurrent.locks.LockSupport` |
 
+##### `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`)
+
+|      % | Native method samples | Caller                             | Location                            |
+| -----: | --------------------: | ---------------------------------- | ----------------------------------- |
+| 100.0% |                     3 | `write(FileDescriptor, long, int)` | `sun.nio.ch.UnixFileDispatcherImpl` |
+
 ##### `park(boolean, long)` (`jdk.internal.misc.Unsafe`)
 
 |      % | Native method samples | Caller   | Location                                 |
 | -----: | --------------------: | -------- | ---------------------------------------- |
 | 100.0% |                     2 | `park()` | `java.util.concurrent.locks.LockSupport` |
-
-##### `readBytes0(byte[], int, int)` (`java.io.RandomAccessFile`)
-
-|      % | Native method samples | Caller                        | Location                   |
-| -----: | --------------------: | ----------------------------- | -------------------------- |
-| 100.0% |                     1 | `readBytes(byte[], int, int)` | `java.io.RandomAccessFile` |
-
-##### `nanoTime()` (`java.lang.System`)
-
-|      % | Native method samples | Caller              | Location                                    |
-| -----: | --------------------: | ------------------- | ------------------------------------------- |
-| 100.0% |                     1 | `getVmStartNanos()` | `org.renaissance.harness.RenaissanceSuite$` |
 
 ##### `getClass()` (`java.lang.Object`)
 
@@ -1285,32 +1273,44 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | --------------------: | -------------- | ------------------- |
 | 100.0% |                     1 | `hash(Object)` | `java.util.HashMap` |
 
+##### `nanoTime()` (`java.lang.System`)
+
+|      % | Native method samples | Caller              | Location                                    |
+| -----: | --------------------: | ------------------- | ------------------------------------------- |
+| 100.0% |                     1 | `getVmStartNanos()` | `org.renaissance.harness.RenaissanceSuite$` |
+
+##### `readBytes0(byte[], int, int)` (`java.io.RandomAccessFile`)
+
+|      % | Native method samples | Caller                        | Location                   |
+| -----: | --------------------: | ----------------------------- | -------------------------- |
+| 100.0% |                     1 | `readBytes(byte[], int, int)` | `java.io.RandomAccessFile` |
+
 ### Total native method samples
 
 Functions with the most samples collected within the function and its callees.
 
-|     % | Native method samples | Function                                                                      | Location                                             |
-| ----: | --------------------: | ----------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 66.7% |                    14 | `launchHarnessClass(String, String[])`                                        | `org.renaissance.core.Launcher`                      |
-| 66.7% |                    14 | `main(String[])`                                                              | `org.renaissance.core.Launcher`                      |
-| 61.9% |                    13 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])`                   | `org.renaissance.core.Launcher`                      |
-| 47.6% |                    10 | `read(byte[], int, int)`                                                      | `java.util.zip.InflaterInputStream`                  |
-| 42.9% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)`                 | `java.util.zip.Inflater`                             |
-| 42.9% |                     9 | `inflate(byte[], int, int)`                                                   | `java.util.zip.Inflater`                             |
-| 42.9% |                     9 | `main(String[])`                                                              | `org.renaissance.harness.RenaissanceSuite$`          |
-| 42.9% |                     9 | `main(String[])`                                                              | `org.renaissance.harness.RenaissanceSuite`           |
-| 42.9% |                     9 | `invokeStatic(Object, Object)`                                                | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
-| 42.9% |                     9 | `invoke(Object, Object, Object)`                                              | `java.lang.invoke.LambdaForm$MH.0x000000700100d800`  |
-| 42.9% |                     9 | `invokeExact_MT(Object, Object, Object, Object)`                              | `java.lang.invoke.Invokers$Holder`                   |
-| 42.9% |                     9 | `invokeImpl(Object, Object[])`                                                | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 42.9% |                     9 | `invoke(Object, Object[])`                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 42.9% |                     9 | `invoke(Object, Object[])`                                                    | `java.lang.reflect.Method`                           |
-| 38.1% |                     8 | `transferTo(OutputStream)`                                                    | `java.io.InputStream`                                |
-| 38.1% |                     8 | `copy(InputStream, Path, CopyOption[])`                                       | `java.nio.file.Files`                                |
-| 38.1% |                     8 | `extractResource(String, Path)`                                               | `org.renaissance.core.ResourceUtils`                 |
-| 38.1% |                     8 | `extractResources(Iterable, Path)`                                            | `org.renaissance.core.ResourceUtils`                 |
-| 38.1% |                     8 | `createClassLoaderForModule(String)`                                          | `org.renaissance.core.ModuleLoader`                  |
-| 28.6% |                     6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$`          |
+|     % | Native method samples | Function                                                      | Location                                             |
+| ----: | --------------------: | ------------------------------------------------------------- | ---------------------------------------------------- |
+| 66.7% |                    14 | `launchHarnessClass(String, String[])`                        | `org.renaissance.core.Launcher`                      |
+| 66.7% |                    14 | `main(String[])`                                              | `org.renaissance.core.Launcher`                      |
+| 61.9% |                    13 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])`   | `org.renaissance.core.Launcher`                      |
+| 47.6% |                    10 | `read(byte[], int, int)`                                      | `java.util.zip.InflaterInputStream`                  |
+| 42.9% |                     9 | `inflate(byte[], int, int)`                                   | `java.util.zip.Inflater`                             |
+| 42.9% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater`                             |
+| 42.9% |                     9 | `invoke(Object, Object, Object)`                              | `java.lang.invoke.LambdaForm$MH.0x000000700100d800`  |
+| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `java.lang.reflect.Method`                           |
+| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
+| 42.9% |                     9 | `invokeExact_MT(Object, Object, Object, Object)`              | `java.lang.invoke.Invokers$Holder`                   |
+| 42.9% |                     9 | `invokeImpl(Object, Object[])`                                | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
+| 42.9% |                     9 | `invokeStatic(Object, Object)`                                | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
+| 42.9% |                     9 | `main(String[])`                                              | `org.renaissance.harness.RenaissanceSuite`           |
+| 42.9% |                     9 | `main(String[])`                                              | `org.renaissance.harness.RenaissanceSuite$`          |
+| 38.1% |                     8 | `copy(InputStream, Path, CopyOption[])`                       | `java.nio.file.Files`                                |
+| 38.1% |                     8 | `createClassLoaderForModule(String)`                          | `org.renaissance.core.ModuleLoader`                  |
+| 38.1% |                     8 | `extractResource(String, Path)`                               | `org.renaissance.core.ResourceUtils`                 |
+| 38.1% |                     8 | `extractResources(Iterable, Path)`                            | `org.renaissance.core.ResourceUtils`                 |
+| 38.1% |                     8 | `transferTo(OutputStream)`                                    | `java.io.InputStream`                                |
+| 28.6% |                     6 | `doExec()`                                                    | `java.util.concurrent.ForkJoinTask`                  |
 
 #### Categories
 
@@ -1321,25 +1321,25 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Native method samples | Function                                                      | Location                                             |
 | ----: | --------------------: | ------------------------------------------------------------- | ---------------------------------------------------- |
 | 47.6% |                    10 | `read(byte[], int, int)`                                      | `java.util.zip.InflaterInputStream`                  |
-| 42.9% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater`                             |
 | 42.9% |                     9 | `inflate(byte[], int, int)`                                   | `java.util.zip.Inflater`                             |
-| 42.9% |                     9 | `invokeStatic(Object, Object)`                                | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
+| 42.9% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater`                             |
 | 42.9% |                     9 | `invoke(Object, Object, Object)`                              | `java.lang.invoke.LambdaForm$MH.0x000000700100d800`  |
+| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `java.lang.reflect.Method`                           |
+| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
 | 42.9% |                     9 | `invokeExact_MT(Object, Object, Object, Object)`              | `java.lang.invoke.Invokers$Holder`                   |
 | 42.9% |                     9 | `invokeImpl(Object, Object[])`                                | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 42.9% |                     9 | `invoke(Object, Object[])`                                    | `java.lang.reflect.Method`                           |
-| 38.1% |                     8 | `transferTo(OutputStream)`                                    | `java.io.InputStream`                                |
+| 42.9% |                     9 | `invokeStatic(Object, Object)`                                | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
 | 38.1% |                     8 | `copy(InputStream, Path, CopyOption[])`                       | `java.nio.file.Files`                                |
+| 38.1% |                     8 | `transferTo(OutputStream)`                                    | `java.io.InputStream`                                |
 | 28.6% |                     6 | `doExec()`                                                    | `java.util.concurrent.ForkJoinTask`                  |
-| 28.6% |                     6 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`          | `java.util.concurrent.ForkJoinPool$WorkQueue`        |
-| 28.6% |                     6 | `scan(ForkJoinPool$WorkQueue, int, int)`                      | `java.util.concurrent.ForkJoinPool`                  |
-| 28.6% |                     6 | `runWorker(ForkJoinPool$WorkQueue)`                           | `java.util.concurrent.ForkJoinPool`                  |
 | 28.6% |                     6 | `run()`                                                       | `java.util.concurrent.ForkJoinWorkerThread`          |
+| 28.6% |                     6 | `runWorker(ForkJoinPool$WorkQueue)`                           | `java.util.concurrent.ForkJoinPool`                  |
+| 28.6% |                     6 | `scan(ForkJoinPool$WorkQueue, int, int)`                      | `java.util.concurrent.ForkJoinPool`                  |
+| 28.6% |                     6 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`          | `java.util.concurrent.ForkJoinPool$WorkQueue`        |
+| 23.8% |                     5 | `apply(Object): BoxedUnit`                                    | `scala.runtime.function.JProcedure1`                 |
+| 23.8% |                     5 | `apply(Object): Object`                                       | `scala.runtime.function.JProcedure1`                 |
+| 23.8% |                     5 | `foreach(Function1)`                                          | `scala.collection.immutable.List`                    |
 | 23.8% |                     5 | `getBytes()`                                                  | `jdk.internal.loader.Resource`                       |
-| 23.8% |                     5 | `getBytes()`                                                  | `jdk.internal.loader.URLClassPath$JarLoader$2`       |
-| 23.8% |                     5 | `loadClass(String)`                                           | `java.lang.ClassLoader`                              |
-| 23.8% |                     5 | `read(byte[], int, int)`                                      | `java.io.FilterInputStream`                          |
 
 #### Callers
 
@@ -1364,41 +1364,35 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 50.0% |                     5 | `getBytes()`             | `jdk.internal.loader.Resource` |
 | 50.0% |                     5 | `read(byte[], int, int)` | `java.io.FilterInputStream`    |
 
-##### `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`)
-
-|      % | Native method samples | Caller                      | Location                 |
-| -----: | --------------------: | --------------------------- | ------------------------ |
-| 100.0% |                     9 | `inflate(byte[], int, int)` | `java.util.zip.Inflater` |
-
 ##### `inflate(byte[], int, int)` (`java.util.zip.Inflater`)
 
 |      % | Native method samples | Caller                   | Location                            |
 | -----: | --------------------: | ------------------------ | ----------------------------------- |
 | 100.0% |                     9 | `read(byte[], int, int)` | `java.util.zip.InflaterInputStream` |
 
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
+##### `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`)
 
-|      % | Native method samples | Caller           | Location                                   |
-| -----: | --------------------: | ---------------- | ------------------------------------------ |
-| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
-
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
-
-|      % | Native method samples | Caller                         | Location                                             |
-| -----: | --------------------: | ------------------------------ | ---------------------------------------------------- |
-| 100.0% |                     9 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`)
-
-|      % | Native method samples | Caller                           | Location                                            |
-| -----: | --------------------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% |                     9 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700100d800` |
+|      % | Native method samples | Caller                      | Location                 |
+| -----: | --------------------: | --------------------------- | ------------------------ |
+| 100.0% |                     9 | `inflate(byte[], int, int)` | `java.util.zip.Inflater` |
 
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`)
 
 |      % | Native method samples | Caller                                           | Location                           |
 | -----: | --------------------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% |                     9 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % | Native method samples | Caller                                                      | Location                        |
+| -----: | --------------------: | ----------------------------------------------------------- | ------------------------------- |
+| 100.0% |                     9 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % | Native method samples | Caller                     | Location                   |
+| -----: | --------------------: | -------------------------- | -------------------------- |
+| 100.0% |                     9 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1412,29 +1406,36 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | -------------------------- | ------------------------------------------------- |
 | 100.0% |                     9 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`)
 
-|      % | Native method samples | Caller                     | Location                   |
-| -----: | --------------------: | -------------------------- | -------------------------- |
-| 100.0% |                     9 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+|      % | Native method samples | Caller                           | Location                                            |
+| -----: | --------------------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% |                     9 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700100d800` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
 
-|      % | Native method samples | Caller                                                      | Location                        |
-| -----: | --------------------: | ----------------------------------------------------------- | ------------------------------- |
-| 100.0% |                     9 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher` |
+|      % | Native method samples | Caller                         | Location                                             |
+| -----: | --------------------: | ------------------------------ | ---------------------------------------------------- |
+| 100.0% |                     9 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
 
-##### `transferTo(OutputStream)` (`java.io.InputStream`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
 
-|      % | Native method samples | Caller                                  | Location              |
-| -----: | --------------------: | --------------------------------------- | --------------------- |
-| 100.0% |                     8 | `copy(InputStream, Path, CopyOption[])` | `java.nio.file.Files` |
+|      % | Native method samples | Caller           | Location                                   |
+| -----: | --------------------: | ---------------- | ------------------------------------------ |
+| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
 ##### `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`)
 
 |      % | Native method samples | Caller                          | Location                             |
 | -----: | --------------------: | ------------------------------- | ------------------------------------ |
 | 100.0% |                     8 | `extractResource(String, Path)` | `org.renaissance.core.ResourceUtils` |
+
+##### `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`)
+
+|     % | Native method samples | Caller                                                      | Location                              |
+| ----: | --------------------: | ----------------------------------------------------------- | ------------------------------------- |
+| 50.0% |                     4 | `getBenchmarkClassLoader(BenchmarkDescriptor)`              | `org.renaissance.core.BenchmarkSuite` |
+| 50.0% |                     4 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher`       |
 
 ##### `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`)
 
@@ -1448,18 +1449,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | ------------------------------------ | ----------------------------------- |
 | 100.0% |                     8 | `createClassLoaderForModule(String)` | `org.renaissance.core.ModuleLoader` |
 
-##### `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`)
+##### `transferTo(OutputStream)` (`java.io.InputStream`)
 
-|     % | Native method samples | Caller                                                      | Location                              |
-| ----: | --------------------: | ----------------------------------------------------------- | ------------------------------------- |
-| 50.0% |                     4 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher`       |
-| 50.0% |                     4 | `getBenchmarkClassLoader(BenchmarkDescriptor)`              | `org.renaissance.core.BenchmarkSuite` |
-
-##### `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|      % | Native method samples | Caller           | Location                                    |
-| -----: | --------------------: | ---------------- | ------------------------------------------- |
-| 100.0% |                     6 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
+|      % | Native method samples | Caller                                  | Location              |
+| -----: | --------------------: | --------------------------------------- | --------------------- |
+| 100.0% |                     8 | `copy(InputStream, Path, CopyOption[])` | `java.nio.file.Files` |
 
 ##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
@@ -1467,20 +1461,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | --------------------------------------------------------- | --------------------------------------------- |
 | 100.0% |                     6 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 |  50.0% |                     3 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`           |
-|  50.0% |                     3 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 |  50.0% |                     3 | `invoke()`                                                | `java.util.concurrent.ForkJoinTask`           |
-
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % | Native method samples | Caller                                   | Location                            |
-| -----: | --------------------: | ---------------------------------------- | ----------------------------------- |
-| 100.0% |                     6 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
-
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
-
-|     % | Native method samples | Caller                              | Location                            |
-| ----: | --------------------: | ----------------------------------- | ----------------------------------- |
-| 83.3% |                     5 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+|  50.0% |                     3 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1488,34 +1470,41 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | ------- | ------------------------------------------- |
 | 100.0% |                     6 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
+##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
+
+|     % | Native method samples | Caller                              | Location                            |
+| ----: | --------------------: | ----------------------------------- | ----------------------------------- |
+| 83.3% |                     5 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % | Native method samples | Caller                                   | Location                            |
+| -----: | --------------------: | ---------------------------------------- | ----------------------------------- |
+| 100.0% |                     6 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`)
+
+|      % | Native method samples | Caller                  | Location                             |
+| -----: | --------------------: | ----------------------- | ------------------------------------ |
+| 100.0% |                     5 | `apply(Object): Object` | `scala.runtime.function.JProcedure1` |
+
+##### `apply(Object): Object` (`scala.runtime.function.JProcedure1`)
+
+|      % | Native method samples | Caller               | Location                          |
+| -----: | --------------------: | -------------------- | --------------------------------- |
+| 100.0% |                     5 | `foreach(Function1)` | `scala.collection.immutable.List` |
+
+##### `foreach(Function1)` (`scala.collection.immutable.List`)
+
+|      % | Native method samples | Caller                                                                        | Location                                    |
+| -----: | --------------------: | ----------------------------------------------------------------------------- | ------------------------------------------- |
+| 100.0% |                     5 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$` |
+
 ##### `getBytes()` (`jdk.internal.loader.Resource`)
 
 |      % | Native method samples | Caller       | Location                                       |
 | -----: | --------------------: | ------------ | ---------------------------------------------- |
 | 100.0% |                     5 | `getBytes()` | `jdk.internal.loader.URLClassPath$JarLoader$2` |
-
-##### `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`)
-
-|     % | Native method samples | Caller                          | Location                                 |
-| ----: | --------------------: | ------------------------------- | ---------------------------------------- |
-| 80.0% |                     4 | `defineClass(String, Resource)` | `java.net.URLClassLoader`                |
-| 20.0% |                     1 | `defineClass(String, Resource)` | `jdk.internal.loader.BuiltinClassLoader` |
-
-##### `loadClass(String)` (`java.lang.ClassLoader`)
-
-|     % | Native method samples | Caller                                 | Location                                    |
-| ----: | --------------------: | -------------------------------------- | ------------------------------------------- |
-| 20.0% |                     1 | `launchHarnessClass(String, String[])` | `org.renaissance.core.Launcher`             |
-| 20.0% |                     1 | `main(String[])`                       | `org.renaissance.harness.RenaissanceSuite$` |
-| 20.0% |                     1 | `<clinit>()`                           | `scala.package$`                            |
-| 20.0% |                     1 | `<clinit>()`                           | `scala.reflect.ManifestFactory$`            |
-| 20.0% |                     1 | `<clinit>()`                           | `scala.collection.immutable.List$`          |
-
-##### `read(byte[], int, int)` (`java.io.FilterInputStream`)
-
-|      % | Native method samples | Caller                     | Location              |
-| -----: | --------------------: | -------------------------- | --------------------- |
-| 100.0% |                     5 | `transferTo(OutputStream)` | `java.io.InputStream` |
 
 #### Callees
 
@@ -1554,31 +1543,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | ------------------------------------------------------------- | ------------------------ |
 | 100.0% |                     9 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater` |
 
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|     % | Native method samples | Callee                                                                        | Location                                    |
-| ----: | --------------------: | ----------------------------------------------------------------------------- | ------------------------------------------- |
-| 66.7% |                     6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$` |
-| 22.2% |                     2 | `<clinit>()`                                                                  | `scala.Predef$`                             |
-| 11.1% |                     1 | `loadClass(String)`                                                           | `java.lang.ClassLoader`                     |
-
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
-
-|      % | Native method samples | Callee           | Location                                    |
-| -----: | --------------------: | ---------------- | ------------------------------------------- |
-| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`)
-
-|      % | Native method samples | Callee           | Location                                   |
-| -----: | --------------------: | ---------------- | ------------------------------------------ |
-| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
-
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`)
 
 |      % | Native method samples | Callee                         | Location                                             |
 | -----: | --------------------: | ------------------------------ | ---------------------------------------------------- |
 | 100.0% |                     9 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001001800` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % | Native method samples | Callee                     | Location                                          |
+| -----: | --------------------: | -------------------------- | ------------------------------------------------- |
+| 100.0% |                     9 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % | Native method samples | Callee                         | Location                                          |
+| -----: | --------------------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% |                     9 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1592,30 +1573,37 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% |                     9 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`)
 
-|      % | Native method samples | Callee                         | Location                                          |
-| -----: | --------------------: | ------------------------------ | ------------------------------------------------- |
-| 100.0% |                     9 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % | Native method samples | Callee           | Location                                   |
+| -----: | --------------------: | ---------------- | ------------------------------------------ |
+| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
 
-|      % | Native method samples | Callee                     | Location                                          |
-| -----: | --------------------: | -------------------------- | ------------------------------------------------- |
-| 100.0% |                     9 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % | Native method samples | Callee           | Location                                    |
+| -----: | --------------------: | ---------------- | ------------------------------------------- |
+| 100.0% |                     9 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
 
-##### `transferTo(OutputStream)` (`java.io.InputStream`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
 
-|     % | Native method samples | Callee                    | Location                         |
-| ----: | --------------------: | ------------------------- | -------------------------------- |
-| 62.5% |                     5 | `read(byte[], int, int)`  | `java.io.FilterInputStream`      |
-| 37.5% |                     3 | `write(byte[], int, int)` | `sun.nio.ch.ChannelOutputStream` |
+|     % | Native method samples | Callee                                                                        | Location                                    |
+| ----: | --------------------: | ----------------------------------------------------------------------------- | ------------------------------------------- |
+| 66.7% |                     6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$` |
+| 22.2% |                     2 | `<clinit>()`                                                                  | `scala.Predef$`                             |
+| 11.1% |                     1 | `loadClass(String)`                                                           | `java.lang.ClassLoader`                     |
 
 ##### `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`)
 
 |      % | Native method samples | Callee                     | Location              |
 | -----: | --------------------: | -------------------------- | --------------------- |
 | 100.0% |                     8 | `transferTo(OutputStream)` | `java.io.InputStream` |
+
+##### `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`)
+
+|      % | Native method samples | Callee                             | Location                             |
+| -----: | --------------------: | ---------------------------------- | ------------------------------------ |
+| 100.0% |                     8 | `extractResources(Iterable, Path)` | `org.renaissance.core.ResourceUtils` |
 
 ##### `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`)
 
@@ -1629,18 +1617,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | --------------------: | ------------------------------- | ------------------------------------ |
 | 100.0% |                     8 | `extractResource(String, Path)` | `org.renaissance.core.ResourceUtils` |
 
-##### `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`)
+##### `transferTo(OutputStream)` (`java.io.InputStream`)
 
-|      % | Native method samples | Callee                             | Location                             |
-| -----: | --------------------: | ---------------------------------- | ------------------------------------ |
-| 100.0% |                     8 | `extractResources(Iterable, Path)` | `org.renaissance.core.ResourceUtils` |
-
-##### `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|     % | Native method samples | Callee               | Location                                    |
-| ----: | --------------------: | -------------------- | ------------------------------------------- |
-| 83.3% |                     5 | `foreach(Function1)` | `scala.collection.immutable.List`           |
-| 16.7% |                     1 | `getVmStartNanos()`  | `org.renaissance.harness.RenaissanceSuite$` |
+|     % | Native method samples | Callee                    | Location                         |
+| ----: | --------------------: | ------------------------- | -------------------------------- |
+| 62.5% |                     5 | `read(byte[], int, int)`  | `java.io.FilterInputStream`      |
+| 37.5% |                     3 | `write(byte[], int, int)` | `sun.nio.ch.ChannelOutputStream` |
 
 ##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
@@ -1650,17 +1632,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 50.0% |                     3 | `exec()`    | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 | 50.0% |                     3 | `setDone()` | `java.util.concurrent.ForkJoinTask`                 |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
 
-|      % | Native method samples | Callee     | Location                            |
-| -----: | --------------------: | ---------- | ----------------------------------- |
-| 100.0% |                     6 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Native method samples | Callee                                               | Location                                      |
-| -----: | --------------------: | ---------------------------------------------------- | --------------------------------------------- |
-| 100.0% |                     6 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|      % | Native method samples | Callee                              | Location                            |
+| -----: | --------------------: | ----------------------------------- | ----------------------------------- |
+| 100.0% |                     6 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1669,32 +1645,37 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 83.3% |                     5 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
 | 16.7% |                     1 | `awaitWork(ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool` |
 
-##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
+##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
 
-|      % | Native method samples | Callee                              | Location                            |
-| -----: | --------------------: | ----------------------------------- | ----------------------------------- |
-| 100.0% |                     6 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+|      % | Native method samples | Callee                                               | Location                                      |
+| -----: | --------------------: | ---------------------------------------------------- | --------------------------------------------- |
+| 100.0% |                     6 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % | Native method samples | Callee     | Location                            |
+| -----: | --------------------: | ---------- | ----------------------------------- |
+| 100.0% |                     6 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
+
+##### `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`)
+
+|      % | Native method samples | Callee              | Location                                                               |
+| -----: | --------------------: | ------------------- | ---------------------------------------------------------------------- |
+| 100.0% |                     5 | `applyVoid(Object)` | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8` |
+
+##### `apply(Object): Object` (`scala.runtime.function.JProcedure1`)
+
+|      % | Native method samples | Callee                     | Location                             |
+| -----: | --------------------: | -------------------------- | ------------------------------------ |
+| 100.0% |                     5 | `apply(Object): BoxedUnit` | `scala.runtime.function.JProcedure1` |
+
+##### `foreach(Function1)` (`scala.collection.immutable.List`)
+
+|      % | Native method samples | Callee                  | Location                             |
+| -----: | --------------------: | ----------------------- | ------------------------------------ |
+| 100.0% |                     5 | `apply(Object): Object` | `scala.runtime.function.JProcedure1` |
 
 ##### `getBytes()` (`jdk.internal.loader.Resource`)
-
-|      % | Native method samples | Callee                   | Location                            |
-| -----: | --------------------: | ------------------------ | ----------------------------------- |
-| 100.0% |                     5 | `read(byte[], int, int)` | `java.util.zip.InflaterInputStream` |
-
-##### `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`)
-
-|      % | Native method samples | Callee       | Location                       |
-| -----: | --------------------: | ------------ | ------------------------------ |
-| 100.0% |                     5 | `getBytes()` | `jdk.internal.loader.Resource` |
-
-##### `loadClass(String)` (`java.lang.ClassLoader`)
-
-|     % | Native method samples | Callee                       | Location                                          |
-| ----: | --------------------: | ---------------------------- | ------------------------------------------------- |
-| 80.0% |                     4 | `loadClass(String, boolean)` | `java.lang.ClassLoader`                           |
-| 20.0% |                     1 | `loadClass(String, boolean)` | `jdk.internal.loader.ClassLoaders$AppClassLoader` |
-
-##### `read(byte[], int, int)` (`java.io.FilterInputStream`)
 
 |      % | Native method samples | Callee                   | Location                            |
 | -----: | --------------------: | ------------------------ | ----------------------------------- |
@@ -1707,19 +1688,19 @@ Call stacks with the most samples collected in their leaf frame.
 |     % | Native method samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ----: | --------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 14.3% |                     3 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `getBenchmarkClassLoader(BenchmarkDescriptor)` (`org.renaissance.core.BenchmarkSuite`) ← `createBenchmark(BenchmarkDescriptor)` ← `create(BenchmarkSuite, BenchmarkDescriptor, EventDispatcher, Plugin$ExecutionPolicy, long)` (`org.renaissance.harness.ExecutionDriver`) ← `runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  9.5% |                     2 | `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`) ← `write(FileDescriptor, long, int)` ← `writeFromNativeBuffer(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` (`sun.nio.ch.IOUtil`) ← `write(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` ← `write(FileDescriptor, ByteBuffer, long, boolean, int, NativeDispatcher)` ← `write(ByteBuffer)` (`sun.nio.ch.FileChannelImpl`) ← `writeFully(ByteBuffer)` (`sun.nio.ch.ChannelOutputStream`) ← `write(byte[], int, int)` ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  9.5% |                     2 | `unpark(Object)` (`jdk.internal.misc.Unsafe`) ← `unpark(Thread)` (`java.util.concurrent.locks.LockSupport`) ← `signalWaiters()` (`java.util.concurrent.ForkJoinTask`) ← `setDone()` ← `doExec()` ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`jdk.internal.loader.BuiltinClassLoader`) ← `findClassOnClassPathOrNull(String)` ← `loadClassOrNull(String, boolean)` ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`) ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|  4.8% |                     1 | `readBytes0(byte[], int, int)` (`java.io.RandomAccessFile`) ← `readBytes(byte[], int, int)` ← `read(byte[], int, int)` ← `readAt(byte[], int, int, long)` (`java.util.zip.ZipFile$Source`) ← `read(byte[], int, int)` (`java.util.zip.ZipFile$ZipFileInputStream`) ← `fill()` (`java.util.zip.ZipFile$ZipFileInflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.package$`) ← `<clinit>()` (`scala.Predef$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.reflect.ManifestFactory$`) ← `<clinit>()` (`scala.reflect.Manifest$`) ← `<clinit>()` (`scala.Predef$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|  4.8% |                     1 | `nanoTime()` (`java.lang.System`) ← `getVmStartNanos()` (`org.renaissance.harness.RenaissanceSuite$`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  4.8% |                     1 | `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`) ← `write(FileDescriptor, long, int)` ← `writeFromNativeBuffer(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` (`sun.nio.ch.IOUtil`) ← `write(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` ← `write(FileDescriptor, ByteBuffer, long, boolean, int, NativeDispatcher)` ← `write(ByteBuffer)` (`sun.nio.ch.FileChannelImpl`) ← `writeFully(ByteBuffer)` (`sun.nio.ch.ChannelOutputStream`) ← `write(byte[], int, int)` ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `getBenchmarkClassLoader(BenchmarkDescriptor)` (`org.renaissance.core.BenchmarkSuite`) ← `createBenchmark(BenchmarkDescriptor)` ← `create(BenchmarkSuite, BenchmarkDescriptor, EventDispatcher, Plugin$ExecutionPolicy, long)` (`org.renaissance.harness.ExecutionDriver`) ← `runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.collection.immutable.List$`) ← `<init>()` (`scala.collection.immutable.Iterable$`) ← `<clinit>()` ← `<init>()` (`scala.collection.Iterable$`) ← `<clinit>()` ← `<clinit>()` (`scala.package$`) ← `<clinit>()` (`scala.Predef$`) ← `rowToArray$1(Map)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `setUpBeforeAll$$anonfun$1(Map)` ← `apply(Object)` (`org.renaissance.jdk.concurrent.FjKmeans$$Lambda.0x000000700115e908`) ← `lambda$toCsvRows$2(String[], Function, String)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter`) ← `apply(Object)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter$$Lambda.0x0000007001156178`) ← `accept(Object)` (`java.util.stream.ReferencePipeline$3$1`) ← `forEachRemaining(Consumer)` (`java.util.Spliterators$ArraySpliterator`) ← `copyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`) ← `wrapAndCopyInto(Sink, Spliterator)` ← `evaluateSequential(PipelineHelper, Spliterator)` (`java.util.stream.ReduceOps$ReduceOp`) ← `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`) ← `collect(Collector)` (`java.util.stream.ReferencePipeline`) ← `toCsvRows(Function)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter`) ← `setUpBeforeAll(BenchmarkContext)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`) ← `runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  9.5% |                     2 | `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`) ← `write(FileDescriptor, long, int)` ← `writeFromNativeBuffer(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` (`sun.nio.ch.IOUtil`) ← `write(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` ← `write(FileDescriptor, ByteBuffer, long, boolean, int, NativeDispatcher)` ← `write(ByteBuffer)` (`sun.nio.ch.FileChannelImpl`) ← `writeFully(ByteBuffer)` (`sun.nio.ch.ChannelOutputStream`) ← `write(byte[], int, int)` ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  4.8% |                     1 | `getClass()` (`java.lang.Object`) ← `<init>(Collection)` (`java.util.ArrayList`) ← `lambda$merge$6(List, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `apply(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148`) ← `merge(Object, Object, BiFunction)` (`java.util.HashMap`) ← `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00`) ← `forEach(BiConsumer)` (`java.util.HashMap`) ← `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `combineResults(Object, Object)` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← truncated |
 |  4.8% |                     1 | `hashCode()` (`java.lang.Object`) ← `hash(Object)` (`java.util.HashMap`) ← `putMapEntries(Map, boolean)` ← `<init>(Map)` ← `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `combineResults(Object, Object)` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  4.8% |                     1 | `unpark(Object)` (`jdk.internal.misc.Unsafe`) ← `unpark(Thread)` (`java.util.concurrent.locks.LockSupport`) ← `signalWaiters()` (`java.util.concurrent.ForkJoinTask`) ← `setDone()` ← `doExec()` ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.collection.immutable.List$`) ← `<init>()` (`scala.collection.immutable.Iterable$`) ← `<clinit>()` ← `<init>()` (`scala.collection.Iterable$`) ← `<clinit>()` ← `<clinit>()` (`scala.package$`) ← `<clinit>()` (`scala.Predef$`) ← `rowToArray$1(Map)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `setUpBeforeAll$$anonfun$1(Map)` ← `apply(Object)` (`org.renaissance.jdk.concurrent.FjKmeans$$Lambda.0x000000700115e908`) ← `lambda$toCsvRows$2(String[], Function, String)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter`) ← `apply(Object)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter$$Lambda.0x0000007001156178`) ← `accept(Object)` (`java.util.stream.ReferencePipeline$3$1`) ← `forEachRemaining(Consumer)` (`java.util.Spliterators$ArraySpliterator`) ← `copyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`) ← `wrapAndCopyInto(Sink, Spliterator)` ← `evaluateSequential(PipelineHelper, Spliterator)` (`java.util.stream.ReduceOps$ReduceOp`) ← `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`) ← `collect(Collector)` (`java.util.stream.ReferencePipeline`) ← `toCsvRows(Function)` (`org.renaissance.core.BenchmarkDescriptor$Configuration$Parameter`) ← `setUpBeforeAll(BenchmarkContext)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`) ← `runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.package$`) ← `<clinit>()` (`scala.Predef$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `<clinit>()` (`scala.reflect.ManifestFactory$`) ← `<clinit>()` (`scala.reflect.Manifest$`) ← `<clinit>()` (`scala.Predef$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`java.net.URLClassLoader`) ← `run(): Class` (`java.net.URLClassLoader$1`) ← `run(): Object` ← `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`) ← `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` ← `findClass(String)` (`java.net.URLClassLoader`) ← `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `getBytes()` (`jdk.internal.loader.Resource`) ← `getBytes()` (`jdk.internal.loader.URLClassPath$JarLoader$2`) ← `defineClass(String, Resource)` (`jdk.internal.loader.BuiltinClassLoader`) ← `findClassOnClassPathOrNull(String)` ← `loadClassOrNull(String, boolean)` ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`) ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  4.8% |                     1 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|  4.8% |                     1 | `nanoTime()` (`java.lang.System`) ← `getVmStartNanos()` (`org.renaissance.harness.RenaissanceSuite$`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  4.8% |                     1 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |  4.8% |                     1 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  4.8% |                     1 | `readBytes0(byte[], int, int)` (`java.io.RandomAccessFile`) ← `readBytes(byte[], int, int)` ← `read(byte[], int, int)` ← `readAt(byte[], int, int, long)` (`java.util.zip.ZipFile$Source`) ← `read(byte[], int, int)` (`java.util.zip.ZipFile$ZipFileInputStream`) ← `fill()` (`java.util.zip.ZipFile$ZipFileInflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  4.8% |                     1 | `unpark(Object)` (`jdk.internal.misc.Unsafe`) ← `unpark(Thread)` (`java.util.concurrent.locks.LockSupport`) ← `signalWaiters()` (`java.util.concurrent.ForkJoinTask`) ← `setDone()` ← `doExec()` ← `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` (`java.util.concurrent.ForkJoinPool`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|  4.8% |                     1 | `write0(FileDescriptor, long, int)` (`sun.nio.ch.UnixFileDispatcherImpl`) ← `write(FileDescriptor, long, int)` ← `writeFromNativeBuffer(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` (`sun.nio.ch.IOUtil`) ← `write(FileDescriptor, ByteBuffer, long, boolean, boolean, int, NativeDispatcher)` ← `write(FileDescriptor, ByteBuffer, long, boolean, int, NativeDispatcher)` ← `write(ByteBuffer)` (`sun.nio.ch.FileChannelImpl`) ← `writeFully(ByteBuffer)` (`sun.nio.ch.ChannelOutputStream`) ← `write(byte[], int, int)` ← `transferTo(OutputStream)` (`java.io.InputStream`) ← `copy(InputStream, Path, CopyOption[])` (`java.nio.file.Files`) ← `extractResource(String, Path)` (`org.renaissance.core.ResourceUtils`) ← `extractResources(Iterable, Path)` ← `createClassLoaderForModule(String)` (`org.renaissance.core.ModuleLoader`) ← `getBenchmarkClassLoader(BenchmarkDescriptor)` (`org.renaissance.core.BenchmarkSuite`) ← `createBenchmark(BenchmarkDescriptor)` ← `create(BenchmarkSuite, BenchmarkDescriptor, EventDispatcher, Plugin$ExecutionPolicy, long)` (`org.renaissance.harness.ExecutionDriver`) ← `runBenchmarks$$anonfun$1(BenchmarkSuite, EventDispatcher, Plugin$ExecutionPolicy, long, Buffer, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000070011583b8`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001001800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700100d800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |

@@ -1021,16 +1021,16 @@ Thread spans with the most occurrences recorded.
 |  3.1% |    27 | `ParseFunctionDefinition`                                                                     |
 |  2.2% |    19 | `InstCombinePass`                                                                             |
 |  1.6% |    14 | `FunctionToLoopPassAdaptor`                                                                   |
-|  1.4% |    12 | `InlinerPass`                                                                                 |
 |  1.4% |    12 | `GVNPass`                                                                                     |
+|  1.4% |    12 | `InlinerPass`                                                                                 |
 |  1.0% |     9 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  0.7% |     6 | `SLPVectorizerPass`                                                                           |
 |  0.6% |     5 | `CodeGen Function`                                                                            |
 |  0.6% |     5 | `LoopVectorizePass`                                                                           |
 |  0.3% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
-|  0.2% |     2 | `Frontend`                                                                                    |
-|  0.2% |     2 | `GlobalOptPass`                                                                               |
+|  0.2% |     2 | `DSEPass`                                                                                     |
 |  0.2% |     2 | `EarlyCSEPass`                                                                                |
+|  0.2% |     2 | `Frontend`                                                                                    |
 
 #### Categories
 
@@ -1048,17 +1048,17 @@ Categories accounting for at least 1.0% of self time.
 |  9.7% |    84 | `RunPass`                                                                                     |
 |  2.2% |    19 | `InstCombinePass`                                                                             |
 |  1.6% |    14 | `FunctionToLoopPassAdaptor`                                                                   |
-|  1.4% |    12 | `InlinerPass`                                                                                 |
 |  1.4% |    12 | `GVNPass`                                                                                     |
+|  1.4% |    12 | `InlinerPass`                                                                                 |
 |  1.0% |     9 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  0.7% |     6 | `SLPVectorizerPass`                                                                           |
 |  0.6% |     5 | `CodeGen Function`                                                                            |
 |  0.6% |     5 | `LoopVectorizePass`                                                                           |
 |  0.3% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
+|  0.2% |     2 | `DSEPass`                                                                                     |
+|  0.2% |     2 | `EarlyCSEPass`                                                                                |
 |  0.2% |     2 | `Frontend`                                                                                    |
 |  0.2% |     2 | `GlobalOptPass`                                                                               |
-|  0.2% |     2 | `EarlyCSEPass`                                                                                |
-|  0.2% |     2 | `DSEPass`                                                                                     |
 |  0.2% |     2 | `JumpThreadingPass`                                                                           |
 
 ##### Parsing

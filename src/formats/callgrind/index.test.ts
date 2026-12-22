@@ -765,14 +765,14 @@ describe(`convert`, () => {
         {
           '%': `50.0%`,
           Time: `2.0ms`,
-          Function: `render`,
-          Location: `/app/a.php:1`,
+          Function: `query`,
+          Location: `/app/b.php:2`,
         },
         {
           '%': `50.0%`,
           Time: `2.0ms`,
-          Function: `query`,
-          Location: `/app/b.php:2`,
+          Function: `render`,
+          Location: `/app/a.php:1`,
         },
       ],
     ])

@@ -521,7 +521,7 @@ Instances of each span with the most time.
 | 11.3% |  0.1ms | 4.27s |
 |  9.3% |  0.1ms | 5.03s |
 |  5.5% |  0.1ms | 4.14s |
-|  4.9% | 50.0µs | 5.10s |
+|  4.9% |  0.1ms | 5.10s |
 |  3.9% | 40.0µs | 6.67s |
 
 ##### `Pause Init Update Refs`
@@ -540,26 +540,26 @@ Thread spans with the most occurrences recorded.
 
 |     % | Count | Span                                  |
 | ----: | ----: | ------------------------------------- |
-| 11.7% |   219 | `Safepoint`                           |
-| 11.7% |   219 | `Reaching safepoint`                  |
-| 11.7% |   219 | `Safepoint cleanup`                   |
 | 11.7% |   219 | `At safepoint`                        |
 | 11.7% |   219 | `Leaving safepoint`                   |
+| 11.7% |   219 | `Reaching safepoint`                  |
+| 11.7% |   219 | `Safepoint`                           |
+| 11.7% |   219 | `Safepoint cleanup`                   |
 |  4.5% |    84 | `Concurrent cleanup`                  |
-|  3.5% |    65 | `Concurrent reset`                    |
-|  3.5% |    65 | `Pause Init Mark (unload classes)`    |
-|  3.5% |    65 | `Concurrent marking roots`            |
+|  3.5% |    65 | `Concurrent class unloading`          |
 |  3.5% |    65 | `Concurrent marking (unload classes)` |
-|  3.5% |    65 | `Pause Final Mark (unload classes)`   |
+|  3.5% |    65 | `Concurrent marking roots`            |
+|  3.5% |    65 | `Concurrent reset`                    |
 |  3.5% |    65 | `Concurrent weak references`          |
 |  3.5% |    65 | `Concurrent weak roots`               |
-|  3.5% |    65 | `Concurrent class unloading`          |
+|  3.5% |    65 | `Pause Final Mark (unload classes)`   |
+|  3.5% |    65 | `Pause Init Mark (unload classes)`    |
 |  2.4% |    46 | `Pause Final Roots`                   |
-|  1.0% |    19 | `Concurrent thread roots`             |
-|  1.0% |    19 | `Concurrent strong roots`             |
 |  1.0% |    19 | `Concurrent evacuation`               |
-|  1.0% |    19 | `Pause Init Update Refs`              |
+|  1.0% |    19 | `Concurrent strong roots`             |
+|  1.0% |    19 | `Concurrent thread roots`             |
 |  1.0% |    19 | `Concurrent update references`        |
+|  1.0% |    19 | `Concurrent update thread roots`      |
 
 #### Categories
 
@@ -570,15 +570,15 @@ Categories accounting for at least 1.0% of self time.
 |    % | Count | Span                                  |
 | ---: | ----: | ------------------------------------- |
 | 4.5% |    84 | `Concurrent cleanup`                  |
-| 3.5% |    65 | `Concurrent reset`                    |
-| 3.5% |    65 | `Concurrent marking roots`            |
+| 3.5% |    65 | `Concurrent class unloading`          |
 | 3.5% |    65 | `Concurrent marking (unload classes)` |
+| 3.5% |    65 | `Concurrent marking roots`            |
+| 3.5% |    65 | `Concurrent reset`                    |
 | 3.5% |    65 | `Concurrent weak references`          |
 | 3.5% |    65 | `Concurrent weak roots`               |
-| 3.5% |    65 | `Concurrent class unloading`          |
-| 1.0% |    19 | `Concurrent thread roots`             |
-| 1.0% |    19 | `Concurrent strong roots`             |
 | 1.0% |    19 | `Concurrent evacuation`               |
+| 1.0% |    19 | `Concurrent strong roots`             |
+| 1.0% |    19 | `Concurrent thread roots`             |
 | 1.0% |    19 | `Concurrent update references`        |
 | 1.0% |    19 | `Concurrent update thread roots`      |
 
@@ -586,21 +586,21 @@ Categories accounting for at least 1.0% of self time.
 
 |    % | Count | Span                                |
 | ---: | ----: | ----------------------------------- |
-| 3.5% |    65 | `Pause Init Mark (unload classes)`  |
 | 3.5% |    65 | `Pause Final Mark (unload classes)` |
+| 3.5% |    65 | `Pause Init Mark (unload classes)`  |
 | 2.4% |    46 | `Pause Final Roots`                 |
-| 1.0% |    19 | `Pause Init Update Refs`            |
 | 1.0% |    19 | `Pause Final Update Refs`           |
+| 1.0% |    19 | `Pause Init Update Refs`            |
 
 ##### Other
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 11.7% |   219 | `Safepoint`          |
-| 11.7% |   219 | `Reaching safepoint` |
-| 11.7% |   219 | `Safepoint cleanup`  |
 | 11.7% |   219 | `At safepoint`       |
 | 11.7% |   219 | `Leaving safepoint`  |
+| 11.7% |   219 | `Reaching safepoint` |
+| 11.7% |   219 | `Safepoint`          |
+| 11.7% |   219 | `Safepoint cleanup`  |
 
 ## Gauges
 
@@ -608,6 +608,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                            | Readings |              Min |    Mean |              Max |   First |    Last | Trend                  |
 | -------------------------------- | -------: | ---------------: | ------: | ---------------: | ------: | ------: | ---------------------- |
-| `Heap used before collection`    |       84 | 122 MiB at 2.11s | 266 MiB | 343 MiB at 4.27s | 127 MiB | 277 MiB | `····▂▂▅▆█▇█▇▇▇█▆█▇█▇` |
-| `Heap used after collection`     |       84 |  93 MiB at 7.22s | 134 MiB | 245 MiB at 6.19s | 125 MiB | 107 MiB | `····▂▃▆▇▄▃▃▅▄▃▇█▇▄▃▂` |
 | `Heap capacity after collection` |       84 | 400 MiB at 1.93s | 400 MiB | 400 MiB at 1.93s | 400 MiB | 400 MiB | `····▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄` |
+| `Heap used after collection`     |       84 |  93 MiB at 7.22s | 134 MiB | 245 MiB at 6.19s | 125 MiB | 107 MiB | `····▂▃▆▇▄▃▃▅▄▃▇█▇▄▃▂` |
+| `Heap used before collection`    |       84 | 122 MiB at 2.11s | 266 MiB | 343 MiB at 4.27s | 127 MiB | 277 MiB | `····▂▂▅▆█▇█▇▇▇█▆█▇█▇` |

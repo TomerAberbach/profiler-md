@@ -314,12 +314,12 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 
 | Change | Delta |     % |   Count | Span                 |
 | -----: | ----: | ----: | ------: | -------------------- |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint`          |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Reaching safepoint` |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint cleanup`  |
 |  +1.0% |    +1 | 16.6% | 96 → 97 | `At safepoint`       |
 |  +1.0% |    +1 | 16.6% | 96 → 97 | `Leaving safepoint`  |
 |  +1.1% |    +1 | 16.1% | 93 → 94 | `Pause Young`        |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Reaching safepoint` |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint`          |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint cleanup`  |
 
 ##### Garbage collection pause
 
@@ -331,11 +331,11 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 
 | Change | Delta |     % |   Count | Span                 |
 | -----: | ----: | ----: | ------: | -------------------- |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint`          |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Reaching safepoint` |
-|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint cleanup`  |
 |  +1.0% |    +1 | 16.6% | 96 → 97 | `At safepoint`       |
 |  +1.0% |    +1 | 16.6% | 96 → 97 | `Leaving safepoint`  |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Reaching safepoint` |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint`          |
+|  +1.0% |    +1 | 16.6% | 96 → 97 | `Safepoint cleanup`  |
 
 ## Gauges
 

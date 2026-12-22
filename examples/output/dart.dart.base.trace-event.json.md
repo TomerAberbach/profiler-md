@@ -293,8 +293,8 @@ Parent spans with the largest contribution to each span's self time.
 | ----: | ----: | ----: | ----: | ----: | ------------------------------------ |
 | 59.7% | 4.0ms |     2 | 2.0ms | 4.0ms | `HandleMessage`                      |
 | 40.3% | 2.7ms |     3 | 0.9ms | 1.6ms | `FinishIncrementalCompact`           |
-|  0.0% |   0ms |     2 |   0ms |   0ms | `ForwardRememberedCards`             |
 |  0.0% |   0ms |     1 |   0ms |   0ms | `CompileFunctionOptimizedBackground` |
+|  0.0% |   0ms |     2 |   0ms |   0ms | `ForwardRememberedCards`             |
 
 ##### `PostLoad`
 
@@ -1101,8 +1101,8 @@ Parent spans with the largest contribution to each span's total time.
 | ----: | ----: | ----: | ----: | ----: | ------------------------------------ |
 | 59.7% | 4.0ms |     2 | 2.0ms | 4.0ms | `HandleMessage`                      |
 | 40.3% | 2.7ms |     3 | 0.9ms | 1.6ms | `FinishIncrementalCompact`           |
-|  0.0% |   0ms |     2 |   0ms |   0ms | `ForwardRememberedCards`             |
 |  0.0% |   0ms |     1 |   0ms |   0ms | `CompileFunctionOptimizedBackground` |
+|  0.0% |   0ms |     2 |   0ms |   0ms | `ForwardRememberedCards`             |
 
 ##### `PostLoad`
 
@@ -1719,7 +1719,7 @@ Instances of each span with the most time.
 | 27.8% | 0.6ms | 5.66s | `DartWorker` |
 | 24.9% | 0.6ms | 7.01s | `DartWorker` |
 | <0.1% | 1.0µs | 7.01s | `DartWorker` |
-|  0.0% |   0ms | 5.67s | `DartWorker` |
+|  0.0% |   0ms | 5.66s | `DartWorker` |
 
 ##### `SweepNew`
 
@@ -1768,9 +1768,9 @@ Instances of each span with the most time.
 |     % |  Time | Start | Thread       |
 | ----: | ----: | ----: | ------------ |
 | 25.0% | 1.0µs | 5.45s | `DartWorker` |
-| 25.0% | 1.0µs | 8.23s | `DartWorker` |
-| 25.0% | 1.0µs | 7.56s | `DartWorker` |
 | 25.0% | 1.0µs | 7.07s | `DartWorker` |
+| 25.0% | 1.0µs | 7.56s | `DartWorker` |
+| 25.0% | 1.0µs | 8.23s | `DartWorker` |
 
 ##### `Object::Init`
 
@@ -1792,17 +1792,17 @@ Thread spans with the most occurrences recorded.
 |  5.3% |   425 | `AllocateFinalizeClass`              |
 |  0.9% |    71 | `FinishTopLevelClassLoading`         |
 |  0.8% |    61 | `Deoptimize`                         |
-|  0.7% |    56 | `Scavenge`                           |
-|  0.7% |    56 | `IterateStoreBuffers`                |
 |  0.7% |    56 | `IterateRememberedCards`             |
+|  0.7% |    56 | `IterateStoreBuffers`                |
+|  0.7% |    56 | `Scavenge`                           |
 |  0.4% |    31 | `HandleMessage`                      |
 |  0.3% |    22 | `IncrementalMarkWithSizeBudget`      |
-|  0.3% |    21 | `MournWeakHandles`                   |
 |  0.3% |    21 | `CollectNewGeneration`               |
-|  0.3% |    21 | `Prologue`                           |
-|  0.3% |    21 | `IterateIsolateRoots`                |
 |  0.3% |    21 | `Epilogue`                           |
+|  0.3% |    21 | `IterateIsolateRoots`                |
+|  0.3% |    21 | `MournWeakHandles`                   |
 |  0.3% |    21 | `MournWeakTables`                    |
+|  0.3% |    21 | `Prologue`                           |
 |  0.2% |    14 | `CopyMutableObjectGraph`             |
 |  0.1% |    12 | `ConcurrentMark`                     |
 
@@ -1831,26 +1831,26 @@ Categories accounting for at least 1.0% of self time.
 
 |    % | Count | Span                       |
 | ---: | ----: | -------------------------- |
-| 0.7% |    56 | `Scavenge`                 |
-| 0.7% |    56 | `IterateStoreBuffers`      |
 | 0.7% |    56 | `IterateRememberedCards`   |
-| 0.3% |    21 | `MournWeakHandles`         |
-| 0.3% |    21 | `Prologue`                 |
-| 0.3% |    21 | `IterateIsolateRoots`      |
+| 0.7% |    56 | `IterateStoreBuffers`      |
+| 0.7% |    56 | `Scavenge`                 |
 | 0.3% |    21 | `Epilogue`                 |
+| 0.3% |    21 | `IterateIsolateRoots`      |
+| 0.3% |    21 | `MournWeakHandles`         |
 | 0.3% |    21 | `MournWeakTables`          |
+| 0.3% |    21 | `Prologue`                 |
 | 0.1% |    12 | `ConcurrentMark`           |
 | 0.1% |    12 | `ProcessDeferredMarking`   |
 | 0.1% |    10 | `Sweep`                    |
 | 0.1% |     9 | `SweepExecutable`          |
-| 0.1% |     8 | `UpdateGrowthLimit`        |
-| 0.1% |     8 | `ProcessIsolateGroupRoots` |
 | 0.1% |     8 | `Evacuate`                 |
-| 0.1% |     8 | `ForwardStoreBuffer`       |
-| 0.1% |     8 | `ForwardRememberedCards`   |
 | 0.1% |     8 | `ForwardNewSpace`          |
-| 0.1% |     8 | `Views`                    |
+| 0.1% |     8 | `ForwardRememberedCards`   |
+| 0.1% |     8 | `ForwardStoreBuffer`       |
+| 0.1% |     8 | `ProcessIsolateGroupRoots` |
 | 0.1% |     8 | `SuspendStates`            |
+| 0.1% |     8 | `UpdateGrowthLimit`        |
+| 0.1% |     8 | `Views`                    |
 
 ##### Other
 
@@ -1864,15 +1864,15 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |     6 | `InitializeIsolate`                |
 | <0.1% |     4 | `ValidateMessageObject`            |
 | <0.1% |     2 | `Object::Init`                     |
-| <0.1% |     2 | `ReadProgramSnapshot`              |
+| <0.1% |     2 | `PostLoad`                         |
 | <0.1% |     2 | `ReadAlloc`                        |
 | <0.1% |     2 | `ReadFill`                         |
-| <0.1% |     2 | `PostLoad`                         |
-| <0.1% |     1 | `ServiceIsolateStartup`            |
-| <0.1% |     1 | `Dart::Init`                       |
+| <0.1% |     2 | `ReadProgramSnapshot`              |
 | <0.1% |     1 | `CreateIsolateGroupAndSetupHelper` |
 | <0.1% |     1 | `DFE::ReadScript`                  |
+| <0.1% |     1 | `Dart::Init`                       |
 | <0.1% |     1 | `LoadKernel`                       |
+| <0.1% |     1 | `ServiceIsolateStartup`            |
 
 ## Most frequent instants
 
@@ -1908,6 +1908,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | Gauge                                   | Readings |                 Min |     Mean |               Max |    First |     Last | Trend                  |
 | --------------------------------------- | -------: | ------------------: | -------: | ----------------: | -------: | -------: | ---------------------- |
 | `RSS`                                   |       58 | 60.4 MiB at 864.3ms |  112 MiB |  144 MiB at 7.38s | 60.4 MiB |  132 MiB | `··▁▁▃▃▅▆▆▇▆▆▆██▆▇█▇▇` |
-| `main / Heap used before collection`    |       29 | 16.1 MiB at 864.9ms |   49 MiB | 77.5 MiB at 7.66s | 16.1 MiB | 68.7 MiB | `··▁▁▃▃▆▆▆▆▇▄▆▇▇▇▇██▇` |
-| `main / Heap used after collection`     |       29 | 15.5 MiB at 874.0ms | 31.8 MiB | 49.3 MiB at 7.67s | 15.5 MiB | 38.3 MiB | `··▁▁▃▃▃▄▄▅▅▆▅▆▆▆▇▇█▆` |
 | `main / Heap capacity after collection` |       29 | 17.2 MiB at 874.0ms | 37.2 MiB | 58.7 MiB at 7.71s | 17.2 MiB | 52.5 MiB | `··▁▁▃▃▃▄▄▄▄▆▅▆▆▆▆▇█▇` |
+| `main / Heap used after collection`     |       29 | 15.5 MiB at 874.0ms | 31.8 MiB | 49.3 MiB at 7.67s | 15.5 MiB | 38.3 MiB | `··▁▁▃▃▃▄▄▅▅▆▅▆▆▆▇▇█▆` |
+| `main / Heap used before collection`    |       29 | 16.1 MiB at 864.9ms |   49 MiB | 77.5 MiB at 7.66s | 16.1 MiB | 68.7 MiB | `··▁▁▃▃▆▆▆▆▇▄▆▇▇▇▇██▇` |

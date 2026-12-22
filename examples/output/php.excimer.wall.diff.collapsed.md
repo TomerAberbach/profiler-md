@@ -33,14 +33,14 @@ Call paths to the hottest and most changed functions.
     │   │   │       │   │   │   │           └── 138 → 127 samples (3.3% → 3.2%) enforceNonNullMatches
     │   │   │       │   │   │   ├── 203 → 195 samples (4.9%, self 4.9%) skipString
     │   │   │       │   │   │   ├── 19 → 21 samples (0.5%) skipHeredoc
-    │   │   │       │   │   │   └── … 7 → 0 samples (0.2% → 0.0%) pregMatch at Composer\Pcre\Preg
+    │   │   │       │   │   │   └── 9 → 1 sample (0.2% → <0.1%) isMatch at Composer\Pcre\Preg
+    │   │   │       │   │   │       └── 7 → 0 samples (0.2% → 0.0%) match
+    │   │   │       │   │   │           └── 7 → 0 samples (0.2% → 0.0%) pregMatch
     │   │   │       │   │   ├── 158 → 144 samples (3.8% → 3.7%) matchAllStrictGroups at Composer\Pcre\Preg
     │   │   │       │   │   │   └── 155 → 141 samples (3.7% → 3.6%, self 3.7% → 3.6%, self 4.5% globally) matchAll
     │   │   │       │   │   └── 42 → 38 samples (1.0%, self 0.8% → 1.0%) matchAll at Composer\Pcre\Preg
     │   │   │       │   ├── … 51 → 77 samples (1.2% → 2.0%) __construct at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
-    │   │   │       │   ├── 36 → 25 samples (0.9% → 0.6%) normalizePath
-    │   │   │       │   ├── 7 → 11 samples (0.2% → 0.3%) current at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
-    │   │   │       │   └── 89 → 88 samples (2.1% → 2.2%) 13 more callees, led by (1.3% → 1.4%) hasChildren at Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator
+    │   │   │       │   └── 132 → 124 samples (3.2% → 3.1%) 15 more callees, led by (1.3% → 1.4%) hasChildren at Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator
     │   │   │       ├── 22 → 20 samples (0.5%) getStaticFile
     │   │   │       │   └── 7 → 1 sample (0.2% → <0.1%) replace at Composer\Pcre\Preg
     │   │   │       └── 132 samples (3.2% → 3.3%) 14 more callees, led by (2.7% → 3.0%) getPathCode
@@ -66,57 +66,80 @@ Call paths to the hottest and most changed functions.
 
 Functions with the largest increase in samples collected within the function body, excluding callees. Categories account for at least 1.0% of self samples on the base or the current side.
 
-|  Change | Delta |             % |   Samples | Function             | Location                                                       |
-| ------: | ----: | ------------: | --------: | -------------------- | -------------------------------------------------------------- |
-|  +51.9% |   +28 |   1.3% → 2.1% |   54 → 82 | `__construct`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  +14.1% |   +21 |   3.6% → 4.3% | 149 → 170 | `match`              | `Composer\Pcre\Preg`                                           |
-|  +22.6% |   +19 |   2.0% → 2.6% |  84 → 103 | `checkOffsetCapture` | `Composer\Pcre\Preg`                                           |
-|   +1.8% |   +12 | 15.8% → 17.0% | 659 → 671 | `findClasses`        | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|   +8.4% |    +9 |   2.6% → 2.9% | 107 → 116 | `match`              | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  +35.7% |    +5 |   0.3% → 0.5% |   14 → 19 | `loadClass`          | `Composer\Autoload\ClassLoader`                                |
-| +125.0% |    +5 |   0.1% → 0.2% |     4 → 9 | `loadSchema`         | `JsonSchema\Uri\UriRetriever`                                  |
-|   +2.8% |    +4 |   3.4% → 3.7% | 143 → 147 | `matchStrictGroups`  | `Composer\Pcre\Preg`                                           |
-| +200.0% |    +4 |  <0.1% → 0.2% |     2 → 6 | `current`            | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-| +133.3% |    +4 |   0.1% → 0.2% |     3 → 7 | `getStaticFile`      | `Composer\Autoload\AutoloadGenerator`                          |
-|   +7.7% |    +3 |   0.9% → 1.1% |   39 → 42 | `start`              | `Symfony\Component\Process\Process`                            |
-|  +37.5% |    +3 |   0.2% → 0.3% |    8 → 11 | `(file scope)`       | `./vendor/composer/autoload_classmap.php`                      |
-| +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `isAbsolutePath`     | `Composer\Util\Filesystem`                                     |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getTlsDefaults`     | `Composer\Util\StreamContextFactory`                           |
-| +100.0% |    +2 |  <0.1% → 0.1% |     2 → 4 | `wait`               | `Symfony\Component\Process\Process`                            |
-|  +14.3% |    +2 |   0.3% → 0.4% |   14 → 16 | `skipToNewline`      | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  +20.0% |    +2 |   0.2% → 0.3% |   10 → 12 | `getPathCode`        | `Composer\Autoload\AutoloadGenerator`                          |
-|  +12.5% |    +2 |   0.4% → 0.5% |   16 → 18 | `findShortestPath`   | `Composer\Util\Filesystem`                                     |
-| +200.0% |    +2 |  <0.1% → 0.1% |     1 → 3 | `skipToPhp`          | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getCwd`             | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|  Change | Delta |             % |   Samples | Function              | Location                                                       |
+| ------: | ----: | ------------: | --------: | --------------------- | -------------------------------------------------------------- |
+|  +51.9% |   +28 |   1.3% → 2.1% |   54 → 82 | `__construct`         | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+|  +14.1% |   +21 |   3.6% → 4.3% | 149 → 170 | `match`               | `Composer\Pcre\Preg`                                           |
+|  +22.6% |   +19 |   2.0% → 2.6% |  84 → 103 | `checkOffsetCapture`  | `Composer\Pcre\Preg`                                           |
+|   +1.8% |   +12 | 15.8% → 17.0% | 659 → 671 | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                     |
+|   +8.4% |    +9 |   2.6% → 2.9% | 107 → 116 | `match`               | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|  +35.7% |    +5 |   0.3% → 0.5% |   14 → 19 | `loadClass`           | `Composer\Autoload\ClassLoader`                                |
+| +125.0% |    +5 |   0.1% → 0.2% |     4 → 9 | `loadSchema`          | `JsonSchema\Uri\UriRetriever`                                  |
+| +200.0% |    +4 |  <0.1% → 0.2% |     2 → 6 | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+| +133.3% |    +4 |   0.1% → 0.2% |     3 → 7 | `getStaticFile`       | `Composer\Autoload\AutoloadGenerator`                          |
+|   +2.8% |    +4 |   3.4% → 3.7% | 143 → 147 | `matchStrictGroups`   | `Composer\Pcre\Preg`                                           |
+|  +37.5% |    +3 |   0.2% → 0.3% |    8 → 11 | `(file scope)`        | `./vendor/composer/autoload_classmap.php`                      |
+| +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `isAbsolutePath`      | `Composer\Util\Filesystem`                                     |
+|   +7.7% |    +3 |   0.9% → 1.1% |   39 → 42 | `start`               | `Symfony\Component\Process\Process`                            |
+|  +12.5% |    +2 |   0.4% → 0.5% |   16 → 18 | `findShortestPath`    | `Composer\Util\Filesystem`                                     |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getCwd`              | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|  +20.0% |    +2 |   0.2% → 0.3% |   10 → 12 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                          |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getRelativePathname` | `Symfony\Component\Finder\SplFileInfo`                         |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getTlsDefaults`      | `Composer\Util\StreamContextFactory`                           |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `hasParameterOption`  | `Symfony\Component\Console\Input\ArrayInput`                   |
+|  +14.3% |    +2 |   0.3% → 0.4% |   14 → 16 | `skipToNewline`       | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
 
 ##### Ours
 
-|  Change | Delta |             % |   Samples | Function             | Location                                                       |
-| ------: | ----: | ------------: | --------: | -------------------- | -------------------------------------------------------------- |
-|  +51.9% |   +28 |   1.3% → 2.1% |   54 → 82 | `__construct`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  +14.1% |   +21 |   3.6% → 4.3% | 149 → 170 | `match`              | `Composer\Pcre\Preg`                                           |
-|  +22.6% |   +19 |   2.0% → 2.6% |  84 → 103 | `checkOffsetCapture` | `Composer\Pcre\Preg`                                           |
-|   +1.8% |   +12 | 15.8% → 17.0% | 659 → 671 | `findClasses`        | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|   +8.4% |    +9 |   2.6% → 2.9% | 107 → 116 | `match`              | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  +35.7% |    +5 |   0.3% → 0.5% |   14 → 19 | `loadClass`          | `Composer\Autoload\ClassLoader`                                |
-| +125.0% |    +5 |   0.1% → 0.2% |     4 → 9 | `loadSchema`         | `JsonSchema\Uri\UriRetriever`                                  |
-|   +2.8% |    +4 |   3.4% → 3.7% | 143 → 147 | `matchStrictGroups`  | `Composer\Pcre\Preg`                                           |
-| +200.0% |    +4 |  <0.1% → 0.2% |     2 → 6 | `current`            | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-| +133.3% |    +4 |   0.1% → 0.2% |     3 → 7 | `getStaticFile`      | `Composer\Autoload\AutoloadGenerator`                          |
-|   +7.7% |    +3 |   0.9% → 1.1% |   39 → 42 | `start`              | `Symfony\Component\Process\Process`                            |
-| +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `isAbsolutePath`     | `Composer\Util\Filesystem`                                     |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getTlsDefaults`     | `Composer\Util\StreamContextFactory`                           |
-| +100.0% |    +2 |  <0.1% → 0.1% |     2 → 4 | `wait`               | `Symfony\Component\Process\Process`                            |
-|  +14.3% |    +2 |   0.3% → 0.4% |   14 → 16 | `skipToNewline`      | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  +20.0% |    +2 |   0.2% → 0.3% |   10 → 12 | `getPathCode`        | `Composer\Autoload\AutoloadGenerator`                          |
-|  +12.5% |    +2 |   0.4% → 0.5% |   16 → 18 | `findShortestPath`   | `Composer\Util\Filesystem`                                     |
-| +200.0% |    +2 |  <0.1% → 0.1% |     1 → 3 | `skipToPhp`          | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getCwd`             | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
-|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `hasParameterOption` | `Symfony\Component\Console\Input\ArrayInput`                   |
+|  Change | Delta |             % |   Samples | Function              | Location                                                       |
+| ------: | ----: | ------------: | --------: | --------------------- | -------------------------------------------------------------- |
+|  +51.9% |   +28 |   1.3% → 2.1% |   54 → 82 | `__construct`         | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+|  +14.1% |   +21 |   3.6% → 4.3% | 149 → 170 | `match`               | `Composer\Pcre\Preg`                                           |
+|  +22.6% |   +19 |   2.0% → 2.6% |  84 → 103 | `checkOffsetCapture`  | `Composer\Pcre\Preg`                                           |
+|   +1.8% |   +12 | 15.8% → 17.0% | 659 → 671 | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                     |
+|   +8.4% |    +9 |   2.6% → 2.9% | 107 → 116 | `match`               | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|  +35.7% |    +5 |   0.3% → 0.5% |   14 → 19 | `loadClass`           | `Composer\Autoload\ClassLoader`                                |
+| +125.0% |    +5 |   0.1% → 0.2% |     4 → 9 | `loadSchema`          | `JsonSchema\Uri\UriRetriever`                                  |
+| +200.0% |    +4 |  <0.1% → 0.2% |     2 → 6 | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+| +133.3% |    +4 |   0.1% → 0.2% |     3 → 7 | `getStaticFile`       | `Composer\Autoload\AutoloadGenerator`                          |
+|   +2.8% |    +4 |   3.4% → 3.7% | 143 → 147 | `matchStrictGroups`   | `Composer\Pcre\Preg`                                           |
+| +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `isAbsolutePath`      | `Composer\Util\Filesystem`                                     |
+|   +7.7% |    +3 |   0.9% → 1.1% |   39 → 42 | `start`               | `Symfony\Component\Process\Process`                            |
+|  +12.5% |    +2 |   0.4% → 0.5% |   16 → 18 | `findShortestPath`    | `Composer\Util\Filesystem`                                     |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getCwd`              | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|  +20.0% |    +2 |   0.2% → 0.3% |   10 → 12 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                          |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getRelativePathname` | `Symfony\Component\Finder\SplFileInfo`                         |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getTlsDefaults`      | `Composer\Util\StreamContextFactory`                           |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `hasParameterOption`  | `Symfony\Component\Console\Input\ArrayInput`                   |
+|  +14.3% |    +2 |   0.3% → 0.4% |   14 → 16 | `skipToNewline`       | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+| +200.0% |    +2 |  <0.1% → 0.1% |     1 → 3 | `skipToPhp`           | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
 
 #### Improvements
 
 Functions with the largest decrease in samples collected within the function body, excluding callees. Categories account for at least 1.0% of self samples on the base or the current side.
+
+|  Change | Delta |             % |   Samples | Function                | Location                                                       |
+| ------: | ----: | ------------: | --------: | ----------------------- | -------------------------------------------------------------- |
+|  -90.4% |  -151 |   4.0% → 0.4% |  167 → 16 | `readFromProcess`       | `Symfony\Component\Console\Terminal`                           |
+|  -13.0% |   -35 |   6.5% → 5.9% | 269 → 234 | `call`                  | `Composer\Util\Silencer`                                       |
+|   -6.2% |   -27 | 10.4% → 10.3% | 435 → 408 | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|   -2.5% |   -16 | 15.5% → 15.9% | 645 → 629 | `readAndWrite`          | `Symfony\Component\Process\Pipes\UnixPipes`                    |
+|  -19.5% |   -15 |   1.8% → 1.6% |   77 → 62 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|   -4.3% |   -12 |   6.6% → 6.7% | 276 → 264 | `pregMatch`             | `Composer\Pcre\Preg`                                           |
+|   -7.8% |   -11 |   3.4% → 3.3% | 141 → 130 | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
+|   -7.0% |   -10 |   3.4% → 3.3% | 142 → 132 | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
+|   -4.3% |    -8 |          4.5% | 187 → 179 | `matchAll`              | `Composer\Pcre\Preg`                                           |
+|   -4.0% |    -8 |          4.9% | 202 → 194 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|  -85.7% |    -6 |  0.2% → <0.1% |     7 → 1 | `replace`               | `Composer\Pcre\Preg`                                           |
+|  -31.3% |    -5 |   0.4% → 0.3% |   16 → 11 | `isMatch`               | `Composer\Pcre\Preg`                                           |
+|  -25.0% |    -5 |   0.5% → 0.4% |   20 → 15 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|  -66.7% |    -4 |          0.1% |     6 → 2 | `dump`                  | `Composer\Autoload\AutoloadGenerator`                          |
+|  -36.4% |    -4 |   0.3% → 0.2% |    11 → 7 | `next`                  | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+| removed |    -3 |   0.1% → 0.0% |     3 → 0 | `checkSetOrder`         | `Composer\Pcre\Preg`                                           |
+|   -9.1% |    -3 |          0.8% |   33 → 30 | `normalizePath`         | `Composer\Util\Filesystem`                                     |
+|  -17.6% |    -3 |          0.4% |   17 → 14 | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
+| removed |    -3 |   0.1% → 0.0% |     3 → 0 | `unregister`            | `Seld\Signal\SignalHandler`                                    |
+|  -66.7% |    -2 |  0.1% → <0.1% |     3 → 1 | `(file scope)`          | `./vendor/composer/autoload_namespaces.php`                    |
 
 ##### Ours
 
@@ -130,18 +153,18 @@ Functions with the largest decrease in samples collected within the function bod
 |   -4.3% |   -12 |   6.6% → 6.7% | 276 → 264 | `pregMatch`             | `Composer\Pcre\Preg`                                           |
 |   -7.8% |   -11 |   3.4% → 3.3% | 141 → 130 | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
 |   -7.0% |   -10 |   3.4% → 3.3% | 142 → 132 | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
-|   -4.0% |    -8 |          4.9% | 202 → 194 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
 |   -4.3% |    -8 |          4.5% | 187 → 179 | `matchAll`              | `Composer\Pcre\Preg`                                           |
+|   -4.0% |    -8 |          4.9% | 202 → 194 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
 |  -85.7% |    -6 |  0.2% → <0.1% |     7 → 1 | `replace`               | `Composer\Pcre\Preg`                                           |
-|  -25.0% |    -5 |   0.5% → 0.4% |   20 → 15 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
 |  -31.3% |    -5 |   0.4% → 0.3% |   16 → 11 | `isMatch`               | `Composer\Pcre\Preg`                                           |
+|  -25.0% |    -5 |   0.5% → 0.4% |   20 → 15 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
 |  -66.7% |    -4 |          0.1% |     6 → 2 | `dump`                  | `Composer\Autoload\AutoloadGenerator`                          |
 |  -36.4% |    -4 |   0.3% → 0.2% |    11 → 7 | `next`                  | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  -17.6% |    -3 |          0.4% |   17 → 14 | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
-|   -9.1% |    -3 |          0.8% |   33 → 30 | `normalizePath`         | `Composer\Util\Filesystem`                                     |
-| removed |    -3 |   0.1% → 0.0% |     3 → 0 | `unregister`            | `Seld\Signal\SignalHandler`                                    |
 | removed |    -3 |   0.1% → 0.0% |     3 → 0 | `checkSetOrder`         | `Composer\Pcre\Preg`                                           |
-| removed |    -2 |  <0.1% → 0.0% |     2 → 0 | `find`                  | `Symfony\Component\Console\Application`                        |
+|   -9.1% |    -3 |          0.8% |   33 → 30 | `normalizePath`         | `Composer\Util\Filesystem`                                     |
+|  -17.6% |    -3 |          0.4% |   17 → 14 | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
+| removed |    -3 |   0.1% → 0.0% |     3 → 0 | `unregister`            | `Seld\Signal\SignalHandler`                                    |
+|  -66.7% |    -2 |  0.1% → <0.1% |     3 → 1 | `__construct`           | `Composer\Util\Http\CurlDownloader`                            |
 
 #### Callers
 
@@ -181,25 +204,19 @@ Callers with the largest change in contribution to each function's self samples.
 
 ##### `loadClass` (`Composer\Autoload\ClassLoader`)
 
-|  Change | Delta |             % | Samples | Caller               | Location                                              |
-| ------: | ----: | ------------: | ------: | -------------------- | ----------------------------------------------------- |
-|     new |    +2 |  0.0% → 10.5% |   0 → 2 | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                      |
-| +100.0% |    +2 | 14.3% → 21.1% |   2 → 4 | `createComposer`     | `Composer\Factory`                                    |
-| removed |    -1 |   7.1% → 0.0% |   1 → 0 | `(file scope)`       | `./composer/vendor/symfony/console/Output/Output.php` |
-|  -25.0% |    -1 | 28.6% → 15.8% |   4 → 3 | `getDefaultCommands` | `Composer\Console\Application`                        |
-| removed |    -1 |   7.1% → 0.0% |   1 → 0 | `configure`          | `Composer\Command\InstallCommand`                     |
+|  Change | Delta |             % | Samples | Caller              | Location                                              |
+| ------: | ----: | ------------: | ------: | ------------------- | ----------------------------------------------------- |
+| +100.0% |    +2 | 14.3% → 21.1% |   2 → 4 | `createComposer`    | `Composer\Factory`                                    |
+|     new |    +2 |  0.0% → 10.5% |   0 → 2 | `createInstanceFor` | `JsonSchema\Constraints\Factory`                      |
+|     new |    +1 |   0.0% → 5.3% |   0 → 1 | `(file scope)`      | `./composer/src/Composer/Command/AboutCommand.php`    |
+|     new |    +1 |   0.0% → 5.3% |   0 → 1 | `(file scope)`      | `./composer/src/Composer/Command/DependsCommand.php`  |
+| removed |    -1 |   7.1% → 0.0% |   1 → 0 | `(file scope)`      | `./composer/src/Composer/Package/CompletePackage.php` |
 
 ##### `loadSchema` (`JsonSchema\Uri\UriRetriever`)
 
 |  Change | Delta |      % | Samples | Caller     | Location                      |
 | ------: | ----: | -----: | ------: | ---------- | ----------------------------- |
 | +125.0% |    +5 | 100.0% |   4 → 9 | `retrieve` | `JsonSchema\Uri\UriRetriever` |
-
-##### `matchStrictGroups` (`Composer\Pcre\Preg`)
-
-| Change | Delta |      % |   Samples | Caller                | Location             |
-| -----: | ----: | -----: | --------: | --------------------- | -------------------- |
-|  +2.8% |    +4 | 100.0% | 143 → 147 | `isMatchStrictGroups` | `Composer\Pcre\Preg` |
 
 ##### `current` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`)
 
@@ -213,11 +230,11 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | ------ | ------------------------------------- |
 | +133.3% |    +4 | 100.0% |   3 → 7 | `dump` | `Composer\Autoload\AutoloadGenerator` |
 
-##### `start` (`Symfony\Component\Process\Process`)
+##### `matchStrictGroups` (`Composer\Pcre\Preg`)
 
-| Change | Delta |      % | Samples | Caller | Location                            |
-| -----: | ----: | -----: | ------: | ------ | ----------------------------------- |
-|  +7.7% |    +3 | 100.0% | 39 → 42 | `run`  | `Symfony\Component\Process\Process` |
+| Change | Delta |      % |   Samples | Caller                | Location             |
+| -----: | ----: | -----: | --------: | --------------------- | -------------------- |
+|  +2.8% |    +4 | 100.0% | 143 → 147 | `isMatchStrictGroups` | `Composer\Pcre\Preg` |
 
 ##### `(file scope)` (`./vendor/composer/autoload_classmap.php`)
 
@@ -232,29 +249,11 @@ Callers with the largest change in contribution to each function's self samples.
 |     new |    +2 |   0.0% → 50.0% |   0 → 2 | `findShortestPath` | `Composer\Util\Filesystem`            |
 | +100.0% |    +1 | 100.0% → 50.0% |   1 → 2 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
 
-##### `getTlsDefaults` (`Composer\Util\StreamContextFactory`)
+##### `start` (`Symfony\Component\Process\Process`)
 
-| Change | Delta |             % | Samples | Caller        | Location                       |
-| -----: | ----: | ------------: | ------: | ------------- | ------------------------------ |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `__construct` | `Composer\Util\HttpDownloader` |
-
-##### `wait` (`Symfony\Component\Process\Process`)
-
-|  Change | Delta |      % | Samples | Caller | Location                            |
-| ------: | ----: | -----: | ------: | ------ | ----------------------------------- |
-| +100.0% |    +2 | 100.0% |   2 → 4 | `run`  | `Symfony\Component\Process\Process` |
-
-##### `skipToNewline` (`Composer\ClassMapGenerator\PhpFileCleaner`)
-
-| Change | Delta |      % | Samples | Caller        | Location                                    |
-| -----: | ----: | -----: | ------: | ------------- | ------------------------------------------- |
-| +14.3% |    +2 | 100.0% | 14 → 16 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-
-##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
-
-| Change | Delta |      % | Samples | Caller | Location                              |
-| -----: | ----: | -----: | ------: | ------ | ------------------------------------- |
-| +20.0% |    +2 | 100.0% | 10 → 12 | `dump` | `Composer\Autoload\AutoloadGenerator` |
+| Change | Delta |      % | Samples | Caller | Location                            |
+| -----: | ----: | -----: | ------: | ------ | ----------------------------------- |
+|  +7.7% |    +3 | 100.0% | 39 → 42 | `run`  | `Symfony\Component\Process\Process` |
 
 ##### `findShortestPath` (`Composer\Util\Filesystem`)
 
@@ -262,24 +261,48 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ------------- | ------------------------------------- |
 | +12.5% |    +2 | 100.0% | 16 → 18 | `getPathCode` | `Composer\Autoload\AutoloadGenerator` |
 
-##### `skipToPhp` (`Composer\ClassMapGenerator\PhpFileCleaner`)
-
-|  Change | Delta |      % | Samples | Caller  | Location                                    |
-| ------: | ----: | -----: | ------: | ------- | ------------------------------------------- |
-| +200.0% |    +2 | 100.0% |   1 → 3 | `clean` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-
 ##### `getCwd` (`Composer\ClassMapGenerator\ClassMapGenerator`)
 
 | Change | Delta |             % | Samples | Caller      | Location                                       |
 | -----: | ----: | ------------: | ------: | ----------- | ---------------------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
+##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
+
+| Change | Delta |      % | Samples | Caller | Location                              |
+| -----: | ----: | -----: | ------: | ------ | ------------------------------------- |
+| +20.0% |    +2 | 100.0% | 10 → 12 | `dump` | `Composer\Autoload\AutoloadGenerator` |
+
+##### `getRelativePathname` (`Symfony\Component\Finder\SplFileInfo`)
+
+| Change | Delta |             % | Samples | Caller   | Location                                               |
+| -----: | ----: | ------------: | ------: | -------- | ------------------------------------------------------ |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `accept` | `Symfony\Component\Finder\Iterator\PathFilterIterator` |
+
+##### `getTlsDefaults` (`Composer\Util\StreamContextFactory`)
+
+| Change | Delta |             % | Samples | Caller        | Location                       |
+| -----: | ----: | ------------: | ------: | ------------- | ------------------------------ |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `__construct` | `Composer\Util\HttpDownloader` |
+
 ##### `hasParameterOption` (`Symfony\Component\Console\Input\ArrayInput`)
 
 | Change | Delta |            % | Samples | Caller        | Location                                |
 | -----: | ----: | -----------: | ------: | ------------- | --------------------------------------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `doRun`       | `Composer\Console\Application`          |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `configureIO` | `Symfony\Component\Console\Application` |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `doRun`       | `Composer\Console\Application`          |
+
+##### `skipToNewline` (`Composer\ClassMapGenerator\PhpFileCleaner`)
+
+| Change | Delta |      % | Samples | Caller        | Location                                    |
+| -----: | ----: | -----: | ------: | ------------- | ------------------------------------------- |
+| +14.3% |    +2 | 100.0% | 14 → 16 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
+
+##### `skipToPhp` (`Composer\ClassMapGenerator\PhpFileCleaner`)
+
+|  Change | Delta |      % | Samples | Caller  | Location                                    |
+| ------: | ----: | -----: | ------: | ------- | ------------------------------------------- |
+| +200.0% |    +2 | 100.0% |   1 → 3 | `clean` | `Composer\ClassMapGenerator\PhpFileCleaner` |
 
 ##### `readFromProcess` (`Symfony\Component\Console\Terminal`)
 
@@ -292,9 +315,9 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % |   Samples | Caller                      | Location                       |
 | ------: | ----: | ------------: | --------: | --------------------------- | ------------------------------ |
 |  -12.2% |   -32 | 97.8% → 98.7% | 263 → 231 | `doRun`                     | `Composer\Console\Application` |
-|  -50.0% |    -1 |   0.7% → 0.4% |     2 → 1 | `getHomeDir`                | `Composer\Factory`             |
 | removed |    -1 |   0.4% → 0.0% |     1 → 0 | `__construct`               | `Composer\Console\Application` |
 |  -33.3% |    -1 |   1.1% → 0.9% |     3 → 2 | `filePutContentsIfModified` | `Composer\Util\Filesystem`     |
+|  -50.0% |    -1 |   0.7% → 0.4% |     2 → 1 | `getHomeDir`                | `Composer\Factory`             |
 
 ##### `clean` (`Composer\ClassMapGenerator\PhpFileCleaner`)
 
@@ -334,12 +357,6 @@ Callers with the largest change in contribution to each function's self samples.
 | +150.0% |    +3 |   1.4% → 3.8% |     2 → 5 | `normalizePath` | `Composer\Util\Filesystem`                     |
 | removed |    -1 |   0.7% → 0.0% |     1 → 0 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `skipString` (`Composer\ClassMapGenerator\PhpFileCleaner`)
-
-| Change | Delta |      % |   Samples | Caller  | Location                                    |
-| -----: | ----: | -----: | --------: | ------- | ------------------------------------------- |
-|  -4.0% |    -8 | 100.0% | 202 → 194 | `clean` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-
 ##### `matchAll` (`Composer\Pcre\Preg`)
 
 | Change | Delta |             % |   Samples | Caller                 | Location                                   |
@@ -347,17 +364,17 @@ Callers with the largest change in contribution to each function's self samples.
 |  -7.8% |   -12 | 81.8% → 78.8% | 153 → 141 | `matchAllStrictGroups` | `Composer\Pcre\Preg`                       |
 | +11.8% |    +4 | 18.2% → 21.2% |   34 → 38 | `findClasses`          | `Composer\ClassMapGenerator\PhpFileParser` |
 
+##### `skipString` (`Composer\ClassMapGenerator\PhpFileCleaner`)
+
+| Change | Delta |      % |   Samples | Caller  | Location                                    |
+| -----: | ----: | -----: | --------: | ------- | ------------------------------------------- |
+|  -4.0% |    -8 | 100.0% | 202 → 194 | `clean` | `Composer\ClassMapGenerator\PhpFileCleaner` |
+
 ##### `replace` (`Composer\Pcre\Preg`)
 
 | Change | Delta |      % | Samples | Caller          | Location                              |
 | -----: | ----: | -----: | ------: | --------------- | ------------------------------------- |
 | -85.7% |    -6 | 100.0% |   7 → 1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator` |
-
-##### `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`)
-
-| Change | Delta |      % | Samples | Caller      | Location                                       |
-| -----: | ----: | -----: | ------: | ----------- | ---------------------------------------------- |
-| -25.0% |    -5 | 100.0% | 20 → 15 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
 ##### `isMatch` (`Composer\Pcre\Preg`)
 
@@ -365,6 +382,12 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ------------------ | ------------------------------------------- |
 | -28.6% |    -4 | 87.5% → 90.9% | 14 → 10 | `findShortestPath` | `Composer\Util\Filesystem`                  |
 | -50.0% |    -1 |  12.5% → 9.1% |   2 → 1 | `clean`            | `Composer\ClassMapGenerator\PhpFileCleaner` |
+
+##### `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`)
+
+| Change | Delta |      % | Samples | Caller      | Location                                       |
+| -----: | ----: | -----: | ------: | ----------- | ---------------------------------------------- |
+| -25.0% |    -5 | 100.0% | 20 → 15 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -378,12 +401,11 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ----------- | ---------------------------------------------- |
 | -36.4% |    -4 | 100.0% |  11 → 7 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `replaceCallback` (`Composer\Pcre\Preg`)
+##### `checkSetOrder` (`Composer\Pcre\Preg`)
 
-| Change | Delta |             % | Samples | Caller          | Location                                       |
-| -----: | ----: | ------------: | ------: | --------------- | ---------------------------------------------- |
-| -38.5% |    -5 | 76.5% → 57.1% |  13 → 8 | `normalizePath` | `Composer\Util\Filesystem`                     |
-| +50.0% |    +2 | 23.5% → 42.9% |   4 → 6 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  Change | Delta |             % | Samples | Caller     | Location             |
+| ------: | ----: | ------------: | ------: | ---------- | -------------------- |
+| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `matchAll` | `Composer\Pcre\Preg` |
 
 ##### `normalizePath` (`Composer\Util\Filesystem`)
 
@@ -393,23 +415,30 @@ Callers with the largest change in contribution to each function's self samples.
 |   +7.1% |    +1 | 42.4% → 50.0% | 14 → 15 | `findShortestPath`     | `Composer\Util\Filesystem`            |
 | removed |    -1 |   3.0% → 0.0% |   1 → 0 | `findShortestPathCode` | `Composer\Util\Filesystem`            |
 
+##### `replaceCallback` (`Composer\Pcre\Preg`)
+
+| Change | Delta |             % | Samples | Caller          | Location                                       |
+| -----: | ----: | ------------: | ------: | --------------- | ---------------------------------------------- |
+| -38.5% |    -5 | 76.5% → 57.1% |  13 → 8 | `normalizePath` | `Composer\Util\Filesystem`                     |
+| +50.0% |    +2 | 23.5% → 42.9% |   4 → 6 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
+
 ##### `unregister` (`Seld\Signal\SignalHandler`)
 
 |  Change | Delta |             % | Samples | Caller       | Location                        |
 | ------: | ----: | ------------: | ------: | ------------ | ------------------------------- |
 | removed |    -3 | 100.0% → 0.0% |   3 → 0 | `runProcess` | `Composer\Util\ProcessExecutor` |
 
-##### `checkSetOrder` (`Composer\Pcre\Preg`)
+##### `(file scope)` (`./vendor/composer/autoload_namespaces.php`)
 
-|  Change | Delta |             % | Samples | Caller     | Location             |
-| ------: | ----: | ------------: | ------: | ---------- | -------------------- |
-| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `matchAll` | `Composer\Pcre\Preg` |
+| Change | Delta |      % | Samples | Caller          | Location                              |
+| -----: | ----: | -----: | ------: | --------------- | ------------------------------------- |
+| -66.7% |    -2 | 100.0% |   3 → 1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator` |
 
-##### `find` (`Symfony\Component\Console\Application`)
+##### `__construct` (`Composer\Util\Http\CurlDownloader`)
 
-|  Change | Delta |             % | Samples | Caller  | Location                       |
-| ------: | ----: | ------------: | ------: | ------- | ------------------------------ |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `doRun` | `Composer\Console\Application` |
+| Change | Delta |      % | Samples | Caller        | Location                       |
+| -----: | ----: | -----: | ------: | ------------- | ------------------------------ |
+| -66.7% |    -2 | 100.0% |   3 → 1 | `__construct` | `Composer\Util\HttpDownloader` |
 
 ### Total samples
 
@@ -427,18 +456,18 @@ Functions with the largest increase in samples collected within the function and
 |  +43.6% |   +24 |   1.3% → 2.0% |     55 → 79 | `getChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
 |  +22.6% |   +19 |   2.0% → 2.6% |    84 → 103 | `checkOffsetCapture`  | `Composer\Pcre\Preg`                                               |
 |   +1.9% |   +17 | 21.9% → 23.5% |   911 → 928 | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
-|   +7.1% |    +8 |   2.7% → 3.0% |   112 → 120 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
 |  +12.1% |    +8 |   1.6% → 1.9% |     66 → 74 | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
+|   +7.1% |    +8 |   2.7% → 3.0% |   112 → 120 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
 | +150.0% |    +6 |   0.1% → 0.3% |      4 → 10 | `loadSchema`          | `JsonSchema\Uri\UriRetriever`                                      |
 |  +45.5% |    +5 |   0.3% → 0.4% |     11 → 16 | `init`                | `Symfony\Component\Console\Application`                            |
-|  +36.4% |    +4 |   0.3% → 0.4% |     11 → 15 | `getDefaultCommands`  | `Composer\Console\Application`                                     |
 |  +57.1% |    +4 |   0.2% → 0.3% |      7 → 11 | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  +60.0% |    +3 |   0.1% → 0.2% |       5 → 8 | `__construct`         | `Symfony\Component\Console\Command\Command`                        |
-|  +23.1% |    +3 |   0.3% → 0.4% |     13 → 16 | `find`                | `Symfony\Component\Console\Application`                            |
-|   +6.7% |    +3 |   1.1% → 1.2% |     45 → 48 | `start`               | `Symfony\Component\Process\Process`                                |
+|  +36.4% |    +4 |   0.3% → 0.4% |     11 → 15 | `getDefaultCommands`  | `Composer\Console\Application`                                     |
 |  +37.5% |    +3 |   0.2% → 0.3% |      8 → 11 | `(file scope)`        | `./vendor/composer/autoload_classmap.php`                          |
-|  +42.9% |    +3 |   0.2% → 0.3% |      7 → 10 | `retrieve`            | `JsonSchema\Uri\UriRetriever`                                      |
+|  +60.0% |    +3 |   0.1% → 0.2% |       5 → 8 | `__construct`         | `Symfony\Component\Console\Command\Command`                        |
+|     new |    +3 |   0.0% → 0.1% |       0 → 3 | `create`              | `Seld\Signal\SignalHandler`                                        |
+|  +23.1% |    +3 |   0.3% → 0.4% |     13 → 16 | `find`                | `Symfony\Component\Console\Application`                            |
 | +300.0% |    +3 |  <0.1% → 0.1% |       1 → 4 | `isAbsolutePath`      | `Composer\Util\Filesystem`                                         |
+|  +42.9% |    +3 |   0.2% → 0.3% |      7 → 10 | `retrieve`            | `JsonSchema\Uri\UriRetriever`                                      |
 
 ##### Ours
 
@@ -452,18 +481,18 @@ Functions with the largest increase in samples collected within the function and
 |  +43.6% |   +24 |   1.3% → 2.0% |     55 → 79 | `getChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
 |  +22.6% |   +19 |   2.0% → 2.6% |    84 → 103 | `checkOffsetCapture`  | `Composer\Pcre\Preg`                                               |
 |   +1.9% |   +17 | 21.9% → 23.5% |   911 → 928 | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
-|   +7.1% |    +8 |   2.7% → 3.0% |   112 → 120 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
 |  +12.1% |    +8 |   1.6% → 1.9% |     66 → 74 | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
+|   +7.1% |    +8 |   2.7% → 3.0% |   112 → 120 | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
 | +150.0% |    +6 |   0.1% → 0.3% |      4 → 10 | `loadSchema`          | `JsonSchema\Uri\UriRetriever`                                      |
 |  +45.5% |    +5 |   0.3% → 0.4% |     11 → 16 | `init`                | `Symfony\Component\Console\Application`                            |
-|  +36.4% |    +4 |   0.3% → 0.4% |     11 → 15 | `getDefaultCommands`  | `Composer\Console\Application`                                     |
 |  +57.1% |    +4 |   0.2% → 0.3% |      7 → 11 | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  +36.4% |    +4 |   0.3% → 0.4% |     11 → 15 | `getDefaultCommands`  | `Composer\Console\Application`                                     |
 |  +60.0% |    +3 |   0.1% → 0.2% |       5 → 8 | `__construct`         | `Symfony\Component\Console\Command\Command`                        |
-|  +23.1% |    +3 |   0.3% → 0.4% |     13 → 16 | `find`                | `Symfony\Component\Console\Application`                            |
-|   +6.7% |    +3 |   1.1% → 1.2% |     45 → 48 | `start`               | `Symfony\Component\Process\Process`                                |
-|  +42.9% |    +3 |   0.2% → 0.3% |      7 → 10 | `retrieve`            | `JsonSchema\Uri\UriRetriever`                                      |
-| +300.0% |    +3 |  <0.1% → 0.1% |       1 → 4 | `isAbsolutePath`      | `Composer\Util\Filesystem`                                         |
 |     new |    +3 |   0.0% → 0.1% |       0 → 3 | `create`              | `Seld\Signal\SignalHandler`                                        |
+|  +23.1% |    +3 |   0.3% → 0.4% |     13 → 16 | `find`                | `Symfony\Component\Console\Application`                            |
+| +300.0% |    +3 |  <0.1% → 0.1% |       1 → 4 | `isAbsolutePath`      | `Composer\Util\Filesystem`                                         |
+|  +42.9% |    +3 |   0.2% → 0.3% |      7 → 10 | `retrieve`            | `JsonSchema\Uri\UriRetriever`                                      |
+|   +6.7% |    +3 |   1.1% → 1.2% |     45 → 48 | `start`               | `Symfony\Component\Process\Process`                                |
 
 #### Improvements
 
@@ -474,25 +503,25 @@ Functions with the largest decrease in samples collected within the function and
 | Change | Delta |             % |       Samples | Function                  | Location                                       |
 | -----: | ----: | ------------: | ------------: | ------------------------- | ---------------------------------------------- |
 |  -5.3% |  -220 |        100.0% | 4,164 → 3,944 | `(file scope)`            | `./profile.php`                                |
-|  -5.2% |  -217 | 99.8% → 99.9% | 4,157 → 3,940 | `run`                     | `Symfony\Component\Console\Application`        |
 |  -5.2% |  -217 | 99.8% → 99.9% | 4,157 → 3,940 | `run`                     | `Composer\Console\Application`                 |
+|  -5.2% |  -217 | 99.8% → 99.9% | 4,157 → 3,940 | `run`                     | `Symfony\Component\Console\Application`        |
 | -94.4% |  -152 |   3.9% → 0.2% |       161 → 9 | `getHeight`               | `Symfony\Component\Console\Terminal`           |
-| -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `readFromProcess`         | `Symfony\Component\Console\Terminal`           |
 | -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `getSttyColumns`          | `Symfony\Component\Console\Terminal`           |
-| -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `initDimensionsUsingStty` | `Symfony\Component\Console\Terminal`           |
 | -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `initDimensions`          | `Symfony\Component\Console\Terminal`           |
+| -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `initDimensionsUsingStty` | `Symfony\Component\Console\Terminal`           |
+| -90.4% |  -151 |   4.0% → 0.4% |      167 → 16 | `readFromProcess`         | `Symfony\Component\Console\Terminal`           |
 |  -1.7% |   -67 | 95.8% → 99.5% | 3,990 → 3,923 | `doRun`                   | `Composer\Console\Application`                 |
 | -13.2% |   -38 |   6.9% → 6.3% |     287 → 249 | `call`                    | `Composer\Util\Silencer`                       |
 |  -1.0% |   -38 | 88.7% → 92.7% | 3,694 → 3,656 | `doRun`                   | `Symfony\Component\Console\Application`        |
-|  -1.0% |   -38 | 88.7% → 92.6% | 3,692 → 3,654 | `run`                     | `Symfony\Component\Console\Command\Command`    |
 |  -1.0% |   -38 | 88.7% → 92.6% | 3,692 → 3,654 | `doRunCommand`            | `Symfony\Component\Console\Application`        |
+|  -1.0% |   -38 | 88.7% → 92.6% | 3,692 → 3,654 | `run`                     | `Symfony\Component\Console\Command\Command`    |
 |  -0.8% |   -24 | 70.7% → 74.0% | 2,944 → 2,920 | `dump`                    | `Composer\Autoload\AutoloadGenerator`          |
 |  -0.7% |   -22 | 70.7% → 74.1% | 2,944 → 2,922 | `execute`                 | `Composer\Command\DumpAutoloadCommand`         |
 |  -0.8% |   -19 | 60.5% → 63.4% | 2,520 → 2,501 | `findClasses`             | `Composer\ClassMapGenerator\PhpFileParser`     |
-|  -0.6% |   -18 | 66.9% → 70.1% | 2,784 → 2,766 | `scanPaths`               | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  -9.1% |   -18 |   4.7% → 4.5% |     197 → 179 | `matchAll`                | `Composer\Pcre\Preg`                           |
-|  -2.1% |   -16 | 18.0% → 18.6% |     748 → 732 | `createComposer`          | `Composer\Factory`                             |
+|  -0.6% |   -18 | 66.9% → 70.1% | 2,784 → 2,766 | `scanPaths`               | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  -2.1% |   -16 | 18.0% → 18.6% |     748 → 732 | `create`                  | `Composer\Factory`                             |
+|  -2.1% |   -16 | 18.0% → 18.6% |     748 → 732 | `createComposer`          | `Composer\Factory`                             |
 
 #### Callers
 
@@ -552,17 +581,17 @@ Callers with the largest change in contribution to each function's total samples
 | -66.7% |    -8 |   1.3% → 0.4% |    12 → 4 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | +17.6% |    +3 |   1.9% → 2.2% |   17 → 20 | `normalizePath` | `Composer\Util\Filesystem`                     |
 
-##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
-
-| Change | Delta |      % |   Samples | Caller | Location                              |
-| -----: | ----: | -----: | --------: | ------ | ------------------------------------- |
-|  +7.1% |    +8 | 100.0% | 112 → 120 | `dump` | `Composer\Autoload\AutoloadGenerator` |
-
 ##### `findShortestPath` (`Composer\Util\Filesystem`)
 
 | Change | Delta |      % | Samples | Caller        | Location                              |
 | -----: | ----: | -----: | ------: | ------------- | ------------------------------------- |
 | +12.1% |    +8 | 100.0% | 66 → 74 | `getPathCode` | `Composer\Autoload\AutoloadGenerator` |
+
+##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
+
+| Change | Delta |      % |   Samples | Caller | Location                              |
+| -----: | ----: | -----: | --------: | ------ | ------------------------------------- |
+|  +7.1% |    +8 | 100.0% | 112 → 120 | `dump` | `Composer\Autoload\AutoloadGenerator` |
 
 ##### `loadSchema` (`JsonSchema\Uri\UriRetriever`)
 
@@ -576,35 +605,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------ | --------------------------------------- |
 | +45.5% |    +5 | 100.0% | 11 → 16 | `find` | `Symfony\Component\Console\Application` |
 
-##### `getDefaultCommands` (`Composer\Console\Application`)
-
-| Change | Delta |      % | Samples | Caller | Location                                |
-| -----: | ----: | -----: | ------: | ------ | --------------------------------------- |
-| +36.4% |    +4 | 100.0% | 11 → 15 | `init` | `Symfony\Component\Console\Application` |
-
 ##### `current` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`)
 
 | Change | Delta |      % | Samples | Caller      | Location                                       |
 | -----: | ----: | -----: | ------: | ----------- | ---------------------------------------------- |
 | +57.1% |    +4 | 100.0% |  7 → 11 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `__construct` (`Symfony\Component\Console\Command\Command`)
+##### `getDefaultCommands` (`Composer\Console\Application`)
 
-| Change | Delta |             % | Samples | Caller               | Location                       |
-| -----: | ----: | ------------: | ------: | -------------------- | ------------------------------ |
-| +75.0% |    +3 | 80.0% → 87.5% |   4 → 7 | `getDefaultCommands` | `Composer\Console\Application` |
-
-##### `find` (`Symfony\Component\Console\Application`)
-
-| Change | Delta |      % | Samples | Caller  | Location                       |
-| -----: | ----: | -----: | ------: | ------- | ------------------------------ |
-| +23.1% |    +3 | 100.0% | 13 → 16 | `doRun` | `Composer\Console\Application` |
-
-##### `start` (`Symfony\Component\Process\Process`)
-
-| Change | Delta |      % | Samples | Caller | Location                            |
-| -----: | ----: | -----: | ------: | ------ | ----------------------------------- |
-|  +6.7% |    +3 | 100.0% | 45 → 48 | `run`  | `Symfony\Component\Process\Process` |
+| Change | Delta |      % | Samples | Caller | Location                                |
+| -----: | ----: | -----: | ------: | ------ | --------------------------------------- |
+| +36.4% |    +4 | 100.0% | 11 → 15 | `init` | `Symfony\Component\Console\Application` |
 
 ##### `(file scope)` (`./vendor/composer/autoload_classmap.php`)
 
@@ -612,18 +623,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | --------------- | ------------------------------------- |
 | +37.5% |    +3 | 100.0% |  8 → 11 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator` |
 
-##### `retrieve` (`JsonSchema\Uri\UriRetriever`)
+##### `__construct` (`Symfony\Component\Console\Command\Command`)
 
-| Change | Delta |      % | Samples | Caller      | Location                   |
-| -----: | ----: | -----: | ------: | ----------- | -------------------------- |
-| +42.9% |    +3 | 100.0% |  7 → 10 | `addSchema` | `JsonSchema\SchemaStorage` |
-
-##### `isAbsolutePath` (`Composer\Util\Filesystem`)
-
-|  Change | Delta |              % | Samples | Caller             | Location                              |
-| ------: | ----: | -------------: | ------: | ------------------ | ------------------------------------- |
-|     new |    +2 |   0.0% → 50.0% |   0 → 2 | `findShortestPath` | `Composer\Util\Filesystem`            |
-| +100.0% |    +1 | 100.0% → 50.0% |   1 → 2 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
+| Change | Delta |             % | Samples | Caller               | Location                       |
+| -----: | ----: | ------------: | ------: | -------------------- | ------------------------------ |
+| +75.0% |    +3 | 80.0% → 87.5% |   4 → 7 | `getDefaultCommands` | `Composer\Console\Application` |
 
 ##### `create` (`Seld\Signal\SignalHandler`)
 
@@ -632,11 +636,30 @@ Callers with the largest change in contribution to each function's total samples
 |    new |    +2 | 0.0% → 66.7% |   0 → 2 | `runProcess`  | `Composer\Util\ProcessExecutor` |
 |    new |    +1 | 0.0% → 33.3% |   0 → 1 | `__construct` | `Composer\Console\Application`  |
 
-##### `run` (`Symfony\Component\Console\Application`)
+##### `find` (`Symfony\Component\Console\Application`)
 
-| Change | Delta |      % |       Samples | Caller | Location                       |
-| -----: | ----: | -----: | ------------: | ------ | ------------------------------ |
-|  -5.2% |  -217 | 100.0% | 4,157 → 3,940 | `run`  | `Composer\Console\Application` |
+| Change | Delta |      % | Samples | Caller  | Location                       |
+| -----: | ----: | -----: | ------: | ------- | ------------------------------ |
+| +23.1% |    +3 | 100.0% | 13 → 16 | `doRun` | `Composer\Console\Application` |
+
+##### `isAbsolutePath` (`Composer\Util\Filesystem`)
+
+|  Change | Delta |              % | Samples | Caller             | Location                              |
+| ------: | ----: | -------------: | ------: | ------------------ | ------------------------------------- |
+|     new |    +2 |   0.0% → 50.0% |   0 → 2 | `findShortestPath` | `Composer\Util\Filesystem`            |
+| +100.0% |    +1 | 100.0% → 50.0% |   1 → 2 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
+
+##### `retrieve` (`JsonSchema\Uri\UriRetriever`)
+
+| Change | Delta |      % | Samples | Caller      | Location                   |
+| -----: | ----: | -----: | ------: | ----------- | -------------------------- |
+| +42.9% |    +3 | 100.0% |  7 → 10 | `addSchema` | `JsonSchema\SchemaStorage` |
+
+##### `start` (`Symfony\Component\Process\Process`)
+
+| Change | Delta |      % | Samples | Caller | Location                            |
+| -----: | ----: | -----: | ------: | ------ | ----------------------------------- |
+|  +6.7% |    +3 | 100.0% | 45 → 48 | `run`  | `Symfony\Component\Process\Process` |
 
 ##### `run` (`Composer\Console\Application`)
 
@@ -644,17 +667,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | -------------- | --------------- |
 |  -5.2% |  -217 | 100.0% | 4,157 → 3,940 | `(file scope)` | `./profile.php` |
 
+##### `run` (`Symfony\Component\Console\Application`)
+
+| Change | Delta |      % |       Samples | Caller | Location                       |
+| -----: | ----: | -----: | ------------: | ------ | ------------------------------ |
+|  -5.2% |  -217 | 100.0% | 4,157 → 3,940 | `run`  | `Composer\Console\Application` |
+
 ##### `getHeight` (`Symfony\Component\Console\Terminal`)
 
 | Change | Delta |      % | Samples | Caller | Location                                |
 | -----: | ----: | -----: | ------: | ------ | --------------------------------------- |
 | -94.4% |  -152 | 100.0% | 161 → 9 | `run`  | `Symfony\Component\Console\Application` |
-
-##### `readFromProcess` (`Symfony\Component\Console\Terminal`)
-
-| Change | Delta |      % |  Samples | Caller           | Location                             |
-| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
-| -90.4% |  -151 | 100.0% | 167 → 16 | `getSttyColumns` | `Symfony\Component\Console\Terminal` |
 
 ##### `getSttyColumns` (`Symfony\Component\Console\Terminal`)
 
@@ -662,18 +685,24 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -------: | ------------------------- | ------------------------------------ |
 | -90.4% |  -151 | 100.0% | 167 → 16 | `initDimensionsUsingStty` | `Symfony\Component\Console\Terminal` |
 
-##### `initDimensionsUsingStty` (`Symfony\Component\Console\Terminal`)
-
-| Change | Delta |      % |  Samples | Caller           | Location                             |
-| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
-| -90.4% |  -151 | 100.0% | 167 → 16 | `initDimensions` | `Symfony\Component\Console\Terminal` |
-
 ##### `initDimensions` (`Symfony\Component\Console\Terminal`)
 
 | Change | Delta |             % | Samples | Caller      | Location                             |
 | -----: | ----: | ------------: | ------: | ----------- | ------------------------------------ |
 | -94.4% |  -152 | 96.4% → 56.3% | 161 → 9 | `getHeight` | `Symfony\Component\Console\Terminal` |
 | +16.7% |    +1 |  3.6% → 43.8% |   6 → 7 | `getWidth`  | `Symfony\Component\Console\Terminal` |
+
+##### `initDimensionsUsingStty` (`Symfony\Component\Console\Terminal`)
+
+| Change | Delta |      % |  Samples | Caller           | Location                             |
+| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
+| -90.4% |  -151 | 100.0% | 167 → 16 | `initDimensions` | `Symfony\Component\Console\Terminal` |
+
+##### `readFromProcess` (`Symfony\Component\Console\Terminal`)
+
+| Change | Delta |      % |  Samples | Caller           | Location                             |
+| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
+| -90.4% |  -151 | 100.0% | 167 → 16 | `getSttyColumns` | `Symfony\Component\Console\Terminal` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -696,17 +725,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ------- | ------------------------------ |
 |  -1.0% |   -38 | 100.0% | 3,694 → 3,656 | `doRun` | `Composer\Console\Application` |
 
-##### `run` (`Symfony\Component\Console\Command\Command`)
-
-| Change | Delta |      % |       Samples | Caller         | Location                                |
-| -----: | ----: | -----: | ------------: | -------------- | --------------------------------------- |
-|  -1.0% |   -38 | 100.0% | 3,692 → 3,654 | `doRunCommand` | `Symfony\Component\Console\Application` |
-
 ##### `doRunCommand` (`Symfony\Component\Console\Application`)
 
 | Change | Delta |      % |       Samples | Caller  | Location                                |
 | -----: | ----: | -----: | ------------: | ------- | --------------------------------------- |
 |  -1.0% |   -38 | 100.0% | 3,692 → 3,654 | `doRun` | `Symfony\Component\Console\Application` |
+
+##### `run` (`Symfony\Component\Console\Command\Command`)
+
+| Change | Delta |      % |       Samples | Caller         | Location                                |
+| -----: | ----: | -----: | ------------: | -------------- | --------------------------------------- |
+|  -1.0% |   -38 | 100.0% | 3,692 → 3,654 | `doRunCommand` | `Symfony\Component\Console\Application` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -726,12 +755,6 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ----------- | ---------------------------------------------- |
 |  -0.8% |   -19 | 100.0% | 2,520 → 2,501 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`)
-
-| Change | Delta |      % |       Samples | Caller | Location                              |
-| -----: | ----: | -----: | ------------: | ------ | ------------------------------------- |
-|  -0.6% |   -18 | 100.0% | 2,784 → 2,766 | `dump` | `Composer\Autoload\AutoloadGenerator` |
-
 ##### `matchAll` (`Composer\Pcre\Preg`)
 
 | Change | Delta |             % |   Samples | Caller                 | Location                                   |
@@ -739,17 +762,23 @@ Callers with the largest change in contribution to each function's total samples
 |  -9.0% |   -14 | 78.7% → 78.8% | 155 → 141 | `matchAllStrictGroups` | `Composer\Pcre\Preg`                       |
 |  -9.5% |    -4 | 21.3% → 21.2% |   42 → 38 | `findClasses`          | `Composer\ClassMapGenerator\PhpFileParser` |
 
-##### `createComposer` (`Composer\Factory`)
+##### `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`)
 
-| Change | Delta |      % |   Samples | Caller   | Location           |
-| -----: | ----: | -----: | --------: | -------- | ------------------ |
-|  -2.1% |   -16 | 100.0% | 748 → 732 | `create` | `Composer\Factory` |
+| Change | Delta |      % |       Samples | Caller | Location                              |
+| -----: | ----: | -----: | ------------: | ------ | ------------------------------------- |
+|  -0.6% |   -18 | 100.0% | 2,784 → 2,766 | `dump` | `Composer\Autoload\AutoloadGenerator` |
 
 ##### `create` (`Composer\Factory`)
 
 | Change | Delta |      % |   Samples | Caller        | Location                       |
 | -----: | ----: | -----: | --------: | ------------- | ------------------------------ |
 |  -2.1% |   -16 | 100.0% | 748 → 732 | `getComposer` | `Composer\Console\Application` |
+
+##### `createComposer` (`Composer\Factory`)
+
+| Change | Delta |      % |   Samples | Caller   | Location           |
+| -----: | ----: | -----: | --------: | -------- | ------------------ |
+|  -2.1% |   -16 | 100.0% | 748 → 732 | `create` | `Composer\Factory` |
 
 #### Callees
 
@@ -794,14 +823,6 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | --------: | ------------------- | -------------------- |
 |  +3.5% |   +27 | 84.4% → 85.8% | 769 → 796 | `matchStrictGroups` | `Composer\Pcre\Preg` |
 
-##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
-
-|  Change | Delta |             % | Samples | Callee             | Location                   |
-| ------: | ----: | ------------: | ------: | ------------------ | -------------------------- |
-|  +12.1% |    +8 | 58.9% → 61.7% | 66 → 74 | `findShortestPath` | `Composer\Util\Filesystem` |
-|   -8.6% |    -3 | 31.3% → 26.7% | 35 → 32 | `normalizePath`    | `Composer\Util\Filesystem` |
-| +100.0% |    +1 |   0.9% → 1.7% |   1 → 2 | `isAbsolutePath`   | `Composer\Util\Filesystem` |
-
 ##### `findShortestPath` (`Composer\Util\Filesystem`)
 
 | Change | Delta |             % | Samples | Callee           | Location                   |
@@ -809,6 +830,14 @@ Callees with the largest change in contribution to each function's total samples
 | +21.7% |    +5 | 34.8% → 37.8% | 23 → 28 | `isMatch`        | `Composer\Pcre\Preg`       |
 |    new |    +2 |   0.0% → 2.7% |   0 → 2 | `isAbsolutePath` | `Composer\Util\Filesystem` |
 |  -3.7% |    -1 | 40.9% → 35.1% | 27 → 26 | `normalizePath`  | `Composer\Util\Filesystem` |
+
+##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
+
+|  Change | Delta |             % | Samples | Callee             | Location                   |
+| ------: | ----: | ------------: | ------: | ------------------ | -------------------------- |
+|  +12.1% |    +8 | 58.9% → 61.7% | 66 → 74 | `findShortestPath` | `Composer\Util\Filesystem` |
+|   -8.6% |    -3 | 31.3% → 26.7% | 35 → 32 | `normalizePath`    | `Composer\Util\Filesystem` |
+| +100.0% |    +1 |   0.9% → 1.7% |   1 → 2 | `isAbsolutePath`   | `Composer\Util\Filesystem` |
 
 ##### `loadSchema` (`JsonSchema\Uri\UriRetriever`)
 
@@ -831,26 +860,26 @@ Callees with the largest change in contribution to each function's total samples
 
 ##### `__construct` (`Symfony\Component\Console\Command\Command`)
 
-| Change | Delta |             % | Samples | Callee           | Location                                    |
-| -----: | ----: | ------------: | ------: | ---------------- | ------------------------------------------- |
-| -33.3% |    -1 | 60.0% → 25.0% |   3 → 2 | `configure`      | `Composer\Command\InstallCommand`           |
-|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `getDefaultName` | `Symfony\Component\Console\Command\Command` |
-|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure`      | `Composer\Command\ConfigCommand`            |
-|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure`      | `Composer\Command\InitCommand`              |
-|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure`      | `Composer\Command\DependsCommand`           |
+| Change | Delta |             % | Samples | Callee      | Location                          |
+| -----: | ----: | ------------: | ------: | ----------- | --------------------------------- |
+|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure` | `Composer\Command\ConfigCommand`  |
+|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure` | `Composer\Command\DependsCommand` |
+|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure` | `Composer\Command\InitCommand`    |
+| -33.3% |    -1 | 60.0% → 25.0% |   3 → 2 | `configure` | `Composer\Command\InstallCommand` |
+|    new |    +1 |  0.0% → 12.5% |   0 → 1 | `configure` | `Composer\Command\RequireCommand` |
+
+##### `create` (`Seld\Signal\SignalHandler`)
+
+| Change | Delta |            % | Samples | Callee        | Location                                                          |
+| -----: | ----: | -----------: | ------: | ------------- | ----------------------------------------------------------------- |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `(anonymous)` | `./composer/vendor/seld/signal-handler/src/SignalHandler.php:366` |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `__construct` | `Seld\Signal\SignalHandler`                                       |
 
 ##### `find` (`Symfony\Component\Console\Application`)
 
 | Change | Delta |              % | Samples | Callee | Location                                |
 | -----: | ----: | -------------: | ------: | ------ | --------------------------------------- |
 | +45.5% |    +5 | 84.6% → 100.0% | 11 → 16 | `init` | `Symfony\Component\Console\Application` |
-
-##### `start` (`Symfony\Component\Process\Process`)
-
-|  Change | Delta |           % | Samples | Callee             | Location                            |
-| ------: | ----: | ----------: | ------: | ------------------ | ----------------------------------- |
-| removed |    -1 | 2.2% → 0.0% |   1 → 0 | `resetProcessData` | `Symfony\Component\Process\Process` |
-|     new |    +1 | 0.0% → 2.1% |   0 → 1 | `getDescriptors`   | `Symfony\Component\Process\Process` |
 
 ##### `retrieve` (`JsonSchema\Uri\UriRetriever`)
 
@@ -860,21 +889,27 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -2 |   28.6% → 0.0% |   2 → 0 | `translate`      | `JsonSchema\Uri\UriRetriever` |
 | removed |    -1 |   14.3% → 0.0% |   1 → 0 | `resolvePointer` | `JsonSchema\Uri\UriRetriever` |
 
-##### `create` (`Seld\Signal\SignalHandler`)
+##### `start` (`Symfony\Component\Process\Process`)
 
-| Change | Delta |            % | Samples | Callee        | Location                                                          |
-| -----: | ----: | -----------: | ------: | ------------- | ----------------------------------------------------------------- |
-|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `__construct` | `Seld\Signal\SignalHandler`                                       |
-|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `(anonymous)` | `./composer/vendor/seld/signal-handler/src/SignalHandler.php:366` |
+|  Change | Delta |           % | Samples | Callee             | Location                            |
+| ------: | ----: | ----------: | ------: | ------------------ | ----------------------------------- |
+|     new |    +1 | 0.0% → 2.1% |   0 → 1 | `getDescriptors`   | `Symfony\Component\Process\Process` |
+| removed |    -1 | 2.2% → 0.0% |   1 → 0 | `resetProcessData` | `Symfony\Component\Process\Process` |
 
 ##### `(file scope)` (`./profile.php`)
 
 |  Change | Delta |             % |       Samples | Callee        | Location                                  |
 | ------: | ----: | ------------: | ------------: | ------------- | ----------------------------------------- |
 |   -5.2% |  -217 | 99.8% → 99.9% | 4,157 → 3,940 | `run`         | `Composer\Console\Application`            |
-|  -50.0% |    -1 |         <0.1% |         2 → 1 | `loadClass`   | `Composer\Autoload\ClassLoader`           |
 |  -33.3% |    -1 |          0.1% |         3 → 2 | `__construct` | `Composer\Console\Application`            |
 | removed |    -1 |  <0.1% → 0.0% |         1 → 0 | `__construct` | `Symfony\Component\Console\Output\Output` |
+|  -50.0% |    -1 |         <0.1% |         2 → 1 | `loadClass`   | `Composer\Autoload\ClassLoader`           |
+
+##### `run` (`Composer\Console\Application`)
+
+| Change | Delta |      % |       Samples | Callee | Location                                |
+| -----: | ----: | -----: | ------------: | ------ | --------------------------------------- |
+|  -5.2% |  -217 | 100.0% | 4,157 → 3,940 | `run`  | `Symfony\Component\Console\Application` |
 
 ##### `run` (`Symfony\Component\Console\Application`)
 
@@ -882,14 +917,8 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------------: | ------------- | --------------------------------------- |
 | -94.4% |  -152 |   3.9% → 0.2% |       161 → 9 | `getHeight`   | `Symfony\Component\Console\Terminal`    |
 |  -1.7% |   -67 | 96.0% → 99.6% | 3,990 → 3,923 | `doRun`       | `Composer\Console\Application`          |
-| +16.7% |    +1 |   0.1% → 0.2% |         6 → 7 | `getWidth`    | `Symfony\Component\Console\Terminal`    |
 |    new |    +1 |  0.0% → <0.1% |         0 → 1 | `configureIO` | `Symfony\Component\Console\Application` |
-
-##### `run` (`Composer\Console\Application`)
-
-| Change | Delta |      % |       Samples | Callee | Location                                |
-| -----: | ----: | -----: | ------------: | ------ | --------------------------------------- |
-|  -5.2% |  -217 | 100.0% | 4,157 → 3,940 | `run`  | `Symfony\Component\Console\Application` |
+| +16.7% |    +1 |   0.1% → 0.2% |         6 → 7 | `getWidth`    | `Symfony\Component\Console\Terminal`    |
 
 ##### `getHeight` (`Symfony\Component\Console\Terminal`)
 
@@ -903,27 +932,27 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -------: | ----------------- | ------------------------------------ |
 | -90.4% |  -151 | 100.0% | 167 → 16 | `readFromProcess` | `Symfony\Component\Console\Terminal` |
 
-##### `initDimensionsUsingStty` (`Symfony\Component\Console\Terminal`)
-
-| Change | Delta |      % |  Samples | Callee           | Location                             |
-| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
-| -90.4% |  -151 | 100.0% | 167 → 16 | `getSttyColumns` | `Symfony\Component\Console\Terminal` |
-
 ##### `initDimensions` (`Symfony\Component\Console\Terminal`)
 
 | Change | Delta |      % |  Samples | Callee                    | Location                             |
 | -----: | ----: | -----: | -------: | ------------------------- | ------------------------------------ |
 | -90.4% |  -151 | 100.0% | 167 → 16 | `initDimensionsUsingStty` | `Symfony\Component\Console\Terminal` |
 
+##### `initDimensionsUsingStty` (`Symfony\Component\Console\Terminal`)
+
+| Change | Delta |      % |  Samples | Callee           | Location                             |
+| -----: | ----: | -----: | -------: | ---------------- | ------------------------------------ |
+| -90.4% |  -151 | 100.0% | 167 → 16 | `getSttyColumns` | `Symfony\Component\Console\Terminal` |
+
 ##### `doRun` (`Composer\Console\Application`)
 
-| Change | Delta |             % |       Samples | Callee       | Location                                |
-| -----: | ----: | ------------: | ------------: | ------------ | --------------------------------------- |
-|  -1.0% |   -38 | 92.6% → 93.2% | 3,694 → 3,656 | `doRun`      | `Symfony\Component\Console\Application` |
-| -11.8% |   -33 |   7.0% → 6.3% |     279 → 246 | `call`       | `Composer\Util\Silencer`                |
-| +23.1% |    +3 |   0.3% → 0.4% |       13 → 16 | `find`       | `Symfony\Component\Console\Application` |
-| -33.3% |    -1 |          0.1% |         3 → 2 | `loadClass`  | `Composer\Autoload\ClassLoader`         |
-|    new |    +1 |  0.0% → <0.1% |         0 → 1 | `isReadable` | `Composer\Util\Filesystem`              |
+| Change | Delta |             % |       Samples | Callee               | Location                                     |
+| -----: | ----: | ------------: | ------------: | -------------------- | -------------------------------------------- |
+|  -1.0% |   -38 | 92.6% → 93.2% | 3,694 → 3,656 | `doRun`              | `Symfony\Component\Console\Application`      |
+| -11.8% |   -33 |   7.0% → 6.3% |     279 → 246 | `call`               | `Composer\Util\Silencer`                     |
+| +23.1% |    +3 |   0.3% → 0.4% |       13 → 16 | `find`               | `Symfony\Component\Console\Application`      |
+|    new |    +1 |  0.0% → <0.1% |         0 → 1 | `getCommandName`     | `Symfony\Component\Console\Application`      |
+|    new |    +1 |  0.0% → <0.1% |         0 → 1 | `hasParameterOption` | `Symfony\Component\Console\Input\ArrayInput` |
 
 ##### `call` (`Composer\Util\Silencer`)
 
@@ -938,6 +967,12 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ----: | ------------: | -------------- | --------------------------------------- |
 |  -1.0% |   -38 | 99.9% | 3,692 → 3,654 | `doRunCommand` | `Symfony\Component\Console\Application` |
 
+##### `doRunCommand` (`Symfony\Component\Console\Application`)
+
+| Change | Delta |      % |       Samples | Callee | Location                                    |
+| -----: | ----: | -----: | ------------: | ------ | ------------------------------------------- |
+|  -1.0% |   -38 | 100.0% | 3,692 → 3,654 | `run`  | `Symfony\Component\Console\Command\Command` |
+
 ##### `run` (`Symfony\Component\Console\Command\Command`)
 
 | Change | Delta |             % |       Samples | Callee       | Location                               |
@@ -945,20 +980,14 @@ Callees with the largest change in contribution to each function's total samples
 |  -0.7% |   -22 | 79.7% → 80.0% | 2,944 → 2,922 | `execute`    | `Composer\Command\DumpAutoloadCommand` |
 |  -2.1% |   -16 | 20.3% → 20.0% |     748 → 732 | `initialize` | `Composer\Command\BaseCommand`         |
 
-##### `doRunCommand` (`Symfony\Component\Console\Application`)
-
-| Change | Delta |      % |       Samples | Callee | Location                                    |
-| -----: | ----: | -----: | ------------: | ------ | ------------------------------------------- |
-|  -1.0% |   -38 | 100.0% | 3,692 → 3,654 | `run`  | `Symfony\Component\Console\Command\Command` |
-
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
 |  Change | Delta |             % |       Samples | Callee                  | Location                                       |
 | ------: | ----: | ------------: | ------------: | ----------------------- | ---------------------------------------------- |
 |   -0.6% |   -18 | 94.6% → 94.7% | 2,784 → 2,766 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |   +7.1% |    +8 |   3.8% → 4.1% |     112 → 120 | `getPathCode`           | `Composer\Autoload\AutoloadGenerator`          |
-|   -9.1% |    -2 |          0.7% |       22 → 20 | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
 | removed |    -2 |   0.1% → 0.0% |         2 → 0 | `dispatchScript`        | `Composer\EventDispatcher\EventDispatcher`     |
+|   -9.1% |    -2 |          0.7% |       22 → 20 | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
 | removed |    -1 |  <0.1% → 0.0% |         1 → 0 | `ensureDirectoryExists` | `Composer\Util\Filesystem`                     |
 
 ##### `execute` (`Composer\Command\DumpAutoloadCommand`)
@@ -977,6 +1006,13 @@ Callees with the largest change in contribution to each function's total samples
 |   -9.5% |    -4 |  1.7% → 1.5% |       42 → 38 | `matchAll`             | `Composer\Pcre\Preg`                        |
 | removed |    -1 | <0.1% → 0.0% |         1 → 0 | `getExtraTypes`        | `Composer\ClassMapGenerator\PhpFileParser`  |
 
+##### `matchAll` (`Composer\Pcre\Preg`)
+
+|  Change | Delta |           % | Samples | Callee               | Location             |
+| ------: | ----: | ----------: | ------: | -------------------- | -------------------- |
+| removed |    -7 | 3.6% → 0.0% |   7 → 0 | `checkOffsetCapture` | `Composer\Pcre\Preg` |
+| removed |    -3 | 1.5% → 0.0% |   3 → 0 | `checkSetOrder`      | `Composer\Pcre\Preg` |
+
 ##### `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`)
 
 | Change | Delta |             % |       Samples | Callee          | Location                                                           |
@@ -987,12 +1023,11 @@ Callees with the largest change in contribution to each function's total samples
 | +57.1% |    +4 |   0.3% → 0.4% |        7 → 11 | `current`       | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 | -36.4% |    -4 |   0.4% → 0.3% |        11 → 7 | `next`          | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 
-##### `matchAll` (`Composer\Pcre\Preg`)
+##### `create` (`Composer\Factory`)
 
-|  Change | Delta |           % | Samples | Callee               | Location             |
-| ------: | ----: | ----------: | ------: | -------------------- | -------------------- |
-| removed |    -7 | 3.6% → 0.0% |   7 → 0 | `checkOffsetCapture` | `Composer\Pcre\Preg` |
-| removed |    -3 | 1.5% → 0.0% |   3 → 0 | `checkSetOrder`      | `Composer\Pcre\Preg` |
+| Change | Delta |      % |   Samples | Callee           | Location           |
+| -----: | ----: | -----: | --------: | ---------------- | ------------------ |
+|  -2.1% |   -16 | 100.0% | 748 → 732 | `createComposer` | `Composer\Factory` |
 
 ##### `createComposer` (`Composer\Factory`)
 
@@ -1002,13 +1037,7 @@ Callees with the largest change in contribution to each function's total samples
 |  -22.2% |    -4 |   2.4% → 1.9% |   18 → 14 | `validateSchema` | `Composer\Json\JsonFile`                    |
 | +100.0% |    +2 |   0.3% → 0.5% |     2 → 4 | `loadClass`      | `Composer\Autoload\ClassLoader`             |
 | removed |    -2 |   0.3% → 0.0% |     2 → 0 | `read`           | `Composer\Json\JsonFile`                    |
-|  -33.3% |    -1 |   0.4% → 0.3% |     3 → 2 | `createConfig`   | `Composer\Factory`                          |
-
-##### `create` (`Composer\Factory`)
-
-| Change | Delta |      % |   Samples | Callee           | Location           |
-| -----: | ----: | -----: | --------: | ---------------- | ------------------ |
-|  -2.1% |   -16 | 100.0% | 748 → 732 | `createComposer` | `Composer\Factory` |
+|     new |    +1 |   0.0% → 0.1% |     0 → 1 | `__construct`    | `Composer\Package\Locker`                   |
 
 ## Hottest call stacks
 
@@ -1021,25 +1050,25 @@ Common call stack: `run` (`Symfony\Component\Console\Command\Command`) ← `doRu
 |  Change | Delta |             % |   Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ------: | ----: | ------------: | --------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  +51.0% |   +26 |   1.2% → 2.0% |   51 → 77 | `__construct` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`) ← `getChildren` ← `getChildren` (`Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                       |
-|  +16.4% |   +23 |   3.4% → 4.1% | 140 → 163 | `match` (`Composer\Pcre\Preg`) ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                               |
 |  +30.7% |   +23 |   1.8% → 2.5% |   75 → 98 | `checkOffsetCapture` (`Composer\Pcre\Preg`) ← `match` ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                        |
+|  +16.4% |   +23 |   3.4% → 4.1% | 140 → 163 | `match` (`Composer\Pcre\Preg`) ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                               |
 |   +1.8% |   +12 | 15.8% → 17.0% | 659 → 671 | `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                |
 |   +8.4% |    +9 |   2.6% → 2.9% | 107 → 116 | `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                              |
-|  +45.5% |    +5 |   0.3% → 0.4% |   11 → 16 | `start` (`Symfony\Component\Process\Process`) ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessFossilVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize`                                                                                                                |
 | +125.0% |    +5 |   0.1% → 0.2% |     4 → 9 | `loadSchema` (`JsonSchema\Uri\UriRetriever`) ← `retrieve` ← `addSchema` (`JsonSchema\SchemaStorage`) ← `getSchema` ← `resolveRef` ← `resolveRefSchema` ← `checkUndefined` (`JsonSchema\Constraints\Constraint`) ← `check` (`JsonSchema\Constraints\SchemaConstraint`) ← `validate` (`JsonSchema\Validator`) ← `check` ← `validateJsonSchema` (`Composer\Json\JsonFile`) ← `validateSchema` ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` |
 | +100.0% |    +5 |   0.1% → 0.3% |    5 → 10 | `pregMatch` (`Composer\Pcre\Preg`) ← `match` ← `isMatch` ← `findShortestPath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                               |
+|  +45.5% |    +5 |   0.3% → 0.4% |   11 → 16 | `start` (`Symfony\Component\Process\Process`) ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessFossilVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize`                                                                                                                |
 | +200.0% |    +4 |  <0.1% → 0.2% |     2 → 6 | `current` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                |
-|  +11.8% |    +4 |   0.8% → 1.0% |   34 → 38 | `matchAll` (`Composer\Pcre\Preg`) ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                            |
 | +133.3% |    +4 |   0.1% → 0.2% |     3 → 7 | `getStaticFile` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|  +11.8% |    +4 |   0.8% → 1.0% |   34 → 38 | `matchAll` (`Composer\Pcre\Preg`) ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                            |
 |  +37.5% |    +3 |   0.2% → 0.3% |    8 → 11 | `(file scope)` (`./vendor/composer/autoload_classmap.php`) ← `getStaticFile` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                                                             |
 | +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `checkOffsetCapture` (`Composer\Pcre\Preg`) ← `match` ← `isMatch` ← `findShortestPath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                      |
 | +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `isMatchStrictGroups` (`Composer\Pcre\Preg`) ← `normalizePath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                              |
 | +300.0% |    +3 |  <0.1% → 0.1% |     1 → 4 | `matchStrictGroups` (`Composer\Pcre\Preg`) ← `isMatchStrictGroups` ← `normalizePath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                        |
-| +100.0% |    +2 |  <0.1% → 0.1% |     2 → 4 | `loadClass` (`Composer\Autoload\ClassLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize`                                                                                                                                                                                                                                                                                                                                              |
-|   +0.7% |    +2 |   6.7% → 7.1% | 277 → 279 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessGitVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize`                                       |
-|   +1.4% |    +2 |   3.3% → 3.5% | 138 → 140 | `matchStrictGroups` (`Composer\Pcre\Preg`) ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                         |
-|  +14.3% |    +2 |   0.3% → 0.4% |   14 → 16 | `skipToNewline` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `skipHeredoc` ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                      |
-|  +50.0% |    +2 |   0.1% → 0.2% |     4 → 6 | `replaceCallback` (`Composer\Pcre\Preg`) ← `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `scanPaths` ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                |
+|  +66.7% |    +2 |          0.1% |     3 → 5 | `__construct` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`) ← `searchInDirectory` (`Symfony\Component\Finder\Finder`) ← `getIterator` ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                  |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `enforceNonNullMatches` (`Composer\Pcre\Preg`) ← `matchStrictGroups` ← `isMatchStrictGroups` ← `normalizePath` (`Composer\Util\Filesystem`) ← `findShortestPath` ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                         |
+|  +12.5% |    +2 |   0.4% → 0.5% |   16 → 18 | `findShortestPath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                                                                          |
+|     new |    +2 |   0.0% → 0.1% |     0 → 2 | `getCwd` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `scanPaths` ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                                                                  |
+|  +20.0% |    +2 |   0.2% → 0.3% |   10 → 12 | `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`)                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ### Improvements
 
@@ -1055,17 +1084,17 @@ Common call stack: `run` (`Symfony\Component\Console\Application`) ← `run` (`C
 |  -19.5% |   -15 |   1.8% → 1.6% |   77 → 62 | `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                                              |
 |   -9.4% |   -13 |   3.3% → 3.2% | 139 → 126 | `isMatchStrictGroups` (`Composer\Pcre\Preg`) ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                |
 |   -7.8% |   -12 |   3.7% → 3.6% | 153 → 141 | `matchAll` (`Composer\Pcre\Preg`) ← `matchAllStrictGroups` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                    |
-|  -10.2% |   -11 |   2.6% → 2.5% |  108 → 97 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessFossilVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                     |
 |   -8.0% |   -11 |   3.3% → 3.2% | 138 → 127 | `enforceNonNullMatches` (`Composer\Pcre\Preg`) ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                |
+|  -10.2% |   -11 |   2.6% → 2.5% |  108 → 97 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessFossilVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                     |
 |   -4.0% |    -8 |          4.9% | 202 → 194 | `skipString` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                          |
 | removed |    -7 |   0.2% → 0.0% |     7 → 0 | `pregMatch` (`Composer\Pcre\Preg`) ← `match` ← `isMatch` ← `clean` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                              |
 |  -85.7% |    -6 |  0.2% → <0.1% |     7 → 1 | `replace` (`Composer\Pcre\Preg`) ← `getStaticFile` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                                                        |
+| removed |    -5 |   0.1% → 0.0% |     5 → 0 | `checkOffsetCapture` (`Composer\Pcre\Preg`) ← `matchAll` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                      |
 |  -25.0% |    -5 |   0.5% → 0.4% |   20 → 15 | `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `scanPaths` ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                            |
 |  -71.4% |    -5 |   0.2% → 0.1% |     7 → 2 | `pregMatch` (`Composer\Pcre\Preg`) ← `match` ← `matchStrictGroups` ← `isMatchStrictGroups` ← `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `scanPaths` ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                               |
-| removed |    -5 |   0.1% → 0.0% |     5 → 0 | `checkOffsetCapture` (`Composer\Pcre\Preg`) ← `matchAll` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                      |
-|   -2.8% |    -4 |   3.4% → 3.5% | 142 → 138 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `versionFromGitTags` (`Composer\Package\Version\VersionGuesser`) ← `guessGitVersion` ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`) |
-|   -1.6% |    -4 |   6.1% → 6.3% | 252 → 248 | `pregMatch` (`Composer\Pcre\Preg`) ← `match` ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                  |
+|  -66.7% |    -4 |          0.1% |     6 → 2 | `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  -28.6% |    -4 |          0.3% |   14 → 10 | `isMatch` (`Composer\Pcre\Preg`) ← `findShortestPath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                        |
 |  -36.4% |    -4 |   0.3% → 0.2% |    11 → 7 | `next` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                    |
-|  -66.7% |    -4 |          0.1% |     6 → 2 | `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|  -42.9% |    -3 |   0.2% → 0.1% |     7 → 4 | `replaceCallback` (`Composer\Pcre\Preg`) ← `normalizePath` (`Composer\Util\Filesystem`) ← `getPathCode` (`Composer\Autoload\AutoloadGenerator`) ← `dump` ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                   |
+|   -1.6% |    -4 |   6.1% → 6.3% | 252 → 248 | `pregMatch` (`Composer\Pcre\Preg`) ← `match` ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                  |
+|   -2.8% |    -4 |   3.4% → 3.5% | 142 → 138 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `versionFromGitTags` (`Composer\Package\Version\VersionGuesser`) ← `guessGitVersion` ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`) |
+| removed |    -3 |   0.1% → 0.0% |     3 → 0 | `checkSetOrder` (`Composer\Pcre\Preg`) ← `matchAll` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                           |

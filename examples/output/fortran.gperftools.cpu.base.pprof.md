@@ -80,12 +80,12 @@ Functions with the most time spent within the function body, excluding callees.
 |  0.6% |  26.0ms |      26 | `0x10c300`                                    | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.6% |  25.0ms |      25 | `__json_value_module_MOD_parse_value`         | `./json_value_module.F90:10117`                   |
 |  0.6% |  23.0ms |      23 | `0x9123c`                                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
-|  0.5% |  21.0ms |      21 | `__json_value_module_MOD_parse_object`        | `./json_value_module.F90:10882`                   |
 |  0.5% |  21.0ms |      21 | `__json_string_utilities_MOD_unescape_string` | `./json_string_utilities.F90:483`                 |
+|  0.5% |  21.0ms |      21 | `__json_value_module_MOD_parse_object`        | `./json_value_module.F90:10882`                   |
 |  0.5% |  20.0ms |      20 | `0x9e658`                                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |  0.5% |  19.0ms |      19 | `0x9d100`                                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |  0.5% |  19.0ms |      19 | `0x9d240`                                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
-|  0.4% |  17.0ms |      17 | `__open`                                      | `<unknown>`                                       |
+|  0.4% |  17.0ms |      17 | `__json_value_module_MOD_destroy_json_data`   | `./json_value_module.F90:1387`                    |
 
 #### Categories
 
@@ -93,28 +93,28 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Ours
 
-|     % |    Time | Samples | Function                                           | Location                          |
-| ----: | ------: | ------: | -------------------------------------------------- | --------------------------------- |
-| 51.7% |   2.09s |   2,091 | `__json_value_module_MOD_pop_char.part.0`          | `./json_value_module.F90:11318`   |
-|  3.8% | 155.0ms |     155 | `__json_value_module_MOD_parse_string`             | `./json_value_module.F90:11052`   |
-|  0.6% |  25.0ms |      25 | `__json_value_module_MOD_parse_value`              | `./json_value_module.F90:10117`   |
-|  0.5% |  21.0ms |      21 | `__json_value_module_MOD_parse_object`             | `./json_value_module.F90:10882`   |
-|  0.5% |  21.0ms |      21 | `__json_string_utilities_MOD_unescape_string`      | `./json_string_utilities.F90:483` |
-|  0.4% |  17.0ms |      17 | `__json_value_module_MOD_destroy_json_data`        | `./json_value_module.F90:1387`    |
-|  0.4% |  15.0ms |      15 | `__json_value_module_MOD_json_value_destroy`       | `./json_value_module.F90:2237`    |
-|  0.2% |  10.0ms |      10 | `__json_value_module_MOD_parse_number`             | `./json_value_module.F90:11192`   |
-|  0.2% |   8.0ms |       8 | `__json_value_module_MOD_json_value_add_member`    | `./json_value_module.F90:3394`    |
-|  0.2% |   7.0ms |       7 | `__json_value_module_MOD_parse_for_chars`          | `./json_value_module.F90:11145`   |
-|  0.1% |   4.0ms |       4 | `__json_value_module_MOD_pop_char`                 | `./json_value_module.F90:11318`   |
-|  0.1% |   3.0ms |       3 | `__json_value_module_MOD_json_value_create`        | `./json_value_module.F90:2204`    |
-|  0.1% |   3.0ms |       3 | `__json_value_module_MOD_json_info`                | `./json_value_module.F90:1409`    |
-| <0.1% |   2.0ms |       2 | `__json_string_utilities_MOD_string_to_integer`    | `./json_string_utilities.F90:116` |
-| <0.1% |   2.0ms |       2 | `__json_value_module_MOD_to_string`                | `./json_value_module.F90:10755`   |
-| <0.1% |   2.0ms |       2 | `__json_value_module_MOD_to_logical`               | `./json_value_module.F90:10659`   |
-| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_parse_array`              | `./json_value_module.F90:10987`   |
-| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_string_by_path`  | `./json_value_module.F90:9182`    |
-| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787`    |
-| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_by_path`         | `./json_value_module.F90:6495`    |
+|     % |    Time | Samples | Function                                           | Location                             |
+| ----: | ------: | ------: | -------------------------------------------------- | ------------------------------------ |
+| 51.7% |   2.09s |   2,091 | `__json_value_module_MOD_pop_char.part.0`          | `./json_value_module.F90:11318`      |
+|  3.8% | 155.0ms |     155 | `__json_value_module_MOD_parse_string`             | `./json_value_module.F90:11052`      |
+|  0.6% |  25.0ms |      25 | `__json_value_module_MOD_parse_value`              | `./json_value_module.F90:10117`      |
+|  0.5% |  21.0ms |      21 | `__json_string_utilities_MOD_unescape_string`      | `./json_string_utilities.F90:483`    |
+|  0.5% |  21.0ms |      21 | `__json_value_module_MOD_parse_object`             | `./json_value_module.F90:10882`      |
+|  0.4% |  17.0ms |      17 | `__json_value_module_MOD_destroy_json_data`        | `./json_value_module.F90:1387`       |
+|  0.4% |  15.0ms |      15 | `__json_value_module_MOD_json_value_destroy`       | `./json_value_module.F90:2237`       |
+|  0.2% |  10.0ms |      10 | `__json_value_module_MOD_parse_number`             | `./json_value_module.F90:11192`      |
+|  0.2% |   8.0ms |       8 | `__json_value_module_MOD_json_value_add_member`    | `./json_value_module.F90:3394`       |
+|  0.2% |   7.0ms |       7 | `__json_value_module_MOD_parse_for_chars`          | `./json_value_module.F90:11145`      |
+|  0.1% |   4.0ms |       4 | `__json_value_module_MOD_pop_char`                 | `./json_value_module.F90:11318`      |
+|  0.1% |   3.0ms |       3 | `__json_value_module_MOD_json_info`                | `./json_value_module.F90:1409`       |
+|  0.1% |   3.0ms |       3 | `__json_value_module_MOD_json_value_create`        | `./json_value_module.F90:2204`       |
+| <0.1% |   2.0ms |       2 | `__json_string_utilities_MOD_string_to_integer`    | `./json_string_utilities.F90:116`    |
+| <0.1% |   2.0ms |       2 | `__json_value_module_MOD_to_logical`               | `./json_value_module.F90:10659`      |
+| <0.1% |   2.0ms |       2 | `__json_value_module_MOD_to_string`                | `./json_value_module.F90:10755`      |
+| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_by_path`         | `./json_value_module.F90:6495`       |
+| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787`       |
+| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_string_by_path`  | `./json_get_scalar_by_path.inc:9182` |
+| <0.1% |   1.0ms |       1 | `__json_value_module_MOD_json_get_string_by_path`  | `./json_value_module.F90:9182`       |
 
 ##### Native
 
@@ -161,8 +161,8 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | ------------------------------- |
 | 36.1% | 56.0ms |      56 | `./json_value_module.F90:11084` |
 | 19.4% | 30.0ms |      30 | `./json_value_module.F90:11086` |
-| 13.5% | 21.0ms |      21 | `./json_value_module.F90:11098` |
 | 13.5% | 21.0ms |      21 | `./json_value_module.F90:11091` |
+| 13.5% | 21.0ms |      21 | `./json_value_module.F90:11098` |
 |  5.2% |  8.0ms |       8 | `./json_value_module.F90:11122` |
 
 ##### `__json_value_module_MOD_parse_value` (`./json_value_module.F90:10117`)
@@ -172,18 +172,8 @@ Lines with the largest contribution to each function's self time.
 | 44.0% | 11.0ms |      11 | `./json_value_module.F90:10221` |
 | 12.0% |  3.0ms |       3 | `./json_value_module.F90:10202` |
 |  8.0% |  2.0ms |       2 | `./json_value_module.F90:10147` |
-|  4.0% |  1.0ms |       1 | `./json_value_module.F90:10177` |
 |  4.0% |  1.0ms |       1 | `./json_value_module.F90:10117` |
-
-##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
-
-|     % |  Time | Samples | Location                        |
-| ----: | ----: | ------: | ------------------------------- |
-| 19.0% | 4.0ms |       4 | `./json_value_module.F90:10969` |
-|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10910` |
-|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10974` |
-|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10980` |
-|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10948` |
+|  4.0% |  1.0ms |       1 | `./json_value_module.F90:10135` |
 
 ##### `__json_string_utilities_MOD_unescape_string` (`./json_string_utilities.F90:483`)
 
@@ -192,18 +182,28 @@ Lines with the largest contribution to each function's self time.
 | 33.3% | 7.0ms |       7 | `./json_string_utilities.F90:605` |
 | 19.0% | 4.0ms |       4 | `./json_string_utilities.F90:514` |
 | 14.3% | 3.0ms |       3 | `./json_string_utilities.F90:615` |
-|  9.5% | 2.0ms |       2 | `./json_string_utilities.F90:506` |
 |  9.5% | 2.0ms |       2 | `./json_string_utilities.F90:483` |
+|  9.5% | 2.0ms |       2 | `./json_string_utilities.F90:506` |
+
+##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
+
+|     % |  Time | Samples | Location                        |
+| ----: | ----: | ------: | ------------------------------- |
+| 19.0% | 4.0ms |       4 | `./json_value_module.F90:10969` |
+|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10910` |
+|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10946` |
+|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10948` |
+|  9.5% | 2.0ms |       2 | `./json_value_module.F90:10962` |
 
 ##### `__json_value_module_MOD_destroy_json_data` (`./json_value_module.F90:1387`)
 
 |     % |  Time | Samples | Location                       |
 | ----: | ----: | ------: | ------------------------------ |
 | 47.1% | 8.0ms |       8 | `./json_value_module.F90:1396` |
-| 11.8% | 2.0ms |       2 | `./json_value_module.F90:1400` |
 | 11.8% | 2.0ms |       2 | `./json_value_module.F90:1395` |
 | 11.8% | 2.0ms |       2 | `./json_value_module.F90:1397` |
 | 11.8% | 2.0ms |       2 | `./json_value_module.F90:1398` |
+| 11.8% | 2.0ms |       2 | `./json_value_module.F90:1400` |
 
 ##### `__json_value_module_MOD_json_value_destroy` (`./json_value_module.F90:2237`)
 
@@ -212,8 +212,8 @@ Lines with the largest contribution to each function's self time.
 | 33.3% | 5.0ms |       5 | `./json_value_module.F90:2296` |
 | 20.0% | 3.0ms |       3 | `./json_value_module.F90:2301` |
 | 13.3% | 2.0ms |       2 | `./json_value_module.F90:2290` |
-|  6.7% | 1.0ms |       1 | `./json_value_module.F90:2270` |
-|  6.7% | 1.0ms |       1 | `./json_value_module.F90:2277` |
+|  6.7% | 1.0ms |       1 | `./json_value_module.F90:2251` |
+|  6.7% | 1.0ms |       1 | `./json_value_module.F90:2259` |
 
 ##### `__json_value_module_MOD_parse_number` (`./json_value_module.F90:11192`)
 
@@ -231,23 +231,31 @@ Lines with the largest contribution to each function's self time.
 | ----: | ----: | ------: | ------------------------------ |
 | 25.0% | 2.0ms |       2 | `./json_value_module.F90:3423` |
 | 25.0% | 2.0ms |       2 | `./json_value_module.F90:3443` |
-| 12.5% | 1.0ms |       1 | `./json_value_module.F90:3429` |
-| 12.5% | 1.0ms |       1 | `./json_value_module.F90:3408` |
 | 12.5% | 1.0ms |       1 | `./json_value_module.F90:3406` |
+| 12.5% | 1.0ms |       1 | `./json_value_module.F90:3408` |
+| 12.5% | 1.0ms |       1 | `./json_value_module.F90:3420` |
 
 ##### `__json_value_module_MOD_parse_for_chars` (`./json_value_module.F90:11145`)
 
 |     % |  Time | Samples | Location                        |
 | ----: | ----: | ------: | ------------------------------- |
 | 71.4% | 5.0ms |       5 | `./json_value_module.F90:11164` |
-| 14.3% | 1.0ms |       1 | `./json_value_module.F90:11165` |
 | 14.3% | 1.0ms |       1 | `./json_value_module.F90:11163` |
+| 14.3% | 1.0ms |       1 | `./json_value_module.F90:11165` |
 
 ##### `__json_value_module_MOD_pop_char` (`./json_value_module.F90:11318`)
 
 |      % |  Time | Samples | Location                        |
 | -----: | ----: | ------: | ------------------------------- |
 | 100.0% | 4.0ms |       4 | `./json_value_module.F90:11341` |
+
+##### `__json_value_module_MOD_json_info` (`./json_value_module.F90:1409`)
+
+|     % |  Time | Samples | Location                       |
+| ----: | ----: | ------: | ------------------------------ |
+| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1419` |
+| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1421` |
+| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1423` |
 
 ##### `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`)
 
@@ -256,19 +264,18 @@ Lines with the largest contribution to each function's self time.
 | 66.7% | 2.0ms |       2 | `./json_value_module.F90:2211` |
 | 33.3% | 1.0ms |       1 | `./json_value_module.F90:2213` |
 
-##### `__json_value_module_MOD_json_info` (`./json_value_module.F90:1409`)
-
-|     % |  Time | Samples | Location                       |
-| ----: | ----: | ------: | ------------------------------ |
-| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1423` |
-| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1421` |
-| 33.3% | 1.0ms |       1 | `./json_value_module.F90:1419` |
-
 ##### `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`)
 
 |      % |  Time | Samples | Location                          |
 | -----: | ----: | ------: | --------------------------------- |
 | 100.0% | 2.0ms |       2 | `./json_string_utilities.F90:134` |
+
+##### `__json_value_module_MOD_to_logical` (`./json_value_module.F90:10659`)
+
+|     % |  Time | Samples | Location                        |
+| ----: | ----: | ------: | ------------------------------- |
+| 50.0% | 1.0ms |       1 | `./json_value_module.F90:10659` |
+| 50.0% | 1.0ms |       1 | `./json_value_module.F90:10672` |
 
 ##### `__json_value_module_MOD_to_string` (`./json_value_module.F90:10755`)
 
@@ -276,24 +283,11 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | ------------------------------- |
 | 100.0% | 2.0ms |       2 | `./json_value_module.F90:10800` |
 
-##### `__json_value_module_MOD_to_logical` (`./json_value_module.F90:10659`)
-
-|     % |  Time | Samples | Location                        |
-| ----: | ----: | ------: | ------------------------------- |
-| 50.0% | 1.0ms |       1 | `./json_value_module.F90:10672` |
-| 50.0% | 1.0ms |       1 | `./json_value_module.F90:10659` |
-
-##### `__json_value_module_MOD_parse_array` (`./json_value_module.F90:10987`)
-
-|      % |  Time | Samples | Location                        |
-| -----: | ----: | ------: | ------------------------------- |
-| 100.0% | 1.0ms |       1 | `./json_value_module.F90:11039` |
-
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_value_module.F90:9182`)
+##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
 
 |      % |  Time | Samples | Location                       |
 | -----: | ----: | ------: | ------------------------------ |
-| 100.0% | 1.0ms |       1 | `./json_value_module.F90:9198` |
+| 100.0% | 1.0ms |       1 | `./json_value_module.F90:6495` |
 
 ##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6787`)
 
@@ -301,11 +295,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | ------------------------------ |
 | 100.0% | 1.0ms |       1 | `./json_value_module.F90:6975` |
 
-##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
+
+|      % |  Time | Samples | Location                           |
+| -----: | ----: | ------: | ---------------------------------- |
+| 100.0% | 1.0ms |       1 | `./json_get_scalar_by_path.inc:31` |
+
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_value_module.F90:9182`)
 
 |      % |  Time | Samples | Location                       |
 | -----: | ----: | ------: | ------------------------------ |
-| 100.0% | 1.0ms |       1 | `./json_value_module.F90:6495` |
+| 100.0% | 1.0ms |       1 | `./json_value_module.F90:9198` |
 
 #### Callers
 
@@ -359,13 +359,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 ##### `cfree` (`<unknown>`)
 
-|     % |   Time | Samples | Caller                                       | Location                        |
-| ----: | -----: | ------: | -------------------------------------------- | ------------------------------- |
-| 45.5% | 56.0ms |      56 | `__json_value_module_MOD_parse_object`       | `./json_value_module.F90:10882` |
-| 14.6% | 18.0ms |      18 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237`  |
-|  8.9% | 11.0ms |      11 | `__json_value_module_MOD_parse_string`       | `./json_value_module.F90:11052` |
-|  6.5% |  8.0ms |       8 | `__json_value_module_MOD_parse_value`        | `./json_value_module.F90:10117` |
-|  4.9% |  6.0ms |       6 | `__json_value_module_MOD_destroy_json_data`  | `./json_value_module.F90:1387`  |
+|     % |   Time | Samples | Caller                                       | Location                                          |
+| ----: | -----: | ------: | -------------------------------------------- | ------------------------------------------------- |
+| 45.5% | 56.0ms |      56 | `__json_value_module_MOD_parse_object`       | `./json_value_module.F90:10882`                   |
+| 14.6% | 18.0ms |      18 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237`                    |
+|  8.9% | 11.0ms |      11 | `__json_value_module_MOD_parse_string`       | `./json_value_module.F90:11052`                   |
+|  6.5% |  8.0ms |       8 | `__json_value_module_MOD_parse_value`        | `./json_value_module.F90:10117`                   |
+|  4.9% |  6.0ms |       6 | `0xfa363`                                    | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `_init` (`<unknown>`)
 
@@ -425,17 +425,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | --------------- | ----------- |
 | 100.0% | 23.0ms |      23 | `__libc_malloc` | `<unknown>` |
 
-##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
-
-|      % |   Time | Samples | Caller                                 | Location                        |
-| -----: | -----: | ------: | -------------------------------------- | ------------------------------- |
-| 100.0% | 21.0ms |      21 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
-
 ##### `__json_string_utilities_MOD_unescape_string` (`./json_string_utilities.F90:483`)
 
 |      % |   Time | Samples | Caller                                 | Location                        |
 | -----: | -----: | ------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 21.0ms |      21 | `__json_value_module_MOD_parse_string` | `./json_value_module.F90:11052` |
+
+##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
+
+|      % |   Time | Samples | Caller                                 | Location                        |
+| -----: | -----: | ------: | -------------------------------------- | ------------------------------- |
+| 100.0% | 21.0ms |      21 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
 
 ##### `0x9e658` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -457,12 +457,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 19.0ms |      19 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
 
-##### `__open` (`<unknown>`)
-
-|      % |   Time | Samples | Caller     | Location                                          |
-| -----: | -----: | ------: | ---------- | ------------------------------------------------- |
-| 100.0% | 17.0ms |      17 | `0x10c997` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
 ##### `__json_value_module_MOD_destroy_json_data` (`./json_value_module.F90:1387`)
 
 |     % |   Time | Samples | Caller                                       | Location                        |
@@ -471,6 +465,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 17.6% |  3.0ms |       3 | `__json_value_module_MOD_to_logical`         | `./json_value_module.F90:10659` |
 | 11.8% |  2.0ms |       2 | `__json_value_module_MOD_to_string`          | `./json_value_module.F90:10755` |
 |  5.9% |  1.0ms |       1 | `__json_value_module_MOD_to_null`            | `./json_value_module.F90:10814` |
+
+##### `__open` (`<unknown>`)
+
+|      % |   Time | Samples | Caller     | Location                                          |
+| -----: | -----: | ------: | ---------- | ------------------------------------------------- |
+| 100.0% | 17.0ms |      17 | `0x10c997` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `__json_value_module_MOD_json_value_destroy` (`./json_value_module.F90:2237`)
 
@@ -538,17 +538,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 75.0% | 3.0ms |       3 | `__json_value_module_MOD_parse_value`  | `./json_value_module.F90:10117` |
 | 25.0% | 1.0ms |       1 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
 
-##### `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`)
-
-|      % |  Time | Samples | Caller                                 | Location                        |
-| -----: | ----: | ------: | -------------------------------------- | ------------------------------- |
-| 100.0% | 3.0ms |       3 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
-
 ##### `__json_value_module_MOD_json_info` (`./json_value_module.F90:1409`)
 
 |      % |  Time | Samples | Caller                                          | Location                       |
 | -----: | ----: | ------: | ----------------------------------------------- | ------------------------------ |
 | 100.0% | 3.0ms |       3 | `__json_value_module_MOD_json_value_add_member` | `./json_value_module.F90:3394` |
+
+##### `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`)
+
+|      % |  Time | Samples | Caller                                 | Location                        |
+| -----: | ----: | ------: | -------------------------------------- | ------------------------------- |
+| 100.0% | 3.0ms |       3 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
 
 ##### `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`)
 
@@ -556,25 +556,19 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | --------------------------------------- | ------------------------------ |
 | 100.0% | 2.0ms |       2 | `__json_value_module_MOD_string_to_int` | `./json_value_module.F90:8074` |
 
-##### `__json_value_module_MOD_to_string` (`./json_value_module.F90:10755`)
-
-|      % |  Time | Samples | Caller                                | Location                        |
-| -----: | ----: | ------: | ------------------------------------- | ------------------------------- |
-| 100.0% | 2.0ms |       2 | `__json_value_module_MOD_parse_value` | `./json_value_module.F90:10117` |
-
 ##### `__json_value_module_MOD_to_logical` (`./json_value_module.F90:10659`)
 
 |      % |  Time | Samples | Caller                                 | Location                        |
 | -----: | ----: | ------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 2.0ms |       2 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
 
-##### `__json_value_module_MOD_parse_array` (`./json_value_module.F90:10987`)
+##### `__json_value_module_MOD_to_string` (`./json_value_module.F90:10755`)
 
-|      % |  Time | Samples | Caller                                 | Location                        |
-| -----: | ----: | ------: | -------------------------------------- | ------------------------------- |
-| 100.0% | 1.0ms |       1 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882` |
+|      % |  Time | Samples | Caller                                | Location                        |
+| -----: | ----: | ------: | ------------------------------------- | ------------------------------- |
+| 100.0% | 2.0ms |       2 | `__json_value_module_MOD_parse_value` | `./json_value_module.F90:10117` |
 
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_value_module.F90:9182`)
+##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
 
 |      % |  Time | Samples | Caller                                        | Location                      |
 | -----: | ----: | ------: | --------------------------------------------- | ----------------------------- |
@@ -586,7 +580,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------------------------------------ | ------------------------------ |
 | 100.0% | 1.0ms |       1 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495` |
 
-##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6495`)
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
+
+|      % |  Time | Samples | Caller                                        | Location                      |
+| -----: | ----: | ------: | --------------------------------------------- | ----------------------------- |
+| 100.0% | 1.0ms |       1 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837` |
+
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_value_module.F90:9182`)
 
 |      % |  Time | Samples | Caller                                        | Location                      |
 | -----: | ----: | ------: | --------------------------------------------- | ----------------------------- |
@@ -598,13 +598,13 @@ Functions with the most time spent within the function and its callees. Every va
 
 |      % |    Time | Samples | Function                                        | Location                                          |
 | -----: | ------: | ------: | ----------------------------------------------- | ------------------------------------------------- |
-| 100.0% |   4.04s |   4,043 | `main`                                          | `/out/profile.f90:6`                              |
 | 100.0% |   4.04s |   4,043 | `0x27743`                                       | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | 100.0% |   4.04s |   4,043 | `__libc_start_main`                             | `<unknown>`                                       |
 | 100.0% |   4.04s |   4,043 | `_start`                                        | `<unknown>`                                       |
+| 100.0% |   4.04s |   4,043 | `main`                                          | `/out/profile.f90:6`                              |
 | 100.0% |   4.04s |   4,042 | `MAIN__`                                        | `/out/profile.f90:5`                              |
-|  97.1% |   3.93s |   3,925 | `__json_value_module_MOD_json_parse_file`       | `./json_value_module.F90:9714`                    |
 |  97.1% |   3.93s |   3,925 | `__json_file_module_MOD_json_file_load`         | `./json_file_module.F90:842`                      |
+|  97.1% |   3.93s |   3,925 | `__json_value_module_MOD_json_parse_file`       | `./json_value_module.F90:9714`                    |
 |  94.4% |   3.82s |   3,816 | `__json_value_module_MOD_parse_object`          | `./json_value_module.F90:10882`                   |
 |  94.2% |   3.81s |   3,808 | `__json_value_module_MOD_parse_array`           | `./json_value_module.F90:10987`                   |
 |  54.0% |   2.18s |   2,182 | `__json_value_module_MOD_pop_char.part.0`       | `./json_value_module.F90:11318`                   |
@@ -629,8 +629,8 @@ Categories accounting for at least 1.0% of self time.
 | -----: | ------: | ------: | ------------------------------------------------- | ------------------------------------ |
 | 100.0% |   4.04s |   4,043 | `main`                                            | `/out/profile.f90:6`                 |
 | 100.0% |   4.04s |   4,042 | `MAIN__`                                          | `/out/profile.f90:5`                 |
-|  97.1% |   3.93s |   3,925 | `__json_value_module_MOD_json_parse_file`         | `./json_value_module.F90:9714`       |
 |  97.1% |   3.93s |   3,925 | `__json_file_module_MOD_json_file_load`           | `./json_file_module.F90:842`         |
+|  97.1% |   3.93s |   3,925 | `__json_value_module_MOD_json_parse_file`         | `./json_value_module.F90:9714`       |
 |  94.4% |   3.82s |   3,816 | `__json_value_module_MOD_parse_object`            | `./json_value_module.F90:10882`      |
 |  94.2% |   3.81s |   3,808 | `__json_value_module_MOD_parse_array`             | `./json_value_module.F90:10987`      |
 |  54.0% |   2.18s |   2,182 | `__json_value_module_MOD_pop_char.part.0`         | `./json_value_module.F90:11318`      |
@@ -640,8 +640,8 @@ Categories accounting for at least 1.0% of self time.
 |   9.3% | 378.0ms |     378 | `__json_value_module_MOD_string_to_int`           | `./json_value_module.F90:8074`       |
 |   8.5% | 342.0ms |     342 | `__json_string_utilities_MOD_string_to_integer`   | `./json_string_utilities.F90:116`    |
 |   2.2% |  89.0ms |      89 | `__json_value_module_MOD_json_value_create`       | `./json_value_module.F90:2204`       |
-|   1.8% |  74.0ms |      74 | `__json_value_module_MOD_json_value_destroy`      | `./json_value_module.F90:2237`       |
 |   1.8% |  74.0ms |      74 | `__json_file_module_MOD_json_file_destroy`        | `./json_file_module.F90:769`         |
+|   1.8% |  74.0ms |      74 | `__json_value_module_MOD_json_value_destroy`      | `./json_value_module.F90:2237`       |
 |   1.5% |  59.0ms |      59 | `__json_value_module_MOD_parse_for_chars`         | `./json_value_module.F90:11145`      |
 |   0.8% |  31.0ms |      31 | `__json_file_module_MOD_json_file_get_string`     | `./json_file_module.F90:1837`        |
 |   0.7% |  29.0ms |      29 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182` |
@@ -670,18 +670,12 @@ Categories accounting for at least 1.0% of self time.
 |   1.9% |  78.0ms |      78 | `0x10be83`                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |   1.8% |  71.0ms |      71 | `0x10a47b`                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |   1.2% |  49.0ms |      49 | `0xfa6bf`                   | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|   1.1% |  44.0ms |      44 | `__read`                    | `<unknown>`                                       |
 |   1.1% |  44.0ms |      44 | `0x10bd0b`                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|   1.1% |  44.0ms |      44 | `0x10c353`                  | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `main` (`/out/profile.f90:6`)
-
-|      % |  Time | Samples | Caller    | Location                               |
-| -----: | ----: | ------: | --------- | -------------------------------------- |
-| 100.0% | 4.04s |   4,043 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -695,23 +689,29 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | -------- | ----------- |
 | 100.0% | 4.04s |   4,043 | `_start` | `<unknown>` |
 
+##### `main` (`/out/profile.f90:6`)
+
+|      % |  Time | Samples | Caller    | Location                               |
+| -----: | ----: | ------: | --------- | -------------------------------------- |
+| 100.0% | 4.04s |   4,043 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
 ##### `MAIN__` (`/out/profile.f90:5`)
 
 |      % |  Time | Samples | Caller | Location             |
 | -----: | ----: | ------: | ------ | -------------------- |
 | 100.0% | 4.04s |   4,042 | `main` | `/out/profile.f90:6` |
 
-##### `__json_value_module_MOD_json_parse_file` (`./json_value_module.F90:9714`)
-
-|      % |  Time | Samples | Caller                                  | Location                     |
-| -----: | ----: | ------: | --------------------------------------- | ---------------------------- |
-| 100.0% | 3.93s |   3,925 | `__json_file_module_MOD_json_file_load` | `./json_file_module.F90:842` |
-
 ##### `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`)
 
 |      % |  Time | Samples | Caller   | Location             |
 | -----: | ----: | ------: | -------- | -------------------- |
 | 100.0% | 3.93s |   3,925 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_parse_file` (`./json_value_module.F90:9714`)
+
+|      % |  Time | Samples | Caller                                  | Location                     |
+| -----: | ----: | ------: | --------------------------------------- | ---------------------------- |
+| 100.0% | 3.93s |   3,925 | `__json_file_module_MOD_json_file_load` | `./json_file_module.F90:842` |
 
 ##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
 
@@ -834,8 +834,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 51.5% | 50.0ms |      50 | `__json_value_module_MOD_parse_string`        | `./json_value_module.F90:11052`   |
 | 25.8% | 25.0ms |      25 | `__json_value_module_MOD_parse_value`         | `./json_value_module.F90:10117`   |
 | 20.6% | 20.0ms |      20 | `__json_value_module_MOD_parse_object`        | `./json_value_module.F90:10882`   |
-|  1.0% |  1.0ms |       1 | `__json_value_module_MOD_json_get_string`     | `./json_value_module.F90:9078`    |
 |  1.0% |  1.0ms |       1 | `__json_string_utilities_MOD_unescape_string` | `./json_string_utilities.F90:483` |
+|  1.0% |  1.0ms |       1 | `__json_value_module_MOD_json_get_string`     | `./json_value_module.F90:9078`    |
 
 ##### `0x1029eb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -886,18 +886,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 78.0ms |      78 | `0x1029eb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `__json_value_module_MOD_json_value_destroy` (`./json_value_module.F90:2237`)
-
-|      % |   Time | Samples | Caller                                       | Location                       |
-| -----: | -----: | ------: | -------------------------------------------- | ------------------------------ |
-| 100.0% | 74.0ms |      74 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237` |
-| 100.0% | 74.0ms |      74 | `__json_file_module_MOD_json_file_destroy`   | `./json_file_module.F90:769`   |
-
 ##### `__json_file_module_MOD_json_file_destroy` (`./json_file_module.F90:769`)
 
 |      % |   Time | Samples | Caller   | Location             |
 | -----: | -----: | ------: | -------- | -------------------- |
 | 100.0% | 74.0ms |      74 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_value_destroy` (`./json_value_module.F90:2237`)
+
+|      % |   Time | Samples | Caller                                       | Location                       |
+| -----: | -----: | ------: | -------------------------------------------- | ------------------------------ |
+| 100.0% | 74.0ms |      74 | `__json_file_module_MOD_json_file_destroy`   | `./json_file_module.F90:769`   |
+| 100.0% | 74.0ms |      74 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237` |
 
 ##### `0x10a47b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -917,17 +917,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 49.0ms |      49 | `0x109623` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
-##### `__read` (`<unknown>`)
-
-|      % |   Time | Samples | Caller     | Location                                          |
-| -----: | -----: | ------: | ---------- | ------------------------------------------------- |
-| 100.0% | 44.0ms |      44 | `0x10bd0b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
 ##### `0x10bd0b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 |      % |   Time | Samples | Caller     | Location                                          |
 | -----: | -----: | ------: | ---------- | ------------------------------------------------- |
 | 100.0% | 44.0ms |      44 | `0x10c353` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x10c353` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % |   Time | Samples | Caller     | Location                                          |
+| -----: | -----: | ------: | ---------- | ------------------------------------------------- |
+| 100.0% | 44.0ms |      44 | `0x10a47b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
 
@@ -961,13 +961,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `main` (`/out/profile.f90:6`)
-
-|      % |  Time | Samples | Callee                    | Location             |
-| -----: | ----: | ------: | ------------------------- | -------------------- |
-| 100.0% | 4.04s |   4,042 | `MAIN__`                  | `/out/profile.f90:5` |
-|  <0.1% | 1.0ms |       1 | `_gfortran_st_write_done` | `<unknown>`          |
-
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Time | Samples | Callee | Location             |
@@ -986,6 +979,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------------- | ----------- |
 | 100.0% | 4.04s |   4,043 | `__libc_start_main` | `<unknown>` |
 
+##### `main` (`/out/profile.f90:6`)
+
+|      % |  Time | Samples | Callee                    | Location             |
+| -----: | ----: | ------: | ------------------------- | -------------------- |
+| 100.0% | 4.04s |   4,042 | `MAIN__`                  | `/out/profile.f90:5` |
+|  <0.1% | 1.0ms |       1 | `_gfortran_st_write_done` | `<unknown>`          |
+
 ##### `MAIN__` (`/out/profile.f90:5`)
 
 |     % |   Time | Samples | Callee                                        | Location                                          |
@@ -993,8 +993,14 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 97.1% |  3.93s |   3,925 | `__json_file_module_MOD_json_file_load`       | `./json_file_module.F90:842`                      |
 |  1.8% | 74.0ms |      74 | `__json_file_module_MOD_json_file_destroy`    | `./json_file_module.F90:769`                      |
 |  0.8% | 31.0ms |      31 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837`                     |
-|  0.1% |  5.0ms |       5 | `0x109623`                                    | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  0.1% |  5.0ms |       5 | `0x1093fb`                                    | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  0.1% |  5.0ms |       5 | `0x109623`                                    | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`)
+
+|      % |  Time | Samples | Callee                                    | Location                       |
+| -----: | ----: | ------: | ----------------------------------------- | ------------------------------ |
+| 100.0% | 3.93s |   3,925 | `__json_value_module_MOD_json_parse_file` | `./json_value_module.F90:9714` |
 
 ##### `__json_value_module_MOD_json_parse_file` (`./json_value_module.F90:9714`)
 
@@ -1005,12 +1011,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.3% | 10.0ms |      10 | `__json_value_module_MOD_parse_value`  | `./json_value_module.F90:10117`                   |
 |  0.1% |  3.0ms |       3 | `0x10b3c3`                             | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | <0.1% |  1.0ms |       1 | `_gfortran_st_inquire`                 | `<unknown>`                                       |
-
-##### `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`)
-
-|      % |  Time | Samples | Callee                                    | Location                       |
-| -----: | ----: | ------: | ----------------------------------------- | ------------------------------ |
-| 100.0% | 3.93s |   3,925 | `__json_value_module_MOD_json_parse_file` | `./json_value_module.F90:9714` |
 
 ##### `__json_value_module_MOD_parse_object` (`./json_value_module.F90:10882`)
 
@@ -1069,8 +1069,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 78.9% | 378.0ms |     378 | `__json_value_module_MOD_string_to_int`   | `./json_value_module.F90:8074`  |
 | 13.4% |  64.0ms |      64 | `__json_value_module_MOD_pop_char.part.0` | `./json_value_module.F90:11318` |
 |  3.3% |  16.0ms |      16 | `__libc_malloc`                           | `<unknown>`                     |
-|  0.8% |   4.0ms |       4 | `_gfortran_string_len_trim`               | `<unknown>`                     |
 |  0.8% |   4.0ms |       4 | `__json_value_module_MOD_string_to_dble`  | `./json_value_module.F90:8101`  |
+|  0.8% |   4.0ms |       4 | `_gfortran_string_len_trim`               | `<unknown>`                     |
 
 ##### `__libc_malloc` (`<unknown>`)
 
@@ -1100,7 +1100,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 20.5% |  70.0ms |      70 | `0x1093fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  7.0% |  24.0ms |      24 | `0x109f17` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  5.0% |  17.0ms |      17 | `0x108efb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  4.7% |  16.0ms |      16 | `0x10a0fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  4.7% |  16.0ms |      16 | `0x1098bf` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `cfree` (`<unknown>`)
 
@@ -1108,9 +1108,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | --------- | -------------------------------------- |
 | 13.5% | 25.0ms |      25 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  3.8% |  7.0ms |       7 | `0x8faa0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  2.2% |  4.0ms |       4 | `0x8fbf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  2.2% |  4.0ms |       4 | `0x8fbf0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  2.2% |  4.0ms |       4 | `0x8fb44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  2.2% |  4.0ms |       4 | `0x8fbf0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  2.2% |  4.0ms |       4 | `0x8fbf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -1135,8 +1135,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 22.7% | 22.0ms |      22 | `0x91c5f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  7.2% |  7.0ms |       7 | `0x91b93` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  3.1% |  3.0ms |       3 | `0x91aa4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  2.1% |  2.0ms |       2 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  2.1% |  2.0ms |       2 | `0x91b88` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  2.1% |  2.0ms |       2 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x1029eb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -1157,8 +1157,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | ---------- | -------------------------------------- |
 | 21.3% | 20.0ms |      20 | `0x8eb7f`  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 16.0% | 15.0ms |      15 | `0x8ea9c`  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  8.5% |  8.0ms |       8 | `0x8eaa4`  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  8.5% |  8.0ms |       8 | `0x1376f4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  8.5% |  8.0ms |       8 | `0x8eaa4`  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  7.4% |  7.0ms |       7 | `0x8eb04`  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `__json_value_module_MOD_json_value_create` (`./json_value_module.F90:2204`)
@@ -1183,6 +1183,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------- | ------------------------------------------------- |
 | 100.0% | 78.0ms |      78 | `0x1c1b3` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
+##### `__json_file_module_MOD_json_file_destroy` (`./json_file_module.F90:769`)
+
+|      % |   Time | Samples | Callee                                       | Location                       |
+| -----: | -----: | ------: | -------------------------------------------- | ------------------------------ |
+| 100.0% | 74.0ms |      74 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237` |
+
 ##### `__json_value_module_MOD_json_value_destroy` (`./json_value_module.F90:2237`)
 
 |      % |   Time | Samples | Callee                                       | Location                               |
@@ -1192,12 +1198,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  27.0% | 20.0ms |      20 | `__json_value_module_MOD_destroy_json_data`  | `./json_value_module.F90:1387`         |
 |   4.1% |  3.0ms |       3 | `_init`                                      | `<unknown>`                            |
 |   1.4% |  1.0ms |       1 | `0x8fc14`                                    | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `__json_file_module_MOD_json_file_destroy` (`./json_file_module.F90:769`)
-
-|      % |   Time | Samples | Callee                                       | Location                       |
-| -----: | -----: | ------: | -------------------------------------------- | ------------------------------ |
-| 100.0% | 74.0ms |      74 | `__json_value_module_MOD_json_value_destroy` | `./json_value_module.F90:2237` |
 
 ##### `0x10a47b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -1225,13 +1225,19 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | -------- | ----------- |
 | 100.0% | 44.0ms |      44 | `__read` | `<unknown>` |
 
+##### `0x10c353` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+|      % |   Time | Samples | Callee     | Location                                          |
+| -----: | -----: | ------: | ---------- | ------------------------------------------------- |
+| 100.0% | 44.0ms |      44 | `0x10bd0b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1837`)
 
 |     % |   Time | Samples | Callee                                            | Location                             |
 | ----: | -----: | ------: | ------------------------------------------------- | ------------------------------------ |
 | 93.5% | 29.0ms |      29 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182` |
-|  3.2% |  1.0ms |       1 | `__json_value_module_MOD_json_get_string_by_path` | `./json_value_module.F90:9182`       |
 |  3.2% |  1.0ms |       1 | `__json_value_module_MOD_json_get_by_path`        | `./json_value_module.F90:6495`       |
+|  3.2% |  1.0ms |       1 | `__json_value_module_MOD_json_get_string_by_path` | `./json_value_module.F90:9182`       |
 
 ##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9182`)
 
@@ -1271,15 +1277,15 @@ Common call stack: `__json_value_module_MOD_json_parse_file` (`./json_value_modu
 | 0.6% | 23.0ms |      23 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.5% | 20.0ms |      20 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 0.5% | 20.0ms |      20 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) |
+| 0.5% | 19.0ms |      19 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.5% | 19.0ms |      19 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 0.5% | 19.0ms |      19 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 0.5% | 19.0ms |      19 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| 0.4% | 18.0ms |      18 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 0.4% | 18.0ms |      18 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.4% | 18.0ms |      18 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 0.4% | 18.0ms |      18 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 0.4% | 18.0ms |      18 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 0.4% | 17.0ms |      17 | `__open` ← `0x10c997` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0x1029eb` ← `_gfortran_st_open`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 0.4% | 17.0ms |      17 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 0.4% | 17.0ms |      17 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 0.4% | 17.0ms |      17 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 0.4% | 17.0ms |      17 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 0.4% | 17.0ms |      17 | `__json_value_module_MOD_pop_char.part.0` (`./json_value_module.F90:11318`) ← `__json_value_module_MOD_parse_string` (11052) ← `__json_value_module_MOD_parse_value` (10117) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 0.4% | 17.0ms |      17 | `__open` ← `0x10c997` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0x1029eb` ← `_gfortran_st_open`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |

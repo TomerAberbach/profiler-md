@@ -1233,8 +1233,8 @@ Categories accounting for at least 1.0% of self time.
 | 29.6% | 774.7ms | `d`                     | `./node_modules/d3/dist/d3.min.js:2:223501` |
 | 25.7% | 672.1ms | `f`                     | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 24.9% | 651.2ms | `i`                     | `./node_modules/d3/dist/d3.min.js:2:76807`  |
-| 24.7% | 646.1ms | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 24.7% | 646.1ms | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 24.7% | 646.1ms | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 24.4% | 640.3ms | `iu/o/<`                | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 15.8% | 414.1ms | `a`                     | `./node_modules/d3/dist/d3.min.js:2:231005` |
 | 13.0% | 340.5ms | `each`                  | `./node_modules/d3/dist/d3.min.js:2:25558`  |
@@ -1253,20 +1253,20 @@ Categories accounting for at least 1.0% of self time.
 |      % |  Time | Function                                                       | Location                                                                                                                |
 | -----: | ----: | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 2.62s | `XRE_InitChildProcess`                                         | `<unknown>`                                                                                                             |
-|  99.9% | 2.62s | `nsThread::ProcessNextEvent(bool, bool*)`                      | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
-|  99.9% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)`                        | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
-|  99.9% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
-|  99.9% | 2.62s | `MessageLoop::RunInternal()`                                   | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  99.9% | 2.62s | `MessageLoop::RunHandler()`                                    | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  99.9% | 2.62s | `MessageLoop::Run()`                                           | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  99.9% | 2.62s | `nsBaseAppShell::Run()`                                        | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  99.9% | 2.62s | `nsAppShell::Run()`                                            | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  99.9% | 2.62s | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
+|  99.9% | 2.62s | `MessageLoop::RunHandler()`                                    | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  99.9% | 2.62s | `MessageLoop::RunInternal()`                                   | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  99.9% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)`                        | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 |  99.9% | 2.62s | `XRE_InitChildProcess(int, char**, XREChildData const*)`       | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
-|  99.9% | 2.62s | `main`                                                         | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
-|  99.9% | 2.62s | `fun_276d0`                                                    | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
+|  99.9% | 2.62s | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 |  99.9% | 2.62s | `_libc_start_main`                                             | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
 |  99.9% | 2.62s | `_start`                                                       | `file:///opt/firefox/firefox-bin`                                                                                       |
+|  99.9% | 2.62s | `fun_276d0`                                                    | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
+|  99.9% | 2.62s | `main`                                                         | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
+|  99.9% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
+|  99.9% | 2.62s | `nsAppShell::Run()`                                            | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+|  99.9% | 2.62s | `nsBaseAppShell::Run()`                                        | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+|  99.9% | 2.62s | `nsThread::ProcessNextEvent(bool, bool*)`                      | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
 |  99.8% | 2.61s | `JSActor message handler`                                      | `<unknown>`                                                                                                             |
 |  99.8% | 2.61s | `PWindowGlobal::Msg_RawMessage`                                | `<unknown>`                                                                                                             |
 |  99.8% | 2.61s | `Task PWindowGlobal::Msg_RawMessage`                           | `<unknown>`                                                                                                             |
@@ -1285,18 +1285,18 @@ Categories accounting for at least 1.0% of self time.
 | 25.4% | 666.5ms | `map`                                                                                                                                                                                                      | `self-hosted:125:18`                                                                                  |
 | 13.8% | 360.8ms | `forEach`                                                                                                                                                                                                  | `self-hosted:107:22`                                                                                  |
 |  1.2% |  30.8ms | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>`                                               | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                |
-|  0.7% |  18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut`                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
 |  0.7% |  18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push`                                          | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
+|  0.7% |  18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut`                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
 |  0.6% |  15.5ms | `core::ptr::write::<core::sync::atomic::Atomic<usize>>`                                                                                                                                                    | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                |
-|  0.5% |  12.9ms | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`                 |
 |  0.5% |  12.9ms | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek`                                                                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
+|  0.5% |  12.9ms | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`                 |
 |  0.4% |   9.9ms | `next`                                                                                                                                                                                                     | `self-hosted:354:27`                                                                                  |
 |  0.3% |   7.6ms | `exec`                                                                                                                                                                                                     | `self-hosted:4036:31`                                                                                 |
 |  0.1% |   3.5ms | `MarionetteCommandsChild`                                                                                                                                                                                  | `chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:31:14`                     |
-|  0.1% |   3.1ms | `alloc::alloc::realloc_nonnull`                                                                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
-|  0.1% |   3.1ms | `<alloc::alloc::Global>::grow_impl_runtime`                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
-|  0.1% |   3.1ms | `<alloc::alloc::Global>::grow_impl`                                                                                                                                                                        | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
 |  0.1% |   3.1ms | `<alloc::alloc::Global as core::alloc::Allocator>::grow`                                                                                                                                                   | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
+|  0.1% |   3.1ms | `<alloc::alloc::Global>::grow_impl`                                                                                                                                                                        | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
+|  0.1% |   3.1ms | `<alloc::alloc::Global>::grow_impl_runtime`                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
+|  0.1% |   3.1ms | `<alloc::raw_vec::RawVecInner>::finish_grow`                                                                                                                                                               | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`           |
 
 ###### JIT
 
@@ -1329,48 +1329,48 @@ Categories accounting for at least 1.0% of self time.
 | ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 4.6% | 120.9ms | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)`                                                             | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 4.6% | 119.8ms | `js::gc::CellAllocator::RetryNurseryAlloc<(js::AllowGC)1>(JSContext*, JS::TraceKind, js::gc::AllocKind, unsigned long, js::gc::AllocSite*)`                                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
-| 4.3% | 112.7ms | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)`                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 4.3% | 112.7ms | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 4.3% | 112.7ms | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)`                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 3.7% |  98.2ms | `js::Nursery::collect(JS::GCOptions, JS::GCReason)`                                                                                                                                                                              | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 3.7% |  98.2ms | `js::gc::GCRuntime::collectNursery(JS::GCOptions, JS::GCReason, js::gcstats::PhaseKind)`                                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
 | 3.7% |  98.2ms | `js::gc::GCRuntime::minorGC(JS::GCReason, js::gcstats::PhaseKind)`                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
 | 2.7% |  71.8ms | `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)`                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 | 2.7% |  71.8ms | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)`                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 2.4% |  62.2ms | `Minor GC`                                                                                                                                                                                                                       | `<unknown>`                                                                                                 |
-| 1.8% |  47.3ms | `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)`                                                                                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 1.8% |  47.3ms | `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)`                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
+| 1.8% |  47.3ms | `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)`                                                                                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 1.7% |  44.5ms | `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)`                                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 1.6% |  42.0ms | `js::Nursery::doCollection(js::gc::AutoGCSession&, JS::GCOptions, JS::GCReason)`                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
-| 1.6% |  40.9ms | `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)`                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 1.6% |  40.9ms | `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)`                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 1.6% |  40.9ms | `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)`                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 1.4% |  37.2ms | `js::gc::TenuringTracer::promoteObject(JSObject*)`                                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.4% |  37.2ms | `js::gc::TenuringTracer::traverse(JS::Value*)`                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.4% |  37.2ms | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)`                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.4% |  37.2ms | `js::gc::TenuringTracer::traceObject(JSObject*)`                                                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 | 1.4% |  37.2ms | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)`                                                                                                                                                          | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.4% |  37.2ms | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)`                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 
 ###### Compiler
 
 |    % |   Time | Function                                                                                                                         | Location                                                                                                         |
 | ---: | -----: | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 0.8% | 20.6ms | `js::jit::CodeGenerator::link(JSContext*)`                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 0.8% | 20.6ms | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)`                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-| 0.8% | 20.6ms | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)`                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+| 0.8% | 20.6ms | `js::jit::CodeGenerator::link(JSContext*)`                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 0.8% | 20.6ms | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)`                                                  | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-| 0.7% | 19.5ms | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-| 0.7% | 19.5ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)`                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-| 0.7% | 19.5ms | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+| 0.8% | 20.6ms | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)`                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
 | 0.7% | 19.5ms | `Ion script compilation`                                                                                                         | `<unknown>`                                                                                                      |
+| 0.7% | 19.5ms | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+| 0.7% | 19.5ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)`                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+| 0.7% | 19.5ms | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
 | 0.7% | 18.7ms | `js::jit::AttachFinishedCompilations(JSContext*)`                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/jit/IonCompileTask.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
+| 0.7% | 18.0ms | `Baseline script compilation`                                                                                                    | `<unknown>`                                                                                                      |
 | 0.7% | 18.0ms | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)`                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 0.7% | 18.0ms | `js::jit::BaselineCompileFromBaselineInterpreter(JSContext*, js::jit::BaselineFrame*, unsigned char**)`                          | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
-| 0.7% | 18.0ms | `Baseline script compilation`                                                                                                    | `<unknown>`                                                                                                      |
 | 0.7% | 17.9ms | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)`                                            | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
 | 0.7% | 17.9ms | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-| 0.6% | 16.7ms | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 0.6% | 16.7ms | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)`                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
+| 0.6% | 16.7ms | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 0.6% | 15.0ms | `js::jit::Linker::newCode(JSContext*, js::jit::CodeKind, unsigned char)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Linker.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
-| 0.5% | 12.7ms | `js::jit::BaselineCompiler::compile(JSContext*)`                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 0.5% | 12.7ms | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)`                                        | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
+| 0.5% | 12.7ms | `js::jit::BaselineCompiler::compile(JSContext*)`                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 0.4% |  9.9ms | `js::jit::MaybeEnterJit(JSContext*, js::RunState&)`                                                                              | `git:github.com/mozilla-firefox/firefox:js/src/jit/Jit.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
 
 ##### Callers
@@ -1383,29 +1383,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | ------ | -------------------------------------------------------------------------------------------------------------- |
 | 99.9% | 2.62s | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Caller                                  | Location                                                                                                          |
-| -----: | ----: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Caller                                                         | Location                                                                                                   |
-| -----: | ----: | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Caller                       | Location                                                                                                                |
-| -----: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Caller                      | Location                                                                                                                |
-| -----: | ----: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Caller                                                   | Location                                                                                                           |
+| -----: | ----: | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 2.62s | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 100.0% | 2.62s | `nsBaseAppShell::Run()`                                  | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
 
 ###### `MessageLoop::RunHandler()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -1413,30 +1396,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 2.62s | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Caller                                                   | Location                                                                                                           |
-| -----: | ----: | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 2.62s | `nsBaseAppShell::Run()`                                  | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
-| 100.0% | 2.62s | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Caller                      | Location                                                                                                                |
+| -----: | ----: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Caller              | Location                                                                                                    |
-| -----: | ----: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Caller              | Location                                                                                                           |
-| -----: | ----: | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 2.62s | `XRE_RunAppShell()` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Caller                       | Location                                                                                                                |
-| -----: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Caller                                                         | Location                                                                                                   |
+| -----: | ----: | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `XRE_InitChildProcess(int, char**, XREChildData const*)` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -1444,11 +1414,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ---------------------- | ----------- |
 | 100.0% | 2.62s | `XRE_InitChildProcess` | `<unknown>` |
 
-###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Caller      | Location                                  |
-| -----: | ----: | ----------- | ----------------------------------------- |
-| 100.0% | 2.62s | `fun_276d0` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+|      % |  Time | Caller                       | Location                                                                                                                |
+| -----: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `_libc_start_main` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % |  Time | Caller   | Location                          |
+| -----: | ----: | -------- | --------------------------------- |
+| 100.0% | 2.62s | `_start` | `file:///opt/firefox/firefox-bin` |
 
 ###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1456,11 +1432,35 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------------------ | ----------------------------------------- |
 | 100.0% | 2.62s | `_libc_start_main` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 
-###### `_libc_start_main` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Caller   | Location                          |
-| -----: | ----: | -------- | --------------------------------- |
-| 100.0% | 2.62s | `_start` | `file:///opt/firefox/firefox-bin` |
+|      % |  Time | Caller      | Location                                  |
+| -----: | ----: | ----------- | ----------------------------------------- |
+| 100.0% | 2.62s | `fun_276d0` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+
+###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Caller                       | Location                                                                                                                |
+| -----: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Caller              | Location                                                                                                           |
+| -----: | ----: | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 2.62s | `XRE_RunAppShell()` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Caller              | Location                                                                                                    |
+| -----: | ----: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Caller                                  | Location                                                                                                          |
+| -----: | ----: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `JSActor message handler` (`<unknown>`)
 
@@ -1488,9 +1488,9 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Caller                                                                                                                            | Location                                                                                                         |
 | ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | 99.7% |   2.61s | `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)`   | `git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 99.7% |   2.61s | `js::fun_apply(JSContext*, unsigned int, JS::Value*)`                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 | 99.7% |   2.61s | `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 | 99.7% |   2.61s | `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)`                                       | `git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
+| 99.7% |   2.61s | `js::fun_apply(JSContext*, unsigned int, JS::Value*)`                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 | 11.7% | 306.7ms | `globalThis.buildAndRetainDom`                                                                                                    | `./workload.mjs:1:32`                                                                                            |
 
 ###### `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
@@ -1581,18 +1581,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 98.2% | 639.2ms | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
 |  1.8% |  12.0ms | `js::RunScript` | `<unknown>`                                 |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|      % |    Time | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% | 646.1ms | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
-
 ###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
 |     % |    Time | Caller          | Location             |
 | ----: | ------: | --------------- | -------------------- |
 | 98.0% | 633.2ms | `map`           | `self-hosted:125:18` |
 |  2.0% |  12.9ms | `js::RunScript` | `<unknown>`          |
+
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|      % |    Time | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% | 646.1ms | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -1611,9 +1611,9 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Caller   | Location                                    |
 | ----: | ------: | -------- | ------------------------------------------- |
 | 97.2% | 350.8ms | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113`  |
-|  2.8% |  10.0ms | `y`      | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  2.8% |  10.0ms | `g`      | `./node_modules/d3/dist/d3.min.js:2:223740` |
 |  2.8% |  10.0ms | `p`      | `./node_modules/d3/dist/d3.min.js:2:223692` |
+|  2.8% |  10.0ms | `y`      | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  0.5% |   1.9ms | `u`      | `./node_modules/d3/dist/d3.min.js:2:78515`  |
 
 ###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
@@ -1716,17 +1716,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 98.6% | 118.1ms | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  1.4% |   1.7ms | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |    Time | Caller                                                                                                                                                                                                                           | Location                                                                                                    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 112.7ms | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |    Time | Caller                                                                                                                                                                                                   | Location                                                                                                    |
 | -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 112.7ms | `JSContext::newCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSContext-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |    Time | Caller                                                                                                                                                                                                                           | Location                                                                                                    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 112.7ms | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b980849c` (`<unknown>`)
 
@@ -1789,18 +1789,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------ | ------------------------------------------ |
 | 100.0% | 49.1ms | `p`    | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                                                           | Location                                                                                                  |
-| -----: | -----: | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| 100.0% | 47.3ms | `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % |   Time | Caller                                                                                                  | Location                                                                                                  |
 | ----: | -----: | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | 94.1% | 44.5ms | `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)`                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  5.9% |  2.8ms | `js::gc::CellAllocator::AllocTenuredCellForNurseryAlloc<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                                           | Location                                                                                                  |
+| -----: | -----: | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 100.0% | 47.3ms | `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b99aa340` (`<unknown>`)
 
@@ -1821,17 +1821,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | 100.0% | 42.0ms | `js::Nursery::collect(JS::GCOptions, JS::GCReason)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                                                                                                            | Location                                                                                                    |
-| -----: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 40.9ms | `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller                                                                                                                    | Location                                                                                                    |
 | -----: | -----: | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 40.9ms | `JSContext::newCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JS::Handle<js::NativeObject*>&)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSContext-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                                                                                            | Location                                                                                                    |
+| -----: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 40.9ms | `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::promoteObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -1839,23 +1839,24 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 100.0% | 37.2ms | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Caller                                                       | Location                                                                                                 |
-| -----: | -----: | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| 100.0% | 37.2ms | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                                  | Location                                                                                                 |
-| -----: | -----: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% | 37.2ms | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % |   Time | Caller                                                | Location                                                                                                 |
+| ----: | -----: | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 96.9% | 36.0ms | `js::gc::TenuringTracer::collectToObjectFixedPoint()` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  3.1% |  1.2ms | `TraceWholeCell(js::gc::TenuringTracer&, JSObject*)`  | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller                                           | Location                                                                                                 |
 | -----: | -----: | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 100.0% | 37.2ms | `js::gc::TenuringTracer::traceObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                  | Location                                                                                                 |
+| -----: | -----: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% | 37.2ms | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
@@ -1887,23 +1888,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 22.6% | 4.7ms | `h`              | `./node_modules/d3/dist/d3.min.js:2:12208` |
 |  6.0% | 1.2ms | `_renderSegment` | `./node_modules/d3/dist/d3.min.js:2:90138` |
 
-###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                        | Location                                                                                             |
-| -----: | -----: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% | 20.6ms | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller                                                      | Location                                                                                             |
 | -----: | -----: | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% | 20.6ms | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Caller                                                                          | Location                                                                                             |
-| -----: | -----: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% | 20.6ms | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |   Time | Caller                                                        | Location                                                                                             |
+| -----: | -----: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% | 20.6ms | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -1911,25 +1906,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ---------------- | ----------- |
 | 100.0% | 20.6ms | `0x35e6b9801308` | `<unknown>` |
 
-###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Caller                                                                                         | Location                                                                                             |
-| -----: | -----: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% | 19.5ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % |   Time | Caller                                                                                | Location                                                                                             |
-| ----: | -----: | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 91.7% | 17.9ms | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  8.3% |  1.6ms | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`    | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % |   Time | Caller                                                                                                                                  | Location                                                                                             |
-| ----: | -----: | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 91.7% | 17.9ms | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  8.3% |  1.6ms | `js::jit::IonCompileScriptForBaselineOSR(JSContext*, js::jit::BaselineFrame*, unsigned int, unsigned char*, js::jit::IonOsrTempData**)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |   Time | Caller                                                                          | Location                                                                                             |
+| -----: | -----: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% | 20.6ms | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `Ion script compilation` (`<unknown>`)
 
@@ -1941,11 +1922,25 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 10.9% | 2.1ms | `forEach` | `self-hosted:107:22`                       |
 |  8.3% | 1.6ms | `iu/o/<`  | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
-###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
+###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Caller                                                                                                                                                            | Location                                                                                |
-| -----: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% | 18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
+|     % |   Time | Caller                                                                                                                                  | Location                                                                                             |
+| ----: | -----: | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 91.7% | 17.9ms | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  8.3% |  1.6ms | `js::jit::IonCompileScriptForBaselineOSR(JSContext*, js::jit::BaselineFrame*, unsigned int, unsigned char*, js::jit::IonOsrTempData**)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % |   Time | Caller                                                                                | Location                                                                                             |
+| ----: | -----: | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 91.7% | 17.9ms | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  8.3% |  1.6ms | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`    | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                                         | Location                                                                                             |
+| -----: | -----: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% | 19.5ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
 
@@ -1953,6 +1948,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 65.2% | 12.3ms | `<style::values::specified::svg_path::PathParser>::parse_moveto`   | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 34.8% |  6.6ms | `<style::values::specified::svg_path::PathParser>::parse_line_abs` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
+
+|      % |   Time | Caller                                                                                                                                                            | Location                                                                                |
+| -----: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% | 18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `0x35e6b9806b00` (`<unknown>`)
 
@@ -1972,6 +1973,16 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------------------------- | ----------- |
 | 100.0% | 18.0ms | `Baseline script compilation` | `<unknown>` |
 
+###### `Baseline script compilation` (`<unknown>`)
+
+|     % |  Time | Caller    | Location                                    |
+| ----: | ----: | --------- | ------------------------------------------- |
+| 29.2% | 5.3ms | `gm`      | `./node_modules/d3/dist/d3.min.js:2:192429` |
+| 24.5% | 4.4ms | `t.pairs` | `./node_modules/d3/dist/d3.min.js:2:251866` |
+| 12.5% | 2.3ms | `iu/o/<`  | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 11.9% | 2.1ms | `qu`      | `./node_modules/d3/dist/d3.min.js:2:87903`  |
+| 11.3% | 2.0ms | `data/t<` | `./node_modules/d3/dist/d3.min.js:2:23591`  |
+
 ###### `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller                                                                                                  | Location                                                                                                     |
@@ -1983,16 +1994,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |   Time | Caller           | Location    |
 | -----: | -----: | ---------------- | ----------- |
 | 100.0% | 18.0ms | `0x35e6b9801ec8` | `<unknown>` |
-
-###### `Baseline script compilation` (`<unknown>`)
-
-|     % |  Time | Caller    | Location                                    |
-| ----: | ----: | --------- | ------------------------------------------- |
-| 29.2% | 5.3ms | `gm`      | `./node_modules/d3/dist/d3.min.js:2:192429` |
-| 24.5% | 4.4ms | `t.pairs` | `./node_modules/d3/dist/d3.min.js:2:251866` |
-| 12.5% | 2.3ms | `iu/o/<`  | `./node_modules/d3/dist/d3.min.js:2:77113`  |
-| 11.9% | 2.1ms | `qu`      | `./node_modules/d3/dist/d3.min.js:2:87903`  |
-| 11.3% | 2.0ms | `data/t<` | `./node_modules/d3/dist/d3.min.js:2:23591`  |
 
 ###### `0x35e6b9806ec4` (`<unknown>`)
 
@@ -2022,17 +2023,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 13.2% | 2.2ms | `Dt`              | `./node_modules/d3/dist/d3.min.js:2:14567` |
 |  9.7% | 1.6ms | `iu/i.size`       | `./node_modules/d3/dist/d3.min.js:2:78728` |
 
-###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                                                     | Location                                                                                                     |
-| -----: | -----: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.7ms | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller           | Location    |
 | -----: | -----: | ---------------- | ----------- |
 | 100.0% | 16.7ms | `0x35e6b9801388` | `<unknown>` |
+
+###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                                     | Location                                                                                                     |
+| -----: | -----: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.7ms | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `core::ptr::write::<core::sync::atomic::Atomic<usize>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
@@ -2046,17 +2047,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 15.0ms | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
-
-|      % |   Time | Caller                                                                                                                | Location                                                                                              |
-| -----: | -----: | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 100.0% | 12.9ms | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
-
 ###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
 
 |      % |   Time | Caller                                             | Location                                                                                                                              |
 | -----: | -----: | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 12.9ms | `style::values::specified::svg_path::parse_number` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+
+|      % |   Time | Caller                                                                                                                | Location                                                                                              |
+| -----: | -----: | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% | 12.9ms | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
 
 ###### `0x35e6b9930c98` (`<unknown>`)
 
@@ -2065,17 +2066,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 61.1% | 7.8ms | `Array.prototype.concat` | `<unknown>`                                |
 | 38.9% | 5.0ms | `p`                      | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Caller                                                                                    | Location                                                                                                     |
-| -----: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 12.7ms | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Caller                                                                         | Location                                                                                                     |
 | -----: | -----: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% | 12.7ms | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Caller                                                                                    | Location                                                                                                     |
+| -----: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 12.7ms | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b9840104` (`<unknown>`)
 
@@ -2139,17 +2140,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | --------------- | ----------- |
 | 100.0% | 3.5ms | `js::RunScript` | `<unknown>` |
 
-###### `alloc::alloc::realloc_nonnull` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % |  Time | Caller                                      | Location                                                                              |
-| -----: | ----: | ------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl_runtime` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
-
-###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % |  Time | Caller                              | Location                                                                              |
-| -----: | ----: | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % |  Time | Caller                                       | Location                                                                                    |
+| -----: | ----: | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `<alloc::raw_vec::RawVecInner>::finish_grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
 
 ###### `<alloc::alloc::Global>::grow_impl` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
@@ -2157,11 +2152,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 100.0% | 3.1ms | `<alloc::alloc::Global as core::alloc::Allocator>::grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
-###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % |  Time | Caller                                       | Location                                                                                    |
-| -----: | ----: | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `<alloc::raw_vec::RawVecInner>::finish_grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+|      % |  Time | Caller                              | Location                                                                              |
+| -----: | ----: | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+
+###### `<alloc::raw_vec::RawVecInner>::finish_grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
+
+|      % |  Time | Caller                                          | Location                                                                                    |
+| -----: | ----: | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `<alloc::raw_vec::RawVecInner>::grow_amortized` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
 
 ##### Callees
 
@@ -2174,32 +2175,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 99.9% | 2.62s | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  0.1% | 3.5ms | `Task PWindowGlobal::Msg_RawMessage`                     | `<unknown>`                                                                                                        |
 
-###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % |  Time | Callee                                                                                                 | Location                                                                                                        |
-| ----: | ----: | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| 99.8% | 2.61s | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  0.1% | 2.5ms | `{virtual override thunk({offset(-8)}, nsBaseAppShell::OnProcessNextEvent(nsIThreadInternal*, bool))}` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
-|  0.1% | 2.3ms | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_0>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Callee                                    | Location                                                                                                     |
-| -----: | ----: | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 2.62s | `nsThread::ProcessNextEvent(bool, bool*)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Callee                                  | Location                                                                                                          |
-| -----: | ----: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Callee                                                         | Location                                                                                                           |
-| -----: | ----: | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
-| 100.0% | 2.62s | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Callee                      | Location                                                                                                                |
+| -----: | ----: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `MessageLoop::RunHandler()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2207,29 +2187,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 2.62s | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Callee                      | Location                                                                                                                |
-| -----: | ----: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Callee                                                         | Location                                                                                                           |
+| -----: | ----: | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 2.62s | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 100.0% | 2.62s | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
 
-###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Callee               | Location                                                                                                                |
-| -----: | ----: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Callee                  | Location                                                                                                    |
-| -----: | ----: | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `nsBaseAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |  Time | Callee              | Location                                                                                                    |
-| -----: | ----: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Callee                                    | Location                                                                                                     |
+| -----: | ----: | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 2.62s | `nsThread::ProcessNextEvent(bool, bool*)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `XRE_InitChildProcess(int, char**, XREChildData const*)` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2237,17 +2206,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 2.62s | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |  Time | Callee                 | Location    |
-| -----: | ----: | ---------------------- | ----------- |
-| 100.0% | 2.62s | `XRE_InitChildProcess` | `<unknown>` |
-
-###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Time | Callee | Location                                                                                                       |
-| -----: | ----: | ------ | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 2.62s | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |  Time | Callee              | Location                                                                                                    |
+| -----: | ----: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `_libc_start_main` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2260,6 +2223,44 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Callee             | Location                                  |
 | -----: | ----: | ------------------ | ----------------------------------------- |
 | 100.0% | 2.62s | `_libc_start_main` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+
+###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % |  Time | Callee | Location                                                                                                       |
+| -----: | ----: | ------ | -------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Callee                 | Location    |
+| -----: | ----: | ---------------------- | ----------- |
+| 100.0% | 2.62s | `XRE_InitChildProcess` | `<unknown>` |
+
+###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Callee                                  | Location                                                                                                          |
+| -----: | ----: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Callee                  | Location                                                                                                    |
+| -----: | ----: | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `nsBaseAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |  Time | Callee               | Location                                                                                                                |
+| -----: | ----: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 2.62s | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % |  Time | Callee                                                                                                 | Location                                                                                                        |
+| ----: | ----: | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| 99.8% | 2.61s | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  0.1% | 2.5ms | `{virtual override thunk({offset(-8)}, nsBaseAppShell::OnProcessNextEvent(nsIThreadInternal*, bool))}` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
+|  0.1% | 2.3ms | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_0>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `JSActor message handler` (`<unknown>`)
 
@@ -2288,8 +2289,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | 99.9% | 2.61s | `receiveMessage`                                     | `chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:203:23` |
 | 99.8% | 2.61s | `(root scope) http://127.0.0.1:52789/`               | `./:1:10`                                                                          |
-| 99.8% | 2.61s | `http://127.0.0.1:52789/[7]`                         | `<unknown>`                                                                        |
 | 99.8% | 2.61s | `evaluate.sandbox/promise<`                          | `chrome://remote/content/marionette/evaluate.sys.mjs:103:29`                       |
+| 99.8% | 2.61s | `http://127.0.0.1:52789/[7]`                         | `<unknown>`                                                                        |
 | 99.6% | 2.60s | `http://127.0.0.1:52789/ line 4 > injectedScript[8]` | `<unknown>`                                                                        |
 
 ###### `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
@@ -2396,6 +2397,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  1.8% |  12.0ms | `js::RunScript`                            | `<unknown>`                                                                                                 |
 |  0.8% |   5.1ms | `0x35e6b980bad4`                           | `<unknown>`                                                                                                 |
 
+###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
+
+|      % |    Time | Callee | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 646.1ms | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
 ###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
 
 |     % |    Time | Callee           | Location                                   |
@@ -2404,12 +2411,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.4% |   2.7ms | `0x35e6b9848550` | `<unknown>`                                |
 |  0.3% |   1.9ms | `0x35e6b983dff8` | `<unknown>`                                |
 |  0.2% |   1.2ms | `0x35e6b9808f48` | `<unknown>`                                |
-
-###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
-
-|      % |    Time | Callee | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 646.1ms | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -2434,8 +2435,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Callee           | Location                                    |
 | ----: | ------: | ---------------- | ------------------------------------------- |
 | 34.6% | 124.9ms | `p`              | `./node_modules/d3/dist/d3.min.js:2:77577`  |
-|  2.8% |  10.0ms | `y`              | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  2.8% |  10.0ms | `g`              | `./node_modules/d3/dist/d3.min.js:2:223740` |
+|  2.8% |  10.0ms | `y`              | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  2.5% |   9.1ms | `0x35e6b9801308` | `<unknown>`                                 |
 |  1.1% |   3.9ms | `0x35e6b9840110` | `<unknown>`                                 |
 
@@ -2535,17 +2536,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 82.0% | 98.2ms | `js::gc::GCRuntime::minorGC(JS::GCReason, js::gcstats::PhaseKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 | 18.0% | 21.6ms | `js::Nursery::handleAllocationFailure()`                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |    Time | Callee                                                                                                                                                               | Location                                                                                                    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% | 112.7ms | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |    Time | Callee                                                                                                                                                | Location                                                                                                    |
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 112.7ms | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |    Time | Callee                                                                                                                                                               | Location                                                                                                    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% | 112.7ms | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b980849c` (`<unknown>`)
 
@@ -2603,17 +2604,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 49.1ms | `js::DelElemOperation<true>(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, bool*)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Callee                                                                                                                   | Location                                                                                                  |
-| -----: | -----: | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| 100.0% | 47.3ms | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Callee                                                            | Location                                                                                                  |
 | -----: | -----: | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | 100.0% | 47.3ms | `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                                                                                                   | Location                                                                                                  |
+| -----: | -----: | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 100.0% | 47.3ms | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b99aa340` (`<unknown>`)
 
@@ -2637,17 +2638,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.8% |  1.2ms | `js::Nursery::clearMapAndSetNurseryIterators()`                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
 |  2.7% |  1.2ms | `js::Nursery::traceRoots(js::gc::AutoGCSession&, js::gc::TenuringTracer&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
 
-###### `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Callee                                                                                   | Location                                                                                                  |
-| -----: | -----: | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 100.0% | 40.9ms | `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Callee                                                                                                                                                   | Location                                                                                                    |
 | -----: | -----: | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 40.9ms | `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                                                                   | Location                                                                                                  |
+| -----: | -----: | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 100.0% | 40.9ms | `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::promoteObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2656,23 +2657,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 90.3% | 33.6ms | `js::gc::TenuringTracer::promoteObjectSlow(JSObject*)`         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  9.7% |  3.6ms | `js::gc::TenuringTracer::promotePlainObject(js::PlainObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Callee                                             | Location                                                                                                 |
-| -----: | -----: | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% | 37.2ms | `js::gc::TenuringTracer::promoteObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Callee                                         | Location                                                                                                 |
-| -----: | -----: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% | 37.2ms | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |   Time | Callee                                                                  | Location                                                                                                 |
+| -----: | -----: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% | 37.2ms | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % |   Time | Callee                                                       | Location                                                                                                 |
 | -----: | -----: | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 100.0% | 37.2ms | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                         | Location                                                                                                 |
+| -----: | -----: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% | 37.2ms | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b98014f0` (`<unknown>`)
 
@@ -2692,6 +2693,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% | 20.6ms | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                     | Location                                                                                                       |
+| -----: | -----: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 20.6ms | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % |   Time | Callee                                                                                                                                                                                           | Location                                                                                                                     |
@@ -2699,11 +2706,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 72.6% | 15.0ms | `js::jit::Linker::newCode(JSContext*, js::jit::CodeKind, unsigned char)`                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Linker.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                      |
 | 27.4% |  5.7ms | `js::jit::CodeGeneratorShared::generateCompactNativeToBytecodeMap(JSContext*, js::jit::JitCode*, mozilla::Vector<js::jit::IonEntry::ScriptListEntry, (unsigned long)2, js::SystemAllocPolicy>&)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/CodeGenerator-shared.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % |   Time | Callee                                     | Location                                                                                                       |
-| -----: | -----: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 20.6ms | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % |   Time | Callee                                                      | Location                                                                                             |
+| -----: | -----: | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% | 20.6ms | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2711,11 +2718,25 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% | 20.6ms | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `Ion script compilation` (`<unknown>`)
 
-|      % |   Time | Callee                                                      | Location                                                                                             |
-| -----: | -----: | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% | 20.6ms | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % |   Time | Callee           | Location    |
+| ----: | -----: | ---------------- | ----------- |
+| 91.7% | 17.9ms | `0x35e6b9806ec4` | `<unknown>` |
+|  8.3% |  1.6ms | `0x35e6b9806f50` | `<unknown>` |
+
+###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % |   Time | Callee                                                                                         | Location                                                                                             |
+| ----: | -----: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 91.7% | 17.9ms | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)`          | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  8.3% |  1.6ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                                                   | Location                                                                                             |
+| -----: | -----: | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 100.0% | 19.5ms | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2726,25 +2747,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 21.5% | 4.2ms | `js::LifoAlloc::new_<js::jit::TempAllocator, js::LifoAlloc*>(js::LifoAlloc*&&)`          | `git:github.com/mozilla-firefox/firefox:js/src/ds/LifoAlloc.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 10.9% | 2.1ms | `js::jit::CreateWarpSnapshot(JSContext*, js::jit::MIRGenerator*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
 
-###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
 
-|      % |   Time | Callee                                                                   | Location                                                                                             |
-| -----: | -----: | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| 100.0% | 19.5ms | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % |   Time | Callee                                                                                         | Location                                                                                             |
-| ----: | -----: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 91.7% | 17.9ms | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)`          | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  8.3% |  1.6ms | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `Ion script compilation` (`<unknown>`)
-
-|     % |   Time | Callee           | Location    |
-| ----: | -----: | ---------------- | ----------- |
-| 91.7% | 17.9ms | `0x35e6b9806ec4` | `<unknown>` |
-|  8.3% |  1.6ms | `0x35e6b9806f50` | `<unknown>` |
+|      % |   Time | Callee                                                                                                                                                                | Location                                                                                |
+| -----: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% | 18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
 
@@ -2752,12 +2759,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | 92.9% | 17.5ms | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`      |
 |  7.1% |  1.3ms | `<alloc::raw_vec::RawVec<webrender::gpu_types::BorderInstance>>::grow_one`                                                                                   | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
-
-###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
-
-|      % |   Time | Callee                                                                                                                                                                | Location                                                                                |
-| -----: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% | 18.9ms | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `0x35e6b9806b00` (`<unknown>`)
 
@@ -2777,6 +2778,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% | 18.0ms | `js::jit::BaselineCompileFromBaselineInterpreter(JSContext*, js::jit::BaselineFrame*, unsigned char**)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `Baseline script compilation` (`<unknown>`)
+
+|      % |   Time | Callee           | Location    |
+| -----: | -----: | ---------------- | ----------- |
+| 100.0% | 18.0ms | `0x35e6b9801ec8` | `<unknown>` |
+
 ###### `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % |   Time | Callee                                                                                    | Location                                                                                                     |
@@ -2789,12 +2796,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |   Time | Callee                                                                         | Location                                                                                                     |
 | -----: | -----: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% | 18.0ms | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `Baseline script compilation` (`<unknown>`)
-
-|      % |   Time | Callee           | Location    |
-| -----: | -----: | ---------------- | ----------- |
-| 100.0% | 18.0ms | `0x35e6b9801ec8` | `<unknown>` |
 
 ###### `0x35e6b9806ec4` (`<unknown>`)
 
@@ -2820,18 +2821,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% | 16.7ms | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                                                                                                           | Location                                                                                                     |
+| -----: | -----: | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.7ms | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % |   Time | Callee                                                                                                                                                                              | Location                                                                                                    |
 | ----: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 86.8% | 14.5ms | `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)`                                        | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 13.2% |  2.2ms | `js::InternalConstructWithProvidedThis(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyConstructArgs const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Callee                                                                                                                           | Location                                                                                                     |
-| -----: | -----: | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.7ms | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::Linker::newCode(JSContext*, js::jit::CodeKind, unsigned char)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Linker.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -2840,17 +2841,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 60.5% | 9.1ms | `js::jit::ExecutableAllocator::alloc(JSContext*, unsigned long, js::jit::ExecutablePool**, js::jit::CodeKind)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/ExecutableAllocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 39.5% | 5.9ms | `js::jit::JitCode::copyFrom(js::jit::MacroAssembler&)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                 |
 
-###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
-
-|     % |  Time | Callee                                                      | Location                                                                              |
-| ----: | ----: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 17.5% | 2.3ms | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
-
 ###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
 
 |      % |   Time | Callee                                                                                                                                                                                                     | Location                                                                              |
 | -----: | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 100.0% | 12.9ms | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
+
+###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+
+|     % |  Time | Callee                                                      | Location                                                                              |
+| ----: | ----: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 17.5% | 2.3ms | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
 
 ###### `0x35e6b9930c98` (`<unknown>`)
 
@@ -2858,18 +2859,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | 100.0% | 12.8ms | `array_concat(JSContext*, unsigned int, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/builtin/Array.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % |   Time | Callee                                           | Location                                                                                                         |
+| -----: | -----: | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 12.7ms | `js::jit::BaselineCompiler::compile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % |  Time | Callee                                                 | Location                                                                                                         |
 | ----: | ----: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | 50.6% | 6.4ms | `js::jit::BaselineCompiler::finishCompile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 49.4% | 6.3ms | `js::jit::BaselineCompiler::compileImpl()`             | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % |   Time | Callee                                           | Location                                                                                                         |
-| -----: | -----: | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 12.7ms | `js::jit::BaselineCompiler::compile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b980bad4` (`<unknown>`)
 
@@ -2920,17 +2921,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% | 3.5ms | `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `alloc::alloc::realloc_nonnull` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % |  Time | Callee    | Location                                                                                                      |
-| -----: | ----: | --------- | ------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `realloc` | `git:github.com/mozilla-firefox/firefox:memory/build/malloc_decls.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % |  Time | Callee                          | Location                                                                              |
-| -----: | ----: | ------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `alloc::alloc::realloc_nonnull` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % |  Time | Callee                              | Location                                                                              |
+| -----: | ----: | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
 ###### `<alloc::alloc::Global>::grow_impl` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
@@ -2938,11 +2933,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl_runtime` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
-###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % |  Time | Callee                              | Location                                                                              |
-| -----: | ----: | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% | 3.1ms | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % |  Time | Callee                          | Location                                                                              |
+| -----: | ----: | ------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `alloc::alloc::realloc_nonnull` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+
+###### `<alloc::raw_vec::RawVecInner>::finish_grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
+
+|      % |  Time | Callee                                                   | Location                                                                              |
+| -----: | ----: | -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% | 3.1ms | `<alloc::alloc::Global as core::alloc::Allocator>::grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
 ### Hottest call stacks
 
@@ -2990,19 +2991,19 @@ Functions with the most samples collected within the function body, excluding ca
 |  7.0% |      61 | `forEach`                                                                                                                                                    | `self-hosted:107:22`                                                                                           |
 |  5.1% |      44 | `g`                                                                                                                                                          | `./node_modules/d3/dist/d3.min.js:2:231166`                                                                    |
 |  2.6% |      23 | `y/<`                                                                                                                                                        | `./node_modules/d3/dist/d3.min.js:2:2114`                                                                      |
-|  2.5% |      22 | `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)`                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
 |  2.5% |      22 | `Cc`                                                                                                                                                         | `./node_modules/d3/dist/d3.min.js:2:101940`                                                                    |
+|  2.5% |      22 | `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)`                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
 |  2.3% |      20 | `arena_t::GetNewEmptyBinRun(arena_bin_t*)`                                                                                                                   | `git:github.com/mozilla-firefox/firefox:memory/build/mozjemalloc.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  2.1% |      18 | `kc`                                                                                                                                                         | `./node_modules/d3/dist/d3.min.js:2:101413`                                                                    |
-|  1.5% |      13 | `fun_9e580`                                                                                                                                                  | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                      |
 |  1.5% |      13 | `fun_9d100`                                                                                                                                                  | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                      |
+|  1.5% |      13 | `fun_9e580`                                                                                                                                                  | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                      |
 |  1.1% |      10 | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                         |
 |  0.9% |       8 | `syscall`                                                                                                                                                    | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                      |
 |  0.7% |       6 | `nsINode::nsINode(already_AddRefed<mozilla::dom::NodeInfo>)`                                                                                                 | `git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`           |
 |  0.6% |       5 | `js::gc::ChunkBase::ChunkBase(JSRuntime*, js::gc::StoreBuffer*, js::gc::ChunkKind, unsigned char)`                                                           | `git:github.com/mozilla-firefox/firefox:js/public/HeapAPI.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
 |  0.5% |       4 | `0x35e6b980b034`                                                                                                                                             | `<unknown>`                                                                                                    |
-|  0.5% |       4 | `next`                                                                                                                                                       | `self-hosted:354:27`                                                                                           |
 |  0.5% |       4 | `Fc.visitAfter`                                                                                                                                              | `./node_modules/d3/dist/d3.min.js:2:106068`                                                                    |
+|  0.5% |       4 | `core::ptr::write::<core::sync::atomic::Atomic<usize>>`                                                                                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                         |
 
 ##### Categories
 
@@ -3020,18 +3021,18 @@ Categories accounting for at least 1.0% of self samples.
 |  2.5% |      22 | `Cc`            | `./node_modules/d3/dist/d3.min.js:2:101940` |
 |  2.1% |      18 | `kc`            | `./node_modules/d3/dist/d3.min.js:2:101413` |
 |  0.5% |       4 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
-|  0.3% |       3 | `p`             | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 |  0.3% |       3 | `l`             | `./node_modules/d3/dist/d3.min.js:2:232102` |
 |  0.3% |       3 | `l`             | `./node_modules/d3/dist/d3.min.js:2:233647` |
+|  0.3% |       3 | `p`             | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 |  0.3% |       3 | `u`             | `./node_modules/d3/dist/d3.min.js:2:231470` |
-|  0.2% |       2 | `nn`            | `./node_modules/d3/dist/d3.min.js:2:17115`  |
-|  0.2% |       2 | `each`          | `./node_modules/d3/dist/d3.min.js:2:25558`  |
 |  0.2% |       2 | `Fc.addAll`     | `./node_modules/d3/dist/d3.min.js:2:103106` |
 |  0.2% |       2 | `au`            | `./node_modules/d3/dist/d3.min.js:2:79111`  |
+|  0.2% |       2 | `each`          | `./node_modules/d3/dist/d3.min.js:2:25558`  |
+|  0.2% |       2 | `nn`            | `./node_modules/d3/dist/d3.min.js:2:17115`  |
 |  0.1% |       1 | `$c`            | `./node_modules/d3/dist/d3.min.js:2:102069` |
-|  0.1% |       1 | `h`             | `./node_modules/d3/dist/d3.min.js:2:223150` |
-|  0.1% |       1 | `Jh`            | `./node_modules/d3/dist/d3.min.js:2:131237` |
-|  0.1% |       1 | `point`         | `./node_modules/d3/dist/d3.min.js:2:131561` |
+|  0.1% |       1 | `Bf`            | `./node_modules/d3/dist/d3.min.js:2:112719` |
+|  0.1% |       1 | `Fc.cover`      | `./node_modules/d3/dist/d3.min.js:2:103455` |
+|  0.1% |       1 | `J`             | `./node_modules/d3/dist/d3.min.js:2:8205`   |
 
 ###### Native
 
@@ -3039,24 +3040,24 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | 10.1% |      88 | `poll`                                                                                                                                                                               | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                       |
 |  2.3% |      20 | `arena_t::GetNewEmptyBinRun(arena_bin_t*)`                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:memory/build/mozjemalloc.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
-|  1.5% |      13 | `fun_9e580`                                                                                                                                                                          | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                       |
 |  1.5% |      13 | `fun_9d100`                                                                                                                                                                          | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                       |
+|  1.5% |      13 | `fun_9e580`                                                                                                                                                                          | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                       |
 |  0.9% |       8 | `syscall`                                                                                                                                                                            | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                       |
 |  0.7% |       6 | `nsINode::nsINode(already_AddRefed<mozilla::dom::NodeInfo>)`                                                                                                                         | `git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
 |  0.6% |       5 | `js::gc::ChunkBase::ChunkBase(JSRuntime*, js::gc::StoreBuffer*, js::gc::ChunkKind, unsigned char)`                                                                                   | `git:github.com/mozilla-firefox/firefox:js/public/HeapAPI.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`           |
-|  0.3% |       3 | `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)`                                                                              | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`                  |
 |  0.3% |       3 | `AttrArray::GrowTo(unsigned int)`                                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
-|  0.3% |       3 | `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()`                                                                                                                     | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`           |
 |  0.3% |       3 | `MiscContainer::MiscContainer()`                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValueInlines.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  0.3% |       3 | `js::NativeObject::growSlotsPure(JSContext*, js::NativeObject*, unsigned int)`                                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+|  0.3% |       3 | `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()`                                                                                                                     | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`           |
+|  0.3% |       3 | `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)`                                                                              | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`                  |
 |  0.2% |       2 | `(anonymous namespace)::to_digits<64>(unsigned long, (anonymous namespace)::data const&)`                                                                                            | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  0.2% |       2 | `zmij::detail::write<double, true>(char*, double)`                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  0.2% |       2 | `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)`                                                                                               | `git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
-|  0.2% |       2 | `mozilla::dom::SVGElement::ParseAttribute(int, nsAtom*, nsTSubstring<char16_t> const&, nsIPrincipal*, nsAttrValue&)`                                                                 | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGElement.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
+|  0.2% |       2 | `JS::CopyLinearStringChars(char16_t*, JSLinearString*, unsigned long, unsigned long)`                                                                                                | `git:github.com/mozilla-firefox/firefox:js/public/String.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
 |  0.2% |       2 | `JS::Value::isGCThing() const`                                                                                                                                                       | `git:github.com/mozilla-firefox/firefox:js/public/Value.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  0.2% |       2 | `mozilla::SVGStringList::SVGStringList()`                                                                                                                                            | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 |  0.2% |       2 | `mozilla::LinkedListElement<mozilla::SegmentedVector<mozilla::JSHolderMap::Entry, (unsigned long)256, InfallibleAllocPolicy>::SegmentImpl<(unsigned long)14> >::LinkedListElement()` | `git:github.com/mozilla-firefox/firefox:mfbt/LinkedList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  0.2% |       2 | `nsAttrValue::nsAttrValue()`                                                                                                                                                         | `git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValue.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
+|  0.2% |       2 | `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)`                                                                                               | `git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
+|  0.2% |       2 | `mozilla::SVGStringList::SVGStringList()`                                                                                                                                            | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
+|  0.2% |       2 | `mozilla::StringBuffer::ConstructInPlace(void*, unsigned long)`                                                                                                                      | `git:github.com/mozilla-firefox/firefox:mfbt/StringBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`           |
+|  0.2% |       2 | `mozilla::detail::EntrySlot<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*> >::matchHash(unsigned int)`                                                                   | `git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
 
 ###### Standard library
 
@@ -3064,42 +3065,42 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | 7.0% |      61 | `forEach`                                                                                                                                                                                                  | `self-hosted:107:22`                                                                       |
 | 1.1% |      10 | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>`                                               | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`     |
-| 0.5% |       4 | `next`                                                                                                                                                                                                     | `self-hosted:354:27`                                                                       |
 | 0.5% |       4 | `core::ptr::write::<core::sync::atomic::Atomic<usize>>`                                                                                                                                                    | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`     |
-| 0.1% |       1 | `forEach`                                                                                                                                                                                                  | `self-hosted:2503:20`                                                                      |
-| 0.1% |       1 | `valueOf`                                                                                                                                                                                                  | `self-hosted:2675:24`                                                                      |
-| 0.1% |       1 | `<u8>::is_ascii_alphabetic`                                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`     |
-| 0.1% |       1 | `core::sync::atomic::atomic_load::<u32, false>`                                                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs` |
-| 0.1% |       1 | `core::mem::replace::<core::option::Option<core::option::Option<u8>>>`                                                                                                                                     | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`     |
+| 0.5% |       4 | `next`                                                                                                                                                                                                     | `self-hosted:354:27`                                                                       |
 | 0.1% |       1 | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`      |
+| 0.1% |       1 | `<u8>::is_ascii_alphabetic`                                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`     |
+| 0.1% |       1 | `core::mem::replace::<core::option::Option<core::option::Option<u8>>>`                                                                                                                                     | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`     |
 | 0.1% |       1 | `core::ptr::drop_glue::<selectors::nth_index_cache::NthIndexOfSelectorsCaches>`                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`     |
+| 0.1% |       1 | `core::sync::atomic::atomic_load::<u32, false>`                                                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs` |
+| 0.1% |       1 | `forEach`                                                                                                                                                                                                  | `self-hosted:2503:20`                                                                      |
 | 0.1% |       1 | `hasOwnProperty`                                                                                                                                                                                           | `self-hosted:2678:31`                                                                      |
 | 0.1% |       1 | `test`                                                                                                                                                                                                     | `self-hosted:4049:20`                                                                      |
+| 0.1% |       1 | `valueOf`                                                                                                                                                                                                  | `self-hosted:2675:24`                                                                      |
 
 ###### JIT
 
 |    % | Samples | Function         | Location    |
 | ---: | ------: | ---------------- | ----------- |
 | 0.5% |       4 | `0x35e6b980b034` | `<unknown>` |
-| 0.3% |       3 | `0x35e6b98400c0` | `<unknown>` |
 | 0.3% |       3 | `0x35e6b980b394` | `<unknown>` |
-| 0.2% |       2 | `0x35e6b980b008` | `<unknown>` |
-| 0.2% |       2 | `0x35e6b980b47c` | `<unknown>` |
+| 0.3% |       3 | `0x35e6b98400c0` | `<unknown>` |
 | 0.2% |       2 | `0x35e6b980afac` | `<unknown>` |
-| 0.2% |       2 | `0x35e6b980b448` | `<unknown>` |
+| 0.2% |       2 | `0x35e6b980b008` | `<unknown>` |
 | 0.2% |       2 | `0x35e6b980b3b4` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b98476c0` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b9840104` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b9845db8` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b98403b8` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b9863a98` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b986ec00` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b9893be0` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b99a7d80` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b999af90` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b980b41c` | `<unknown>` |
+| 0.2% |       2 | `0x35e6b980b448` | `<unknown>` |
+| 0.2% |       2 | `0x35e6b980b47c` | `<unknown>` |
 | 0.1% |       1 | `0x35e6b9802df0` | `<unknown>` |
-| 0.1% |       1 | `0x35e6b98442b0` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b9806480` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980894c` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980ac68` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980aff8` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b368` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b398` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b3a8` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b41c` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b43c` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b4a0` | `<unknown>` |
+| 0.1% |       1 | `0x35e6b980b4a8` | `<unknown>` |
 
 ###### Garbage collector
 
@@ -3107,14 +3108,14 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | 2.5% |      22 | `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)`                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                 |
 | 0.3% |       3 | `js::gc::BufferAllocator::FreeRegion::FreeRegion(unsigned long, bool)`                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/gc/BufferAllocatorInternals.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 0.2% |       2 | `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)`                                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`               |
-| 0.2% |       2 | `js::GCData<js::HeapSlot*>::get() const`                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
 | 0.2% |       2 | `js::BarrieredBase<unsigned int>::BarrieredBase(unsigned int const&)`                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
-| 0.1% |       1 | `js::gc::HeaderWord::get() const`                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                     |
-| 0.1% |       1 | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
-| 0.1% |       1 | `nsCycleCollector::SuspectNurseryEntries()`                                                                                                                          | `git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
-| 0.1% |       1 | `js::NativeObject::initFixedSlots(unsigned int)`                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
+| 0.2% |       2 | `js::GCData<js::HeapSlot*>::get() const`                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
+| 0.2% |       2 | `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)`                                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`               |
 | 0.1% |       1 | `js::GCData<unsigned int>::get() const`                                                                                                                              | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
+| 0.1% |       1 | `js::NativeObject::initFixedSlots(unsigned int)`                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
+| 0.1% |       1 | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
+| 0.1% |       1 | `js::gc::HeaderWord::get() const`                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                     |
+| 0.1% |       1 | `nsCycleCollector::SuspectNurseryEntries()`                                                                                                                          | `git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 
 ###### Compiler
 
@@ -3123,13 +3124,13 @@ Categories accounting for at least 1.0% of self samples.
 | 0.2% |       2 | `js::jit::BufferOffset::assigned() const`                                                                                                                                                                                                                                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                  |
 | 0.1% |       1 | `js::frontend::ParseNode::getKind() const`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/frontend/ParseNode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`                             |
 | 0.1% |       1 | `js::jit::AssemblerBufferWithConstantPools<vixl::Instruction, vixl::MozBaseAssembler, js::jit::AssemblerBufferSettings{(unsigned long)4, (unsigned int)1, (unsigned int)1, (unsigned int)1, (unsigned int)0, (unsigned int)3573751839, (unsigned int)3573751839, (unsigned int)2, (unsigned long)128, (unsigned long)16}>::hasSpaceForInsts(unsigned int, unsigned int, unsigned int) const` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 0.1% |       1 | `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)`                                                                                                                                                                                                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                   |
+| 0.1% |       1 | `js::jit::InlinableNativeIRGenerator::tryAttachStub()`                                                                                                                                                                                                                                                                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                  |
+| 0.1% |       1 | `js::jit::JitCodeHeader::init(js::jit::JitCode*)`                                                                                                                                                                                                                                                                                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
 | 0.1% |       1 | `js::jit::JitcodeRegionEntry::WriteHead(js::jit::CompactBufferWriter&, unsigned int, unsigned char)`                                                                                                                                                                                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/JitcodeMap.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                               |
 | 0.1% |       1 | `js::jit::PushLexicalEnv(JSContext*, js::jit::BaselineFrame*, JS::Handle<js::LexicalScope*>)`                                                                                                                                                                                                                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
-| 0.1% |       1 | `vixl::Instruction::GetBranchType() const`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`               |
 | 0.1% |       1 | `vixl::Assembler::LoadOpFor(vixl::CPURegister const&)`                                                                                                                                                                                                                                                                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Assembler-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                |
-| 0.1% |       1 | `js::jit::JitCodeHeader::init(js::jit::JitCode*)`                                                                                                                                                                                                                                                                                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.1% |       1 | `js::jit::InlinableNativeIRGenerator::tryAttachStub()`                                                                                                                                                                                                                                                                                                                                       | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                  |
+| 0.1% |       1 | `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)`                                                                                                                                                                                                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                   |
+| 0.1% |       1 | `vixl::Instruction::GetBranchType() const`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`               |
 
 ##### Lines
 
@@ -3171,17 +3172,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |      23 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                  |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
-| 100.0% |      22 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:20` |
-
 ###### `Cc` (`./node_modules/d3/dist/d3.min.js:2:101940`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |      22 | `./node_modules/d3/dist/d3.min.js:2` |
+
+###### `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                  |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |      22 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:20` |
 
 ###### `arena_t::GetNewEmptyBinRun(arena_bin_t*)` (`git:github.com/mozilla-firefox/firefox:memory/build/mozjemalloc.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3213,12 +3214,6 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | --------------------------------------------------------------------------------------------------------- |
 | 100.0% |       5 | `git:github.com/mozilla-firefox/firefox:js/public/HeapAPI.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:112` |
 
-###### `next` (`self-hosted:354:27`)
-
-|      % | Samples | Location          |
-| -----: | ------: | ----------------- |
-| 100.0% |       4 | `self-hosted:354` |
-
 ###### `Fc.visitAfter` (`./node_modules/d3/dist/d3.min.js:2:106068`)
 
 |      % | Samples | Location                             |
@@ -3231,11 +3226,11 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:1966` |
 
-###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
+###### `next` (`self-hosted:354:27`)
 
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
+|      % | Samples | Location          |
+| -----: | ------: | ----------------- |
+| 100.0% |       4 | `self-hosted:354` |
 
 ###### `l` (`./node_modules/d3/dist/d3.min.js:2:232102`)
 
@@ -3249,29 +3244,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
 
+###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
+
 ###### `u` (`./node_modules/d3/dist/d3.min.js:2:231470`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` (`file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`)
-
-|      % | Samples | Location                                                                                           |
-| -----: | ------: | -------------------------------------------------------------------------------------------------- |
-| 100.0% |       3 | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h:180` |
-
 ###### `AttrArray::GrowTo(unsigned int)` (`git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                     |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% |       3 | `git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:412` |
-
-###### `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()` (`git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                  |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
-| 100.0% |       3 | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:499` |
 
 ###### `MiscContainer::MiscContainer()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValueInlines.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3286,23 +3275,23 @@ Lines with the largest contribution to each function's self samples.
 | 66.7% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:446` |
 | 33.3% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:466` |
 
+###### `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()` (`git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                  |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |       3 | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:499` |
+
+###### `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` (`file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`)
+
+|      % | Samples | Location                                                                                           |
+| -----: | ------: | -------------------------------------------------------------------------------------------------- |
+| 100.0% |       3 | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h:180` |
+
 ###### `js::gc::BufferAllocator::FreeRegion::FreeRegion(unsigned long, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/BufferAllocatorInternals.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                                   |
 | -----: | ------: | -------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       3 | `git:github.com/mozilla-firefox/firefox:js/src/gc/BufferAllocatorInternals.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:496` |
-
-###### `nn` (`./node_modules/d3/dist/d3.min.js:2:17115`)
-
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
-
-###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
-
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
 
 ###### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103106`)
 
@@ -3316,30 +3305,29 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
 
+###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
+
+###### `nn` (`./node_modules/d3/dist/d3.min.js:2:17115`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
+
 ###### `(anonymous namespace)::to_digits<64>(unsigned long, (anonymous namespace)::data const&)` (`git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf:907` |
 
-###### `zmij::detail::write<double, true>(char*, double)` (`git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `JS::CopyLinearStringChars(char16_t*, JSLinearString*, unsigned long, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/public/String.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Location                                                                                                 |
-| ----: | ------: | -------------------------------------------------------------------------------------------------------- |
-| 50.0% |       1 | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf:1330` |
-| 50.0% |       1 | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf:1341` |
-
-###### `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                   |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:113` |
-
-###### `mozilla::dom::SVGElement::ParseAttribute(int, nsAtom*, nsTSubstring<char16_t> const&, nsIPrincipal*, nsAttrValue&)` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGElement.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Location                                                                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ |
-| 50.0% |       1 | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGElement.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:451` |
+|      % | Samples | Location                                                                                                 |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/public/String.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:561` |
 
 ###### `JS::Value::isGCThing() const` (`git:github.com/mozilla-firefox/firefox:js/public/Value.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3347,29 +3335,41 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/public/Value.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:886` |
 
-###### `mozilla::SVGStringList::SVGStringList()` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                     |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:26` |
-
 ###### `mozilla::LinkedListElement<mozilla::SegmentedVector<mozilla::JSHolderMap::Entry, (unsigned long)256, InfallibleAllocPolicy>::SegmentImpl<(unsigned long)14> >::LinkedListElement()` (`git:github.com/mozilla-firefox/firefox:mfbt/LinkedList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/LinkedList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:178` |
 
-###### `nsAttrValue::nsAttrValue()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValue.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                       |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValue.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:243` |
+|      % | Samples | Location                                                                                                   |
+| -----: | ------: | ---------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:113` |
 
-###### `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `mozilla::SVGStringList::SVGStringList()` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                      |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:1004` |
+|      % | Samples | Location                                                                                                     |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:26` |
+
+###### `mozilla::StringBuffer::ConstructInPlace(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/StringBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                 |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/StringBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:85` |
+
+###### `mozilla::detail::EntrySlot<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*> >::matchHash(unsigned int)` (`git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:1241` |
+
+###### `js::BarrieredBase<unsigned int>::BarrieredBase(unsigned int const&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                  |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:529` |
 
 ###### `js::GCData<js::HeapSlot*>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3377,11 +3377,11 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | --------------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:587` |
 
-###### `js::BarrieredBase<unsigned int>::BarrieredBase(unsigned int const&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                  |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:529` |
+|      % | Samples | Location                                                                                                      |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:1004` |
 
 ###### `js::jit::BufferOffset::assigned() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3395,53 +3395,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `h` (`./node_modules/d3/dist/d3.min.js:2:223150`)
+###### `Bf` (`./node_modules/d3/dist/d3.min.js:2:112719`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `Jh` (`./node_modules/d3/dist/d3.min.js:2:131237`)
+###### `Fc.cover` (`./node_modules/d3/dist/d3.min.js:2:103455`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `point` (`./node_modules/d3/dist/d3.min.js:2:131561`)
+###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
-
-###### `forEach` (`self-hosted:2503:20`)
-
-|      % | Samples | Location           |
-| -----: | ------: | ------------------ |
-| 100.0% |       1 | `self-hosted:2503` |
-
-###### `valueOf` (`self-hosted:2675:24`)
-
-|      % | Samples | Location           |
-| -----: | ------: | ------------------ |
-| 100.0% |       1 | `self-hosted:2675` |
-
-###### `<u8>::is_ascii_alphabetic` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`)
-
-|      % | Samples | Location                                                                                   |
-| -----: | ------: | ------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs:829` |
-
-###### `core::sync::atomic::atomic_load::<u32, false>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs`)
-
-|      % | Samples | Location                                                                                        |
-| -----: | ------: | ----------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4319` |
-
-###### `core::mem::replace::<core::option::Option<core::option::Option<u8>>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`)
-
-|      % | Samples | Location                                                                                   |
-| -----: | ------: | ------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs:978` |
 
 ###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
 
@@ -3449,11 +3419,35 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs:1811` |
 
+###### `<u8>::is_ascii_alphabetic` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`)
+
+|      % | Samples | Location                                                                                   |
+| -----: | ------: | ------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs:829` |
+
+###### `core::mem::replace::<core::option::Option<core::option::Option<u8>>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`)
+
+|      % | Samples | Location                                                                                   |
+| -----: | ------: | ------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs:978` |
+
 ###### `core::ptr::drop_glue::<selectors::nth_index_cache::NthIndexOfSelectorsCaches>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
 |      % | Samples | Location                                                                                   |
 | -----: | ------: | ------------------------------------------------------------------------------------------ |
 | 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:848` |
+
+###### `core::sync::atomic::atomic_load::<u32, false>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs`)
+
+|      % | Samples | Location                                                                                        |
+| -----: | ------: | ----------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4319` |
+
+###### `forEach` (`self-hosted:2503:20`)
+
+|      % | Samples | Location           |
+| -----: | ------: | ------------------ |
+| 100.0% |       1 | `self-hosted:2503` |
 
 ###### `hasOwnProperty` (`self-hosted:2678:31`)
 
@@ -3467,11 +3461,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------ |
 | 100.0% |       1 | `self-hosted:4049` |
 
-###### `js::gc::HeaderWord::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `valueOf` (`self-hosted:2675:24`)
 
-|      % | Samples | Location                                                                                               |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:114` |
+|      % | Samples | Location           |
+| -----: | ------: | ------------------ |
+| 100.0% |       1 | `self-hosted:2675` |
+
+###### `js::GCData<unsigned int>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                  |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:587` |
 
 ###### `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3479,17 +3479,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:229` |
 
+###### `js::gc::HeaderWord::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                               |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:114` |
+
 ###### `nsCycleCollector::SuspectNurseryEntries()` (`git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                               |
 | -----: | ------: | ---------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:3566` |
-
-###### `js::GCData<unsigned int>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                  |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:587` |
 
 ###### `js::frontend::ParseNode::getKind() const` (`git:github.com/mozilla-firefox/firefox:js/src/frontend/ParseNode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3503,11 +3503,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:931` |
 
-###### `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::InlinableNativeIRGenerator::tryAttachStub()` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                                    |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:195` |
+|      % | Samples | Location                                                                                                       |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:13316` |
+
+###### `js::jit::JitCodeHeader::init(js::jit::JitCode*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Location                                                                                                 |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:630` |
 
 ###### `js::jit::JitcodeRegionEntry::WriteHead(js::jit::CompactBufferWriter&, unsigned int, unsigned char)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/JitcodeMap.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3521,29 +3527,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:1370` |
 
-###### `vixl::Instruction::GetBranchType() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Location                                                                                                                        |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:716` |
-
 ###### `vixl::Assembler::LoadOpFor(vixl::CPURegister const&)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Assembler-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Location                                                                                                                        |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Assembler-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:4649` |
 
-###### `js::jit::JitCodeHeader::init(js::jit::JitCode*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                 |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:630` |
+|      % | Samples | Location                                                                                                                    |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:195` |
 
-###### `js::jit::InlinableNativeIRGenerator::tryAttachStub()` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `vixl::Instruction::GetBranchType() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Location                                                                                                       |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf:13316` |
+|      % | Samples | Location                                                                                                                        |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf:716` |
 
 ##### Callers
 
@@ -3594,18 +3594,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 56.5% |      13 | `p`    | `./node_modules/d3/dist/d3.min.js:2:1697` |
 | 43.5% |      10 | `g`    | `./node_modules/d3/dist/d3.min.js:2:1758` |
 
-###### `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                                   | Location                                                                                                  |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| 100.0% |      22 | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `Cc` (`./node_modules/d3/dist/d3.min.js:2:101940`)
 
 |     % | Samples | Caller          | Location                                    |
 | ----: | ------: | --------------- | ------------------------------------------- |
 | 86.4% |      19 | `Fc.visit`      | `./node_modules/d3/dist/d3.min.js:2:105700` |
 | 13.6% |       3 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
+
+###### `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                                                   | Location                                                                                                  |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |      22 | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `arena_t::GetNewEmptyBinRun(arena_bin_t*)` (`git:github.com/mozilla-firefox/firefox:memory/build/mozjemalloc.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3619,6 +3619,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------- |
 | 100.0% |      18 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
 
+###### `fun_9d100` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|     % | Samples | Caller                                                                      | Location                                                                                                        |
+| ----: | ------: | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 61.5% |       8 | `memcpy (libxul.so)`                                                        | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/aarch64-linux-gnu/bits/string_fortified.h` |
+| 23.1% |       3 | `memcpy (firefox-bin)`                                                      | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/aarch64-linux-gnu/bits/string_fortified.h` |
+| 15.4% |       2 | `js::NativeObject::growElementsNoWatchtowerCheck(JSContext*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+
 ###### `fun_9e580` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Caller                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Location                                                                                                        |
@@ -3627,14 +3635,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 15.4% |       2 | `std::__atomic_base<unsigned long>::__atomic_base()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/atomic_base.h`                 |
 |  7.7% |       1 | `mozilla::detail::HashTable<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*>, mozilla::HashMap<void*, mozilla::JSHolderMap::Entry*, mozilla::DefaultHasher<void*, void>, InfallibleAllocPolicy>::MapHashPolicy, InfallibleAllocPolicy>::createTable(InfallibleAllocPolicy&, unsigned int, mozilla::detail::HashTable<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*>, mozilla::HashMap<void*, mozilla::JSHolderMap::Entry*, mozilla::DefaultHasher<void*, void>, InfallibleAllocPolicy>::MapHashPolicy, InfallibleAllocPolicy>::FailureBehavior)::{lambda(mozilla::detail::EntrySlot<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*> >&)#1}::operator()(mozilla::detail::EntrySlot<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*> >&) const`                                                                                                                               | `git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
 |  7.7% |       1 | `std::__fill_a1<js::detail::OrderedHashTableImpl<js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::Entry, js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::MapOps>::Data**, std::nullptr_t>(js::detail::OrderedHashTableImpl<js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::Entry, js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::MapOps>::Data**, js::detail::OrderedHashTableImpl<js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::Entry, js::OrderedHashMapImpl<js::PreBarriered<js::HashableValue>, js::HeapPtr<JS::Value>, js::HashableValueHasher>::MapOps>::Data**, std::nullptr_t const&)` | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/stl_algobase.h`                |
-
-###### `fun_9d100` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|     % | Samples | Caller                                                                      | Location                                                                                                        |
-| ----: | ------: | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 61.5% |       8 | `memcpy (libxul.so)`                                                        | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/aarch64-linux-gnu/bits/string_fortified.h` |
-| 23.1% |       3 | `memcpy (firefox-bin)`                                                      | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/aarch64-linux-gnu/bits/string_fortified.h` |
-| 15.4% |       2 | `js::NativeObject::growElementsNoWatchtowerCheck(JSContext*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 
 ###### `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
@@ -3669,12 +3669,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------- | ------------------------------------------ |
 | 100.0% |       4 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
-###### `next` (`self-hosted:354:27`)
-
-|      % | Samples | Caller | Location                                  |
-| -----: | ------: | ------ | ----------------------------------------- |
-| 100.0% |       4 | `J`    | `./node_modules/d3/dist/d3.min.js:2:8205` |
-
 ###### `Fc.visitAfter` (`./node_modules/d3/dist/d3.min.js:2:106068`)
 
 |     % | Samples | Caller | Location                                    |
@@ -3688,11 +3682,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_alloc::<<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_with_size<alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::{closure#0}, alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>` | `git:github.com/mozilla-firefox/firefox:servo/components/servo_arc/lib.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
+###### `next` (`self-hosted:354:27`)
 
-|      % | Samples | Caller    | Location             |
-| -----: | ------: | --------- | -------------------- |
-| 100.0% |       3 | `forEach` | `self-hosted:107:22` |
+|      % | Samples | Caller | Location                                  |
+| -----: | ------: | ------ | ----------------------------------------- |
+| 100.0% |       4 | `J`    | `./node_modules/d3/dist/d3.min.js:2:8205` |
 
 ###### `l` (`./node_modules/d3/dist/d3.min.js:2:232102`)
 
@@ -3706,30 +3700,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------- | ------------------------------------------- |
 | 100.0% |       3 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
 
+###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
+
+|      % | Samples | Caller    | Location             |
+| -----: | ------: | --------- | -------------------- |
+| 100.0% |       3 | `forEach` | `self-hosted:107:22` |
+
 ###### `u` (`./node_modules/d3/dist/d3.min.js:2:231470`)
 
 |      % | Samples | Caller          | Location                                    |
 | -----: | ------: | --------------- | ------------------------------------------- |
 | 100.0% |       3 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
 
-###### `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` (`file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`)
-
-|      % | Samples | Caller                                                                                             | Location                                                                                       |
-| -----: | ------: | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 100.0% |       3 | `std::unique_ptr<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h` |
-
 ###### `AttrArray::GrowTo(unsigned int)` (`git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                            | Location                                                                                                 |
 | -----: | ------: | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 100.0% |       3 | `AttrArray::GrowBy(unsigned int)` | `git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()` (`git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Caller                                                                             | Location                                                                                              |
-| ----: | ------: | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 66.7% |       2 | `nsTArray_Impl<nsTString<char16_t>, nsTArrayFallibleAllocator>::nsTArray_Impl()`   | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 33.3% |       1 | `nsTArray_Impl<mozilla::SVGTransform, nsTArrayFallibleAllocator>::nsTArray_Impl()` | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `MiscContainer::MiscContainer()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValueInlines.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3741,15 +3728,22 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller           | Location    |
 | ----: | ------: | ---------------- | ----------- |
+| 33.3% |       1 | `0x35e6b98c5acc` | `<unknown>` |
 | 33.3% |       1 | `0x35e6b98c5d34` | `<unknown>` |
 | 33.3% |       1 | `0x35e6b98c687c` | `<unknown>` |
-| 33.3% |       1 | `0x35e6b98c5acc` | `<unknown>` |
 
-###### `0x35e6b98400c0` (`<unknown>`)
+###### `nsTArray_base<nsTArray_RelocateUsingMemutils>::nsTArray_base()` (`git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       3 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
+|     % | Samples | Caller                                                                             | Location                                                                                              |
+| ----: | ------: | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 66.7% |       2 | `nsTArray_Impl<nsTString<char16_t>, nsTArrayFallibleAllocator>::nsTArray_Impl()`   | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 33.3% |       1 | `nsTArray_Impl<mozilla::SVGTransform, nsTArrayFallibleAllocator>::nsTArray_Impl()` | `git:github.com/mozilla-firefox/firefox:xpcom/ds/nsTArray.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `std::__uniq_ptr_impl<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` (`file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h`)
+
+|      % | Samples | Caller                                                                                             | Location                                                                                       |
+| -----: | ------: | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 100.0% |       3 | `std::unique_ptr<AttrArray::Impl, std::default_delete<AttrArray::Impl> >::reset(AttrArray::Impl*)` | `file:///builds/worker/fetches/sysroot-aarch64-linux-gnu/usr/include/c++/11/bits/unique_ptr.h` |
 
 ###### `0x35e6b980b394` (`<unknown>`)
 
@@ -3757,23 +3751,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------- | ------------------------------------------- |
 | 100.0% |       3 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
 
+###### `0x35e6b98400c0` (`<unknown>`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       3 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
+
 ###### `js::gc::BufferAllocator::FreeRegion::FreeRegion(unsigned long, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/BufferAllocatorInternals.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                     | Location                                                                                                        |
 | -----: | ------: | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       3 | `js::gc::BufferAllocator::allocNewSmallRegion(bool, bool)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/BufferAllocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nn` (`./node_modules/d3/dist/d3.min.js:2:17115`)
-
-|      % | Samples | Caller | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% |       2 | `rn`   | `./node_modules/d3/dist/d3.min.js:2:17402` |
-
-###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
-
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       2 | `remove` | `./node_modules/d3/dist/d3.min.js:2:27077` |
 
 ###### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103106`)
 
@@ -3787,29 +3775,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------- | ------------------------------------------ |
 | 100.0% |       2 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
+###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
+
+|      % | Samples | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% |       2 | `remove` | `./node_modules/d3/dist/d3.min.js:2:27077` |
+
+###### `nn` (`./node_modules/d3/dist/d3.min.js:2:17115`)
+
+|      % | Samples | Caller | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% |       2 | `rn`   | `./node_modules/d3/dist/d3.min.js:2:17402` |
+
 ###### `(anonymous namespace)::to_digits<64>(unsigned long, (anonymous namespace)::data const&)` (`git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                             | Location                                                                                            |
 | -----: | ------: | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `zmij::detail::write<double, true>(char*, double)` | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `zmij::detail::write<double, true>(char*, double)` (`git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `JS::CopyLinearStringChars(char16_t*, JSLinearString*, unsigned long, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/public/String.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                 | Location                                                                                           |
-| -----: | ------: | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `zmij::write_ecmascript(char*, unsigned long, double)` | `git:github.com/mozilla-firefox/firefox:mfbt/zmij/zmij.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                              | Location                                                                                                     |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       2 | `js::NewInlineString<(js::AllowGC)1, unsigned char>(JSContext*, mozilla::Range<unsigned char const>, js::gc::Heap)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/StringType-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::dom::SVGElement::ParseAttribute(int, nsAtom*, nsTSubstring<char16_t> const&, nsIPrincipal*, nsAttrValue&)` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGElement.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                                                                                         | Location                                                                                               |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| 100.0% |       2 | `mozilla::dom::Element::SetAttr(int, nsAtom*, nsAtom*, nsTSubstring<char16_t> const&, nsIPrincipal*, bool, mozilla::dom::IsKnownNewAttr)::$_0::operator()(nsAttrValue&) const` | `git:github.com/mozilla-firefox/firefox:dom/base/Element.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                                | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `JS::CopyStringChars(JSContext*, char16_t*, JSString*, unsigned long, unsigned long)` | `git:github.com/mozilla-firefox/firefox:js/public/String.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `JS::Value::isGCThing() const` (`git:github.com/mozilla-firefox/firefox:js/public/Value.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3817,29 +3805,61 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `js::InternalBarrierMethods<JS::Value, void>::preBarrier(JS::Value const&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `mozilla::SVGStringList::SVGStringList()` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                               | Location                                                                                               |
-| -----: | ------: | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| 100.0% |       2 | `mozilla::dom::SVGTests::SVGTests()` | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGTests.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `mozilla::LinkedListElement<mozilla::SegmentedVector<mozilla::JSHolderMap::Entry, (unsigned long)256, InfallibleAllocPolicy>::SegmentImpl<(unsigned long)14> >::LinkedListElement()` (`git:github.com/mozilla-firefox/firefox:mfbt/LinkedList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                                                                                            | Location                                                                                                 |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `mozilla::SegmentedVector<mozilla::JSHolderMap::Entry, (unsigned long)256, InfallibleAllocPolicy>::SegmentImpl<(unsigned long)14>::SegmentImpl()` | `git:github.com/mozilla-firefox/firefox:mfbt/SegmentedVector.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `nsAttrValue::nsAttrValue()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsAttrValue.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `mozilla::PodCopy<unsigned char>(unsigned char*, unsigned char const*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/PodOperations.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                      | Location                                                                                                 |
-| -----: | ------: | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `AttrArray::AddNewAttribute<nsAtom>(nsAtom*, nsAttrValue&)` | `git:github.com/mozilla-firefox/firefox:dom/base/AttrArray.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                                                              | Location                                                                                                     |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       2 | `js::NewInlineString<(js::AllowGC)1, unsigned char>(JSContext*, mozilla::Range<unsigned char const>, js::gc::Heap)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/StringType-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `mozilla::SVGStringList::SVGStringList()` (`git:github.com/mozilla-firefox/firefox:dom/svg/SVGStringList.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                               | Location                                                                                               |
+| -----: | ------: | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| 100.0% |       2 | `mozilla::dom::SVGTests::SVGTests()` | `git:github.com/mozilla-firefox/firefox:dom/svg/SVGTests.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `mozilla::StringBuffer::ConstructInPlace(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:mfbt/StringBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                       | Location                                                                                              |
+| -----: | ------: | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `mozilla::StringBuffer::Alloc(unsigned long, mozilla::Maybe<unsigned long>)` | `git:github.com/mozilla-firefox/firefox:mfbt/StringBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `mozilla::detail::EntrySlot<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*> >::matchHash(unsigned int)` (`git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Location                                                                                           |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `mozilla::detail::HashTable<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*>, mozilla::HashMap<void*, mozilla::JSHolderMap::Entry*, mozilla::DefaultHasher<void*, void>, InfallibleAllocPolicy>::MapHashPolicy, InfallibleAllocPolicy>::lookup<(mozilla::detail::HashTable<mozilla::HashMapEntry<void*, mozilla::JSHolderMap::Entry*>, mozilla::HashMap<void*, mozilla::JSHolderMap::Entry*, mozilla::DefaultHasher<void*, void>, InfallibleAllocPolicy>::MapHashPolicy, InfallibleAllocPolicy>::LookupReason)1>(void* const&, unsigned int) const` | `git:github.com/mozilla-firefox/firefox:mfbt/HashTable.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `0x35e6b980afac` (`<unknown>`)
+
+|     % | Samples | Caller | Location                                    |
+| ----: | ------: | ------ | ------------------------------------------- |
+| 50.0% |       1 | `kc`   | `./node_modules/d3/dist/d3.min.js:2:101413` |
+| 50.0% |       1 | `u`    | `./node_modules/d3/dist/d3.min.js:2:231470` |
 
 ###### `0x35e6b980b008` (`<unknown>`)
 
 |      % | Samples | Caller     | Location                                    |
 | -----: | ------: | ---------- | ------------------------------------------- |
 | 100.0% |       2 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b3b4` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       2 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b448` (`<unknown>`)
+
+|     % | Samples | Caller          | Location                                    |
+| ----: | ------: | --------------- | ------------------------------------------- |
+| 50.0% |       1 | `Fc.addAll`     | `./node_modules/d3/dist/d3.min.js:2:103106` |
+| 50.0% |       1 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
 
 ###### `0x35e6b980b47c` (`<unknown>`)
 
@@ -3848,31 +3868,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
 | 50.0% |       1 | `kc`        | `./node_modules/d3/dist/d3.min.js:2:101413` |
 
-###### `0x35e6b980afac` (`<unknown>`)
+###### `js::BarrieredBase<unsigned int>::BarrieredBase(unsigned int const&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Caller | Location                                    |
-| ----: | ------: | ------ | ------------------------------------------- |
-| 50.0% |       1 | `u`    | `./node_modules/d3/dist/d3.min.js:2:231470` |
-| 50.0% |       1 | `kc`   | `./node_modules/d3/dist/d3.min.js:2:101413` |
-
-###### `0x35e6b980b448` (`<unknown>`)
-
-|     % | Samples | Caller          | Location                                    |
-| ----: | ------: | --------------- | ------------------------------------------- |
-| 50.0% |       1 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
-| 50.0% |       1 | `Fc.addAll`     | `./node_modules/d3/dist/d3.min.js:2:103106` |
-
-###### `0x35e6b980b3b4` (`<unknown>`)
-
-|      % | Samples | Caller     | Location                                    |
-| -----: | ------: | ---------- | ------------------------------------------- |
-| 100.0% |       2 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
-
-###### `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                                 | Location                                                                                                 |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                  | Location                                                                                              |
+| -----: | ------: | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `js::GCData<unsigned int>::GCData(unsigned int const&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::GCData<js::HeapSlot*>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -3880,18 +3880,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `js::GCData<js::HeapSlot*>::operator js::HeapSlot*() const` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::BarrieredBase<unsigned int>::BarrieredBase(unsigned int const&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                  | Location                                                                                              |
-| -----: | ------: | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `js::GCData<unsigned int>::GCData(unsigned int const&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                                                                 | Location                                                                                                 |
+| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::BufferOffset::assigned() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBuffer.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % | Samples | Caller                                                       | Location                                                                                                                                  |
 | ----: | ------: | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 50.0% |       1 | `js::jit::Pool::checkFull(unsigned long) const`              | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 50.0% |       1 | `js::jit::BranchDeadlineSet<(unsigned int)2>::empty() const` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 50.0% |       1 | `js::jit::Pool::checkFull(unsigned long) const`              | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `$c` (`./node_modules/d3/dist/d3.min.js:2:102069`)
 
@@ -3899,53 +3899,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |       1 | `a`    | `./node_modules/d3/dist/d3.min.js:2:231005` |
 
-###### `h` (`./node_modules/d3/dist/d3.min.js:2:223150`)
+###### `Bf` (`./node_modules/d3/dist/d3.min.js:2:112719`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       1 | `Yf`   | `./node_modules/d3/dist/d3.min.js:2:112830` |
+
+###### `Fc.cover` (`./node_modules/d3/dist/d3.min.js:2:103455`)
+
+|      % | Samples | Caller      | Location                                    |
+| -----: | ------: | ----------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
+
+###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
 
 |      % | Samples | Caller | Location                                    |
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |       1 | `d`    | `./node_modules/d3/dist/d3.min.js:2:223501` |
-
-###### `Jh` (`./node_modules/d3/dist/d3.min.js:2:131237`)
-
-|      % | Samples | Caller  | Location                                    |
-| -----: | ------: | ------- | ------------------------------------------- |
-| 100.0% |       1 | `point` | `./node_modules/d3/dist/d3.min.js:2:131561` |
-
-###### `point` (`./node_modules/d3/dist/d3.min.js:2:131561`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       1 | `Bf`   | `./node_modules/d3/dist/d3.min.js:2:112719` |
-
-###### `forEach` (`self-hosted:2503:20`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       1 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
-
-###### `valueOf` (`self-hosted:2675:24`)
-
-|      % | Samples | Caller          | Location    |
-| -----: | ------: | --------------- | ----------- |
-| 100.0% |       1 | `js::RunScript` | `<unknown>` |
-
-###### `<u8>::is_ascii_alphabetic` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`)
-
-|      % | Samples | Caller                                                                          | Location                                                                                                                              |
-| -----: | ------: | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `<style::values::specified::svg_path::PathParser>::parse_line_abs::{closure#0}` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `core::sync::atomic::atomic_load::<u32, false>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs`)
-
-|      % | Samples | Caller                                    | Location                                                                                   |
-| -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `<core::sync::atomic::Atomic<u32>>::load` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs` |
-
-###### `core::mem::replace::<core::option::Option<core::option::Option<u8>>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`)
-
-|      % | Samples | Caller                                                      | Location                                                                              |
-| -----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
 
 ###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
 
@@ -3953,11 +3923,35 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
 
+###### `<u8>::is_ascii_alphabetic` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/num/mod.rs`)
+
+|      % | Samples | Caller                                                                          | Location                                                                                                                              |
+| -----: | ------: | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `<style::values::specified::svg_path::PathParser>::parse_line_abs::{closure#0}` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `core::mem::replace::<core::option::Option<core::option::Option<u8>>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/mem/mod.rs`)
+
+|      % | Samples | Caller                                                      | Location                                                                              |
+| -----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
+
 ###### `core::ptr::drop_glue::<selectors::nth_index_cache::NthIndexOfSelectorsCaches>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
 |      % | Samples | Caller                                                              | Location                                                                               |
 | -----: | ------: | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `core::ptr::drop_glue::<selectors::nth_index_cache::NthIndexCache>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs` |
+
+###### `core::sync::atomic::atomic_load::<u32, false>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs`)
+
+|      % | Samples | Caller                                    | Location                                                                                   |
+| -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `<core::sync::atomic::Atomic<u32>>::load` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/sync/atomic.rs` |
+
+###### `forEach` (`self-hosted:2503:20`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       1 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
 
 ###### `hasOwnProperty` (`self-hosted:2678:31`)
 
@@ -3971,65 +3965,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------------ |
 | 100.0% |       1 | `$t`   | `./node_modules/d3/dist/d3.min.js:2:14396` |
 
-###### `0x35e6b98476c0` (`<unknown>`)
+###### `valueOf` (`self-hosted:2675:24`)
 
-|      % | Samples | Caller                                                      | Location                |
-| -----: | ------: | ----------------------------------------------------------- | ----------------------- |
-| 100.0% |       1 | `globalThis.buildAndRetainDom/chartLayouts/root<.children<` | `./workload.mjs:120:25` |
-
-###### `0x35e6b9840104` (`<unknown>`)
-
-|      % | Samples | Caller      | Location                                    |
-| -----: | ------: | ----------- | ------------------------------------------- |
-| 100.0% |       1 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
-
-###### `0x35e6b9845db8` (`<unknown>`)
-
-|      % | Samples | Caller | Location                                  |
-| -----: | ------: | ------ | ----------------------------------------- |
-| 100.0% |       1 | `y/<`  | `./node_modules/d3/dist/d3.min.js:2:2114` |
-
-###### `0x35e6b98403b8` (`<unknown>`)
-
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       1 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
-
-###### `0x35e6b9863a98` (`<unknown>`)
-
-|      % | Samples | Caller | Location             |
-| -----: | ------: | ------ | -------------------- |
-| 100.0% |       1 | `next` | `self-hosted:354:27` |
-
-###### `0x35e6b986ec00` (`<unknown>`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       1 | `f`    | `./node_modules/d3/dist/d3.min.js:2:218177` |
-
-###### `0x35e6b9893be0` (`<unknown>`)
-
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       1 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:78141` |
-
-###### `0x35e6b99a7d80` (`<unknown>`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       1 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
-
-###### `0x35e6b999af90` (`<unknown>`)
-
-|      % | Samples | Caller      | Location                                   |
-| -----: | ------: | ----------- | ------------------------------------------ |
-| 100.0% |       1 | `selectAll` | `./node_modules/d3/dist/d3.min.js:2:22626` |
-
-###### `0x35e6b980b41c` (`<unknown>`)
-
-|      % | Samples | Caller     | Location                                    |
-| -----: | ------: | ---------- | ------------------------------------------- |
-| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+|      % | Samples | Caller          | Location    |
+| -----: | ------: | --------------- | ----------- |
+| 100.0% |       1 | `js::RunScript` | `<unknown>` |
 
 ###### `0x35e6b9802df0` (`<unknown>`)
 
@@ -4037,29 +3977,77 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------------ |
 | 100.0% |       1 | `Ot/<` | `./node_modules/d3/dist/d3.min.js:2:16259` |
 
-###### `0x35e6b98442b0` (`<unknown>`)
+###### `0x35e6b9806480` (`<unknown>`)
 
-|      % | Samples | Caller     | Location                                   |
-| -----: | ------: | ---------- | ------------------------------------------ |
-| 100.0% |       1 | `_project` | `./node_modules/d3/dist/d3.min.js:2:93353` |
+|      % | Samples | Caller | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% |       1 | `p`    | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `js::gc::HeaderWord::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `0x35e6b980894c` (`<unknown>`)
 
-|      % | Samples | Caller                                                     | Location                                                                                           |
-| -----: | ------: | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::gc::CellWithLengthAndFlags::headerFlagsField() const` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       1 | `Jh`   | `./node_modules/d3/dist/d3.min.js:2:131237` |
 
-###### `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `0x35e6b980ac68` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                                                                                              | Location                                                                                                    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::gc::CellAllocator::NewString<JSFatInlineString, (js::AllowGC)1, unsigned long&, unsigned char**&>(JSContext*, js::gc::Heap, unsigned long&, unsigned char**&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                           | Location               |
+| -----: | ------: | -------------------------------- | ---------------------- |
+| 100.0% |       1 | `globalThis.buildAndRetainDom/<` | `./workload.mjs:193:9` |
 
-###### `nsCycleCollector::SuspectNurseryEntries()` (`git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `0x35e6b980aff8` (`<unknown>`)
 
-|      % | Samples | Caller                       | Location                                                                                                          |
-| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `ClearNurseryPurpleBuffer()` | `git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b368` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b398` (`<unknown>`)
+
+|      % | Samples | Caller       | Location                                    |
+| -----: | ------: | ------------ | ------------------------------------------- |
+| 100.0% |       1 | `eachBefore` | `./node_modules/d3/dist/d3.min.js:2:141773` |
+
+###### `0x35e6b980b3a8` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b41c` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b43c` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
+###### `0x35e6b980b4a0` (`<unknown>`)
+
+|      % | Samples | Caller      | Location                                    |
+| -----: | ------: | ----------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
+
+###### `0x35e6b980b4a8` (`<unknown>`)
+
+|      % | Samples | Caller      | Location                                    |
+| -----: | ------: | ----------- | ------------------------------------------- |
+| 100.0% |       1 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103106` |
+
+###### `js::GCData<unsigned int>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                    | Location                                                                                              |
+| -----: | ------: | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::GCData<unsigned int>::operator unsigned int() const` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::NativeObject::initFixedSlots(unsigned int)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4067,11 +4055,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `js::NativeObject::initSlots(unsigned int, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::GCData<unsigned int>::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)2, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                    | Location                                                                                              |
-| -----: | ------: | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::GCData<unsigned int>::operator unsigned int() const` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Barrier.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                                                                                                              | Location                                                                                                    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::gc::CellAllocator::NewString<JSFatInlineString, (js::AllowGC)1, unsigned long&, unsigned char**&>(JSContext*, js::gc::Heap, unsigned long&, unsigned char**&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::HeaderWord::get() const` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                     | Location                                                                                           |
+| -----: | ------: | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::gc::CellWithLengthAndFlags::headerFlagsField() const` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Cell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsCycleCollector::SuspectNurseryEntries()` (`git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                       | Location                                                                                                          |
+| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `ClearNurseryPurpleBuffer()` | `git:github.com/mozilla-firefox/firefox:xpcom/base/nsCycleCollector.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::frontend::ParseNode::getKind() const` (`git:github.com/mozilla-firefox/firefox:js/src/frontend/ParseNode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4085,11 +4085,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `js::jit::AssemblerBufferWithConstantPools<vixl::Instruction, vixl::MozBaseAssembler, js::jit::AssemblerBufferSettings{(unsigned long)4, (unsigned int)1, (unsigned int)1, (unsigned int)1, (unsigned int)0, (unsigned int)3573751839, (unsigned int)3573751839, (unsigned int)2, (unsigned long)128, (unsigned long)16}>::putInt(unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::InlinableNativeIRGenerator::tryAttachStub()` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                       | Location                                                                                                                  |
-| -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::jit::FlushICache(void*, unsigned long)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/Architecture-arm64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                                            | Location                                                                                                 |
+| -----: | ------: | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::jit::CallIRGenerator::tryAttachInlinableNative(JS::Handle<JSFunction*>, js::jit::CallFlags)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::JitCodeHeader::init(js::jit::JitCode*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                 | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::jit::JitCode::copyFrom(js::jit::MacroAssembler&)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::JitcodeRegionEntry::WriteHead(js::jit::CompactBufferWriter&, unsigned int, unsigned char)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/JitcodeMap.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4103,29 +4109,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------- | ----------- |
 | 100.0% |       1 | `0x35e6b9808f48` | `<unknown>` |
 
-###### `vixl::Instruction::GetBranchType() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                            | Location                                                                                                                      |
-| -----: | ------: | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `vixl::Instruction::SetBranchImmTarget(vixl::Instruction const*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `vixl::Assembler::LoadOpFor(vixl::CPURegister const&)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Assembler-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                         | Location                                                                                                                        |
 | -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `vixl::MacroAssembler::Ldr(vixl::CPURegister const&, vixl::MemOperand const&)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MacroAssembler-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::JitCodeHeader::init(js::jit::JitCode*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `vixl::CPU::EnsureIAndDCacheCoherency(void*, unsigned long)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/MozCpu-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                 | Location                                                                                             |
-| -----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::jit::JitCode::copyFrom(js::jit::MacroAssembler&)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                       | Location                                                                                                                  |
+| -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `js::jit::FlushICache(void*, unsigned long)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/Architecture-arm64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::InlinableNativeIRGenerator::tryAttachStub()` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `vixl::Instruction::GetBranchType() const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                                                            | Location                                                                                                 |
-| -----: | ------: | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `js::jit::CallIRGenerator::tryAttachInlinableNative(JS::Handle<JSFunction*>, js::jit::CallFlags)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CacheIR.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                            | Location                                                                                                                      |
+| -----: | ------: | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `vixl::Instruction::SetBranchImmTarget(vixl::Instruction const*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/arm64/vixl/Instructions-vixl.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 #### Total samples
 
@@ -4145,8 +4145,8 @@ Categories accounting for at least 1.0% of self samples.
 | 26.3% |     229 | `d`                     | `./node_modules/d3/dist/d3.min.js:2:223501` |
 | 22.8% |     198 | `f`                     | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 21.7% |     189 | `i`                     | `./node_modules/d3/dist/d3.min.js:2:76807`  |
-| 21.6% |     188 | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 21.6% |     188 | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 21.6% |     188 | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 21.3% |     185 | `iu/o/<`                | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 14.9% |     130 | `a`                     | `./node_modules/d3/dist/d3.min.js:2:231005` |
 | 12.4% |     108 | `each`                  | `./node_modules/d3/dist/d3.min.js:2:25558`  |
@@ -4154,8 +4154,8 @@ Categories accounting for at least 1.0% of self samples.
 |  8.3% |      72 | `h`                     | `./node_modules/d3/dist/d3.min.js:2:233884` |
 |  7.4% |      64 | `hn/<`                  | `./node_modules/d3/dist/d3.min.js:2:18176`  |
 |  5.1% |      44 | `g`                     | `./node_modules/d3/dist/d3.min.js:2:231166` |
-|  4.9% |      43 | `call`                  | `./node_modules/d3/dist/d3.min.js:2:25192`  |
 |  4.9% |      43 | `append`                | `./node_modules/d3/dist/d3.min.js:2:26726`  |
+|  4.9% |      43 | `call`                  | `./node_modules/d3/dist/d3.min.js:2:25192`  |
 |  4.8% |      42 | `select`                | `./node_modules/d3/dist/d3.min.js:2:22328`  |
 |  4.6% |      40 | `append/<`              | `./node_modules/d3/dist/d3.min.js:2:26793`  |
 |  4.3% |      37 | `p`                     | `./node_modules/d3/dist/d3.min.js:2:77577`  |
@@ -4165,25 +4165,25 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function                                                                                                                  | Location                                                                                                                |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |     870 | `XRE_InitChildProcess`                                                                                                    | `<unknown>`                                                                                                             |
-|  99.9% |     869 | `nsThread::ProcessNextEvent(bool, bool*)`                                                                                 | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
-|  99.9% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)`                                                                                   | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
-|  99.9% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)`                                                            | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
-|  99.9% |     869 | `MessageLoop::RunInternal()`                                                                                              | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  99.9% |     869 | `MessageLoop::RunHandler()`                                                                                               | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  99.9% |     869 | `MessageLoop::Run()`                                                                                                      | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  99.9% |     869 | `nsBaseAppShell::Run()`                                                                                                   | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  99.9% |     869 | `nsAppShell::Run()`                                                                                                       | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
-|  99.9% |     869 | `XRE_RunAppShell()`                                                                                                       | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
+|  99.9% |     869 | `MessageLoop::RunHandler()`                                                                                               | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  99.9% |     869 | `MessageLoop::RunInternal()`                                                                                              | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  99.9% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)`                                                                                   | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 |  99.9% |     869 | `XRE_InitChildProcess(int, char**, XREChildData const*)`                                                                  | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
-|  99.9% |     869 | `main`                                                                                                                    | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
-|  99.9% |     869 | `fun_276d0`                                                                                                               | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
+|  99.9% |     869 | `XRE_RunAppShell()`                                                                                                       | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 |  99.9% |     869 | `_libc_start_main`                                                                                                        | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
 |  99.9% |     869 | `_start`                                                                                                                  | `file:///opt/firefox/firefox-bin`                                                                                       |
+|  99.9% |     869 | `fun_276d0`                                                                                                               | `file:///lib/aarch64-linux-gnu/libc.so.6`                                                                               |
+|  99.9% |     869 | `main`                                                                                                                    | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
+|  99.9% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)`                                                            | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`              |
+|  99.9% |     869 | `nsAppShell::Run()`                                                                                                       | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+|  99.9% |     869 | `nsBaseAppShell::Run()`                                                                                                   | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`             |
+|  99.9% |     869 | `nsThread::ProcessNextEvent(bool, bool*)`                                                                                 | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`            |
 |  89.8% |     781 | `mozilla::RunnableTask::Run()`                                                                                            | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
-|  89.8% |     781 | `mozilla::TaskController::RunTask(mozilla::Task*)`                                                                        | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 |  89.8% |     781 | `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 |  89.8% |     781 | `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)`   | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 |  89.8% |     781 | `mozilla::TaskController::ProcessPendingMTTask(bool)`                                                                     | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
+|  89.8% |     781 | `mozilla::TaskController::RunTask(mozilla::Task*)`                                                                        | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`      |
 
 ###### Standard library
 
@@ -4197,18 +4197,18 @@ Categories accounting for at least 1.0% of self samples.
 | 22.2% |     193 | `map`                                                                                                                                                                                                      | `self-hosted:125:18`                                                                                  |
 | 11.6% |     101 | `forEach`                                                                                                                                                                                                  | `self-hosted:107:22`                                                                                  |
 |  1.1% |      10 | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>`                                               | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                |
-|  0.7% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut`                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
 |  0.7% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push`                                          | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
+|  0.7% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut`                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`               |
 |  0.6% |       5 | `next`                                                                                                                                                                                                     | `self-hosted:354:27`                                                                                  |
 |  0.5% |       4 | `core::ptr::write::<core::sync::atomic::Atomic<usize>>`                                                                                                                                                    | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`                |
-|  0.2% |       2 | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`                 |
-|  0.2% |       2 | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek`                                                                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
-|  0.2% |       2 | `alloc::alloc::realloc_nonnull`                                                                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
-|  0.2% |       2 | `<alloc::alloc::Global>::grow_impl_runtime`                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
-|  0.2% |       2 | `<alloc::alloc::Global>::grow_impl`                                                                                                                                                                        | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
 |  0.2% |       2 | `<alloc::alloc::Global as core::alloc::Allocator>::grow`                                                                                                                                                   | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
+|  0.2% |       2 | `<alloc::alloc::Global>::grow_impl`                                                                                                                                                                        | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
+|  0.2% |       2 | `<alloc::alloc::Global>::grow_impl_runtime`                                                                                                                                                                | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`                 |
 |  0.2% |       2 | `<alloc::raw_vec::RawVecInner>::finish_grow`                                                                                                                                                               | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`           |
 |  0.2% |       2 | `<alloc::raw_vec::RawVecInner>::grow_amortized`                                                                                                                                                            | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`           |
+|  0.2% |       2 | `<alloc::raw_vec::RawVecInner>::grow_one`                                                                                                                                                                  | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`           |
+|  0.2% |       2 | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek`                                                                                      | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
+|  0.2% |       2 | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`                 |
 
 ###### JIT
 
@@ -4224,16 +4224,16 @@ Categories accounting for at least 1.0% of self samples.
 | 0.7% |       6 | `0x35e6b9801ec8` | `<unknown>` |
 | 0.7% |       6 | `0x35e6b9808964` | `<unknown>` |
 | 0.6% |       5 | `0x35e6b9801388` | `<unknown>` |
-| 0.5% |       4 | `0x35e6b980b034` | `<unknown>` |
-| 0.5% |       4 | `0x35e6b9806ec4` | `<unknown>` |
 | 0.5% |       4 | `0x35e6b9801308` | `<unknown>` |
-| 0.5% |       4 | `0x35e6b99d3128` | `<unknown>` |
+| 0.5% |       4 | `0x35e6b9806ec4` | `<unknown>` |
+| 0.5% |       4 | `0x35e6b980b034` | `<unknown>` |
 | 0.5% |       4 | `0x35e6b980b558` | `<unknown>` |
 | 0.5% |       4 | `0x35e6b9930c98` | `<unknown>` |
-| 0.3% |       3 | `0x35e6b98400c0` | `<unknown>` |
-| 0.3% |       3 | `0x35e6b9a0a7cc` | `<unknown>` |
-| 0.3% |       3 | `0x35e6b99eb62c` | `<unknown>` |
+| 0.5% |       4 | `0x35e6b99d3128` | `<unknown>` |
 | 0.3% |       3 | `0x35e6b980b394` | `<unknown>` |
+| 0.3% |       3 | `0x35e6b98400c0` | `<unknown>` |
+| 0.3% |       3 | `0x35e6b99eb62c` | `<unknown>` |
+| 0.3% |       3 | `0x35e6b9a0a7cc` | `<unknown>` |
 
 ###### Garbage collector
 
@@ -4241,8 +4241,8 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 4.0% |      35 | `js::gc::CellAllocator::RetryNurseryAlloc<(js::AllowGC)1>(JSContext*, JS::TraceKind, js::gc::AllocKind, unsigned long, js::gc::AllocSite*)`                                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 3.9% |      34 | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)`                                                             | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 3.6% |      31 | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)`                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 3.6% |      31 | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 3.6% |      31 | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)`                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 3.4% |      30 | `js::Nursery::collect(JS::GCOptions, JS::GCReason)`                                                                                                                                                                              | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 3.4% |      30 | `js::gc::GCRuntime::collectNursery(JS::GCOptions, JS::GCReason, js::gcstats::PhaseKind)`                                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
 | 3.4% |      30 | `js::gc::GCRuntime::minorGC(JS::GCReason, js::gcstats::PhaseKind)`                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`          |
@@ -4251,36 +4251,36 @@ Categories accounting for at least 1.0% of self samples.
 | 2.5% |      22 | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)`                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 2.0% |      17 | `js::Nursery::doCollection(js::gc::AutoGCSession&, JS::GCOptions, JS::GCReason)`                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 | 1.6% |      14 | `js::gc::TenuringTracer::promoteObject(JSObject*)`                                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.6% |      14 | `js::gc::TenuringTracer::traverse(JS::Value*)`                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.6% |      14 | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)`                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.6% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)`                                                                                                                                                          | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 | 1.6% |      14 | `js::gc::TenuringTracer::traceObject(JSObject*)`                                                                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.6% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)`                                                                                                                                                          | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.6% |      14 | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)`                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.6% |      14 | `js::gc::TenuringTracer::traverse(JS::Value*)`                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 | 1.5% |      13 | `js::gc::TenuringTracer::collectToObjectFixedPoint()`                                                                                                                                                                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.4% |      12 | `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)`                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
-| 1.4% |      12 | `js::gc::TenuringTracer::promoteObjectSlow(JSObject*)`                                                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
+| 1.4% |      12 | `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)`                                                                                                                                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
 | 1.4% |      12 | `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)`                                                                                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`   |
+| 1.4% |      12 | `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)`                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`    |
 
 ###### Compiler
 
 |    % | Samples | Function                                                                                                                                                                                                                                                                                                                                                                                     | Location                                                                                                                                  |
 | ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.7% |       6 | `Baseline script compilation`                                                                                                                                                                                                                                                                                                                                                                | `<unknown>`                                                                                                                               |
 | 0.7% |       6 | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)`                                                                                                                                                                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
 | 0.7% |       6 | `js::jit::BaselineCompileFromBaselineInterpreter(JSContext*, js::jit::BaselineFrame*, unsigned char**)`                                                                                                                                                                                                                                                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
-| 0.7% |       6 | `Baseline script compilation`                                                                                                                                                                                                                                                                                                                                                                | `<unknown>`                                                                                                                               |
-| 0.6% |       5 | `js::jit::BaselineCompiler::compile(JSContext*)`                                                                                                                                                                                                                                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                          |
-| 0.6% |       5 | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)`                                                                                                                                                                                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
-| 0.6% |       5 | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)`                                                                                                                                                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
-| 0.6% |       5 | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)`                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
-| 0.6% |       5 | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)`                                                                                                                                                                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.6% |       5 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)`                                                                                                                                                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.6% |       5 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`                                                                                                                                                                                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
 | 0.6% |       5 | `Ion script compilation`                                                                                                                                                                                                                                                                                                                                                                     | `<unknown>`                                                                                                                               |
+| 0.6% |       5 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`                                                                                                                                                                                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
+| 0.6% |       5 | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)`                                                                                                                                                                                                                                                                                                    | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
+| 0.6% |       5 | `js::jit::BaselineCompiler::compile(JSContext*)`                                                                                                                                                                                                                                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                          |
+| 0.6% |       5 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)`                                                                                                                                                                                                                                                                                               | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
+| 0.6% |       5 | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)`                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
+| 0.6% |       5 | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)`                                                                                                                                                                                                                                                             | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                              |
+| 0.6% |       5 | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)`                                                                                                                                                                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
 | 0.5% |       4 | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)`                                                                                                                                                                                                                                                                                                        | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.5% |       4 | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                                                                                                                                                                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.5% |       4 | `js::jit::CodeGenerator::link(JSContext*)`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                            |
 | 0.5% |       4 | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)`                                                                                                                                                                                                                                                                                                                                | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
-| 0.5% |       4 | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)`                                                                                                                                                                                                                                                                                                                                  | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
+| 0.5% |       4 | `js::jit::CodeGenerator::link(JSContext*)`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                            |
+| 0.5% |       4 | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                                                                                                                                                                                                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
 | 0.5% |       4 | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)`                                                                                                                                                                                                                                                                                                              | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
+| 0.5% |       4 | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)`                                                                                                                                                                                                                                                                                                                                  | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                      |
 | 0.3% |       3 | `js::jit::AssemblerBufferWithConstantPools<vixl::Instruction, vixl::MozBaseAssembler, js::jit::AssemblerBufferSettings{(unsigned long)4, (unsigned int)1, (unsigned int)1, (unsigned int)1, (unsigned int)0, (unsigned int)3573751839, (unsigned int)3573751839, (unsigned int)2, (unsigned long)128, (unsigned long)16}>::hasSpaceForInsts(unsigned int, unsigned int, unsigned int) const` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 0.3% |       3 | `js::jit::BaselineCompiler::compileImpl()`                                                                                                                                                                                                                                                                                                                                                   | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                          |
 | 0.3% |       3 | `js::jit::Linker::newCode(JSContext*, js::jit::CodeKind, unsigned char)`                                                                                                                                                                                                                                                                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/jit/Linker.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                                   |
@@ -4295,29 +4295,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------ | -------------------------------------------------------------------------------------------------------------- |
 | 99.9% |     869 | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                  | Location                                                                                                          |
-| -----: | ------: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                         | Location                                                                                                   |
-| -----: | ------: | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                       | Location                                                                                                                |
-| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                      | Location                                                                                                                |
-| -----: | ------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                   | Location                                                                                                           |
+| -----: | ------: | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     869 | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 100.0% |     869 | `nsBaseAppShell::Run()`                                  | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
 
 ###### `MessageLoop::RunHandler()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4325,30 +4308,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |     869 | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                   | Location                                                                                                           |
-| -----: | ------: | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     869 | `nsBaseAppShell::Run()`                                  | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
-| 100.0% |     869 | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                      | Location                                                                                                                |
+| -----: | ------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller              | Location                                                                                                    |
-| -----: | ------: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller              | Location                                                                                                           |
-| -----: | ------: | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     869 | `XRE_RunAppShell()` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                       | Location                                                                                                                |
-| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                         | Location                                                                                                   |
+| -----: | ------: | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `XRE_InitChildProcess(int, char**, XREChildData const*)` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4356,17 +4326,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------- | ----------- |
 | 100.0% |     869 | `XRE_InitChildProcess` | `<unknown>` |
 
-###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller      | Location                                  |
-| -----: | ------: | ----------- | ----------------------------------------- |
-| 100.0% |     869 | `fun_276d0` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
-
-###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller             | Location                                  |
-| -----: | ------: | ------------------ | ----------------------------------------- |
-| 100.0% |     869 | `_libc_start_main` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+|      % | Samples | Caller                       | Location                                                                                                                |
+| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `_libc_start_main` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -4374,17 +4338,47 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | --------------------------------- |
 | 100.0% |     869 | `_start` | `file:///opt/firefox/firefox-bin` |
 
+###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller             | Location                                  |
+| -----: | ------: | ------------------ | ----------------------------------------- |
+| 100.0% |     869 | `_libc_start_main` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+
+###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller      | Location                                  |
+| -----: | ------: | ----------- | ----------------------------------------- |
+| 100.0% |     869 | `fun_276d0` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
+
+###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                       | Location                                                                                                                |
+| -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller              | Location                                                                                                           |
+| -----: | ------: | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     869 | `XRE_RunAppShell()` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller              | Location                                                                                                    |
+| -----: | ------: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                  | Location                                                                                                          |
+| -----: | ------: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                             | Location                                                                                                           |
 | -----: | ------: | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 100.0% |     781 | `mozilla::TaskController::RunTask(mozilla::Task*)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::TaskController::RunTask(mozilla::Task*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                                    | Location                                                                                                           |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     781 | `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4405,6 +4399,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 99.4% |     776 | `mozilla::TaskController::TaskController()::$_1::operator()() const` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  0.6% |       5 | `mozilla::TaskController::TaskController()::$_0::operator()() const` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `mozilla::TaskController::RunTask(mozilla::Task*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                                                    | Location                                                                                                           |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     781 | `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`)
 
@@ -4488,18 +4488,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 98.9% |     187 | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
 |  1.1% |       2 | `js::RunScript` | `<unknown>`                                 |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |     188 | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
-
 ###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
 |     % | Samples | Caller          | Location             |
 | ----: | ------: | --------------- | -------------------- |
 | 94.1% |     177 | `map`           | `self-hosted:125:18` |
 |  5.9% |      11 | `js::RunScript` | `<unknown>`          |
+
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|      % | Samples | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% |     188 | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -4526,9 +4526,9 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller   | Location                                    |
 | ----: | ------: | -------- | ------------------------------------------- |
 | 97.0% |      98 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113`  |
-|  3.0% |       3 | `y`      | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  3.0% |       3 | `g`      | `./node_modules/d3/dist/d3.min.js:2:223740` |
 |  3.0% |       3 | `p`      | `./node_modules/d3/dist/d3.min.js:2:223692` |
+|  3.0% |       3 | `y`      | `./node_modules/d3/dist/d3.min.js:2:223767` |
 |  1.0% |       1 | `u`      | `./node_modules/d3/dist/d3.min.js:2:78515`  |
 
 ###### `attr` (`./node_modules/d3/dist/d3.min.js:2:25709`)
@@ -4566,13 +4566,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | ------------------------------------------- |
 | 100.0% |      44 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
 
-###### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
-
-|     % | Samples | Caller                         | Location               |
-| ----: | ------: | ------------------------------ | ---------------------- |
-| 95.3% |      41 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`  |
-|  4.7% |       2 | `chartBreakdowns`              | `./workload.mjs:39:27` |
-
 ###### `append` (`./node_modules/d3/dist/d3.min.js:2:26726`)
 
 |     % | Samples | Caller                           | Location                                   |
@@ -4582,6 +4575,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 14.0% |       6 | `h`                              | `./node_modules/d3/dist/d3.min.js:2:12208` |
 |  7.0% |       3 | `chartLayouts`                   | `./workload.mjs:116:24`                    |
 |  4.7% |       2 | `globalThis.buildAndRetainDom`   | `./workload.mjs:1:32`                      |
+
+###### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
+
+|     % | Samples | Caller                         | Location               |
+| ----: | ------: | ------------------------------ | ---------------------- |
+| 95.3% |      41 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`  |
+|  4.7% |       2 | `chartBreakdowns`              | `./workload.mjs:39:27` |
 
 ###### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -4616,17 +4616,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 91.2% |      31 | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  8.8% |       3 | `js::gc::CellAllocator::NewObject<js::ArrayObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)`  | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                                                                                                                                                           | Location                                                                                                    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |      31 | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                                                                                                                                                   | Location                                                                                                    |
 | -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% |      31 | `JSContext::newCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSContext-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                                                                                                                                                           | Location                                                                                                    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |      31 | `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::Nursery::collect(JS::GCOptions, JS::GCReason)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4669,13 +4669,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ###### `Minor GC` (`<unknown>`)
 
-|     % | Samples | Caller                                     | Location                                                                                                    |
-| ----: | ------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| 72.7% |      16 | `Fc.visit`                                 | `./node_modules/d3/dist/d3.min.js:2:105700`                                                                 |
-|  9.1% |       2 | `append/<`                                 | `./node_modules/d3/dist/d3.min.js:2:26793`                                                                  |
-|  4.5% |       1 | `Fc.cover`                                 | `./node_modules/d3/dist/d3.min.js:2:103455`                                                                 |
-|  4.5% |       1 | `js::Interpret(JSContext*, js::RunState&)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  4.5% |       1 | `Fc.visitAfter`                            | `./node_modules/d3/dist/d3.min.js:2:106068`                                                                 |
+|     % | Samples | Caller          | Location                                    |
+| ----: | ------: | --------------- | ------------------------------------------- |
+| 72.7% |      16 | `Fc.visit`      | `./node_modules/d3/dist/d3.min.js:2:105700` |
+|  9.1% |       2 | `append/<`      | `./node_modules/d3/dist/d3.min.js:2:26793`  |
+|  4.5% |       1 | `Fc.cover`      | `./node_modules/d3/dist/d3.min.js:2:103455` |
+|  4.5% |       1 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
+|  4.5% |       1 | `Jh`            | `./node_modules/d3/dist/d3.min.js:2:131237` |
 
 ###### `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4708,17 +4708,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 100.0% |      14 | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                       | Location                                                                                                 |
-| -----: | ------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                  | Location                                                                                                 |
-| -----: | ------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % | Samples | Caller                                                | Location                                                                                                 |
+| ----: | ------: | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 92.9% |      13 | `js::gc::TenuringTracer::collectToObjectFixedPoint()` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  7.1% |       1 | `TraceWholeCell(js::gc::TenuringTracer&, JSObject*)`  | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4726,12 +4721,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 100.0% |      14 | `js::gc::TenuringTracer::traceObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Caller                                                | Location                                                                                                 |
-| ----: | ------: | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 92.9% |      13 | `js::gc::TenuringTracer::collectToObjectFixedPoint()` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  7.1% |       1 | `TraceWholeCell(js::gc::TenuringTracer&, JSObject*)`  | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                                  | Location                                                                                                 |
+| -----: | ------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                       | Location                                                                                                 |
+| -----: | ------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |      14 | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::collectToObjectFixedPoint()` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4745,24 +4745,25 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------ | ------------------------------------------ |
 | 100.0% |      12 | `p`    | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Caller                                                                                        | Location                                                                                                 |
-| ----: | ------: | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 83.3% |      10 | `js::gc::TenuringTracer::alloc<JSObject>(JS::Zone*, js::gc::AllocKind, js::gc::Cell*)`        | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 16.7% |       2 | `js::gc::TenuringTracer::alloc<js::PlainObject>(JS::Zone*, js::gc::AllocKind, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::gc::TenuringTracer::promoteObjectSlow(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                             | Location                                                                                                 |
-| -----: | ------: | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      12 | `js::gc::TenuringTracer::promoteObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % | Samples | Caller                                                                                                  | Location                                                                                                  |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 91.7% |      11 | `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)`                | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  8.3% |       1 | `js::gc::CellAllocator::AllocTenuredCellForNurseryAlloc<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                                           | Location                                                                                                  |
 | -----: | ------: | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
 | 100.0% |      12 | `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Caller                                                                                        | Location                                                                                                 |
+| ----: | ------: | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 83.3% |      10 | `js::gc::TenuringTracer::alloc<JSObject>(JS::Zone*, js::gc::AllocKind, js::gc::Cell*)`        | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 16.7% |       2 | `js::gc::TenuringTracer::alloc<js::PlainObject>(JS::Zone*, js::gc::AllocKind, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b980439c` (`<unknown>`)
 
@@ -4777,18 +4778,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 50.0% |       5 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`                             |
 | 50.0% |       5 | `<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_alloc::<<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_with_size<alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::{closure#0}, alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>` | `git:github.com/mozilla-firefox/firefox:servo/components/servo_arc/lib.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
-
-|      % | Samples | Caller                                                                                                                                                            | Location                                                                                |
-| -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
-
 ###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
 
 |     % | Samples | Caller                                                             | Location                                                                                                                              |
 | ----: | ------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 66.7% |       4 | `<style::values::specified::svg_path::PathParser>::parse_moveto`   | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 33.3% |       2 | `<style::values::specified::svg_path::PathParser>::parse_line_abs` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
+
+|      % | Samples | Caller                                                                                                                                                            | Location                                                                                |
+| -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `0x35e6b9801ec8` (`<unknown>`)
 
@@ -4804,6 +4805,16 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 33.3% |       2 | `lineTo` | `./node_modules/d3/dist/d3.min.js:2:87254`  |
 | 16.7% |       1 | `moveTo` | `./node_modules/d3/dist/d3.min.js:2:87104`  |
 
+###### `Baseline script compilation` (`<unknown>`)
+
+|     % | Samples | Caller                                                      | Location                                    |
+| ----: | ------: | ----------------------------------------------------------- | ------------------------------------------- |
+| 16.7% |       1 | `data/t<`                                                   | `./node_modules/d3/dist/d3.min.js:2:23591`  |
+| 16.7% |       1 | `globalThis.buildAndRetainDom/chartLayouts/root<.children<` | `./workload.mjs:120:25`                     |
+| 16.7% |       1 | `gm`                                                        | `./node_modules/d3/dist/d3.min.js:2:192429` |
+| 16.7% |       1 | `iu/o/<`                                                    | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 16.7% |       1 | `qu`                                                        | `./node_modules/d3/dist/d3.min.js:2:87903`  |
+
 ###### `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                                                  | Location                                                                                                     |
@@ -4816,16 +4827,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ----------- |
 | 100.0% |       6 | `0x35e6b9801ec8` | `<unknown>` |
 
-###### `Baseline script compilation` (`<unknown>`)
-
-|     % | Samples | Caller                                                      | Location                                    |
-| ----: | ------: | ----------------------------------------------------------- | ------------------------------------------- |
-| 16.7% |       1 | `globalThis.buildAndRetainDom/chartLayouts/root<.children<` | `./workload.mjs:120:25`                     |
-| 16.7% |       1 | `t.pairs`                                                   | `./node_modules/d3/dist/d3.min.js:2:251866` |
-| 16.7% |       1 | `iu/o/<`                                                    | `./node_modules/d3/dist/d3.min.js:2:77113`  |
-| 16.7% |       1 | `data/t<`                                                   | `./node_modules/d3/dist/d3.min.js:2:23591`  |
-| 16.7% |       1 | `gm`                                                        | `./node_modules/d3/dist/d3.min.js:2:192429` |
-
 ###### `next` (`self-hosted:354:27`)
 
 |      % | Samples | Caller | Location                                  |
@@ -4836,48 +4837,21 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Caller            | Location                                   |
 | ----: | ------: | ----------------- | ------------------------------------------ |
-| 20.0% |       1 | `p`               | `./node_modules/d3/dist/d3.min.js:2:77577` |
-| 20.0% |       1 | `chartBreakdowns` | `./workload.mjs:39:27`                     |
-| 20.0% |       1 | `iu/i.size`       | `./node_modules/d3/dist/d3.min.js:2:78728` |
 | 20.0% |       1 | `Dt`              | `./node_modules/d3/dist/d3.min.js:2:14567` |
+| 20.0% |       1 | `chartBreakdowns` | `./workload.mjs:39:27`                     |
 | 20.0% |       1 | `chartLayouts`    | `./workload.mjs:116:24`                    |
+| 20.0% |       1 | `iu/i.size`       | `./node_modules/d3/dist/d3.min.js:2:78728` |
+| 20.0% |       1 | `p`               | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `Ion script compilation` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                    | Location                                                                                                     |
-| -----: | ------: | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                         | Location                                                                                                     |
-| -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                     | Location                                                                                                     |
-| -----: | ------: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |       5 | `0x35e6b9801388` | `<unknown>` |
-
-###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                                                         | Location                                                                                             |
-| -----: | ------: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       5 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Caller                                                                                | Location                                                                                             |
-| ----: | ------: | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 80.0% |       4 | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 20.0% |       1 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`    | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % | Samples | Caller    | Location                                   |
+| ----: | ------: | --------- | ------------------------------------------ |
+| 20.0% |       1 | `_link`   | `./node_modules/d3/dist/d3.min.js:2:85884` |
+| 20.0% |       1 | `forEach` | `self-hosted:107:22`                       |
+| 20.0% |       1 | `iu/o/<`  | `./node_modules/d3/dist/d3.min.js:2:77113` |
+| 20.0% |       1 | `lt`      | `./node_modules/d3/dist/d3.min.js:2:10736` |
+| 20.0% |       1 | `su`      | `./node_modules/d3/dist/d3.min.js:2:79348` |
 
 ###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4886,15 +4860,42 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 80.0% |       4 | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)`                                                      | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 20.0% |       1 | `js::jit::IonCompileScriptForBaselineOSR(JSContext*, js::jit::BaselineFrame*, unsigned int, unsigned char*, js::jit::IonOsrTempData**)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `Ion script compilation` (`<unknown>`)
+###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Caller    | Location                                   |
-| ----: | ------: | --------- | ------------------------------------------ |
-| 20.0% |       1 | `iu/o/<`  | `./node_modules/d3/dist/d3.min.js:2:77113` |
-| 20.0% |       1 | `forEach` | `self-hosted:107:22`                       |
-| 20.0% |       1 | `_link`   | `./node_modules/d3/dist/d3.min.js:2:85884` |
-| 20.0% |       1 | `su`      | `./node_modules/d3/dist/d3.min.js:2:79348` |
-| 20.0% |       1 | `lt`      | `./node_modules/d3/dist/d3.min.js:2:10736` |
+|      % | Samples | Caller                                                                         | Location                                                                                                     |
+| -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                    | Location                                                                                                     |
+| -----: | ------: | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Caller                                                                                | Location                                                                                             |
+| ----: | ------: | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 80.0% |       4 | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 20.0% |       1 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)`    | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       5 | `0x35e6b9801388` | `<unknown>` |
+
+###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                     | Location                                                                                                     |
+| -----: | ------: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                                         | Location                                                                                             |
+| -----: | ------: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       5 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `core::ptr::write::<core::sync::atomic::Atomic<usize>>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`)
 
@@ -4902,11 +4903,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_alloc::<<servo_arc::Arc<servo_arc::HeaderSlice<u64, style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>>::from_header_and_iter_with_size<alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::{closure#0}, alloc::vec::into_iter::IntoIter<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>` | `git:github.com/mozilla-firefox/firefox:servo/components/servo_arc/lib.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `0x35e6b980b034` (`<unknown>`)
+###### `0x35e6b9801308` (`<unknown>`)
 
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       4 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
+|     % | Samples | Caller           | Location                                   |
+| ----: | ------: | ---------------- | ------------------------------------------ |
+| 25.0% |       1 | `_renderSegment` | `./node_modules/d3/dist/d3.min.js:2:90138` |
+| 25.0% |       1 | `forEach`        | `self-hosted:107:22`                       |
+| 25.0% |       1 | `h`              | `./node_modules/d3/dist/d3.min.js:2:12208` |
+| 25.0% |       1 | `p`              | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
 ###### `0x35e6b9806ec4` (`<unknown>`)
 
@@ -4914,20 +4918,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------ | ----------- |
 | 100.0% |       4 | `Ion script compilation` | `<unknown>` |
 
-###### `0x35e6b9801308` (`<unknown>`)
+###### `0x35e6b980b034` (`<unknown>`)
 
-|     % | Samples | Caller           | Location                                   |
-| ----: | ------: | ---------------- | ------------------------------------------ |
-| 25.0% |       1 | `p`              | `./node_modules/d3/dist/d3.min.js:2:77577` |
-| 25.0% |       1 | `forEach`        | `self-hosted:107:22`                       |
-| 25.0% |       1 | `h`              | `./node_modules/d3/dist/d3.min.js:2:12208` |
-| 25.0% |       1 | `_renderSegment` | `./node_modules/d3/dist/d3.min.js:2:90138` |
-
-###### `0x35e6b99d3128` (`<unknown>`)
-
-|      % | Samples | Caller          | Location                                    |
-| -----: | ------: | --------------- | ------------------------------------------- |
-| 100.0% |       4 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
+|      % | Samples | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% |       4 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
 ###### `0x35e6b980b558` (`<unknown>`)
 
@@ -4943,23 +4938,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 75.0% |       3 | `Array.prototype.concat` | `<unknown>`                                |
 | 25.0% |       1 | `p`                      | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
+###### `0x35e6b99d3128` (`<unknown>`)
+
+|      % | Samples | Caller          | Location                                    |
+| -----: | ------: | --------------- | ------------------------------------------- |
+| 100.0% |       4 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
+
 ###### `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Caller                                                                             | Location                                                                                             |
 | -----: | ------: | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |       4 | `0x35e6b9806ec4` | `<unknown>` |
-
-###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Caller                                                        | Location                                                                                             |
-| -----: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4967,11 +4956,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Caller                                                                          | Location                                                                                             |
-| -----: | ------: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Caller                                                        | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       4 | `0x35e6b9806ec4` | `<unknown>` |
 
 ###### `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -4979,11 +4974,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ----------- |
 | 100.0% |       4 | `0x35e6b9801308` | `<unknown>` |
 
+###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Caller                                                                          | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `0x35e6b980b394` (`<unknown>`)
+
+|      % | Samples | Caller     | Location                                    |
+| -----: | ------: | ---------- | ------------------------------------------- |
+| 100.0% |       3 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
+
 ###### `0x35e6b98400c0` (`<unknown>`)
 
 |      % | Samples | Caller | Location                                    |
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |       3 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
+
+###### `0x35e6b99eb62c` (`<unknown>`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       3 | `d`    | `./node_modules/d3/dist/d3.min.js:2:235836` |
 
 ###### `0x35e6b9a0a7cc` (`<unknown>`)
 
@@ -4992,18 +5005,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 33.3% |       1 | `querySelectorAll *`      | `<unknown>` |
 | 33.3% |       1 | `querySelectorAll circle` | `<unknown>` |
 | 33.3% |       1 | `querySelectorAll path`   | `<unknown>` |
-
-###### `0x35e6b99eb62c` (`<unknown>`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       3 | `d`    | `./node_modules/d3/dist/d3.min.js:2:235836` |
-
-###### `0x35e6b980b394` (`<unknown>`)
-
-|      % | Samples | Caller     | Location                                    |
-| -----: | ------: | ---------- | ------------------------------------------- |
-| 100.0% |       3 | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
 
 ###### `js::jit::AssemblerBufferWithConstantPools<vixl::Instruction, vixl::MozBaseAssembler, js::jit::AssemblerBufferSettings{(unsigned long)4, (unsigned int)1, (unsigned int)1, (unsigned int)1, (unsigned int)0, (unsigned int)3573751839, (unsigned int)3573751839, (unsigned int)2, (unsigned long)128, (unsigned long)16}>::hasSpaceForInsts(unsigned int, unsigned int, unsigned int) const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5024,29 +5025,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | 100.0% |       3 | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % | Samples | Caller                                                                                                                | Location                                                                                              |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
-
-###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
-
-|      % | Samples | Caller                                             | Location                                                                                                                              |
-| -----: | ------: | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `style::values::specified::svg_path::parse_number` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `alloc::alloc::realloc_nonnull` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % | Samples | Caller                                      | Location                                                                              |
-| -----: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<alloc::alloc::Global>::grow_impl_runtime` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
-
-###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % | Samples | Caller                              | Location                                                                              |
-| -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % | Samples | Caller                                       | Location                                                                                    |
+| -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<alloc::raw_vec::RawVecInner>::finish_grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
 
 ###### `<alloc::alloc::Global>::grow_impl` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
@@ -5054,11 +5037,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `<alloc::alloc::Global as core::alloc::Allocator>::grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
-###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % | Samples | Caller                                       | Location                                                                                    |
-| -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<alloc::raw_vec::RawVecInner>::finish_grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+|      % | Samples | Caller                              | Location                                                                              |
+| -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
 ###### `<alloc::raw_vec::RawVecInner>::finish_grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
 
@@ -5072,6 +5055,25 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `<alloc::raw_vec::RawVecInner>::grow_one` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
 
+###### `<alloc::raw_vec::RawVecInner>::grow_one` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
+
+|     % | Samples | Caller                                                                     | Location                                                                                    |
+| ----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 50.0% |       1 | `<alloc::raw_vec::RawVec<&suggest::rs::Record>>::grow_one`                 | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+| 50.0% |       1 | `<alloc::raw_vec::RawVec<webrender::gpu_types::BorderInstance>>::grow_one` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+
+###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
+
+|      % | Samples | Caller                                             | Location                                                                                                                              |
+| -----: | ------: | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `style::values::specified::svg_path::parse_number` | `git:github.com/mozilla-firefox/firefox:servo/components/style/values/specified/svg_path.rs:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+
+|      % | Samples | Caller                                                                                                                | Location                                                                                              |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs` |
+
 ##### Callees
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
@@ -5083,32 +5085,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |     869 | `XRE_InitChildProcess(int, char**, XREChildData const*)` | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  0.1% |       1 | `Task PWindowGlobal::Msg_RawMessage`                     | `<unknown>`                                                                                                        |
 
-###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Callee                                                                                                 | Location                                                                                                        |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| 89.3% |     776 | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 10.1% |      88 | `{virtual override thunk({offset(-8)}, nsBaseAppShell::OnProcessNextEvent(nsIThreadInternal*, bool))}` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
-|  0.6% |       5 | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_0>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                    | Location                                                                                                     |
-| -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     869 | `nsThread::ProcessNextEvent(bool, bool*)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                  | Location                                                                                                          |
-| -----: | ------: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                                         | Location                                                                                                           |
-| -----: | ------: | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
-| 100.0% |     869 | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                      | Location                                                                                                                |
+| -----: | ------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `MessageLoop::RunHandler()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5116,29 +5097,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |     869 | `MessageLoop::RunInternal()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `MessageLoop::Run()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `MessageLoop::RunInternal()` (`git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                      | Location                                                                                                                |
-| -----: | ------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `MessageLoop::RunHandler()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                         | Location                                                                                                           |
+| -----: | ------: | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     869 | `XRE_RunAppShell()`                                            | `git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 100.0% |     869 | `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`         |
 
-###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `NS_ProcessNextEvent(nsIThread*, bool)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee               | Location                                                                                                                |
-| -----: | ------: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                  | Location                                                                                                    |
-| -----: | ------: | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `nsBaseAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee              | Location                                                                                                    |
-| -----: | ------: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                    | Location                                                                                                     |
+| -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     869 | `nsThread::ProcessNextEvent(bool, bool*)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `XRE_InitChildProcess(int, char**, XREChildData const*)` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5146,17 +5116,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 100.0% |     869 | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `XRE_RunAppShell()` (`git:github.com/mozilla-firefox/firefox:toolkit/xre/nsEmbedFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                 | Location    |
-| -----: | ------: | ---------------------- | ----------- |
-| 100.0% |     869 | `XRE_InitChildProcess` | `<unknown>` |
-
-###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Callee | Location                                                                                                       |
-| -----: | ------: | ------ | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% |     869 | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee              | Location                                                                                                    |
+| -----: | ------: | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `nsAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `_libc_start_main` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -5170,18 +5134,50 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | ----------------------------------------- |
 | 100.0% |     869 | `_libc_start_main` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 
+###### `fun_276d0` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Callee | Location                                                                                                       |
+| -----: | ------: | ------ | -------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `main` | `git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `main` (`git:github.com/mozilla-firefox/firefox:browser/app/nsBrowserApp.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                 | Location    |
+| -----: | ------: | ---------------------- | ----------- |
+| 100.0% |     869 | `XRE_InitChildProcess` | `<unknown>` |
+
+###### `mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate*)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessagePump.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                                  | Location                                                                                                          |
+| -----: | ------: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `NS_ProcessNextEvent(nsIThread*, bool)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/gtk/nsAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                  | Location                                                                                                    |
+| -----: | ------: | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `nsBaseAppShell::Run()` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsBaseAppShell::Run()` (`git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee               | Location                                                                                                                |
+| -----: | ------: | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 100.0% |     869 | `MessageLoop::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/chromium/src/base/message_loop.cc:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThread.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Callee                                                                                                 | Location                                                                                                        |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| 89.3% |     776 | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 10.1% |      88 | `{virtual override thunk({offset(-8)}, nsBaseAppShell::OnProcessNextEvent(nsIThreadInternal*, bool))}` | `git:github.com/mozilla-firefox/firefox:widget/nsBaseAppShell.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
+|  0.6% |       5 | `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_0>::Run()`             | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % | Samples | Callee                                             | Location                                                                                                          |
 | ----: | ------: | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | 99.4% |     776 | `mozilla::ipc::MessageChannel::MessageTask::Run()` | `git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
 |  0.6% |       5 | `IdleRunnableWrapper::Run()`                       | `git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `mozilla::TaskController::RunTask(mozilla::Task*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                         | Location                                                                                                           |
-| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| 100.0% |     781 | `mozilla::RunnableTask::Run()` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5202,13 +5198,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 100.0% |     781 | `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `mozilla::TaskController::RunTask(mozilla::Task*)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                         | Location                                                                                                           |
+| -----: | ------: | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| 100.0% |     781 | `mozilla::RunnableTask::Run()` | `git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`)
 
 |     % | Samples | Callee                                                                                                                                       | Location                                                                                                    |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 99.7% |     773 | `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  0.1% |       1 | `js::RunScript`                                                                                                                              | `<unknown>`                                                                                                 |
 |  0.1% |       1 | `finally`                                                                                                                                    | `self-hosted:2881:25`                                                                                       |
+|  0.1% |       1 | `js::RunScript`                                                                                                                              | `<unknown>`                                                                                                 |
 
 ###### `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`)
 
@@ -5299,20 +5301,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.1% |       2 | `js::RunScript`                            | `<unknown>`                                                                                                 |
 |  0.5% |       1 | `0x35e6b980bad4`                           | `<unknown>`                                                                                                 |
 
+###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
+
+|      % | Samples | Callee | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% |     188 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
 ###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
 
 |     % | Samples | Callee           | Location                                   |
 | ----: | ------: | ---------------- | ------------------------------------------ |
 | 98.4% |     185 | `iu/o/<`         | `./node_modules/d3/dist/d3.min.js:2:77113` |
 |  0.5% |       1 | `0x35e6b9808f48` | `<unknown>`                                |
-|  0.5% |       1 | `0x35e6b9848550` | `<unknown>`                                |
 |  0.5% |       1 | `0x35e6b983dff8` | `<unknown>`                                |
-
-###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
-
-|      % | Samples | Callee | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% |     188 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+|  0.5% |       1 | `0x35e6b9848550` | `<unknown>`                                |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -5321,8 +5323,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 53.0% |      98 | `forEach`                     | `self-hosted:107:22`                       |
 |  2.2% |       4 | `0x35e6b980b034`              | `<unknown>`                                |
 |  1.1% |       2 | `au`                          | `./node_modules/d3/dist/d3.min.js:2:79111` |
+|  0.5% |       1 | `0x35e6b98403b8`              | `<unknown>`                                |
 |  0.5% |       1 | `Baseline script compilation` | `<unknown>`                                |
-|  0.5% |       1 | `Ion script compilation`      | `<unknown>`                                |
 
 ###### `a` (`./node_modules/d3/dist/d3.min.js:2:231005`)
 
@@ -5339,18 +5341,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 59.3% |      64 | `hn/<`          | `./node_modules/d3/dist/d3.min.js:2:18176` |
 | 22.2% |      24 | `sn/<`          | `./node_modules/d3/dist/d3.min.js:2:18042` |
 | 14.8% |      16 | `zn/<`          | `./node_modules/d3/dist/d3.min.js:2:19664` |
-|  0.9% |       1 | `js::RunScript` | `<unknown>`                                |
 |  0.9% |       1 | `In`            | `./node_modules/d3/dist/d3.min.js:2:20104` |
+|  0.9% |       1 | `js::RunScript` | `<unknown>`                                |
 
 ###### `forEach` (`self-hosted:107:22`)
 
-|     % | Samples | Callee                   | Location                                    |
-| ----: | ------: | ------------------------ | ------------------------------------------- |
-| 35.6% |      36 | `p`                      | `./node_modules/d3/dist/d3.min.js:2:77577`  |
-|  3.0% |       3 | `y`                      | `./node_modules/d3/dist/d3.min.js:2:223767` |
-|  3.0% |       3 | `g`                      | `./node_modules/d3/dist/d3.min.js:2:223740` |
-|  1.0% |       1 | `js::RunScript`          | `<unknown>`                                 |
-|  1.0% |       1 | `Ion script compilation` | `<unknown>`                                 |
+|     % | Samples | Callee           | Location                                    |
+| ----: | ------: | ---------------- | ------------------------------------------- |
+| 35.6% |      36 | `p`              | `./node_modules/d3/dist/d3.min.js:2:77577`  |
+|  3.0% |       3 | `g`              | `./node_modules/d3/dist/d3.min.js:2:223740` |
+|  3.0% |       3 | `y`              | `./node_modules/d3/dist/d3.min.js:2:223767` |
+|  1.0% |       1 | `0x35e6b9801308` | `<unknown>`                                 |
+|  1.0% |       1 | `0x35e6b9840110` | `<unknown>`                                 |
 
 ###### `attr` (`./node_modules/d3/dist/d3.min.js:2:25709`)
 
@@ -5366,14 +5368,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 78.1% |      50 | `Element.setAttribute`                           | `<unknown>`                                 |
 | 15.6% |      10 | `a`                                              | `./node_modules/d3/dist/d3.min.js:2:244444` |
 |  1.6% |       1 | `f`                                              | `./node_modules/d3/dist/d3.min.js:2:218177` |
-|  1.6% |       1 | `globalThis.buildAndRetainDom/chartBreakdowns/<` | `./workload.mjs:62:23`                      |
 |  1.6% |       1 | `globalThis.buildAndRetainDom/<`                 | `./workload.mjs:193:9`                      |
+|  1.6% |       1 | `globalThis.buildAndRetainDom/chartBreakdowns/<` | `./workload.mjs:62:23`                      |
 
 ###### `0x35e6b99295ac` (`<unknown>`)
 
 |      % | Samples | Callee                                                                                                                                                                             | Location                                                                                                        |
 | -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | 100.0% |      50 | `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `append` (`./node_modules/d3/dist/d3.min.js:2:26726`)
+
+|     % | Samples | Callee   | Location                                   |
+| ----: | ------: | -------- | ------------------------------------------ |
+| 97.7% |      42 | `select` | `./node_modules/d3/dist/d3.min.js:2:22328` |
+|  2.3% |       1 | `Yt`     | `./node_modules/d3/dist/d3.min.js:2:16505` |
 
 ###### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
 
@@ -5384,13 +5393,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 11.6% |       5 | `globalThis.buildAndRetainDom/<`           | `./workload.mjs:195:13`                                                                                     |
 |  4.7% |       2 | `js::RunScript`                            | `<unknown>`                                                                                                 |
 |  2.3% |       1 | `js::RunScript(JSContext*, js::RunState&)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `append` (`./node_modules/d3/dist/d3.min.js:2:26726`)
-
-|     % | Samples | Callee   | Location                                   |
-| ----: | ------: | -------- | ------------------------------------------ |
-| 97.7% |      42 | `select` | `./node_modules/d3/dist/d3.min.js:2:22328` |
-|  2.3% |       1 | `Yt`     | `./node_modules/d3/dist/d3.min.js:2:16505` |
 
 ###### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -5405,8 +5407,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------ | ------------------------------------------ |
 | 80.0% |      32 | `js::RunScript`    | `<unknown>`                                |
 |  7.5% |       3 | `Node.appendChild` | `<unknown>`                                |
-|  5.0% |       2 | `appendChild`      | `./node_modules/d3/dist/d3.min.js:2:21447` |
 |  5.0% |       2 | `Minor GC`         | `<unknown>`                                |
+|  5.0% |       2 | `appendChild`      | `./node_modules/d3/dist/d3.min.js:2:21447` |
 |  2.5% |       1 | `0x35e6b980b558`   | `<unknown>`                                |
 
 ###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
@@ -5417,7 +5419,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 29.7% |      11 | `0x35e6b980439c`         | `<unknown>`                                |
 |  8.1% |       3 | `Array.prototype.concat` | `<unknown>`                                |
 |  5.4% |       2 | `iu/o/<`                 | `./node_modules/d3/dist/d3.min.js:2:78141` |
-|  2.7% |       1 | `0x35e6b9801388`         | `<unknown>`                                |
+|  2.7% |       1 | `0x35e6b9801308`         | `<unknown>`                                |
 
 ###### `js::gc::CellAllocator::RetryNurseryAlloc<(js::AllowGC)1>(JSContext*, JS::TraceKind, js::gc::AllocKind, unsigned long, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5433,17 +5435,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 97.1% |      33 | `js::gc::CellAllocator::RetryNurseryAlloc<(js::AllowGC)1>(JSContext*, JS::TraceKind, js::gc::AllocKind, unsigned long, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  2.9% |       1 | `js::gc::CellAllocator::AllocTenuredCellForNurseryAlloc<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)`                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                                                                                                                                               | Location                                                                                                    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 100.0% |      31 | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
 ###### `js::gc::CellAllocator::NewCell<js::NativeObject, (js::AllowGC)1, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&>(JSContext*, js::gc::AllocKind&, js::gc::Heap&, JSClass const*&, js::gc::AllocSite*&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Callee                                                                                                                                                | Location                                                                                                    |
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% |      31 | `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::CellAllocator::NewObject<js::NativeObject, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, js::gc::Heap, JSClass const*, js::gc::AllocSite*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                                                                                                                                                               | Location                                                                                                    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 100.0% |      31 | `js::gc::CellAllocator::AllocNurseryOrTenuredCell<(JS::TraceKind)0, (js::AllowGC)1>(JSContext*, js::gc::AllocKind, unsigned long, js::gc::Heap, js::gc::AllocSite*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::Nursery::collect(JS::GCOptions, JS::GCReason)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5452,8 +5454,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 56.7% |      17 | `js::Nursery::doCollection(js::gc::AutoGCSession&, JS::GCOptions, JS::GCReason)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 26.7% |       8 | `JSRuntime::commitPendingWrapperPreservations()`                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/vm/Runtime.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 10.0% |       3 | `js::Nursery::sendTelemetry(JS::GCReason, mozilla::BaseTimeDuration<mozilla::TimeDurationValueCalculator>, bool, double, unsigned long)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  3.3% |       1 | `js::Nursery::joinSweepTask()`                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 |  3.3% |       1 | `js::Nursery::doPretenuring(JSRuntime*, JS::GCReason, bool, double)`                                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|  3.3% |       1 | `js::Nursery::joinSweepTask()`                                                                                                           | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::GCRuntime::collectNursery(JS::GCOptions, JS::GCReason, js::gcstats::PhaseKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5492,8 +5494,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 72.7% |      16 | `0x35e6b980849c` | `<unknown>` |
 |  9.1% |       2 | `0x35e6b98015e8` | `<unknown>` |
 |  9.1% |       2 | `0x35e6b98081ac` | `<unknown>` |
-|  4.5% |       1 | `0x35e6b98082a8` | `<unknown>` |
 |  4.5% |       1 | `0x35e6b980399c` | `<unknown>` |
+|  4.5% |       1 | `0x35e6b98082a8` | `<unknown>` |
 
 ###### `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5506,10 +5508,10 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                                                                     | Location                                                                                                 |
 | ----: | ------: | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 76.5% |      13 | `js::gc::TenuringTracer::collectToObjectFixedPoint()`                      | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  5.9% |       1 | `js::gc::GCRuntime::callObjectsTenuredCallback()`                          | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 |  5.9% |       1 | `js::Nursery::clearMapAndSetNurseryIterators()`                            | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
-|  5.9% |       1 | `js::Nursery::traceRoots(js::gc::AutoGCSession&, js::gc::TenuringTracer&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
 |  5.9% |       1 | `js::Nursery::sweep()`                                                     | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
+|  5.9% |       1 | `js::Nursery::traceRoots(js::gc::AutoGCSession&, js::gc::TenuringTracer&)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Nursery.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
+|  5.9% |       1 | `js::gc::GCRuntime::callObjectsTenuredCallback()`                          | `git:github.com/mozilla-firefox/firefox:js/src/gc/GC.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`       |
 
 ###### `0x35e6b99aa340` (`<unknown>`)
 
@@ -5524,17 +5526,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 85.7% |      12 | `js::gc::TenuringTracer::promoteObjectSlow(JSObject*)`         | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 14.3% |       2 | `js::gc::TenuringTracer::promotePlainObject(js::PlainObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                             | Location                                                                                                 |
-| -----: | ------: | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `js::gc::TenuringTracer::promoteObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                         | Location                                                                                                 |
-| -----: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                                  | Location                                                                                                 |
+| -----: | ------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5542,11 +5538,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 100.0% |      14 | `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::traceObject(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::TenuringTracer::traceSlots(JS::Value*, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                                                  | Location                                                                                                 |
-| -----: | ------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `js::gc::TenuringTracer::traceObjectElements(JS::Value*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                         | Location                                                                                                 |
+| -----: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |      14 | `js::gc::TenuringTracer::traverse(JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::gc::TenuringTracer::traverse(JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                                             | Location                                                                                                 |
+| -----: | ------: | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 100.0% |      14 | `js::gc::TenuringTracer::promoteObject(JSObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::TenuringTracer::collectToObjectFixedPoint()` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5560,20 +5562,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% |      12 | `js::AddOrUpdateSparseElementHelper(JSContext*, JS::Handle<js::NativeObject*>, int, JS::Handle<JS::Value>, bool)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Callee                                                                          | Location                                                                                                  |
-| ----: | ------: | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 83.3% |      10 | `js::gc::AllocateTenuredCellInGC(JS::Zone*, js::gc::AllocKind)`                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 16.7% |       2 | `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
-
-###### `js::gc::TenuringTracer::promoteObjectSlow(JSObject*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Callee                                                                                          | Location                                                                                                 |
-| ----: | ------: | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 83.3% |      10 | `js::gc::TenuringTracer::alloc<JSObject>(JS::Zone*, js::gc::AllocKind, js::gc::Cell*)`          | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  8.3% |       1 | `JSObject::allocKindForTenure(js::Nursery const&) const`                                        | `git:github.com/mozilla-firefox/firefox:js/src/vm/JSObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-|  8.3% |       1 | `js::gc::TenuringTracer::moveElements(js::NativeObject*, js::NativeObject*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                            | Location                                                                                                  |
+| -----: | ------: | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 100.0% |      12 | `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5581,11 +5574,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
 | 100.0% |      12 | `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `js::gc::TenuringTracer::allocCell<(JS::TraceKind)0>(JS::Zone*, js::gc::AllocKind, js::gc::AllocSite*, js::gc::Cell*)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Callee                                                                          | Location                                                                                                  |
+| ----: | ------: | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 83.3% |      10 | `js::gc::AllocateTenuredCellInGC(JS::Zone*, js::gc::AllocKind)`                 | `git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 16.7% |       2 | `js::gc::TenuringTracer::shouldTenure(JS::Zone*, JS::TraceKind, js::gc::Cell*)` | `git:github.com/mozilla-firefox/firefox:js/src/gc/Tenuring.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`  |
+
 ###### `0x35e6b980439c` (`<unknown>`)
 
 |      % | Samples | Callee                                                                                        | Location                                                                                                    |
 | -----: | ------: | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% |      11 | `js::DelElemOperation<true>(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, bool*)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
+
+|      % | Samples | Callee                                                                                                                                                                | Location                                                                                |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
 
@@ -5593,12 +5599,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | 83.3% |       5 | `core::ptr::write::<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/ptr/mod.rs`      |
 | 16.7% |       1 | `<alloc::raw_vec::RawVec<webrender::gpu_types::BorderInstance>>::grow_one`                                                                                   | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
-
-###### `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs`)
-
-|      % | Samples | Callee                                                                                                                                                                | Location                                                                                |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `<alloc::vec::Vec<style::values::generics::basic_shape::GenericShapeCommand<f32, f32, style::values::generics::position::GenericPosition<f32, f32>, f32>>>::push_mut` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs` |
 
 ###### `0x35e6b9801ec8` (`<unknown>`)
 
@@ -5611,6 +5611,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee                                                   | Location                                                                                                    |
 | -----: | ------: | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 100.0% |       6 | `js::NumberToString<(js::AllowGC)1>(JSContext*, double)` | `git:github.com/mozilla-firefox/firefox:js/src/builtin/Number.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `Baseline script compilation` (`<unknown>`)
+
+|      % | Samples | Callee           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       6 | `0x35e6b9801ec8` | `<unknown>` |
 
 ###### `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5625,12 +5631,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% |       6 | `CanEnterBaselineJIT(JSContext*, JS::Handle<JSScript*>, js::AbstractFramePtr)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `Baseline script compilation` (`<unknown>`)
-
-|      % | Samples | Callee           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |       6 | `0x35e6b9801ec8` | `<unknown>` |
-
 ###### `next` (`self-hosted:354:27`)
 
 |     % | Samples | Callee           | Location    |
@@ -5643,46 +5643,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% |       5 | `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `Ion script compilation` (`<unknown>`)
 
-|     % | Samples | Callee                                                 | Location                                                                                                         |
-| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| 60.0% |       3 | `js::jit::BaselineCompiler::compileImpl()`             | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 40.0% |       2 | `js::jit::BaselineCompiler::finishCompile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                           | Location                                                                                                         |
-| -----: | ------: | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       5 | `js::jit::BaselineCompiler::compile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Callee                                                                                                                                                                              | Location                                                                                                    |
-| ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 80.0% |       4 | `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)`                                        | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 20.0% |       1 | `js::InternalConstructWithProvidedThis(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyConstructArgs const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                                                                                                           | Location                                                                                                     |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       5 | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|     % | Samples | Callee                                                                                   | Location                                                                                                    |
-| ----: | ------: | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 40.0% |       2 | `js::AutoLockHelperThreadState::~AutoLockHelperThreadState()`                            | `git:github.com/mozilla-firefox/firefox:js/src/vm/HelperThreads.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-| 20.0% |       1 | `js::jit::CreateWarpSnapshot(JSContext*, js::jit::MIRGenerator*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
-| 20.0% |       1 | `js::LifoAlloc::new_<js::jit::TempAllocator, js::LifoAlloc*>(js::LifoAlloc*&&)`          | `git:github.com/mozilla-firefox/firefox:js/src/ds/LifoAlloc.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
-| 20.0% |       1 | `js::AutoLockHelperThreadState::AutoLockHelperThreadState()`                             | `git:github.com/mozilla-firefox/firefox:js/src/vm/HelperThreads.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                                                   | Location                                                                                             |
-| -----: | ------: | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       5 | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % | Samples | Callee           | Location    |
+| ----: | ------: | ---------------- | ----------- |
+| 80.0% |       4 | `0x35e6b9806ec4` | `<unknown>` |
+| 20.0% |       1 | `0x35e6b9806f50` | `<unknown>` |
 
 ###### `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5691,18 +5657,46 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 80.0% |       4 | `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)`          | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 20.0% |       1 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `Ion script compilation` (`<unknown>`)
+###### `js::jit::BaselineCompile(JSContext*, JSScript*, js::EnumFlags<js::jit::BaselineOption>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineJIT.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|     % | Samples | Callee           | Location    |
-| ----: | ------: | ---------------- | ----------- |
-| 80.0% |       4 | `0x35e6b9806ec4` | `<unknown>` |
-| 20.0% |       1 | `0x35e6b9806f50` | `<unknown>` |
+|      % | Samples | Callee                                           | Location                                                                                                         |
+| -----: | ------: | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       5 | `js::jit::BaselineCompiler::compile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `0x35e6b9806ec4` (`<unknown>`)
+###### `js::jit::BaselineCompiler::compile(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                                                             | Location                                                                                             |
-| -----: | ------: | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|     % | Samples | Callee                                                 | Location                                                                                                         |
+| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 60.0% |       3 | `js::jit::BaselineCompiler::compileImpl()`             | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 40.0% |       2 | `js::jit::BaselineCompiler::finishCompile(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                                                                   | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       5 | `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::InvokeFromInterpreterStub(JSContext*, js::jit::InterpreterStubExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|      % | Samples | Callee                                                                                                                           | Location                                                                                                     |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       5 | `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::InvokeFunction(JSContext*, JS::Handle<JSObject*>, bool, bool, unsigned int, JS::Value*, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/VMFunctions.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Callee                                                                                                                                                                              | Location                                                                                                    |
+| ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 80.0% |       4 | `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)`                                        | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 20.0% |       1 | `js::InternalConstructWithProvidedThis(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyConstructArgs const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
+###### `js::jit::IonCompile(JSContext*, JS::Handle<JSScript*>, unsigned char*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+
+|     % | Samples | Callee                                                                                   | Location                                                                                                    |
+| ----: | ------: | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 40.0% |       2 | `js::AutoLockHelperThreadState::~AutoLockHelperThreadState()`                            | `git:github.com/mozilla-firefox/firefox:js/src/vm/HelperThreads.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 20.0% |       1 | `js::AutoLockHelperThreadState::AutoLockHelperThreadState()`                             | `git:github.com/mozilla-firefox/firefox:js/src/vm/HelperThreads.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 20.0% |       1 | `js::LifoAlloc::new_<js::jit::TempAllocator, js::LifoAlloc*>(js::LifoAlloc*&&)`          | `git:github.com/mozilla-firefox/firefox:js/src/ds/LifoAlloc.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`     |
+| 20.0% |       1 | `js::jit::CreateWarpSnapshot(JSContext*, js::jit::MIRGenerator*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`        |
 
 ###### `0x35e6b9801308` (`<unknown>`)
 
@@ -5710,11 +5704,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `0x35e6b99d3128` (`<unknown>`)
+###### `0x35e6b9806ec4` (`<unknown>`)
 
-|      % | Samples | Callee                                                                 | Location                                                                                                     |
-| -----: | ------: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 100.0% |       4 | `js::NativeObject::addDenseElementPure(JSContext*, js::NativeObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                                             | Location                                                                                             |
+| -----: | ------: | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b980b558` (`<unknown>`)
 
@@ -5728,17 +5722,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `array_concat(JSContext*, unsigned int, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:js/src/builtin/Array.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `0x35e6b99d3128` (`<unknown>`)
+
+|      % | Samples | Callee                                                                 | Location                                                                                                     |
+| -----: | ------: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 100.0% |       4 | `js::NativeObject::addDenseElementPure(JSContext*, js::NativeObject*)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `BaselineCanEnterAtEntry(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |      % | Samples | Callee                                                                                         | Location                                                                                             |
 | -----: | ------: | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `js::jit::Compile(JSContext*, JS::Handle<JSScript*>, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                                                             | Location                                                                                             |
-| -----: | ------: | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                     | Location                                                                                                       |
+| -----: | ------: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::CodeGenerator::link(JSContext*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5747,17 +5747,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 75.0% |       3 | `js::jit::Linker::newCode(JSContext*, js::jit::CodeKind, unsigned char)`                                                                                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Linker.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                      |
 | 25.0% |       1 | `js::jit::CodeGeneratorShared::generateCompactNativeToBytecodeMap(JSContext*, js::jit::JitCode*, mozilla::Vector<js::jit::IonEntry::ScriptListEntry, (unsigned long)2, js::SystemAllocPolicy>&)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/CodeGenerator-shared.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
+###### `js::jit::IonCompileScriptForBaselineAtEntry(JSContext*, js::jit::BaselineFrame*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                     | Location                                                                                                       |
-| -----: | ------: | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `js::jit::CodeGenerator::link(JSContext*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/CodeGenerator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
-
-|      % | Samples | Callee                                                        | Location                                                                                             |
-| -----: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       4 | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                                             | Location                                                                                             |
+| -----: | ------: | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `IonCompileScriptForBaseline(JSContext*, js::jit::BaselineFrame*, unsigned char*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::LazyLinkTopActivation(JSContext*, js::jit::LazyLinkExitFrameLayout*)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5765,11 +5759,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 100.0% |       4 | `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `0x35e6b9a0a7cc` (`<unknown>`)
+###### `js::jit::LinkIonScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
-|      % | Samples | Callee                                                                                                                                                                             | Location                                                                                                        |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       3 | `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+|      % | Samples | Callee                                                        | Location                                                                                             |
+| -----: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 100.0% |       4 | `LinkBackgroundCodeGen(JSContext*, js::jit::IonCompileTask*)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `0x35e6b99eb62c` (`<unknown>`)
 
@@ -5777,12 +5771,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | 100.0% |       3 | `js::NativeObject::growSlotsPure(JSContext*, js::NativeObject*, unsigned int)` | `git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
+###### `0x35e6b9a0a7cc` (`<unknown>`)
+
+|      % | Samples | Callee                                                                                                                                                                             | Location                                                                                                        |
+| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 100.0% |       3 | `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` | `git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+
 ###### `js::jit::AssemblerBufferWithConstantPools<vixl::Instruction, vixl::MozBaseAssembler, js::jit::AssemblerBufferSettings{(unsigned long)4, (unsigned int)1, (unsigned int)1, (unsigned int)1, (unsigned int)0, (unsigned int)3573751839, (unsigned int)3573751839, (unsigned int)2, (unsigned long)128, (unsigned long)16}>::hasSpaceForInsts(unsigned int, unsigned int, unsigned int) const` (`git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
 |     % | Samples | Callee                                                       | Location                                                                                                                                  |
 | ----: | ------: | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 33.3% |       1 | `js::jit::Pool::checkFull(unsigned long) const`              | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 | 33.3% |       1 | `js::jit::BranchDeadlineSet<(unsigned int)2>::empty() const` | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
+| 33.3% |       1 | `js::jit::Pool::checkFull(unsigned long) const`              | `git:github.com/mozilla-firefox/firefox:js/src/jit/shared/IonAssemblerBufferWithConstantPools.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
 ###### `js::jit::BaselineCompiler::compileImpl()` (`git:github.com/mozilla-firefox/firefox:js/src/jit/BaselineCodeGen.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`)
 
@@ -5798,29 +5798,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 66.7% |       2 | `js::jit::JitCode::copyFrom(js::jit::MacroAssembler&)`                                                         | `git:github.com/mozilla-firefox/firefox:js/src/jit/Ion.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`                 |
 | 33.3% |       1 | `js::jit::ExecutableAllocator::alloc(JSContext*, unsigned long, js::jit::ExecutablePool**, js::jit::CodeKind)` | `git:github.com/mozilla-firefox/firefox:js/src/jit/ExecutableAllocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
 
-###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|     % | Samples | Callee                                                      | Location                                                                              |
-| ----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 50.0% |       1 | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
-
-###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
-
-|      % | Samples | Callee                                                                                                                                                                                                     | Location                                                                              |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
-
-###### `alloc::alloc::realloc_nonnull` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % | Samples | Callee    | Location                                                                                                      |
-| -----: | ------: | --------- | ------------------------------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `realloc` | `git:github.com/mozilla-firefox/firefox:memory/build/malloc_decls.h:6fef626dca87cf07ffdd839561f3b643655d9aaf` |
-
-###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
-
-|      % | Samples | Callee                          | Location                                                                              |
-| -----: | ------: | ------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `alloc::alloc::realloc_nonnull` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % | Samples | Callee                              | Location                                                                              |
+| -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
 ###### `<alloc::alloc::Global>::grow_impl` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
@@ -5828,11 +5810,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `<alloc::alloc::Global>::grow_impl_runtime` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
-###### `<alloc::alloc::Global as core::alloc::Allocator>::grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
+###### `<alloc::alloc::Global>::grow_impl_runtime` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs`)
 
-|      % | Samples | Callee                              | Location                                                                              |
-| -----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `<alloc::alloc::Global>::grow_impl` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
+|      % | Samples | Callee                          | Location                                                                              |
+| -----: | ------: | ------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `alloc::alloc::realloc_nonnull` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/alloc.rs` |
 
 ###### `<alloc::raw_vec::RawVecInner>::finish_grow` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
 
@@ -5845,6 +5827,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee                                       | Location                                                                                    |
 | -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `<alloc::raw_vec::RawVecInner>::finish_grow` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+
+###### `<alloc::raw_vec::RawVecInner>::grow_one` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs`)
+
+|      % | Samples | Callee                                          | Location                                                                                    |
+| -----: | ------: | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<alloc::raw_vec::RawVecInner>::grow_amortized` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs` |
+
+###### `<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/iter/adapters/peekable.rs`)
+
+|      % | Samples | Callee                                                                                                                                                                                                     | Location                                                                              |
+| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
+
+###### `<core::option::Option<core::option::Option<u8>>>::get_or_insert_with::<<core::iter::adapters::peekable::Peekable<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<u8>>>>::peek::{closure#0}>` (`file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs`)
+
+|     % | Samples | Callee                                                      | Location                                                                              |
+| ----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 50.0% |       1 | `<core::option::Option<core::option::Option<u8>>>::replace` | `file:///builds/worker/fetches/rustc/lib/rustlib/src/rust/library/core/src/option.rs` |
 
 ### Hottest call stacks
 
@@ -5865,12 +5865,12 @@ Common call stack: `nsThread::ProcessNextEvent(bool, bool*)` (`git:github.com/mo
 |  1.1% |      10 | `kc` (`./node_modules/d3/dist/d3.min.js:2:101413`) ← `Fc.addAll` (2:103106) ← `$c` (2:102069) ← `a` (2:231005) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 |  1.1% |      10 | `y/<` (`./node_modules/d3/dist/d3.min.js:2:2114`) ← `p` (2:1697) ← `d/<` (2:1144) ← `h` (2:223150) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  1.0% |       9 | `Cc` (`./node_modules/d3/dist/d3.min.js:2:101940`) ← `Fc.visit` (2:105700) ← `a` (2:231005) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  1.0% |       9 | `y/<` (`./node_modules/d3/dist/d3.min.js:2:2114`) ← `g` (2:1758) ← `d/<` (2:1144) ← `h` (2:223150) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  1.0% |       9 | `Cc` (`./node_modules/d3/dist/d3.min.js:2:101940`) ← `Fc.visit` (2:105700) ← `f` (2:233452) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  1.0% |       9 | `y/<` (`./node_modules/d3/dist/d3.min.js:2:2114`) ← `g` (2:1758) ← `d/<` (2:1144) ← `h` (2:223150) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  0.9% |       8 | `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |  0.9% |       8 | `kc` (`./node_modules/d3/dist/d3.min.js:2:101413`) ← `Fc.addAll` (2:103106) ← `$c` (2:102069) ← `f` (2:233452) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  0.8% |       7 | `forEach` (`self-hosted:107:22`) ← `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  0.8% |       7 | `Fc.visit` (`./node_modules/d3/dist/d3.min.js:2:105700`) ← `f` (2:233452) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|  0.8% |       7 | `forEach` (`self-hosted:107:22`) ← `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  0.6% |       5 | `Fc.visit` (`./node_modules/d3/dist/d3.min.js:2:105700`) ← `a` (2:231005) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  0.6% |       5 | `js::gc::Arena::init(js::gc::GCRuntime*, js::gc::AllocKind)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Heap-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::gc::ArenaLists::refillFreeListAndAllocate(js::gc::AllocKind, js::gc::ShouldCheckThresholds, js::gc::StallAndRetry)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::gc::GCRuntime::refillFreeList(JS::Zone*, js::gc::AllocKind)` ← `js::gc::CellAllocator::AllocTenuredCellUnchecked<(js::AllowGC)1>(JS::Zone*, js::gc::AllocKind)` ← `js::gc::CellAllocator::AllocTenuredCell<(js::AllowGC)1>(JSContext*, js::gc::AllocKind)` ← `js::gc::CellAllocator::NewTenuredCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/gc/Allocator-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::gc::CellAllocator::NewCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JSContext*, JS::Handle<js::NativeObject*>&)` ← `JSContext::newCell<js::DictionaryShape, (js::AllowGC)1, JS::Handle<js::NativeObject*>&>(JS::Handle<js::NativeObject*>&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSContext-inl.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::DictionaryShape::new_(JSContext*, JS::Handle<js::NativeObject*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Shape.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::NativeObject::generateNewDictionaryShape(JSContext*, JS::Handle<js::NativeObject*>)` ← `js::NativeObject::addProperty(JSContext*, JS::Handle<js::NativeObject*>, JS::Handle<JS::PropertyKey>, js::PropertyFlags, unsigned int*)` ← `AddOrChangeProperty<(IsAddOrChange)0>(JSContext*, JS::Handle<js::NativeObject*>, JS::Handle<JS::PropertyKey>, JS::Handle<JS::PropertyDescriptor>, js::PropertyResult*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/NativeObject.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::AddOrUpdateSparseElementHelper(JSContext*, JS::Handle<js::NativeObject*>, int, JS::Handle<JS::Value>, bool)` ← `0x35e6b98014f0` ← `p` (`./node_modules/d3/dist/d3.min.js:2:77577`) ← `forEach` (`self-hosted:107:22`) ← `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) |
 |  0.5% |       4 | `0x35e6b980b034` ← `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `js::RunScript` ← `map` (`self-hosted:125:18`) ← `js::Interpret(JSContext*, js::RunState&)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `http://127.0.0.1:52789/ line 4 > injectedScript[8]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `JS_ExecuteScript(JSContext*, JS::Handle<JSScript*>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ExecuteCompiledScript(JSContext*, JS::Handle<JSScript*>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/script/ScriptLoader.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::ScriptLoader::EvaluateScript(nsIGlobalObject*, JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::EvaluateScriptElement(JS::loader::ScriptLoadRequest*)` ← `mozilla::dom::ScriptLoader::ProcessRequest(JS::loader::ScriptLoadRequest*)` ← `JSExecutionContext` ← `EvaluateScript` ← `nsContentUtils::RemoveScriptBlocker()` (`git:github.com/mozilla-firefox/firefox:dom/base/nsContentUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Document::EndUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/Document.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozAutoDocUpdate::~mozAutoDocUpdate()` (`git:github.com/mozilla-firefox/firefox:dom/base/mozAutoDocUpdate.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::ReplaceOrInsertBefore(bool, nsINode*, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::InsertBeforeInternal(nsINode&, nsINode*, MutationEffectOnScript, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `nsINode::AppendChildInternal(nsINode&, MutationEffectOnScript, mozilla::ErrorResult&)` ← `nsINode::AppendChild(nsINode&, mozilla::ErrorResult&)` ← `nsINode::Append(mozilla::dom::Sequence<mozilla::dom::OwningNodeOrString> const&, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/base/nsINode.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::Element_Binding::append(JSContext*, JS::Handle<JSObject*>, void*, JSJitMethodCallArgs const&)` (`s3:gecko-generated-sources:a51440a07ccb5b5d1ca4a283018a62376e61592409dd9c1398fba5b0919aac58e9abd62262f1a431a978baff909072e7174f9e76b2822037d1ec15271eeda3cf/dom/bindings/ElementBinding.cpp:`) ← `Element.append` ← `mozilla::dom::binding_detail::GenericMethod<mozilla::dom::binding_detail::NormalThisPolicy, mozilla::dom::binding_detail::ThrowExceptions>(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:dom/bindings/BindingUtils.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `js::ForwardingProxyHandler::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Wrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::CrossCompartmentWrapper::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&) const` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/CrossCompartmentWrapper.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Proxy::call(JSContext*, JS::Handle<JSObject*>, JS::CallArgs const&)` (`git:github.com/mozilla-firefox/firefox:js/src/proxy/Proxy.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `(root scope) http://127.0.0.1:52789/` (`./:1:10`) ← `js::RunScript` ← `js::fun_apply(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/JSFunction.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `http://127.0.0.1:52789/[7]` ← `js::RunScript` ← `js::ExecuteKernel(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, js::AbstractFramePtr, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::Execute(JSContext*, JS::Handle<JSScript*>, JS::Handle<JSObject*>, JS::MutableHandle<JS::Value>)` ← `EvaluateSourceBuffer<char16_t>(JSContext*, js::ScopeKind, JS::Handle<JSObject*>, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CompilationAndEvaluation.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JS::Evaluate(JSContext*, JS::ReadOnlyCompileOptions const&, JS::SourceText<char16_t>&, JS::MutableHandle<JS::Value>)` ← `xpc::EvalInSandbox(JSContext*, JS::Handle<JSObject*>, nsTSubstring<char16_t> const&, nsTSubstring<char> const&, int, bool, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/Sandbox.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `XPConnect sandbox evaluation` ← `nsXPCComponents_Utils::EvalInSandbox(nsTSubstring<char16_t> const&, JS::Handle<JS::Value>, JS::Handle<JS::Value>, nsTSubstring<char> const&, int, bool, JSContext*, unsigned char, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCComponents.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `_NS_InvokeByIndex` (`file:///opt/firefox/libxul.so`) ← `NS_InvokeByIndex` (`git:github.com/mozilla-firefox/firefox:xpcom/reflect/xptcall/md/unix/xptcinvoke_aarch64.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Invoke()` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNative.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallMethodHelper::Call()` ← `XPCWrappedNative::CallMethod(XPCCallContext&, XPCWrappedNative::CallMode)` ← `nsIXPCComponents_Utils.evalInSandbox` ← `XPC_WN_CallMethod(JSContext*, unsigned int, JS::Value*)` (`git:github.com/mozilla-firefox/firefox:js/xpconnect/src/XPCWrappedNativeJSOps.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::CallFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `js::PromiseObject::create(JSContext*, JS::Handle<JSObject*>, JS::Handle<JSObject*>, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/builtin/Promise.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `PromiseConstructor(JSContext*, unsigned int, JS::Value*)` ← `CallJSNative(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), js::CallReason, JS::CallArgs const&, bool)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/Interpreter.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `CallJSNativeConstructor(JSContext*, bool (*)(JSContext*, unsigned int, JS::Value*), JS::CallArgs const&, bool)` ← `InternalConstruct(JSContext*, js::AnyConstructArgs const&, js::CallReason)` ← `js::ConstructFromStack(JSContext*, JS::CallArgs const&, js::CallReason)` ← `js::Interpret(JSContext*, js::RunState&)` ← `MaybeEnterInterpreterTrampoline(JSContext*, js::RunState&)` ← `js::RunScript(JSContext*, js::RunState&)` ← `js::InternalCallOrConstruct(JSContext*, JS::CallArgs const&, js::MaybeConstruct, js::CallReason)` ← `InternalCall(JSContext*, js::AnyInvokeArgs const&, js::CallReason)` ← `js::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, js::AnyInvokeArgs const&, JS::MutableHandle<JS::Value>, js::CallReason)` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `JS::Call(JSContext*, JS::Handle<JS::Value>, JS::Handle<JS::Value>, JS::HandleValueArray const&, JS::MutableHandle<JS::Value>)` (`git:github.com/mozilla-firefox/firefox:js/src/vm/CallAndConstruct.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::BindingCallContext&, JS::Handle<JS::Value>, mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`s3:gecko-generated-sources:72c7a61b5c04f1b26e45571adca827298ed8abb9f09e9768239ac6bef95192c402f71c24552148bc0b2361cf91c0d00007ff36e8ba5224da023033bb8e4a332f/dom/bindings/MessageManagerBinding.cpp:`) ← `mozilla::dom::MessageListener::ReceiveMessage(mozilla::dom::ReceiveMessageArgument const&, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&, char const*, mozilla::dom::CallbackObjectBase::ExceptionHandling, JS::Realm*)` (`s3:gecko-generated-sources:8fcad0188898a5442a84c979f137fd719a2854994858737960189bc3df752a1c74a6fd4960752216a9e9240212bec9b099468dd436e9622e5d3d023782e6ec4a/dist/include/mozilla/dom/MessageManagerBinding.h:`) ← `mozilla::dom::JSActor::CallReceiveMessage(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, JS::MutableHandle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor receive message` ← `mozilla::dom::JSActor::ReceiveQuery(JSContext*, mozilla::dom::JSActorMessageMeta const&, JS::Handle<JS::Value>, mozilla::ErrorResult&)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActor.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::JSActorManager::ReceiveRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/jsactor/JSActorManager.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `JSActor message handler` ← `mozilla::dom::WindowGlobalChild::RecvRawMessage(mozilla::dom::JSActorMessageMeta const&, mozilla::dom::JSIPCValue&&, mozilla::dom::ipc::StructuredCloneData*)` (`git:github.com/mozilla-firefox/firefox:dom/ipc/WindowGlobalChild.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::dom::PWindowGlobalChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:2323acfa430958c67f7058b671fe5481b84916f309aaa2f307a042df965e90fe86cefcaf58716ae6bdd609e987afa054fb930b11a163ab470d695ce07a17553b/ipc/ipdl/PWindowGlobalChild.cpp:`) ← `PWindowGlobal::Msg_RawMessage` ← `mozilla::dom::PContentChild::OnMessageReceived(IPC::Message const&)` (`s3:gecko-generated-sources:0aaf22c4936cddf36938de127d30bdfb5c403d947c7b1bda9a3513045d762f00e268e9ad514987b991279589c8d2f35f40a424844456d6ff865e3ce0bc8b9302/ipc/ipdl/PContentChild.cpp:`) ← `mozilla::ipc::MessageChannel::DispatchAsyncMessage(mozilla::ipc::ActorLifecycleProxy*, IPC::Message const&)` (`git:github.com/mozilla-firefox/firefox:ipc/glue/MessageChannel.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::ipc::MessageChannel::DispatchMessage(mozilla::ipc::ActorLifecycleProxy*, std::unique_ptr<IPC::Message, std::default_delete<IPC::Message> >)` ← `mozilla::ipc::MessageChannel::RunMessage(mozilla::ipc::ActorLifecycleProxy*, mozilla::ipc::MessageChannel::MessageTask&)` ← `mozilla::ipc::MessageChannel::MessageTask::Run()` ← `mozilla::RunnableTask::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::RunTask(mozilla::Task*)` ← `mozilla::TaskController::DoExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` ← `Task PWindowGlobal::Msg_RawMessage` ← `mozilla::TaskController::ExecuteNextTaskOnlyMainThreadInternal(mozilla::detail::BaseAutoLock<mozilla::Mutex&> const&)` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/TaskController.cpp:6fef626dca87cf07ffdd839561f3b643655d9aaf`) ← `mozilla::TaskController::ProcessPendingMTTask(bool)` ← `mozilla::TaskController::TaskController()::$_1::operator()() const` ← `mozilla::detail::RunnableFunction<mozilla::TaskController::TaskController()::$_1>::Run()` (`git:github.com/mozilla-firefox/firefox:xpcom/threads/nsThreadUtils.h:6fef626dca87cf07ffdd839561f3b643655d9aaf`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

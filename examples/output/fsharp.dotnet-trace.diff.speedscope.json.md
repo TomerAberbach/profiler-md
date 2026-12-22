@@ -392,15 +392,15 @@ Functions with the largest increase in time spent within the function and its ca
 |  +14.1% | +26.91ms |   1.7% → 2.0% | 191.4ms → 218.3ms | `tryFindSourceConstructFlagsOfType(Type)`                                                       | `Microsoft.FSharp.Reflection.Impl`                                |
 |   +5.7% | +25.32ms |   4.0% → 4.3% | 445.3ms → 470.6ms | `deserialize(Type, Type[], Type[], FSharpExpr[], unsigned int8[])`                              | `Microsoft.FSharp.Quotations.PatternsModule`                      |
 |   +3.2% | +21.68ms |   6.0% → 6.3% | 673.1ms → 694.8ms | `get@481-2(BindingFlags, Type)`                                                                 | `Microsoft.FSharp.Reflection.Impl`                                |
-|   +8.7% | +20.68ms |   2.1% → 2.3% | 238.0ms → 258.7ms | ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` | `System.ModuleHandle`                                             |
 |   +8.7% | +20.68ms |   2.1% → 2.3% | 238.0ms → 258.7ms | `ResolveMethodHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])`                          | `System.ModuleHandle`                                             |
+|   +8.7% | +20.68ms |   2.1% → 2.3% | 238.0ms → 258.7ms | ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` | `System.ModuleHandle`                                             |
 |  +11.5% | +19.95ms |   1.6% → 1.8% | 173.7ms → 193.7ms | `tryFindCompilationMappingAttributeFromType(Type)`                                              | `Microsoft.FSharp.Reflection.Impl`                                |
 |   +8.1% | +19.23ms |   2.1% → 2.3% | 238.5ms → 257.7ms | `Invoke(BindingEnv)`                                                                            | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1983-2`        |
 |   +0.4% | +19.06ms | 42.5% → 43.3% |     4.75s → 4.77s | `getTypeOfReprType(Type, BindingFlags)`                                                         | `Microsoft.FSharp.Reflection.Impl`                                |
 |   +8.5% | +17.30ms |   1.8% → 2.0% | 203.6ms → 220.9ms | ``Invoke(FSharpList`1<Type>)``                                                                  | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
 |   +4.0% | +16.97ms |   3.8% → 4.0% | 428.0ms → 444.9ms | `Invoke(BindingEnv)`                                                                            | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1994-5`        |
-|  +11.8% | +16.31ms |   1.2% → 1.4% | 138.2ms → 154.5ms | `GetInstantiationInternal()`                                                                    | `System.RuntimeTypeHandle`                                        |
 |  +11.8% | +16.31ms |   1.2% → 1.4% | 138.2ms → 154.5ms | `GetGenericArgumentsInternal()`                                                                 | `System.RuntimeType`                                              |
+|  +11.8% | +16.31ms |   1.2% → 1.4% | 138.2ms → 154.5ms | `GetInstantiationInternal()`                                                                    | `System.RuntimeTypeHandle`                                        |
 |   +5.4% |  +8.39ms |   1.4% → 1.5% | 155.9ms → 164.3ms | ``map(FSharpFunc`2<!!0, !!1>, FSharpList`1<!!0>)``                                              | `Microsoft.FSharp.Primitives.Basics.List`                         |
 |   +5.8% |  +7.85ms |   1.2% → 1.3% | 134.2ms → 142.0ms | ``Invoke(FSharpFunc`2<int32, Type>)``                                                           | `Microsoft.FSharp.Quotations.PatternsModule+b@1962-1`             |
 |  +40.5% |  +7.02ms |          0.2% |   17.4ms → 24.4ms | `unpickleExpr(Type, Type[], unsigned int8[])`                                                   | `Microsoft.FSharp.Quotations.PatternsModule`                      |
@@ -426,11 +426,11 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -0.6% |  -31.40ms | 50.2% → 50.7% |     5.61s → 5.58s | `ResolveType(int32, Type[], Type[])`                                                                                                        | `System.Reflection.RuntimeModule`                                |
 |  -0.8% |  -29.22ms | 33.5% → 33.7% |     3.75s → 3.72s | ``mapToFreshConsTail(FSharpList`1<!!0>, FSharpFunc`2<!!1, !!0>, FSharpList`1<!!1>)``                                                        | `Microsoft.FSharp.Primitives.Basics.List`                        |
 |  -0.3% |  -18.73ms | 51.9% → 52.5% |     5.80s → 5.78s | `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])`                                                                        | `System.ModuleHandle`                                            |
-| -18.1% |  -14.25ms |   0.7% → 0.6% |   78.9ms → 64.6ms | `ExecutionAndPublication(LazyHelper, bool)`                                                                                                 | ``System.Lazy`1[System.__Canon]``                                |
 | -18.1% |  -14.25ms |   0.7% → 0.6% |   78.9ms → 64.6ms | `CreateValue()`                                                                                                                             | ``System.Lazy`1[System.__Canon]``                                |
+| -18.1% |  -14.25ms |   0.7% → 0.6% |   78.9ms → 64.6ms | `ExecutionAndPublication(LazyHelper, bool)`                                                                                                 | ``System.Lazy`1[System.__Canon]``                                |
 | -16.6% |  -12.90ms |   0.7% → 0.6% |   77.5ms → 64.6ms | `ViaFactory(LazyThreadSafetyMode)`                                                                                                          | ``System.Lazy`1[System.__Canon]``                                |
-|  -0.2% |  -11.15ms | 55.1% → 55.8% |     6.16s → 6.15s | `getUnionCaseInfo(Type, String)`                                                                                                            | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 |  -0.2% |  -11.15ms | 55.1% → 55.8% |     6.16s → 6.15s | ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)``                                                                                  | `Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10` |
+|  -0.2% |  -11.15ms | 55.1% → 55.8% |     6.16s → 6.15s | `getUnionCaseInfo(Type, String)`                                                                                                            | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 | -80.5% |  -10.97ms |  0.1% → <0.1% |    13.6ms → 2.7ms | `getUnionTagConverter(Type, BindingFlags)`                                                                                                  | `Microsoft.FSharp.Reflection.Impl`                               |
 | -89.1% |  -10.93ms |  0.1% → <0.1% |    12.3ms → 1.3ms | `get_Name()`                                                                                                                                | `Microsoft.FSharp.Reflection.UnionCaseInfo`                      |
 | -18.5% |  -10.65ms |   0.5% → 0.4% |   57.5ms → 46.9ms | ``Parse(FSharpOption`1<String[]>, FSharpOption`1<IConfigurationReader>, FSharpOption`1<bool>, FSharpOption`1<bool>, FSharpOption`1<bool>)`` | ``Argu.ArgumentParser`1[System.__Canon]``                        |
@@ -477,17 +477,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | ----------------: | ----------------------------------------------------- | ---------------------------------------- |
 |  +3.2% | +21.68ms | 100.0% | 673.1ms → 694.8ms | ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)`` | `Microsoft.FSharp.Reflection.FSharpType` |
 
-##### ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` (`System.ModuleHandle`)
-
-| Change |    Delta |      % |              Time | Caller                                                                 | Location              |
-| -----: | -------: | -----: | ----------------: | ---------------------------------------------------------------------- | --------------------- |
-|  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | `ResolveMethodHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` | `System.ModuleHandle` |
-
 ##### `ResolveMethodHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
 
 | Change |    Delta |      % |              Time | Caller                                                                                                                                                                             | Location                            |
 | -----: | -------: | -----: | ----------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 |  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | ``FilterCustomAttributeRecord(MetadataToken, MetadataImport&, RuntimeModule, MetadataToken, RuntimeType, bool, ListBuilder`1<Object>&, RuntimeType&, IRuntimeMethodInfo&, bool&)`` | `System.Reflection.CustomAttribute` |
+
+##### ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` (`System.ModuleHandle`)
+
+| Change |    Delta |      % |              Time | Caller                                                                 | Location              |
+| -----: | -------: | -----: | ----------------: | ---------------------------------------------------------------------- | --------------------- |
+|  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | `ResolveMethodHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` | `System.ModuleHandle` |
 
 ##### `tryFindCompilationMappingAttributeFromType(Type)` (`Microsoft.FSharp.Reflection.Impl`)
 
@@ -520,17 +520,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | ----------------: | ------------------------------------------------------------------ | -------------------------------------------- |
 |  +4.0% | +16.97ms | 100.0% | 428.0ms → 444.9ms | `deserialize(Type, Type[], Type[], FSharpExpr[], unsigned int8[])` | `Microsoft.FSharp.Quotations.PatternsModule` |
 
-##### `GetInstantiationInternal()` (`System.RuntimeTypeHandle`)
-
-| Change |    Delta |      % |              Time | Caller                          | Location             |
-| -----: | -------: | -----: | ----------------: | ------------------------------- | -------------------- |
-| +11.8% | +16.31ms | 100.0% | 138.2ms → 154.5ms | `GetGenericArgumentsInternal()` | `System.RuntimeType` |
-
 ##### `GetGenericArgumentsInternal()` (`System.RuntimeType`)
 
 | Change |    Delta |      % |              Time | Caller                    | Location             |
 | -----: | -------: | -----: | ----------------: | ------------------------- | -------------------- |
 | +11.8% | +16.31ms | 100.0% | 138.2ms → 154.5ms | `MakeGenericType(Type[])` | `System.RuntimeType` |
+
+##### `GetInstantiationInternal()` (`System.RuntimeTypeHandle`)
+
+| Change |    Delta |      % |              Time | Caller                          | Location             |
+| -----: | -------: | -----: | ----------------: | ------------------------------- | -------------------- |
+| +11.8% | +16.31ms | 100.0% | 138.2ms → 154.5ms | `GetGenericArgumentsInternal()` | `System.RuntimeType` |
 
 ##### ``map(FSharpFunc`2<!!0, !!1>, FSharpList`1<!!0>)`` (`Microsoft.FSharp.Primitives.Basics.List`)
 
@@ -652,12 +652,6 @@ Callers with the largest change in contribution to each function's total time. I
 |  -0.6% | -31.40ms | 96.8% → 96.6% |     5.61s → 5.58s | `ResolveType(int32, Type[], Type[])`                                                                                                                                               | `System.Reflection.RuntimeModule`   |
 |  +6.9% | +12.67ms |   3.2% → 3.4% | 183.0ms → 195.7ms | ``FilterCustomAttributeRecord(MetadataToken, MetadataImport&, RuntimeModule, MetadataToken, RuntimeType, bool, ListBuilder`1<Object>&, RuntimeType&, IRuntimeMethodInfo&, bool&)`` | `System.Reflection.CustomAttribute` |
 
-##### `ExecutionAndPublication(LazyHelper, bool)` (``System.Lazy`1[System.__Canon]``)
-
-| Change |    Delta |      % |            Time | Caller          | Location                          |
-| -----: | -------: | -----: | --------------: | --------------- | --------------------------------- |
-| -18.1% | -14.25ms | 100.0% | 78.9ms → 64.6ms | `CreateValue()` | ``System.Lazy`1[System.__Canon]`` |
-
 ##### `CreateValue()` (``System.Lazy`1[System.__Canon]``)
 
 | Change |    Delta |             % |            Time | Caller                                                                                                                          | Location                                                         |
@@ -668,11 +662,23 @@ Callers with the largest change in contribution to each function's total time. I
 |    new |  +1.37ms |   0.0% → 2.1% |     0ms → 1.4ms | `tryExtractUnionParameterLabel(PropertyInfo)`                                                                                   | `Argu.PreCompute`                                                |
 |    new |  +1.36ms |   0.0% → 2.1% |     0ms → 1.4ms | `Invoke(UnionCaseArgInfo)`                                                                                                      | `Argu.PreCompute+postProcess@667-21`                             |
 
+##### `ExecutionAndPublication(LazyHelper, bool)` (``System.Lazy`1[System.__Canon]``)
+
+| Change |    Delta |      % |            Time | Caller          | Location                          |
+| -----: | -------: | -----: | --------------: | --------------- | --------------------------------- |
+| -18.1% | -14.25ms | 100.0% | 78.9ms → 64.6ms | `CreateValue()` | ``System.Lazy`1[System.__Canon]`` |
+
 ##### `ViaFactory(LazyThreadSafetyMode)` (``System.Lazy`1[System.__Canon]``)
 
 | Change |    Delta |      % |            Time | Caller                                      | Location                          |
 | -----: | -------: | -----: | --------------: | ------------------------------------------- | --------------------------------- |
 | -16.6% | -12.90ms | 100.0% | 77.5ms → 64.6ms | `ExecutionAndPublication(LazyHelper, bool)` | ``System.Lazy`1[System.__Canon]`` |
+
+##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
+
+| Change |    Delta |      % |          Time | Caller               | Location                                                 |
+| -----: | -------: | -----: | ------------: | -------------------- | -------------------------------------------------------- |
+|  -0.2% | -11.15ms | 100.0% | 6.16s → 6.15s | `Invoke(BindingEnv)` | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965` |
 
 ##### `getUnionCaseInfo(Type, String)` (`Microsoft.FSharp.Quotations.PatternsModule`)
 
@@ -680,12 +686,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | ----------------: | ---------------------------------------------------------- | ----------------------------------------------------------------- |
 |  -0.5% | -28.46ms | 96.7% → 96.4% |     5.96s → 5.93s | ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` | `Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`  |
 |  +8.5% | +17.30ms |   3.3% → 3.6% | 203.6ms → 220.9ms | ``Invoke(FSharpList`1<Type>)``                             | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
-
-##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
-
-| Change |    Delta |      % |          Time | Caller               | Location                                                 |
-| -----: | -------: | -----: | ------------: | -------------------- | -------------------------------------------------------- |
-|  -0.2% | -11.15ms | 100.0% | 6.16s → 6.15s | `Invoke(BindingEnv)` | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965` |
 
 ##### `getUnionTagConverter(Type, BindingFlags)` (`Microsoft.FSharp.Reflection.Impl`)
 
@@ -747,17 +747,17 @@ Callees with the largest change in contribution to each function's total time. I
 |  +3.7% | +24.55ms | 97.6% → 98.1% | 656.8ms → 681.3ms | `GetCustomAttributes(RuntimeType, RuntimeType, bool)` | `System.Reflection.CustomAttribute` |
 | -17.6% |  -2.87ms |   2.4% → 1.9% |   16.3ms → 13.5ms | `isUnionType(Type, BindingFlags)`                     | `Microsoft.FSharp.Reflection.Impl`  |
 
-##### ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` (`System.ModuleHandle`)
-
-| Change |    Delta |      % |              Time | Callee | Location    |
-| -----: | -------: | -----: | ----------------: | ------ | ----------- |
-|  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | `?!?`  | `<unknown>` |
-
 ##### `ResolveMethodHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
 
 | Change |    Delta |      % |              Time | Callee                                                                                          | Location              |
 | -----: | -------: | -----: | ----------------: | ----------------------------------------------------------------------------------------------- | --------------------- |
 |  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` | `System.ModuleHandle` |
+
+##### ``ResolveMethodHandleInternal(RuntimeModule, int32, ReadOnlySpan`1<int>, ReadOnlySpan`1<int>)`` (`System.ModuleHandle`)
+
+| Change |    Delta |      % |              Time | Callee | Location    |
+| -----: | -------: | -----: | ----------------: | ------ | ----------- |
+|  +8.7% | +20.68ms | 100.0% | 238.0ms → 258.7ms | `?!?`  | `<unknown>` |
 
 ##### `tryFindCompilationMappingAttributeFromType(Type)` (`Microsoft.FSharp.Reflection.Impl`)
 
@@ -795,17 +795,17 @@ Callees with the largest change in contribution to each function's total time. I
 | -31.7% | -10.65ms |   7.8% → 5.2% |   33.6ms → 22.9ms | `Invoke(BindingEnv)`                               | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965`   |
 |  +5.4% |  +8.39ms | 36.4% → 36.9% | 155.9ms → 164.3ms | ``map(FSharpFunc`2<!!0, !!1>, FSharpList`1<!!0>)`` | `Microsoft.FSharp.Primitives.Basics.List`                  |
 
-##### `GetInstantiationInternal()` (`System.RuntimeTypeHandle`)
-
-| Change |   Delta |             % |              Time | Callee                | Location    |
-| -----: | ------: | ------------: | ----------------: | --------------------- | ----------- |
-|  +5.5% | +7.11ms | 94.1% → 88.8% | 130.1ms → 137.2ms | `UNMANAGED_CODE_TIME` | `<unknown>` |
-
 ##### `GetGenericArgumentsInternal()` (`System.RuntimeType`)
 
 | Change |    Delta |      % |              Time | Callee                       | Location                   |
 | -----: | -------: | -----: | ----------------: | ---------------------------- | -------------------------- |
 | +11.8% | +16.31ms | 100.0% | 138.2ms → 154.5ms | `GetInstantiationInternal()` | `System.RuntimeTypeHandle` |
+
+##### `GetInstantiationInternal()` (`System.RuntimeTypeHandle`)
+
+| Change |   Delta |             % |              Time | Callee                | Location    |
+| -----: | ------: | ------------: | ----------------: | --------------------- | ----------- |
+|  +5.5% | +7.11ms | 94.1% → 88.8% | 130.1ms → 137.2ms | `UNMANAGED_CODE_TIME` | `<unknown>` |
 
 ##### ``map(FSharpFunc`2<!!0, !!1>, FSharpList`1<!!0>)`` (`Microsoft.FSharp.Primitives.Basics.List`)
 
@@ -935,17 +935,17 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | ------------: | ------ | ----------- |
 |  -0.3% | -18.73ms | 100.0% | 5.80s → 5.78s | `?!?`  | `<unknown>` |
 
-##### `ExecutionAndPublication(LazyHelper, bool)` (``System.Lazy`1[System.__Canon]``)
-
-| Change |    Delta |              % |            Time | Callee                             | Location                          |
-| -----: | -------: | -------------: | --------------: | ---------------------------------- | --------------------------------- |
-| -16.6% | -12.90ms | 98.3% → 100.0% | 77.5ms → 64.6ms | `ViaFactory(LazyThreadSafetyMode)` | ``System.Lazy`1[System.__Canon]`` |
-
 ##### `CreateValue()` (``System.Lazy`1[System.__Canon]``)
 
 | Change |    Delta |      % |            Time | Callee                                      | Location                          |
 | -----: | -------: | -----: | --------------: | ------------------------------------------- | --------------------------------- |
 | -18.1% | -14.25ms | 100.0% | 78.9ms → 64.6ms | `ExecutionAndPublication(LazyHelper, bool)` | ``System.Lazy`1[System.__Canon]`` |
+
+##### `ExecutionAndPublication(LazyHelper, bool)` (``System.Lazy`1[System.__Canon]``)
+
+| Change |    Delta |              % |            Time | Callee                             | Location                          |
+| -----: | -------: | -------------: | --------------: | ---------------------------------- | --------------------------------- |
+| -16.6% | -12.90ms | 98.3% → 100.0% | 77.5ms → 64.6ms | `ViaFactory(LazyThreadSafetyMode)` | ``System.Lazy`1[System.__Canon]`` |
 
 ##### `ViaFactory(LazyThreadSafetyMode)` (``System.Lazy`1[System.__Canon]``)
 
@@ -957,6 +957,13 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +1.37ms |   0.0% → 2.1% |     0ms → 1.4ms | `Invoke(Unit)`                                                              | `Argu.PreCompute+defaultLabelRegex@59`                           |
 | -32.4% | -1.28ms |   5.1% → 4.1% |   3.9ms → 2.7ms | `cctor>b__114_0()`                                                          | `System.ConsolePal+<>c.<`                                        |
 
+##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
+
+| Change |    Delta |             % |              Time | Callee                           | Location                                                          |
+| -----: | -------: | ------------: | ----------------: | -------------------------------- | ----------------------------------------------------------------- |
+|  -0.5% | -28.46ms | 96.7% → 96.4% |     5.96s → 5.93s | `getUnionCaseInfo(Type, String)` | `Microsoft.FSharp.Quotations.PatternsModule`                      |
+|  +8.5% | +17.30ms |   3.3% → 3.6% | 203.6ms → 220.9ms | ``Invoke(FSharpList`1<Type>)``   | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
+
 ##### `getUnionCaseInfo(Type, String)` (`Microsoft.FSharp.Quotations.PatternsModule`)
 
 |  Change |   Delta |              % |          Time | Callee                                                | Location                                    |
@@ -964,13 +971,6 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -6.81ms |    0.1% → 0.0% |   6.8ms → 0ms | `get_Name()`                                          | `Microsoft.FSharp.Reflection.UnionCaseInfo` |
 |  -51.2% | -2.80ms |   0.1% → <0.1% | 5.5ms → 2.7ms | ``TryFind(FSharpFunc`2<!!0, bool>, !!0[])``           | `Microsoft.FSharp.Collections.ArrayModule`  |
 |     ~0% | -1.54ms | 99.8% → 100.0% |         6.15s | ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)`` | `Microsoft.FSharp.Reflection.FSharpType`    |
-
-##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
-
-| Change |    Delta |             % |              Time | Callee                           | Location                                                          |
-| -----: | -------: | ------------: | ----------------: | -------------------------------- | ----------------------------------------------------------------- |
-|  -0.5% | -28.46ms | 96.7% → 96.4% |     5.96s → 5.93s | `getUnionCaseInfo(Type, String)` | `Microsoft.FSharp.Quotations.PatternsModule`                      |
-|  +8.5% | +17.30ms |   3.3% → 3.6% | 203.6ms → 220.9ms | ``Invoke(FSharpList`1<Type>)``   | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
 
 ##### `getUnionTagConverter(Type, BindingFlags)` (`Microsoft.FSharp.Reflection.Impl`)
 

@@ -43,8 +43,8 @@ Call paths to the hottest and most changed functions.
             │   │       ├── 850.9ms → 0ms (61.3% → 0.0%) 0x59272
             │   │       │   ├── 193.2ms → 0ms (13.9% → 0.0%, self 16.9% → 0.0% globally) 0x5f800
             │   │       │   ├── 156.2ms → 0ms (11.3% → 0.0%, self 13.9% → 0.0% globally) 0x5fadc
-            │   │       │   ├── 149.1ms → 0ms (10.8% → 0.0%, self 13.9% → 0.0% globally) 0x5fab8
             │   │       │   ├── 149.1ms → 0ms (10.8% → 0.0%, self 13.1% → 0.0% globally) 0x5f848
+            │   │       │   ├── 149.1ms → 0ms (10.8% → 0.0%, self 13.9% → 0.0% globally) 0x5fab8
             │   │       │   ├── 46.0ms → 0ms (3.3% → 0.0%, self 4.3% → 0.0% globally) 0x5f838
             │   │       │   ├── 27.0ms → 0ms (1.9% → 0.0%, self 2.5% → 0.0% globally) 0x5fb10
             │   │       │   └── 130.1ms → 0ms (9.4% → 0.0%) 40 more callees, led by (1.2% → 0.0%) 0x5f888
@@ -80,14 +80,14 @@ Functions with the largest increase in time spent within the function body, excl
 |    new |  +28.03ms |  0.0% → 1.7% |  0ms → 28.0ms |  0 → 28 | `0x5a838` | `./zstd` |
 |    new |  +26.03ms |  0.0% → 1.6% |  0ms → 26.0ms |  0 → 26 | `0x5a65c` | `./zstd` |
 |    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |  0 → 17 | `0x5a78c` | `./zstd` |
-|    new |  +16.02ms |  0.0% → 1.0% |  0ms → 16.0ms |  0 → 16 | `0x60c60` | `./zstd` |
 |    new |  +16.02ms |  0.0% → 1.0% |  0ms → 16.0ms |  0 → 16 | `0x60a08` | `./zstd` |
+|    new |  +16.02ms |  0.0% → 1.0% |  0ms → 16.0ms |  0 → 16 | `0x60c60` | `./zstd` |
 |    new |  +14.01ms |  0.0% → 0.9% |  0ms → 14.0ms |  0 → 14 | `0x609ec` | `./zstd` |
 |    new |  +13.01ms |  0.0% → 0.8% |  0ms → 13.0ms |  0 → 13 | `0x609a0` | `./zstd` |
 |    new |  +12.01ms |  0.0% → 0.7% |  0ms → 12.0ms |  0 → 12 | `0x5a834` | `./zstd` |
 |    new |  +12.01ms |  0.0% → 0.7% |  0ms → 12.0ms |  0 → 12 | `0x60978` | `./zstd` |
-|    new |  +11.01ms |  0.0% → 0.7% |  0ms → 11.0ms |  0 → 11 | `0x5a7a8` | `./zstd` |
 |    new |  +11.01ms |  0.0% → 0.7% |  0ms → 11.0ms |  0 → 11 | `0x5a6d8` | `./zstd` |
+|    new |  +11.01ms |  0.0% → 0.7% |  0ms → 11.0ms |  0 → 11 | `0x5a7a8` | `./zstd` |
 |    new |  +11.01ms |  0.0% → 0.7% |  0ms → 11.0ms |  0 → 11 | `0x5a7ec` | `./zstd` |
 
 #### Improvements
@@ -112,8 +112,8 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -16.02ms |  1.2% → 0.0% |  16.0ms → 0ms |  16 → 0 | `0x5f888` | `./zstd` |
 | removed |  -14.01ms |  1.0% → 0.0% |  14.0ms → 0ms |  14 → 0 | `0x5f83c` | `./zstd` |
 | removed |  -12.01ms |  0.9% → 0.0% |  12.0ms → 0ms |  12 → 0 | `0x59628` | `./zstd` |
-| removed |  -10.01ms |  0.7% → 0.0% |  10.0ms → 0ms |  10 → 0 | `0x5f7d4` | `./zstd` |
 | removed |  -10.01ms |  0.7% → 0.0% |  10.0ms → 0ms |  10 → 0 | `0x5966c` | `./zstd` |
+| removed |  -10.01ms |  0.7% → 0.0% |  10.0ms → 0ms |  10 → 0 | `0x5f7d4` | `./zstd` |
 | removed |  -10.01ms |  0.7% → 0.0% |  10.0ms → 0ms |  10 → 0 | `0x5f86c` | `./zstd` |
 | removed |   -9.01ms |  0.6% → 0.0% |   9.0ms → 0ms |   9 → 0 | `0x577d4` | `./zstd` |
 | removed |   -9.01ms |  0.6% → 0.0% |   9.0ms → 0ms |   9 → 0 | `0x596b4` | `./zstd` |
@@ -193,13 +193,13 @@ Callers with the largest change in contribution to each function's self time. In
 |    new | +16.02ms | 0.0% → 94.1% | 0ms → 16.0ms |  0 → 16 | `0x1162e` | `./zstd` |
 |    new |  +1.00ms |  0.0% → 5.9% |  0ms → 1.0ms |   0 → 1 | `0x61b3e` | `./zstd` |
 
-##### `0x60c60` (`./zstd`)
+##### `0x60a08` (`./zstd`)
 
 | Change |    Delta |             % |         Time | Samples | Caller    | Location |
 | -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 |    new | +16.02ms | 0.0% → 100.0% | 0ms → 16.0ms |  0 → 16 | `0x5a3f2` | `./zstd` |
 
-##### `0x60a08` (`./zstd`)
+##### `0x60c60` (`./zstd`)
 
 | Change |    Delta |             % |         Time | Samples | Caller    | Location |
 | -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
@@ -229,18 +229,18 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 |    new | +12.01ms | 0.0% → 100.0% | 0ms → 12.0ms |  0 → 12 | `0x5a3f2` | `./zstd` |
 
+##### `0x5a6d8` (`./zstd`)
+
+| Change |    Delta |             % |         Time | Samples | Caller    | Location |
+| -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
+|    new | +11.01ms | 0.0% → 100.0% | 0ms → 11.0ms |  0 → 11 | `0x1162e` | `./zstd` |
+
 ##### `0x5a7a8` (`./zstd`)
 
 | Change |    Delta |            % |         Time | Samples | Caller    | Location |
 | -----: | -------: | -----------: | -----------: | ------: | --------- | -------- |
 |    new | +10.01ms | 0.0% → 90.9% | 0ms → 10.0ms |  0 → 10 | `0x1162e` | `./zstd` |
 |    new |  +1.00ms |  0.0% → 9.1% |  0ms → 1.0ms |   0 → 1 | `0x61b3e` | `./zstd` |
-
-##### `0x5a6d8` (`./zstd`)
-
-| Change |    Delta |             % |         Time | Samples | Caller    | Location |
-| -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
-|    new | +11.01ms | 0.0% → 100.0% | 0ms → 11.0ms |  0 → 11 | `0x1162e` | `./zstd` |
 
 ##### `0x5a7ec` (`./zstd`)
 
@@ -334,17 +334,17 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 | removed | -12.01ms | 100.0% → 0.0% | 12.0ms → 0ms |  12 → 0 | `0x1108e` | `./zstd` |
 
-##### `0x5f7d4` (`./zstd`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller    | Location |
-| ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
-| removed | -10.01ms | 100.0% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x59272` | `./zstd` |
-
 ##### `0x5966c` (`./zstd`)
 
 |  Change |    Delta |             % |         Time | Samples | Caller    | Location |
 | ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 | removed | -10.01ms | 100.0% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x1108e` | `./zstd` |
+
+##### `0x5f7d4` (`./zstd`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller    | Location |
+| ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
+| removed | -10.01ms | 100.0% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x59272` | `./zstd` |
 
 ##### `0x5f86c` (`./zstd`)
 
@@ -400,7 +400,7 @@ Functions with the largest increase in time spent within the function and its ca
 |    new |  +35.04ms |  0.0% → 2.2% |  0ms → 35.0ms |        0 → 35 | `0x5a85c` | `./zstd`                               |
 |    new |  +28.03ms |  0.0% → 1.7% |  0ms → 28.0ms |        0 → 28 | `0x5a838` | `./zstd`                               |
 |    new |  +26.03ms |  0.0% → 1.6% |  0ms → 26.0ms |        0 → 26 | `0x5a65c` | `./zstd`                               |
-|    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |        0 → 17 | `0x61b3e` | `./zstd`                               |
+|    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |        0 → 17 | `0x5a78c` | `./zstd`                               |
 
 ##### Ours
 
@@ -423,9 +423,9 @@ Functions with the largest increase in time spent within the function and its ca
 |    new |  +35.04ms |  0.0% → 2.2% |  0ms → 35.0ms |    0 → 35 | `0x5a85c` | `./zstd` |
 |    new |  +28.03ms |  0.0% → 1.7% |  0ms → 28.0ms |    0 → 28 | `0x5a838` | `./zstd` |
 |    new |  +26.03ms |  0.0% → 1.6% |  0ms → 26.0ms |    0 → 26 | `0x5a65c` | `./zstd` |
-|    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |    0 → 17 | `0x61b3e` | `./zstd` |
 |    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |    0 → 17 | `0x5a78c` | `./zstd` |
-|    new |  +16.02ms |  0.0% → 1.0% |  0ms → 16.0ms |    0 → 16 | `0x60c60` | `./zstd` |
+|    new |  +17.02ms |  0.0% → 1.1% |  0ms → 17.0ms |    0 → 17 | `0x61b3e` | `./zstd` |
+|    new |  +16.02ms |  0.0% → 1.0% |  0ms → 16.0ms |    0 → 16 | `0x60a08` | `./zstd` |
 
 #### Improvements
 
@@ -453,8 +453,8 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed |  -25.03ms |  1.8% → 0.0% |  25.0ms → 0ms |    25 → 0 | `0x596dc` | `./zstd` |
 | removed |  -23.02ms |  1.7% → 0.0% |  23.0ms → 0ms |    23 → 0 | `0x5960c` | `./zstd` |
 | removed |  -18.02ms |  1.3% → 0.0% |  18.0ms → 0ms |    18 → 0 | `0x596b8` | `./zstd` |
-| removed |  -16.02ms |  1.2% → 0.0% |  16.0ms → 0ms |    16 → 0 | `0x609be` | `./zstd` |
 | removed |  -16.02ms |  1.2% → 0.0% |  16.0ms → 0ms |    16 → 0 | `0x5f888` | `./zstd` |
+| removed |  -16.02ms |  1.2% → 0.0% |  16.0ms → 0ms |    16 → 0 | `0x609be` | `./zstd` |
 
 #### Callers
 
@@ -573,12 +573,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 |    new | +26.03ms | 0.0% → 100.0% | 0ms → 26.0ms |  0 → 26 | `0x1162e` | `./zstd` |
 
-##### `0x61b3e` (`./zstd`)
-
-| Change |    Delta |             % |         Time | Samples | Caller    | Location |
-| -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
-|    new | +17.02ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `0x1162e` | `./zstd` |
-
 ##### `0x5a78c` (`./zstd`)
 
 | Change |    Delta |            % |         Time | Samples | Caller    | Location |
@@ -586,7 +580,13 @@ Callers with the largest change in contribution to each function's total time. I
 |    new | +16.02ms | 0.0% → 94.1% | 0ms → 16.0ms |  0 → 16 | `0x1162e` | `./zstd` |
 |    new |  +1.00ms |  0.0% → 5.9% |  0ms → 1.0ms |   0 → 1 | `0x61b3e` | `./zstd` |
 
-##### `0x60c60` (`./zstd`)
+##### `0x61b3e` (`./zstd`)
+
+| Change |    Delta |             % |         Time | Samples | Caller    | Location |
+| -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
+|    new | +17.02ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `0x1162e` | `./zstd` |
+
+##### `0x60a08` (`./zstd`)
 
 | Change |    Delta |             % |         Time | Samples | Caller    | Location |
 | -----: | -------: | ------------: | -----------: | ------: | --------- | -------- |
@@ -704,17 +704,17 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 | removed | -18.02ms | 100.0% → 0.0% | 18.0ms → 0ms |  18 → 0 | `0x1108e` | `./zstd` |
 
-##### `0x609be` (`./zstd`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller    | Location |
-| ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
-| removed | -16.02ms | 100.0% → 0.0% | 16.0ms → 0ms |  16 → 0 | `0x1108e` | `./zstd` |
-
 ##### `0x5f888` (`./zstd`)
 
 |  Change |    Delta |             % |         Time | Samples | Caller    | Location |
 | ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
 | removed | -16.02ms | 100.0% → 0.0% | 16.0ms → 0ms |  16 → 0 | `0x59272` | `./zstd` |
+
+##### `0x609be` (`./zstd`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller    | Location |
+| ------: | -------: | ------------: | -----------: | ------: | --------- | -------- |
+| removed | -16.02ms | 100.0% → 0.0% | 16.0ms → 0ms |  16 → 0 | `0x1108e` | `./zstd` |
 
 #### Callees
 
@@ -752,8 +752,8 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +1.302s | 0.0% → 99.2% | 0ms → 1.30s | 0 → 1,301 | `0x1671e` | `./zstd` |
 |    new | +5.01ms |  0.0% → 0.4% | 0ms → 5.0ms |     0 → 5 | `0x168b6` | `./zstd` |
 |    new | +3.00ms |  0.0% → 0.2% | 0ms → 3.0ms |     0 → 3 | `0x16896` | `./zstd` |
-|    new | +1.00ms |  0.0% → 0.1% | 0ms → 1.0ms |     0 → 1 | `0x163ae` | `./zstd` |
 |    new | +1.00ms |  0.0% → 0.1% | 0ms → 1.0ms |     0 → 1 | `0x16306` | `./zstd` |
+|    new | +1.00ms |  0.0% → 0.1% | 0ms → 1.0ms |     0 → 1 | `0x163ae` | `./zstd` |
 
 ##### `0x5a3f2` (`./zstd`)
 
@@ -796,10 +796,10 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |   Delta |            % |        Time | Samples | Callee    | Location |
 | -----: | ------: | -----------: | ----------: | ------: | --------- | -------- |
 |    new | +9.01ms | 0.0% → 52.9% | 0ms → 9.0ms |   0 → 9 | `0x5a3f2` | `./zstd` |
-|    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x5a7c0` | `./zstd` |
 |    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x58938` | `./zstd` |
 |    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x59f6c` | `./zstd` |
-|    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x5a7a8` | `./zstd` |
+|    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x5a2f8` | `./zstd` |
+|    new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x5a3ec` | `./zstd` |
 
 ##### `0x9cee` (`./zstd`)
 
@@ -849,8 +849,8 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |     Delta |            % |          Time | Samples | Callee    | Location |
 | ------: | --------: | -----------: | ------------: | ------: | --------- | -------- |
 | removed | -227.23ms | 98.3% → 0.0% | 227.2ms → 0ms | 227 → 0 | `0x1601e` | `./zstd` |
-| removed |   -2.00ms |  0.9% → 0.0% |   2.0ms → 0ms |   2 → 0 | `0x161a2` | `./zstd` |
 | removed |   -2.00ms |  0.9% → 0.0% |   2.0ms → 0ms |   2 → 0 | `0x1617e` | `./zstd` |
+| removed |   -2.00ms |  0.9% → 0.0% |   2.0ms → 0ms |   2 → 0 | `0x161a2` | `./zstd` |
 
 ##### `0x616b6` (`./zstd`)
 
@@ -863,9 +863,9 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |    Delta |            % |         Time | Samples | Callee    | Location |
 | ------: | -------: | -----------: | -----------: | ------: | --------- | -------- |
 | removed | -13.01ms | 81.3% → 0.0% | 13.0ms → 0ms |  13 → 0 | `0x59272` | `./zstd` |
-| removed |  -1.00ms |  6.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x594d8` | `./zstd` |
 | removed |  -1.00ms |  6.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x575ec` | `./zstd` |
 | removed |  -1.00ms |  6.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x577d4` | `./zstd` |
+| removed |  -1.00ms |  6.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x594d8` | `./zstd` |
 
 ## Hottest call stacks
 
@@ -893,8 +893,8 @@ Common call stack: `0x9f1e` (`./zstd`) ← `0x8202e` (`/usr/lib/aarch64-linux-gn
 |    new |  +24.02ms |  0.0% → 1.5% |  0ms → 24.0ms |  0 → 24 | `0x5a65c` (`./zstd`) ← `0x1162e` ← `0x1671e` ← `0x62a5e`                         |
 |    new |  +19.02ms |  0.0% → 1.2% |  0ms → 19.0ms |  0 → 19 | `0x609b8` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x17e36` ← `0x62d32` |
 |    new |  +14.01ms |  0.0% → 0.9% |  0ms → 14.0ms |  0 → 14 | `0x60a08` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x62a5e`             |
-|    new |  +13.01ms |  0.0% → 0.8% |  0ms → 13.0ms |  0 → 13 | `0x60c60` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x62a5e`             |
 |    new |  +13.01ms |  0.0% → 0.8% |  0ms → 13.0ms |  0 → 13 | `0x609ec` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x62a5e`             |
+|    new |  +13.01ms |  0.0% → 0.8% |  0ms → 13.0ms |  0 → 13 | `0x60c60` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x62a5e`             |
 |    new |  +12.01ms |  0.0% → 0.7% |  0ms → 12.0ms |  0 → 12 | `0x5a78c` (`./zstd`) ← `0x1162e` ← `0x1671e` ← `0x62a5e`                         |
 |    new |  +11.01ms |  0.0% → 0.7% |  0ms → 11.0ms |  0 → 11 | `0x609a0` (`./zstd`) ← `0x5a3f2` ← `0x1162e` ← `0x1671e` ← `0x62a5e`             |
 

@@ -212,7 +212,7 @@ Functions with the largest decrease in time spent within the function body, excl
 | -28.6% |  -0.06ms | <0.1% |          0.2ms | `_collect_parameters`   | `/usr/lib/python3.11/typing.py:245`          |
 |  -7.3% |  -0.06ms | <0.1% |  0.8ms → 0.7ms | `_path_join`            | `<frozen importlib._bootstrap_external>:126` |
 | -94.5% |  -0.05ms | <0.1% |  0.1ms → 3.1µs | `__getitem__`           | `/usr/lib/python3.11/typing.py:1615`         |
-| -25.5% | -48.81µs | <0.1% |  0.2ms → 0.1ms | `__init__`              | `/usr/lib/python3.11/typing.py:1238`         |
+| -25.5% | -48.80µs | <0.1% |  0.2ms → 0.1ms | `__init__`              | `/usr/lib/python3.11/typing.py:1238`         |
 | -90.2% | -40.96µs | <0.1% | 45.4µs → 4.5µs | `<genexpr>`             | `/usr/lib/python3.11/typing.py:2904`         |
 | -22.9% | -39.27µs | <0.1% |  0.2ms → 0.1ms | `__getitem__`           | `/usr/lib/python3.11/typing.py:1531`         |
 |  -5.7% | -38.19µs | <0.1% |  0.7ms → 0.6ms | `_process_class`        | `/usr/lib/python3.11/dataclasses.py:884`     |
@@ -666,7 +666,7 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |          Time | Calls | Caller       | Location                                          |
 | -----: | -------: | ------------: | ------------: | ----: | ------------ | ------------------------------------------------- |
 | +37.1% |  +1.19ms | 88.7% → 91.0% | 3.2ms → 4.4ms |   929 | `make_label` | `./blib2to3/pgen2/pgen.py:84 → 73`                |
-|  +6.8% | +27.84µs |  11.3% → 9.0% |         0.4ms |    11 | `namedtuple` | `/usr/lib/python3.11/collections/__init__.py:348` |
+|  +6.8% | +27.83µs |  11.3% → 9.0% |         0.4ms |    11 | `namedtuple` | `/usr/lib/python3.11/collections/__init__.py:348` |
 
 ##### `<built-in method builtins.__import__>` (`<unknown>`)
 
@@ -715,7 +715,7 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |           Time |  Calls | Caller               | Location                                  |
 | -----: | -------: | ------------: | -------------: | -----: | -------------------- | ----------------------------------------- |
 | +15.3% |  +0.58ms | 72.4% → 74.4% |  3.8ms → 4.4ms | 10,761 | `_maybe_empty_lines` | `./black/lines.py:610 → 599`              |
-|  +7.3% | +28.92µs |   7.6% → 7.3% |          0.4ms |  2,256 | `delimiter_split`    | `./black/linegen.py:1203 → 1219`          |
+|  +7.3% | +28.93µs |   7.6% → 7.3% |          0.4ms |  2,256 | `delimiter_split`    | `./black/linegen.py:1203 → 1219`          |
 |  +7.6% | +23.47µs |   5.9% → 5.7% |          0.3ms |  2,235 | `getwidth`           | `/usr/lib/python3.11/re/_parser.py:172`   |
 |  +1.0% |  +5.79µs | 11.6% → 10.4% |          0.6ms |  4,419 | `fix_docstring`      | `./black/strings.py:65`                   |
 |  +7.6% |  +0.74µs |          0.2% | 9.8µs → 10.5µs |     54 | `_compile_info`      | `/usr/lib/python3.11/re/_compiler.py:509` |
@@ -737,7 +737,7 @@ Callers with the largest change in contribution to each function's total time. I
 |  +5.8% | +0.40ms | 99.7% | 7.0ms → 7.4ms | 60,089 | `generate_tokens` | `./blib2to3/pgen2/tokenize.py:565 → 554`                |
 | +23.2% | +1.17µs |  0.1% | 5.0µs → 6.2µs |     31 | `checkgroupname`  | `/usr/lib/python3.11/re/_parser.py:295`                 |
 | +10.6% | +0.75µs |  0.1% | 7.1µs → 7.9µs |     68 | `_parse_decls`    | `/venv/lib/python3.11/site-packages/click/core.py:3264` |
-|  +5.5% | +0.33µs |  0.1% | 6.1µs → 6.5µs |     53 | `namedtuple`      | `/usr/lib/python3.11/collections/__init__.py:348`       |
+|  +5.5% | +0.34µs |  0.1% | 6.1µs → 6.5µs |     53 | `namedtuple`      | `/usr/lib/python3.11/collections/__init__.py:348`       |
 |  -3.1% | -0.13µs |  0.1% | 4.0µs → 3.9µs |     30 | `__init__`        | `/usr/lib/python3.11/inspect.py:2683`                   |
 
 ##### `<method 'lower' of 'str' objects>` (`<unknown>`)
@@ -1120,7 +1120,7 @@ Callers with the largest change in contribution to each function's total time. I
 |  -9.5% |  -0.97ms | 95.7% → 94.2% |  10.3ms → 9.3ms | 46,468 | `_stringify_ast`             | `./black/parsing.py:174 → 182`                         |
 | +35.0% |  +0.07ms |   1.9% → 2.9% |   0.2ms → 0.3ms |    758 | `make_dfa`                   | `./blib2to3/pgen2/pgen.py:200 → 189`                   |
 | +12.6% | +14.72µs |   1.1% → 1.3% |           0.1ms |    535 | `make_grammar`               | `./blib2to3/pgen2/pgen.py:49 → 38`                     |
-| +15.5% |  +5.88µs |          0.4% | 38.0µs → 43.8µs |      1 | `iter_params_for_processing` | `/venv/lib/python3.11/site-packages/click/core.py:147` |
+| +15.5% |  +5.87µs |          0.4% | 38.0µs → 43.8µs |      1 | `iter_params_for_processing` | `/venv/lib/python3.11/site-packages/click/core.py:147` |
 |  +9.1% |  +5.17µs |   0.5% → 0.6% |           0.1ms |    119 | `make_first`                 | `./blib2to3/pgen2/pgen.py:74 → 63`                     |
 
 ##### `<built-in method builtins.len>` (`<unknown>`)
@@ -1661,7 +1661,7 @@ Callees with the largest change in contribution to each function's total time. I
 | +14.7% |  +0.93ms | 9.7% → 10.9% | 6.3ms → 7.2ms |    93 | `_compile_bytecode`      | `<frozen importlib._bootstrap_external>:727`  |
 | +14.6% |  +0.48ms |  5.0% → 5.7% | 3.3ms → 3.8ms |   157 | `get_data`               | `<frozen importlib._bootstrap_external>:1127` |
 |  -6.1% |  -0.22ms |  5.5% → 5.1% | 3.6ms → 3.4ms |    32 | `_cache_bytecode`        | `<frozen importlib._bootstrap_external>:1151` |
-|  -2.3% | -38.49µs |  2.6% → 2.5% |         1.7ms |    32 | `_code_to_timestamp_pyc` | `<frozen importlib._bootstrap_external>:740`  |
+|  -2.3% | -38.50µs |  2.6% → 2.5% |         1.7ms |    32 | `_code_to_timestamp_pyc` | `<frozen importlib._bootstrap_external>:740`  |
 | +13.5% | +28.34µs |  0.3% → 0.4% |         0.2ms |    93 | `_classify_pyc`          | `<frozen importlib._bootstrap_external>:642`  |
 
 ##### `_get_module_details` (`<frozen runpy>:105`)
@@ -1841,7 +1841,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | ----------------: | ----: | -------------- | ------------------------------------- |
 | -20.1% | -57.84ms | 100.0% | 288.0ms → 230.2ms |     2 | `parse`        | `/usr/lib/python3.11/ast.py:33`       |
 | +34.4% |  +1.33µs |  <0.1% |     3.9µs → 5.2µs |     2 | `__init__`     | `/usr/lib/python3.11/warnings.py:440` |
-|  -2.7% |  -0.67µs |  <0.1% |   24.8µs → 24.1µs |     4 | `simplefilter` | `/usr/lib/python3.11/warnings.py:165` |
+|  -2.7% |  -0.66µs |  <0.1% |   24.8µs → 24.1µs |     4 | `simplefilter` | `/usr/lib/python3.11/warnings.py:165` |
 |  -2.5% |  -0.33µs |  <0.1% |   13.4µs → 13.0µs |     2 | `__enter__`    | `/usr/lib/python3.11/warnings.py:466` |
 |  +2.3% |  +0.33µs |  <0.1% |   14.3µs → 14.7µs |     2 | `__exit__`     | `/usr/lib/python3.11/warnings.py:487` |
 
@@ -1981,7 +1981,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | ----------: | --------------: | ----: | ------------------------ | ------------------------------------------------------ |
 | +15.7% | +4.75µs | 0.3% → 0.4% | 30.3µs → 35.0µs |    30 | `sort_key`               | `/venv/lib/python3.11/site-packages/click/core.py:163` |
 |  +9.7% | +1.63µs |        0.2% | 16.8µs → 18.5µs |    13 | `_iter_member_by_value_` | `/usr/lib/python3.11/enum.py:1359`                     |
-| +26.9% | +0.42µs |       <0.1% |   1.5µs → 2.0µs |     9 | `<lambda>`               | `/usr/lib/python3.11/enum.py:1376`                     |
+| +26.9% | +0.41µs |       <0.1% |   1.5µs → 2.0µs |     9 | `<lambda>`               | `/usr/lib/python3.11/enum.py:1376`                     |
 | -16.8% | -0.04µs |       <0.1% |   0.3µs → 0.2µs |     1 | `<genexpr>`              | `./black/mode.py:271 → 276`                            |
 
 ##### `<built-in method builtins.len>` (`<unknown>`)
@@ -2049,7 +2049,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | --------------: | -------: | --------------------------------------- | ------------------------------------ |
 | -52.4% |  -0.58ms | 61.2% → 58.6% |   1.1ms → 0.5ms |  87 → 40 | `copy_with`                             | `/usr/lib/python3.11/typing.py:1540` |
 | -56.6% |  -0.27ms | 26.4% → 23.0% |   0.5ms → 0.2ms | 195 → 84 | `<genexpr>`                             | `/usr/lib/python3.11/typing.py:1536` |
-| -45.4% | -18.87µs |   2.3% → 2.5% | 41.5µs → 22.7µs |  87 → 40 | `_check_generic`                        | `/usr/lib/python3.11/typing.py:266`  |
+| -45.4% | -18.86µs |   2.3% → 2.5% | 41.5µs → 22.7µs |  87 → 40 | `_check_generic`                        | `/usr/lib/python3.11/typing.py:266`  |
 | -12.4% |  -1.46µs |   0.6% → 1.1% | 11.8µs → 10.3µs |  87 → 40 | `<built-in method builtins.isinstance>` | `<unknown>`                          |
 
 ##### `copy_with` (`/usr/lib/python3.11/typing.py:1540`)

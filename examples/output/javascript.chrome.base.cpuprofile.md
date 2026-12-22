@@ -80,8 +80,8 @@ Functions with the most time spent within the function body, excluding callees.
 |  2.6% | 108.8ms |      86 | `Fc.addAll`           | `./node_modules/d3/dist/d3.min.js:2:103106` |
 |  2.4% | 101.2ms |      80 | `p`                   | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 |  2.1% |  87.3ms |      69 | `(anonymous)`         | `./node_modules/d3/dist/d3.min.js:2:235702` |
-|  1.6% |  68.3ms |      54 | `createElementNS`     | `<unknown>`                                 |
 |  1.6% |  68.3ms |      54 | `Fc.visitAfter`       | `./node_modules/d3/dist/d3.min.js:2:106068` |
+|  1.6% |  68.3ms |      54 | `createElementNS`     | `<unknown>`                                 |
 |  1.5% |  64.5ms |      51 | `g`                   | `./node_modules/d3/dist/d3.min.js:2:1758`   |
 |  1.5% |  63.2ms |      50 | `p`                   | `./node_modules/d3/dist/d3.min.js:2:1697`   |
 |  1.3% |  53.1ms |      42 | `J`                   | `./node_modules/d3/dist/d3.min.js:2:8205`   |
@@ -143,16 +143,16 @@ Categories accounting for at least 1.0% of self time.
 | ----: | ----: | ------: | ------------------------------ | ----------------------- |
 |  0.2% | 8.9ms |       7 | `chartLayouts`                 | `./workload.mjs:116:24` |
 |  0.2% | 7.6ms |       6 | `(anonymous)`                  | `./workload.mjs:205:13` |
-|  0.1% | 5.1ms |       4 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`   |
-|  0.1% | 5.1ms |       4 | `chartBreakdowns`              | `./workload.mjs:39:27`  |
 |  0.1% | 5.1ms |       4 | `(anonymous)`                  | `./workload.mjs:82:7`   |
+|  0.1% | 5.1ms |       4 | `chartBreakdowns`              | `./workload.mjs:39:27`  |
+|  0.1% | 5.1ms |       4 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`   |
 |  0.1% | 2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:124:13` |
-|  0.1% | 2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:157:29` |
 |  0.1% | 2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:139:12` |
+|  0.1% | 2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:157:29` |
 | <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./run.mjs:1:1`         |
 | <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:100:10` |
-| <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:133:22` |
 | <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:123:12` |
+| <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:133:22` |
 | <0.1% | 1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:221:13` |
 
 #### Lines
@@ -213,17 +213,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------ |
 | 100.0% | 87.3ms |      69 | `./node_modules/d3/dist/d3.min.js:2` |
 
-##### `createElementNS` (`<unknown>`)
-
-|      % |   Time | Samples | Location |
-| -----: | -----: | ------: | -------- |
-| 100.0% | 68.3ms |      54 | 2        |
-
 ##### `Fc.visitAfter` (`./node_modules/d3/dist/d3.min.js:2:106068`)
 
 |      % |   Time | Samples | Location                             |
 | -----: | -----: | ------: | ------------------------------------ |
 | 100.0% | 68.3ms |      54 | `./node_modules/d3/dist/d3.min.js:2` |
+
+##### `createElementNS` (`<unknown>`)
+
+|      % |   Time | Samples | Location |
+| -----: | -----: | ------: | -------- |
+| 100.0% | 68.3ms |      54 | 2        |
 
 ##### `g` (`./node_modules/d3/dist/d3.min.js:2:1758`)
 
@@ -302,9 +302,9 @@ Lines with the largest contribution to each function's self time.
 |     % |  Time | Samples | Location             |
 | ----: | ----: | ------: | -------------------- |
 | 42.9% | 3.8ms |       3 | `./workload.mjs:159` |
-| 14.3% | 1.3ms |       1 | `./workload.mjs:155` |
-| 14.3% | 1.3ms |       1 | `./workload.mjs:125` |
 | 14.3% | 1.3ms |       1 | `./workload.mjs:121` |
+| 14.3% | 1.3ms |       1 | `./workload.mjs:125` |
+| 14.3% | 1.3ms |       1 | `./workload.mjs:155` |
 | 14.3% | 1.3ms |       1 | `./workload.mjs:163` |
 
 ##### `appendChild` (`<unknown>`)
@@ -326,28 +326,28 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | -------- |
 | 100.0% | 5.1ms |       4 | 2        |
 
-##### `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`)
-
-|     % |  Time | Samples | Location             |
-| ----: | ----: | ------: | -------------------- |
-| 50.0% | 2.5ms |       2 | `./workload.mjs:172` |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:223` |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:222` |
-
-##### `chartBreakdowns` (`./workload.mjs:39:27`)
-
-|     % |  Time | Samples | Location             |
-| ----: | ----: | ------: | -------------------- |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:104` |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:43`  |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:80`  |
-| 25.0% | 1.3ms |       1 | `./workload.mjs:51`  |
-
 ##### `(anonymous)` (`./workload.mjs:82:7`)
 
 |      % |  Time | Samples | Location            |
 | -----: | ----: | ------: | ------------------- |
 | 100.0% | 5.1ms |       4 | `./workload.mjs:82` |
+
+##### `chartBreakdowns` (`./workload.mjs:39:27`)
+
+|     % |  Time | Samples | Location             |
+| ----: | ----: | ------: | -------------------- |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:43`  |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:51`  |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:80`  |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:104` |
+
+##### `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`)
+
+|     % |  Time | Samples | Location             |
+| ----: | ----: | ------: | -------------------- |
+| 50.0% | 2.5ms |       2 | `./workload.mjs:172` |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:222` |
+| 25.0% | 1.3ms |       1 | `./workload.mjs:223` |
 
 ##### `(anonymous)` (`./workload.mjs:124:13`)
 
@@ -355,17 +355,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | -------------------- |
 | 100.0% | 2.5ms |       2 | `./workload.mjs:124` |
 
-##### `(anonymous)` (`./workload.mjs:157:29`)
-
-|      % |  Time | Samples | Location             |
-| -----: | ----: | ------: | -------------------- |
-| 100.0% | 2.5ms |       2 | `./workload.mjs:157` |
-
 ##### `(anonymous)` (`./workload.mjs:139:12`)
 
 |      % |  Time | Samples | Location             |
 | -----: | ----: | ------: | -------------------- |
 | 100.0% | 2.5ms |       2 | `./workload.mjs:139` |
+
+##### `(anonymous)` (`./workload.mjs:157:29`)
+
+|      % |  Time | Samples | Location             |
+| -----: | ----: | ------: | -------------------- |
+| 100.0% | 2.5ms |       2 | `./workload.mjs:157` |
 
 ##### `(anonymous)` (`./run.mjs:1:1`)
 
@@ -379,17 +379,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | -------------------- |
 | 100.0% | 1.3ms |       1 | `./workload.mjs:100` |
 
-##### `(anonymous)` (`./workload.mjs:133:22`)
-
-|      % |  Time | Samples | Location             |
-| -----: | ----: | ------: | -------------------- |
-| 100.0% | 1.3ms |       1 | `./workload.mjs:133` |
-
 ##### `(anonymous)` (`./workload.mjs:123:12`)
 
 |      % |  Time | Samples | Location             |
 | -----: | ----: | ------: | -------------------- |
 | 100.0% | 1.3ms |       1 | `./workload.mjs:123` |
+
+##### `(anonymous)` (`./workload.mjs:133:22`)
+
+|      % |  Time | Samples | Location             |
+| -----: | ----: | ------: | -------------------- |
+| 100.0% | 1.3ms |       1 | `./workload.mjs:133` |
 
 ##### `(anonymous)` (`./workload.mjs:221:13`)
 
@@ -458,19 +458,19 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 87.3ms |      69 | `h`    | `./node_modules/d3/dist/d3.min.js:2:235607` |
 
-##### `createElementNS` (`<unknown>`)
-
-|     % |   Time | Samples | Caller        | Location                                   |
-| ----: | -----: | ------: | ------------- | ------------------------------------------ |
-| 98.1% | 67.0ms |      53 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16259` |
-|  1.9% |  1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16431` |
-
 ##### `Fc.visitAfter` (`./node_modules/d3/dist/d3.min.js:2:106068`)
 
 |     % |   Time | Samples | Caller | Location                                    |
 | ----: | -----: | ------: | ------ | ------------------------------------------- |
 | 59.3% | 40.5ms |      32 | `f`    | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 40.7% | 27.8ms |      22 | `a`    | `./node_modules/d3/dist/d3.min.js:2:231005` |
+
+##### `createElementNS` (`<unknown>`)
+
+|     % |   Time | Samples | Caller        | Location                                   |
+| ----: | -----: | ------: | ------------- | ------------------------------------------ |
+| 98.1% | 67.0ms |      53 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16259` |
+|  1.9% |  1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16431` |
 
 ##### `g` (`./node_modules/d3/dist/d3.min.js:2:1758`)
 
@@ -507,8 +507,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 |     % |   Time | Samples | Caller | Location                                   |
 | ----: | -----: | ------: | ------ | ------------------------------------------ |
-| 48.3% | 17.7ms |      14 | `each` | `./node_modules/d3/dist/d3.min.js:2:25558` |
 | 48.3% | 17.7ms |      14 | `attr` | `./node_modules/d3/dist/d3.min.js:2:25709` |
+| 48.3% | 17.7ms |      14 | `each` | `./node_modules/d3/dist/d3.min.js:2:25558` |
 
 ##### `Fc.visit` (`./node_modules/d3/dist/d3.min.js:2:105700`)
 
@@ -572,11 +572,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------- | ------------------------------------------ |
 | 100.0% | 5.1ms |       4 | `order` | `./node_modules/d3/dist/d3.min.js:2:24713` |
 
-##### `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`)
+##### `(anonymous)` (`./workload.mjs:82:7`)
 
-|      % |  Time | Samples | Caller        | Location        |
-| -----: | ----: | ------: | ------------- | --------------- |
-| 100.0% | 5.1ms |       4 | `(anonymous)` | `./run.mjs:1:1` |
+|      % |  Time | Samples | Caller | Location                                  |
+| -----: | ----: | ------: | ------ | ----------------------------------------- |
+| 100.0% | 5.1ms |       4 | `t`    | `./node_modules/d3/dist/d3.min.js:2:4909` |
 
 ##### `chartBreakdowns` (`./workload.mjs:39:27`)
 
@@ -584,11 +584,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------------------------ | --------------------- |
 | 100.0% | 5.1ms |       4 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32` |
 
-##### `(anonymous)` (`./workload.mjs:82:7`)
+##### `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`)
 
-|      % |  Time | Samples | Caller | Location                                  |
-| -----: | ----: | ------: | ------ | ----------------------------------------- |
-| 100.0% | 5.1ms |       4 | `t`    | `./node_modules/d3/dist/d3.min.js:2:4909` |
+|      % |  Time | Samples | Caller        | Location        |
+| -----: | ----: | ------: | ------------- | --------------- |
+| 100.0% | 5.1ms |       4 | `(anonymous)` | `./run.mjs:1:1` |
 
 ##### `(anonymous)` (`./workload.mjs:124:13`)
 
@@ -596,13 +596,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------- | ------------------------------------------- |
 | 100.0% | 2.5ms |       2 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:142178` |
 
-##### `(anonymous)` (`./workload.mjs:157:29`)
+##### `(anonymous)` (`./workload.mjs:139:12`)
 
 |      % |  Time | Samples | Caller         | Location                |
 | -----: | ----: | ------: | -------------- | ----------------------- |
 | 100.0% | 2.5ms |       2 | `chartLayouts` | `./workload.mjs:116:24` |
 
-##### `(anonymous)` (`./workload.mjs:139:12`)
+##### `(anonymous)` (`./workload.mjs:157:29`)
 
 |      % |  Time | Samples | Caller         | Location                |
 | -----: | ----: | ------: | -------------- | ----------------------- |
@@ -614,17 +614,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 1.3ms |       1 | `f`    | `./node_modules/d3/dist/d3.min.js:2:194448` |
 
-##### `(anonymous)` (`./workload.mjs:133:22`)
-
-|      % |  Time | Samples | Caller        | Location                                   |
-| -----: | ----: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
-
 ##### `(anonymous)` (`./workload.mjs:123:12`)
 
 |      % |  Time | Samples | Caller        | Location                                    |
 | -----: | ----: | ------: | ------------- | ------------------------------------------- |
 | 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:142038` |
+
+##### `(anonymous)` (`./workload.mjs:133:22`)
+
+|      % |  Time | Samples | Caller        | Location                                   |
+| -----: | ----: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
 ##### `(anonymous)` (`./workload.mjs:221:13`)
 
@@ -646,8 +646,8 @@ Functions with the most time spent within the function and its callees. Every va
 | 30.5% |   1.29s |   1,017 | `d`                            | `./node_modules/d3/dist/d3.min.js:2:223501` |
 | 29.7% |   1.25s |     991 | `f`                            | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 25.4% |   1.07s |     847 | `i`                            | `./node_modules/d3/dist/d3.min.js:2:76807`  |
-| 25.3% |   1.07s |     845 | `o`                            | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 25.3% |   1.07s |     845 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 25.3% |   1.07s |     845 | `o`                            | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 25.2% |   1.06s |     839 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 21.7% | 914.6ms |     723 | `Fc.visit`                     | `./node_modules/d3/dist/d3.min.js:2:105700` |
 | 18.0% | 759.0ms |     600 | `a`                            | `./node_modules/d3/dist/d3.min.js:2:231005` |
@@ -672,8 +672,8 @@ Categories accounting for at least 1.0% of self time.
 | 30.5% |   1.29s |   1,017 | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
 | 29.7% |   1.25s |     991 | `f`             | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 25.4% |   1.07s |     847 | `i`             | `./node_modules/d3/dist/d3.min.js:2:76807`  |
-| 25.3% |   1.07s |     845 | `o`             | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 25.3% |   1.07s |     845 | `(anonymous)`   | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 25.3% |   1.07s |     845 | `o`             | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 25.2% |   1.06s |     839 | `(anonymous)`   | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 21.7% | 914.6ms |     723 | `Fc.visit`      | `./node_modules/d3/dist/d3.min.js:2:105700` |
 | 18.0% | 759.0ms |     600 | `a`             | `./node_modules/d3/dist/d3.min.js:2:231005` |
@@ -724,10 +724,10 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |  2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:193:9`  |
 |  0.1% |  2.5ms |       2 | `(anonymous)`                  | `./workload.mjs:221:13` |
 | <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:11:29`  |
-| <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 | <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:100:10` |
-| <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:133:22` |
 | <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:123:12` |
+| <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:133:22` |
+| <0.1% |  1.3ms |       1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 
 #### Callers
 
@@ -775,17 +775,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 1.07s |     847 | `d`    | `./node_modules/d3/dist/d3.min.js:2:223501` |
 
-##### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|      % |  Time | Samples | Caller        | Location                                   |
-| -----: | ----: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 1.07s |     845 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982` |
-
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
 |      % |  Time | Samples | Caller | Location                                   |
 | -----: | ----: | ------: | ------ | ------------------------------------------ |
 | 100.0% | 1.07s |     845 | `i`    | `./node_modules/d3/dist/d3.min.js:2:76807` |
+
+##### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|      % |  Time | Samples | Caller        | Location                                   |
+| -----: | ----: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 1.07s |     845 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -826,8 +826,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ----: | ------: | ------: | ------------------------------ | ------------------------------------------ |
 | 69.8% | 180.9ms |     143 | `chartLayouts`                 | `./workload.mjs:116:24`                    |
 |  9.3% |  24.0ms |      19 | `h`                            | `./node_modules/d3/dist/d3.min.js:2:12208` |
-|  7.3% |  19.0ms |      15 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`                      |
 |  7.3% |  19.0ms |      15 | `(anonymous)`                  | `./workload.mjs:195:13`                    |
+|  7.3% |  19.0ms |      15 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`                      |
 |  6.3% |  16.4ms |      13 | `chartBreakdowns`              | `./workload.mjs:39:27`                     |
 
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:18176`)
@@ -927,17 +927,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 11.4ms |       9 | `appendChild` | `./node_modules/d3/dist/d3.min.js:2:21447` |
 
-##### `(anonymous)` (`./workload.mjs:82:7`)
-
-|      % |  Time | Samples | Caller | Location                                  |
-| -----: | ----: | ------: | ------ | ----------------------------------------- |
-| 100.0% | 7.6ms |       6 | `t`    | `./node_modules/d3/dist/d3.min.js:2:4909` |
-
 ##### `appendChild` (`<unknown>`)
 
 |      % |  Time | Samples | Caller        | Location                                   |
 | -----: | ----: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 7.6ms |       6 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:26793` |
+
+##### `(anonymous)` (`./workload.mjs:82:7`)
+
+|      % |  Time | Samples | Caller | Location                                  |
+| -----: | ----: | ------: | ------ | ----------------------------------------- |
+| 100.0% | 7.6ms |       6 | `t`    | `./node_modules/d3/dist/d3.min.js:2:4909` |
 
 ##### `(anonymous)` (`./workload.mjs:157:29`)
 
@@ -981,17 +981,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------------------------ | --------------------- |
 | 100.0% | 1.3ms |       1 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
-
-|      % |  Time | Samples | Caller        | Location                                   |
-| -----: | ----: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
-
 ##### `(anonymous)` (`./workload.mjs:100:10`)
 
 |      % |  Time | Samples | Caller | Location                                    |
 | -----: | ----: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 1.3ms |       1 | `f`    | `./node_modules/d3/dist/d3.min.js:2:194448` |
+
+##### `(anonymous)` (`./workload.mjs:123:12`)
+
+|      % |  Time | Samples | Caller        | Location                                    |
+| -----: | ----: | ------: | ------------- | ------------------------------------------- |
+| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:142038` |
 
 ##### `(anonymous)` (`./workload.mjs:133:22`)
 
@@ -999,11 +999,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
-##### `(anonymous)` (`./workload.mjs:123:12`)
+##### `(anonymous)` (`./workload.mjs:199:25`)
 
-|      % |  Time | Samples | Caller        | Location                                    |
-| -----: | ----: | ------: | ------------- | ------------------------------------------- |
-| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:142038` |
+|      % |  Time | Samples | Caller        | Location                                   |
+| -----: | ----: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
 #### Callees
 
@@ -1076,17 +1076,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | ------: | ------------- | ------------------------------------------ |
 | 99.8% | 1.07s |     845 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
-##### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|     % |  Time | Samples | Callee        | Location                                   |
-| ----: | ----: | ------: | ------------- | ------------------------------------------ |
-| 99.3% | 1.06s |     839 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
-
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
 |      % |  Time | Samples | Callee | Location                                   |
 | -----: | ----: | ------: | ------ | ------------------------------------------ |
 | 100.0% | 1.07s |     845 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
+##### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|     % |  Time | Samples | Callee        | Location                                   |
+| ----: | ----: | ------: | ------------- | ------------------------------------------ |
+| 99.3% | 1.06s |     839 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -1126,8 +1126,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 35.1% | 74.6ms |      59 | `a`           | `./node_modules/d3/dist/d3.min.js:2:244444` |
 |  6.0% | 12.6ms |      10 | `f`           | `./node_modules/d3/dist/d3.min.js:2:218177` |
 |  1.2% |  2.5ms |       2 | `(anonymous)` | `./workload.mjs:193:9`                      |
-|  0.6% |  1.3ms |       1 | `(anonymous)` | `./workload.mjs:199:25`                     |
 |  0.6% |  1.3ms |       1 | `(anonymous)` | `./workload.mjs:133:22`                     |
+|  0.6% |  1.3ms |       1 | `(anonymous)` | `./workload.mjs:199:25`                     |
 
 ##### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
 
@@ -1211,7 +1211,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 |     % |   Time | Samples | Callee   | Location                                   |
 | ----: | -----: | ------: | -------- | ------------------------------------------ |
-| 93.7% | 19.0ms |      15 | `attr`   | `./node_modules/d3/dist/d3.min.js:2:25709` |
+| 93.8% | 19.0ms |      15 | `attr`   | `./node_modules/d3/dist/d3.min.js:2:25709` |
 |  6.3% |  1.3ms |       1 | `select` | `./node_modules/d3/dist/d3.min.js:2:22328` |
 
 ##### `(anonymous)` (`./workload.mjs:82:7`)

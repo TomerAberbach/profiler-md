@@ -102,67 +102,73 @@ Functions with the largest increase in bytes of mapped pages held within the fun
 
 |  Change |   Delta |             % |                Size | Function                         | Location                           |
 | ------: | ------: | ------------: | ------------------: | -------------------------------- | ---------------------------------- |
-|   +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `__mmap64`                       | `sysdeps/unix/sysv/linux/mmap64.c` |
-|   +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `mmap`                           | `sysdeps/unix/sysv/linux/mmap64.c` |
-|   +7.6% | +16 MiB | 87.8% → 88.6% |   211 MiB → 227 MiB | `malloc`                         | `malloc/malloc/malloc.c`           |
-|  +11.1% | +16 MiB | 60.0% → 62.5% |   144 MiB → 160 MiB | `ZSTD_customMalloc`              | `./lib/common/allocations.h`       |
 |  +39.8% | +16 MiB | 16.7% → 21.9% | 40.2 MiB → 56.2 MiB | `FIO_compressFilename`           | `./programs/fileio.c`              |
-|  +39.8% | +16 MiB | 16.7% → 21.9% | 40.2 MiB → 56.2 MiB | `main`                           | `./programs/zstdcli.c`             |
+|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile`   | `./programs/fileio.c`              |
+|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal`  | `./programs/fileio.c`              |
+|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`              |
+|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressZstdFrame`          | `./programs/fileio.c`              |
+| +100.0% | +16 MiB |  6.7% → 12.5% |     16 MiB → 32 MiB | `ZSTDMT_initCStream_internal`    | `./lib/compress/zstdmt_compress.c` |
 |  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c`   |
 |  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c`   |
-|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressZstdFrame`          | `./programs/fileio.c`              |
-|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal`  | `./programs/fileio.c`              |
-|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile`   | `./programs/fileio.c`              |
-|  +66.5% | +16 MiB | 10.0% → 15.7% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`              |
-|  +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0`     | `malloc/malloc/malloc.c`           |
-|  +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc`                      | `malloc/malloc/malloc.c`           |
+|  +11.1% | +16 MiB | 60.0% → 62.5% |   144 MiB → 160 MiB | `ZSTD_customMalloc`              | `./lib/common/allocations.h`       |
+|   +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `__mmap64`                       | `sysdeps/unix/sysv/linux/mmap64.c` |
 |  +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `_int_malloc`                    | `malloc/malloc/malloc.c`           |
-| +100.0% | +16 MiB |  6.7% → 12.5% |     16 MiB → 32 MiB | `ZSTDMT_initCStream_internal`    | `./lib/compress/zstdmt_compress.c` |
+|  +39.8% | +16 MiB | 16.7% → 21.9% | 40.2 MiB → 56.2 MiB | `main`                           | `./programs/zstdcli.c`             |
+|   +7.6% | +16 MiB | 87.8% → 88.6% |   211 MiB → 227 MiB | `malloc`                         | `malloc/malloc/malloc.c`           |
+|   +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `mmap`                           | `sysdeps/unix/sysv/linux/mmap64.c` |
+|  +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc`                      | `malloc/malloc/malloc.c`           |
+|  +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0`     | `malloc/malloc/malloc.c`           |
 
 ##### Native
 
 | Change |   Delta |             % |                Size | Function                     | Location                           |
 | -----: | ------: | ------------: | ------------------: | ---------------------------- | ---------------------------------- |
 |  +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `__mmap64`                   | `sysdeps/unix/sysv/linux/mmap64.c` |
-|  +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `mmap`                       | `sysdeps/unix/sysv/linux/mmap64.c` |
-|  +7.6% | +16 MiB | 87.8% → 88.6% |   211 MiB → 227 MiB | `malloc`                     | `malloc/malloc/malloc.c`           |
-| +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c`           |
-| +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc`                  | `malloc/malloc/malloc.c`           |
 | +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `_int_malloc`                | `malloc/malloc/malloc.c`           |
+|  +7.6% | +16 MiB | 87.8% → 88.6% |   211 MiB → 227 MiB | `malloc`                     | `malloc/malloc/malloc.c`           |
+|  +6.7% | +16 MiB |         99.5% |   239 MiB → 255 MiB | `mmap`                       | `sysdeps/unix/sysv/linux/mmap64.c` |
+| +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc`                  | `malloc/malloc/malloc.c`           |
+| +84.9% | +16 MiB |  7.8% → 13.6% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c`           |
 
 #### Callers
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`)
-
-| Change |   Delta |      % |              Size | Caller | Location                           |
-| -----: | ------: | -----: | ----------------: | ------ | ---------------------------------- |
-|  +6.7% | +16 MiB | 100.0% | 239 MiB → 255 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
-
-##### `mmap` (`sysdeps/unix/sysv/linux/mmap64.c`)
-
-| Change |   Delta |            % |                Size | Caller                       | Location                 |
-| -----: | ------: | -----------: | ------------------: | ---------------------------- | ------------------------ |
-| +84.9% | +16 MiB | 7.9% → 13.7% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c` |
-
-##### `malloc` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |             % |              Size | Caller              | Location                     |
-| -----: | ------: | ------------: | ----------------: | ------------------- | ---------------------------- |
-| +11.1% | +16 MiB | 68.3% → 70.5% | 144 MiB → 160 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
-
-##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
-
-|  Change |   Delta |             % |            Size | Caller                        | Location                           |
-| ------: | ------: | ------------: | --------------: | ----------------------------- | ---------------------------------- |
-| +100.0% | +16 MiB | 11.1% → 20.0% | 16 MiB → 32 MiB | `ZSTDMT_initCStream_internal` | `./lib/compress/zstdmt_compress.c` |
 
 ##### `FIO_compressFilename` (`./programs/fileio.c`)
 
 | Change |   Delta |      % |                Size | Caller | Location               |
 | -----: | ------: | -----: | ------------------: | ------ | ---------------------- |
 | +39.8% | +16 MiB | 100.0% | 40.2 MiB → 56.2 MiB | `main` | `./programs/zstdcli.c` |
+
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Caller                         | Location              |
+| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Caller                         | Location              |
+| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Caller                 | Location              |
+| -----: | ------: | -----: | ------------------: | ---------------------- | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
+
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Caller                          | Location              |
+| -----: | ------: | -----: | ------------------: | ------------------------------- | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+
+##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
+
+|  Change |   Delta |      % |            Size | Caller                           | Location                         |
+| ------: | ------: | -----: | --------------: | -------------------------------- | -------------------------------- |
+| +100.0% | +16 MiB | 100.0% | 16 MiB → 32 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`)
 
@@ -176,41 +182,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | ------------------: | ----------------------- | --------------------- |
 | +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
 
-| Change |   Delta |      % |                Size | Caller                          | Location              |
-| -----: | ------: | -----: | ------------------: | ------------------------------- | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+|  Change |   Delta |             % |            Size | Caller                        | Location                           |
+| ------: | ------: | ------------: | --------------: | ----------------------------- | ---------------------------------- |
+| +100.0% | +16 MiB | 11.1% → 20.0% | 16 MiB → 32 MiB | `ZSTDMT_initCStream_internal` | `./lib/compress/zstdmt_compress.c` |
 
-##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
+##### `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`)
 
-| Change |   Delta |      % |                Size | Caller                         | Location              |
-| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-| Change |   Delta |      % |                Size | Caller                         | Location              |
-| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
-
-| Change |   Delta |      % |                Size | Caller                 | Location              |
-| -----: | ------: | -----: | ------------------: | ---------------------- | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
-
-##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |      % |                Size | Caller      | Location                 |
-| -----: | ------: | -----: | ------------------: | ----------- | ------------------------ |
-| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
-
-##### `sysmalloc` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |      % |                Size | Caller        | Location                 |
-| -----: | ------: | -----: | ------------------: | ------------- | ------------------------ |
-| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
+| Change |   Delta |      % |              Size | Caller | Location                           |
+| -----: | ------: | -----: | ----------------: | ------ | ---------------------------------- |
+|  +6.7% | +16 MiB | 100.0% | 239 MiB → 255 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
 
 ##### `_int_malloc` (`malloc/malloc/malloc.c`)
 
@@ -218,33 +200,33 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | ------------------: | -------- | ------------------------ |
 | +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
-##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
+##### `malloc` (`malloc/malloc/malloc.c`)
 
-|  Change |   Delta |      % |            Size | Caller                           | Location                         |
-| ------: | ------: | -----: | --------------: | -------------------------------- | -------------------------------- |
-| +100.0% | +16 MiB | 100.0% | 16 MiB → 32 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
+| Change |   Delta |             % |              Size | Caller              | Location                     |
+| -----: | ------: | ------------: | ----------------: | ------------------- | ---------------------------- |
+| +11.1% | +16 MiB | 68.3% → 70.5% | 144 MiB → 160 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
+
+##### `mmap` (`sysdeps/unix/sysv/linux/mmap64.c`)
+
+| Change |   Delta |            % |                Size | Caller                       | Location                 |
+| -----: | ------: | -----------: | ------------------: | ---------------------------- | ------------------------ |
+| +84.9% | +16 MiB | 7.9% → 13.7% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c` |
+
+##### `sysmalloc` (`malloc/malloc/malloc.c`)
+
+| Change |   Delta |      % |                Size | Caller        | Location                 |
+| -----: | ------: | -----: | ------------------: | ------------- | ------------------------ |
+| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
+
+##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
+
+| Change |   Delta |      % |                Size | Caller      | Location                 |
+| -----: | ------: | -----: | ------------------: | ----------- | ------------------------ |
+| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
 
 #### Callees
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `mmap` (`sysdeps/unix/sysv/linux/mmap64.c`)
-
-| Change |   Delta |      % |              Size | Callee     | Location                           |
-| -----: | ------: | -----: | ----------------: | ---------- | ---------------------------------- |
-|  +6.7% | +16 MiB | 100.0% | 239 MiB → 255 MiB | `__mmap64` | `sysdeps/unix/sysv/linux/mmap64.c` |
-
-##### `malloc` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |            % |                Size | Callee        | Location                 |
-| -----: | ------: | -----------: | ------------------: | ------------- | ------------------------ |
-| +84.9% | +16 MiB | 8.9% → 15.4% | 18.8 MiB → 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
-
-##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
-
-| Change |   Delta |      % |              Size | Callee   | Location                 |
-| -----: | ------: | -----: | ----------------: | -------- | ------------------------ |
-| +11.1% | +16 MiB | 100.0% | 144 MiB → 160 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
 ##### `FIO_compressFilename` (`./programs/fileio.c`)
 
@@ -252,11 +234,35 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ------: | ------------: | ------------------: | ------------------------------ | --------------------- |
 | +66.5% | +16 MiB | 59.9% → 71.3% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
-##### `main` (`./programs/zstdcli.c`)
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
 
-| Change |   Delta |      % |                Size | Callee                 | Location              |
-| -----: | ------: | -----: | ------------------: | ---------------------- | --------------------- |
-| +39.8% | +16 MiB | 100.0% | 40.2 MiB → 56.2 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
+| Change |   Delta |      % |                Size | Callee                          | Location              |
+| -----: | ------: | -----: | ------------------: | ------------------------------- | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Callee                  | Location              |
+| -----: | ------: | -----: | ------------------: | ----------------------- | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Callee                         | Location              |
+| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+| Change |   Delta |      % |                Size | Callee                 | Location                         |
+| -----: | ------: | -----: | ------------------: | ---------------------- | -------------------------------- |
+| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
+
+|  Change |   Delta |      % |            Size | Callee              | Location                     |
+| ------: | ------: | -----: | --------------: | ------------------- | ---------------------------- |
+| +100.0% | +16 MiB | 100.0% | 16 MiB → 32 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
 
 ##### `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`)
 
@@ -270,41 +276,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | ------------------: | -------------------------------- | -------------------------------- |
 | +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
 
-| Change |   Delta |      % |                Size | Callee                 | Location                         |
-| -----: | ------: | -----: | ------------------: | ---------------------- | -------------------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
-
-##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
-
-| Change |   Delta |      % |                Size | Callee                  | Location              |
-| -----: | ------: | -----: | ------------------: | ----------------------- | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-| Change |   Delta |      % |                Size | Callee                          | Location              |
-| -----: | ------: | -----: | ------------------: | ------------------------------- | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
-
-| Change |   Delta |      % |                Size | Callee                         | Location              |
-| -----: | ------: | -----: | ------------------: | ------------------------------ | --------------------- |
-| +66.5% | +16 MiB | 100.0% | 24.1 MiB → 40.1 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
-
-##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |      % |                Size | Callee | Location                           |
-| -----: | ------: | -----: | ------------------: | ------ | ---------------------------------- |
-| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
-
-##### `sysmalloc` (`malloc/malloc/malloc.c`)
-
-| Change |   Delta |      % |                Size | Callee                       | Location                 |
-| -----: | ------: | -----: | ------------------: | ---------------------------- | ------------------------ |
-| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c` |
+| Change |   Delta |      % |              Size | Callee   | Location                 |
+| -----: | ------: | -----: | ----------------: | -------- | ------------------------ |
+| +11.1% | +16 MiB | 100.0% | 144 MiB → 160 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
 ##### `_int_malloc` (`malloc/malloc/malloc.c`)
 
@@ -312,11 +288,35 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | ------------------: | ----------- | ------------------------ |
 | +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
 
-##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
+##### `main` (`./programs/zstdcli.c`)
 
-|  Change |   Delta |      % |            Size | Callee              | Location                     |
-| ------: | ------: | -----: | --------------: | ------------------- | ---------------------------- |
-| +100.0% | +16 MiB | 100.0% | 16 MiB → 32 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
+| Change |   Delta |      % |                Size | Callee                 | Location              |
+| -----: | ------: | -----: | ------------------: | ---------------------- | --------------------- |
+| +39.8% | +16 MiB | 100.0% | 40.2 MiB → 56.2 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
+
+##### `malloc` (`malloc/malloc/malloc.c`)
+
+| Change |   Delta |            % |                Size | Callee        | Location                 |
+| -----: | ------: | -----------: | ------------------: | ------------- | ------------------------ |
+| +84.9% | +16 MiB | 8.9% → 15.4% | 18.8 MiB → 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
+
+##### `mmap` (`sysdeps/unix/sysv/linux/mmap64.c`)
+
+| Change |   Delta |      % |              Size | Callee     | Location                           |
+| -----: | ------: | -----: | ----------------: | ---------- | ---------------------------------- |
+|  +6.7% | +16 MiB | 100.0% | 239 MiB → 255 MiB | `__mmap64` | `sysdeps/unix/sysv/linux/mmap64.c` |
+
+##### `sysmalloc` (`malloc/malloc/malloc.c`)
+
+| Change |   Delta |      % |                Size | Callee                       | Location                 |
+| -----: | ------: | -----: | ------------------: | ---------------------------- | ------------------------ |
+| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c` |
+
+##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
+
+| Change |   Delta |      % |                Size | Callee | Location                           |
+| -----: | ------: | -----: | ------------------: | ------ | ---------------------------------- |
+| +84.9% | +16 MiB | 100.0% | 18.8 MiB → 34.8 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
 
 ## Hottest call stacks
 

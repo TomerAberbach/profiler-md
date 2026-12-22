@@ -146,13 +146,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Map`
 
-|     % |  Size | Nodes | Path                                                                                             |
-| ----: | ----: | ----: | ------------------------------------------------------------------------------------------------ |
-| 38.9% | 128 B |     4 | `Map (unreachable)`                                                                              |
-| 12.5% |  41 B |     1 | `Map ←(several paths)– GlobalObject`                                                             |
-|  9.7% |  32 B |     1 | `Map ←.requireMap– GlobalObject`                                                                 |
-|  9.7% |  32 B |     1 | `Map ←.statWatchers– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– GlobalObject` |
-|  9.7% |  32 B |     1 | `Map ←.registry– ModuleLoader ←.Loader– GlobalObject`                                            |
+|     % |  Size | Nodes | Path                                                  |
+| ----: | ----: | ----: | ----------------------------------------------------- |
+| 38.9% | 128 B |     4 | `Map (unreachable)`                                   |
+| 12.5% |  41 B |     1 | `Map ←(several paths)– GlobalObject`                  |
+|  9.7% |  32 B |     1 | `Map ←.requireMap– GlobalObject`                      |
+|  9.7% |  32 B |     1 | `Map ←.registry– ModuleLoader ←.Loader– GlobalObject` |
+|  9.7% |  32 B |     1 | `Map ←.byId– Object ←.__retained– GlobalObject`       |
 
 ##### `Promise (fulfilled: Object)`
 
@@ -164,8 +164,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % |  Size | Nodes | Path                                                 |
 | ----: | ----: | ----: | ---------------------------------------------------- |
-| 50.0% | 121 B |     1 | `WriteStream ←.stdout– url  ←.process– GlobalObject` |
 | 50.0% | 121 B |     1 | `WriteStream ←.stderr– url  ←.process– GlobalObject` |
+| 50.0% | 121 B |     1 | `WriteStream ←.stdout– url  ←.process– GlobalObject` |
 
 ##### `url `
 
@@ -320,8 +320,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |     Size | Nodes | Path                                                                     |
 | ----: | -------: | ----: | ------------------------------------------------------------------------ |
 | 80.9% |  880 KiB |     1 | `Object ←.__retained– GlobalObject`                                      |
-| 38.9% |  423 KiB |     1 | `Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`  |
 | 38.9% |  423 KiB |     1 | `Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`  |
+| 38.9% |  423 KiB |     1 | `Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`  |
 |  6.8% | 74.3 KiB |    26 | `Object ←(several paths)– GlobalObject`                                  |
 |  4.7% |   51 KiB |    17 | `Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
 
@@ -484,7 +484,7 @@ Functions with the most instance bytes, including nodes only the instances keep 
 | 0.2% |  3.8 KiB |     66 B |         2 |     1 | `compose`            | `compose ←(several paths)– GlobalObject`                                                               |
 | 0.2% | 3.72 KiB |     72 B |         1 |     1 | `Object`             | `Object ←(several paths)– (GC root)`                                                                   |
 | 0.2% | 3.12 KiB |     34 B |         1 |     1 | `PassThrough`        | `PassThrough ←(several paths)– GlobalObject`                                                           |
-| 0.2% |  3.1 KiB | 1.01 KiB |        25 |    24 | `anonymous`          | `anonymous ←.shift– Array (0) ← GlobalObject`                                                          |
+| 0.2% |  3.1 KiB | 1.01 KiB |        25 |    24 | `anonymous`          | `anonymous ←.createCommonJSModule– GlobalObject`                                                       |
 | 0.2% | 3.04 KiB |     65 B |         2 |     2 | `pipeline`           | `pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                                           |
 | 0.2% | 2.95 KiB | 2.66 KiB |        85 |    54 | `get`                | `get ← GetterSetter ←.self– GlobalObject`                                                              |
 | 0.1% | 2.49 KiB |     58 B |         1 |     1 | `Stream`             | `Stream ←(several paths)– GlobalObject`                                                                |
@@ -519,13 +519,13 @@ Retained nodes with the largest contribution to each function's retained size.
 
 #### `SafeIterator`
 
-|    % |  Self | Retained | Name        | Path                                                                                                    |
-| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------------------------------- |
-| 1.5% | 112 B |    864 B | `Structure` | `Structure ←(several SafeIterator paths)– GlobalObject`                                                 |
-| 1.5% | 112 B |    704 B | `Structure` | `Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                                     |
-| 1.5% | 112 B |    544 B | `Structure` | `Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                         |
-| 1.5% | 112 B |    384 B | `Structure` | `Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`             |
-| 1.5% | 112 B |    224 B | `Structure` | `Structure ← Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject` |
+|    % |  Self | Retained | Name        | Path                                                                            |
+| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------- |
+| 1.5% | 112 B |    864 B | `Structure` | `Structure ←(several SafeIterator paths)– GlobalObject`                         |
+| 1.5% | 112 B |    480 B | `Structure` | `Structure ←(several SafeIterator paths)– GlobalObject`                         |
+| 1.5% | 112 B |    704 B | `Structure` | `Structure ← Structure ←(several SafeIterator paths)– GlobalObject`             |
+| 1.5% | 112 B |    320 B | `Structure` | `Structure ← Structure ←(several SafeIterator paths)– GlobalObject`             |
+| 1.5% | 112 B |    544 B | `Structure` | `Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject` |
 
 #### `duplexPair`
 
@@ -533,7 +533,7 @@ Retained nodes with the largest contribution to each function's retained size.
 | ----: | -------: | -------: | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | 22.7% | 1.41 KiB | 1.41 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                         |
 | 10.7% |    678 B |    678 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject` |
-|  2.0% |    128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ← duplexPair ←(several paths)– GlobalObject`                                                             |
+|  2.0% |    128 B | 2.45 KiB | `FunctionExecutable`        | `FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                             |
 |  2.0% |    128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                             |
 |  2.0% |    128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                             |
 
@@ -543,29 +543,29 @@ Retained nodes with the largest contribution to each function's retained size.
 | ---: | ----: | -------: | ---------------------- | ---------------------------------------------------------------------------------------- |
 | 1.8% | 112 B |    160 B | `Structure`            | `Structure ← AsyncFunction ←.Symbol.asyncDispose– Object ←(several paths)– GlobalObject` |
 | 1.8% | 112 B |    160 B | `Structure`            | `Structure ← AsyncFunction ←.constructor– AsyncFunction ← GlobalObject`                  |
-| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.access– Object ←(several paths)– GlobalObject`   |
-| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.copyFile– Object ←(several paths)– GlobalObject` |
-| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.chown– Object ←(several paths)– GlobalObject`    |
+| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←(several paths)– GlobalObject`                    |
+| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←(several paths)– GlobalObject`                    |
+| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←(several paths)– GlobalObject`                    |
 
 #### `SafeMap`
 
-|    % |  Self | Retained | Name        | Path                                                                                                                                                 |
-| ---: | ----: | -------: | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.1% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                         |
-| 2.1% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`             |
-| 2.1% | 112 B |    160 B | `Structure` | `Structure ← Structure ← Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
-| 2.1% | 112 B | 1.52 KiB | `Structure` | `Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                              |
-| 2.1% | 112 B | 1.36 KiB | `Structure` | `Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                  |
+|    % |  Self | Retained | Name        | Path                                                                                                                                     |
+| ---: | ----: | -------: | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1% | 112 B | 1.52 KiB | `Structure` | `Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                  |
+| 2.1% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`             |
+| 2.1% | 112 B | 1.36 KiB | `Structure` | `Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                      |
+| 2.1% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
+| 2.1% | 112 B | 1.25 KiB | `Structure` | `Structure ← Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`          |
 
 #### `SafeSet`
 
-|    % |  Self | Retained | Name        | Path                                                                                              |
-| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------------------------- |
-| 2.2% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject`                         |
-| 2.2% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject`             |
-| 2.2% | 112 B |    160 B | `Structure` | `Structure ← Structure ← Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject` |
-| 2.2% | 112 B |  1.3 KiB | `Structure` | `Structure ← SafeSet ←(several paths)– GlobalObject`                                              |
-| 2.2% | 112 B | 1.14 KiB | `Structure` | `Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`                                  |
+|    % |  Self | Retained | Name        | Path                                                                                  |
+| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------------- |
+| 2.2% | 112 B |  1.3 KiB | `Structure` | `Structure ← SafeSet ←(several paths)– GlobalObject`                                  |
+| 2.2% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject`             |
+| 2.2% | 112 B | 1.14 KiB | `Structure` | `Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`                      |
+| 2.2% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject` |
+| 2.2% | 112 B | 1.03 KiB | `Structure` | `Structure ← Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`          |
 
 #### `requestInstantiate`
 
@@ -613,19 +613,19 @@ Retained nodes with the largest contribution to each function's retained size.
 | ----: | ----: | -------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | 28.2% | 900 B |    900 B | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                         |
 | 15.1% | 484 B |    484 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject` |
-|  4.0% | 128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ← PassThrough ←(several paths)– GlobalObject`                                                             |
 |  4.0% | 128 B | 1.57 KiB | `FunctionExecutable`        | `FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                             |
 |  4.0% | 128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                             |
+|  4.0% | 128 B |    128 B | `FunctionExecutable`        | `FunctionExecutable ← PassThrough ←(several paths)– GlobalObject`                                                             |
 
 #### `anonymous`
 
 |    % | Self | Retained | Name               | Path                                                                             |
 | ---: | ---: | -------: | ------------------ | -------------------------------------------------------------------------------- |
-| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.evictIsolationSourceProviderCache– GlobalObject` |
-| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.evaluateCommonJSModule– GlobalObject`            |
 | 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createCommonJSModule– GlobalObject`              |
 | 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createInternalModuleById– GlobalObject`          |
-| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.resolveSync– GlobalObject`                       |
+| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createUninitializedArrayBuffer– GlobalObject`    |
+| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.evaluateCommonJSModule– GlobalObject`            |
+| 2.5% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.evictIsolationSourceProviderCache– GlobalObject` |
 
 #### `pipeline`
 
@@ -641,9 +641,9 @@ Retained nodes with the largest contribution to each function's retained size.
 
 |    % | Self | Retained | Name               | Path                                                         |
 | ---: | ---: | -------: | ------------------ | ------------------------------------------------------------ |
+| 2.7% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
+| 2.7% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
 | 2.7% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ← GetterSetter ←.self– GlobalObject` |
-| 2.7% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
-| 2.7% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
 | 0.6% | 18 B |     18 B | `get`              | `get ←.name– get ← GetterSetter ←.self– GlobalObject`        |
 | 0.6% | 17 B |     17 B | `get`              | `get ←.name– get ←(several paths)– GlobalObject`             |
 
@@ -671,10 +671,10 @@ Retained nodes with the largest contribution to each function's retained size.
 
 |    % | Self | Retained | Name               | Path                                                         |
 | ---: | ---: | -------: | ------------------ | ------------------------------------------------------------ |
+| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
+| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
+| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
 | 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ← GetterSetter ←.self– GlobalObject` |
-| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
-| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
-| 3.3% | 80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
 | 0.7% | 18 B |     18 B | `set`              | `set ←.name– set ← GetterSetter ←.self– GlobalObject`        |
 
 #### `call`
@@ -690,7 +690,7 @@ Retained nodes with the largest contribution to each function's retained size.
 | ----: | ----: | -------: | -------------------- | -------------------------------------------------------------------------- |
 | 24.8% | 580 B |    580 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← newRegistryEntry ← GlobalObject` |
 |  5.5% | 128 B | 2.25 KiB | `FunctionExecutable` | `FunctionExecutable ← newRegistryEntry ← GlobalObject`                     |
-|  4.8% | 112 B |    112 B | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
+|  4.8% | 112 B |    256 B | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
 |  4.8% | 112 B |    112 B | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
 |  4.8% | 112 B |    112 B | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
 
@@ -706,23 +706,23 @@ Categories accounting for at least 1.0% of self size.
 
 |    % |     Size | Instances | Paths | Value                                                 | Example path                                                                                                                                                                                                                          |
 | ---: | -------: | --------: | ----: | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.7% | 34.1 KiB |       306 |   306 | `https://abs.twimg.com/images/themes/theme1/bg.png`   | `https://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url_https– Object ←.user– Object ←[98]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                  |
-| 1.7% | 33.5 KiB |       116 |   116 | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`  | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                              |
-| 1.7% | 33.5 KiB |       116 |   116 | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると…`  | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると… ←.text– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                   |
-| 1.7% | 33.5 KiB |       306 |   306 | `http://abs.twimg.com/images/themes/theme1/bg.png`    | `http://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url– Object ←.user– Object ←[98]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                         |
-| 1.0% | 19.9 KiB |       116 |   116 | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ …` | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ … ←.description– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`            |
-| 1.0% |   19 KiB |       116 |   116 | `https://pbs.twimg.com/profile_images/501742437606…`  | `https://pbs.twimg.com/profile_images/501742437606… ←.profile_image_url_https– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject` |
-| 1.0% | 18.8 KiB |       116 |   116 | `http://pbs.twimg.com/profile_images/5017424376062…`  | `http://pbs.twimg.com/profile_images/5017424376062… ←.profile_image_url– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`       |
-| 0.9% | 18.1 KiB |       116 |   116 | `<a href="https://twitter.com/shiawaseomamori" rel…`  | `<a href="https://twitter.com/shiawaseomamori" rel… ←.source– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                 |
-| 0.9% | 16.7 KiB |     1,006 | 1,006 | `ja`                                                  | `ja ←.iso_language_code– Object ←.metadata– Object ←[99]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                              |
-| 0.8% | 15.2 KiB |       116 |   116 | `https://pbs.twimg.com/profile_banners/2745121514/…`  | `https://pbs.twimg.com/profile_banners/2745121514/… ←.profile_banner_url– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`      |
-| 0.5% | 10.4 KiB |       232 |   232 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                |
-| 0.5% | 10.4 KiB |       624 |   624 | `C0DEED`                                              | `C0DEED ←.profile_background_color– Object ←.user– Object ←[98]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                       |
-| 0.4% | 8.61 KiB |       116 |   116 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                 |
-| 0.4% | 8.61 KiB |       116 |   116 | `Tue Aug 19 14:45:19 +0000 2014`                      | `Tue Aug 19 14:45:19 +0000 2014 ←.created_at– Object ←.user– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                  |
-| 0.4% | 7.03 KiB |        40 |    40 | `<a href="http://twitter.com/download/iphone" rel=…`  | `<a href="http://twitter.com/download/iphone" rel=… ←.source– Object ←[98]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                            |
-| 0.3% | 5.89 KiB |       116 |   116 | `505871615125491712`                                  | `505871615125491712 ←.id_str– Object ←.retweeted_status– Object ←[93]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                 |
-| 0.3% | 5.74 KiB |       346 |   346 | `recent`                                              | `recent ←.result_type– Object ←.metadata– Object ←[99]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                                |
-| 0.3% | 5.48 KiB |       330 |   330 | `333333`                                              | `333333 ←.profile_text_color– Object ←.user– Object ←[99]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                             |
-| 0.3% | 5.31 KiB |       320 |   320 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←[99]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                     |
-| 0.3% | 5.21 KiB |       314 |   314 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←[98]– Array (100) ←.statuses– Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                             |
+| 1.7% | 34.1 KiB |       306 |   306 | `https://abs.twimg.com/images/themes/theme1/bg.png`   | `https://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url_https– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                   |
+| 1.7% | 33.5 KiB |       116 |   116 | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`  | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                              |
+| 1.7% | 33.5 KiB |       116 |   116 | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると…`  | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると… ←.text– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                   |
+| 1.7% | 33.5 KiB |       306 |   306 | `http://abs.twimg.com/images/themes/theme1/bg.png`    | `http://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                          |
+| 1.0% | 19.9 KiB |       116 |   116 | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ …` | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ … ←.description– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`            |
+| 1.0% |   19 KiB |       116 |   116 | `https://pbs.twimg.com/profile_images/501742437606…`  | `https://pbs.twimg.com/profile_images/501742437606… ←.profile_image_url_https– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject` |
+| 1.0% | 18.8 KiB |       116 |   116 | `http://pbs.twimg.com/profile_images/5017424376062…`  | `http://pbs.twimg.com/profile_images/5017424376062… ←.profile_image_url– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`       |
+| 0.9% | 18.1 KiB |       116 |   116 | `<a href="https://twitter.com/shiawaseomamori" rel…`  | `<a href="https://twitter.com/shiawaseomamori" rel… ←.source– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                 |
+| 0.9% | 16.7 KiB |     1,006 | 1,006 | `ja`                                                  | `ja ←.lang– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                                                               |
+| 0.8% | 15.2 KiB |       116 |   116 | `https://pbs.twimg.com/profile_banners/2745121514/…`  | `https://pbs.twimg.com/profile_banners/2745121514/… ←.profile_banner_url– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`      |
+| 0.5% | 10.4 KiB |       232 |   232 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                |
+| 0.5% | 10.4 KiB |       624 |   624 | `C0DEED`                                              | `C0DEED ←.profile_background_color– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                        |
+| 0.4% | 8.61 KiB |       116 |   116 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                 |
+| 0.4% | 8.61 KiB |       116 |   116 | `Tue Aug 19 14:45:19 +0000 2014`                      | `Tue Aug 19 14:45:19 +0000 2014 ←.created_at– Object ←.user– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                  |
+| 0.4% | 7.03 KiB |        40 |    40 | `<a href="http://twitter.com/download/iphone" rel=…`  | `<a href="http://twitter.com/download/iphone" rel=… ←.source– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                             |
+| 0.3% | 5.89 KiB |       116 |   116 | `505871615125491712`                                  | `505871615125491712 ←.id_str– Object ←.retweeted_status– Object ←[10]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                 |
+| 0.3% | 5.74 KiB |       346 |   346 | `recent`                                              | `recent ←.result_type– Object ←.metadata– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                                 |
+| 0.3% | 5.48 KiB |       330 |   330 | `333333`                                              | `333333 ←.profile_text_color– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                              |
+| 0.3% | 5.31 KiB |       320 |   320 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                      |
+| 0.3% | 5.21 KiB |       314 |   314 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←[0]– Array (100) ←.statuses– Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject`                                                                              |

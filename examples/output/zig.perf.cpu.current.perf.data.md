@@ -81,16 +81,16 @@ Categories accounting for at least 1.0% of self time.
 | 1.0% |  62.1ms |      62 | `0x700cc` | `./binary` |
 | 1.0% |  60.1ms |      60 | `0x6f844` | `./binary` |
 | 0.9% |  52.1ms |      52 | `0x70040` | `./binary` |
-| 0.9% |  51.1ms |      51 | `0x7b36c` | `./binary` |
+| 0.9% |  51.1ms |      51 | `0x70020` | `./binary` |
 | 0.9% |  51.1ms |      51 | `0x70090` | `./binary` |
 | 0.9% |  51.1ms |      51 | `0x70918` | `./binary` |
-| 0.9% |  51.1ms |      51 | `0x70020` | `./binary` |
+| 0.9% |  51.1ms |      51 | `0x7b36c` | `./binary` |
 | 0.8% |  48.0ms |      48 | `0x7009c` | `./binary` |
 | 0.8% |  47.0ms |      47 | `0x70028` | `./binary` |
 | 0.8% |  45.0ms |      45 | `0x674a0` | `./binary` |
 | 0.7% |  42.0ms |      42 | `0x6f834` | `./binary` |
-| 0.7% |  41.0ms |      41 | `0x700d4` | `./binary` |
 | 0.7% |  41.0ms |      41 | `0x6f798` | `./binary` |
+| 0.7% |  41.0ms |      41 | `0x700d4` | `./binary` |
 | 0.7% |  40.0ms |      40 | `0x6feb8` | `./binary` |
 | 0.7% |  39.0ms |      39 | `0x6f6f4` | `./binary` |
 
@@ -101,23 +101,23 @@ Categories accounting for at least 1.0% of self time.
 |  0.2% | 11.0ms |      11 | `0x14837cc` | `[kernel.kallsyms]` |
 |  0.1% |  7.0ms |       7 | `0x39db08`  | `[kernel.kallsyms]` |
 |  0.1% |  4.0ms |       4 | `0x14837bc` | `[kernel.kallsyms]` |
-|  0.1% |  3.0ms |       3 | `0x14b23b8` | `[kernel.kallsyms]` |
-|  0.1% |  3.0ms |       3 | `0x3c3834`  | `[kernel.kallsyms]` |
-|  0.1% |  3.0ms |       3 | `0x2be198`  | `[kernel.kallsyms]` |
-|  0.1% |  3.0ms |       3 | `0x44d484`  | `[kernel.kallsyms]` |
-|  0.1% |  3.0ms |       3 | `0x14b2aac` | `[kernel.kallsyms]` |
 |  0.1% |  3.0ms |       3 | `0x14837c4` | `[kernel.kallsyms]` |
+|  0.1% |  3.0ms |       3 | `0x14b23b8` | `[kernel.kallsyms]` |
+|  0.1% |  3.0ms |       3 | `0x14b2aac` | `[kernel.kallsyms]` |
+|  0.1% |  3.0ms |       3 | `0x2be198`  | `[kernel.kallsyms]` |
+|  0.1% |  3.0ms |       3 | `0x3c3834`  | `[kernel.kallsyms]` |
+|  0.1% |  3.0ms |       3 | `0x44d484`  | `[kernel.kallsyms]` |
 | <0.1% |  2.0ms |       2 | `0x14837d0` | `[kernel.kallsyms]` |
 | <0.1% |  2.0ms |       2 | `0x2aa344`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x2837d8`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x4ced8c`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x39db44`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x14c6048` | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x30bf14`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x1485f44` | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x4e0b88`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x3df9a8`  | `[kernel.kallsyms]` |
-| <0.1% |  1.0ms |       1 | `0x438f64`  | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x11c1c0`  | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14831f4` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x148320c` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837a4` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837ac` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837b0` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837b4` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837c0` | `[kernel.kallsyms]` |
+| <0.1% |  1.0ms |       1 | `0x14837d8` | `[kernel.kallsyms]` |
 
 #### Callers
 
@@ -185,15 +185,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 65.4% | 34.0ms |      34 | `0x6f75c` | `./binary` |
 | 34.6% | 18.0ms |      18 | `0x14f10` | `./binary` |
 
-##### `0x7b36c` (`./binary`)
+##### `0x70020` (`./binary`)
 
 |     % |   Time | Samples | Caller    | Location   |
 | ----: | -----: | ------: | --------- | ---------- |
-| 39.2% | 20.0ms |      20 | `0x5f554` | `./binary` |
-| 19.6% | 10.0ms |      10 | `0x69c74` | `./binary` |
-| 11.8% |  6.0ms |       6 | `0x6a110` | `./binary` |
-|  3.9% |  2.0ms |       2 | `0x5eb08` | `./binary` |
-|  3.9% |  2.0ms |       2 | `0x69a64` | `./binary` |
+| 82.4% | 42.0ms |      42 | `0x6f75c` | `./binary` |
+| 17.6% |  9.0ms |       9 | `0x14f10` | `./binary` |
 
 ##### `0x70090` (`./binary`)
 
@@ -210,12 +207,15 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 17.6% |  9.0ms |       9 | `0x79dc4` | `./binary` |
 |  3.9% |  2.0ms |       2 | `0x60f78` | `./binary` |
 
-##### `0x70020` (`./binary`)
+##### `0x7b36c` (`./binary`)
 
 |     % |   Time | Samples | Caller    | Location   |
 | ----: | -----: | ------: | --------- | ---------- |
-| 82.4% | 42.0ms |      42 | `0x6f75c` | `./binary` |
-| 17.6% |  9.0ms |       9 | `0x14f10` | `./binary` |
+| 39.2% | 20.0ms |      20 | `0x5f554` | `./binary` |
+| 19.6% | 10.0ms |      10 | `0x69c74` | `./binary` |
+| 11.8% |  6.0ms |       6 | `0x6a110` | `./binary` |
+|  3.9% |  2.0ms |       2 | `0x5eb08` | `./binary` |
+|  3.9% |  2.0ms |       2 | `0x69a64` | `./binary` |
 
 ##### `0x7009c` (`./binary`)
 
@@ -237,9 +237,9 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | ----: | ------: | --------- | ---------- |
 | 15.6% | 7.0ms |       7 | `0x7cd84` | `./binary` |
 | 13.3% | 6.0ms |       6 | `0x75014` | `./binary` |
-|  6.7% | 3.0ms |       3 | `0x7c504` | `./binary` |
 |  6.7% | 3.0ms |       3 | `0x6c938` | `./binary` |
 |  6.7% | 3.0ms |       3 | `0x75af8` | `./binary` |
+|  6.7% | 3.0ms |       3 | `0x7c504` | `./binary` |
 
 ##### `0x6f834` (`./binary`)
 
@@ -248,13 +248,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 66.7% | 28.0ms |      28 | `0x14f10` | `./binary` |
 | 33.3% | 14.0ms |      14 | `0x6f75c` | `./binary` |
 
-##### `0x700d4` (`./binary`)
-
-|     % |   Time | Samples | Caller    | Location   |
-| ----: | -----: | ------: | --------- | ---------- |
-| 82.9% | 34.0ms |      34 | `0x6f75c` | `./binary` |
-| 17.1% |  7.0ms |       7 | `0x14f10` | `./binary` |
-
 ##### `0x6f798` (`./binary`)
 
 |     % |   Time | Samples | Caller    | Location   |
@@ -262,6 +255,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 80.5% | 33.0ms |      33 | `0x674d4` | `./binary` |
 | 17.1% |  7.0ms |       7 | `0x79dc4` | `./binary` |
 |  2.4% |  1.0ms |       1 | `0x60f78` | `./binary` |
+
+##### `0x700d4` (`./binary`)
+
+|     % |   Time | Samples | Caller    | Location   |
+| ----: | -----: | ------: | --------- | ---------- |
+| 82.9% | 34.0ms |      34 | `0x6f75c` | `./binary` |
+| 17.1% |  7.0ms |       7 | `0x14f10` | `./binary` |
 
 ##### `0x6feb8` (`./binary`)
 
@@ -296,29 +296,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ---------- | ------------------- |
 | 100.0% | 4.0ms |       4 | `0xb54524` | `[kernel.kallsyms]` |
 
+##### `0x14837c4` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 3.0ms |       3 | `0xb54524` | `[kernel.kallsyms]` |
+
 ##### `0x14b23b8` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller      | Location            |
 | -----: | ----: | ------: | ----------- | ------------------- |
 | 100.0% | 3.0ms |       3 | `0x14b33a0` | `[kernel.kallsyms]` |
-
-##### `0x3c3834` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller     | Location            |
-| -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 3.0ms |       3 | `0x7733f8` | `[kernel.kallsyms]` |
-
-##### `0x2be198` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller     | Location            |
-| -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 3.0ms |       3 | `0x2beb84` | `[kernel.kallsyms]` |
-
-##### `0x44d484` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller     | Location            |
-| -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 3.0ms |       3 | `0x44d798` | `[kernel.kallsyms]` |
 
 ##### `0x14b2aac` (`[kernel.kallsyms]`)
 
@@ -326,11 +314,23 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ----------- | ------------------- |
 | 100.0% | 3.0ms |       3 | `0x14b33d0` | `[kernel.kallsyms]` |
 
-##### `0x14837c4` (`[kernel.kallsyms]`)
+##### `0x2be198` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 3.0ms |       3 | `0xb54524` | `[kernel.kallsyms]` |
+| 100.0% | 3.0ms |       3 | `0x2beb84` | `[kernel.kallsyms]` |
+
+##### `0x3c3834` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 3.0ms |       3 | `0x7733f8` | `[kernel.kallsyms]` |
+
+##### `0x44d484` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 3.0ms |       3 | `0x44d798` | `[kernel.kallsyms]` |
 
 ##### `0x14837d0` (`[kernel.kallsyms]`)
 
@@ -344,59 +344,59 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ---------- | ------------------- |
 | 100.0% | 2.0ms |       2 | `0x2aad18` | `[kernel.kallsyms]` |
 
-##### `0x2837d8` (`[kernel.kallsyms]`)
+##### `0x11c1c0` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x2865fc` | `[kernel.kallsyms]` |
+| 100.0% | 1.0ms |       1 | `0x11c544` | `[kernel.kallsyms]` |
 
-##### `0x4ced8c` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller     | Location            |
-| -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x4fdb24` | `[kernel.kallsyms]` |
-
-##### `0x39db44` (`[kernel.kallsyms]`)
+##### `0x14831f4` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x3a4af0` | `[kernel.kallsyms]` |
+| 100.0% | 1.0ms |       1 | `0x3459b0` | `[kernel.kallsyms]` |
 
-##### `0x14c6048` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller      | Location            |
-| -----: | ----: | ------: | ----------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x14c6678` | `[kernel.kallsyms]` |
-
-##### `0x30bf14` (`[kernel.kallsyms]`)
+##### `0x148320c` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x30c8f8` | `[kernel.kallsyms]` |
+| 100.0% | 1.0ms |       1 | `0x3459b0` | `[kernel.kallsyms]` |
 
-##### `0x1485f44` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller      | Location            |
-| -----: | ----: | ------: | ----------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x11d47b8` | `[kernel.kallsyms]` |
-
-##### `0x4e0b88` (`[kernel.kallsyms]`)
+##### `0x14837a4` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x773f64` | `[kernel.kallsyms]` |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
 
-##### `0x3df9a8` (`[kernel.kallsyms]`)
-
-|      % |  Time | Samples | Caller     | Location            |
-| -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x44a794` | `[kernel.kallsyms]` |
-
-##### `0x438f64` (`[kernel.kallsyms]`)
+##### `0x14837ac` (`[kernel.kallsyms]`)
 
 |      % |  Time | Samples | Caller     | Location            |
 | -----: | ----: | ------: | ---------- | ------------------- |
-| 100.0% | 1.0ms |       1 | `0x4cc4fc` | `[kernel.kallsyms]` |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837b0` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837b4` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837c0` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837d8` (`[kernel.kallsyms]`)
+
+|      % |  Time | Samples | Caller     | Location            |
+| -----: | ----: | ------: | ---------- | ------------------- |
+| 100.0% | 1.0ms |       1 | `0xb54524` | `[kernel.kallsyms]` |
 
 ### Total time
 
@@ -404,10 +404,10 @@ Functions with the most time spent within the function and its callees. Every va
 
 |      % |    Time | Samples | Function  | Location                               |
 | -----: | ------: | ------: | --------- | -------------------------------------- |
+| 100.0% |   5.96s |   5,954 | `0x13e30` | `./binary`                             |
 | 100.0% |   5.96s |   5,954 | `0x16900` | `./binary`                             |
 | 100.0% |   5.96s |   5,954 | `0x27744` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 100.0% |   5.96s |   5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| 100.0% |   5.96s |   5,954 | `0x13e30` | `./binary`                             |
 |  70.0% |   4.17s |   4,170 | `0x15964` | `./binary`                             |
 |  47.2% |   2.81s |   2,808 | `0x5eff4` | `./binary`                             |
 |  39.2% |   2.34s |   2,335 | `0x78ff4` | `./binary`                             |
@@ -433,8 +433,8 @@ Categories accounting for at least 1.0% of self time.
 
 |      % |    Time | Samples | Function  | Location   |
 | -----: | ------: | ------: | --------- | ---------- |
-| 100.0% |   5.96s |   5,954 | `0x16900` | `./binary` |
 | 100.0% |   5.96s |   5,954 | `0x13e30` | `./binary` |
+| 100.0% |   5.96s |   5,954 | `0x16900` | `./binary` |
 |  70.0% |   4.17s |   4,170 | `0x15964` | `./binary` |
 |  47.2% |   2.81s |   2,808 | `0x5eff4` | `./binary` |
 |  39.2% |   2.34s |   2,335 | `0x78ff4` | `./binary` |
@@ -452,7 +452,7 @@ Categories accounting for at least 1.0% of self time.
 |  12.2% | 728.7ms |     728 | `0x5ebe0` | `./binary` |
 |  12.2% | 726.7ms |     726 | `0x6944c` | `./binary` |
 |  11.7% | 699.7ms |     699 | `0x5e5a4` | `./binary` |
-|  10.9% | 650.7ms |     650 | `0x68820` | `./binary` |
+|  10.9% | 650.7ms |     650 | `0x5e9c0` | `./binary` |
 
 ##### Kernel
 
@@ -460,23 +460,23 @@ Categories accounting for at least 1.0% of self time.
 | ---: | ------: | ------: | ----------- | ------------------- |
 | 1.8% | 106.1ms |     106 | `0x15a0`    | `[kernel.kallsyms]` |
 | 1.3% |  75.1ms |      75 | `0x14b33a0` | `[kernel.kallsyms]` |
-| 1.2% |  70.1ms |      70 | `0x2ed74`   | `[kernel.kallsyms]` |
 | 1.2% |  70.1ms |      70 | `0x14b23c0` | `[kernel.kallsyms]` |
+| 1.2% |  70.1ms |      70 | `0x2ed74`   | `[kernel.kallsyms]` |
 | 1.2% |  69.1ms |      69 | `0x2ecb8`   | `[kernel.kallsyms]` |
 | 0.6% |  36.0ms |      36 | `0x3b15e4`  | `[kernel.kallsyms]` |
-| 0.6% |  36.0ms |      36 | `0x7768d0`  | `[kernel.kallsyms]` |
 | 0.6% |  36.0ms |      36 | `0x3b21fc`  | `[kernel.kallsyms]` |
 | 0.6% |  36.0ms |      36 | `0x3b253c`  | `[kernel.kallsyms]` |
 | 0.6% |  36.0ms |      36 | `0x3b25d4`  | `[kernel.kallsyms]` |
+| 0.6% |  36.0ms |      36 | `0x7768d0`  | `[kernel.kallsyms]` |
 | 0.6% |  34.0ms |      34 | `0x2ab954`  | `[kernel.kallsyms]` |
-| 0.6% |  34.0ms |      34 | `0x4cb8b8`  | `[kernel.kallsyms]` |
 | 0.6% |  34.0ms |      34 | `0x3b1aa0`  | `[kernel.kallsyms]` |
 | 0.6% |  34.0ms |      34 | `0x44a7e0`  | `[kernel.kallsyms]` |
+| 0.6% |  34.0ms |      34 | `0x4cb8b8`  | `[kernel.kallsyms]` |
 | 0.5% |  31.0ms |      31 | `0x14b33d0` | `[kernel.kallsyms]` |
-| 0.5% |  28.0ms |      28 | `0x36870`   | `[kernel.kallsyms]` |
 | 0.5% |  28.0ms |      28 | `0x14b2ab4` | `[kernel.kallsyms]` |
+| 0.5% |  28.0ms |      28 | `0x36870`   | `[kernel.kallsyms]` |
 | 0.5% |  27.0ms |      27 | `0x14c6678` | `[kernel.kallsyms]` |
-| 0.4% |  26.0ms |      26 | `0xb54524`  | `[kernel.kallsyms]` |
+| 0.4% |  26.0ms |      26 | `0x14c6048` | `[kernel.kallsyms]` |
 | 0.4% |  26.0ms |      26 | `0x2ab6f8`  | `[kernel.kallsyms]` |
 
 #### Callers
@@ -635,11 +635,15 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 81.0% | 566.6ms |     566 | `0x6c3fc` | `./binary` |
 | 27.0% | 189.2ms |     189 | `0x6c384` | `./binary` |
 
-##### `0x68820` (`./binary`)
+##### `0x5e9c0` (`./binary`)
 
-|      % |    Time | Samples | Caller    | Location   |
-| -----: | ------: | ------: | --------- | ---------- |
-| 100.0% | 650.7ms |     650 | `0x5e9c0` | `./binary` |
+|     % |    Time | Samples | Caller    | Location   |
+| ----: | ------: | ------: | --------- | ---------- |
+| 86.0% | 559.6ms |     559 | `0x672f0` | `./binary` |
+|  9.7% |  63.1ms |      63 | `0x6aea0` | `./binary` |
+|  9.4% |  61.1ms |      61 | `0x78ff4` | `./binary` |
+|  3.5% |  23.0ms |      23 | `0x5e5a4` | `./binary` |
+|  1.4% |   9.0ms |       9 | `0x607d0` | `./binary` |
 
 ##### `0x15a0` (`[kernel.kallsyms]`)
 
@@ -657,17 +661,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | -------- | ------------------- |
 | 100.0% | 75.1ms |      75 | `0x15a0` | `[kernel.kallsyms]` |
 
-##### `0x2ed74` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Caller      | Location            |
-| -----: | -----: | ------: | ----------- | ------------------- |
-| 100.0% | 70.1ms |      70 | `0x14b23c0` | `[kernel.kallsyms]` |
-
 ##### `0x14b23c0` (`[kernel.kallsyms]`)
 
 |      % |   Time | Samples | Caller      | Location            |
 | -----: | -----: | ------: | ----------- | ------------------- |
 | 100.0% | 70.1ms |      70 | `0x14b33a0` | `[kernel.kallsyms]` |
+
+##### `0x2ed74` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Caller      | Location            |
+| -----: | -----: | ------: | ----------- | ------------------- |
+| 100.0% | 70.1ms |      70 | `0x14b23c0` | `[kernel.kallsyms]` |
 
 ##### `0x2ecb8` (`[kernel.kallsyms]`)
 
@@ -681,12 +685,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 36.0ms |      36 | `0x3b21fc` | `[kernel.kallsyms]` |
 |  94.4% | 34.0ms |      34 | `0x3b1aa0` | `[kernel.kallsyms]` |
-
-##### `0x7768d0` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Caller     | Location            |
-| -----: | -----: | ------: | ---------- | ------------------- |
-| 100.0% | 36.0ms |      36 | `0x3b15e4` | `[kernel.kallsyms]` |
 
 ##### `0x3b21fc` (`[kernel.kallsyms]`)
 
@@ -706,17 +704,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------- | ------------------- |
 | 100.0% | 36.0ms |      36 | `0x2ecb8` | `[kernel.kallsyms]` |
 
+##### `0x7768d0` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Caller     | Location            |
+| -----: | -----: | ------: | ---------- | ------------------- |
+| 100.0% | 36.0ms |      36 | `0x3b15e4` | `[kernel.kallsyms]` |
+
 ##### `0x2ab954` (`[kernel.kallsyms]`)
 
 |      % |   Time | Samples | Caller     | Location            |
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 34.0ms |      34 | `0x4cb8b8` | `[kernel.kallsyms]` |
-
-##### `0x4cb8b8` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Caller     | Location            |
-| -----: | -----: | ------: | ---------- | ------------------- |
-| 100.0% | 34.0ms |      34 | `0x3b15e4` | `[kernel.kallsyms]` |
 
 ##### `0x3b1aa0` (`[kernel.kallsyms]`)
 
@@ -730,17 +728,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 34.0ms |      34 | `0x7768d0` | `[kernel.kallsyms]` |
 
+##### `0x4cb8b8` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Caller     | Location            |
+| -----: | -----: | ------: | ---------- | ------------------- |
+| 100.0% | 34.0ms |      34 | `0x3b15e4` | `[kernel.kallsyms]` |
+
 ##### `0x14b33d0` (`[kernel.kallsyms]`)
 
 |      % |   Time | Samples | Caller   | Location            |
 | -----: | -----: | ------: | -------- | ------------------- |
 | 100.0% | 31.0ms |      31 | `0x15a0` | `[kernel.kallsyms]` |
-
-##### `0x36870` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Caller      | Location            |
-| -----: | -----: | ------: | ----------- | ------------------- |
-| 100.0% | 28.0ms |      28 | `0x14b2ab4` | `[kernel.kallsyms]` |
 
 ##### `0x14b2ab4` (`[kernel.kallsyms]`)
 
@@ -748,17 +746,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ----------- | ------------------- |
 | 100.0% | 28.0ms |      28 | `0x14b33d0` | `[kernel.kallsyms]` |
 
+##### `0x36870` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Caller      | Location            |
+| -----: | -----: | ------: | ----------- | ------------------- |
+| 100.0% | 28.0ms |      28 | `0x14b2ab4` | `[kernel.kallsyms]` |
+
 ##### `0x14c6678` (`[kernel.kallsyms]`)
 
 |      % |   Time | Samples | Caller    | Location            |
 | -----: | -----: | ------: | --------- | ------------------- |
 | 100.0% | 27.0ms |      27 | `0x36870` | `[kernel.kallsyms]` |
 
-##### `0xb54524` (`[kernel.kallsyms]`)
+##### `0x14c6048` (`[kernel.kallsyms]`)
 
-|      % |   Time | Samples | Caller     | Location            |
-| -----: | -----: | ------: | ---------- | ------------------- |
-| 100.0% | 26.0ms |      26 | `0x2ab6f8` | `[kernel.kallsyms]` |
+|      % |   Time | Samples | Caller      | Location            |
+| -----: | -----: | ------: | ----------- | ------------------- |
+| 100.0% | 26.0ms |      26 | `0x14c6678` | `[kernel.kallsyms]` |
 
 ##### `0x2ab6f8` (`[kernel.kallsyms]`)
 
@@ -769,6 +773,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 #### Callees
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `0x13e30` (`./binary`)
+
+|      % |  Time | Samples | Callee    | Location                               |
+| -----: | ----: | ------: | --------- | -------------------------------------- |
+| 100.0% | 5.96s |   5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x16900` (`./binary`)
 
@@ -791,12 +801,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Samples | Callee    | Location                               |
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 5.96s |   5,954 | `0x27744` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x13e30` (`./binary`)
-
-|      % |  Time | Samples | Callee    | Location                               |
-| -----: | ----: | ------: | --------- | -------------------------------------- |
-| 100.0% | 5.96s |   5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x15964` (`./binary`)
 
@@ -846,7 +850,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.5% | 10.0ms |      10 | `0x5efd4` | `./binary` |
 |  0.2% |  4.0ms |       4 | `0x5e6dc` | `./binary` |
 |  0.1% |  2.0ms |       2 | `0x5efa0` | `./binary` |
-| <0.1% |  1.0ms |       1 | `0x5ee0c` | `./binary` |
+| <0.1% |  1.0ms |       1 | `0x5e694` | `./binary` |
 
 ##### `0x6503c` (`./binary`)
 
@@ -955,8 +959,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 90.6% | 658.7ms |     658 | `0x5eff4` | `./binary` |
 |  3.9% |  28.0ms |      28 | `0x5ebe0` | `./binary` |
 |  1.1% |   8.0ms |       8 | `0x5efd4` | `./binary` |
-|  1.0% |   7.0ms |       7 | `0x61f50` | `./binary` |
 |  1.0% |   7.0ms |       7 | `0x5eb54` | `./binary` |
+|  1.0% |   7.0ms |       7 | `0x61f50` | `./binary` |
 
 ##### `0x5e5a4` (`./binary`)
 
@@ -968,15 +972,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  7.0% |  49.0ms |      49 | `0x6b878` | `./binary` |
 |  6.0% |  42.0ms |      42 | `0x61f50` | `./binary` |
 
-##### `0x68820` (`./binary`)
+##### `0x5e9c0` (`./binary`)
 
-|     % |    Time | Samples | Callee    | Location   |
-| ----: | ------: | ------: | --------- | ---------- |
-| 83.1% | 540.5ms |     540 | `0x6aea0` | `./binary` |
-| 18.3% | 119.1ms |     119 | `0x6a948` | `./binary` |
-|  0.8% |   5.0ms |       5 | `0x6a988` | `./binary` |
-|  0.6% |   4.0ms |       4 | `0x6a8f8` | `./binary` |
-|  0.5% |   3.0ms |       3 | `0x6a86c` | `./binary` |
+|      % |    Time | Samples | Callee    | Location   |
+| -----: | ------: | ------: | --------- | ---------- |
+| 100.0% | 650.7ms |     650 | `0x68820` | `./binary` |
+|   0.2% |   1.0ms |       1 | `0x68800` | `./binary` |
 
 ##### `0x15a0` (`[kernel.kallsyms]`)
 
@@ -993,18 +994,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  4.0% |  3.0ms |       3 | `0x14b23b8` | `[kernel.kallsyms]` |
 |  2.7% |  2.0ms |       2 | `0x14b241c` | `[kernel.kallsyms]` |
 
+##### `0x14b23c0` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Callee    | Location            |
+| -----: | -----: | ------: | --------- | ------------------- |
+| 100.0% | 70.1ms |      70 | `0x2ed74` | `[kernel.kallsyms]` |
+
 ##### `0x2ed74` (`[kernel.kallsyms]`)
 
 |     % |   Time | Samples | Callee     | Location            |
 | ----: | -----: | ------: | ---------- | ------------------- |
 | 98.6% | 69.1ms |      69 | `0x2ecb8`  | `[kernel.kallsyms]` |
 |  1.4% |  1.0ms |       1 | `0x3add38` | `[kernel.kallsyms]` |
-
-##### `0x14b23c0` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Callee    | Location            |
-| -----: | -----: | ------: | --------- | ------------------- |
-| 100.0% | 70.1ms |      70 | `0x2ed74` | `[kernel.kallsyms]` |
 
 ##### `0x2ecb8` (`[kernel.kallsyms]`)
 
@@ -1014,7 +1015,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 21.7% | 15.0ms |      15 | `0x3b0d78` | `[kernel.kallsyms]` |
 | 11.6% |  8.0ms |       8 | `0x31b744` | `[kernel.kallsyms]` |
 |  8.7% |  6.0ms |       6 | `0x3d1ba4` | `[kernel.kallsyms]` |
-|  2.9% |  2.0ms |       2 | `0x3bcad8` | `[kernel.kallsyms]` |
+|  2.9% |  2.0ms |       2 | `0x3add78` | `[kernel.kallsyms]` |
 
 ##### `0x3b15e4` (`[kernel.kallsyms]`)
 
@@ -1022,13 +1023,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 36.0ms |      36 | `0x7768d0` | `[kernel.kallsyms]` |
 |  94.4% | 34.0ms |      34 | `0x4cb8b8` | `[kernel.kallsyms]` |
-
-##### `0x7768d0` (`[kernel.kallsyms]`)
-
-|     % |   Time | Samples | Callee     | Location            |
-| ----: | -----: | ------: | ---------- | ------------------- |
-| 94.4% | 34.0ms |      34 | `0x44a7e0` | `[kernel.kallsyms]` |
-|  5.6% |  2.0ms |       2 | `0x44a794` | `[kernel.kallsyms]` |
 
 ##### `0x3b21fc` (`[kernel.kallsyms]`)
 
@@ -1048,20 +1042,21 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 36.0ms |      36 | `0x3b253c` | `[kernel.kallsyms]` |
 
+##### `0x7768d0` (`[kernel.kallsyms]`)
+
+|     % |   Time | Samples | Callee     | Location            |
+| ----: | -----: | ------: | ---------- | ------------------- |
+| 94.4% | 34.0ms |      34 | `0x44a7e0` | `[kernel.kallsyms]` |
+|  5.6% |  2.0ms |       2 | `0x44a794` | `[kernel.kallsyms]` |
+
 ##### `0x2ab954` (`[kernel.kallsyms]`)
 
 |     % |   Time | Samples | Callee     | Location            |
 | ----: | -----: | ------: | ---------- | ------------------- |
 | 76.5% | 26.0ms |      26 | `0x2ab6f8` | `[kernel.kallsyms]` |
 | 17.6% |  6.0ms |       6 | `0x2ab618` | `[kernel.kallsyms]` |
-|  2.9% |  1.0ms |       1 | `0x2ab6b8` | `[kernel.kallsyms]` |
 |  2.9% |  1.0ms |       1 | `0x2ab69c` | `[kernel.kallsyms]` |
-
-##### `0x4cb8b8` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Callee     | Location            |
-| -----: | -----: | ------: | ---------- | ------------------- |
-| 100.0% | 34.0ms |      34 | `0x2ab954` | `[kernel.kallsyms]` |
+|  2.9% |  1.0ms |       1 | `0x2ab6b8` | `[kernel.kallsyms]` |
 
 ##### `0x3b1aa0` (`[kernel.kallsyms]`)
 
@@ -1075,12 +1070,24 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | ------------------- |
 | 100.0% | 34.0ms |      34 | `0x3b1aa0` | `[kernel.kallsyms]` |
 
+##### `0x4cb8b8` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Callee     | Location            |
+| -----: | -----: | ------: | ---------- | ------------------- |
+| 100.0% | 34.0ms |      34 | `0x2ab954` | `[kernel.kallsyms]` |
+
 ##### `0x14b33d0` (`[kernel.kallsyms]`)
 
 |     % |   Time | Samples | Callee      | Location            |
 | ----: | -----: | ------: | ----------- | ------------------- |
 | 90.3% | 28.0ms |      28 | `0x14b2ab4` | `[kernel.kallsyms]` |
 |  9.7% |  3.0ms |       3 | `0x14b2aac` | `[kernel.kallsyms]` |
+
+##### `0x14b2ab4` (`[kernel.kallsyms]`)
+
+|      % |   Time | Samples | Callee    | Location            |
+| -----: | -----: | ------: | --------- | ------------------- |
+| 100.0% | 28.0ms |      28 | `0x36870` | `[kernel.kallsyms]` |
 
 ##### `0x36870` (`[kernel.kallsyms]`)
 
@@ -1089,12 +1096,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 96.4% | 27.0ms |      27 | `0x14c6678` | `[kernel.kallsyms]` |
 |  3.6% |  1.0ms |       1 | `0x14c5f00` | `[kernel.kallsyms]` |
 
-##### `0x14b2ab4` (`[kernel.kallsyms]`)
-
-|      % |   Time | Samples | Callee    | Location            |
-| -----: | -----: | ------: | --------- | ------------------- |
-| 100.0% | 28.0ms |      28 | `0x36870` | `[kernel.kallsyms]` |
-
 ##### `0x14c6678` (`[kernel.kallsyms]`)
 
 |     % |   Time | Samples | Callee      | Location            |
@@ -1102,15 +1103,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 96.3% | 26.0ms |      26 | `0x14c6048` | `[kernel.kallsyms]` |
 |  3.7% |  1.0ms |       1 | `0x14c5fc8` | `[kernel.kallsyms]` |
 
-##### `0xb54524` (`[kernel.kallsyms]`)
+##### `0x14c6048` (`[kernel.kallsyms]`)
 
-|     % |   Time | Samples | Callee      | Location            |
-| ----: | -----: | ------: | ----------- | ------------------- |
-| 42.3% | 11.0ms |      11 | `0x14837cc` | `[kernel.kallsyms]` |
-| 15.4% |  4.0ms |       4 | `0x14837bc` | `[kernel.kallsyms]` |
-| 11.5% |  3.0ms |       3 | `0x14837c4` | `[kernel.kallsyms]` |
-|  7.7% |  2.0ms |       2 | `0x14837d0` | `[kernel.kallsyms]` |
-|  3.8% |  1.0ms |       1 | `0x14837ac` | `[kernel.kallsyms]` |
+|     % |   Time | Samples | Callee     | Location            |
+| ----: | -----: | ------: | ---------- | ------------------- |
+| 92.3% | 24.0ms |      24 | `0x315eb8` | `[kernel.kallsyms]` |
+|  3.8% |  1.0ms |       1 | `0x3092bc` | `[kernel.kallsyms]` |
 
 ##### `0x2ab6f8` (`[kernel.kallsyms]`)
 
@@ -1130,8 +1128,8 @@ Common call stack: `0x16900` (`./binary`) ← `0x27744` (`/usr/lib/aarch64-linux
 | 1.4% |  85.1ms |      85 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14e90`                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.8% |  48.0ms |      48 | `0x6f844` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.8% |  45.0ms |      45 | `0x70014` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
-| 0.6% |  36.0ms |      36 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14f40`                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.6% |  36.0ms |      36 | `0x6f850` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 0.6% |  36.0ms |      36 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14f40`                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.6% |  33.0ms |      33 | `0x70050` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.5% |  28.0ms |      28 | `0x6f834` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.5% |  27.0ms |      27 | `0x6ffec` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |

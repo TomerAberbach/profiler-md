@@ -192,8 +192,8 @@ Parent spans with the largest contribution to each span's self time.
 |      % |   Time | Count |  Mean |   Max | Parent                   |
 | -----: | -----: | ----: | ----: | ----: | ------------------------ |
 | 100.0% | 41.3ms |    40 | 1.0ms | 9.8ms | `Scavenge`               |
-|   0.0% |    0ms |    17 |   0ms |   0ms | `IterateRememberedCards` |
 |   0.0% |    0ms |     1 |   0ms |   0ms | `IterateIsolateRoots`    |
+|   0.0% |    0ms |    17 |   0ms |   0ms | `IterateRememberedCards` |
 
 ##### `InitializeIsolate`
 
@@ -998,8 +998,8 @@ Parent spans with the largest contribution to each span's total time.
 |      % |   Time | Count |  Mean |   Max | Parent                   |
 | -----: | -----: | ----: | ----: | ----: | ------------------------ |
 | 100.0% | 41.3ms |    40 | 1.0ms | 9.8ms | `Scavenge`               |
-|   0.0% |    0ms |    17 |   0ms |   0ms | `IterateRememberedCards` |
 |   0.0% |    0ms |     1 |   0ms |   0ms | `IterateIsolateRoots`    |
+|   0.0% |    0ms |    17 |   0ms |   0ms | `IterateRememberedCards` |
 
 ##### `FinishIncrementalCompact`
 
@@ -1748,9 +1748,9 @@ Instances of each span with the most time.
 |     % |  Time | Start | Thread       |
 | ----: | ----: | ----: | ------------ |
 | 40.0% | 2.0µs | 6.87s | `DartWorker` |
-| 20.0% | 1.0µs | 8.08s | `DartWorker` |
 | 20.0% | 1.0µs | 4.78s | `DartWorker` |
 | 20.0% | 1.0µs | 7.04s | `DartWorker` |
+| 20.0% | 1.0µs | 8.08s | `DartWorker` |
 
 ### Count
 
@@ -1764,20 +1764,20 @@ Thread spans with the most occurrences recorded.
 |  8.1% |   644 | `FinishClassLoading`                 |
 |  5.3% |   425 | `AllocateFinalizeClass`              |
 |  0.9% |    71 | `FinishTopLevelClassLoading`         |
-|  0.7% |    58 | `Scavenge`                           |
-|  0.7% |    58 | `IterateStoreBuffers`                |
 |  0.7% |    58 | `IterateRememberedCards`             |
+|  0.7% |    58 | `IterateStoreBuffers`                |
+|  0.7% |    58 | `Scavenge`                           |
 |  0.5% |    43 | `Deoptimize`                         |
 |  0.4% |    30 | `HandleMessage`                      |
-|  0.3% |    21 | `MournWeakHandles`                   |
 |  0.3% |    21 | `CollectNewGeneration`               |
-|  0.3% |    21 | `Prologue`                           |
-|  0.3% |    21 | `IterateIsolateRoots`                |
 |  0.3% |    21 | `Epilogue`                           |
+|  0.3% |    21 | `IterateIsolateRoots`                |
+|  0.3% |    21 | `MournWeakHandles`                   |
 |  0.3% |    21 | `MournWeakTables`                    |
+|  0.3% |    21 | `Prologue`                           |
 |  0.2% |    18 | `Sweep`                              |
-|  0.2% |    16 | `ProcessDeferredMarking`             |
 |  0.2% |    16 | `IncrementalMarkWithSizeBudget`      |
+|  0.2% |    16 | `ProcessDeferredMarking`             |
 
 #### Categories
 
@@ -1802,28 +1802,28 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Garbage collection
 
-|    % | Count | Span                         |
-| ---: | ----: | ---------------------------- |
-| 0.7% |    58 | `Scavenge`                   |
-| 0.7% |    58 | `IterateStoreBuffers`        |
-| 0.7% |    58 | `IterateRememberedCards`     |
-| 0.3% |    21 | `MournWeakHandles`           |
-| 0.3% |    21 | `Prologue`                   |
-| 0.3% |    21 | `IterateIsolateRoots`        |
-| 0.3% |    21 | `Epilogue`                   |
-| 0.3% |    21 | `MournWeakTables`            |
-| 0.2% |    18 | `Sweep`                      |
-| 0.2% |    16 | `ProcessDeferredMarking`     |
-| 0.2% |    15 | `ConcurrentMark`             |
-| 0.2% |    12 | `SweepExecutable`            |
-| 0.1% |    10 | `ProcessIsolateGroupRoots`   |
-| 0.1% |     9 | `UpdateGrowthLimit`          |
-| 0.1% |     8 | `ParallelMark`               |
-| 0.1% |     7 | `MarkEvacuationCandidates`   |
-| 0.1% |     7 | `PruneFreeLists`             |
-| 0.1% |     5 | `StartIncrementalCompact`    |
-| 0.1% |     5 | `SelectEvacuationCandidates` |
-| 0.1% |     5 | `SweepNew`                   |
+|    % | Count | Span                       |
+| ---: | ----: | -------------------------- |
+| 0.7% |    58 | `IterateRememberedCards`   |
+| 0.7% |    58 | `IterateStoreBuffers`      |
+| 0.7% |    58 | `Scavenge`                 |
+| 0.3% |    21 | `Epilogue`                 |
+| 0.3% |    21 | `IterateIsolateRoots`      |
+| 0.3% |    21 | `MournWeakHandles`         |
+| 0.3% |    21 | `MournWeakTables`          |
+| 0.3% |    21 | `Prologue`                 |
+| 0.2% |    18 | `Sweep`                    |
+| 0.2% |    16 | `ProcessDeferredMarking`   |
+| 0.2% |    15 | `ConcurrentMark`           |
+| 0.2% |    12 | `SweepExecutable`          |
+| 0.1% |    10 | `ProcessIsolateGroupRoots` |
+| 0.1% |     9 | `UpdateGrowthLimit`        |
+| 0.1% |     8 | `ParallelMark`             |
+| 0.1% |     7 | `MarkEvacuationCandidates` |
+| 0.1% |     7 | `PruneFreeLists`           |
+| 0.1% |     5 | `ConcurrentSweep`          |
+| 0.1% |     5 | `Evacuate`                 |
+| 0.1% |     5 | `FinishIncrementalCompact` |
 
 ##### Other
 
@@ -1837,15 +1837,15 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |     6 | `InitializeIsolate`                |
 |  0.1% |     4 | `ValidateMessageObject`            |
 | <0.1% |     2 | `Object::Init`                     |
-| <0.1% |     2 | `ReadProgramSnapshot`              |
+| <0.1% |     2 | `PostLoad`                         |
 | <0.1% |     2 | `ReadAlloc`                        |
 | <0.1% |     2 | `ReadFill`                         |
-| <0.1% |     2 | `PostLoad`                         |
-| <0.1% |     1 | `ServiceIsolateStartup`            |
-| <0.1% |     1 | `Dart::Init`                       |
+| <0.1% |     2 | `ReadProgramSnapshot`              |
 | <0.1% |     1 | `CreateIsolateGroupAndSetupHelper` |
 | <0.1% |     1 | `DFE::ReadScript`                  |
+| <0.1% |     1 | `Dart::Init`                       |
 | <0.1% |     1 | `LoadKernel`                       |
+| <0.1% |     1 | `ServiceIsolateStartup`            |
 
 ## Most frequent instants
 
@@ -1881,6 +1881,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | Gauge                                   | Readings |                 Min |     Mean |               Max |    First |     Last | Trend                  |
 | --------------------------------------- | -------: | ------------------: | -------: | ----------------: | -------: | -------: | ---------------------- |
 | `RSS`                                   |       62 | 60.5 MiB at 431.4ms |  107 MiB |  143 MiB at 7.54s | 60.5 MiB |  134 MiB | `·▁▁▁▄▄▄▅▆▆▆▆▆▇▆▇▇▇█▇` |
-| `main / Heap used before collection`    |       31 |   16 MiB at 431.6ms |   48 MiB | 77.3 MiB at 7.50s |   16 MiB | 70.6 MiB | `·▁▁▁▃▃▃▆▆▆▇▆▇▇▇▇███▇` |
-| `main / Heap used after collection`     |       31 | 15.4 MiB at 468.9ms | 31.9 MiB | 70.3 MiB at 7.99s | 15.4 MiB | 39.9 MiB | `·▁▁▁▂▂▂▃▄▄▄▄▄▄▄▅▅▅▅█` |
 | `main / Heap capacity after collection` |       31 | 17.2 MiB at 468.9ms |   37 MiB | 82.9 MiB at 7.99s | 17.2 MiB | 74.2 MiB | `·▁▁▁▂▂▂▃▃▃▄▄▄▄▄▄▅▄▅█` |
+| `main / Heap used after collection`     |       31 | 15.4 MiB at 468.9ms | 31.9 MiB | 70.3 MiB at 7.99s | 15.4 MiB | 39.9 MiB | `·▁▁▁▂▂▂▃▄▄▄▄▄▄▄▅▅▅▅█` |
+| `main / Heap used before collection`    |       31 |   16 MiB at 431.6ms |   48 MiB | 77.3 MiB at 7.50s |   16 MiB | 70.6 MiB | `·▁▁▁▃▃▃▆▆▆▇▆▇▇▇▇███▇` |

@@ -518,19 +518,19 @@ Thread spans with the most occurrences recorded.
 |     % | Count | Span                                       |
 | ----: | ----: | ------------------------------------------ |
 | 17.1% |   458 | `Allocation Stall`                         |
-| 10.4% |   278 | `Safepoint`                                |
-| 10.4% |   278 | `Reaching safepoint`                       |
-| 10.4% |   278 | `Safepoint cleanup`                        |
 | 10.4% |   278 | `At safepoint`                             |
 | 10.4% |   278 | `Leaving safepoint`                        |
+| 10.4% |   278 | `Reaching safepoint`                       |
+| 10.4% |   278 | `Safepoint`                                |
+| 10.4% |   278 | `Safepoint cleanup`                        |
 |  3.4% |    91 | `Concurrent Mark`                          |
 |  3.4% |    91 | `Concurrent Mark Free`                     |
 |  3.4% |    91 | `Concurrent Process Non-Strong References` |
+|  3.4% |    91 | `Concurrent Relocate`                      |
 |  3.4% |    91 | `Concurrent Reset Relocation Set`          |
 |  3.4% |    91 | `Concurrent Select Relocation Set`         |
-|  3.4% |    91 | `Concurrent Relocate`                      |
-|  3.4% |    91 | `Pause Mark Start`                         |
 |  3.4% |    91 | `Pause Mark End`                           |
+|  3.4% |    91 | `Pause Mark Start`                         |
 |  3.4% |    91 | `Pause Relocate Start`                     |
 |  0.1% |     4 | `Relocation Stall`                         |
 
@@ -543,8 +543,8 @@ Categories accounting for at least 1.0% of self time.
 |     % | Count | Span                   |
 | ----: | ----: | ---------------------- |
 | 17.1% |   458 | `Allocation Stall`     |
-|  3.4% |    91 | `Pause Mark Start`     |
 |  3.4% |    91 | `Pause Mark End`       |
+|  3.4% |    91 | `Pause Mark Start`     |
 |  3.4% |    91 | `Pause Relocate Start` |
 |  0.1% |     4 | `Relocation Stall`     |
 
@@ -555,9 +555,9 @@ Categories accounting for at least 1.0% of self time.
 | 3.4% |    91 | `Concurrent Mark`                          |
 | 3.4% |    91 | `Concurrent Mark Free`                     |
 | 3.4% |    91 | `Concurrent Process Non-Strong References` |
+| 3.4% |    91 | `Concurrent Relocate`                      |
 | 3.4% |    91 | `Concurrent Reset Relocation Set`          |
 | 3.4% |    91 | `Concurrent Select Relocation Set`         |
-| 3.4% |    91 | `Concurrent Relocate`                      |
 
 ## Longest async spans
 
@@ -636,6 +636,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                             | Readings |               Min |    Mean |               Max |  First |    Last | Trend                  |
 | --------------------------------- | -------: | ----------------: | ------: | ----------------: | -----: | ------: | ---------------------- |
-| `Metaspace used after collection` |       91 |  8 MiB at 978.0ms |  11 MiB |   11 MiB at 1.38s |  8 MiB |  11 MiB | `████████████████████` |
-| `Heap used before collection`     |       91 | 86 MiB at 936.0ms | 320 MiB |  400 MiB at 1.92s | 86 MiB | 192 MiB | `▄███▆██▆██████▆█████` |
 | `Heap used after collection`      |       91 | 88 MiB at 979.0ms | 231 MiB | 400 MiB at 28.42s | 88 MiB | 328 MiB | `▃▆▆▆▅▆█▆▄█▆▅▆▇▆█▅▆▆█` |
+| `Heap used before collection`     |       91 | 86 MiB at 936.0ms | 320 MiB |  400 MiB at 1.92s | 86 MiB | 192 MiB | `▄███▆██▆██████▆█████` |
+| `Metaspace used after collection` |       91 |  8 MiB at 978.0ms |  11 MiB |   11 MiB at 1.38s |  8 MiB |  11 MiB | `████████████████████` |

@@ -16,7 +16,7 @@ import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import { nameOrUnnamed } from '../name.ts'
-import { nodeCategorizer } from './categorize.ts'
+import { largestCategoryOf, nodeCategorizer } from './categorize.ts'
 import { computeImmediateDominatorGraph } from './graph.ts'
 import type { ImmediateDominatorGraph, NodeAdjacencyGraph } from './graph.ts'
 import {
@@ -85,6 +85,8 @@ export type AggregatedHeapSnapshot = {
 
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
+  retainedSizeOf: (nodeOrdinal: number) => number
+
   nodeOf: (
     nodeOrdinal: number,
     options: FormattingProfileToMdOptions,
@@ -114,15 +116,12 @@ export type AggregatedHeapSnapshotRetainingEntity =
   AggregatedHeapSnapshotEntity & {
     /**
      * The ordinal of a constructor's first instance, or of the function
-     * instance with the largest retained size, which the function's rows show.
+     * instance with the largest retained size.
      */
     id: number
     name: string
 
-    /**
-     * The category holding the most of a constructor's instances' self size, or
-     * that of the function instance {@link id} identifies.
-     */
+    /** The category holding the most of the instances' self size. */
     category: HeapSnapshotNodeCategory
     instanceOrdinals: number[]
   } & EntityRetention
@@ -536,6 +535,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       retainerHopOf: this.#retainerHopOf,
       dominatorOf: this.#dominatorOf,
       retainerOf: this.#retainerOf,
+      retainedSizeOf: ordinal => this.#nodeOrdinalToRetainedSize[ordinal]!,
       nodeOf,
       instanceOf: ordinal =>
         namedNodeOf(
@@ -634,26 +634,17 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   #categorizeEntities(
     categoryOf: (nodeOrdinal: number) => HeapSnapshotNodeCategory,
   ): void {
-    for (const fn of this.#functions) {
-      fn.category = categoryOf(fn.id)
-    }
     for (const string of this.#strings) {
       string.category = categoryOf(string.id)
     }
-    for (const constructor of this.#constructors) {
+    for (const entity of this.#entities) {
       // One class can have instances of several categories: a DOM wrapper class
       // exists as both a host-allocated node and a plain object.
-      const categoryToSize = new Map<HeapSnapshotNodeCategory, number>()
-      for (const ordinal of constructor.instanceOrdinals) {
-        const category = categoryOf(ordinal)
-        categoryToSize.set(
-          category,
-          (categoryToSize.get(category) ?? 0) + this.#selfSizeOf(ordinal),
-        )
-      }
-      constructor.category = [...categoryToSize].reduce((largest, entry) =>
-        entry[1] > largest[1] ? entry : largest,
-      )[0]
+      entity.category = largestCategoryOf(
+        entity.instanceOrdinals,
+        categoryOf,
+        this.#selfSizeOf,
+      )
     }
   }
 

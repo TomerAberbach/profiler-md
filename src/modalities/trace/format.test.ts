@@ -1287,6 +1287,55 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`ranks the functions of one time by name`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`compile`, { start: 0, duration: 10, frame: 0 }),
+          span(`compile`, { start: 10, duration: 10, frame: 1 }),
+        ],
+        { frames: [{ name: `print` }, { name: `parse` }] },
+      ),
+    )
+
+    const row = (name: string) => ({
+      '%': `50.0%`,
+      Time: `10.0ms`,
+      Count: `1`,
+      Mean: `10.0ms`,
+      Max: `10.0ms`,
+      Function: name,
+      Location: `<unknown>`,
+    })
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [[row(`parse`), row(`print`)]],
+    })
+  })
+
+  test(`ranks a thread child and an async child of one name, time, and count by longest`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`load`, { start: 0, duration: 100 }),
+        span(`read`, { start: 0, duration: 5, parent: 0, async: true }),
+        span(`read`, { start: 0, duration: 5, parent: 0, async: true }),
+        span(`read`, { start: 10, duration: 3, parent: 0 }),
+        span(`read`, { start: 20, duration: 7, parent: 0 }),
+      ]),
+    )
+
+    const row = (max: string) => ({
+      '%': `10.0%`,
+      Time: `10.0ms`,
+      Count: `2`,
+      Mean: `5.0ms`,
+      Max: max,
+      Child: `read`,
+    })
+    expect(spanBreakdown(md, `Total time`, `Children`)).toStrictEqual({
+      load: [[row(`7.0ms`), row(`5.0ms`)]],
+    })
+  })
+
   test(`a span nested in another about its function adds nothing to the function's row`, () => {
     const md = traceMd(
       makeAggregatedTrace(
@@ -1501,6 +1550,55 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`ranks breakdown rows of one time by name, and instances of one time by start`, () => {
+    const load = (start: number, url: string) =>
+      span(`load`, { start, duration: 10, attributes: { url } })
+
+    const md = traceMd(
+      makeAggregatedTrace([load(0, `b.js`), load(10, `a.js`)]),
+      resolveProfileToMdOptions({ topN: 8 }),
+    )
+
+    expect(tablesAt(md, [`Total time`, `Attribute values`])).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Time: `10.0ms`,
+          Count: `1`,
+          Mean: `10.0ms`,
+          Max: `10.0ms`,
+          Attribute: `url`,
+          Value: `a.js`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `10.0ms`,
+          Count: `1`,
+          Mean: `10.0ms`,
+          Max: `10.0ms`,
+          Attribute: `url`,
+          Value: `b.js`,
+        },
+      ],
+    ])
+    expect(tablesAt(md, [`Total time`, `Longest instances`])).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Time: `10.0ms`,
+          Start: `0ms`,
+          Attributes: `url=b.js`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `10.0ms`,
+          Start: `10.0ms`,
+          Attributes: `url=a.js`,
+        },
+      ],
+    ])
+  })
+
   test(`untimed instances state their time alone, and a lone one is omitted`, () => {
     const md = traceMd(
       makeAggregatedTrace([
@@ -1699,6 +1797,38 @@ describe(`gauges`, () => {
     ])
   })
 
+  test(`ranks the gauges with one number of readings by thread, then name`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          reading(`stack`, 1, { thread: 1 }),
+          reading(`heap`, 1, { thread: 1 }),
+          reading(`stack`, 1, { thread: 0 }),
+          reading(`heap`, 1, { thread: 0 }),
+        ],
+        { threads: [`main`, `worker`] },
+      ),
+    )
+
+    const row = (gauge: string) => ({
+      Gauge: gauge,
+      Readings: `1`,
+      Min: `1 B`,
+      Max: `1 B`,
+      First: `1 B`,
+      Last: `1 B`,
+      Trend: `▄`,
+    })
+    expect(tablesAt(md, [`Gauges`])).toStrictEqual([
+      [
+        row(`main / heap`),
+        row(`main / stack`),
+        row(`worker / heap`),
+        row(`worker / stack`),
+      ],
+    ])
+  })
+
   test(`tells apart the gauges of one name that are several threads'`, () => {
     const collection = (thread: number, before: number, after: number) =>
       span(`MinorGC`, {
@@ -1715,15 +1845,6 @@ describe(`gauges`, () => {
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          Gauge: `main / Heap used before collection`,
-          Readings: `1`,
-          Min: `100 B`,
-          Max: `100 B`,
-          First: `100 B`,
-          Last: `100 B`,
-          Trend: `▄`,
-        },
-        {
           Gauge: `main / Heap used after collection`,
           Readings: `1`,
           Min: `40 B`,
@@ -1733,12 +1854,12 @@ describe(`gauges`, () => {
           Trend: `▄`,
         },
         {
-          Gauge: `worker / Heap used before collection`,
+          Gauge: `main / Heap used before collection`,
           Readings: `1`,
-          Min: `8.79 KiB`,
-          Max: `8.79 KiB`,
-          First: `8.79 KiB`,
-          Last: `8.79 KiB`,
+          Min: `100 B`,
+          Max: `100 B`,
+          First: `100 B`,
+          Last: `100 B`,
           Trend: `▄`,
         },
         {
@@ -1748,6 +1869,15 @@ describe(`gauges`, () => {
           Max: `7.81 KiB`,
           First: `7.81 KiB`,
           Last: `7.81 KiB`,
+          Trend: `▄`,
+        },
+        {
+          Gauge: `worker / Heap used before collection`,
+          Readings: `1`,
+          Min: `8.79 KiB`,
+          Max: `8.79 KiB`,
+          First: `8.79 KiB`,
+          Last: `8.79 KiB`,
           Trend: `▄`,
         },
       ],

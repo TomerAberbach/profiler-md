@@ -375,25 +375,25 @@ Functions with the most bytes allocated within the function and its callees. Eve
 |     % |     Size | Samples | Function                                                                                      | Location                                             |
 | ----: | -------: | ------: | --------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | 98.3% | 1.64 GiB |     665 | `main(String[])`                                                                              | `org.codenarc.CodeNarc`                              |
-| 98.2% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030110f800`  |
-| 98.2% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x0000000301110000`  |
-| 98.2% | 1.64 GiB |     661 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000301110400`  |
-| 98.2% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 98.2% | 1.64 GiB |     661 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`      |
-| 98.2% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
+| 98.2% | 1.64 GiB |     661 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000301110400`  |
+| 98.2% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030110f800`  |
 | 98.2% | 1.64 GiB |     661 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000030110d400`  |
+| 98.2% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
+| 98.2% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
 | 98.2% | 1.64 GiB |     661 | `linkToCallSite(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
-| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030112b000`  |
-| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`  |
-| 97.1% | 1.62 GiB |     631 | `linkToCallSite(Object, Object)`                                                              | `java.lang.invoke.Invokers$Holder`                   |
+| 98.2% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x0000000301110000`  |
 | 97.1% | 1.62 GiB |     631 | `execute(String[])`                                                                           | `org.codenarc.CodeNarc`                              |
-| 97.1% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`  |
+| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030112b000`  |
 | 97.1% | 1.62 GiB |     631 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000030112a400`  |
+| 97.1% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 97.1% | 1.62 GiB |     631 | `linkToCallSite(Object, Object)`                                                              | `java.lang.invoke.Invokers$Holder`                   |
 | 96.9% | 1.62 GiB |     658 | `invokeVirtual(Object, Object, Object, Object)`                                               | `java.lang.invoke.LambdaForm$DMH.0x00000003010b2800` |
-| 96.6% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400`  |
-| 96.6% | 1.62 GiB |     627 | `reinvoke(Object, Object)`                                                                    | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`  |
+| 96.6% | 1.62 GiB |     627 | `execute()`                                                                                   | `org.codenarc.CodeNarcRunner`                        |
 | 96.6% | 1.62 GiB |     627 | `guard(Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000`  |
-| 96.6% | 1.62 GiB |     627 | `invokeVirtual(Object, Object)`                                                               | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 96.6% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400`  |
+| 96.6% | 1.62 GiB |     627 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x0000000301002800`  |
 
 #### Categories
 
@@ -403,26 +403,26 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Samples | Function                                                                                      | Location                                             |
 | ----: | -------: | ------: | --------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 98.2% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030110f800`  |
-| 98.2% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x0000000301110000`  |
-| 98.2% | 1.64 GiB |     661 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000301110400`  |
-| 98.2% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 98.2% | 1.64 GiB |     661 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`      |
-| 98.2% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
+| 98.2% | 1.64 GiB |     661 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000301110400`  |
+| 98.2% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030110f800`  |
 | 98.2% | 1.64 GiB |     661 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000030110d400`  |
+| 98.2% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
+| 98.2% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
 | 98.2% | 1.64 GiB |     661 | `linkToCallSite(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
-| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030112b000`  |
+| 98.2% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x0000000301110000`  |
 | 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`  |
-| 97.1% | 1.62 GiB |     631 | `linkToCallSite(Object, Object)`                                                              | `java.lang.invoke.Invokers$Holder`                   |
-| 97.1% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 97.1% | 1.62 GiB |     631 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000030112b000`  |
 | 97.1% | 1.62 GiB |     631 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000030112a400`  |
+| 97.1% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 97.1% | 1.62 GiB |     631 | `linkToCallSite(Object, Object)`                                                              | `java.lang.invoke.Invokers$Holder`                   |
 | 96.9% | 1.62 GiB |     658 | `invokeVirtual(Object, Object, Object, Object)`                                               | `java.lang.invoke.LambdaForm$DMH.0x00000003010b2800` |
-| 96.6% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400`  |
-| 96.6% | 1.62 GiB |     627 | `reinvoke(Object, Object)`                                                                    | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`  |
 | 96.6% | 1.62 GiB |     627 | `guard(Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000`  |
-| 96.6% | 1.62 GiB |     627 | `invokeVirtual(Object, Object)`                                                               | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 96.6% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400`  |
 | 96.6% | 1.62 GiB |     627 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x0000000301002800`  |
 | 96.6% | 1.62 GiB |     627 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000003010bdc00`  |
+| 96.6% | 1.62 GiB |     627 | `invokeVirtual(Object, Object)`                                                               | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 96.6% | 1.62 GiB |     627 | `reinvoke(Object, Object)`                                                                    | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`  |
 
 ##### Ours
 
@@ -444,31 +444,20 @@ Categories accounting for at least 1.0% of self size.
 | 11.5% |  198 MiB |      59 | `visitMethod(MethodNode)`                        | `org.codenarc.rule.AbstractAstVisitor`                                      |
 | 10.6% |  181 MiB |      68 | `doCall(Object)`                                 | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1`  |
 |  9.2% |  158 MiB |      54 | `isRuleSuppressed(Rule)`                         | `org.codenarc.analyzer.SuppressionAnalyzer`                                 |
-|  8.9% |  152 MiB |      51 | `init()`                                         | `org.codenarc.source.AbstractSourceCode`                                    |
 |  8.9% |  152 MiB |      51 | `getAst()`                                       | `org.codenarc.source.AbstractSourceCode`                                    |
 |  8.9% |  152 MiB |      51 | `init()`                                         | `org.codenarc.analyzer.SuppressionAnalyzer`                                 |
+|  8.9% |  152 MiB |      51 | `init()`                                         | `org.codenarc.source.AbstractSourceCode`                                    |
 |  5.3% | 91.3 MiB |      43 | `getAstVisitor()`                                | `org.codenarc.rule.AbstractAstVisitorRule`                                  |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110f800`)
+##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
-|      % |     Size | Samples | Caller                             | Location                                            |
-| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
-|  93.6% | 1.54 GiB |     583 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-
-##### `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110000`)
-
-|      % |     Size | Samples | Caller                          | Location                                            |
-| -----: | -------: | ------: | ------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `guard(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110400` |
-|  98.8% | 1.62 GiB |     631 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x000000030112b000` |
-|  95.5% | 1.57 GiB |     619 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000301139000` |
-|  47.2% |  794 MiB |     287 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x000000030112bc00` |
-|  13.2% |  222 MiB |     128 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000301111400` |
+|      % |     Size | Samples | Caller                                                                                      | Location                                             |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
 
 ##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110400`)
 
@@ -477,6 +466,20 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
 |  93.6% | 1.54 GiB |     583 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
+##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110f800`)
+
+|      % |     Size | Samples | Caller                             | Location                                            |
+| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
+|  93.6% | 1.54 GiB |     583 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110d400`)
+
+|      % |     Size | Samples | Caller                                   | Location                                            |
+| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder`                  |
+|   5.8% | 96.8 MiB |      76 | `reinvoke(Object, Object, Object)`       | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
+
 ##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |      % |     Size | Samples | Caller                                                                                           | Location                                          |
@@ -484,12 +487,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.64 GiB |     661 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface`   |
 |  75.8% | 1.25 GiB |     474 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`   |
 |   0.2% |    4 MiB |       2 | `invokeImpl(Object, Object[])`                                                                   | `jdk.internal.reflect.DirectMethodHandleAccessor` |
-
-##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
-
-|      % |     Size | Samples | Caller                                                                                      | Location                                             |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
 
 ##### `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000003010ac400`)
 
@@ -501,13 +498,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  91.0% |  1.5 GiB |     542 | `invoke(Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003012b3400` |
 |  69.4% | 1.14 GiB |     380 | `invoke(Object, Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003013bb400` |
 
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110d400`)
-
-|      % |     Size | Samples | Caller                                   | Location                                            |
-| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder`                  |
-|   5.8% | 96.8 MiB |      76 | `reinvoke(Object, Object, Object)`       | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
-
 ##### `linkToCallSite(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |      % |     Size | Samples | Caller                                     | Location                                                                   |
@@ -518,11 +508,21 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  47.2% |  794 MiB |     287 | `measureRuleProcessingTime(Rule, Closure)` | `org.codenarc.analyzer.AbstractSourceAnalyzer`                             |
 |  25.5% |  429 MiB |     194 | `doCall(Object)`                           | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure3` |
 
-##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112b000`)
+##### `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110000`)
 
-|      % |     Size | Samples | Caller                                   | Location                           |
-| -----: | -------: | ------: | ---------------------------------------- | ---------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|      % |     Size | Samples | Caller                          | Location                                            |
+| -----: | -------: | ------: | ------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `guard(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110400` |
+|  98.8% | 1.62 GiB |     631 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x000000030112b000` |
+|  95.5% | 1.57 GiB |     619 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000301139000` |
+|  47.2% |  794 MiB |     287 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x000000030112bc00` |
+|  13.2% |  222 MiB |     128 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000301111400` |
+
+##### `execute(String[])` (`org.codenarc.CodeNarc`)
+
+|      % |     Size | Samples | Caller                                  | Location                                     |
+| -----: | -------: | ------: | --------------------------------------- | -------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`)
 
@@ -531,21 +531,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.62 GiB |     631 | `linkToCallSite(Object, Object)` | `java.lang.invoke.Invokers$Holder`                  |
 |   0.1% | 1.61 MiB |       3 | `reinvoke(Object, Object)`       | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
 
-##### `linkToCallSite(Object, Object)` (`java.lang.invoke.Invokers$Holder`)
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112b000`)
 
-|     % |     Size | Samples | Caller                                   | Location                                                                   |
-| ----: | -------: | ------: | ---------------------------------------- | -------------------------------------------------------------------------- |
-| 99.5% | 1.62 GiB |     627 | `execute(String[])`                      | `org.codenarc.CodeNarc`                                                    |
-| 15.7% |  261 MiB |      64 | `doCall(Object)`                         | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure3` |
-|  9.2% |  152 MiB |      51 | `getAst()`                               | `org.codenarc.source.AbstractSourceCode`                                   |
-|  5.3% | 88.2 MiB |      61 | `execute()`                              | `org.codenarc.CodeNarcRunner`                                              |
-|  4.3% | 70.9 MiB |      11 | `collectViolations(SourceCode, RuleSet)` | `org.codenarc.analyzer.AbstractSourceAnalyzer`                             |
+|      % |     Size | Samples | Caller                                   | Location                           |
+| -----: | -------: | ------: | ---------------------------------------- | ---------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `execute(String[])` (`org.codenarc.CodeNarc`)
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112a400`)
 
-|      % |     Size | Samples | Caller                                  | Location                                     |
-| -----: | -------: | ------: | --------------------------------------- | -------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
+|      % |     Size | Samples | Caller                                   | Location                                            |
+| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110f800` |
 
 ##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
@@ -557,11 +553,15 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |   0.2% |    4 MiB |       2 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003015c6400` |
 |   0.2% |  2.8 MiB |       2 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030112b400` |
 
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112a400`)
+##### `linkToCallSite(Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
-|      % |     Size | Samples | Caller                                   | Location                                            |
-| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110f800` |
+|     % |     Size | Samples | Caller                                   | Location                                                                   |
+| ----: | -------: | ------: | ---------------------------------------- | -------------------------------------------------------------------------- |
+| 99.5% | 1.62 GiB |     627 | `execute(String[])`                      | `org.codenarc.CodeNarc`                                                    |
+| 15.7% |  261 MiB |      64 | `doCall(Object)`                         | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure3` |
+|  9.2% |  152 MiB |      51 | `getAst()`                               | `org.codenarc.source.AbstractSourceCode`                                   |
+|  5.3% | 88.2 MiB |      61 | `execute()`                              | `org.codenarc.CodeNarcRunner`                                              |
+|  4.3% | 70.9 MiB |      11 | `collectViolations(SourceCode, RuleSet)` | `org.codenarc.analyzer.AbstractSourceAnalyzer`                             |
 
 ##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000003010b2800`)
 
@@ -573,20 +573,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  1.7% |   28 MiB |      14 | `invoke(Object, Object, int, Object)`            | `java.lang.invoke.LambdaForm$MH.0x00000003012c1400` |
 |  0.6% | 9.59 MiB |       7 | `invoke(Object, Object)`                         | `java.lang.invoke.LambdaForm$MH.0x000000030112d400` |
 
-##### `guardWithCatch(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010ba400`)
+##### `execute()` (`org.codenarc.CodeNarcRunner`)
 
-|      % |     Size | Samples | Caller                             | Location                                            |
-| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
-|   8.7% |  144 MiB |      52 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-
-##### `reinvoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`)
-
-|      % |     Size | Samples | Caller                   | Location                                            |
-| -----: | -------: | ------: | ------------------------ | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `guard(Object, Object)`  | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
-| 100.0% | 1.62 GiB |     627 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bdc00` |
-|   7.4% |  123 MiB |      76 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bcc00` |
+|      % |     Size | Samples | Caller                          | Location                                     |
+| -----: | -------: | ------: | ------------------------------- | -------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `invokeVirtual(Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bc000`)
 
@@ -596,13 +587,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |   8.7% |  144 MiB |      52 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 |   5.4% | 89.9 MiB |      17 | `linkToCallSite(Object, Object)`   | `java.lang.invoke.Invokers$Holder`                  |
 
-##### `invokeVirtual(Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
+##### `guardWithCatch(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010ba400`)
 
-|      % |     Size | Samples | Caller                           | Location                                            |
-| -----: | -------: | ------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000000301002800` |
-|   4.2% | 68.9 MiB |      61 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400` |
-|   0.1% |    2 MiB |       1 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003012bcc00` |
+|      % |     Size | Samples | Caller                             | Location                                            |
+| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
+|   8.7% |  144 MiB |      52 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301002800`)
 
@@ -617,11 +607,21 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------------------------------------- | ---------------------------------- |
 | 100.0% | 1.62 GiB |     627 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `execute()` (`org.codenarc.CodeNarcRunner`)
+##### `invokeVirtual(Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
-|      % |     Size | Samples | Caller                          | Location                                     |
-| -----: | -------: | ------: | ------------------------------- | -------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `invokeVirtual(Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
+|      % |     Size | Samples | Caller                           | Location                                            |
+| -----: | -------: | ------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000000301002800` |
+|   4.2% | 68.9 MiB |      61 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400` |
+|   0.1% |    2 MiB |       1 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003012bcc00` |
+
+##### `reinvoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`)
+
+|      % |     Size | Samples | Caller                   | Location                                            |
+| -----: | -------: | ------: | ------------------------ | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `guard(Object, Object)`  | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
+| 100.0% | 1.62 GiB |     627 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bdc00` |
+|   7.4% |  123 MiB |      76 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bcc00` |
 
 ##### `analyze(RuleSet)` (`org.codenarc.analyzer.FilesystemSourceAnalyzer`)
 
@@ -705,12 +705,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | --------------------------------------- | ---------------------------------------------------- |
 | 100.0% | 158 MiB |      54 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010b9c00` |
 
-##### `init()` (`org.codenarc.source.AbstractSourceCode`)
-
-|      % |    Size | Samples | Caller                                | Location                                     |
-| -----: | ------: | ------: | ------------------------------------- | -------------------------------------------- |
-| 100.0% | 152 MiB |      51 | `invokeSpecial(Object, Object): void` | `java.lang.invoke.DirectMethodHandle$Holder` |
-
 ##### `getAst()` (`org.codenarc.source.AbstractSourceCode`)
 
 |      % |    Size | Samples | Caller   | Location                                    |
@@ -722,6 +716,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |    Size | Samples | Caller                   | Location                                    |
 | -----: | ------: | ------: | ------------------------ | ------------------------------------------- |
 | 100.0% | 152 MiB |      51 | `isRuleSuppressed(Rule)` | `org.codenarc.analyzer.SuppressionAnalyzer` |
+
+##### `init()` (`org.codenarc.source.AbstractSourceCode`)
+
+|      % |    Size | Samples | Caller                                | Location                                     |
+| -----: | ------: | ------: | ------------------------------------- | -------------------------------------------- |
+| 100.0% | 152 MiB |      51 | `invokeSpecial(Object, Object): void` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `getAstVisitor()` (`org.codenarc.rule.AbstractAstVisitorRule`)
 
@@ -740,6 +740,21 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.9% | 1.64 GiB |     661 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder`     |
 |  0.1% | 1.16 MiB |       4 | `linkCallSite(Object, Object, Object, Object, Object, Object[])` | `java.lang.invoke.MethodHandleNatives` |
 
+##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
+
+|      % |     Size | Samples | Callee                                                  | Location                                        |
+| -----: | -------: | ------: | ------------------------------------------------------- | ----------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                | `java.lang.invoke.Invokers$Holder`              |
+|  28.2% |  474 MiB |     140 | `doWithCallSite(MutableCallSite, Object[], BiFunction)` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
+|   0.4% | 7.25 MiB |       5 | `linkToTargetMethod(Object, Object)`                    | `java.lang.invoke.Invokers$Holder`              |
+
+##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110400`)
+
+|      % |     Size | Samples | Callee                             | Location                                            |
+| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
+|  93.6% | 1.54 GiB |     583 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
 ##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110f800`)
 
 |     % |     Size | Samples | Callee                                    | Location                                             |
@@ -750,22 +765,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 45.7% |  769 MiB |     272 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000301138c00`  |
 |  9.8% |  165 MiB |      80 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000301165800`  |
 
-##### `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110000`)
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110d400`)
 
-|      % |     Size | Samples | Callee                                   | Location                                            |
-| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110f800` |
-| 100.0% | 1.64 GiB |     661 | `guard(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000301110400` |
-|  44.2% |  744 MiB |     246 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003013bb800` |
-|   9.4% |  157 MiB |      61 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030135c800` |
-|   5.8% | 96.8 MiB |      76 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030110d400` |
-
-##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110400`)
-
-|      % |     Size | Samples | Callee                             | Location                                            |
-| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
-|  93.6% | 1.54 GiB |     583 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+|      % |     Size | Samples | Callee                                                                                      | Location                                             |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
+|   0.6% | 9.33 MiB |       6 | `collector(Object, Object, Object)`                                                         | `java.lang.invoke.LambdaForm$MH.0x000000030110cc00`  |
 
 ##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -777,14 +782,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 90.6% | 1.49 GiB |     540 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003012bd000` |
 | 89.1% | 1.46 GiB |     536 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003012b1c00` |
 
-##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
-
-|      % |     Size | Samples | Callee                                                  | Location                                        |
-| -----: | -------: | ------: | ------------------------------------------------------- | ----------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `invokeExact_MT(Object, Object, Object)`                | `java.lang.invoke.Invokers$Holder`              |
-|  28.2% |  474 MiB |     140 | `doWithCallSite(MutableCallSite, Object[], BiFunction)` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
-|   0.4% | 7.25 MiB |       5 | `linkToTargetMethod(Object, Object)`                    | `java.lang.invoke.Invokers$Holder`              |
-
 ##### `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000003010ac400`)
 
 |      % |     Size | Samples | Callee                                                                                           | Location                                        |
@@ -792,40 +789,21 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.64 GiB |     661 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 |  84.4% | 1.39 GiB |     547 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030110d400`)
-
-|      % |     Size | Samples | Callee                                                                                      | Location                                             |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% | 1.64 GiB |     661 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
-|   0.6% | 9.33 MiB |       6 | `collector(Object, Object, Object)`                                                         | `java.lang.invoke.LambdaForm$MH.0x000000030110cc00`  |
-
 ##### `linkToCallSite(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |      % |     Size | Samples | Callee                           | Location                                            |
 | -----: | -------: | ------: | -------------------------------- | --------------------------------------------------- |
 | 100.0% | 1.64 GiB |     661 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110d400` |
 
-##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112b000`)
+##### `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301110000`)
 
-|      % |     Size | Samples | Callee                             | Location                                            |
-| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
-|  92.5% |  1.5 GiB |     545 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-
-##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`)
-
-|      % |     Size | Samples | Callee                                                                                      | Location                                             |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
-|   0.2% |    4 MiB |       2 | `collector(Object, Object)`                                                                 | `java.lang.invoke.LambdaForm$MH.0x0000000301094000`  |
-
-##### `linkToCallSite(Object, Object)` (`java.lang.invoke.Invokers$Holder`)
-
-|      % |     Size | Samples | Callee                   | Location                                            |
-| -----: | -------: | ------: | ------------------------ | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00` |
-|  12.8% |  212 MiB |      53 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bd400` |
-|   5.4% | 89.9 MiB |      17 | `guard(Object, Object)`  | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
+|      % |     Size | Samples | Callee                                   | Location                                            |
+| -----: | -------: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.64 GiB |     661 | `guard(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000301110400` |
+| 100.0% | 1.64 GiB |     661 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110f800` |
+|  44.2% |  744 MiB |     246 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003013bb800` |
+|   9.4% |  157 MiB |      61 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030135c800` |
+|   5.8% | 96.8 MiB |      76 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030110d400` |
 
 ##### `execute(String[])` (`org.codenarc.CodeNarc`)
 
@@ -834,21 +812,43 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.5% | 1.62 GiB |     627 | `linkToCallSite(Object, Object)`                   | `java.lang.invoke.Invokers$Holder`                  |
 |  0.5% |    8 MiB |       4 | `linkToCallSite(Object, Object, int, int, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301651400` |
 
-##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010b1c00`)
 
-|      % |     Size | Samples | Callee                                                    | Location                                            |
-| -----: | -------: | ------: | --------------------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     631 | `execute(String[])`                                       | `org.codenarc.CodeNarc`                             |
-|   0.4% |    6 MiB |       3 | `super$2$visitBinaryExpression(BinaryExpression)`         | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`  |
-|   0.3% |  4.2 MiB |       3 | `processLine(String)`                                     | `org.codenarc.util.MultilineCommentChecker`         |
-|   0.2% |  2.8 MiB |       2 | `visitContents(GroovyClassVisitor)`                       | `org.codehaus.groovy.ast.ClassNode`                 |
-|   0.1% |    2 MiB |       1 | `super$2$visitMethodCallExpression(MethodCallExpression)` | `org.codenarc.rule.unused.UnusedVariableAstVisitor` |
+|      % |     Size | Samples | Callee                                                                                      | Location                                             |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000003010ac400` |
+|   0.2% |    4 MiB |       2 | `collector(Object, Object)`                                                                 | `java.lang.invoke.LambdaForm$MH.0x0000000301094000`  |
+
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112b000`)
+
+|      % |     Size | Samples | Callee                             | Location                                            |
+| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000301110000` |
+|  92.5% |  1.5 GiB |     545 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030112a400`)
 
 |      % |     Size | Samples | Callee                                  | Location                                     |
 | -----: | -------: | ------: | --------------------------------------- | -------------------------------------------- |
 | 100.0% | 1.62 GiB |     631 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
+
+##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
+
+|      % |     Size | Samples | Callee                                            | Location                                            |
+| -----: | -------: | ------: | ------------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `execute(String[])`                               | `org.codenarc.CodeNarc`                             |
+|   0.4% |    6 MiB |       3 | `super$2$visitBinaryExpression(BinaryExpression)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`  |
+|   0.3% |  4.2 MiB |       3 | `processLine(String)`                             | `org.codenarc.util.MultilineCommentChecker`         |
+|   0.2% |  2.8 MiB |       2 | `visitContents(GroovyClassVisitor)`               | `org.codehaus.groovy.ast.ClassNode`                 |
+|   0.1% |    2 MiB |       1 | `super$2$visitBinaryExpression(BinaryExpression)` | `org.codenarc.rule.unused.UnusedVariableAstVisitor` |
+
+##### `linkToCallSite(Object, Object)` (`java.lang.invoke.Invokers$Holder`)
+
+|      % |     Size | Samples | Callee                   | Location                                            |
+| -----: | -------: | ------: | ------------------------ | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     631 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00` |
+|  12.8% |  212 MiB |      53 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010bd400` |
+|   5.4% | 89.9 MiB |      17 | `guard(Object, Object)`  | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
 
 ##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000003010b2800`)
 
@@ -860,6 +860,21 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  9.2% |  152 MiB |     103 | `doMethodInvoke(Object, Object[])`       | `org.codehaus.groovy.runtime.dgm$207`          |
 |  6.2% |  103 MiB |      34 | `doMethodInvoke(Object, Object[])`       | `groovy.lang.MetaMethod`                       |
 
+##### `execute()` (`org.codenarc.CodeNarcRunner`)
+
+|     % |     Size | Samples | Callee                                           | Location                           |
+| ----: | -------: | ------: | ------------------------------------------------ | ---------------------------------- |
+| 92.4% | 1.49 GiB |     553 | `linkToCallSite(Object, Object, Object)`         | `java.lang.invoke.Invokers$Holder` |
+|  5.3% | 88.2 MiB |      61 | `linkToCallSite(Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
+|  2.3% |   38 MiB |      13 | `linkToCallSite(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bc000`)
+
+|      % |     Size | Samples | Callee                             | Location                                            |
+| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
+|   8.7% |  144 MiB |      52 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
 ##### `guardWithCatch(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010ba400`)
 
 |      % |     Size | Samples | Callee                                  | Location                                            |
@@ -869,32 +884,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |   5.3% | 88.2 MiB |      61 | `invokeSpecial(Object, Object): Object` | `java.lang.invoke.DirectMethodHandle$Holder`        |
 |   4.2% | 68.9 MiB |      61 | `invokeVirtual(Object, Object)`         | `java.lang.invoke.DirectMethodHandle$Holder`        |
 |   0.6% | 9.59 MiB |       7 | `invoke(Object, Object)`                | `java.lang.invoke.LambdaForm$MH.0x000000030112d400` |
-
-##### `reinvoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`)
-
-|      % |     Size | Samples | Callee                           | Location                                            |
-| -----: | -------: | ------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400` |
-| 100.0% | 1.62 GiB |     627 | `guard(Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
-|   0.1% | 1.61 MiB |       3 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00` |
-|  <0.1% |  550 KiB |       1 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030122b800` |
-
-##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bc000`)
-
-|      % |     Size | Samples | Callee                             | Location                                            |
-| -----: | -------: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
-|   8.7% |  144 MiB |      52 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-
-##### `invokeVirtual(Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
-
-|      % |     Size | Samples | Callee                                  | Location                                                |
-| -----: | -------: | ------: | --------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 1.62 GiB |     627 | `execute()`                             | `org.codenarc.CodeNarcRunner`                           |
-|   4.0% | 66.9 MiB |      60 | `createInitialRuleSet()`                | `org.codenarc.CodeNarcRunner`                           |
-|   0.1% |    2 MiB |       1 | `getMaxClassAverageMethodMetricValue()` | `org.codenarc.rule.size.CyclomaticComplexityAstVisitor` |
-|   0.1% |    2 MiB |       1 | `toString()`                            | `org.codehaus.groovy.runtime.GStringImpl`               |
-|   0.1% | 1.99 MiB |       1 | `getLines()`                            | `org.codenarc.source.AbstractSourceCode`                |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000301002800`)
 
@@ -910,13 +899,24 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.62 GiB |     627 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010bbc00` |
 |   0.2% | 3.99 MiB |       2 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
-##### `execute()` (`org.codenarc.CodeNarcRunner`)
+##### `invokeVirtual(Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
-|     % |     Size | Samples | Callee                                           | Location                           |
-| ----: | -------: | ------: | ------------------------------------------------ | ---------------------------------- |
-| 92.4% | 1.49 GiB |     553 | `linkToCallSite(Object, Object, Object)`         | `java.lang.invoke.Invokers$Holder` |
-|  5.3% | 88.2 MiB |      61 | `linkToCallSite(Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
-|  2.3% |   38 MiB |      13 | `linkToCallSite(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|      % |     Size | Samples | Callee                                  | Location                                                |
+| -----: | -------: | ------: | --------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `execute()`                             | `org.codenarc.CodeNarcRunner`                           |
+|   4.0% | 66.9 MiB |      60 | `createInitialRuleSet()`                | `org.codenarc.CodeNarcRunner`                           |
+|   0.1% |    2 MiB |       1 | `getMaxClassAverageMethodMetricValue()` | `org.codenarc.rule.size.CyclomaticComplexityAstVisitor` |
+|   0.1% |    2 MiB |       1 | `toString()`                            | `org.codehaus.groovy.runtime.GStringImpl`               |
+|   0.1% | 1.99 MiB |       1 | `getLines()`                            | `org.codenarc.source.AbstractSourceCode`                |
+
+##### `reinvoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000003010bbc00`)
+
+|      % |     Size | Samples | Callee                           | Location                                            |
+| -----: | -------: | ------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.62 GiB |     627 | `guard(Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x00000003010bc000` |
+| 100.0% | 1.62 GiB |     627 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000003010ba400` |
+|   0.1% | 1.61 MiB |       3 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000003010b1c00` |
+|  <0.1% |  550 KiB |       1 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000030122b800` |
 
 ##### `analyze(RuleSet)` (`org.codenarc.analyzer.FilesystemSourceAnalyzer`)
 
@@ -1029,15 +1029,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  2.5% |   4 MiB |       2 | `toString()` | `java.lang.StringBuilder`                   |
 |  1.3% |   2 MiB |       1 | `<init>()`   | `java.lang.StringBuilder`                   |
 
-##### `init()` (`org.codenarc.source.AbstractSourceCode`)
-
-|     % |     Size | Samples | Callee                                                           | Location                           |
-| ----: | -------: | ------: | ---------------------------------------------------------------- | ---------------------------------- |
-| 96.5% |  147 MiB |      47 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder` |
-|  2.6% | 3.99 MiB |       2 | `linkToCallSite(Object, Object)`                                 | `java.lang.invoke.Invokers$Holder` |
-|  0.5% |  815 KiB |       1 | `linkToCallSite(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
-|  0.4% |  550 KiB |       1 | `linkToCallSite(Object, Object, Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
-
 ##### `getAst()` (`org.codenarc.source.AbstractSourceCode`)
 
 |      % |    Size | Samples | Callee                           | Location                           |
@@ -1049,6 +1040,15 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |    Size | Samples | Callee     | Location                                 |
 | -----: | ------: | ------: | ---------- | ---------------------------------------- |
 | 100.0% | 152 MiB |      51 | `getAst()` | `org.codenarc.source.AbstractSourceCode` |
+
+##### `init()` (`org.codenarc.source.AbstractSourceCode`)
+
+|     % |     Size | Samples | Callee                                                           | Location                           |
+| ----: | -------: | ------: | ---------------------------------------------------------------- | ---------------------------------- |
+| 96.5% |  147 MiB |      47 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder` |
+|  2.6% | 3.99 MiB |       2 | `linkToCallSite(Object, Object)`                                 | `java.lang.invoke.Invokers$Holder` |
+|  0.5% |  815 KiB |       1 | `linkToCallSite(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|  0.4% |  550 KiB |       1 | `linkToCallSite(Object, Object, Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
 
 ##### `getAstVisitor()` (`org.codenarc.rule.AbstractAstVisitorRule`)
 

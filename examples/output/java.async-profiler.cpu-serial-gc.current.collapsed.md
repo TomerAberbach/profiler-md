@@ -21,40 +21,40 @@ Call paths to the hottest functions.
 ```
 ├── 3,588 samples (92.5%) run at java.util.concurrent.ForkJoinWorkerThread
 │   └── 3,588 samples (92.5%) runWorker at java.util.concurrent.ForkJoinPool
-│       ├── … 2,901 samples (74.8%) compute at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
-│       │   ├── 1,852 samples (47.7%) computeDirectly at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
-│       │   │   ├── … 1,343 samples (34.6%, self 2.4%) collectClusters at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
-│       │   │   │   ├── 1,165 samples (30.0%, self 2.0%) computeIfAbsent at java.util.HashMap
-│       │   │   │   │   └── 1,080 samples (27.8%) hash
-│       │   │   │   │       └── 1,068 samples (27.5%, self 0.9%) hashCode at java.lang.Object
-│       │   │   │   │           ├── 992 samples (25.6%, self 1.3%) JVM_IHashCode
-│       │   │   │   │           │   ├── 800 samples (20.6%) pthread_jit_write_protect_np
-│       │   │   │   │           │   ├── … 49 samples (1.3%, self 2.7% globally) semaphore_wait_trap
-│       │   │   │   │           │   ├── 38 samples (1.0%, self 0.6%) ObjectSynchronizer::FastHashCode
-│       │   │   │   │           │   │   └── 16 samples (0.4%) read_stable_mark
-│       │   │   │   │           │   └── 36 samples (0.9%) stub:pthread_jit_write_protect_np
-│       │   │   │   │           └── 41 samples (1.1%) 4 more callees, led by (0.5%) JavaThread::check_special_condition_for_native_trans
-│       │   │   │   ├── 54 samples (1.4%) add at java.util.ArrayList
-│       │   │   │   │   └── … 40 samples (1.0%) grow at java.util.ArrayList
-│       │   │   │   │       └── … 22 samples (0.6%) copyOf at java.util.Arrays
-│       │   │   │   └── 30 samples (0.8%) 4 more callees, led by (0.6%) get at java.util.ArrayList
-│       │   │   └── … 509 samples (13.1%, self 6.7%) findNearestCentroid at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
-│       │   │       ├── 223 samples (5.7%, self 5.7%) distance
-│       │   │       └── 27 samples (0.7%) 3 more callees, led by (0.6%) get at java.util.ArrayList
-│       │   ├── 558 samples (14.4%) computeDirectly at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
-│       │   │   └── … 556 samples (14.3%, self 4.3%) vectorSum at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
-│       │   │       ├── 343 samples (8.8%, self 7.2%) accumulate
-│       │   │       │   └── 62 samples (1.6%) doubleValue at java.lang.Double
-│       │   │       └── 48 samples (1.2%) get at java.util.ArrayList
-│       │   │           └── 48 samples (1.2%, self 2.2% globally) elementData
-│       │   ├── … 111 samples (2.9%) merge at java.util.HashMap
-│       │   │   └── 100 samples (2.6%) apply at org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0
-│       │   │       └── 100 samples (2.6%) lambda$merge$6 at org.renaissance.jdk.concurrent.JavaKMeans
-│       │   │           ├── 71 samples (1.8%) addAll at java.util.ArrayList
-│       │   │           │   ├── … 17 samples (0.4%, self 1.4% globally) forward_copy_longs
-│       │   │           │   └── 40 samples (1.0%) 2 more callees, led by (0.7%) toArray
-│       │   │           └── … 18 samples (0.5%) arrayof_jint_disjoint_arraycopy
-│       │   └── 366 samples (9.4%) 9 more callees, led by (8.7%) join at java.util.concurrent.ForkJoinTask
+│       ├── … 2,911 samples (75.0%) doExec at java.util.concurrent.ForkJoinTask
+│       │   ├── … 2,901 samples (74.8%) exec at java.util.concurrent.RecursiveTask
+│       │   │   └── 2,901 samples (74.8%) compute at org.renaissance.jdk.concurrent.JavaKMeans$RangedTask
+│       │   │       ├── 1,852 samples (47.7%) computeDirectly at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
+│       │   │       │   ├── … 1,343 samples (34.6%, self 2.4%) collectClusters at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
+│       │   │       │   │   ├── 1,165 samples (30.0%, self 2.0%) computeIfAbsent at java.util.HashMap
+│       │   │       │   │   │   └── 1,080 samples (27.8%) hash
+│       │   │       │   │   │       └── 1,068 samples (27.5%, self 0.9%) hashCode at java.lang.Object
+│       │   │       │   │   │           ├── 992 samples (25.6%, self 1.3%) JVM_IHashCode
+│       │   │       │   │   │           │   ├── 800 samples (20.6%) pthread_jit_write_protect_np
+│       │   │       │   │   │           │   ├── … 49 samples (1.3%, self 2.7% globally) semaphore_wait_trap
+│       │   │       │   │   │           │   ├── 38 samples (1.0%, self 0.6%) ObjectSynchronizer::FastHashCode
+│       │   │       │   │   │           │   │   └── 16 samples (0.4%) read_stable_mark
+│       │   │       │   │   │           │   └── 36 samples (0.9%) stub:pthread_jit_write_protect_np
+│       │   │       │   │   │           └── 41 samples (1.1%) 4 more callees, led by (0.5%) JavaThread::check_special_condition_for_native_trans
+│       │   │       │   │   └── 84 samples (2.2%) 5 more callees, led by (1.4%) add at java.util.ArrayList
+│       │   │       │   └── … 509 samples (13.1%, self 6.7%) findNearestCentroid at org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask
+│       │   │       │       ├── 223 samples (5.7%, self 5.7%) distance
+│       │   │       │       └── 27 samples (0.7%) 3 more callees, led by (0.6%) get at java.util.ArrayList
+│       │   │       ├── 558 samples (14.4%) computeDirectly at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│       │   │       │   └── … 556 samples (14.3%, self 4.3%) vectorSum at org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask
+│       │   │       │       ├── 343 samples (8.8%, self 7.2%) accumulate
+│       │   │       │       │   └── 62 samples (1.6%) doubleValue at java.lang.Double
+│       │   │       │       └── 48 samples (1.2%) get at java.util.ArrayList
+│       │   │       │           └── 48 samples (1.2%, self 2.2% globally) elementData
+│       │   │       ├── … 111 samples (2.9%) merge at java.util.HashMap
+│       │   │       │   └── 100 samples (2.6%) apply at org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0
+│       │   │       │       └── 100 samples (2.6%) lambda$merge$6 at org.renaissance.jdk.concurrent.JavaKMeans
+│       │   │       │           ├── 71 samples (1.8%) addAll at java.util.ArrayList
+│       │   │       │           │   ├── … 17 samples (0.4%, self 1.4% globally) forward_copy_longs
+│       │   │       │           │   └── 40 samples (1.0%) 2 more callees, led by (0.7%) toArray
+│       │   │       │           └── … 18 samples (0.5%) arrayof_jint_disjoint_arraycopy
+│       │   │       └── 366 samples (9.4%) 9 more callees, led by (8.7%) join at java.util.concurrent.ForkJoinTask
+│       │   └── … 8 samples (0.2%) __psynch_cvsignal
 │       └── 665 samples (17.1%) awaitWork
 │           ├── … 533 samples (13.7%, self 26.1% globally) __psynch_cvwait
 │           └── 115 samples (3.0%) parkUntil at java.util.concurrent.locks.LockSupport …
@@ -87,8 +87,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.9% |      34 | `ObjectSynchronizer::FastHashCode`  | `<unknown>`                                                |
 |  0.7% |      29 | `__psynch_mutexwait`                | `<unknown>`                                                |
 |  0.5% |      20 | `read_stable_mark`                  | `<unknown>`                                                |
-|  0.4% |      17 | `grow`                              | `java.util.ArrayList`                                      |
 |  0.4% |      17 | `__psynch_cvsignal`                 | `<unknown>`                                                |
+|  0.4% |      17 | `grow`                              | `java.util.ArrayList`                                      |
 
 #### Categories
 
@@ -112,8 +112,8 @@ Categories accounting for at least 1.0% of self samples.
 |  0.3% |      12 | `inflate_fast`                      | `<unknown>` |
 |  0.2% |       8 | `_platform_memset`                  | `<unknown>` |
 |  0.2% |       6 | `InstanceKlass::find_method_index`  | `<unknown>` |
-|  0.1% |       5 | `arrayof_jint_disjoint_arraycopy`   | `<unknown>` |
 |  0.1% |       5 | `__semwait_signal`                  | `<unknown>` |
+|  0.1% |       5 | `arrayof_jint_disjoint_arraycopy`   | `<unknown>` |
 |  0.1% |       4 | `_tlv_get_addr`                     | `<unknown>` |
 |  0.1% |       4 | `arrayof_oop_disjoint_arraycopy`    | `<unknown>` |
 |  0.1% |       3 | `ClassFileParser::parse_method`     | `<unknown>` |
@@ -129,17 +129,17 @@ Categories accounting for at least 1.0% of self samples.
 |  4.3% |     165 | `vectorSum`                | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 |  2.4% |      94 | `collectClusters`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  0.2% |       6 | `lambda$generateData$3`    | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-|  0.1% |       2 | `compute`                  | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
-|  0.1% |       2 | `forkThreshold`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 |  0.1% |       2 | `add`                      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+|  0.1% |       2 | `compute`                  | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 |  0.1% |       2 | `createSubtask`            | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| <0.1% |       1 | `computeDirectly`          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| <0.1% |       1 | `computeDirectly`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+|  0.1% |       2 | `forkThreshold`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| <0.1% |       1 | `<init>`                   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | <0.1% |       1 | `accept`                   | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a33d8` |
+| <0.1% |       1 | `apply`                    | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a1980` |
 | <0.1% |       1 | `combineResults`           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | <0.1% |       1 | `combineResults`           | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| <0.1% |       1 | `<init>`                   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| <0.1% |       1 | `apply`                    | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a1980` |
+| <0.1% |       1 | `computeDirectly`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| <0.1% |       1 | `computeDirectly`          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 | <0.1% |       1 | `lambda$collectClusters$0` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 
 ##### Standard library
@@ -151,46 +151,46 @@ Categories accounting for at least 1.0% of self samples.
 |  1.7% |      65 | `doubleValue`      | `java.lang.Double`                            |
 |  1.0% |      37 | `hashCode`         | `java.lang.Object`                            |
 |  0.4% |      17 | `grow`             | `java.util.ArrayList`                         |
-|  0.4% |      14 | `copyOf`           | `java.util.Arrays`                            |
 |  0.4% |      14 | `add`              | `java.util.ArrayList`                         |
+|  0.4% |      14 | `copyOf`           | `java.util.Arrays`                            |
 |  0.3% |      13 | `hash`             | `java.util.HashMap`                           |
 |  0.2% |       9 | `checkIndex`       | `java.util.Objects`                           |
-|  0.1% |       4 | `runWorker`        | `java.util.concurrent.ForkJoinPool`           |
 |  0.1% |       4 | `merge`            | `java.util.HashMap`                           |
 |  0.1% |       4 | `putVal`           | `java.util.HashMap`                           |
-|  0.1% |       3 | `tryRemoveAndExec` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-|  0.1% |       3 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|  0.1% |       4 | `runWorker`        | `java.util.concurrent.ForkJoinPool`           |
 |  0.1% |       3 | `awaitWork`        | `java.util.concurrent.ForkJoinPool`           |
-|  0.1% |       2 | `helpJoin`         | `java.util.concurrent.ForkJoinPool`           |
-|  0.1% |       2 | `forEach`          | `java.util.HashMap`                           |
+|  0.1% |       3 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|  0.1% |       3 | `tryRemoveAndExec` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 |  0.1% |       2 | `SH`               | `java.util.zip.ZipUtils`                      |
-| <0.1% |       1 | `park`             | `jdk.internal.misc.Unsafe`                    |
-| <0.1% |       1 | `load0`            | `java.util.Properties`                        |
+|  0.1% |       2 | `forEach`          | `java.util.HashMap`                           |
+|  0.1% |       2 | `helpJoin`         | `java.util.concurrent.ForkJoinPool`           |
+| <0.1% |       1 | `<init>`           | `java.lang.String`                            |
+| <0.1% |       1 | `<init>`           | `java.lang.Thread$FieldHolder`                |
 
 ##### Compiler
 
-|     % | Samples | Function                                                           | Location    |
-| ----: | ------: | ------------------------------------------------------------------ | ----------- |
-|  0.1% |       4 | `PhaseLive::compute`                                               | `<unknown>` |
-|  0.1% |       3 | `PhaseChaitin::elide_copy`                                         | `<unknown>` |
-|  0.1% |       2 | `GraphBuilder::iterate_bytecodes_for_block`                        | `<unknown>` |
-|  0.1% |       2 | `ciObjectFactory::get_metadata`                                    | `<unknown>` |
-|  0.1% |       2 | `RootNode::Ideal`                                                  | `<unknown>` |
-|  0.1% |       2 | `LIR_OpVisitState::visit`                                          | `<unknown>` |
-|  0.1% |       2 | `LinearScanWalker::alloc_locked_reg`                               | `<unknown>` |
-|  0.1% |       2 | `Scheduling::ComputeRegisterAntidependencies`                      | `<unknown>` |
-| <0.1% |       1 | `LIRGenerator::do_Return`                                          | `<unknown>` |
-| <0.1% |       1 | `PhaseChaitin::remove_bound_register_from_interfering_live_ranges` | `<unknown>` |
-| <0.1% |       1 | `PhaseChaitin::build_ifg_physical`                                 | `<unknown>` |
-| <0.1% |       1 | `ciEnv::get_klass_by_index`                                        | `<unknown>` |
-| <0.1% |       1 | `PhaseCFG::partial_latency_of_defs`                                | `<unknown>` |
-| <0.1% |       1 | `GraphBuilder::invoke`                                             | `<unknown>` |
-| <0.1% |       1 | `Node::unique_ctrl_out_or_null`                                    | `<unknown>` |
-| <0.1% |       1 | `PhaseIdealLoop::build_loop_late_post_work`                        | `<unknown>` |
-| <0.1% |       1 | `PhaseIdealLoop::build_loop_late`                                  | `<unknown>` |
-| <0.1% |       1 | `ciInstanceKlass::get_field_by_offset`                             | `<unknown>` |
-| <0.1% |       1 | `TypeOopPtr::TypeOopPtr`                                           | `<unknown>` |
-| <0.1% |       1 | `PhaseChaitin::split_DEF`                                          | `<unknown>` |
+|     % | Samples | Function                                      | Location    |
+| ----: | ------: | --------------------------------------------- | ----------- |
+|  0.1% |       4 | `PhaseLive::compute`                          | `<unknown>` |
+|  0.1% |       3 | `PhaseChaitin::elide_copy`                    | `<unknown>` |
+|  0.1% |       2 | `GraphBuilder::iterate_bytecodes_for_block`   | `<unknown>` |
+|  0.1% |       2 | `LIR_OpVisitState::visit`                     | `<unknown>` |
+|  0.1% |       2 | `LinearScanWalker::alloc_locked_reg`          | `<unknown>` |
+|  0.1% |       2 | `RootNode::Ideal`                             | `<unknown>` |
+|  0.1% |       2 | `Scheduling::ComputeRegisterAntidependencies` | `<unknown>` |
+|  0.1% |       2 | `ciObjectFactory::get_metadata`               | `<unknown>` |
+| <0.1% |       1 | `AddPNode::match_edge`                        | `<unknown>` |
+| <0.1% |       1 | `CallNode::extract_projections`               | `<unknown>` |
+| <0.1% |       1 | `CastIINode::Opcode`                          | `<unknown>` |
+| <0.1% |       1 | `Compilation::emit_code_body`                 | `<unknown>` |
+| <0.1% |       1 | `Compile::remove_speculative_types`           | `<unknown>` |
+| <0.1% |       1 | `ConNode::Opcode`                             | `<unknown>` |
+| <0.1% |       1 | `ConvI2LNode::Opcode`                         | `<unknown>` |
+| <0.1% |       1 | `GraphBuilder::invoke`                        | `<unknown>` |
+| <0.1% |       1 | `IfTrueNode::Opcode`                          | `<unknown>` |
+| <0.1% |       1 | `IndexSet::populate_free_list`                | `<unknown>` |
+| <0.1% |       1 | `IntervalWalker::walk_to`                     | `<unknown>` |
+| <0.1% |       1 | `LIRGenerator::do_Return`                     | `<unknown>` |
 
 #### Callers
 
@@ -317,18 +317,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 80.0% |      16 | `ObjectSynchronizer::FastHashCode` | `<unknown>` |
 | 20.0% |       4 | `JVM_IHashCode`                    | `<unknown>` |
 
+##### `__psynch_cvsignal` (`<unknown>`)
+
+|      % | Samples | Caller          | Location    |
+| -----: | ------: | --------------- | ----------- |
+| 100.0% |      17 | `Unsafe_Unpark` | `<unknown>` |
+
 ##### `grow` (`java.util.ArrayList`)
 
 |     % | Samples | Caller | Location              |
 | ----: | ------: | ------ | --------------------- |
 | 64.7% |      11 | `add`  | `java.util.ArrayList` |
 | 35.3% |       6 | `grow` | `java.util.ArrayList` |
-
-##### `__psynch_cvsignal` (`<unknown>`)
-
-|      % | Samples | Caller          | Location    |
-| -----: | ------: | --------------- | ----------- |
-| 100.0% |      17 | `Unsafe_Unpark` | `<unknown>` |
 
 ##### `JavaFrameAnchor::make_walkable` (`<unknown>`)
 
@@ -337,18 +337,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 86.7% |      13 | `JVM_IHashCode` | `<unknown>`        |
 | 13.3% |       2 | `hashCode`      | `java.lang.Object` |
 
+##### `add` (`java.util.ArrayList`)
+
+|      % | Samples | Caller | Location              |
+| -----: | ------: | ------ | --------------------- |
+| 100.0% |      14 | `add`  | `java.util.ArrayList` |
+
 ##### `copyOf` (`java.util.Arrays`)
 
 |     % | Samples | Caller    | Location              |
 | ----: | ------: | --------- | --------------------- |
 | 92.9% |      13 | `grow`    | `java.util.ArrayList` |
 |  7.1% |       1 | `toArray` | `java.util.ArrayList` |
-
-##### `add` (`java.util.ArrayList`)
-
-|      % | Samples | Caller | Location              |
-| -----: | ------: | ------ | --------------------- |
-| 100.0% |      14 | `add`  | `java.util.ArrayList` |
 
 ##### `hash` (`java.util.HashMap`)
 
@@ -374,17 +374,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                          | Location    |
 | ----: | ------: | ------------------------------- | ----------- |
 | 75.0% |       6 | `MemAllocator::allocate`        | `<unknown>` |
-| 12.5% |       1 | `Matcher::Label_Root`           | `<unknown>` |
 | 12.5% |       1 | `ClassFileParser::parse_method` | `<unknown>` |
+| 12.5% |       1 | `Matcher::Label_Root`           | `<unknown>` |
 
 ##### `InstanceKlass::find_method_index` (`<unknown>`)
 
 |     % | Samples | Caller                                  | Location    |
 | ----: | ------: | --------------------------------------- | ----------- |
 | 50.0% |       3 | `InstanceKlass::find_method`            | `<unknown>` |
-| 16.7% |       1 | `JVM_LookupDefineClass`                 | `<unknown>` |
-| 16.7% |       1 | `InstanceKlass::uncached_lookup_method` | `<unknown>` |
 | 16.7% |       1 | `InstanceKlass::find_local_method`      | `<unknown>` |
+| 16.7% |       1 | `InstanceKlass::uncached_lookup_method` | `<unknown>` |
+| 16.7% |       1 | `JVM_LookupDefineClass`                 | `<unknown>` |
 
 ##### `lambda$generateData$3` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
@@ -392,17 +392,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------- | ---------------------------------------------------------------------- |
 | 100.0% |       6 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a1980` |
 
-##### `arrayof_jint_disjoint_arraycopy` (`<unknown>`)
-
-|      % | Samples | Caller   | Location           |
-| -----: | ------: | -------- | ------------------ |
-| 100.0% |       5 | `copyOf` | `java.util.Arrays` |
-
 ##### `__semwait_signal` (`<unknown>`)
 
 |      % | Samples | Caller                      | Location    |
 | -----: | ------: | --------------------------- | ----------- |
 | 100.0% |       5 | `os::naked_short_nanosleep` | `<unknown>` |
+
+##### `arrayof_jint_disjoint_arraycopy` (`<unknown>`)
+
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |       5 | `copyOf` | `java.util.Arrays` |
 
 ##### `_tlv_get_addr` (`<unknown>`)
 
@@ -419,12 +419,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------- | --------------------- |
 | 100.0% |       4 | `addAll` | `java.util.ArrayList` |
 
-##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       4 | `run`  | `java.util.concurrent.ForkJoinWorkerThread` |
-
 ##### `merge` (`java.util.HashMap`)
 
 |      % | Samples | Caller           | Location                                    |
@@ -436,6 +430,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller          | Location            |
 | -----: | ------: | --------------- | ------------------- |
 | 100.0% |       4 | `putMapEntries` | `java.util.HashMap` |
+
+##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       4 | `run`  | `java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `PhaseLive::compute` (`<unknown>`)
 
@@ -453,21 +453,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                                                                                                                                                                                                                                   | Location    |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 33.3% |       1 | `bool ConcurrentHashTable<SymbolTableConfig, (MEMFLAGS)11>::internal_insert_get<SymbolTableLookup, bool ConcurrentHashTable<SymbolTableConfig, (MEMFLAGS)11>::insert<SymbolTableLookup>(Thread*, SymbolTableLookup&, Symbol const&, bool*, bool*)::NOP>` | `<unknown>` |
-| 33.3% |       1 | `PhaseOutput::Output`                                                                                                                                                                                                                                    | `<unknown>` |
 | 33.3% |       1 | `ClassFileParser::parse_methods`                                                                                                                                                                                                                         | `<unknown>` |
-
-##### `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % | Samples | Caller      | Location                            |
-| -----: | ------: | ----------- | ----------------------------------- |
-| 100.0% |       3 | `awaitDone` | `java.util.concurrent.ForkJoinTask` |
-
-##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % | Samples | Caller | Location                            |
-| -----: | ------: | ------ | ----------------------------------- |
-| 100.0% |       3 | `scan` | `java.util.concurrent.ForkJoinPool` |
+| 33.3% |       1 | `PhaseOutput::Output`                                                                                                                                                                                                                                    | `<unknown>` |
+| 33.3% |       1 | `bool ConcurrentHashTable<SymbolTableConfig, (MEMFLAGS)11>::internal_insert_get<SymbolTableLookup, bool ConcurrentHashTable<SymbolTableConfig, (MEMFLAGS)11>::insert<SymbolTableLookup>(Thread*, SymbolTableLookup&, Symbol const&, bool*, bool*)::NOP>` | `<unknown>` |
 
 ##### `awaitWork` (`java.util.concurrent.ForkJoinPool`)
 
@@ -475,23 +463,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ----------------------------------- |
 | 100.0% |       3 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
 
+##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % | Samples | Caller | Location                            |
+| -----: | ------: | ------ | ----------------------------------- |
+| 100.0% |       3 | `scan` | `java.util.concurrent.ForkJoinPool` |
+
+##### `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % | Samples | Caller      | Location                            |
+| -----: | ------: | ----------- | ----------------------------------- |
+| 100.0% |       3 | `awaitDone` | `java.util.concurrent.ForkJoinTask` |
+
 ##### `PhaseChaitin::elide_copy` (`<unknown>`)
 
 |      % | Samples | Caller                                     | Location    |
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |       3 | `PhaseChaitin::post_allocate_copy_removal` | `<unknown>` |
-
-##### `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
-
-|      % | Samples | Caller | Location                             |
-| -----: | ------: | ------ | ------------------------------------ |
-| 100.0% |       2 | `exec` | `java.util.concurrent.RecursiveTask` |
-
-##### `forkThreshold` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Samples | Caller    | Location                                               |
-| -----: | ------: | --------- | ------------------------------------------------------ |
-| 100.0% |       2 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `add` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -499,23 +487,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------- | --------------------------------------------------------- |
 | 100.0% |       2 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
+##### `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+
+|      % | Samples | Caller | Location                             |
+| -----: | ------: | ------ | ------------------------------------ |
+| 100.0% |       2 | `exec` | `java.util.concurrent.RecursiveTask` |
+
 ##### `createSubtask` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
 |      % | Samples | Caller    | Location                                               |
 | -----: | ------: | --------- | ------------------------------------------------------ |
 | 100.0% |       2 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `helpJoin` (`java.util.concurrent.ForkJoinPool`)
+##### `forkThreshold` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Samples | Caller      | Location                            |
-| -----: | ------: | ----------- | ----------------------------------- |
-| 100.0% |       2 | `awaitDone` | `java.util.concurrent.ForkJoinTask` |
-
-##### `forEach` (`java.util.HashMap`)
-
-|      % | Samples | Caller  | Location                                    |
-| -----: | ------: | ------- | ------------------------------------------- |
-| 100.0% |       2 | `merge` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+|      % | Samples | Caller    | Location                                               |
+| -----: | ------: | --------- | ------------------------------------------------------ |
+| 100.0% |       2 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `SH` (`java.util.zip.ZipUtils`)
 
@@ -524,24 +512,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `CENNAM` | `java.util.zip.ZipUtils` |
 | 50.0% |       1 | `LG`     | `java.util.zip.ZipUtils` |
 
+##### `forEach` (`java.util.HashMap`)
+
+|      % | Samples | Caller  | Location                                    |
+| -----: | ------: | ------- | ------------------------------------------- |
+| 100.0% |       2 | `merge` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `helpJoin` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Caller      | Location                            |
+| -----: | ------: | ----------- | ----------------------------------- |
+| 100.0% |       2 | `awaitDone` | `java.util.concurrent.ForkJoinTask` |
+
 ##### `GraphBuilder::iterate_bytecodes_for_block` (`<unknown>`)
 
 |      % | Samples | Caller                             | Location    |
 | -----: | ------: | ---------------------------------- | ----------- |
 | 100.0% |       2 | `GraphBuilder::iterate_all_blocks` | `<unknown>` |
-
-##### `ciObjectFactory::get_metadata` (`<unknown>`)
-
-|     % | Samples | Caller                                 | Location    |
-| ----: | ------: | -------------------------------------- | ----------- |
-| 50.0% |       1 | `ciBytecodeStream::get_method`         | `<unknown>` |
-| 50.0% |       1 | `ciObjectFactory::create_new_metadata` | `<unknown>` |
-
-##### `RootNode::Ideal` (`<unknown>`)
-
-|      % | Samples | Caller                        | Location    |
-| -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |       2 | `PhaseIterGVN::transform_old` | `<unknown>` |
 
 ##### `LIR_OpVisitState::visit` (`<unknown>`)
 
@@ -555,29 +542,42 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------ | ----------- |
 | 100.0% |       2 | `LinearScanWalker::activate_current` | `<unknown>` |
 
+##### `RootNode::Ideal` (`<unknown>`)
+
+|      % | Samples | Caller                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |       2 | `PhaseIterGVN::transform_old` | `<unknown>` |
+
 ##### `Scheduling::ComputeRegisterAntidependencies` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |       2 | `Scheduling::DoScheduling` | `<unknown>` |
 
-##### `computeDirectly` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `ciObjectFactory::get_metadata` (`<unknown>`)
 
-|      % | Samples | Caller    | Location                                               |
-| -----: | ------: | --------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|     % | Samples | Caller                                 | Location    |
+| ----: | ------: | -------------------------------------- | ----------- |
+| 50.0% |       1 | `ciBytecodeStream::get_method`         | `<unknown>` |
+| 50.0% |       1 | `ciObjectFactory::create_new_metadata` | `<unknown>` |
 
-##### `computeDirectly` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
+##### `<init>` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Caller    | Location                                               |
-| -----: | ------: | --------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|      % | Samples | Caller          | Location                                                   |
+| -----: | ------: | --------------- | ---------------------------------------------------------- |
+| 100.0% |       1 | `createSubtask` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `accept` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a33d8`)
 
 |      % | Samples | Caller    | Location            |
 | -----: | ------: | --------- | ------------------- |
 | 100.0% |       1 | `forEach` | `java.util.HashMap` |
+
+##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a1980`)
+
+|      % | Samples | Caller   | Location                           |
+| -----: | ------: | -------- | ---------------------------------- |
+| 100.0% |       1 | `accept` | `java.util.stream.IntPipeline$1$1` |
 
 ##### `combineResults` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -591,17 +591,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------- | ------------------------------------------------------ |
 | 100.0% |       1 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `<init>` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+##### `computeDirectly` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Samples | Caller          | Location                                                   |
-| -----: | ------: | --------------- | ---------------------------------------------------------- |
-| 100.0% |       1 | `createSubtask` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+|      % | Samples | Caller    | Location                                               |
+| -----: | ------: | --------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a1980`)
+##### `computeDirectly` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller   | Location                           |
-| -----: | ------: | -------- | ---------------------------------- |
-| 100.0% |       1 | `accept` | `java.util.stream.IntPipeline$1$1` |
+|      % | Samples | Caller    | Location                                               |
+| -----: | ------: | --------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `lambda$collectClusters$0` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -609,47 +609,59 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------- | ------------------------------------------------------------------------------------- |
 | 100.0% |       1 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x000000c0011a3188` |
 
-##### `park` (`jdk.internal.misc.Unsafe`)
+##### `<init>` (`java.lang.String`)
 
-|      % | Samples | Caller | Location                                 |
-| -----: | ------: | ------ | ---------------------------------------- |
-| 100.0% |       1 | `park` | `java.util.concurrent.locks.LockSupport` |
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |       1 | `<init>` | `java.lang.String` |
 
-##### `load0` (`java.util.Properties`)
+##### `<init>` (`java.lang.Thread$FieldHolder`)
 
-|      % | Samples | Caller | Location               |
-| -----: | ------: | ------ | ---------------------- |
-| 100.0% |       1 | `load` | `java.util.Properties` |
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |       1 | `<init>` | `java.lang.Thread` |
 
-##### `LIRGenerator::do_Return` (`<unknown>`)
+##### `AddPNode::match_edge` (`<unknown>`)
 
-|      % | Samples | Caller                   | Location    |
-| -----: | ------: | ------------------------ | ----------- |
-| 100.0% |       1 | `LIRGenerator::block_do` | `<unknown>` |
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |       1 | `Matcher::Label_Root` | `<unknown>` |
 
-##### `PhaseChaitin::remove_bound_register_from_interfering_live_ranges` (`<unknown>`)
+##### `CallNode::extract_projections` (`<unknown>`)
 
-|      % | Samples | Caller                             | Location    |
-| -----: | ------: | ---------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseChaitin::build_ifg_physical` | `<unknown>` |
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |       1 | `CallGenerator::do_late_inline_helper` | `<unknown>` |
 
-##### `PhaseChaitin::build_ifg_physical` (`<unknown>`)
+##### `CastIINode::Opcode` (`<unknown>`)
 
-|      % | Samples | Caller                            | Location    |
-| -----: | ------: | --------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseChaitin::Register_Allocate` | `<unknown>` |
+|      % | Samples | Caller                       | Location    |
+| -----: | ------: | ---------------------------- | ----------- |
+| 100.0% |       1 | `PhaseIterGVN::subsume_node` | `<unknown>` |
 
-##### `ciEnv::get_klass_by_index` (`<unknown>`)
+##### `Compilation::emit_code_body` (`<unknown>`)
 
 |      % | Samples | Caller                        | Location    |
 | -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |       1 | `ciBytecodeStream::get_klass` | `<unknown>` |
+| 100.0% |       1 | `Compilation::compile_method` | `<unknown>` |
 
-##### `PhaseCFG::partial_latency_of_defs` (`<unknown>`)
+##### `Compile::remove_speculative_types` (`<unknown>`)
 
-|      % | Samples | Caller                         | Location    |
-| -----: | ------: | ------------------------------ | ----------- |
-| 100.0% |       1 | `PhaseCFG::global_code_motion` | `<unknown>` |
+|      % | Samples | Caller              | Location    |
+| -----: | ------: | ------------------- | ----------- |
+| 100.0% |       1 | `Compile::Optimize` | `<unknown>` |
+
+##### `ConNode::Opcode` (`<unknown>`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       1 | `Matcher::match` | `<unknown>` |
+
+##### `ConvI2LNode::Opcode` (`<unknown>`)
+
+|      % | Samples | Caller                       | Location    |
+| -----: | ------: | ---------------------------- | ----------- |
+| 100.0% |       1 | `PhaseIterGVN::subsume_node` | `<unknown>` |
 
 ##### `GraphBuilder::invoke` (`<unknown>`)
 
@@ -657,41 +669,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------- | ----------- |
 | 100.0% |       1 | `GraphBuilder::iterate_all_blocks` | `<unknown>` |
 
-##### `Node::unique_ctrl_out_or_null` (`<unknown>`)
+##### `IfTrueNode::Opcode` (`<unknown>`)
 
-|      % | Samples | Caller                            | Location    |
-| -----: | ------: | --------------------------------- | ----------- |
-| 100.0% |       1 | `ProjNode::is_uncommon_trap_proj` | `<unknown>` |
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       1 | `Matcher::match` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_loop_late_post_work` (`<unknown>`)
+##### `IndexSet::populate_free_list` (`<unknown>`)
 
-|      % | Samples | Caller                            | Location    |
-| -----: | ------: | --------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseIdealLoop::build_loop_late` | `<unknown>` |
+|      % | Samples | Caller                             | Location    |
+| -----: | ------: | ---------------------------------- | ----------- |
+| 100.0% |       1 | `PhaseChaitin::build_ifg_physical` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_loop_late` (`<unknown>`)
+##### `IntervalWalker::walk_to` (`<unknown>`)
 
-|      % | Samples | Caller                               | Location    |
-| -----: | ------: | ------------------------------------ | ----------- |
-| 100.0% |       1 | `PhaseIdealLoop::build_and_optimize` | `<unknown>` |
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       1 | `LinearScan::allocate_registers` | `<unknown>` |
 
-##### `ciInstanceKlass::get_field_by_offset` (`<unknown>`)
+##### `LIRGenerator::do_Return` (`<unknown>`)
 
 |      % | Samples | Caller                   | Location    |
 | -----: | ------: | ------------------------ | ----------- |
-| 100.0% |       1 | `TypeOopPtr::TypeOopPtr` | `<unknown>` |
-
-##### `TypeOopPtr::TypeOopPtr` (`<unknown>`)
-
-|      % | Samples | Caller                          | Location    |
-| -----: | ------: | ------------------------------- | ----------- |
-| 100.0% |       1 | `TypeInstPtr::cast_to_ptr_type` | `<unknown>` |
-
-##### `PhaseChaitin::split_DEF` (`<unknown>`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |       1 | `PhaseChaitin::Split` | `<unknown>` |
+| 100.0% |       1 | `LIRGenerator::block_do` | `<unknown>` |
 
 ### Total samples
 
@@ -699,8 +699,8 @@ Functions with the most samples collected within the function and its callees.
 
 |     % | Samples | Function           | Location                                                   |
 | ----: | ------: | ------------------ | ---------------------------------------------------------- |
-| 92.5% |   3,588 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                        |
 | 92.5% |   3,588 | `run`              | `java.util.concurrent.ForkJoinWorkerThread`                |
+| 92.5% |   3,588 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                        |
 | 75.3% |   2,919 | `scan`             | `java.util.concurrent.ForkJoinPool`                        |
 | 75.1% |   2,914 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`              |
 | 75.0% |   2,911 | `doExec`           | `java.util.concurrent.ForkJoinTask`                        |
@@ -733,16 +733,16 @@ Categories accounting for at least 1.0% of self samples.
 | 25.5% |     988 | `Unsafe_Park`                      | `<unknown>` |
 | 25.4% |     986 | `Parker::park`                     | `<unknown>` |
 | 21.1% |     818 | `pthread_jit_write_protect_np`     | `<unknown>` |
-|  4.2% |     164 | `thread_native_entry`              | `<unknown>` |
 |  4.2% |     164 | `_pthread_start`                   | `<unknown>` |
+|  4.2% |     164 | `thread_native_entry`              | `<unknown>` |
 |  4.2% |     164 | `thread_start`                     | `<unknown>` |
 |  4.2% |     163 | `Thread::call_run`                 | `<unknown>` |
 |  3.4% |     133 | `JavaThread::thread_main_inner`    | `<unknown>` |
-|  2.7% |     105 | `SafepointSynchronize::block`      | `<unknown>` |
 |  2.7% |     105 | `SafepointMechanism::process`      | `<unknown>` |
-|  2.7% |     103 | `semaphore_wait_trap`              | `<unknown>` |
+|  2.7% |     105 | `SafepointSynchronize::block`      | `<unknown>` |
 |  2.7% |     103 | `GenericWaitBarrier::Cell::wait`   | `<unknown>` |
 |  2.7% |     103 | `GenericWaitBarrier::wait`         | `<unknown>` |
+|  2.7% |     103 | `semaphore_wait_trap`              | `<unknown>` |
 |  1.4% |      55 | `forward_copy_longs`               | `<unknown>` |
 |  1.3% |      51 | `PlatformMonitor::wait`            | `<unknown>` |
 |  1.3% |      50 | `ObjectSynchronizer::FastHashCode` | `<unknown>` |
@@ -759,27 +759,27 @@ Categories accounting for at least 1.0% of self samples.
 | 14.4% |     558 | `computeDirectly`        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 | 14.3% |     556 | `vectorSum`              | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 | 13.1% |     509 | `findNearestCentroid`    | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 11.5% |     447 | `lambda$run$0`           | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 11.5% |     447 | `call`                   | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8` |
+| 11.5% |     447 | `lambda$run$0`           | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  9.8% |     380 | `computeDirectly`        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 |  9.8% |     379 | `computeClusterAverages` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 |  9.6% |     374 | `average`                | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 |  8.8% |     343 | `accumulate`             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 |  5.7% |     223 | `distance`               | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  3.2% |     123 | `merge`                  | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  3.2% |     123 | `combineResults`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  3.2% |     123 | `merge`                  | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  3.0% |     115 | `accept`                 | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a33d8` |
 |  2.9% |     114 | `lambda$merge$7`         | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  2.8% |     107 | `launchHarnessClass`     | `org.renaissance.core.Launcher`                                        |
 |  2.8% |     107 | `main`                   | `org.renaissance.core.Launcher`                                        |
-|  2.6% |     100 | `lambda$merge$6`         | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|  2.6% |     100 | `apply`                  | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0` |
 
 ##### Standard library
 
 |     % | Samples | Function           | Location                                            |
 | ----: | ------: | ------------------ | --------------------------------------------------- |
-| 92.5% |   3,588 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                 |
 | 92.5% |   3,588 | `run`              | `java.util.concurrent.ForkJoinWorkerThread`         |
+| 92.5% |   3,588 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                 |
 | 75.3% |   2,919 | `scan`             | `java.util.concurrent.ForkJoinPool`                 |
 | 75.1% |   2,914 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
 | 75.0% |   2,911 | `doExec`           | `java.util.concurrent.ForkJoinTask`                 |
@@ -805,18 +805,18 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ------------------------------------------- | ----------- |
 | 3.4% |     132 | `CompileBroker::compiler_thread_loop`       | `<unknown>` |
 | 2.6% |     100 | `CompileBroker::invoke_compiler_on_method`  | `<unknown>` |
-| 1.8% |      68 | `Compile::Compile`                          | `<unknown>` |
 | 1.8% |      68 | `C2Compiler::compile_method`                | `<unknown>` |
+| 1.8% |      68 | `Compile::Compile`                          | `<unknown>` |
 | 0.9% |      33 | `Compile::Code_Gen`                         | `<unknown>` |
 | 0.7% |      29 | `CompileQueue::get`                         | `<unknown>` |
-| 0.7% |      27 | `Compilation::compile_method`               | `<unknown>` |
 | 0.7% |      27 | `Compilation::Compilation`                  | `<unknown>` |
+| 0.7% |      27 | `Compilation::compile_method`               | `<unknown>` |
 | 0.6% |      25 | `Compilation::compile_java_method`          | `<unknown>` |
 | 0.6% |      25 | `Compile::Optimize`                         | `<unknown>` |
 | 0.5% |      20 | `PhaseIdealLoop::optimize`                  | `<unknown>` |
 | 0.4% |      15 | `PhaseChaitin::Register_Allocate`           | `<unknown>` |
-| 0.4% |      15 | `PhaseIdealLoop::build_and_optimize`        | `<unknown>` |
 | 0.4% |      15 | `PhaseIdealLoop::PhaseIdealLoop`            | `<unknown>` |
+| 0.4% |      15 | `PhaseIdealLoop::build_and_optimize`        | `<unknown>` |
 | 0.3% |      13 | `Compilation::build_hir`                    | `<unknown>` |
 | 0.3% |      11 | `GraphBuilder::GraphBuilder`                | `<unknown>` |
 | 0.3% |      10 | `Compilation::emit_lir`                     | `<unknown>` |
@@ -889,8 +889,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Caller            | Location                                                   |
 | -----: | ------: | ----------------- | ---------------------------------------------------------- |
-| 100.0% |   1,852 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 100.0% |   1,852 | `compute`         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
+| 100.0% |   1,852 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1008,17 +1008,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ----------------------------------- |
 | 100.0% |     504 | `awaitDone` | `java.util.concurrent.ForkJoinTask` |
 
-##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller | Location                                                               |
-| -----: | ------: | ------ | ---------------------------------------------------------------------- |
-| 100.0% |     447 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8` |
-
 ##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8`)
 
 |      % | Samples | Caller | Location                                            |
 | -----: | ------: | ------ | --------------------------------------------------- |
 | 100.0% |     447 | `exec` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
+
+##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller | Location                                                               |
+| -----: | ------: | ------ | ---------------------------------------------------------------------- |
+| 100.0% |     447 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8` |
 
 ##### `exec` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -1057,17 +1057,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ---------------------------------------------------------- |
 | 100.0% |     223 | `findNearestCentroid` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
-##### `thread_native_entry` (`<unknown>`)
-
-|      % | Samples | Caller           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |     164 | `_pthread_start` | `<unknown>` |
-
 ##### `_pthread_start` (`<unknown>`)
 
 |      % | Samples | Caller         | Location    |
 | -----: | ------: | -------------- | ----------- |
 | 100.0% |     164 | `thread_start` | `<unknown>` |
+
+##### `thread_native_entry` (`<unknown>`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |     164 | `_pthread_start` | `<unknown>` |
 
 ##### `Thread::call_run` (`<unknown>`)
 
@@ -1087,19 +1087,19 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------- | ----------- |
 | 100.0% |     132 | `JavaThread::thread_main_inner` | `<unknown>` |
 
-##### `merge` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|     % | Samples | Caller           | Location                                                   |
-| ----: | ------: | ---------------- | ---------------------------------------------------------- |
-| 99.2% |     122 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-|  0.8% |       1 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-
 ##### `combineResults` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
 |      % | Samples | Caller           | Location                                                   |
 | -----: | ------: | ---------------- | ---------------------------------------------------------- |
 | 100.0% |     123 | `compute`        | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
 |  99.2% |     122 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
+##### `merge` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|     % | Samples | Caller           | Location                                                   |
+| ----: | ------: | ---------------- | ---------------------------------------------------------- |
+| 99.2% |     122 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+|  0.8% |       1 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 
 ##### `forEach` (`java.util.HashMap`)
 
@@ -1131,12 +1131,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------ | ------------------------------- |
 | 100.0% |     107 | `main` | `org.renaissance.core.Launcher` |
 
-##### `SafepointSynchronize::block` (`<unknown>`)
-
-|      % | Samples | Caller                        | Location    |
-| -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |     105 | `SafepointMechanism::process` | `<unknown>` |
-
 ##### `SafepointMechanism::process` (`<unknown>`)
 
 |     % | Samples | Caller                                                                        | Location    |
@@ -1147,11 +1141,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 11.4% |      12 | `ThreadSafepointState::handle_polling_page_exception`                         | `<unknown>` |
 |  1.0% |       1 | `ThreadBlockInVMPreprocess<InFlightMutexRelease>::~ThreadBlockInVMPreprocess` | `<unknown>` |
 
-##### `semaphore_wait_trap` (`<unknown>`)
+##### `SafepointSynchronize::block` (`<unknown>`)
 
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |     103 | `GenericWaitBarrier::Cell::wait` | `<unknown>` |
+|      % | Samples | Caller                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |     105 | `SafepointMechanism::process` | `<unknown>` |
 
 ##### `GenericWaitBarrier::Cell::wait` (`<unknown>`)
 
@@ -1165,11 +1159,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------- | ----------- |
 | 100.0% |     103 | `SafepointSynchronize::block` | `<unknown>` |
 
-##### `lambda$merge$6` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `semaphore_wait_trap` (`<unknown>`)
 
-|      % | Samples | Caller  | Location                                                               |
-| -----: | ------: | ------- | ---------------------------------------------------------------------- |
-| 100.0% |     100 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0` |
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |     103 | `GenericWaitBarrier::Cell::wait` | `<unknown>` |
+
+##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0`)
+
+|      % | Samples | Caller  | Location            |
+| -----: | ------: | ------- | ------------------- |
+| 100.0% |     100 | `merge` | `java.util.HashMap` |
 
 ##### `CompileBroker::invoke_compiler_on_method` (`<unknown>`)
 
@@ -1177,17 +1177,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------- | ----------- |
 | 100.0% |     100 | `CompileBroker::compiler_thread_loop` | `<unknown>` |
 
-##### `Compile::Compile` (`<unknown>`)
-
-|      % | Samples | Caller                       | Location    |
-| -----: | ------: | ---------------------------- | ----------- |
-| 100.0% |      68 | `C2Compiler::compile_method` | `<unknown>` |
-
 ##### `C2Compiler::compile_method` (`<unknown>`)
 
 |      % | Samples | Caller                                     | Location    |
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |      68 | `CompileBroker::invoke_compiler_on_method` | `<unknown>` |
+
+##### `Compile::Compile` (`<unknown>`)
+
+|      % | Samples | Caller                       | Location    |
+| -----: | ------: | ---------------------------- | ----------- |
+| 100.0% |      68 | `C2Compiler::compile_method` | `<unknown>` |
 
 ##### `forward_copy_longs` (`<unknown>`)
 
@@ -1235,17 +1235,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------- | ----------- |
 | 100.0% |      29 | `CompileBroker::compiler_thread_loop` | `<unknown>` |
 
-##### `Compilation::compile_method` (`<unknown>`)
-
-|      % | Samples | Caller                     | Location    |
-| -----: | ------: | -------------------------- | ----------- |
-| 100.0% |      27 | `Compilation::Compilation` | `<unknown>` |
-
 ##### `Compilation::Compilation` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |      27 | `Compiler::compile_method` | `<unknown>` |
+
+##### `Compilation::compile_method` (`<unknown>`)
+
+|      % | Samples | Caller                     | Location    |
+| -----: | ------: | -------------------------- | ----------- |
+| 100.0% |      27 | `Compilation::Compilation` | `<unknown>` |
 
 ##### `Compilation::compile_java_method` (`<unknown>`)
 
@@ -1272,17 +1272,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------- | ----------- |
 | 100.0% |      15 | `Compile::Code_Gen` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_and_optimize` (`<unknown>`)
-
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |      15 | `PhaseIdealLoop::PhaseIdealLoop` | `<unknown>` |
-
 ##### `PhaseIdealLoop::PhaseIdealLoop` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |      15 | `PhaseIdealLoop::optimize` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize` (`<unknown>`)
+
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |      15 | `PhaseIdealLoop::PhaseIdealLoop` | `<unknown>` |
 
 ##### `Compilation::build_hir` (`<unknown>`)
 
@@ -1325,18 +1325,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `run` (`java.util.concurrent.ForkJoinWorkerThread`)
+
+|      % | Samples | Callee      | Location                            |
+| -----: | ------: | ----------- | ----------------------------------- |
+| 100.0% |   3,588 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
+
 ##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
 
 |     % | Samples | Callee      | Location                            |
 | ----: | ------: | ----------- | ----------------------------------- |
 | 81.4% |   2,919 | `scan`      | `java.util.concurrent.ForkJoinPool` |
 | 18.5% |     665 | `awaitWork` | `java.util.concurrent.ForkJoinPool` |
-
-##### `run` (`java.util.concurrent.ForkJoinWorkerThread`)
-
-|      % | Samples | Callee      | Location                            |
-| -----: | ------: | ----------- | ----------------------------------- |
-| 100.0% |   3,588 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `scan` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1414,7 +1414,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  4.0% |      54 | `add`                | `java.util.ArrayList` |
 |  1.6% |      22 | `get`                | `java.util.ArrayList` |
 |  0.4% |       6 | `SafepointBlob`      | `<unknown>`           |
-|  0.1% |       1 | `_new_instance_Java` | `<unknown>`           |
+|  0.1% |       1 | `DeoptimizationBlob` | `<unknown>`           |
 
 ##### `computeIfAbsent` (`java.util.HashMap`)
 
@@ -1423,8 +1423,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 92.7% |   1,080 | `hash`              | `java.util.HashMap`                                                                   |
 |  0.2% |       2 | `SafepointBlob`     | `<unknown>`                                                                           |
 |  0.2% |       2 | `resize`            | `java.util.HashMap`                                                                   |
-|  0.1% |       1 | `wrong_method_stub` | `<unknown>`                                                                           |
 |  0.1% |       1 | `apply`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x000000c0011a3188` |
+|  0.1% |       1 | `wrong_method_stub` | `<unknown>`                                                                           |
 
 ##### `hash` (`java.util.HashMap`)
 
@@ -1526,18 +1526,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.4% |       2 | `counter_overflow Runtime1 stub` | `<unknown>`                         |
 |  0.2% |       1 | `tryCompensate`                  | `java.util.concurrent.ForkJoinPool` |
 
+##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8`)
+
+|      % | Samples | Callee         | Location                                    |
+| -----: | ------: | -------------- | ------------------------------------------- |
+| 100.0% |     447 | `lambda$run$0` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
 ##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
 |     % | Samples | Callee         | Location                                    |
 | ----: | ------: | -------------- | ------------------------------------------- |
 | 99.8% |     446 | `invoke`       | `java.util.concurrent.ForkJoinTask`         |
 |  0.2% |       1 | `randomSample` | `org.renaissance.jdk.concurrent.JavaKMeans` |
-
-##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8`)
-
-|      % | Samples | Callee         | Location                                    |
-| -----: | ------: | -------------- | ------------------------------------------- |
-| 100.0% |     447 | `lambda$run$0` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `exec` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -1577,18 +1577,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ---: | ------: | ------------- | ------------------ |
 | 1.3% |       3 | `doubleValue` | `java.lang.Double` |
 
+##### `_pthread_start` (`<unknown>`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |     164 | `thread_native_entry` | `<unknown>` |
+
 ##### `thread_native_entry` (`<unknown>`)
 
 |     % | Samples | Callee                                  | Location    |
 | ----: | ------: | --------------------------------------- | ----------- |
 | 99.4% |     163 | `Thread::call_run`                      | `<unknown>` |
 |  0.6% |       1 | `Monitor::wait_without_safepoint_check` | `<unknown>` |
-
-##### `_pthread_start` (`<unknown>`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |     164 | `thread_native_entry` | `<unknown>` |
 
 ##### `thread_start` (`<unknown>`)
 
@@ -1620,19 +1620,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.5% |       2 | `CompileBroker::possibly_add_compiler_threads` | `<unknown>` |
 |  0.8% |       1 | `CompileTaskWrapper::~CompileTaskWrapper`      | `<unknown>` |
 
+##### `combineResults` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+
+|     % | Samples | Callee           | Location                                                   |
+| ----: | ------: | ---------------- | ---------------------------------------------------------- |
+| 99.2% |     122 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+| 99.2% |     122 | `merge`          | `org.renaissance.jdk.concurrent.JavaKMeans`                |
+
 ##### `merge` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
 |     % | Samples | Callee    | Location            |
 | ----: | ------: | --------- | ------------------- |
 | 95.1% |     117 | `forEach` | `java.util.HashMap` |
 |  4.9% |       6 | `<init>`  | `java.util.HashMap` |
-
-##### `combineResults` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
-
-|     % | Samples | Callee           | Location                                                   |
-| ----: | ------: | ---------------- | ---------------------------------------------------------- |
-| 99.2% |     122 | `merge`          | `org.renaissance.jdk.concurrent.JavaKMeans`                |
-| 99.2% |     122 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `forEach` (`java.util.HashMap`)
 
@@ -1673,18 +1673,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------- | ------------------------------- |
 | 100.0% |     107 | `launchHarnessClass` | `org.renaissance.core.Launcher` |
 
+##### `SafepointMechanism::process` (`<unknown>`)
+
+|      % | Samples | Callee                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |     105 | `SafepointSynchronize::block` | `<unknown>` |
+
 ##### `SafepointSynchronize::block` (`<unknown>`)
 
 |     % | Samples | Callee                     | Location    |
 | ----: | ------: | -------------------------- | ----------- |
 | 98.1% |     103 | `GenericWaitBarrier::wait` | `<unknown>` |
 |  1.9% |       2 | `thread_self_trap`         | `<unknown>` |
-
-##### `SafepointMechanism::process` (`<unknown>`)
-
-|      % | Samples | Callee                        | Location    |
-| -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |     105 | `SafepointSynchronize::block` | `<unknown>` |
 
 ##### `GenericWaitBarrier::Cell::wait` (`<unknown>`)
 
@@ -1698,12 +1698,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |     103 | `GenericWaitBarrier::Cell::wait` | `<unknown>` |
 
-##### `lambda$merge$6` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a3ab0`)
 
-|     % | Samples | Callee   | Location              |
-| ----: | ------: | -------- | --------------------- |
-| 71.0% |      71 | `addAll` | `java.util.ArrayList` |
-| 29.0% |      29 | `<init>` | `java.util.ArrayList` |
+|      % | Samples | Callee           | Location                                    |
+| -----: | ------: | ---------------- | ------------------------------------------- |
+| 100.0% |     100 | `lambda$merge$6` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `CompileBroker::invoke_compiler_on_method` (`<unknown>`)
 
@@ -1711,9 +1710,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------- | ----------- |
 | 68.0% |      68 | `C2Compiler::compile_method`    | `<unknown>` |
 | 28.0% |      28 | `Compiler::compile_method`      | `<unknown>` |
-|  1.0% |       1 | `ciEnv::~ciEnv`                 | `<unknown>` |
 |  1.0% |       1 | `CompilationLog::log_compile`   | `<unknown>` |
+|  1.0% |       1 | `ciEnv::ciEnv`                  | `<unknown>` |
 |  1.0% |       1 | `ciEnv::get_method_from_handle` | `<unknown>` |
+
+##### `C2Compiler::compile_method` (`<unknown>`)
+
+|      % | Samples | Callee             | Location    |
+| -----: | ------: | ------------------ | ----------- |
+| 100.0% |      68 | `Compile::Compile` | `<unknown>` |
 
 ##### `Compile::Compile` (`<unknown>`)
 
@@ -1724,12 +1729,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  8.8% |       6 | `ParseGenerator::generate`     | `<unknown>` |
 |  4.4% |       3 | `CallGenerator::for_inline`    | `<unknown>` |
 |  1.5% |       1 | `ciMethod::ensure_method_data` | `<unknown>` |
-
-##### `C2Compiler::compile_method` (`<unknown>`)
-
-|      % | Samples | Callee             | Location    |
-| -----: | ------: | ------------------ | ----------- |
-| 100.0% |      68 | `Compile::Compile` | `<unknown>` |
 
 ##### `PlatformMonitor::wait` (`<unknown>`)
 
@@ -1772,6 +1771,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------- | ----------- |
 | 100.0% |      29 | `Monitor::wait` | `<unknown>` |
 
+##### `Compilation::Compilation` (`<unknown>`)
+
+|      % | Samples | Callee                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |      27 | `Compilation::compile_method` | `<unknown>` |
+
 ##### `Compilation::compile_method` (`<unknown>`)
 
 |     % | Samples | Callee                             | Location    |
@@ -1779,12 +1784,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 92.6% |      25 | `Compilation::compile_java_method` | `<unknown>` |
 |  3.7% |       1 | `Compilation::emit_code_body`      | `<unknown>` |
 |  3.7% |       1 | `ciEnv::register_method`           | `<unknown>` |
-
-##### `Compilation::Compilation` (`<unknown>`)
-
-|      % | Samples | Callee                        | Location    |
-| -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |      27 | `Compilation::compile_method` | `<unknown>` |
 
 ##### `Compilation::compile_java_method` (`<unknown>`)
 
@@ -1817,26 +1816,26 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                                     | Location    |
 | ----: | ------: | ------------------------------------------ | ----------- |
 | 26.7% |       4 | `PhaseLive::compute`                       | `<unknown>` |
-| 20.0% |       3 | `PhaseChaitin::build_ifg_physical`         | `<unknown>` |
 | 20.0% |       3 | `PhaseChaitin::Split`                      | `<unknown>` |
+| 20.0% |       3 | `PhaseChaitin::build_ifg_physical`         | `<unknown>` |
 | 20.0% |       3 | `PhaseChaitin::post_allocate_copy_removal` | `<unknown>` |
-|  6.7% |       1 | `branchNode::is_block_proj`                | `<unknown>` |
-
-##### `PhaseIdealLoop::build_and_optimize` (`<unknown>`)
-
-|     % | Samples | Callee                             | Location    |
-| ----: | ------: | ---------------------------------- | ----------- |
-| 40.0% |       6 | `PhaseIdealLoop::build_loop_late`  | `<unknown>` |
-| 13.3% |       2 | `PhaseIdealLoop::Dominators`       | `<unknown>` |
-|  6.7% |       1 | `IdealLoopTree::counted_loop`      | `<unknown>` |
-|  6.7% |       1 | `PhaseIdealLoop::build_loop_early` | `<unknown>` |
-|  6.7% |       1 | `IdealLoopTree::iteration_split`   | `<unknown>` |
+|  6.7% |       1 | `PhaseChaitin::gather_lrg_masks`           | `<unknown>` |
 
 ##### `PhaseIdealLoop::PhaseIdealLoop` (`<unknown>`)
 
 |      % | Samples | Callee                               | Location    |
 | -----: | ------: | ------------------------------------ | ----------- |
 | 100.0% |      15 | `PhaseIdealLoop::build_and_optimize` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize` (`<unknown>`)
+
+|     % | Samples | Callee                            | Location    |
+| ----: | ------: | --------------------------------- | ----------- |
+| 40.0% |       6 | `PhaseIdealLoop::build_loop_late` | `<unknown>` |
+| 13.3% |       2 | `PhaseIdealLoop::Dominators`      | `<unknown>` |
+|  6.7% |       1 | `IdealLoopTree::counted_loop`     | `<unknown>` |
+|  6.7% |       1 | `IdealLoopTree::iteration_split`  | `<unknown>` |
+|  6.7% |       1 | `IdealLoopTree::loop_predication` | `<unknown>` |
 
 ##### `Compilation::build_hir` (`<unknown>`)
 
@@ -1872,8 +1871,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                  | Location    |
 | ----: | ------: | ----------------------- | ----------- |
 | 55.6% |       5 | `GraphBuilder::invoke`  | `<unknown>` |
-| 11.1% |       1 | `_tlv_get_addr`         | `<unknown>` |
 | 11.1% |       1 | `GraphBuilder::if_node` | `<unknown>` |
+| 11.1% |       1 | `_tlv_get_addr`         | `<unknown>` |
 
 ##### `Matcher::match` (`<unknown>`)
 
@@ -1881,9 +1880,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------------------------- | ----------- |
 | 55.6% |       5 | `Matcher::xform`                              | `<unknown>` |
 | 11.1% |       1 | `Arena::move_contents`                        | `<unknown>` |
+| 11.1% |       1 | `ConNode::Opcode`                             | `<unknown>` |
 | 11.1% |       1 | `IfTrueNode::Opcode`                          | `<unknown>` |
 | 11.1% |       1 | `Matcher::specialize_generic_vector_operands` | `<unknown>` |
-| 11.1% |       1 | `ConNode::Opcode`                             | `<unknown>` |
 
 ## Hottest call stacks
 
@@ -1894,15 +1893,15 @@ Call stacks with the most samples collected in their leaf frame.
 | 13.7% |     533 | `__psynch_cvwait` ← `Parker::park` ← `Unsafe_Park` ← `park` (`jdk.internal.misc.Unsafe`) ← `park` (`java.util.concurrent.locks.LockSupport`) ← `awaitWork` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  3.8% |     148 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  2.9% |     112 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|  2.9% |     111 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  2.9% |     111 | `__psynch_cvwait` ← `Parker::park` ← `Unsafe_Park` ← `park` (`jdk.internal.misc.Unsafe`) ← `parkUntil` (`java.util.concurrent.locks.LockSupport`) ← `awaitWork` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  2.9% |     111 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  2.5% |      96 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  2.3% |      89 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `invoke` ← `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000c0011a21c8`) ← `exec` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`) |
 |  2.1% |      83 | `__psynch_cvwait` ← `Parker::park` ← `Unsafe_Park` ← `park` (`jdk.internal.misc.Unsafe`) ← `park` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 |  1.6% |      61 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  1.1% |      43 | `distance` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid` ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|  1.1% |      42 | `findNearestCentroid` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  1.1% |      42 | `__psynch_cvwait` ← `Parker::park` ← `Unsafe_Park` ← `park` (`jdk.internal.misc.Unsafe`) ← `park` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|  1.1% |      42 | `findNearestCentroid` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  1.1% |      41 | `findNearestCentroid` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  0.9% |      34 | `pthread_jit_write_protect_np` ← `JVM_IHashCode` ← `hashCode` (`java.lang.Object`) ← `hash` (`java.util.HashMap`) ← `computeIfAbsent` ← `collectClusters` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  0.9% |      33 | `accumulate` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum` ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `invoke` ← `average` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages` ← `computeDirectly` ← `computeDirectly` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone` (`java.util.concurrent.ForkJoinTask`) ← `join` ← `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec` (`java.util.concurrent.RecursiveTask`) ← `doExec` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan` (`java.util.concurrent.ForkJoinPool`) ← `runWorker` ← `run` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

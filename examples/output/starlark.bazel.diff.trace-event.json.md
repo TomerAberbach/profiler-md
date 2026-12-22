@@ -182,7 +182,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -14.4% |   -4.615s |  1.4% → 1.1% |  31.95s → 27.34s |  1,127 → 1,106 |  28.4ms → 24.7ms | 781.7ms → 968.6ms | `Action.execute`                                                                 |
 |   -6.5% |   -2.429s |  1.6% → 1.5% |  37.28s → 34.85s |      721 → 760 |  51.7ms → 45.9ms | 486.8ms → 444.0ms | `Resources acquired`                                                             |
 |  -28.6% | -847.93ms |         0.1% |    2.96s → 2.11s |      564 → 538 |    5.3ms → 3.9ms | 786.7ms → 496.6ms | `checkOutputs`                                                                   |
-|   -8.8% | -637.55ms |         0.3% |    7.21s → 6.57s | 9,983 → 10,156 |    0.7ms → 0.6ms | 715.3ms → 740.3ms | `Worker metrics collection`                                                      |
+|   -8.8% | -637.56ms |         0.3% |    7.21s → 6.57s | 9,983 → 10,156 |    0.7ms → 0.6ms | 715.3ms → 740.3ms | `Worker metrics collection`                                                      |
 |  -94.3% | -532.25ms |        <0.1% | 564.7ms → 32.4ms |              1 | 564.7ms → 32.4ms |  564.7ms → 32.4ms | `Compiling src/google/protobuf/compiler/java/field_common.cc`                    |
 |  -45.5% | -528.63ms |        <0.1% |  1.16s → 632.7ms |      107 → 125 |   10.9ms → 5.1ms | 744.3ms → 351.1ms | `discoverInputs`                                                                 |
 |  -97.6% | -359.01ms |        <0.1% |  367.7ms → 8.7ms |              1 |  367.7ms → 8.7ms |   367.7ms → 8.7ms | `Compiling src/google/protobuf/compiler/plugin.cc`                               |
@@ -2483,23 +2483,23 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |   +1.7% |  +173 | 42.4% → 43.1% | 9,983 → 10,156 | `Worker metrics collection`             |
 |   +6.8% |   +48 |   3.0% → 3.2% |      707 → 755 | `subprocess.run`                        |
 |   +5.4% |   +39 |   3.1% → 3.2% |      721 → 760 | `Resources acquired`                    |
-|  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `context.prefetchInputs`                |
 |  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `AbstractSpawnStrategy.getInputMapping` |
-|  +19.9% |   +32 |   0.7% → 0.8% |      161 → 193 | `sandbox.verifyPostCondition`           |
+|  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `context.prefetchInputs`                |
 |  +19.9% |   +32 |   0.7% → 0.8% |      161 → 193 | `sandbox.copyOutputs`                   |
+|  +19.9% |   +32 |   0.7% → 0.8% |      161 → 193 | `sandbox.verifyPostCondition`           |
 |  +19.3% |   +31 |   0.7% → 0.8% |      161 → 192 | `sandbox.delete`                        |
 |  +12.5% |   +27 |   0.9% → 1.0% |      216 → 243 | `16x various events`                    |
 |  +14.9% |   +26 |   0.7% → 0.8% |      174 → 200 | `sandbox.createDirectories`             |
 |  +12.8% |   +23 |   0.8% → 0.9% |      180 → 203 | `sandbox.createInputs`                  |
 |  +12.4% |   +22 |          0.8% |      177 → 199 | `sandbox.populateInputsAndDirsToCreate` |
 |  +16.8% |   +18 |          0.5% |      107 → 125 | `discoverInputs`                        |
+| +162.5% |   +13 |  <0.1% → 0.1% |         8 → 21 | `13x various events`                    |
 |  +43.3% |   +13 |   0.1% → 0.2% |        30 → 43 | `<toplevel>`                            |
 |   +5.1% |   +13 |          1.1% |      255 → 268 | `sandbox.filterInputsAndDirsToCreate`   |
-| +162.5% |   +13 |  <0.1% → 0.1% |         8 → 21 | `13x various events`                    |
 |   +1.2% |   +10 |          3.5% |      823 → 833 | `trashPath.deleteTree`                  |
 |   +4.9% |    +6 |          0.5% |      123 → 129 | `35x various events`                    |
-|  +23.8% |    +5 |          0.1% |        21 → 26 | `an initializer`                        |
 |  +11.4% |    +5 |          0.2% |        44 → 49 | `4x trashPath.deleteTree`               |
+|  +23.8% |    +5 |          0.1% |        21 → 26 | `an initializer`                        |
 
 ##### Compilation
 
@@ -2508,73 +2508,73 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |   +1.7% |  +173 | 42.4% → 43.1% | 9,983 → 10,156 | `Worker metrics collection`                                                        |
 |   +6.8% |   +48 |   3.0% → 3.2% |      707 → 755 | `subprocess.run`                                                                   |
 |   +5.4% |   +39 |   3.1% → 3.2% |      721 → 760 | `Resources acquired`                                                               |
-|  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `context.prefetchInputs`                                                           |
 |  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `AbstractSpawnStrategy.getInputMapping`                                            |
+|  +20.2% |   +33 |   0.7% → 0.8% |      163 → 196 | `context.prefetchInputs`                                                           |
 |  +16.8% |   +18 |          0.5% |      107 → 125 | `discoverInputs`                                                                   |
-|   +6.3% |    +2 |          0.1% |        32 → 34 | `Symlinking virtual headers for //src/google/protobuf:protobuf [for tool]`         |
-|   +6.3% |    +2 |          0.1% |        32 → 34 | `Symlinking virtual headers for //src/google/protobuf:protobuf`                    |
-|     new |    +2 |  0.0% → <0.1% |          0 → 2 | `Symlinking virtual headers for //src/google/protobuf/util:differencer [for tool]` |
 |     new |    +2 |  0.0% → <0.1% |          0 → 2 | `Symlinking virtual headers for //src/google/protobuf/util:differencer`            |
-|   +7.7% |    +1 |          0.1% |        13 → 14 | `discovery`                                                                        |
-|  +25.0% |    +1 |         <0.1% |          4 → 5 | `Symlinking virtual headers for //src/google/protobuf/compiler/java/full:full`     |
-| +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling upb/wire/decode.c [for tool]`                                           |
-| +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling src/google/protobuf/micro_string.cc [for tool]`                         |
-| +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling src/google/protobuf/micro_string.cc`                                    |
+|     new |    +2 |  0.0% → <0.1% |          0 → 2 | `Symlinking virtual headers for //src/google/protobuf/util:differencer [for tool]` |
+|   +6.3% |    +2 |          0.1% |        32 → 34 | `Symlinking virtual headers for //src/google/protobuf:protobuf`                    |
+|   +6.3% |    +2 |          0.1% |        32 → 34 | `Symlinking virtual headers for //src/google/protobuf:protobuf [for tool]`         |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling gzclose.c`                                                              |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling gzclose.c [for tool]`                                                   |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling gzwrite.c [for tool]`                                                   |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling src/google/protobuf/compiler/java/full/field_generator.cc`              |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling src/google/protobuf/compiler/java/full/oneof_generator.cc`              |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling src/google/protobuf/compiler/python/names.cc`                           |
+|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `Compiling src/google/protobuf/io/io_win32.cc`                                     |
 | +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling src/google/protobuf/json_enumvalue_options.pb.cc`                       |
-|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `evaluate module file: rules_python@2.3.0`                                         |
-|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `compute repo spec: package_metadata@0.0.7`                                        |
-|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `compute repo spec: rules_python@2.3.0`                                            |
-|     new |    +1 |  0.0% → <0.1% |          0 → 1 | `evaluate module file: toml.bzl@0.4.1`                                             |
+| +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling src/google/protobuf/micro_string.cc`                                    |
+| +100.0% |    +1 |         <0.1% |          1 → 2 | `Compiling src/google/protobuf/micro_string.cc [for tool]`                         |
 
 ##### Other
 
-|  Change | Delta |            % |     Count | Span                            |
-| ------: | ----: | -----------: | --------: | ------------------------------- |
-|  +12.5% |   +27 |  0.9% → 1.0% | 216 → 243 | `16x various events`            |
-| +162.5% |   +13 | <0.1% → 0.1% |    8 → 21 | `13x various events`            |
-|   +4.9% |    +6 |         0.5% | 123 → 129 | `35x various events`            |
-|   +7.0% |    +3 |         0.2% |   43 → 46 | `12x various events`            |
-| +150.0% |    +3 |        <0.1% |     2 → 5 | `74x various events`            |
-| +300.0% |    +3 |        <0.1% |     1 → 4 | `26x various events`            |
-|  +10.5% |    +2 |         0.1% |   19 → 21 | `ParallelEvaluator.eval`        |
-|   +9.5% |    +2 |         0.1% |   21 → 23 | `7x various events`             |
-|  +25.0% |    +2 |        <0.1% |    8 → 10 | `36x various events`            |
-|  +50.0% |    +2 |        <0.1% |     4 → 6 | `34x various events`            |
-|  +66.7% |    +2 |        <0.1% |     3 → 5 | `28x various events`            |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `24x various events`            |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `75x various events`            |
-|   +8.3% |    +1 |         0.1% |   12 → 13 | `Parallel Evaluator evaluation` |
-| +100.0% |    +1 |        <0.1% |     1 → 2 | `33x various events`            |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `71x various events`            |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `119x various events`           |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `113x various events`           |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `47x various events`            |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `457x various events`           |
+|  Change | Delta |            % |     Count | Span                     |
+| ------: | ----: | -----------: | --------: | ------------------------ |
+|  +12.5% |   +27 |  0.9% → 1.0% | 216 → 243 | `16x various events`     |
+| +162.5% |   +13 | <0.1% → 0.1% |    8 → 21 | `13x various events`     |
+|   +4.9% |    +6 |         0.5% | 123 → 129 | `35x various events`     |
+|   +7.0% |    +3 |         0.2% |   43 → 46 | `12x various events`     |
+| +300.0% |    +3 |        <0.1% |     1 → 4 | `26x various events`     |
+| +150.0% |    +3 |        <0.1% |     2 → 5 | `74x various events`     |
+|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `24x various events`     |
+|  +66.7% |    +2 |        <0.1% |     3 → 5 | `28x various events`     |
+|  +50.0% |    +2 |        <0.1% |     4 → 6 | `34x various events`     |
+|  +25.0% |    +2 |        <0.1% |    8 → 10 | `36x various events`     |
+|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `75x various events`     |
+|   +9.5% |    +2 |         0.1% |   21 → 23 | `7x various events`      |
+|  +10.5% |    +2 |         0.1% |   19 → 21 | `ParallelEvaluator.eval` |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `113x various events`    |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `116x various events`    |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `119x various events`    |
+| +100.0% |    +1 |        <0.1% |     1 → 2 | `33x various events`     |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `457x various events`    |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `47x various events`     |
+|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `71x various events`     |
 
 ##### I/O
 
-|  Change | Delta |            % |     Count | Span                                                                             |
-| ------: | ----: | -----------: | --------: | -------------------------------------------------------------------------------- |
-|  +19.9% |   +32 |  0.7% → 0.8% | 161 → 193 | `sandbox.verifyPostCondition`                                                    |
-|  +19.9% |   +32 |  0.7% → 0.8% | 161 → 193 | `sandbox.copyOutputs`                                                            |
-|  +19.3% |   +31 |  0.7% → 0.8% | 161 → 192 | `sandbox.delete`                                                                 |
-|  +14.9% |   +26 |  0.7% → 0.8% | 174 → 200 | `sandbox.createDirectories`                                                      |
-|  +12.8% |   +23 |  0.8% → 0.9% | 180 → 203 | `sandbox.createInputs`                                                           |
-|  +12.4% |   +22 |         0.8% | 177 → 199 | `sandbox.populateInputsAndDirsToCreate`                                          |
-|   +5.1% |   +13 |         1.1% | 255 → 268 | `sandbox.filterInputsAndDirsToCreate`                                            |
-|   +1.2% |   +10 |         3.5% | 823 → 833 | `trashPath.deleteTree`                                                           |
-|  +11.4% |    +5 |         0.2% |   44 → 49 | `4x trashPath.deleteTree`                                                        |
-|     new |    +3 | 0.0% → <0.1% |     0 → 3 | `fetching: repository @@toml.bzl+`                                               |
-|  +20.0% |    +2 | <0.1% → 0.1% |   10 → 12 | `glob`                                                                           |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `fetch module file: rules_python@2.3.0`                                          |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `@@+proto_bazel_features+proto_bazel_features`                                   |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `@@toml.bzl+`                                                                    |
-|     new |    +2 | 0.0% → <0.1% |     0 → 2 | `24x trashPath.deleteTree`                                                       |
-| +100.0% |    +1 |        <0.1% |     1 → 2 | `fetch module file: abseil-cpp@20250814.1`                                       |
-|   +0.3% |    +1 |         1.2% | 287 → 288 | `sandbox.createFileSystem`                                                       |
-|  +20.0% |    +1 |        <0.1% |     5 → 6 | `12x trashPath.deleteTree`                                                       |
-|  +50.0% |    +1 |        <0.1% |     2 → 3 | `16x trashPath.deleteTree`                                                       |
-|     new |    +1 | 0.0% → <0.1% |     0 → 1 | `download file: https://bcr.bazel.build/modules/rules_python/2.3.0/MODULE.bazel` |
+| Change | Delta |            % |     Count | Span                                           |
+| -----: | ----: | -----------: | --------: | ---------------------------------------------- |
+| +19.9% |   +32 |  0.7% → 0.8% | 161 → 193 | `sandbox.copyOutputs`                          |
+| +19.9% |   +32 |  0.7% → 0.8% | 161 → 193 | `sandbox.verifyPostCondition`                  |
+| +19.3% |   +31 |  0.7% → 0.8% | 161 → 192 | `sandbox.delete`                               |
+| +14.9% |   +26 |  0.7% → 0.8% | 174 → 200 | `sandbox.createDirectories`                    |
+| +12.8% |   +23 |  0.8% → 0.9% | 180 → 203 | `sandbox.createInputs`                         |
+| +12.4% |   +22 |         0.8% | 177 → 199 | `sandbox.populateInputsAndDirsToCreate`        |
+|  +5.1% |   +13 |         1.1% | 255 → 268 | `sandbox.filterInputsAndDirsToCreate`          |
+|  +1.2% |   +10 |         3.5% | 823 → 833 | `trashPath.deleteTree`                         |
+| +11.4% |    +5 |         0.2% |   44 → 49 | `4x trashPath.deleteTree`                      |
+|    new |    +3 | 0.0% → <0.1% |     0 → 3 | `fetching: repository @@toml.bzl+`             |
+|    new |    +2 | 0.0% → <0.1% |     0 → 2 | `24x trashPath.deleteTree`                     |
+|    new |    +2 | 0.0% → <0.1% |     0 → 2 | `@@+proto_bazel_features+proto_bazel_features` |
+|    new |    +2 | 0.0% → <0.1% |     0 → 2 | `@@toml.bzl+`                                  |
+|    new |    +2 | 0.0% → <0.1% |     0 → 2 | `fetch module file: rules_python@2.3.0`        |
+| +20.0% |    +2 | <0.1% → 0.1% |   10 → 12 | `glob`                                         |
+| +20.0% |    +1 |        <0.1% |     5 → 6 | `12x trashPath.deleteTree`                     |
+| +50.0% |    +1 |        <0.1% |     2 → 3 | `16x trashPath.deleteTree`                     |
+|    new |    +1 | 0.0% → <0.1% |     0 → 1 | `30x trashPath.deleteTree`                     |
+|    new |    +1 | 0.0% → <0.1% |     0 → 1 | `38x trashPath.deleteTree`                     |
+|    new |    +1 | 0.0% → <0.1% |     0 → 1 | `41x trashPath.deleteTree`                     |
 
 #### Improvements
 
@@ -2587,8 +2587,8 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  -4.6% |   -26 |  2.4% → 2.3% |     560 → 534 | `outputService.finalizeAction`                                                |
 |  -4.4% |   -25 |  2.4% → 2.3% |     566 → 541 | `action.prepare`                                                              |
 |  -4.4% |   -25 |  2.4% → 2.3% |     564 → 539 | `postprocessing.run`                                                          |
-| -19.7% |   -24 |  0.5% → 0.4% |      122 → 98 | `proxy`                                                                       |
 | -20.3% |   -24 |  0.5% → 0.4% |      118 → 94 | `_cc_library_impl`                                                            |
+| -19.7% |   -24 |  0.5% → 0.4% |      122 → 98 | `proxy`                                                                       |
 | -51.2% |   -22 |  0.2% → 0.1% |       43 → 21 | `3x trashPath.deleteTree`                                                     |
 |  -1.9% |   -21 |  4.8% → 4.7% | 1,127 → 1,106 | `Action.execute`                                                              |
 | -19.4% |   -19 |  0.4% → 0.3% |       98 → 79 | `2x various events`                                                           |
@@ -2597,11 +2597,11 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 | -48.3% |   -14 |         0.1% |       29 → 15 | `_create_linking_context_from_compilation_outputs`                            |
 | -46.4% |   -13 |         0.1% |       28 → 15 | `create_linking_context_from_compilation_outputs`                             |
 | -11.7% |   -11 |         0.4% |       94 → 83 | `2x trashPath.deleteTree`                                                     |
-| -76.9% |   -10 | 0.1% → <0.1% |        13 → 3 | `_create_no_pic_and_pic_static_libs_actions`                                  |
 | -58.8% |   -10 | 0.1% → <0.1% |        17 → 7 | `Symlinking virtual headers for //src/google/protobuf/compiler/csharp:csharp` |
+| -76.9% |   -10 | 0.1% → <0.1% |        13 → 3 | `_create_no_pic_and_pic_static_libs_actions`                                  |
 | -64.3% |    -9 | 0.1% → <0.1% |        14 → 5 | `Symlinking virtual headers for //src/google/protobuf/compiler/cpp:cpp`       |
-| -53.3% |    -8 | 0.1% → <0.1% |        15 → 7 | `execute`                                                                     |
 | -72.7% |    -8 |        <0.1% |        11 → 3 | `_create_action_for_static_library`                                           |
+| -53.3% |    -8 | 0.1% → <0.1% |        15 → 7 | `execute`                                                                     |
 
 ##### Compilation
 
@@ -2615,18 +2615,18 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |   -1.9% |   -21 |  4.8% → 4.7% | 1,127 → 1,106 | `Action.execute`                                                                |
 |  -58.8% |   -10 | 0.1% → <0.1% |        17 → 7 | `Symlinking virtual headers for //src/google/protobuf/compiler/csharp:csharp`   |
 |  -64.3% |    -9 | 0.1% → <0.1% |        14 → 5 | `Symlinking virtual headers for //src/google/protobuf/compiler/cpp:cpp`         |
-|  -18.2% |    -6 |         0.1% |       33 → 27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]` |
 |  -18.2% |    -6 |         0.1% |       33 → 27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite`            |
-| removed |    -4 | <0.1% → 0.0% |         4 → 0 | `Symlinking virtual headers for //src/google/protobuf:arena [for tool]`         |
+|  -18.2% |    -6 |         0.1% |       33 → 27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]` |
 | removed |    -4 | <0.1% → 0.0% |         4 → 0 | `Symlinking virtual headers for //src/google/protobuf:arena`                    |
+| removed |    -4 | <0.1% → 0.0% |         4 → 0 | `Symlinking virtual headers for //src/google/protobuf:arena [for tool]`         |
 | removed |    -3 | <0.1% → 0.0% |         3 → 0 | `Symlinking virtual headers for //src/google/protobuf:port`                     |
 | removed |    -3 | <0.1% → 0.0% |         3 → 0 | `Symlinking virtual headers for //src/google/protobuf:port [for tool]`          |
 | removed |    -2 | <0.1% → 0.0% |         2 → 0 | `Symlinking virtual headers for //src/google/protobuf:os_macros`                |
 | removed |    -2 | <0.1% → 0.0% |         2 → 0 | `Symlinking virtual headers for //src/google/protobuf:os_macros [for tool]`     |
-| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `getting yanked versions: rules_buf`                                            |
-| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `evaluate module file: rules_apple@3.16.0`                                      |
-| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `compute repo spec: package_metadata@0.0.5`                                     |
-| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `evaluate module file: bazel_features@1.33.0`                                   |
+| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `Compiling absl/base/internal/cycleclock.cc [for tool]`                         |
+| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `Compiling absl/base/internal/spinlock_wait.cc`                                 |
+| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `Compiling absl/base/internal/unscaledcycleclock.cc`                            |
+| removed |    -1 | <0.1% → 0.0% |         1 → 0 | `Compiling absl/base/internal/unscaledcycleclock.cc [for tool]`                 |
 
 ##### Other
 
@@ -2637,21 +2637,21 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  -53.3% |    -8 | 0.1% → <0.1% |  15 → 7 | `execute`             |
 |  -25.9% |    -7 |         0.1% | 27 → 20 | `4x various events`   |
 |  -26.3% |    -5 |         0.1% | 19 → 14 | `9x various events`   |
-|   -5.1% |    -4 |         0.3% | 78 → 74 | `3x various events`   |
 |  -66.7% |    -4 |        <0.1% |   6 → 2 | `11x various events`  |
-|  -30.0% |    -3 |        <0.1% |  10 → 7 | `6x various events`   |
+|   -5.1% |    -4 |         0.3% | 78 → 74 | `3x various events`   |
 |  -21.4% |    -3 | 0.1% → <0.1% | 14 → 11 | `5x various events`   |
+|  -30.0% |    -3 |        <0.1% |  10 → 7 | `6x various events`   |
 |  -30.0% |    -3 |        <0.1% |  10 → 7 | `8x various events`   |
 |  -33.3% |    -2 |        <0.1% |   6 → 4 | `10x various events`  |
 |  -40.0% |    -2 |        <0.1% |   5 → 3 | `14x various events`  |
 | removed |    -2 | <0.1% → 0.0% |   2 → 0 | `19x various events`  |
-|  -50.0% |    -1 |        <0.1% |   2 → 1 | `18x various events`  |
-|  -25.0% |    -1 |        <0.1% |   4 → 3 | `32x various events`  |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `102x various events` |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `114x various events` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `212x various events` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `155x various events` |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `172x various events` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `52x various events`  |
+|  -50.0% |    -1 |        <0.1% |   2 → 1 | `18x various events`  |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `191x various events` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `210x various events` |
 
 ##### I/O
 
@@ -2661,21 +2661,21 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  -11.7% |   -11 |         0.4% | 94 → 83 | `2x trashPath.deleteTree`                                    |
 |  -70.0% |    -7 |        <0.1% |  10 → 3 | `10x trashPath.deleteTree`                                   |
 |  -54.5% |    -6 |        <0.1% |  11 → 5 | `9x trashPath.deleteTree`                                    |
-|  -27.8% |    -5 |         0.1% | 18 → 13 | `download`                                                   |
-|  -20.0% |    -5 |         0.1% | 25 → 20 | `5x trashPath.deleteTree`                                    |
-| removed |    -5 | <0.1% → 0.0% |   5 → 0 | `20x trashPath.deleteTree`                                   |
-|  -55.6% |    -5 |        <0.1% |   9 → 4 | `14x trashPath.deleteTree`                                   |
 |  -71.4% |    -5 |        <0.1% |   7 → 2 | `11x trashPath.deleteTree`                                   |
+|  -55.6% |    -5 |        <0.1% |   9 → 4 | `14x trashPath.deleteTree`                                   |
+| removed |    -5 | <0.1% → 0.0% |   5 → 0 | `20x trashPath.deleteTree`                                   |
+|  -20.0% |    -5 |         0.1% | 25 → 20 | `5x trashPath.deleteTree`                                    |
 |  -23.8% |    -5 |         0.1% | 21 → 16 | `6x trashPath.deleteTree`                                    |
+|  -27.8% |    -5 |         0.1% | 18 → 13 | `download`                                                   |
 | removed |    -4 | <0.1% → 0.0% |   4 → 0 | `fetching: repository @@rules_buf++buf+rules_buf_toolchains` |
-| removed |    -3 | <0.1% → 0.0% |   3 → 0 | `fetch module file: com_google_protobuf_previous_release@_`  |
-| removed |    -3 | <0.1% → 0.0% |   3 → 0 | `@@com_google_protobuf_previous_release+`                    |
 |  -60.0% |    -3 |        <0.1% |   5 → 2 | `13x trashPath.deleteTree`                                   |
-|  -27.3% |    -3 |        <0.1% |  11 → 8 | `8x trashPath.deleteTree`                                    |
 |  -75.0% |    -3 |        <0.1% |   4 → 1 | `15x trashPath.deleteTree`                                   |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `fetch module file: bazel_features@1.33.0`                   |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `fetch module file: rules_buf@0.3.0`                         |
+|  -27.3% |    -3 |        <0.1% |  11 → 8 | `8x trashPath.deleteTree`                                    |
+| removed |    -3 | <0.1% → 0.0% |   3 → 0 | `@@com_google_protobuf_previous_release+`                    |
+| removed |    -3 | <0.1% → 0.0% |   3 → 0 | `fetch module file: com_google_protobuf_previous_release@_`  |
+|  -66.7% |    -2 |        <0.1% |   3 → 1 | `17x trashPath.deleteTree`                                   |
 |  -50.0% |    -2 |        <0.1% |   4 → 2 | `@@+local_runtime_toolchains_repo+local_toolchains`          |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `@@rules_buf+`                                               |
 | removed |    -2 | <0.1% → 0.0% |   2 → 0 | `@@rules_buf++buf+rules_buf_toolchains`                      |
 
 ## Longest async spans
@@ -2801,14 +2801,14 @@ Async spans with the largest increase in occurrences recorded.
 
 | Change | Delta |            % | Count | Span                                                                                        |
 | -----: | ----: | -----------: | ----: | ------------------------------------------------------------------------------------------- |
-|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Symlinking virtual headers for //src/google/protobuf/io:io [for tool]'`            |
+|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Compiling src/google/protobuf/compiler/rust/generator.cc'`                         |
 |    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Compiling src/google/protobuf/descriptor.cc [for tool]'`                           |
+|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Executing genrule //upb/reflection:gen_descriptor_upb_proto_upb_minitable_stage1'` |
+|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Linking src/google/protobuf/compiler/rust/librust_stage1.a'`                       |
 |    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Linking src/google/protobuf/libprotobuf.a [for tool]'`                             |
 |    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Linking upb_generator/minitable/protoc-gen-upb_minitable_stage0 [for tool]'`       |
+|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Symlinking virtual headers for //src/google/protobuf/io:io [for tool]'`            |
 |    new |    +1 | 0.0% → 10.0% | 0 → 1 | `runfiles for //upb_generator/minitable:protoc-gen-upb_minitable_stage0`                    |
-|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Executing genrule //upb/reflection:gen_descriptor_upb_proto_upb_minitable_stage1'` |
-|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Compiling src/google/protobuf/compiler/rust/generator.cc'`                         |
-|    new |    +1 | 0.0% → 10.0% | 0 → 1 | `action 'Linking src/google/protobuf/compiler/rust/librust_stage1.a'`                       |
 
 #### Improvements
 
@@ -2816,9 +2816,9 @@ Async spans with the largest decrease in occurrences recorded.
 
 |  Change | Delta |            % | Count | Span                                                                          |
 | ------: | ----: | -----------: | ----: | ----------------------------------------------------------------------------- |
-| removed |    -1 | 20.0% → 0.0% | 1 → 0 | `action 'Symlinking virtual headers for //src/google/protobuf:arena_cleanup'` |
 | removed |    -1 | 20.0% → 0.0% | 1 → 0 | `action 'Compiling src/google/protobuf/text_format.cc'`                       |
 | removed |    -1 | 20.0% → 0.0% | 1 → 0 | `action 'Linking src/google/protobuf/libprotobuf.a'`                          |
+| removed |    -1 | 20.0% → 0.0% | 1 → 0 | `action 'Symlinking virtual headers for //src/google/protobuf:arena_cleanup'` |
 
 ## Most frequent instants
 
@@ -2834,11 +2834,11 @@ Gauges with the largest relative change in their last reading. Means are weighte
 | --------------------------------- | -----: | -----------: | --------------: | ------------------------------------------: | ------------------: | ----------------------------------------------: | ------------------: | ------------------: | --------------------------------------------- |
 | `CPU usage (total)`               | -56.7% |       -0.645 |   2,342 → 2,386 |   1.138 at 39m 11.66s → 0.493 at 39m 55.11s |       9.435 → 9.356 |             10 at 18m 19.66s → 10 at 22m 41.11s |       2.981 → 4.379 |       1.138 → 0.493 | `████████████████████`                        |
 | `Memory usage (Bazel)`            | +35.4% |  +21.878 MiB |   2,342 → 2,386 | 61.8 MiB at 39m 11.66s → 70.9 MiB at 10.11s |   240 MiB → 246 MiB |     395 MiB at 3m 49.66s → 438 MiB at 9m 41.11s | 71.8 MiB → 70.9 MiB | 61.8 MiB → 83.7 MiB | `▇▇▆▇▇▇▄▄▄▄▄▄▄▄▄▄▄▄▅▄ → ██▆▆█▄▄▄▄▄▄▄▄▄▄▄▄▅▆▄` |
-| `Memory usage (total)`            | -22.2% | -227.862 MiB |   2,342 → 2,386 | 1 GiB at 39m 11.66s → 801 MiB at 39m 55.11s | 5.75 GiB → 5.71 GiB | 7.33 GiB at 16m 22.66s → 7.32 GiB at 16m 22.11s | 1.43 GiB → 1.42 GiB |     1 GiB → 801 MiB | `▄▆▇█▇▇▇██▇▇█████▇▇▇█ → ▄▆▇█▇▇▇██▇▇████▇▇▇█▆` |
+| `Memory usage (total)`            | -22.2% | -227.863 MiB |   2,342 → 2,386 | 1 GiB at 39m 11.66s → 801 MiB at 39m 55.11s | 5.75 GiB → 5.71 GiB | 7.33 GiB at 16m 22.66s → 7.32 GiB at 16m 22.11s | 1.43 GiB → 1.42 GiB |     1 GiB → 801 MiB | `▄▆▇█▇▇▇██▇▇█████▇▇▇█ → ▄▆▇█▇▇▇██▇▇████▇▇▇█▆` |
 | `CPU usage (Bazel)`               | -13.0% |       -0.062 |   2,342 → 2,386 |             0 at 6m 31.66s → 0 at 7m 11.11s |       0.242 → 0.208 |               5.038 at 50.66s → 6.264 at 42.11s |       2.325 → 2.625 |       0.476 → 0.414 | `▇▂▃▂▂▃▃▃▃▃▂▃▃▃▂▂▃▂▂▂ → █▂▃▂▂▃▂▂▂▂▂▂▂▂▃▃▂▂▂▄` |
 | `System load average`             |  +5.7% |       +0.186 |   2,342 → 2,386 |    3.254 at 39m 11.66s → 3.44 at 39m 55.11s |     15.643 → 15.553 |       22.854 at 6m 51.66s → 22.854 at 6m 50.11s |        6.35 → 6.344 |        3.254 → 3.44 | `▄▅▆█▇▇▇▆▆▅▅▆▇▇▆▆▆▅▅▆ → ▄▅▆█▇▇▇▆▅▅▅▆▇▆▅▆▆▅▆▆` |
+| `Network Down usage (total)`      |      — |            0 |   2,342 → 2,386 |                   0 at 12.66s → 0 at 12.11s |       0.503 → 0.249 |           195.152 at 40.66s → 212.395 at 39.11s |           0 → 0.001 |                   0 | `▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ → █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
+| `Network Up usage (total)`        |      — |            0 |   2,339 → 2,383 |                   0 at 18.66s → 0 at 17.11s |       0.002 → 0.001 |               0.351 at 23.66s → 0.391 at 21.11s |       0.134 → 0.009 |                   0 | `▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ → █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
+| `action count (local)`            |      — |            0 | 11,473 → 11,731 |           0 at 39m 10.95s → 0 at 39m 55.28s |       4.883 → 4.887 |                       5 at 57.55s → 5 at 54.88s |        4.77 → 0.785 |                   0 | `████████████████████`                        |
 | `action count action`             |      — |            0 | 11,582 → 11,796 |                   0 at 35.75s → 0 at 36.88s |       4.866 → 4.885 |                       5 at 57.55s → 5 at 50.88s |         0.3 → 0.475 |                   0 | `████████████████████`                        |
 | `action count local action cache` |      — |            0 | 11,582 → 11,796 |                   0 at 35.55s → 0 at 36.48s |                   0 |        0.175 at 31m 13.95s → 0.31 at 31m 49.08s |                   0 |                   0 | `▁▁▁▁▂▁▁▁▄▁▁▂▁▄▁▅▁▁▁▁ → ▃▂▂▁▃▁▁▄▁▁▁▆▁▆▁█▁▁▄▃` |
-| `action count (local)`            |      — |            0 | 11,473 → 11,731 |           0 at 39m 10.95s → 0 at 39m 55.28s |       4.883 → 4.887 |                       5 at 57.55s → 5 at 54.88s |        4.77 → 0.785 |                   0 | `████████████████████`                        |
-| `Network Up usage (total)`        |      — |            0 |   2,339 → 2,383 |                   0 at 18.66s → 0 at 17.11s |       0.002 → 0.001 |               0.351 at 23.66s → 0.391 at 21.11s |       0.134 → 0.009 |                   0 | `▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ → █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
-| `Network Down usage (total)`      |      — |            0 |   2,342 → 2,386 |                   0 at 12.66s → 0 at 12.11s |       0.503 → 0.249 |           195.152 at 40.66s → 212.395 at 39.11s |           0 → 0.001 |                   0 | `▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ → █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |

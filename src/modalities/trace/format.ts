@@ -1,4 +1,5 @@
 import type { RootContent } from 'mdast'
+import { compareStrings, subtractSums } from '../../helpers/compare.ts'
 import {
   formatArrow,
   formatCount,
@@ -18,18 +19,20 @@ import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
 import {
+  compareDiffs,
   functionIdMatcher,
   mapDiff,
   matchDiffedInputEntries,
   matchDiffedMaps,
 } from '../diff.ts'
 import type { Diff, DiffSides, FunctionIdMatcher } from '../diff.ts'
-import { matchShownFunctions } from '../function/index.ts'
+import { compareRowFunctions, matchShownFunctions } from '../function/index.ts'
 import { formatProseValue } from '../measure.ts'
 import { metricsEqual } from '../metric.ts'
 import {
   breakdownLimit,
   breakdownSentence,
+  compareNamed,
   formatBreakdown,
   formatRanking,
   selectLargest,
@@ -50,6 +53,7 @@ import type {
   AggregatedTraceBreakdownStats,
   AggregatedTraceEntity,
   AggregatedTraceGauge,
+  AggregatedTraceInstance,
   AggregatedTraceInstant,
   AggregatedTraceSpan,
   AggregatedTraceStats,
@@ -258,8 +262,12 @@ const formatThreads = (
 ): Block => {
   const { base, current } = view.sides
   const columnOptions = summaryColumnOptions(base, current)
-  const largest = selectLargest(view, threads, view.options.topN, thread =>
-    statsChange(thread, columnOptions.hasTime),
+  const largest = selectLargest(
+    view,
+    threads,
+    view.options.topN,
+    thread => statsChange(thread, columnOptions.hasTime),
+    compareDiffs((left, right) => compareStrings(left.name, right.name)),
   )
   return largest.length === 0
     ? []
@@ -607,6 +615,7 @@ const formatEventMeasure = <Event extends AggregatedTraceEntity>(
     valueOf: (event: Event) => measure.valueOf(event),
     categories,
     selfValueNoun: population.selfValueNoun,
+    compareTied: compareNamed,
     formatEntities: ranked =>
       formatRows(
         view,
@@ -817,21 +826,33 @@ const partitionByLocation = (
   return [strings, locations]
 }
 
-const selectLargestStats = <Stats extends AggregatedTraceStats>(
+const selectLargestStats = <Stats extends AggregatedTraceBreakdownStats>(
   view: View,
   keyedStats: [key: string, stats: Diff<Stats>][],
   hasTime: boolean,
 ): [key: string, stats: Diff<Stats>][] =>
-  selectLargest(view, keyedStats, breakdownLimit(view.options), ([, stats]) =>
-    statsChange(stats, hasTime),
+  selectLargest(
+    view,
+    keyedStats,
+    breakdownLimit(view.options),
+    ([, stats]) => statsChange(stats, hasTime),
+    // An async span and a thread span can share a name.
+    ([leftKey, left], [rightKey, right]) =>
+      compareStrings(leftKey, rightKey) || compareTiedStats(left, right),
   )
+
+const compareTiedStats = compareDiffs<AggregatedTraceBreakdownStats>(
+  (left, right) => right.count - left.count || right.max - left.max,
+)
 
 const statsChange = (
   { base, current }: Diff<AggregatedTraceStats>,
   hasTime: boolean,
 ): number =>
-  statsValue(current ?? EMPTY_STATS, hasTime) -
-  statsValue(base ?? EMPTY_STATS, hasTime)
+  subtractSums(
+    statsValue(current ?? EMPTY_STATS, hasTime),
+    statsValue(base ?? EMPTY_STATS, hasTime),
+  )
 
 const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
 
@@ -873,7 +894,12 @@ const attributeValueRows = (
         mapDiff(row!, ({ stats }) => stats),
         hasTime,
       ),
+    ([left], [right]) => compareAttributeKeys(left!, right!),
   ).flat()
+
+const compareAttributeKeys = compareDiffs<AttributeValueRow>((left, right) =>
+  compareStrings(left.key, right.key),
+)
 
 /**
  * The event's amounts with the largest share. A diff's amounts are those whose
@@ -896,6 +922,7 @@ const amountRows = (
       view.type === `single`
         ? statsChange(amounts, hasTime)
         : relativeChange(amounts.base?.total, amounts.current?.total),
+    ([left], [right]) => compareStrings(left, right),
   ).map(([key, amounts]) =>
     mapDiff(amounts, (amount, side) => ({ key, amount, total: totals[side] })),
   )
@@ -931,6 +958,7 @@ const functionRows = (
         mapDiff(row, ({ stats }) => stats),
         hasTime,
       ),
+    compareRowFunctions,
   )
 }
 
@@ -948,15 +976,35 @@ const instanceRowsOf = (
         event.instances,
         breakdownLimit(options),
         ({ time }) => time,
+        compareInstances(index, options),
       ).map(({ start, time, cpuTime, threadId, attributes }) => ({
         start,
         time,
         cpuTime,
         total: event.totalTime,
-        thread:
-          threadId === undefined ? undefined : index.threadName.get(threadId),
+        thread: threadNameOf(threadId, index),
         attributes: formatAttributes(attributes, options),
       }))
+
+const compareInstances =
+  (index: TraceIndex, options: FormattingProfileToMdOptions) =>
+  (left: AggregatedTraceInstance, right: AggregatedTraceInstance): number =>
+    (left.start ?? 0) - (right.start ?? 0) ||
+    (right.cpuTime ?? 0) - (left.cpuTime ?? 0) ||
+    compareStrings(
+      threadNameOf(left.threadId, index) ?? ``,
+      threadNameOf(right.threadId, index) ?? ``,
+    ) ||
+    compareStrings(
+      formatAttributes(left.attributes, options),
+      formatAttributes(right.attributes, options),
+    )
+
+const threadNameOf = (
+  threadId: number | undefined,
+  { threadName }: TraceIndex,
+): string | undefined =>
+  threadId === undefined ? undefined : threadName.get(threadId)
 
 const instanceColumnsOf = (rows: ReturnType<typeof instanceRowsOf>) =>
   instanceColumns({
@@ -1006,6 +1054,11 @@ const formatGauges = (
     gauges,
     view.options.topN,
     isSingle ? ({ current }) => current!.count : lastReadingChange,
+    compareDiffs(
+      (left, right) =>
+        compareStrings(left.thread ?? ``, right.thread ?? ``) ||
+        compareStrings(left.name, right.name),
+    ),
   )
   const hasMean = largest.some(
     ({ base, current }) =>
@@ -1125,8 +1178,9 @@ const formatTrends = ({
  * farthest.
  */
 const relativeChange = (base = 0, current = 0): number => {
-  if (base === current) {
+  const change = subtractSums(current, base)
+  if (change === 0) {
     return 0
   }
-  return base === 0 ? Number.MAX_VALUE : Math.abs((current - base) / base)
+  return base === 0 ? Number.MAX_VALUE : Math.abs(change / base)
 }

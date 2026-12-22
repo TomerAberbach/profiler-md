@@ -104,43 +104,43 @@ Categories accounting for at least 1.0% of self samples.
 |  2.1% |     120 | `collectClusters(int[])`                         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  0.1% |       3 | `compute()`                                      | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 |  0.1% |       3 | `createSubtask(int, int)`                        | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| <0.1% |       2 | `computeDirectly(): Object`                      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | <0.1% |       2 | `combineResults(Object, Object)`                 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| <0.1% |       1 | `computeDirectly(): Object`                      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| <0.1% |       1 | `average(List)`                                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| <0.1% |       1 | `computeClusterAverages()`                       | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| <0.1% |       1 | `accept(Object, Object)`                         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a3b90` |
-| <0.1% |       1 | `createSubtask(int, int)`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| <0.1% |       1 | `lambda$run$0(int, List, int)`                   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| <0.1% |       1 | `lambda$generateData$3(int, int, Random[], int)` | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| <0.1% |       1 | `lambda$collectClusters$0(Double[])`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| <0.1% |       2 | `computeDirectly(): Object`                      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | <0.1% |       1 | `<init>(JavaKMeans, int, int)`                   | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 | <0.1% |       1 | `<init>(Map)`                                    | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a3b90` |
+| <0.1% |       1 | `accept(Object, Object)`                         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a3b90` |
+| <0.1% |       1 | `average(List)`                                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| <0.1% |       1 | `computeClusterAverages()`                       | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| <0.1% |       1 | `computeDirectly(): Object`                      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| <0.1% |       1 | `createSubtask(int, int)`                        | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| <0.1% |       1 | `lambda$collectClusters$0(Double[])`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| <0.1% |       1 | `lambda$generateData$3(int, int, Random[], int)` | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| <0.1% |       1 | `lambda$run$0(int, List, int)`                   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 
 ##### Native
 
-|     % | Samples | Function                           | Location                   |
-| ----: | ------: | ---------------------------------- | -------------------------- |
-| 23.8% |   1,345 | `__psynch_cvwait`                  | `libsystem_kernel.dylib`   |
-|  4.7% |     267 | `forward_copy_longs`               | `<unknown>`                |
-|  1.2% |      65 | `__psynch_cvsignal`                | `libsystem_kernel.dylib`   |
-|  0.5% |      26 | `__psynch_mutexwait`               | `libsystem_kernel.dylib`   |
-|  0.4% |      25 | `semaphore_wait_trap`              | `libsystem_kernel.dylib`   |
-|  0.3% |      19 | `_platform_bzero`                  | `libsystem_platform.dylib` |
-|  0.3% |      18 | `arrayof_jint_disjoint_arraycopy`  | `<unknown>`                |
-|  0.3% |      15 | `pthread_jit_write_protect_np`     | `libsystem_pthread.dylib`  |
-|  0.2% |      12 | `_platform_memset`                 | `libsystem_platform.dylib` |
-|  0.2% |       9 | `inflate_fast`                     | `libzip.dylib`             |
-|  0.1% |       6 | `InstanceKlass::find_method_index` | `libjvm.dylib`             |
-|  0.1% |       4 | `Unsafe_Park`                      | `libjvm.dylib`             |
-|  0.1% |       4 | `arrayof_oop_disjoint_arraycopy`   | `<unknown>`                |
-|  0.1% |       4 | `ObjArrayAllocator::initialize`    | `libjvm.dylib`             |
-|  0.1% |       4 | `_sigtramp`                        | `libsystem_platform.dylib` |
-|  0.1% |       4 | `__mmap`                           | `libsystem_kernel.dylib`   |
-|  0.1% |       4 | `semaphore_signal_trap`            | `libsystem_kernel.dylib`   |
-|  0.1% |       3 | `mach_absolute_time`               | `libsystem_kernel.dylib`   |
-|  0.1% |       3 | `ClassLoaderData::oops_do`         | `libjvm.dylib`             |
-| <0.1% |       2 | `CollectedHeap::array_allocate`    | `libjvm.dylib`             |
+|     % | Samples | Function                                           | Location                   |
+| ----: | ------: | -------------------------------------------------- | -------------------------- |
+| 23.8% |   1,345 | `__psynch_cvwait`                                  | `libsystem_kernel.dylib`   |
+|  4.7% |     267 | `forward_copy_longs`                               | `<unknown>`                |
+|  1.2% |      65 | `__psynch_cvsignal`                                | `libsystem_kernel.dylib`   |
+|  0.5% |      26 | `__psynch_mutexwait`                               | `libsystem_kernel.dylib`   |
+|  0.4% |      25 | `semaphore_wait_trap`                              | `libsystem_kernel.dylib`   |
+|  0.3% |      19 | `_platform_bzero`                                  | `libsystem_platform.dylib` |
+|  0.3% |      18 | `arrayof_jint_disjoint_arraycopy`                  | `<unknown>`                |
+|  0.3% |      15 | `pthread_jit_write_protect_np`                     | `libsystem_pthread.dylib`  |
+|  0.2% |      12 | `_platform_memset`                                 | `libsystem_platform.dylib` |
+|  0.2% |       9 | `inflate_fast`                                     | `libzip.dylib`             |
+|  0.1% |       6 | `InstanceKlass::find_method_index`                 | `libjvm.dylib`             |
+|  0.1% |       4 | `ObjArrayAllocator::initialize`                    | `libjvm.dylib`             |
+|  0.1% |       4 | `Unsafe_Park`                                      | `libjvm.dylib`             |
+|  0.1% |       4 | `__mmap`                                           | `libsystem_kernel.dylib`   |
+|  0.1% |       4 | `_sigtramp`                                        | `libsystem_platform.dylib` |
+|  0.1% |       4 | `arrayof_oop_disjoint_arraycopy`                   | `<unknown>`                |
+|  0.1% |       4 | `semaphore_signal_trap`                            | `libsystem_kernel.dylib`   |
+|  0.1% |       3 | `ClassLoaderData::oops_do`                         | `libjvm.dylib`             |
+|  0.1% |       3 | `mach_absolute_time`                               | `libsystem_kernel.dylib`   |
+| <0.1% |       2 | `CardTableBarrierSet::on_slowpath_allocation_exit` | `libjvm.dylib`             |
 
 ##### Standard library
 
@@ -158,14 +158,14 @@ Categories accounting for at least 1.0% of self samples.
 |  0.2% |       9 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`           |
 |  0.1% |       8 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                           |
 |  0.1% |       6 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                           |
-|  0.1% |       5 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`          |
 |  0.1% |       5 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`           |
+|  0.1% |       5 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`          |
 |  0.1% |       5 | `putVal(int, Object, Object, boolean, boolean)`           | `java.util.HashMap`                           |
 |  0.1% |       4 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-|  0.1% |       3 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
 |  0.1% |       3 | `newLength(int, int, int)`                                | `jdk.internal.util.ArraysSupport`             |
 |  0.1% |       3 | `nextNode()`                                              | `java.util.HashMap$HashIterator`              |
-| <0.1% |       2 | `get(int)`                                                | `java.util.ArrayList`                         |
+|  0.1% |       3 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
+| <0.1% |       2 | `accept(Object)`                                          | `java.util.stream.Nodes$FixedNodeBuilder`     |
 
 ##### Compiler
 
@@ -174,48 +174,48 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |       5 | `IndexSetIterator::advance_and_next`        | `libjvm.dylib` |
 |  0.1% |       3 | `Compile::disconnect_useless_nodes`         | `libjvm.dylib` |
 |  0.1% |       3 | `PhaseChaitin::build_ifg_physical`          | `libjvm.dylib` |
-| <0.1% |       2 | `PhaseIdealLoop::build_loop_late_post_work` | `libjvm.dylib` |
-| <0.1% |       2 | `Type::cmp`                                 | `libjvm.dylib` |
 | <0.1% |       2 | `PhaseIdealLoop::Dominators`                | `libjvm.dylib` |
-| <0.1% |       2 | `ciObjectFactory::get_metadata`             | `libjvm.dylib` |
+| <0.1% |       2 | `PhaseIdealLoop::build_loop_late_post_work` | `libjvm.dylib` |
 | <0.1% |       2 | `PhaseLive::add_liveout`                    | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseIFG::effective_degree`                | `libjvm.dylib` |
-| <0.1% |       1 | `TypeOopPtr::singleton`                     | `libjvm.dylib` |
-| <0.1% |       1 | `Node::is_CFG`                              | `libjvm.dylib` |
-| <0.1% |       1 | `Node::Identity`                            | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseIdealLoop::build_loop_late`           | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseChaitin::elide_copy`                  | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseChaitin::post_allocate_copy_removal`  | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseChaitin::possibly_merge_multidef`     | `libjvm.dylib` |
-| <0.1% |       1 | `loadI_volatileNode::emit`                  | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseRemoveUseless::PhaseRemoveUseless`    | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseIdealLoop::remix_address_expressions` | `libjvm.dylib` |
-| <0.1% |       1 | `PhaseCFG::partial_latency_of_defs`         | `libjvm.dylib` |
+| <0.1% |       2 | `Type::cmp`                                 | `libjvm.dylib` |
+| <0.1% |       2 | `ciObjectFactory::get_metadata`             | `libjvm.dylib` |
+| <0.1% |       1 | `CmpLNode::sub`                             | `libjvm.dylib` |
+| <0.1% |       1 | `Compile::final_graph_reshaping_impl`       | `libjvm.dylib` |
+| <0.1% |       1 | `GraphBuilder::method_return`               | `libjvm.dylib` |
+| <0.1% |       1 | `GraphKit::subtype_check_receiver`          | `libjvm.dylib` |
+| <0.1% |       1 | `LIRGenerator::do_ProfileInvoke`            | `libjvm.dylib` |
+| <0.1% |       1 | `LIR_Assembler::emit_code`                  | `libjvm.dylib` |
+| <0.1% |       1 | `LIR_List::call_icvirtual`                  | `libjvm.dylib` |
+| <0.1% |       1 | `LIR_OpVisitState::visit`                   | `libjvm.dylib` |
+| <0.1% |       1 | `LShiftLNode::Value`                        | `libjvm.dylib` |
+| <0.1% |       1 | `LinearScan::assign_reg_num`                | `libjvm.dylib` |
+| <0.1% |       1 | `LinearScan::create_interval`               | `libjvm.dylib` |
+| <0.1% |       1 | `LinearScan::eliminate_spill_moves`         | `libjvm.dylib` |
 
 ##### Garbage collector
 
-|     % | Samples | Function                                                                                             | Location       |
-| ----: | ------: | ---------------------------------------------------------------------------------------------------- | -------------- |
-|  0.3% |      18 | `G1FullGCMarker::mark_object`                                                                        | `libjvm.dylib` |
-|  0.1% |       8 | `G1RegionMarkStatsCache::add_live_words`                                                             | `libjvm.dylib` |
-|  0.1% |       4 | `G1FullGCCompactTask::copy_object_to_new_location`                                                   | `libjvm.dylib` |
-|  0.1% |       3 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                                                 | `libjvm.dylib` |
-|  0.1% |       3 | `HeapRegionManager::par_iterate`                                                                     | `libjvm.dylib` |
-|  0.1% |       3 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>`         | `libjvm.dylib` |
-|  0.1% |       3 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                                        | `libjvm.dylib` |
-|  0.1% |       3 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                             | `libjvm.dylib` |
-| <0.1% |       2 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                                      | `libjvm.dylib` |
-| <0.1% |       2 | `G1BarrierSet::invalidate`                                                                           | `libjvm.dylib` |
-| <0.1% |       2 | `G1FullGCMarker::follow_object`                                                                      | `libjvm.dylib` |
-| <0.1% |       2 | `HeapRegion::update_bot_for_block`                                                                   | `libjvm.dylib` |
-| <0.1% |       1 | `HeapRegionClaimer::claim_region`                                                                    | `libjvm.dylib` |
-| <0.1% |       1 | `G1BarrierSetRuntime::write_ref_array_post_entry`                                                    | `libjvm.dylib` |
-| <0.1% |       1 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
-| <0.1% |       1 | `G1CodeRootSet::reset_table_scanner`                                                                 | `libjvm.dylib` |
-| <0.1% |       1 | `G1PrepareEvacuationTask::G1PrepareRegionsClosure::do_heap_region`                                   | `libjvm.dylib` |
-| <0.1% |       1 | `G1ParScanThreadState::do_partial_array`                                                             | `libjvm.dylib` |
-| <0.1% |       1 | `G1SurvRateGroup::stop_adding_regions`                                                               | `libjvm.dylib` |
-| <0.1% |       1 | `void OopOopIterateDispatch<G1AdjustClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`      | `libjvm.dylib` |
+|     % | Samples | Function                                                                                     | Location       |
+| ----: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
+|  0.3% |      18 | `G1FullGCMarker::mark_object`                                                                | `libjvm.dylib` |
+|  0.1% |       8 | `G1RegionMarkStatsCache::add_live_words`                                                     | `libjvm.dylib` |
+|  0.1% |       4 | `G1FullGCCompactTask::copy_object_to_new_location`                                           | `libjvm.dylib` |
+|  0.1% |       3 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                                         | `libjvm.dylib` |
+|  0.1% |       3 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                                | `libjvm.dylib` |
+|  0.1% |       3 | `HeapRegionManager::par_iterate`                                                             | `libjvm.dylib` |
+|  0.1% |       3 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                     | `libjvm.dylib` |
+|  0.1% |       3 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
+| <0.1% |       2 | `G1BarrierSet::invalidate`                                                                   | `libjvm.dylib` |
+| <0.1% |       2 | `G1FullGCMarker::follow_object`                                                              | `libjvm.dylib` |
+| <0.1% |       2 | `HeapRegion::update_bot_for_block`                                                           | `libjvm.dylib` |
+| <0.1% |       2 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                              | `libjvm.dylib` |
+| <0.1% |       1 | `G1BarrierSet::write_ref_array_work`                                                         | `libjvm.dylib` |
+| <0.1% |       1 | `G1BarrierSetRuntime::write_ref_array_post_entry`                                            | `libjvm.dylib` |
+| <0.1% |       1 | `G1CodeRootSet::nmethods_do`                                                                 | `libjvm.dylib` |
+| <0.1% |       1 | `G1CodeRootSet::reset_table_scanner`                                                         | `libjvm.dylib` |
+| <0.1% |       1 | `G1MonotonicArena::slot_size`                                                                | `libjvm.dylib` |
+| <0.1% |       1 | `G1ParScanThreadState::do_partial_array`                                                     | `libjvm.dylib` |
+| <0.1% |       1 | `G1PrepareEvacuationTask::G1PrepareRegionsClosure::do_heap_region`                           | `libjvm.dylib` |
+| <0.1% |       1 | `G1SurvRateGroup::stop_adding_regions`                                                       | `libjvm.dylib` |
 
 ##### JIT
 
@@ -223,8 +223,8 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | -------------------------- | ----------- |
 |  1.0% |      57 | `zero_blocks`              | `<unknown>` |
 | <0.1% |       2 | `I2C/C2I adapters(0xbbaa)` | `<unknown>` |
-| <0.1% |       1 | `vtable stub`              | `<unknown>` |
 | <0.1% |       1 | `I2C/C2I adapters(0xb)`    | `<unknown>` |
+| <0.1% |       1 | `vtable stub`              | `<unknown>` |
 
 #### Lines
 
@@ -322,9 +322,9 @@ Lines with the largest contribution to each function's self samples.
 | ----: | ------: | ---------------------------------------- |
 | 25.0% |       6 | `java.util.concurrent.ForkJoinPool:2057` |
 | 16.7% |       4 | `java.util.concurrent.ForkJoinPool:2041` |
-| 12.5% |       3 | `java.util.concurrent.ForkJoinPool:2058` |
-| 12.5% |       3 | `java.util.concurrent.ForkJoinPool:2053` |
 | 12.5% |       3 | `java.util.concurrent.ForkJoinPool:2051` |
+| 12.5% |       3 | `java.util.concurrent.ForkJoinPool:2053` |
+| 12.5% |       3 | `java.util.concurrent.ForkJoinPool:2058` |
 
 ##### `checkIndex(int, int)` (`java.util.Objects`)
 
@@ -344,9 +344,9 @@ Lines with the largest contribution to each function's self samples.
 | ----: | ------: | ---------------------------------------- |
 | 44.4% |       4 | `java.util.concurrent.ForkJoinPool:1829` |
 | 22.2% |       2 | `java.util.concurrent.ForkJoinPool:1837` |
-| 11.1% |       1 | `java.util.concurrent.ForkJoinPool:1846` |
-| 11.1% |       1 | `java.util.concurrent.ForkJoinPool:1840` |
 | 11.1% |       1 | `java.util.concurrent.ForkJoinPool:1825` |
+| 11.1% |       1 | `java.util.concurrent.ForkJoinPool:1840` |
+| 11.1% |       1 | `java.util.concurrent.ForkJoinPool:1846` |
 
 ##### `forEach(BiConsumer)` (`java.util.HashMap`)
 
@@ -361,14 +361,8 @@ Lines with the largest contribution to each function's self samples.
 |     % | Samples | Location                 |
 | ----: | ------: | ------------------------ |
 | 66.7% |       4 | `java.util.HashMap:1384` |
-| 16.7% |       1 | `java.util.HashMap:1399` |
 | 16.7% |       1 | `java.util.HashMap:1378` |
-
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
-
-|      % | Samples | Location                                 |
-| -----: | ------: | ---------------------------------------- |
-| 100.0% |       5 | `java.util.concurrent.RecursiveTask:110` |
+| 16.7% |       1 | `java.util.HashMap:1399` |
 
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
@@ -377,12 +371,18 @@ Lines with the largest contribution to each function's self samples.
 | 80.0% |       4 | `java.util.concurrent.ForkJoinTask:411` |
 | 20.0% |       1 | `java.util.concurrent.ForkJoinTask:422` |
 
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
+
+|      % | Samples | Location                                 |
+| -----: | ------: | ---------------------------------------- |
+| 100.0% |       5 | `java.util.concurrent.RecursiveTask:110` |
+
 ##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
 
 |     % | Samples | Location                |
 | ----: | ------: | ----------------------- |
-| 40.0% |       2 | `java.util.HashMap:637` |
 | 40.0% |       2 | `java.util.HashMap:634` |
+| 40.0% |       2 | `java.util.HashMap:637` |
 | 20.0% |       1 | `java.util.HashMap:668` |
 
 ##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
@@ -390,16 +390,16 @@ Lines with the largest contribution to each function's self samples.
 |     % | Samples | Location                                           |
 | ----: | ------: | -------------------------------------------------- |
 | 25.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1329` |
-| 25.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1347` |
 | 25.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1334` |
 | 25.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1343` |
+| 25.0% |       1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1347` |
 
 ##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
 |     % | Samples | Location                                                   |
 | ----: | ------: | ---------------------------------------------------------- |
-| 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:149` |
 | 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:145` |
+| 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:149` |
 | 33.3% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:151` |
 
 ##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
@@ -407,13 +407,6 @@ Lines with the largest contribution to each function's self samples.
 |      % | Samples | Location                                                       |
 | -----: | ------: | -------------------------------------------------------------- |
 | 100.0% |       3 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:261` |
-
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
-
-|     % | Samples | Location                                 |
-| ----: | ------: | ---------------------------------------- |
-| 66.7% |       2 | `java.util.concurrent.ForkJoinPool:1808` |
-| 33.3% |       1 | `java.util.concurrent.ForkJoinPool:1809` |
 
 ##### `newLength(int, int, int)` (`jdk.internal.util.ArraysSupport`)
 
@@ -425,15 +418,16 @@ Lines with the largest contribution to each function's self samples.
 
 |     % | Samples | Location                              |
 | ----: | ------: | ------------------------------------- |
-| 33.3% |       1 | `java.util.HashMap$HashIterator:1611` |
 | 33.3% |       1 | `java.util.HashMap$HashIterator:1603` |
 | 33.3% |       1 | `java.util.HashMap$HashIterator:1609` |
+| 33.3% |       1 | `java.util.HashMap$HashIterator:1611` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
-|      % | Samples | Location                                                       |
-| -----: | ------: | -------------------------------------------------------------- |
-| 100.0% |       2 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:171` |
+|     % | Samples | Location                                 |
+| ----: | ------: | ---------------------------------------- |
+| 66.7% |       2 | `java.util.concurrent.ForkJoinPool:1808` |
+| 33.3% |       1 | `java.util.concurrent.ForkJoinPool:1809` |
 
 ##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -441,17 +435,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------------------------------------------------------------- |
 | 100.0% |       2 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:171` |
 
-##### `get(int)` (`java.util.ArrayList`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Location                  |
-| -----: | ------: | ------------------------- |
-| 100.0% |       2 | `java.util.ArrayList:427` |
+|      % | Samples | Location                                                       |
+| -----: | ------: | -------------------------------------------------------------- |
+| 100.0% |       2 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:171` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `accept(Object)` (`java.util.stream.Nodes$FixedNodeBuilder`)
 
-|      % | Samples | Location                                                      |
-| -----: | ------: | ------------------------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:367` |
+|      % | Samples | Location                                       |
+| -----: | ------: | ---------------------------------------------- |
+| 100.0% |       2 | `java.util.stream.Nodes$FixedNodeBuilder:1230` |
+
+##### `<init>(JavaKMeans, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+
+|      % | Samples | Location                                                   |
+| -----: | ------: | ---------------------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:137` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -465,23 +465,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ---------------------------------------------------------- |
 | 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:316` |
 
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+
+|      % | Samples | Location                                                      |
+| -----: | ------: | ------------------------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:367` |
+
 ##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
 |      % | Samples | Location                                                      |
 | -----: | ------: | ------------------------------------------------------------- |
 | 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask:419` |
-
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Location                                       |
-| -----: | ------: | ---------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:59` |
-
-##### `lambda$generateData$3(int, int, Random[], int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Location                                       |
-| -----: | ------: | ---------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:86` |
 
 ##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -489,11 +483,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------------------------------------------------------------- |
 | 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:215` |
 
-##### `<init>(JavaKMeans, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+##### `lambda$generateData$3(int, int, Random[], int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Location                                                   |
-| -----: | ------: | ---------------------------------------------------------- |
-| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask:137` |
+|      % | Samples | Location                                       |
+| -----: | ------: | ---------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:86` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Location                                       |
+| -----: | ------: | ---------------------------------------------- |
+| 100.0% |       1 | `org.renaissance.jdk.concurrent.JavaKMeans:59` |
 
 #### Callers
 
@@ -633,8 +633,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                              | Location              |
 | ----: | ------: | ----------------------------------- | --------------------- |
 | 66.7% |      12 | `copyOf(Object[], int)`             | `java.util.Arrays`    |
-| 16.7% |       3 | `merge(Object, Object, BiFunction)` | `java.util.HashMap`   |
 | 16.7% |       3 | `grow(int)`                         | `java.util.ArrayList` |
+| 16.7% |       3 | `merge(Object, Object, BiFunction)` | `java.util.HashMap`   |
 
 ##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
 
@@ -650,8 +650,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ------------------------------------------------------------------- | ----------------------------------- |
 | 66.7% |      10 | `Unsafe_Park`                                                       | `libjvm.dylib`                      |
 | 13.3% |       2 | `Unsafe_Unpark`                                                     | `libjvm.dylib`                      |
-|  6.7% |       1 | `JVM_IHashCode`                                                     | `libjvm.dylib`                      |
 |  6.7% |       1 | `<init>(Class, Class, Class, MethodType, MemberName, String, List)` | `java.lang.invoke.ClassSpecializer` |
+|  6.7% |       1 | `JVM_IHashCode`                                                     | `libjvm.dylib`                      |
 |  6.7% |       1 | `_new_array_Java`                                                   | `<unknown>`                         |
 
 ##### `_platform_memset` (`libsystem_platform.dylib`)
@@ -707,17 +707,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------- | ------------------------------------------- |
 | 100.0% |       6 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
-
-|      % | Samples | Caller     | Location                            |
-| -----: | ------: | ---------- | ----------------------------------- |
-| 100.0% |       5 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
 |      % | Samples | Caller   | Location                            |
 | -----: | ------: | -------- | ----------------------------------- |
 | 100.0% |       5 | `join()` | `java.util.concurrent.ForkJoinTask` |
+
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
+
+|      % | Samples | Caller     | Location                            |
+| -----: | ------: | ---------- | ----------------------------------- |
+| 100.0% |       5 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
 
@@ -731,20 +731,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ---------------------------------- | -------------- |
 | 40.0% |       2 | `PhaseChaitin::Simplify`           | `libjvm.dylib` |
 | 20.0% |       1 | `PhaseChaitin::build_ifg_physical` | `libjvm.dylib` |
-| 20.0% |       1 | `PhaseIFG::re_insert`              | `libjvm.dylib` |
 | 20.0% |       1 | `PhaseIFG::effective_degree`       | `libjvm.dylib` |
-
-##### `Unsafe_Park` (`libjvm.dylib`)
-
-|      % | Samples | Caller                | Location                   |
-| -----: | ------: | --------------------- | -------------------------- |
-| 100.0% |       4 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
-
-##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
-
-|      % | Samples | Caller               | Location              |
-| -----: | ------: | -------------------- | --------------------- |
-| 100.0% |       4 | `addAll(Collection)` | `java.util.ArrayList` |
+| 20.0% |       1 | `PhaseIFG::re_insert`              | `libjvm.dylib` |
 
 ##### `ObjArrayAllocator::initialize` (`libjvm.dylib`)
 
@@ -752,11 +740,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------ | -------------- |
 | 100.0% |       4 | `MemAllocator::allocate` | `libjvm.dylib` |
 
+##### `Unsafe_Park` (`libjvm.dylib`)
+
+|      % | Samples | Caller                | Location                   |
+| -----: | ------: | --------------------- | -------------------------- |
+| 100.0% |       4 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
+
 ##### `__mmap` (`libsystem_kernel.dylib`)
 
 |      % | Samples | Caller                   | Location       |
 | -----: | ------: | ------------------------ | -------------- |
 | 100.0% |       4 | `os::pd_uncommit_memory` | `libjvm.dylib` |
+
+##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
+
+|      % | Samples | Caller               | Location              |
+| -----: | ------: | -------------------- | --------------------- |
+| 100.0% |       4 | `addAll(Collection)` | `java.util.ArrayList` |
 
 ##### `semaphore_signal_trap` (`libsystem_kernel.dylib`)
 
@@ -789,14 +789,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       3 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `mach_absolute_time` (`libsystem_kernel.dylib`)
-
-|     % | Samples | Caller                | Location            |
-| ----: | ------: | --------------------- | ------------------- |
-| 33.3% |       1 | `gettimeofday`        | `libsystem_c.dylib` |
-| 33.3% |       1 | `os::elapsedTime`     | `libjvm.dylib`      |
-| 33.3% |       1 | `os::elapsed_counter` | `libjvm.dylib`      |
-
 ##### `ClassLoaderData::oops_do` (`libjvm.dylib`)
 
 |     % | Samples | Caller                                                                                               | Location       |
@@ -804,11 +796,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                                        | `libjvm.dylib` |
 | 33.3% |       1 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
 
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+##### `mach_absolute_time` (`libsystem_kernel.dylib`)
 
-|      % | Samples | Caller  | Location                                    |
-| -----: | ------: | ------- | ------------------------------------------- |
-| 100.0% |       3 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
+|     % | Samples | Caller                | Location            |
+| ----: | ------: | --------------------- | ------------------- |
+| 33.3% |       1 | `gettimeofday`        | `libsystem_c.dylib` |
+| 33.3% |       1 | `os::elapsedTime`     | `libjvm.dylib`      |
+| 33.3% |       1 | `os::elapsed_counter` | `libjvm.dylib`      |
 
 ##### `newLength(int, int, int)` (`jdk.internal.util.ArraysSupport`)
 
@@ -821,6 +815,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller              | Location                          |
 | -----: | ------: | ------------------- | --------------------------------- |
 | 100.0% |       3 | `next(): Map$Entry` | `java.util.HashMap$EntryIterator` |
+
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % | Samples | Caller  | Location                                    |
+| -----: | ------: | ------- | ------------------------------------------- |
+| 100.0% |       3 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `Compile::disconnect_useless_nodes` (`libjvm.dylib`)
 
@@ -841,23 +841,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `G1FullGCCompactTask::work`           | `libjvm.dylib` |
 | 33.3% |       1 | `G1FullGCCompactTask::compact_region` | `libjvm.dylib` |
 
-##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
-
-|      % | Samples | Caller                          | Location       |
-| -----: | ------: | ------------------------------- | -------------- |
-| 100.0% |       3 | `G1PrepareEvacuationTask::work` | `libjvm.dylib` |
-
-##### `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` (`libjvm.dylib`)
-
-|      % | Samples | Caller                      | Location       |
-| -----: | ------: | --------------------------- | -------------- |
-| 100.0% |       3 | `G1FullGCPrepareTask::work` | `libjvm.dylib` |
-
 ##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
 
 |      % | Samples | Caller                                  | Location       |
 | -----: | ------: | --------------------------------------- | -------------- |
 | 100.0% |       3 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
+
+|      % | Samples | Caller                          | Location       |
+| -----: | ------: | ------------------------------- | -------------- |
+| 100.0% |       3 | `G1PrepareEvacuationTask::work` | `libjvm.dylib` |
 
 ##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`libjvm.dylib`)
 
@@ -866,11 +860,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `G1ParScanThreadState::trim_queue_to_threshold` | `libjvm.dylib` |
 | 33.3% |       1 | `G1ParScanThreadState::do_partial_array`        | `libjvm.dylib` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+##### `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` (`libjvm.dylib`)
 
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       2 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|      % | Samples | Caller                      | Location       |
+| -----: | ------: | --------------------------- | -------------- |
+| 100.0% |       3 | `G1FullGCPrepareTask::work` | `libjvm.dylib` |
 
 ##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -878,29 +872,24 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       2 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `CollectedHeap::array_allocate` (`libjvm.dylib`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Caller                     | Location       |
-| -----: | ------: | -------------------------- | -------------- |
-| 100.0% |       2 | `OptoRuntime::new_array_C` | `libjvm.dylib` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       2 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `get(int)` (`java.util.ArrayList`)
+##### `CardTableBarrierSet::on_slowpath_allocation_exit` (`libjvm.dylib`)
 
-|      % | Samples | Caller        | Location                                                  |
-| -----: | ------: | ------------- | --------------------------------------------------------- |
-| 100.0% |       2 | `vectorSum()` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Samples | Caller            | Location    |
+| -----: | ------: | ----------------- | ----------- |
+| 100.0% |       2 | `_new_array_Java` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_loop_late_post_work` (`libjvm.dylib`)
+##### `accept(Object)` (`java.util.stream.Nodes$FixedNodeBuilder`)
 
-|      % | Samples | Caller                            | Location       |
-| -----: | ------: | --------------------------------- | -------------- |
-| 100.0% |       2 | `PhaseIdealLoop::build_loop_late` | `libjvm.dylib` |
-
-##### `Type::cmp` (`libjvm.dylib`)
-
-|      % | Samples | Caller         | Location       |
-| -----: | ------: | -------------- | -------------- |
-| 100.0% |       2 | `Dict::Insert` | `libjvm.dylib` |
+|     % | Samples | Caller           | Location                              |
+| ----: | ------: | ---------------- | ------------------------------------- |
+| 50.0% |       1 | `accept(double)` | `java.util.stream.DoublePipeline$1$1` |
+| 50.0% |       1 | `accept(int)`    | `java.util.stream.IntPipeline$1$1`    |
 
 ##### `PhaseIdealLoop::Dominators` (`libjvm.dylib`)
 
@@ -908,12 +897,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------ | -------------- |
 | 100.0% |       2 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
 
-##### `ciObjectFactory::get_metadata` (`libjvm.dylib`)
+##### `PhaseIdealLoop::build_loop_late_post_work` (`libjvm.dylib`)
 
-|     % | Samples | Caller                           | Location       |
-| ----: | ------: | -------------------------------- | -------------- |
-| 50.0% |       1 | `ciEnv::get_klass_by_index_impl` | `libjvm.dylib` |
-| 50.0% |       1 | `ciEnv::get_method_from_handle`  | `libjvm.dylib` |
+|      % | Samples | Caller                            | Location       |
+| -----: | ------: | --------------------------------- | -------------- |
+| 100.0% |       2 | `PhaseIdealLoop::build_loop_late` | `libjvm.dylib` |
 
 ##### `PhaseLive::add_liveout` (`libjvm.dylib`)
 
@@ -921,11 +909,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | -------------- |
 | 100.0% |       2 | `PhaseLive::compute` | `libjvm.dylib` |
 
-##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
+##### `Type::cmp` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                  | Location       |
-| -----: | ------: | --------------------------------------- | -------------- |
-| 100.0% |       2 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+|      % | Samples | Caller         | Location       |
+| -----: | ------: | -------------- | -------------- |
+| 100.0% |       2 | `Dict::Insert` | `libjvm.dylib` |
+
+##### `ciObjectFactory::get_metadata` (`libjvm.dylib`)
+
+|     % | Samples | Caller                           | Location       |
+| ----: | ------: | -------------------------------- | -------------- |
+| 50.0% |       1 | `ciEnv::get_klass_by_index_impl` | `libjvm.dylib` |
+| 50.0% |       1 | `ciEnv::get_method_from_handle`  | `libjvm.dylib` |
 
 ##### `G1BarrierSet::invalidate` (`libjvm.dylib`)
 
@@ -938,8 +933,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                        | Location       |
 | ----: | ------: | --------------------------------------------- | -------------- |
-| 50.0% |       1 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `libjvm.dylib` |
 | 50.0% |       1 | `G1FullGCMarker::follow_marking_stacks`       | `libjvm.dylib` |
+| 50.0% |       1 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `libjvm.dylib` |
 
 ##### `HeapRegion::update_bot_for_block` (`libjvm.dylib`)
 
@@ -947,59 +942,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
 | 100.0% |       2 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
 
+##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                  | Location       |
+| -----: | ------: | --------------------------------------- | -------------- |
+| 100.0% |       2 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
 ##### `I2C/C2I adapters(0xbbaa)` (`<unknown>`)
 
 |      % | Samples | Caller  | Location                                    |
 | -----: | ------: | ------- | ------------------------------------------- |
 | 100.0% |       2 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
-
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
-
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
-##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Samples | Caller                     | Location                                               |
-| -----: | ------: | -------------------------- | ------------------------------------------------------ |
-| 100.0% |       1 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
-##### `computeClusterAverages()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Samples | Caller                   | Location                                               |
-| -----: | ------: | ------------------------ | ------------------------------------------------------ |
-| 100.0% |       1 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
-##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a3b90`)
-
-|      % | Samples | Caller                | Location            |
-| -----: | ------: | --------------------- | ------------------- |
-| 100.0% |       1 | `forEach(BiConsumer)` | `java.util.HashMap` |
-
-##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
-
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |       1 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
-
-##### `lambda$generateData$3(int, int, Random[], int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller       | Location                                                               |
-| -----: | ------: | ------------ | ---------------------------------------------------------------------- |
-| 100.0% |       1 | `apply(int)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2388` |
-
-##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
-
-|      % | Samples | Caller          | Location                                                                              |
-| -----: | ------: | --------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `apply(Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011a3940` |
 
 ##### `<init>(JavaKMeans, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
@@ -1013,83 +966,131 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------- | -------------------------------------------- |
 | 100.0% |       1 | `newInvokeSpecial(Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
-##### `PhaseIFG::effective_degree` (`libjvm.dylib`)
+##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a3b90`)
 
-|      % | Samples | Caller                               | Location       |
-| -----: | ------: | ------------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseIFG::Compute_Effective_Degree` | `libjvm.dylib` |
+|      % | Samples | Caller                | Location            |
+| -----: | ------: | --------------------- | ------------------- |
+| 100.0% |       1 | `forEach(BiConsumer)` | `java.util.HashMap` |
 
-##### `TypeOopPtr::singleton` (`libjvm.dylib`)
+##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Samples | Caller                | Location       |
-| -----: | ------: | --------------------- | -------------- |
-| 100.0% |       1 | `PhaseCCP::transform` | `libjvm.dylib` |
+|      % | Samples | Caller                     | Location                                               |
+| -----: | ------: | -------------------------- | ------------------------------------------------------ |
+| 100.0% |       1 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `Node::is_CFG` (`libjvm.dylib`)
+##### `computeClusterAverages()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Samples | Caller                               | Location       |
-| -----: | ------: | ------------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
+|      % | Samples | Caller                   | Location                                               |
+| -----: | ------: | ------------------------ | ------------------------------------------------------ |
+| 100.0% |       1 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `Node::Identity` (`libjvm.dylib`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller         | Location       |
-| -----: | ------: | -------------- | -------------- |
-| 100.0% |       1 | `Parse::do_if` | `libjvm.dylib` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `PhaseIdealLoop::build_loop_late` (`libjvm.dylib`)
+##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller                               | Location       |
-| -----: | ------: | ------------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `PhaseChaitin::elide_copy` (`libjvm.dylib`)
+##### `lambda$collectClusters$0(Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
-|      % | Samples | Caller                                     | Location       |
-| -----: | ------: | ------------------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseChaitin::post_allocate_copy_removal` | `libjvm.dylib` |
+|      % | Samples | Caller          | Location                                                                              |
+| -----: | ------: | --------------- | ------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `apply(Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask$$Lambda.0x00000070011a3940` |
 
-##### `PhaseChaitin::post_allocate_copy_removal` (`libjvm.dylib`)
+##### `lambda$generateData$3(int, int, Random[], int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                            | Location       |
-| -----: | ------: | --------------------------------- | -------------- |
-| 100.0% |       1 | `PhaseChaitin::Register_Allocate` | `libjvm.dylib` |
+|      % | Samples | Caller       | Location                                                               |
+| -----: | ------: | ------------ | ---------------------------------------------------------------------- |
+| 100.0% |       1 | `apply(int)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2388` |
 
-##### `PhaseChaitin::possibly_merge_multidef` (`libjvm.dylib`)
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                          | Location       |
-| -----: | ------: | ------------------------------- | -------------- |
-| 100.0% |       1 | `PhaseChaitin::merge_multidefs` | `libjvm.dylib` |
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |       1 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
 
-##### `loadI_volatileNode::emit` (`libjvm.dylib`)
+##### `CmpLNode::sub` (`libjvm.dylib`)
 
-|      % | Samples | Caller                          | Location       |
-| -----: | ------: | ------------------------------- | -------------- |
-| 100.0% |       1 | `PhaseOutput::shorten_branches` | `libjvm.dylib` |
+|      % | Samples | Caller                   | Location       |
+| -----: | ------: | ------------------------ | -------------- |
+| 100.0% |       1 | `PhaseIterGVN::optimize` | `libjvm.dylib` |
 
-##### `PhaseRemoveUseless::PhaseRemoveUseless` (`libjvm.dylib`)
+##### `Compile::final_graph_reshaping_impl` (`libjvm.dylib`)
 
-|      % | Samples | Caller             | Location       |
-| -----: | ------: | ------------------ | -------------- |
-| 100.0% |       1 | `Compile::Compile` | `libjvm.dylib` |
+|      % | Samples | Caller                                | Location       |
+| -----: | ------: | ------------------------------------- | -------------- |
+| 100.0% |       1 | `Compile::final_graph_reshaping_walk` | `libjvm.dylib` |
 
-##### `PhaseIdealLoop::remix_address_expressions` (`libjvm.dylib`)
+##### `GraphBuilder::method_return` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                     | Location       |
-| -----: | ------: | ------------------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseIdealLoop::split_if_with_blocks_pre` | `libjvm.dylib` |
+|      % | Samples | Caller                                      | Location       |
+| -----: | ------: | ------------------------------------------- | -------------- |
+| 100.0% |       1 | `GraphBuilder::iterate_bytecodes_for_block` | `libjvm.dylib` |
 
-##### `PhaseCFG::partial_latency_of_defs` (`libjvm.dylib`)
+##### `GraphKit::subtype_check_receiver` (`libjvm.dylib`)
 
-|      % | Samples | Caller                         | Location       |
-| -----: | ------: | ------------------------------ | -------------- |
-| 100.0% |       1 | `PhaseCFG::global_code_motion` | `libjvm.dylib` |
+|      % | Samples | Caller           | Location       |
+| -----: | ------: | ---------------- | -------------- |
+| 100.0% |       1 | `Parse::do_call` | `libjvm.dylib` |
 
-##### `HeapRegionClaimer::claim_region` (`libjvm.dylib`)
+##### `LIRGenerator::do_ProfileInvoke` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                       | Location       |
-| -----: | ------: | -------------------------------------------- | -------------- |
-| 100.0% |       1 | `G1CollectedHeap::par_iterate_regions_array` | `libjvm.dylib` |
+|      % | Samples | Caller                   | Location       |
+| -----: | ------: | ------------------------ | -------------- |
+| 100.0% |       1 | `LIRGenerator::block_do` | `libjvm.dylib` |
+
+##### `LIR_Assembler::emit_code` (`libjvm.dylib`)
+
+|      % | Samples | Caller                        | Location       |
+| -----: | ------: | ----------------------------- | -------------- |
+| 100.0% |       1 | `Compilation::emit_code_body` | `libjvm.dylib` |
+
+##### `LIR_List::call_icvirtual` (`libjvm.dylib`)
+
+|      % | Samples | Caller                   | Location       |
+| -----: | ------: | ------------------------ | -------------- |
+| 100.0% |       1 | `LIRGenerator::block_do` | `libjvm.dylib` |
+
+##### `LIR_OpVisitState::visit` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                | Location       |
+| -----: | ------: | ------------------------------------- | -------------- |
+| 100.0% |       1 | `LinearScan::compute_local_live_sets` | `libjvm.dylib` |
+
+##### `LShiftLNode::Value` (`libjvm.dylib`)
+
+|      % | Samples | Caller                           | Location       |
+| -----: | ------: | -------------------------------- | -------------- |
+| 100.0% |       1 | `PhaseGVN::transform_no_reclaim` | `libjvm.dylib` |
+
+##### `LinearScan::assign_reg_num` (`libjvm.dylib`)
+
+|      % | Samples | Caller                       | Location       |
+| -----: | ------: | ---------------------------- | -------------- |
+| 100.0% |       1 | `LinearScan::do_linear_scan` | `libjvm.dylib` |
+
+##### `LinearScan::create_interval` (`libjvm.dylib`)
+
+|      % | Samples | Caller                        | Location       |
+| -----: | ------: | ----------------------------- | -------------- |
+| 100.0% |       1 | `LinearScan::build_intervals` | `libjvm.dylib` |
+
+##### `LinearScan::eliminate_spill_moves` (`libjvm.dylib`)
+
+|      % | Samples | Caller                       | Location       |
+| -----: | ------: | ---------------------------- | -------------- |
+| 100.0% |       1 | `LinearScan::do_linear_scan` | `libjvm.dylib` |
+
+##### `G1BarrierSet::write_ref_array_work` (`libjvm.dylib`)
+
+|      % | Samples | Caller               | Location              |
+| -----: | ------: | -------------------- | --------------------- |
+| 100.0% |       1 | `addAll(Collection)` | `java.util.ArrayList` |
 
 ##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`libjvm.dylib`)
 
@@ -1097,11 +1098,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | --------------------- |
 | 100.0% |       1 | `addAll(Collection)` | `java.util.ArrayList` |
 
-##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+##### `G1CodeRootSet::nmethods_do` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                        | Location       |
-| -----: | ------: | --------------------------------------------- | -------------- |
-| 100.0% |       1 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `libjvm.dylib` |
+|      % | Samples | Caller                                   | Location       |
+| -----: | ------: | ---------------------------------------- | -------------- |
+| 100.0% |       1 | `G1ScanCodeRootsClosure::do_heap_region` | `libjvm.dylib` |
 
 ##### `G1CodeRootSet::reset_table_scanner` (`libjvm.dylib`)
 
@@ -1109,11 +1110,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------- | -------------- |
 | 100.0% |       1 | `HeapRegionRemSet::reset_table_scanner` | `libjvm.dylib` |
 
-##### `G1PrepareEvacuationTask::G1PrepareRegionsClosure::do_heap_region` (`libjvm.dylib`)
+##### `G1MonotonicArena::slot_size` (`libjvm.dylib`)
 
-|      % | Samples | Caller                           | Location       |
-| -----: | ------: | -------------------------------- | -------------- |
-| 100.0% |       1 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+|      % | Samples | Caller                                 | Location       |
+| -----: | ------: | -------------------------------------- | -------------- |
+| 100.0% |       1 | `G1CardSetMemoryManager::memory_stats` | `libjvm.dylib` |
 
 ##### `G1ParScanThreadState::do_partial_array` (`libjvm.dylib`)
 
@@ -1121,29 +1122,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------- | -------------- |
 | 100.0% |       1 | `G1ParScanThreadState::trim_queue_to_threshold` | `libjvm.dylib` |
 
+##### `G1PrepareEvacuationTask::G1PrepareRegionsClosure::do_heap_region` (`libjvm.dylib`)
+
+|      % | Samples | Caller                           | Location       |
+| -----: | ------: | -------------------------------- | -------------- |
+| 100.0% |       1 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+
 ##### `G1SurvRateGroup::stop_adding_regions` (`libjvm.dylib`)
 
 |      % | Samples | Caller                      | Location       |
 | -----: | ------: | --------------------------- | -------------- |
 | 100.0% |       1 | `G1YoungCollector::collect` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1AdjustClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`libjvm.dylib`)
+##### `I2C/C2I adapters(0xb)` (`<unknown>`)
 
-|      % | Samples | Caller                                                          | Location       |
-| -----: | ------: | --------------------------------------------------------------- | -------------- |
-| 100.0% |       1 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` | `libjvm.dylib` |
+|      % | Samples | Caller     | Location                            |
+| -----: | ------: | ---------- | ----------------------------------- |
+| 100.0% |       1 | `<init>()` | `scala.collection.AbstractIterator` |
 
 ##### `vtable stub` (`<unknown>`)
 
 |      % | Samples | Caller      | Location                                               |
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
-##### `I2C/C2I adapters(0xb)` (`<unknown>`)
-
-|      % | Samples | Caller     | Location                            |
-| -----: | ------: | ---------- | ----------------------------------- |
-| 100.0% |       1 | `<init>()` | `scala.collection.AbstractIterator` |
 
 ### Total samples
 
@@ -1193,8 +1194,8 @@ Categories accounting for at least 1.0% of self samples.
 | 13.8% |     781 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 | 13.6% |     771 | `average(List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 | 12.0% |     676 | `distance(Double[], Double[])`   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  9.4% |     532 | `lambda$run$0(int, List, int)`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  9.4% |     532 | `call()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
+|  9.4% |     532 | `lambda$run$0(int, List, int)`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  8.9% |     501 | `collectClusters(int[])`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  7.3% |     410 | `merge(Map, Map)`                | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 |  7.2% |     409 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
@@ -1218,11 +1219,11 @@ Categories accounting for at least 1.0% of self samples.
 |  1.7% |      98 | `JavaThread::thread_main_inner`    | `libjvm.dylib`            |
 |  1.3% |      71 | `Unsafe_Unpark`                    | `libjvm.dylib`            |
 |  1.2% |      65 | `__psynch_cvsignal`                | `libsystem_kernel.dylib`  |
-|  1.1% |      64 | `arrayof_oop_disjoint_arraycopy`   | `<unknown>`               |
 |  1.1% |      64 | `_new_array_Java`                  | `<unknown>`               |
+|  1.1% |      64 | `arrayof_oop_disjoint_arraycopy`   | `<unknown>`               |
 |  1.0% |      58 | `OptoRuntime::new_array_C`         | `libjvm.dylib`            |
-|  1.0% |      55 | `MemAllocator::allocate`           | `libjvm.dylib`            |
 |  1.0% |      55 | `CollectedHeap::array_allocate`    | `libjvm.dylib`            |
+|  1.0% |      55 | `MemAllocator::allocate`           | `libjvm.dylib`            |
 |  0.9% |      53 | `InstanceKlass::allocate_objArray` | `libjvm.dylib`            |
 |  0.7% |      37 | `PlatformMonitor::wait`            | `libjvm.dylib`            |
 
@@ -1261,45 +1262,45 @@ Categories accounting for at least 1.0% of self samples.
 | 1.1% |      61 | `Compile::Compile`                         | `libjvm.dylib` |
 | 0.6% |      32 | `Compile::Code_Gen`                        | `libjvm.dylib` |
 | 0.4% |      21 | `PhaseChaitin::Register_Allocate`          | `libjvm.dylib` |
-| 0.3% |      17 | `Compile::Optimize`                        | `libjvm.dylib` |
-| 0.3% |      17 | `Compilation::compile_method`              | `libjvm.dylib` |
 | 0.3% |      17 | `Compilation::Compilation`                 | `libjvm.dylib` |
+| 0.3% |      17 | `Compilation::compile_method`              | `libjvm.dylib` |
+| 0.3% |      17 | `Compile::Optimize`                        | `libjvm.dylib` |
 | 0.3% |      16 | `Compilation::compile_java_method`         | `libjvm.dylib` |
 | 0.3% |      15 | `CompileQueue::get`                        | `libjvm.dylib` |
-| 0.2% |      10 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib` |
 | 0.2% |      10 | `PhaseIdealLoop::PhaseIdealLoop`           | `libjvm.dylib` |
+| 0.2% |      10 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib` |
 | 0.2% |      10 | `PhaseIdealLoop::optimize`                 | `libjvm.dylib` |
 | 0.1% |       8 | `Compilation::emit_lir`                    | `libjvm.dylib` |
 | 0.1% |       7 | `CompilationPolicy::event`                 | `libjvm.dylib` |
-| 0.1% |       6 | `CompileBroker::compile_method`            | `libjvm.dylib` |
 | 0.1% |       6 | `Compilation::build_hir`                   | `libjvm.dylib` |
-| 0.1% |       5 | `CompileBroker::compile_method_base`       | `libjvm.dylib` |
+| 0.1% |       6 | `CompileBroker::compile_method`            | `libjvm.dylib` |
 | 0.1% |       5 | `Compile::optimize_loops`                  | `libjvm.dylib` |
+| 0.1% |       5 | `CompileBroker::compile_method_base`       | `libjvm.dylib` |
 
 ##### Garbage collector
 
 |    % | Samples | Function                                                        | Location       |
 | ---: | ------: | --------------------------------------------------------------- | -------------- |
-| 0.8% |      47 | `G1FullGCMarker::complete_marking`                              | `libjvm.dylib` |
 | 0.8% |      47 | `G1FullGCMarkTask::work`                                        | `libjvm.dylib` |
+| 0.8% |      47 | `G1FullGCMarker::complete_marking`                              | `libjvm.dylib` |
 | 0.5% |      26 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
 | 0.4% |      25 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
 | 0.4% |      24 | `G1FullGCMarker::follow_marking_stacks`                         | `libjvm.dylib` |
 | 0.3% |      17 | `G1EvacuateRegionsBaseTask::work`                               | `libjvm.dylib` |
 | 0.3% |      15 | `G1CollectedHeap::attempt_allocation_slow`                      | `libjvm.dylib` |
 | 0.2% |      13 | `G1CollectedHeap::attempt_allocation`                           | `libjvm.dylib` |
-| 0.2% |      11 | `G1ParEvacuateFollowersClosure::do_void`                        | `libjvm.dylib` |
 | 0.2% |      11 | `G1EvacuateRegionsTask::evacuate_live_objects`                  | `libjvm.dylib` |
-| 0.1% |       8 | `HeapRegionManager::par_iterate`                                | `libjvm.dylib` |
-| 0.1% |       8 | `G1RegionMarkStatsCache::add_live_words`                        | `libjvm.dylib` |
+| 0.2% |      11 | `G1ParEvacuateFollowersClosure::do_void`                        | `libjvm.dylib` |
 | 0.1% |       8 | `G1FullGCMarker::publish_and_drain_oop_tasks`                   | `libjvm.dylib` |
+| 0.1% |       8 | `G1RegionMarkStatsCache::add_live_words`                        | `libjvm.dylib` |
+| 0.1% |       8 | `HeapRegionManager::par_iterate`                                | `libjvm.dylib` |
 | 0.1% |       7 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`            | `libjvm.dylib` |
 | 0.1% |       7 | `G1FullGCCompactTask::work`                                     | `libjvm.dylib` |
 | 0.1% |       7 | `G1ParScanThreadState::trim_queue_to_threshold`                 | `libjvm.dylib` |
+| 0.1% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint`             | `libjvm.dylib` |
+| 0.1% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`      | `libjvm.dylib` |
 | 0.1% |       6 | `G1PrepareEvacuationTask::work`                                 | `libjvm.dylib` |
 | 0.1% |       6 | `G1YoungCollector::collect`                                     | `libjvm.dylib` |
-| 0.1% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`      | `libjvm.dylib` |
-| 0.1% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint`             | `libjvm.dylib` |
 
 ##### JIT
 
@@ -1307,8 +1308,8 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | -------------------------- | ----------- |
 |  1.0% |      57 | `zero_blocks`              | `<unknown>` |
 | <0.1% |       2 | `I2C/C2I adapters(0xbbaa)` | `<unknown>` |
-| <0.1% |       1 | `vtable stub`              | `<unknown>` |
 | <0.1% |       1 | `I2C/C2I adapters(0xb)`    | `<unknown>` |
+| <0.1% |       1 | `vtable stub`              | `<unknown>` |
 
 #### Callers
 
@@ -1496,17 +1497,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------- | ---------------------------------------------------------- |
 | 100.0% |     676 | `findNearestCentroid()` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |     532 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
-
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`)
 
 |      % | Samples | Caller   | Location                                            |
 | -----: | ------: | -------- | --------------------------------------------------- |
 | 100.0% |     532 | `exec()` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |     532 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
 
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -1646,19 +1647,19 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------- | -------------- |
 | 100.0% |      65 | `Unsafe_Unpark` | `libjvm.dylib` |
 
-##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
-
-|     % | Samples | Caller                         | Location              |
-| ----: | ------: | ------------------------------ | --------------------- |
-| 98.4% |      63 | `addAll(Collection)`           | `java.util.ArrayList` |
-|  1.6% |       1 | `copyOf(Object[], int, Class)` | `java.util.Arrays`    |
-
 ##### `_new_array_Java` (`<unknown>`)
 
 |     % | Samples | Caller                  | Location                                                   |
 | ----: | ------: | ----------------------- | ---------------------------------------------------------- |
 | 95.3% |      61 | `copyOf(Object[], int)` | `java.util.Arrays`                                         |
 |  3.1% |       2 | `findNearestCentroid()` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
+##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
+
+|     % | Samples | Caller                         | Location              |
+| ----: | ------: | ------------------------------ | --------------------- |
+| 98.4% |      63 | `addAll(Collection)`           | `java.util.ArrayList` |
+|  1.6% |       1 | `copyOf(Object[], int, Class)` | `java.util.Arrays`    |
 
 ##### `C2Compiler::compile_method` (`libjvm.dylib`)
 
@@ -1687,19 +1688,19 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 15.8% |       9 | `findNearestCentroid()`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 |  1.8% |       1 | `resize()`                          | `java.util.HashMap`                                        |
 
-##### `MemAllocator::allocate` (`libjvm.dylib`)
-
-|     % | Samples | Caller                             | Location       |
-| ----: | ------: | ---------------------------------- | -------------- |
-| 96.4% |      53 | `CollectedHeap::array_allocate`    | `libjvm.dylib` |
-|  3.6% |       2 | `InstanceKlass::allocate_instance` | `libjvm.dylib` |
-
 ##### `CollectedHeap::array_allocate` (`libjvm.dylib`)
 
 |     % | Samples | Caller                             | Location       |
 | ----: | ------: | ---------------------------------- | -------------- |
 | 94.5% |      52 | `InstanceKlass::allocate_objArray` | `libjvm.dylib` |
 |  5.5% |       3 | `OptoRuntime::new_array_C`         | `libjvm.dylib` |
+
+##### `MemAllocator::allocate` (`libjvm.dylib`)
+
+|     % | Samples | Caller                             | Location       |
+| ----: | ------: | ---------------------------------- | -------------- |
+| 96.4% |      53 | `CollectedHeap::array_allocate`    | `libjvm.dylib` |
+|  3.6% |       2 | `InstanceKlass::allocate_instance` | `libjvm.dylib` |
 
 ##### `InstanceKlass::allocate_objArray` (`libjvm.dylib`)
 
@@ -1708,17 +1709,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 98.1% |      52 | `OptoRuntime::new_array_C` | `libjvm.dylib` |
 |  1.9% |       1 | `_new_array_Java`          | `<unknown>`    |
 
-##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
-
-|      % | Samples | Caller                   | Location       |
-| -----: | ------: | ------------------------ | -------------- |
-| 100.0% |      47 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
-
 ##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
 
 |      % | Samples | Caller              | Location       |
 | -----: | ------: | ------------------- | -------------- |
 | 100.0% |      47 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
+
+|      % | Samples | Caller                   | Location       |
+| -----: | ------: | ------------------------ | -------------- |
+| 100.0% |      47 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
 
 ##### `PlatformMonitor::wait` (`libjvm.dylib`)
 
@@ -1760,11 +1761,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------- | -------------- |
 | 100.0% |      21 | `Compile::Code_Gen` | `libjvm.dylib` |
 
-##### `Compile::Optimize` (`libjvm.dylib`)
+##### `Compilation::Compilation` (`libjvm.dylib`)
 
-|      % | Samples | Caller             | Location       |
-| -----: | ------: | ------------------ | -------------- |
-| 100.0% |      17 | `Compile::Compile` | `libjvm.dylib` |
+|      % | Samples | Caller                     | Location       |
+| -----: | ------: | -------------------------- | -------------- |
+| 100.0% |      17 | `Compiler::compile_method` | `libjvm.dylib` |
 
 ##### `Compilation::compile_method` (`libjvm.dylib`)
 
@@ -1772,11 +1773,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | -------------- |
 | 100.0% |      17 | `Compilation::Compilation` | `libjvm.dylib` |
 
-##### `Compilation::Compilation` (`libjvm.dylib`)
+##### `Compile::Optimize` (`libjvm.dylib`)
 
-|      % | Samples | Caller                     | Location       |
-| -----: | ------: | -------------------------- | -------------- |
-| 100.0% |      17 | `Compiler::compile_method` | `libjvm.dylib` |
+|      % | Samples | Caller             | Location       |
+| -----: | ------: | ------------------ | -------------- |
+| 100.0% |      17 | `Compile::Compile` | `libjvm.dylib` |
 
 ##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
 
@@ -1809,29 +1810,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------- | -------------- |
 | 100.0% |      13 | `MemAllocator::mem_allocate_inside_tlab_slow` | `libjvm.dylib` |
 
-##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
-
-|      % | Samples | Caller                                         | Location       |
-| -----: | ------: | ---------------------------------------------- | -------------- |
-| 100.0% |      11 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
-
 ##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
 
 |      % | Samples | Caller                            | Location       |
 | -----: | ------: | --------------------------------- | -------------- |
 | 100.0% |      11 | `G1EvacuateRegionsBaseTask::work` | `libjvm.dylib` |
 
-##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
+##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
 
-|      % | Samples | Caller                           | Location       |
-| -----: | ------: | -------------------------------- | -------------- |
-| 100.0% |      10 | `PhaseIdealLoop::PhaseIdealLoop` | `libjvm.dylib` |
+|      % | Samples | Caller                                         | Location       |
+| -----: | ------: | ---------------------------------------------- | -------------- |
+| 100.0% |      11 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
 
 ##### `PhaseIdealLoop::PhaseIdealLoop` (`libjvm.dylib`)
 
 |      % | Samples | Caller                     | Location       |
 | -----: | ------: | -------------------------- | -------------- |
 | 100.0% |      10 | `PhaseIdealLoop::optimize` | `libjvm.dylib` |
+
+##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
+
+|      % | Samples | Caller                           | Location       |
+| -----: | ------: | -------------------------------- | -------------- |
+| 100.0% |      10 | `PhaseIdealLoop::PhaseIdealLoop` | `libjvm.dylib` |
 
 ##### `PhaseIdealLoop::optimize` (`libjvm.dylib`)
 
@@ -1846,12 +1847,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------- | -------------- |
 | 100.0% |       8 | `Compilation::compile_java_method` | `libjvm.dylib` |
 
-##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
+##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
 
-|     % | Samples | Caller                          | Location       |
-| ----: | ------: | ------------------------------- | -------------- |
-| 75.0% |       6 | `G1PrepareEvacuationTask::work` | `libjvm.dylib` |
-| 25.0% |       2 | `G1FullGCAdjustTask::work`      | `libjvm.dylib` |
+|      % | Samples | Caller                                  | Location       |
+| -----: | ------: | --------------------------------------- | -------------- |
+| 100.0% |       8 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
 
 ##### `G1RegionMarkStatsCache::add_live_words` (`libjvm.dylib`)
 
@@ -1859,11 +1859,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------- | -------------- |
 | 100.0% |       8 | `G1FullGCMarker::mark_object` | `libjvm.dylib` |
 
-##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
+##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                  | Location       |
-| -----: | ------: | --------------------------------------- | -------------- |
-| 100.0% |       8 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+|     % | Samples | Caller                          | Location       |
+| ----: | ------: | ------------------------------- | -------------- |
+| 75.0% |       6 | `G1PrepareEvacuationTask::work` | `libjvm.dylib` |
+| 25.0% |       2 | `G1FullGCAdjustTask::work`      | `libjvm.dylib` |
 
 ##### `CompilationPolicy::event` (`libjvm.dylib`)
 
@@ -1891,19 +1892,31 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------- | -------------- |
 | 100.0% |       7 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
 
-##### `CompileBroker::compile_method` (`libjvm.dylib`)
-
-|     % | Samples | Caller                                        | Location       |
-| ----: | ------: | --------------------------------------------- | -------------- |
-| 83.3% |       5 | `CompileBroker::compile_method`               | `libjvm.dylib` |
-| 83.3% |       5 | `CompilationPolicy::event`                    | `libjvm.dylib` |
-| 16.7% |       1 | `CompilationPolicy::method_back_branch_event` | `libjvm.dylib` |
-
 ##### `Compilation::build_hir` (`libjvm.dylib`)
 
 |      % | Samples | Caller                             | Location       |
 | -----: | ------: | ---------------------------------- | -------------- |
 | 100.0% |       6 | `Compilation::compile_java_method` | `libjvm.dylib` |
+
+##### `CompileBroker::compile_method` (`libjvm.dylib`)
+
+|     % | Samples | Caller                                        | Location       |
+| ----: | ------: | --------------------------------------------- | -------------- |
+| 83.3% |       5 | `CompilationPolicy::event`                    | `libjvm.dylib` |
+| 83.3% |       5 | `CompileBroker::compile_method`               | `libjvm.dylib` |
+| 16.7% |       1 | `CompilationPolicy::method_back_branch_event` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
+
+|      % | Samples | Caller                            | Location       |
+| -----: | ------: | --------------------------------- | -------------- |
+| 100.0% |       6 | `VM_G1CollectForAllocation::doit` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                              | Location       |
+| -----: | ------: | --------------------------------------------------- | -------------- |
+| 100.0% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint` | `libjvm.dylib` |
 
 ##### `G1PrepareEvacuationTask::work` (`libjvm.dylib`)
 
@@ -1917,17 +1930,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------------------- | -------------- |
 | 100.0% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
 
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+##### `Compile::optimize_loops` (`libjvm.dylib`)
 
-|      % | Samples | Caller                                              | Location       |
-| -----: | ------: | --------------------------------------------------- | -------------- |
-| 100.0% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
-
-|      % | Samples | Caller                            | Location       |
-| -----: | ------: | --------------------------------- | -------------- |
-| 100.0% |       6 | `VM_G1CollectForAllocation::doit` | `libjvm.dylib` |
+|      % | Samples | Caller              | Location       |
+| -----: | ------: | ------------------- | -------------- |
+| 100.0% |       5 | `Compile::Optimize` | `libjvm.dylib` |
 
 ##### `CompileBroker::compile_method_base` (`libjvm.dylib`)
 
@@ -1935,29 +1942,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------- | -------------- |
 | 100.0% |       5 | `CompileBroker::compile_method` | `libjvm.dylib` |
 
-##### `Compile::optimize_loops` (`libjvm.dylib`)
-
-|      % | Samples | Caller              | Location       |
-| -----: | ------: | ------------------- | -------------- |
-| 100.0% |       5 | `Compile::Optimize` | `libjvm.dylib` |
-
 ##### `I2C/C2I adapters(0xbbaa)` (`<unknown>`)
 
 |      % | Samples | Caller  | Location                                    |
 | -----: | ------: | ------- | ------------------------------------------- |
 | 100.0% |       2 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
-##### `vtable stub` (`<unknown>`)
-
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
 ##### `I2C/C2I adapters(0xb)` (`<unknown>`)
 
 |      % | Samples | Caller     | Location                            |
 | -----: | ------: | ---------- | ----------------------------------- |
 | 100.0% |       1 | `<init>()` | `scala.collection.AbstractIterator` |
+
+##### `vtable stub` (`<unknown>`)
+
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 #### Callees
 
@@ -2077,8 +2078,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 50.0% |     676 | `distance(Double[], Double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 |  5.6% |      76 | `get(int)`                     | `java.util.ArrayList`                                      |
 |  0.7% |       9 | `zero_blocks`                  | `<unknown>`                                                |
-|  0.1% |       2 | `_new_array_Java`              | `<unknown>`                                                |
 |  0.1% |       2 | `SafepointBlob`                | `<unknown>`                                                |
+|  0.1% |       2 | `_new_array_Java`              | `<unknown>`                                                |
 
 ##### `park(boolean, long)` (`jdk.internal.misc.Unsafe`)
 
@@ -2094,7 +2095,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 98.6% |   1,318 | `Parker::park`                                 | `libjvm.dylib`            |
 |  0.7% |      10 | `pthread_jit_write_protect_np`                 | `libsystem_pthread.dylib` |
 |  0.1% |       2 | `JavaThreadParkedState::JavaThreadParkedState` | `libjvm.dylib`            |
-|  0.1% |       1 | `pthread_mutex_unlock`                         | `libsystem_pthread.dylib` |
+|  0.1% |       1 | `java_lang_Thread::set_thread_status`          | `libjvm.dylib`            |
 |  0.1% |       1 | `os::current_thread_enable_wx`                 | `libjvm.dylib`            |
 
 ##### `Parker::park` (`libjvm.dylib`)
@@ -2103,8 +2104,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------- | ------------------------- |
 | 99.5% |   1,312 | `__psynch_cvwait`                | `libsystem_kernel.dylib`  |
 |  0.2% |       2 | `_pthread_cond_wait`             | `libsystem_pthread.dylib` |
-|  0.1% |       1 | `_pthread_mutex_droplock`        | `libsystem_pthread.dylib` |
 |  0.1% |       1 | `JavaFrameAnchor::make_walkable` | `libjvm.dylib`            |
+|  0.1% |       1 | `_pthread_mutex_droplock`        | `libsystem_pthread.dylib` |
 |  0.1% |       1 | `stub:pthread_mutex_unlock`      | `libjvm.dylib`            |
 
 ##### `park()` (`java.util.concurrent.locks.LockSupport`)
@@ -2166,8 +2167,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ----------------------------------- | ---------------------------------------- |
 | 93.2% |     717 | `park()`                            | `java.util.concurrent.locks.LockSupport` |
 |  6.2% |      48 | `parkUntil(long)`                   | `java.util.concurrent.locks.LockSupport` |
-|  0.1% |       1 | `setCurrentBlocker(Object)`         | `java.util.concurrent.locks.LockSupport` |
 |  0.1% |       1 | `compareAndExchangeCtl(long, long)` | `java.util.concurrent.ForkJoinPool`      |
+|  0.1% |       1 | `setCurrentBlocker(Object)`         | `java.util.concurrent.locks.LockSupport` |
 
 ##### `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -2176,19 +2177,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 1.8% |      12 | `doubleValue()` | `java.lang.Double` |
 | 0.7% |       5 | `SafepointBlob` | `<unknown>`        |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|     % | Samples | Callee                            | Location                                               |
-| ----: | ------: | --------------------------------- | ------------------------------------------------------ |
-| 99.4% |     529 | `invoke()`                        | `java.util.concurrent.ForkJoinTask`                    |
-|  0.2% |       1 | `randomSample(int, List, Random)` | `org.renaissance.jdk.concurrent.JavaKMeans`            |
-|  0.2% |       1 | `<init>(JavaKMeans, Map)`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`)
 
 |      % | Samples | Callee                         | Location                                    |
 | -----: | ------: | ------------------------------ | ------------------------------------------- |
 | 100.0% |     532 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|     % | Samples | Callee                            | Location                                               |
+| ----: | ------: | --------------------------------- | ------------------------------------------------------ |
+| 99.4% |     529 | `invoke()`                        | `java.util.concurrent.ForkJoinTask`                    |
+|  0.2% |       1 | `<init>(JavaKMeans, Map)`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+|  0.2% |       1 | `randomSample(int, List, Random)` | `org.renaissance.jdk.concurrent.JavaKMeans`            |
 
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -2290,18 +2291,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 45.7% |     102 | `WorkerThread::run`             | `libjvm.dylib` |
 | 43.9% |      98 | `JavaThread::thread_main_inner` | `libjvm.dylib` |
 |  5.8% |      13 | `VMThread::run`                 | `libjvm.dylib` |
-|  2.2% |       5 | `WatcherThread::run`            | `libjvm.dylib` |
 |  2.2% |       5 | `ConcurrentGCThread::run`       | `libjvm.dylib` |
+|  2.2% |       5 | `WatcherThread::run`            | `libjvm.dylib` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
-|     % | Samples | Callee                                            | Location              |
-| ----: | ------: | ------------------------------------------------- | --------------------- |
-| 45.7% |      84 | `toArray()`                                       | `java.util.ArrayList` |
-| 34.2% |      63 | `arrayof_oop_disjoint_arraycopy`                  | `<unknown>`           |
-| 17.4% |      32 | `grow(int)`                                       | `java.util.ArrayList` |
-|  0.5% |       1 | `G1BarrierSet::invalidate`                        | `libjvm.dylib`        |
-|  0.5% |       1 | `G1BarrierSetRuntime::write_ref_array_post_entry` | `libjvm.dylib`        |
+|     % | Samples | Callee                               | Location              |
+| ----: | ------: | ------------------------------------ | --------------------- |
+| 45.7% |      84 | `toArray()`                          | `java.util.ArrayList` |
+| 34.2% |      63 | `arrayof_oop_disjoint_arraycopy`     | `<unknown>`           |
+| 17.4% |      32 | `grow(int)`                          | `java.util.ArrayList` |
+|  0.5% |       1 | `G1BarrierSet::invalidate`           | `libjvm.dylib`        |
+|  0.5% |       1 | `G1BarrierSet::write_ref_array_work` | `libjvm.dylib`        |
 
 ##### `toArray()` (`java.util.ArrayList`)
 
@@ -2349,9 +2350,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------------------------------------- | ------------------------- |
 | 91.5% |      65 | `__psynch_cvsignal`                            | `libsystem_kernel.dylib`  |
 |  2.8% |       2 | `pthread_jit_write_protect_np`                 | `libsystem_pthread.dylib` |
-|  1.4% |       1 | `pthread_dependency_wait_np.cold.3`            | `libsystem_pthread.dylib` |
-|  1.4% |       1 | `stub:pthread_jit_write_protect_np`            | `libjvm.dylib`            |
 |  1.4% |       1 | `FastThreadsListHandle::FastThreadsListHandle` | `libjvm.dylib`            |
+|  1.4% |       1 | `Parker::unpark`                               | `libjvm.dylib`            |
+|  1.4% |       1 | `pthread_dependency_wait_np.cold.3`            | `libsystem_pthread.dylib` |
+
+##### `_new_array_Java` (`<unknown>`)
+
+|     % | Samples | Callee                                             | Location                  |
+| ----: | ------: | -------------------------------------------------- | ------------------------- |
+| 90.6% |      58 | `OptoRuntime::new_array_C`                         | `libjvm.dylib`            |
+|  3.1% |       2 | `CardTableBarrierSet::on_slowpath_allocation_exit` | `libjvm.dylib`            |
+|  1.6% |       1 | `InstanceKlass::allocate_objArray`                 | `libjvm.dylib`            |
+|  1.6% |       1 | `oopFactory::new_typeArray`                        | `libjvm.dylib`            |
+|  1.6% |       1 | `pthread_jit_write_protect_np`                     | `libsystem_pthread.dylib` |
 
 ##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
 
@@ -2360,16 +2371,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 89.1% |      57 | `forward_copy_longs`       | `<unknown>`     |
 |  3.1% |       2 | `tlv_get_addr`             | `libdyld.dylib` |
 |  1.6% |       1 | `G1BarrierSet::invalidate` | `libjvm.dylib`  |
-
-##### `_new_array_Java` (`<unknown>`)
-
-|     % | Samples | Callee                                             | Location                  |
-| ----: | ------: | -------------------------------------------------- | ------------------------- |
-| 90.6% |      58 | `OptoRuntime::new_array_C`                         | `libjvm.dylib`            |
-|  3.1% |       2 | `CardTableBarrierSet::on_slowpath_allocation_exit` | `libjvm.dylib`            |
-|  1.6% |       1 | `oopFactory::new_typeArray`                        | `libjvm.dylib`            |
-|  1.6% |       1 | `pthread_jit_write_protect_np`                     | `libsystem_pthread.dylib` |
-|  1.6% |       1 | `InstanceKlass::allocate_objArray`                 | `libjvm.dylib`            |
 
 ##### `C2Compiler::compile_method` (`libjvm.dylib`)
 
@@ -2394,8 +2395,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------- | -------------- |
 | 89.7% |      52 | `InstanceKlass::allocate_objArray`     | `libjvm.dylib` |
 |  5.2% |       3 | `CollectedHeap::array_allocate`        | `libjvm.dylib` |
-|  1.7% |       1 | `ObjArrayKlass::array_klass`           | `libjvm.dylib` |
 |  1.7% |       1 | `Klass::check_array_allocation_length` | `libjvm.dylib` |
+|  1.7% |       1 | `ObjArrayKlass::array_klass`           | `libjvm.dylib` |
+
+##### `CollectedHeap::array_allocate` (`libjvm.dylib`)
+
+|     % | Samples | Callee                   | Location       |
+| ----: | ------: | ------------------------ | -------------- |
+| 96.4% |      53 | `MemAllocator::allocate` | `libjvm.dylib` |
 
 ##### `MemAllocator::allocate` (`libjvm.dylib`)
 
@@ -2407,17 +2414,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  7.3% |       4 | `ObjArrayAllocator::initialize`               | `libjvm.dylib`             |
 |  3.6% |       2 | `G1CollectedHeap::mem_allocate`               | `libjvm.dylib`             |
 
-##### `CollectedHeap::array_allocate` (`libjvm.dylib`)
-
-|     % | Samples | Callee                   | Location       |
-| ----: | ------: | ------------------------ | -------------- |
-| 96.4% |      53 | `MemAllocator::allocate` | `libjvm.dylib` |
-
 ##### `InstanceKlass::allocate_objArray` (`libjvm.dylib`)
 
 |     % | Samples | Callee                          | Location       |
 | ----: | ------: | ------------------------------- | -------------- |
 | 98.1% |      52 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
+
+##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
+
+|      % | Samples | Callee                             | Location       |
+| -----: | ------: | ---------------------------------- | -------------- |
+| 100.0% |      47 | `G1FullGCMarker::complete_marking` | `libjvm.dylib` |
 
 ##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
 
@@ -2429,12 +2436,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  4.3% |       2 | `G1FullGCMarker::mark_object`                                                                              | `libjvm.dylib` |
 |  2.1% |       1 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` | `libjvm.dylib` |
 
-##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
-
-|      % | Samples | Callee                             | Location       |
-| -----: | ------: | ---------------------------------- | -------------- |
-| 100.0% |      47 | `G1FullGCMarker::complete_marking` | `libjvm.dylib` |
-
 ##### `PlatformMonitor::wait` (`libjvm.dylib`)
 
 |     % | Samples | Callee               | Location                  |
@@ -2445,13 +2446,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `Compile::Code_Gen` (`libjvm.dylib`)
 
-|     % | Samples | Callee                            | Location       |
-| ----: | ------: | --------------------------------- | -------------- |
-| 65.6% |      21 | `PhaseChaitin::Register_Allocate` | `libjvm.dylib` |
-|  9.4% |       3 | `PhaseOutput::Output`             | `libjvm.dylib` |
-|  9.4% |       3 | `PhaseCFG::do_global_code_motion` | `libjvm.dylib` |
-|  9.4% |       3 | `Matcher::match`                  | `libjvm.dylib` |
-|  3.1% |       1 | `PhaseOutput::install_code`       | `libjvm.dylib` |
+|     % | Samples | Callee                               | Location       |
+| ----: | ------: | ------------------------------------ | -------------- |
+| 65.6% |      21 | `PhaseChaitin::Register_Allocate`    | `libjvm.dylib` |
+|  9.4% |       3 | `Matcher::match`                     | `libjvm.dylib` |
+|  9.4% |       3 | `PhaseCFG::do_global_code_motion`    | `libjvm.dylib` |
+|  9.4% |       3 | `PhaseOutput::Output`                | `libjvm.dylib` |
+|  3.1% |       1 | `PhaseBlockLayout::PhaseBlockLayout` | `libjvm.dylib` |
 
 ##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
 
@@ -2471,28 +2472,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------------------------------------------- | -------------- |
 | 58.3% |      14 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
 | 33.3% |       8 | `G1FullGCMarker::publish_and_drain_oop_tasks`                   | `libjvm.dylib` |
-|  4.2% |       1 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
 |  4.2% |       1 | `G1FullGCMarker::follow_object`                                 | `libjvm.dylib` |
+|  4.2% |       1 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
 
 ##### `PhaseChaitin::Register_Allocate` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                     | Location       |
 | ----: | ------: | ------------------------------------------ | -------------- |
 | 23.8% |       5 | `PhaseChaitin::build_ifg_physical`         | `libjvm.dylib` |
-|  9.5% |       2 | `PhaseIFG::Compute_Effective_Degree`       | `libjvm.dylib` |
-|  9.5% |       2 | `PhaseChaitin::post_allocate_copy_removal` | `libjvm.dylib` |
-|  9.5% |       2 | `PhaseChaitin::Simplify`                   | `libjvm.dylib` |
 |  9.5% |       2 | `PhaseAggressiveCoalesce::insert_copies`   | `libjvm.dylib` |
+|  9.5% |       2 | `PhaseChaitin::Select`                     | `libjvm.dylib` |
+|  9.5% |       2 | `PhaseChaitin::Simplify`                   | `libjvm.dylib` |
+|  9.5% |       2 | `PhaseChaitin::post_allocate_copy_removal` | `libjvm.dylib` |
 
-##### `Compile::Optimize` (`libjvm.dylib`)
+##### `Compilation::Compilation` (`libjvm.dylib`)
 
-|     % | Samples | Callee                                 | Location       |
-| ----: | ------: | -------------------------------------- | -------------- |
-| 29.4% |       5 | `PhaseIdealLoop::optimize`             | `libjvm.dylib` |
-| 29.4% |       5 | `Compile::optimize_loops`              | `libjvm.dylib` |
-| 11.8% |       2 | `PhaseMacroExpand::expand_macro_nodes` | `libjvm.dylib` |
-|  5.9% |       1 | `PhaseCCP::do_transform`               | `libjvm.dylib` |
-|  5.9% |       1 | `Compile::final_graph_reshaping`       | `libjvm.dylib` |
+|      % | Samples | Callee                        | Location       |
+| -----: | ------: | ----------------------------- | -------------- |
+| 100.0% |      17 | `Compilation::compile_method` | `libjvm.dylib` |
 
 ##### `Compilation::compile_method` (`libjvm.dylib`)
 
@@ -2501,11 +2498,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 94.1% |      16 | `Compilation::compile_java_method`                   | `libjvm.dylib` |
 |  5.9% |       1 | `DebugInformationRecorder::DebugInformationRecorder` | `libjvm.dylib` |
 
-##### `Compilation::Compilation` (`libjvm.dylib`)
+##### `Compile::Optimize` (`libjvm.dylib`)
 
-|      % | Samples | Callee                        | Location       |
-| -----: | ------: | ----------------------------- | -------------- |
-| 100.0% |      17 | `Compilation::compile_method` | `libjvm.dylib` |
+|     % | Samples | Callee                                 | Location       |
+| ----: | ------: | -------------------------------------- | -------------- |
+| 29.4% |       5 | `Compile::optimize_loops`              | `libjvm.dylib` |
+| 29.4% |       5 | `PhaseIdealLoop::optimize`             | `libjvm.dylib` |
+| 11.8% |       2 | `PhaseMacroExpand::expand_macro_nodes` | `libjvm.dylib` |
+|  5.9% |       1 | `Compile::final_graph_reshaping`       | `libjvm.dylib` |
+|  5.9% |       1 | `PhaseCCP::PhaseCCP`                   | `libjvm.dylib` |
 
 ##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
 
@@ -2522,8 +2523,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------ | -------------- |
 | 50.0% |       8 | `Compilation::emit_lir`        | `libjvm.dylib` |
 | 37.5% |       6 | `Compilation::build_hir`       | `libjvm.dylib` |
-|  6.3% |       1 | `ciMethod::ensure_method_data` | `libjvm.dylib` |
 |  6.3% |       1 | `Compilation::emit_code_body`  | `libjvm.dylib` |
+|  6.3% |       1 | `ciMethod::ensure_method_data` | `libjvm.dylib` |
 
 ##### `CompileQueue::get` (`libjvm.dylib`)
 
@@ -2545,6 +2546,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | -------------- |
 | 100.0% |      13 | `G1CollectedHeap::attempt_allocation_slow` | `libjvm.dylib` |
 
+##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
+
+|      % | Samples | Callee                                   | Location       |
+| -----: | ------: | ---------------------------------------- | -------------- |
+| 100.0% |      11 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
+
 ##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                             | Location       |
@@ -2552,27 +2559,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 63.6% |       7 | `G1ParScanThreadState::trim_queue_to_threshold`    | `libjvm.dylib` |
 | 36.4% |       4 | `G1ParEvacuateFollowersClosure::offer_termination` | `libjvm.dylib` |
 
-##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
-
-|      % | Samples | Callee                                   | Location       |
-| -----: | ------: | ---------------------------------------- | -------------- |
-| 100.0% |      11 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
-
-##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
-
-|     % | Samples | Callee                                 | Location       |
-| ----: | ------: | -------------------------------------- | -------------- |
-| 40.0% |       4 | `PhaseIdealLoop::build_loop_late`      | `libjvm.dylib` |
-| 20.0% |       2 | `PhaseIdealLoop::Dominators`           | `libjvm.dylib` |
-| 10.0% |       1 | `Node::is_CFG`                         | `libjvm.dylib` |
-| 10.0% |       1 | `PhaseIdealLoop::split_if_with_blocks` | `libjvm.dylib` |
-| 10.0% |       1 | `IdealLoopTree::loop_predication`      | `libjvm.dylib` |
-
 ##### `PhaseIdealLoop::PhaseIdealLoop` (`libjvm.dylib`)
 
 |      % | Samples | Callee                               | Location       |
 | -----: | ------: | ------------------------------------ | -------------- |
 | 100.0% |      10 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
+
+##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
+
+|     % | Samples | Callee                            | Location       |
+| ----: | ------: | --------------------------------- | -------------- |
+| 40.0% |       4 | `PhaseIdealLoop::build_loop_late` | `libjvm.dylib` |
+| 20.0% |       2 | `PhaseIdealLoop::Dominators`      | `libjvm.dylib` |
+| 10.0% |       1 | `IdealLoopTree::loop_predication` | `libjvm.dylib` |
+| 10.0% |       1 | `MultiNode::is_CFG`               | `libjvm.dylib` |
+| 10.0% |       1 | `Node::is_CFG`                    | `libjvm.dylib` |
 
 ##### `PhaseIdealLoop::optimize` (`libjvm.dylib`)
 
@@ -2588,6 +2589,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 25.0% |       2 | `BlockList::iterate_forward`     | `libjvm.dylib` |
 | 12.5% |       1 | `ControlFlowOptimizer::optimize` | `libjvm.dylib` |
 
+##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
+
+|     % | Samples | Callee                                                                                               | Location       |
+| ----: | ------: | ---------------------------------------------------------------------------------------------------- | -------------- |
+| 25.0% |       2 | `ClassLoaderData::oops_do`                                                                           | `libjvm.dylib` |
+| 25.0% |       2 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| 12.5% |       1 | `G1FullGCMarker::follow_object`                                                                      | `libjvm.dylib` |
+
 ##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                                             | Location       |
@@ -2595,21 +2604,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 37.5% |       3 | `G1PrepareEvacuationTask::G1PrepareRegionsClosure::do_heap_region` | `libjvm.dylib` |
 | 25.0% |       2 | `G1AdjustRegionClosure::do_heap_region`                            | `libjvm.dylib` |
 
-##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
-
-|     % | Samples | Callee                                                                                               | Location       |
-| ----: | ------: | ---------------------------------------------------------------------------------------------------- | -------------- |
-| 25.0% |       2 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
-| 25.0% |       2 | `ClassLoaderData::oops_do`                                                                           | `libjvm.dylib` |
-| 12.5% |       1 | `G1FullGCMarker::follow_object`                                                                      | `libjvm.dylib` |
-
 ##### `CompilationPolicy::event` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                        | Location       |
 | ----: | ------: | --------------------------------------------- | -------------- |
 | 71.4% |       5 | `CompileBroker::compile_method`               | `libjvm.dylib` |
-| 14.3% |       1 | `InstanceKlass::lookup_osr_nmethod`           | `libjvm.dylib` |
 | 14.3% |       1 | `CompilationPolicy::method_back_branch_event` | `libjvm.dylib` |
+| 14.3% |       1 | `InstanceKlass::lookup_osr_nmethod`           | `libjvm.dylib` |
 
 ##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
 
@@ -2628,28 +2629,40 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                                   | Location       |
 | ----: | ------: | -------------------------------------------------------- | -------------- |
-| 28.6% |       2 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` | `libjvm.dylib` |
 | 28.6% |       2 | `G1ParScanThreadState::do_partial_array`                 | `libjvm.dylib` |
+| 28.6% |       2 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` | `libjvm.dylib` |
 | 14.3% |       1 | `_Copy_disjoint_words`                                   | `libjvm.dylib` |
-| 14.3% |       1 | `fwd_copy_drain`                                         | `libjvm.dylib` |
 | 14.3% |       1 | `fwd_copy_again`                                         | `libjvm.dylib` |
-
-##### `CompileBroker::compile_method` (`libjvm.dylib`)
-
-|     % | Samples | Callee                                  | Location       |
-| ----: | ------: | --------------------------------------- | -------------- |
-| 83.3% |       5 | `CompileBroker::compile_method_base`    | `libjvm.dylib` |
-| 83.3% |       5 | `CompileBroker::compile_method`         | `libjvm.dylib` |
-| 16.7% |       1 | `DirectivesStack::getMatchingDirective` | `libjvm.dylib` |
+| 14.3% |       1 | `fwd_copy_drain`                                         | `libjvm.dylib` |
 
 ##### `Compilation::build_hir` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                       | Location       |
 | ----: | ------: | -------------------------------------------- | -------------- |
 | 50.0% |       3 | `IR::IR`                                     | `libjvm.dylib` |
+| 16.7% |       1 | `Constant::visit`                            | `libjvm.dylib` |
 | 16.7% |       1 | `GlobalValueNumbering::GlobalValueNumbering` | `libjvm.dylib` |
 | 16.7% |       1 | `IR::compute_code`                           | `libjvm.dylib` |
-| 16.7% |       1 | `Constant::visit`                            | `libjvm.dylib` |
+
+##### `CompileBroker::compile_method` (`libjvm.dylib`)
+
+|     % | Samples | Callee                                  | Location       |
+| ----: | ------: | --------------------------------------- | -------------- |
+| 83.3% |       5 | `CompileBroker::compile_method`         | `libjvm.dylib` |
+| 83.3% |       5 | `CompileBroker::compile_method_base`    | `libjvm.dylib` |
+| 16.7% |       1 | `DirectivesStack::getMatchingDirective` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
+
+|      % | Samples | Callee                                                     | Location       |
+| -----: | ------: | ---------------------------------------------------------- | -------------- |
+| 100.0% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+
+|      % | Samples | Callee                      | Location       |
+| -----: | ------: | --------------------------- | -------------- |
+| 100.0% |       6 | `G1YoungCollector::collect` | `libjvm.dylib` |
 
 ##### `G1PrepareEvacuationTask::work` (`libjvm.dylib`)
 
@@ -2661,22 +2674,16 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                           | Location       |
 | ----: | ------: | ------------------------------------------------ | -------------- |
-| 33.3% |       2 | `G1YoungCollector::pre_evacuate_collection_set`  | `libjvm.dylib` |
 | 33.3% |       2 | `G1YoungCollector::post_evacuate_collection_set` | `libjvm.dylib` |
+| 33.3% |       2 | `G1YoungCollector::pre_evacuate_collection_set`  | `libjvm.dylib` |
 | 16.7% |       1 | `G1HeapPrinterMark::~G1HeapPrinterMark`          | `libjvm.dylib` |
 | 16.7% |       1 | `G1SurvRateGroup::stop_adding_regions`           | `libjvm.dylib` |
 
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+##### `Compile::optimize_loops` (`libjvm.dylib`)
 
-|      % | Samples | Callee                      | Location       |
-| -----: | ------: | --------------------------- | -------------- |
-| 100.0% |       6 | `G1YoungCollector::collect` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
-
-|      % | Samples | Callee                                                     | Location       |
-| -----: | ------: | ---------------------------------------------------------- | -------------- |
-| 100.0% |       6 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
+|      % | Samples | Callee                     | Location       |
+| -----: | ------: | -------------------------- | -------------- |
+| 100.0% |       5 | `PhaseIdealLoop::optimize` | `libjvm.dylib` |
 
 ##### `CompileBroker::compile_method_base` (`libjvm.dylib`)
 
@@ -2684,12 +2691,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------ | -------------- |
 | 80.0% |       4 | `Mutex::lock`                        | `libjvm.dylib` |
 | 20.0% |       1 | `CompileBroker::create_compile_task` | `libjvm.dylib` |
-
-##### `Compile::optimize_loops` (`libjvm.dylib`)
-
-|      % | Samples | Callee                     | Location       |
-| -----: | ------: | -------------------------- | -------------- |
-| 100.0% |       5 | `PhaseIdealLoop::optimize` | `libjvm.dylib` |
 
 ## Hottest call stacks
 
@@ -2711,11 +2712,11 @@ Common call stack: `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.Fo
 |  1.5% |      83 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  1.4% |      81 | `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |  1.3% |      75 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  1.2% |      70 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |  1.2% |      70 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  1.2% |      70 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |  1.2% |      66 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) |
 |  1.1% |      62 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  1.1% |      60 | `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  0.9% |      51 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  0.8% |      48 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  0.8% |      48 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `parkUntil(long)` (`java.util.concurrent.locks.LockSupport`) ← `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|  0.8% |      48 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |

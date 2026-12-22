@@ -137,8 +137,8 @@ Categories accounting for at least 1.0% of self size.
 | 0.3% | 1.83 MiB |       3 | `getObjectType(String)`                                                               | `org.jetbrains.org.objectweb.asm.Type`                                                             |
 | 0.2% | 1.55 MiB |       3 | `ensureCapacity()`                                                                    | `com.intellij.lang.impl.PsiBuilderImpl$MyTreeStructure`                                            |
 | 0.2% |  1.5 MiB |       3 | `identifier(String)`                                                                  | `org.jetbrains.kotlin.name.Name`                                                                   |
-| 0.2% |  1.5 MiB |       2 | `readUtf(int, int, char[])`                                                           | `org.jetbrains.org.objectweb.asm.ClassReader`                                                      |
 | 0.2% |  1.5 MiB |       3 | `extractDeprecationAnnotationInfoPerUseSite(List, boolean, FirSession, List)`         | `org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt`                                         |
+| 0.2% |  1.5 MiB |       2 | `fromString(String, boolean)`                                                         | `org.jetbrains.kotlin.name.ClassId$Companion`                                                      |
 
 #### Lines
 
@@ -355,17 +355,17 @@ Lines with the largest contribution to each function's self size.
 | -----: | ------: | ------: | ----------------------------------- |
 | 100.0% | 1.5 MiB |       3 | `org.jetbrains.kotlin.name.Name:62` |
 
-##### `readUtf(int, int, char[])` (`org.jetbrains.org.objectweb.asm.ClassReader`)
-
-|      % |    Size | Samples | Location                                           |
-| -----: | ------: | ------: | -------------------------------------------------- |
-| 100.0% | 1.5 MiB |       2 | `org.jetbrains.org.objectweb.asm.ClassReader:3886` |
-
 ##### `extractDeprecationAnnotationInfoPerUseSite(List, boolean, FirSession, List)` (`org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt`)
 
 |      % |    Size | Samples | Location                                                       |
 | -----: | ------: | ------: | -------------------------------------------------------------- |
 | 100.0% | 1.5 MiB |       3 | `org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt:541` |
+
+##### `fromString(String, boolean)` (`org.jetbrains.kotlin.name.ClassId$Companion`)
+
+|      % |    Size | Samples | Location                                          |
+| -----: | ------: | ------: | ------------------------------------------------- |
+| 100.0% | 1.5 MiB |       2 | `org.jetbrains.kotlin.name.ClassId$Companion:144` |
 
 #### Callers
 
@@ -507,9 +507,9 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | --------: | ------: | ------------------------------------ | --------------------------------------------------------------------------- |
 | 25.0% | 1,022 KiB |       1 | `acceptChildren(FirVisitor, Object)` | `org.jetbrains.kotlin.fir.expressions.impl.FirImplicitInvokeCallImpl`       |
 | 25.0% | 1,022 KiB |       1 | `getAnnotations()`                   | `org.jetbrains.kotlin.fir.expressions.impl.FirReturnExpressionImpl`         |
-| 12.5% |   511 KiB |       1 | `getTypeArguments()`                 | `org.jetbrains.kotlin.fir.expressions.impl.FirPropertyAccessExpressionImpl` |
-| 12.5% |   511 KiB |       1 | `acceptChildren(FirVisitor, Object)` | `org.jetbrains.kotlin.fir.types.impl.FirResolvedTypeRefImpl`                |
 | 12.5% |   511 KiB |       1 | `acceptChildren(FirVisitor, Object)` | `org.jetbrains.kotlin.fir.expressions.impl.FirPropertyAccessExpressionImpl` |
+| 12.5% |   511 KiB |       1 | `acceptChildren(FirVisitor, Object)` | `org.jetbrains.kotlin.fir.types.impl.FirResolvedTypeRefImpl`                |
+| 12.5% |   511 KiB |       1 | `getContextArguments()`              | `org.jetbrains.kotlin.fir.expressions.impl.FirImplicitInvokeCallImpl`       |
 
 ##### `newString(byte[], int, int)` (`java.lang.StringLatin1`)
 
@@ -539,8 +539,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 |     % |    Size | Samples | Caller                                 | Location                                                                                  |
 | ----: | ------: | ------: | -------------------------------------- | ----------------------------------------------------------------------------------------- |
 | 16.7% | 511 KiB |       1 | `defaultType(FirClassLikeDeclaration)` | `org.jetbrains.kotlin.fir.resolve.ScopeUtilsKt`                                           |
-| 16.7% | 511 KiB |       1 | `getTypeParameterSymbols()`            | `org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol`                                 |
 | 16.7% | 511 KiB |       1 | `getNonDispatchParameters(IrFunction)` | `org.jetbrains.kotlin.ir.util.IrUtilsKt`                                                  |
+| 16.7% | 511 KiB |       1 | `getTypeParameterSymbols()`            | `org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol`                                 |
 | 16.7% | 511 KiB |       1 | `ensureEntryArrayMutable()`            | `org.jetbrains.kotlin.protobuf.SmallSortedMap`                                            |
 | 16.7% | 511 KiB |       1 | `computeTypeArgumentTypes(Candidate)`  | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer` |
 
@@ -636,12 +636,6 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 66.7% | 1,022 KiB |       2 | `guessByFirstCharacter(String)`                                     | `org.jetbrains.kotlin.name.Name`                            |
 | 33.3% |   511 KiB |       1 | `propertyNameFromAccessorMethodName(Name, String, boolean, String)` | `org.jetbrains.kotlin.load.java.PropertiesConventionUtilKt` |
 
-##### `readUtf(int, int, char[])` (`org.jetbrains.org.objectweb.asm.ClassReader`)
-
-|      % |    Size | Samples | Caller                 | Location                                      |
-| -----: | ------: | ------: | ---------------------- | --------------------------------------------- |
-| 100.0% | 1.5 MiB |       2 | `readUtf(int, char[])` | `org.jetbrains.org.objectweb.asm.ClassReader` |
-
 ##### `extractDeprecationAnnotationInfoPerUseSite(List, boolean, FirSession, List)` (`org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt`)
 
 |     % |      Size | Samples | Caller                                                                                | Location                                                   |
@@ -649,32 +643,38 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 66.7% | 1,022 KiB |       2 | `getDeprecationsProviderFromAnnotations(List, FirSession, boolean, List)`             | `org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt` |
 | 33.3% |   511 KiB |       1 | `extractDeprecationInfoPerUseSite(FirAnnotationContainer, FirSession, List, boolean)` | `org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt` |
 
+##### `fromString(String, boolean)` (`org.jetbrains.kotlin.name.ClassId$Companion`)
+
+|      % |    Size | Samples | Caller                          | Location                                                                |
+| -----: | ------: | ------: | ------------------------------- | ----------------------------------------------------------------------- |
+| 100.0% | 1.5 MiB |       2 | `getClassId(NameResolver, int)` | `org.jetbrains.kotlin.serialization.deserialization.NameResolverUtilKt` |
+
 ### Total size
 
 Functions with the most bytes allocated within the function and its callees. Every value includes callees.
 
-|      % |    Size | Samples | Function                                                                                                                                      | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 679 MiB |     645 | `run(String[])`                                                                                                                               | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 100.0% | 679 MiB |     645 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.preloading.Preloader`             |
-|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
-|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-|  57.2% | 389 MiB |     525 | `invokeStatic(Object, Object)`                                                                                                                | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800`    |
-|  57.2% | 389 MiB |     525 | `invoke(Object, Object, Object)`                                                                                                              | `java.lang.invoke.LambdaForm$MH.0x000000030100e000`     |
-|  57.2% | 389 MiB |     525 | `invokeExact_MT(Object, Object, Object, Object)`                                                                                              | `java.lang.invoke.Invokers$Holder`                      |
-|  57.2% | 389 MiB |     525 | `invokeImpl(Object, Object[])`                                                                                                                | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
-|  57.2% | 389 MiB |     525 | `invoke(Object, Object[])`                                                                                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
-|  57.2% | 389 MiB |     525 | `invoke(Object, Object[])`                                                                                                                    | `java.lang.reflect.Method`                              |
-|  45.5% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)`                                            | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  45.5% | 309 MiB |     524 | `doMain(CLICompiler, String[])`                                                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  45.3% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                                                                   | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])`                                                                                      | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])`                                                                                                | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                                                                        | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  44.3% | 301 MiB |     520 | `runPhasedPipeline(ArgumentsPipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)`                                           | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+|      % |    Size | Samples | Function                                                                                           | Location                                                |
+| -----: | ------: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 679 MiB |     645 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.preloading.Preloader`             |
+| 100.0% | 679 MiB |     645 | `run(String[])`                                                                                    | `org.jetbrains.kotlin.preloading.Preloader`             |
+|  57.2% | 389 MiB |     525 | `invoke(Object, Object, Object)`                                                                   | `java.lang.invoke.LambdaForm$MH.0x000000030100e000`     |
+|  57.2% | 389 MiB |     525 | `invoke(Object, Object[])`                                                                         | `java.lang.reflect.Method`                              |
+|  57.2% | 389 MiB |     525 | `invoke(Object, Object[])`                                                                         | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
+|  57.2% | 389 MiB |     525 | `invokeExact_MT(Object, Object, Object, Object)`                                                   | `java.lang.invoke.Invokers$Holder`                      |
+|  57.2% | 389 MiB |     525 | `invokeImpl(Object, Object[])`                                                                     | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
+|  57.2% | 389 MiB |     525 | `invokeStatic(Object, Object)`                                                                     | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800`    |
+|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
+|  45.5% | 309 MiB |     524 | `doMain(CLICompiler, String[])`                                                                    | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|  45.5% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|  45.3% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                             | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|  45.3% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                        | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
+|  45.3% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])`                                                     | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
+|  45.3% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])`                                           | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
+|  44.3% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)`                             | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+|  44.3% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)`                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+|  44.3% | 301 MiB |     520 | `execImpl(MessageCollector, Services, CommonCompilerArguments)`                                    | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
+|  44.3% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                     | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
 #### Categories
 
@@ -684,51 +684,51 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Samples | Function                                                                    | Location                                             |
 | ----: | -------: | ------: | --------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 57.2% |  389 MiB |     525 | `invokeStatic(Object, Object)`                                              | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800` |
 | 57.2% |  389 MiB |     525 | `invoke(Object, Object, Object)`                                            | `java.lang.invoke.LambdaForm$MH.0x000000030100e000`  |
+| 57.2% |  389 MiB |     525 | `invoke(Object, Object[])`                                                  | `java.lang.reflect.Method`                           |
+| 57.2% |  389 MiB |     525 | `invoke(Object, Object[])`                                                  | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
 | 57.2% |  389 MiB |     525 | `invokeExact_MT(Object, Object, Object, Object)`                            | `java.lang.invoke.Invokers$Holder`                   |
 | 57.2% |  389 MiB |     525 | `invokeImpl(Object, Object[])`                                              | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 57.2% |  389 MiB |     525 | `invoke(Object, Object[])`                                                  | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 57.2% |  389 MiB |     525 | `invoke(Object, Object[])`                                                  | `java.lang.reflect.Method`                           |
+| 57.2% |  389 MiB |     525 | `invokeStatic(Object, Object)`                                              | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800` |
 | 36.9% |  250 MiB |      61 | `<init>(int)`                                                               | `java.io.ByteArrayOutputStream`                      |
-| 12.2% | 82.7 MiB |       7 | `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` | `java.security.AccessController`                     |
 | 12.2% | 82.7 MiB |       7 | `doPrivileged(PrivilegedExceptionAction, AccessControlContext)`             | `java.security.AccessController`                     |
-| 11.7% | 79.7 MiB |       1 | `initCEN(int, ZipCoder)`                                                    | `java.util.zip.ZipFile$Source`                       |
-| 11.7% | 79.7 MiB |       1 | `<init>(ZipFile$Source$Key, boolean, ZipCoder)`                             | `java.util.zip.ZipFile$Source`                       |
-| 11.7% | 79.7 MiB |       1 | `get(File, boolean, ZipCoder)`                                              | `java.util.zip.ZipFile$Source`                       |
-| 11.7% | 79.7 MiB |       1 | `<init>(ZipFile, ZipCoder, File, int)`                                      | `java.util.zip.ZipFile$CleanableResource`            |
-| 11.7% | 79.7 MiB |       1 | `<init>(File, int, Charset)`                                                | `java.util.zip.ZipFile`                              |
-| 11.7% | 79.7 MiB |       1 | `<init>(File, int)`                                                         | `java.util.zip.ZipFile`                              |
+| 12.2% | 82.7 MiB |       7 | `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` | `java.security.AccessController`                     |
 | 11.7% | 79.7 MiB |       1 | `<init>(File, boolean, int, Runtime$Version)`                               | `java.util.jar.JarFile`                              |
-| 11.7% | 79.7 MiB |       1 | `getJarFile(URL)`                                                           | `jdk.internal.loader.URLClassPath$JarLoader`         |
-| 11.7% | 79.7 MiB |       1 | `run(): Void`                                                               | `jdk.internal.loader.URLClassPath$JarLoader$1`       |
-| 11.7% | 79.7 MiB |       1 | `run(): Object`                                                             | `jdk.internal.loader.URLClassPath$JarLoader$1`       |
+| 11.7% | 79.7 MiB |       1 | `<init>(File, int)`                                                         | `java.util.zip.ZipFile`                              |
+| 11.7% | 79.7 MiB |       1 | `<init>(File, int, Charset)`                                                | `java.util.zip.ZipFile`                              |
+| 11.7% | 79.7 MiB |       1 | `<init>(URL, URLStreamHandler, HashMap, AccessControlContext)`              | `jdk.internal.loader.URLClassPath$JarLoader`         |
+| 11.7% | 79.7 MiB |       1 | `<init>(ZipFile$Source$Key, boolean, ZipCoder)`                             | `java.util.zip.ZipFile$Source`                       |
+| 11.7% | 79.7 MiB |       1 | `<init>(ZipFile, ZipCoder, File, int)`                                      | `java.util.zip.ZipFile$CleanableResource`            |
+| 11.7% | 79.7 MiB |       1 | `doPrivileged(PrivilegedAction, AccessControlContext)`                      | `java.security.AccessController`                     |
 | 11.7% | 79.7 MiB |       1 | `ensureOpen()`                                                              | `jdk.internal.loader.URLClassPath$JarLoader`         |
+| 11.7% | 79.7 MiB |       1 | `executePrivileged(PrivilegedAction, AccessControlContext, Class)`          | `java.security.AccessController`                     |
+| 11.7% | 79.7 MiB |       1 | `findResource(String)`                                                      | `java.net.URLClassLoader`                            |
+| 11.7% | 79.7 MiB |       1 | `findResource(String, boolean)`                                             | `jdk.internal.loader.URLClassPath`                   |
 
 ##### Ours
 
-|      % |    Size | Samples | Function                                                                                                                                      | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 679 MiB |     645 | `run(String[])`                                                                                                                               | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 100.0% | 679 MiB |     645 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.preloading.Preloader`             |
-|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
-|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-|  45.5% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)`                                            | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  45.5% | 309 MiB |     524 | `doMain(CLICompiler, String[])`                                                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  45.3% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                                                                   | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])`                                                                                      | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])`                                                                                                | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  45.3% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                                                                        | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  44.3% | 301 MiB |     520 | `runPhasedPipeline(ArgumentsPipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)`                                           | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-|  44.3% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)`                                                                         | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-|  44.3% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)`                                                                        | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-|  44.3% | 301 MiB |     520 | `execImpl(MessageCollector, Services, CommonCompilerArguments)`                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-|  44.1% | 299 MiB |     517 | `phaseBody(PipelineContext, PipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase`       |
-|  44.1% | 299 MiB |     517 | `phaseBody(LoggingContext, Object)`                                                                                                           | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase`       |
-|  44.1% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
+|      % |    Size | Samples | Function                                                                                                                                      | Location                                                    |
+| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 100.0% | 679 MiB |     645 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.preloading.Preloader`                 |
+| 100.0% | 679 MiB |     645 | `run(String[])`                                                                                                                               | `org.jetbrains.kotlin.preloading.Preloader`                 |
+|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+|  57.2% | 389 MiB |     525 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`      |
+|  45.5% | 309 MiB |     524 | `doMain(CLICompiler, String[])`                                                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+|  45.5% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)`                                            | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+|  45.3% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                                                                        | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+|  45.3% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                                                                   | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+|  45.3% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])`                                                                                                | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+|  45.3% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])`                                                                                      | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+|  44.3% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)`                                                                        | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+|  44.3% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)`                                                                         | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+|  44.3% | 301 MiB |     520 | `execImpl(MessageCollector, Services, CommonCompilerArguments)`                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+|  44.3% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+|  44.3% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)`                                           | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+|  44.3% | 301 MiB |     520 | `runPhasedPipeline(ArgumentsPipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+|  44.1% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase` |
+|  44.1% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`     |
+|  44.1% | 299 MiB |     517 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)`                                                                          | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`        |
 
 #### Callers
 
@@ -740,29 +740,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ---------------- | ------------------------------------------- |
 | 100.0% | 679 MiB |     645 | `main(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
 
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
-
-|      % |    Size | Samples | Caller           | Location                                     |
-| -----: | ------: | ------: | ---------------- | -------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % |    Size | Samples | Caller                         | Location                                             |
-| -----: | ------: | ------: | ------------------------------ | ---------------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000000301001800`)
-
-|      % |    Size | Samples | Caller                           | Location                                            |
-| -----: | ------: | ------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030100e000` |
-
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030100e000`)
 
 |      % |    Size | Samples | Caller                                           | Location                           |
 | -----: | ------: | ------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% | 389 MiB |     525 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % |    Size | Samples | Caller          | Location                                    |
+| -----: | ------: | ------: | --------------- | ------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |    Size | Samples | Caller                     | Location                   |
+| -----: | ------: | ------: | -------------------------- | -------------------------- |
+| 100.0% | 389 MiB |     525 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -776,23 +770,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | -------------------------- | ------------------------------------------------- |
 | 100.0% | 389 MiB |     525 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000000301001800`)
 
-|      % |    Size | Samples | Caller                     | Location                   |
-| -----: | ------: | ------: | -------------------------- | -------------------------- |
-| 100.0% | 389 MiB |     525 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+|      % |    Size | Samples | Caller                           | Location                                            |
+| -----: | ------: | ------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030100e000` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
-|      % |    Size | Samples | Caller          | Location                                    |
-| -----: | ------: | ------: | --------------- | ------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
+|      % |    Size | Samples | Caller                         | Location                                             |
+| -----: | ------: | ------: | ------------------------------ | ---------------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800` |
 
-##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
 
-|      % |    Size | Samples | Caller                          | Location                                                |
-| -----: | ------: | ------: | ------------------------------- | ------------------------------------------------------- |
-| 100.0% | 309 MiB |     524 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % |    Size | Samples | Caller           | Location                                     |
+| -----: | ------: | ------: | ---------------- | -------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
 ##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -800,23 +794,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ---------------- | ------------------------------------------------------ |
 | 100.0% | 309 MiB |     524 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
 
-##### `exec(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
-|      % |    Size | Samples | Caller                                                   | Location                                      |
-| -----: | ------: | ------: | -------------------------------------------------------- | --------------------------------------------- |
-| 100.0% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % |    Size | Samples | Caller                                         | Location                                      |
-| -----: | ------: | ------: | ---------------------------------------------- | --------------------------------------------- |
-| 100.0% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % |    Size | Samples | Caller                                                 | Location                                                |
-| -----: | ------: | ------: | ------------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % |    Size | Samples | Caller                          | Location                                                |
+| -----: | ------: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 100.0% | 309 MiB |     524 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
 ##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -824,35 +806,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 100.0% | 308 MiB |     523 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
-##### `runPhasedPipeline(ArgumentsPipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+##### `exec(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
-|      % |    Size | Samples | Caller                                                                                              | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+|      % |    Size | Samples | Caller                                                   | Location                                      |
+| -----: | ------: | ------: | -------------------------------------------------------- | --------------------------------------------- |
+| 100.0% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
-##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
-|      % |    Size | Samples | Caller                                                                                                                                        | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+|      % |    Size | Samples | Caller                                                 | Location                                                |
+| -----: | ------: | ------: | ------------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% | 308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
-##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
-|      % |    Size | Samples | Caller                                                         | Location                                                |
-| -----: | ------: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % |    Size | Samples | Caller                                                                | Location                                     |
-| -----: | ------: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
-##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % |    Size | Samples | Caller                                                                 | Location                                     |
-| -----: | ------: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+|      % |    Size | Samples | Caller                                         | Location                                      |
+| -----: | ------: | ------: | ---------------------------------------------- | --------------------------------------------- |
+| 100.0% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
 ##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
@@ -860,23 +830,47 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | --------------------------------------------------------------- | --------------------------------------------- |
 | 100.0% | 301 MiB |     520 | `execImpl(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
+##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
+
+|      % |    Size | Samples | Caller                                                                 | Location                                     |
+| -----: | ------: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+
 ##### `execImpl(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |      % |    Size | Samples | Caller                                                      | Location                                      |
 | -----: | ------: | ------: | ----------------------------------------------------------- | --------------------------------------------- |
 | 100.0% | 301 MiB |     520 | `exec(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
-##### `phaseBody(PipelineContext, PipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
+##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
-|      % |    Size | Samples | Caller                              | Location                                          |
-| -----: | ------: | ------: | ----------------------------------- | ------------------------------------------------- |
-| 100.0% | 299 MiB |     517 | `phaseBody(LoggingContext, Object)` | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase` |
+|      % |    Size | Samples | Caller                                                                | Location                                     |
+| -----: | ------: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
-##### `phaseBody(LoggingContext, Object)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
+##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
-|      % |    Size | Samples | Caller                                                     | Location                                                |
-| -----: | ------: | ------: | ---------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
+|      % |    Size | Samples | Caller                                                         | Location                                                |
+| -----: | ------: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % |    Size | Samples | Caller                                                                                                                                        | Location                                                |
+| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `runPhasedPipeline(ArgumentsPipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % |    Size | Samples | Caller                                                                                              | Location                                                |
+| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.backend.common.phaser.CompositePhase`)
+
+|      % |    Size | Samples | Caller                                                               | Location                                             |
+| -----: | ------: | ------: | -------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 299 MiB |     517 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt` |
 
 ##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`)
 
@@ -885,17 +879,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% |  299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`            | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase`       |
 |   4.3% | 12.8 MiB |      14 | `invoke(PhaseConfig, PhaserState, LoweringContext, IrModuleFragment)` | `org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase` |
 
+##### `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`)
+
+|      % |    Size | Samples | Caller                                         | Location                                                |
+| -----: | ------: | ------: | ---------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 299 MiB |     517 | `runPhasedPipeline(ArgumentsPipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
 ##### `<init>(int)` (`java.io.ByteArrayOutputStream`)
 
 |      % |    Size | Samples | Caller                                                  | Location                                               |
 | -----: | ------: | ------: | ------------------------------------------------------- | ------------------------------------------------------ |
 | 100.0% | 250 MiB |      61 | `loadAllClassesFromJars(Collection, int, ClassHandler)` | `org.jetbrains.kotlin.preloading.ClassPreloadingUtils` |
-
-##### `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`)
-
-|      % |     Size | Samples | Caller                                                          | Location                         |
-| -----: | -------: | ------: | --------------------------------------------------------------- | -------------------------------- |
-| 100.0% | 82.7 MiB |       7 | `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` | `java.security.AccessController` |
 
 ##### `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` (`java.security.AccessController`)
 
@@ -905,41 +899,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 96.4% | 79.7 MiB |       1 | `getLoader(URL)`    | `jdk.internal.loader.URLClassPath`           |
 |  3.6% |    3 MiB |       6 | `findClass(String)` | `java.net.URLClassLoader`                    |
 
-##### `initCEN(int, ZipCoder)` (`java.util.zip.ZipFile$Source`)
+##### `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`)
 
-|      % |     Size | Samples | Caller                                          | Location                       |
-| -----: | -------: | ------: | ----------------------------------------------- | ------------------------------ |
-| 100.0% | 79.7 MiB |       1 | `<init>(ZipFile$Source$Key, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
-
-##### `<init>(ZipFile$Source$Key, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
-
-|      % |     Size | Samples | Caller                         | Location                       |
-| -----: | -------: | ------: | ------------------------------ | ------------------------------ |
-| 100.0% | 79.7 MiB |       1 | `get(File, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
-
-##### `get(File, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
-
-|      % |     Size | Samples | Caller                                 | Location                                  |
-| -----: | -------: | ------: | -------------------------------------- | ----------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(ZipFile, ZipCoder, File, int)` | `java.util.zip.ZipFile$CleanableResource` |
-
-##### `<init>(ZipFile, ZipCoder, File, int)` (`java.util.zip.ZipFile$CleanableResource`)
-
-|      % |     Size | Samples | Caller                       | Location                |
-| -----: | -------: | ------: | ---------------------------- | ----------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(File, int, Charset)` | `java.util.zip.ZipFile` |
-
-##### `<init>(File, int, Charset)` (`java.util.zip.ZipFile`)
-
-|      % |     Size | Samples | Caller              | Location                |
-| -----: | -------: | ------: | ------------------- | ----------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(File, int)` | `java.util.zip.ZipFile` |
-
-##### `<init>(File, int)` (`java.util.zip.ZipFile`)
-
-|      % |     Size | Samples | Caller                                        | Location                |
-| -----: | -------: | ------: | --------------------------------------------- | ----------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(File, boolean, int, Runtime$Version)` | `java.util.jar.JarFile` |
+|      % |     Size | Samples | Caller                                                          | Location                         |
+| -----: | -------: | ------: | --------------------------------------------------------------- | -------------------------------- |
+| 100.0% | 82.7 MiB |       7 | `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` | `java.security.AccessController` |
 
 ##### `<init>(File, boolean, int, Runtime$Version)` (`java.util.jar.JarFile`)
 
@@ -947,23 +911,41 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ----------------- | -------------------------------------------- |
 | 100.0% | 79.7 MiB |       1 | `getJarFile(URL)` | `jdk.internal.loader.URLClassPath$JarLoader` |
 
-##### `getJarFile(URL)` (`jdk.internal.loader.URLClassPath$JarLoader`)
+##### `<init>(File, int)` (`java.util.zip.ZipFile`)
 
-|      % |     Size | Samples | Caller        | Location                                       |
-| -----: | -------: | ------: | ------------- | ---------------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `run(): Void` | `jdk.internal.loader.URLClassPath$JarLoader$1` |
+|      % |     Size | Samples | Caller                                        | Location                |
+| -----: | -------: | ------: | --------------------------------------------- | ----------------------- |
+| 100.0% | 79.7 MiB |       1 | `<init>(File, boolean, int, Runtime$Version)` | `java.util.jar.JarFile` |
 
-##### `run(): Void` (`jdk.internal.loader.URLClassPath$JarLoader$1`)
+##### `<init>(File, int, Charset)` (`java.util.zip.ZipFile`)
 
-|      % |     Size | Samples | Caller          | Location                                       |
-| -----: | -------: | ------: | --------------- | ---------------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `run(): Object` | `jdk.internal.loader.URLClassPath$JarLoader$1` |
+|      % |     Size | Samples | Caller              | Location                |
+| -----: | -------: | ------: | ------------------- | ----------------------- |
+| 100.0% | 79.7 MiB |       1 | `<init>(File, int)` | `java.util.zip.ZipFile` |
 
-##### `run(): Object` (`jdk.internal.loader.URLClassPath$JarLoader$1`)
+##### `<init>(URL, URLStreamHandler, HashMap, AccessControlContext)` (`jdk.internal.loader.URLClassPath$JarLoader`)
 
-|      % |     Size | Samples | Caller                                                                      | Location                         |
-| -----: | -------: | ------: | --------------------------------------------------------------------------- | -------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` | `java.security.AccessController` |
+|      % |     Size | Samples | Caller                       | Location                             |
+| -----: | -------: | ------: | ---------------------------- | ------------------------------------ |
+| 100.0% | 79.7 MiB |       1 | `run(): URLClassPath$Loader` | `jdk.internal.loader.URLClassPath$3` |
+
+##### `<init>(ZipFile$Source$Key, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
+
+|      % |     Size | Samples | Caller                         | Location                       |
+| -----: | -------: | ------: | ------------------------------ | ------------------------------ |
+| 100.0% | 79.7 MiB |       1 | `get(File, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
+
+##### `<init>(ZipFile, ZipCoder, File, int)` (`java.util.zip.ZipFile$CleanableResource`)
+
+|      % |     Size | Samples | Caller                       | Location                |
+| -----: | -------: | ------: | ---------------------------- | ----------------------- |
+| 100.0% | 79.7 MiB |       1 | `<init>(File, int, Charset)` | `java.util.zip.ZipFile` |
+
+##### `doPrivileged(PrivilegedAction, AccessControlContext)` (`java.security.AccessController`)
+
+|      % |     Size | Samples | Caller                 | Location                  |
+| -----: | -------: | ------: | ---------------------- | ------------------------- |
+| 100.0% | 79.7 MiB |       1 | `findResource(String)` | `java.net.URLClassLoader` |
 
 ##### `ensureOpen()` (`jdk.internal.loader.URLClassPath$JarLoader`)
 
@@ -971,9 +953,33 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------------------------------------------------------------- | -------------------------------------------- |
 | 100.0% | 79.7 MiB |       1 | `<init>(URL, URLStreamHandler, HashMap, AccessControlContext)` | `jdk.internal.loader.URLClassPath$JarLoader` |
 
+##### `executePrivileged(PrivilegedAction, AccessControlContext, Class)` (`java.security.AccessController`)
+
+|      % |     Size | Samples | Caller                                                 | Location                         |
+| -----: | -------: | ------: | ------------------------------------------------------ | -------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `doPrivileged(PrivilegedAction, AccessControlContext)` | `java.security.AccessController` |
+
+##### `findResource(String)` (`java.net.URLClassLoader`)
+
+|      % |     Size | Samples | Caller                | Location                |
+| -----: | -------: | ------: | --------------------- | ----------------------- |
+| 100.0% | 79.7 MiB |       1 | `getResource(String)` | `java.lang.ClassLoader` |
+
+##### `findResource(String, boolean)` (`jdk.internal.loader.URLClassPath`)
+
+|      % |     Size | Samples | Caller       | Location                    |
+| -----: | -------: | ------: | ------------ | --------------------------- |
+| 100.0% | 79.7 MiB |       1 | `run(): URL` | `java.net.URLClassLoader$2` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `main(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
+
+|      % |    Size | Samples | Callee          | Location                                    |
+| -----: | ------: | ------: | --------------- | ------------------------------------------- |
+| 100.0% | 679 MiB |     645 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
 
 ##### `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
@@ -982,36 +988,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 57.2% | 389 MiB |     525 | `invoke(Object, Object[])`                                                   | `java.lang.reflect.Method`                             |
 | 42.8% | 291 MiB |     120 | `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` | `org.jetbrains.kotlin.preloading.ClassPreloadingUtils` |
 
-##### `main(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
-
-|      % |    Size | Samples | Callee          | Location                                    |
-| -----: | ------: | ------: | --------------- | ------------------------------------------- |
-| 100.0% | 679 MiB |     645 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
-
-|     % |     Size | Samples | Callee                          | Location                                                |
-| ----: | -------: | ------: | ------------------------------- | ------------------------------------------------------- |
-| 79.5% |  309 MiB |     524 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-| 20.5% | 79.7 MiB |       1 | `<init>()`                      | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % |    Size | Samples | Callee           | Location                                               |
-| -----: | ------: | ------: | ---------------- | ------------------------------------------------------ |
-| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000000301001800`)
-
-|      % |    Size | Samples | Callee           | Location                                     |
-| -----: | ------: | ------: | ---------------- | -------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000030100e000`)
 
 |      % |    Size | Samples | Callee                         | Location                                             |
 | -----: | ------: | ------: | ------------------------------ | ---------------------------------------------------- |
 | 100.0% | 389 MiB |     525 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000000301001800` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % |    Size | Samples | Callee                     | Location                                          |
+| -----: | ------: | ------: | -------------------------- | ------------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |    Size | Samples | Callee                         | Location                                          |
+| -----: | ------: | ------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1025,17 +1018,30 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% | 389 MiB |     525 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000000301001800`)
 
-|      % |    Size | Samples | Callee                         | Location                                          |
-| -----: | ------: | ------: | ------------------------------ | ------------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % |    Size | Samples | Callee           | Location                                     |
+| -----: | ------: | ------: | ---------------- | -------------------------------------------- |
+| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
-|      % |    Size | Samples | Callee                     | Location                                          |
-| -----: | ------: | ------: | -------------------------- | ------------------------------------------------- |
-| 100.0% | 389 MiB |     525 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % |    Size | Samples | Callee           | Location                                               |
+| -----: | ------: | ------: | ---------------- | ------------------------------------------------------ |
+| 100.0% | 389 MiB |     525 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
+
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
+
+|     % |     Size | Samples | Callee                          | Location                                                |
+| ----: | -------: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 79.5% |  309 MiB |     524 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+| 20.5% | 79.7 MiB |       1 | `<init>()`                      | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+
+##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+
+|      % |    Size | Samples | Callee                                                                                             | Location                                                |
+| -----: | ------: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
 ##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -1044,11 +1050,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.6% |  308 MiB |     523 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 |  0.4% | 1.37 MiB |       1 | `defaultMessageRenderer()`                             | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
-##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
-|      % |    Size | Samples | Callee                                                                                             | Location                                                |
-| -----: | ------: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 309 MiB |     524 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % |    Size | Samples | Callee                                         | Location                                      |
+| -----: | ------: | ------: | ---------------------------------------------- | --------------------------------------------- |
+| 100.0% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
 ##### `exec(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
@@ -1057,23 +1063,53 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 97.8% |  301 MiB |     520 | `execImpl(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 |  2.2% | 6.73 MiB |       3 | `<clinit>()`                                                    | `org.jetbrains.kotlin.cli.common.ArgumentsKt` |
 
-##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % |    Size | Samples | Callee                                                      | Location                                      |
-| -----: | ------: | ------: | ----------------------------------------------------------- | --------------------------------------------- |
-| 100.0% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
 ##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |      % |    Size | Samples | Callee                                                   | Location                                      |
 | -----: | ------: | ------: | -------------------------------------------------------- | --------------------------------------------- |
 | 100.0% | 308 MiB |     523 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
-##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
-|      % |    Size | Samples | Callee                                         | Location                                      |
-| -----: | ------: | ------: | ---------------------------------------------- | --------------------------------------------- |
-| 100.0% | 308 MiB |     523 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
+|      % |    Size | Samples | Callee                                                      | Location                                      |
+| -----: | ------: | ------: | ----------------------------------------------------------- | --------------------------------------------- |
+| 100.0% | 308 MiB |     523 | `exec(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
+
+##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
+
+|      % |    Size | Samples | Callee                                                                | Location                                     |
+| -----: | ------: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+
+##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
+
+|      % |    Size | Samples | Callee                                                         | Location                                                |
+| -----: | ------: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `execImpl(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+
+|      % |    Size | Samples | Callee                                                                 | Location                                     |
+| -----: | ------: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+
+##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % |    Size | Samples | Callee                                                                                                                                        | Location                                                |
+| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % |    Size | Samples | Callee                                                                                              | Location                                                |
+| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % |    Size | Samples | Callee                                         | Location                                                |
+| -----: | ------: | ------: | ---------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 301 MiB |     520 | `runPhasedPipeline(ArgumentsPipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
 ##### `runPhasedPipeline(ArgumentsPipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
@@ -1082,56 +1118,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.5% | 299 MiB |     517 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)`            | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`                        |
 |  0.5% | 1.5 MiB |       3 | `reportToMessageCollector(BaseDiagnosticsCollector, MessageCollector, boolean)` | `org.jetbrains.kotlin.cli.common.fir.FirDiagnosticsCompilerResultsReporter` |
 
-##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.backend.common.phaser.CompositePhase`)
 
-|      % |    Size | Samples | Callee                                         | Location                                                |
-| -----: | ------: | ------: | ---------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `runPhasedPipeline(ArgumentsPipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % |    Size | Samples | Callee                                                                                              | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % |    Size | Samples | Callee                                                                                                                                        | Location                                                |
-| -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % |    Size | Samples | Callee                                                         | Location                                                |
-| -----: | ------: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % |    Size | Samples | Callee                                                                | Location                                     |
-| -----: | ------: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
-##### `execImpl(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % |    Size | Samples | Callee                                                                 | Location                                     |
-| -----: | ------: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% | 301 MiB |     520 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
-##### `phaseBody(PipelineContext, PipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
-
-|     % |     Size | Samples | Callee                           | Location                                                         |
-| ----: | -------: | ------: | -------------------------------- | ---------------------------------------------------------------- |
-| 69.1% |  207 MiB |     349 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase` |
-| 23.7% |   71 MiB |     125 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase`  |
-|  7.0% | 21.1 MiB |      42 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase`   |
-|  0.2% |  508 KiB |       1 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmWriteOutputsPhase`     |
-
-##### `phaseBody(LoggingContext, Object)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
-
-|      % |    Size | Samples | Callee                                         | Location                                          |
-| -----: | ------: | ------: | ---------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 299 MiB |     517 | `phaseBody(PipelineContext, PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase` |
+|      % |    Size | Samples | Callee                                                     | Location                                                |
+| -----: | ------: | ------: | ---------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
 
 ##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`)
 
@@ -1142,13 +1133,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |   0.5% |  1.5 MiB |       1 | `isEnabled(NamedCompilerPhase)`                                      | `org.jetbrains.kotlin.config.phaser.PhaseConfig`               |
 |   0.2% |  511 KiB |       1 | `runAfter(PhaseConfig, PhaserState, LoggingContext, Object, Object)` | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`        |
 
-##### `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`)
+##### `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`)
 
-|     % |     Size | Samples | Callee          | Location                                       |
-| ----: | -------: | ------: | --------------- | ---------------------------------------------- |
-| 96.4% | 79.7 MiB |       1 | `run(): Object` | `jdk.internal.loader.URLClassPath$JarLoader$1` |
-| 96.4% | 79.7 MiB |       1 | `run(): Object` | `jdk.internal.loader.URLClassPath$3`           |
-|  3.6% |    3 MiB |       6 | `run(): Object` | `java.net.URLClassLoader$1`                    |
+|      % |    Size | Samples | Callee                                                     | Location                                                    |
+| -----: | ------: | ------: | ---------------------------------------------------------- | ----------------------------------------------------------- |
+| 100.0% | 299 MiB |     517 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase` |
 
 ##### `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` (`java.security.AccessController`)
 
@@ -1156,35 +1145,13 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | --------------------------------------------------------------------------- | -------------------------------- |
 | 100.0% | 82.7 MiB |       7 | `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` | `java.security.AccessController` |
 
-##### `<init>(ZipFile$Source$Key, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
+##### `executePrivileged(PrivilegedExceptionAction, AccessControlContext, Class)` (`java.security.AccessController`)
 
-|      % |     Size | Samples | Callee                   | Location                       |
-| -----: | -------: | ------: | ------------------------ | ------------------------------ |
-| 100.0% | 79.7 MiB |       1 | `initCEN(int, ZipCoder)` | `java.util.zip.ZipFile$Source` |
-
-##### `get(File, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
-
-|      % |     Size | Samples | Callee                                          | Location                       |
-| -----: | -------: | ------: | ----------------------------------------------- | ------------------------------ |
-| 100.0% | 79.7 MiB |       1 | `<init>(ZipFile$Source$Key, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
-
-##### `<init>(ZipFile, ZipCoder, File, int)` (`java.util.zip.ZipFile$CleanableResource`)
-
-|      % |     Size | Samples | Callee                         | Location                       |
-| -----: | -------: | ------: | ------------------------------ | ------------------------------ |
-| 100.0% | 79.7 MiB |       1 | `get(File, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
-
-##### `<init>(File, int, Charset)` (`java.util.zip.ZipFile`)
-
-|      % |     Size | Samples | Callee                                 | Location                                  |
-| -----: | -------: | ------: | -------------------------------------- | ----------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(ZipFile, ZipCoder, File, int)` | `java.util.zip.ZipFile$CleanableResource` |
-
-##### `<init>(File, int)` (`java.util.zip.ZipFile`)
-
-|      % |     Size | Samples | Callee                       | Location                |
-| -----: | -------: | ------: | ---------------------------- | ----------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(File, int, Charset)` | `java.util.zip.ZipFile` |
+|     % |     Size | Samples | Callee          | Location                                       |
+| ----: | -------: | ------: | --------------- | ---------------------------------------------- |
+| 96.4% | 79.7 MiB |       1 | `run(): Object` | `jdk.internal.loader.URLClassPath$3`           |
+| 96.4% | 79.7 MiB |       1 | `run(): Object` | `jdk.internal.loader.URLClassPath$JarLoader$1` |
+|  3.6% |    3 MiB |       6 | `run(): Object` | `java.net.URLClassLoader$1`                    |
 
 ##### `<init>(File, boolean, int, Runtime$Version)` (`java.util.jar.JarFile`)
 
@@ -1192,29 +1159,65 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------- | ----------------------- |
 | 100.0% | 79.7 MiB |       1 | `<init>(File, int)` | `java.util.zip.ZipFile` |
 
-##### `getJarFile(URL)` (`jdk.internal.loader.URLClassPath$JarLoader`)
+##### `<init>(File, int)` (`java.util.zip.ZipFile`)
 
-|      % |     Size | Samples | Callee                                        | Location                |
-| -----: | -------: | ------: | --------------------------------------------- | ----------------------- |
-| 100.0% | 79.7 MiB |       1 | `<init>(File, boolean, int, Runtime$Version)` | `java.util.jar.JarFile` |
+|      % |     Size | Samples | Callee                       | Location                |
+| -----: | -------: | ------: | ---------------------------- | ----------------------- |
+| 100.0% | 79.7 MiB |       1 | `<init>(File, int, Charset)` | `java.util.zip.ZipFile` |
 
-##### `run(): Void` (`jdk.internal.loader.URLClassPath$JarLoader$1`)
+##### `<init>(File, int, Charset)` (`java.util.zip.ZipFile`)
 
-|      % |     Size | Samples | Callee            | Location                                     |
-| -----: | -------: | ------: | ----------------- | -------------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `getJarFile(URL)` | `jdk.internal.loader.URLClassPath$JarLoader` |
+|      % |     Size | Samples | Callee                                 | Location                                  |
+| -----: | -------: | ------: | -------------------------------------- | ----------------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `<init>(ZipFile, ZipCoder, File, int)` | `java.util.zip.ZipFile$CleanableResource` |
 
-##### `run(): Object` (`jdk.internal.loader.URLClassPath$JarLoader$1`)
+##### `<init>(URL, URLStreamHandler, HashMap, AccessControlContext)` (`jdk.internal.loader.URLClassPath$JarLoader`)
 
-|      % |     Size | Samples | Callee        | Location                                       |
-| -----: | -------: | ------: | ------------- | ---------------------------------------------- |
-| 100.0% | 79.7 MiB |       1 | `run(): Void` | `jdk.internal.loader.URLClassPath$JarLoader$1` |
+|      % |     Size | Samples | Callee         | Location                                     |
+| -----: | -------: | ------: | -------------- | -------------------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `ensureOpen()` | `jdk.internal.loader.URLClassPath$JarLoader` |
+
+##### `<init>(ZipFile$Source$Key, boolean, ZipCoder)` (`java.util.zip.ZipFile$Source`)
+
+|      % |     Size | Samples | Callee                   | Location                       |
+| -----: | -------: | ------: | ------------------------ | ------------------------------ |
+| 100.0% | 79.7 MiB |       1 | `initCEN(int, ZipCoder)` | `java.util.zip.ZipFile$Source` |
+
+##### `<init>(ZipFile, ZipCoder, File, int)` (`java.util.zip.ZipFile$CleanableResource`)
+
+|      % |     Size | Samples | Callee                         | Location                       |
+| -----: | -------: | ------: | ------------------------------ | ------------------------------ |
+| 100.0% | 79.7 MiB |       1 | `get(File, boolean, ZipCoder)` | `java.util.zip.ZipFile$Source` |
+
+##### `doPrivileged(PrivilegedAction, AccessControlContext)` (`java.security.AccessController`)
+
+|      % |     Size | Samples | Callee                                                             | Location                         |
+| -----: | -------: | ------: | ------------------------------------------------------------------ | -------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `executePrivileged(PrivilegedAction, AccessControlContext, Class)` | `java.security.AccessController` |
 
 ##### `ensureOpen()` (`jdk.internal.loader.URLClassPath$JarLoader`)
 
 |      % |     Size | Samples | Callee                                                          | Location                         |
 | -----: | -------: | ------: | --------------------------------------------------------------- | -------------------------------- |
 | 100.0% | 79.7 MiB |       1 | `doPrivileged(PrivilegedExceptionAction, AccessControlContext)` | `java.security.AccessController` |
+
+##### `executePrivileged(PrivilegedAction, AccessControlContext, Class)` (`java.security.AccessController`)
+
+|      % |     Size | Samples | Callee          | Location                    |
+| -----: | -------: | ------: | --------------- | --------------------------- |
+| 100.0% | 79.7 MiB |       1 | `run(): Object` | `java.net.URLClassLoader$2` |
+
+##### `findResource(String)` (`java.net.URLClassLoader`)
+
+|      % |     Size | Samples | Callee                                                 | Location                         |
+| -----: | -------: | ------: | ------------------------------------------------------ | -------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `doPrivileged(PrivilegedAction, AccessControlContext)` | `java.security.AccessController` |
+
+##### `findResource(String, boolean)` (`jdk.internal.loader.URLClassPath`)
+
+|      % |     Size | Samples | Callee           | Location                           |
+| -----: | -------: | ------: | ---------------- | ---------------------------------- |
+| 100.0% | 79.7 MiB |       1 | `getLoader(int)` | `jdk.internal.loader.URLClassPath` |
 
 ## Hottest call stacks
 

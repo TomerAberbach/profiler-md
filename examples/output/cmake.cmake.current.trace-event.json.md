@@ -520,16 +520,16 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |   Time | Count |   Mean |    Max | Attribute      | Value                                                             |
 | ---: | -----: | ----: | -----: | -----: | -------------- | ----------------------------------------------------------------- |
-| 4.3% | 98.3ms |     1 | 98.3ms | 98.3ms | `location`     | `/src/curl/CMakeLists.txt:1072`                                   |
-| 4.3% | 98.1ms |     1 | 98.1ms | 98.1ms | `location`     | `/src/curl/CMakeLists.txt:1706`                                   |
-| 4.0% | 91.3ms |     1 | 91.3ms | 91.3ms | `location`     | `/src/curl/CMakeLists.txt:1832`                                   |
-| 3.9% | 88.9ms |     1 | 88.9ms | 88.9ms | `location`     | `/src/curl/CMakeLists.txt:1690`                                   |
-| 3.6% | 83.5ms |     1 | 83.5ms | 83.5ms | `location`     | `/src/curl/CMakeLists.txt:1711`                                   |
 | 4.3% | 98.3ms |     1 | 98.3ms | 98.3ms | `functionArgs` | `DES_ecb_encrypt;openssl/des.h;HAVE_DES_ECB_ENCRYPT`              |
 | 4.3% | 98.1ms |     1 | 98.1ms | 98.1ms | `functionArgs` | `getaddrinfo ${CURL_INCLUDES};stdlib.h;string.h HAVE_GETADDRINFO` |
 | 4.0% | 91.3ms |     1 | 91.3ms | 91.3ms | `functionArgs` | `fseeko ${CURL_INCLUDES};stdio.h HAVE_FSEEKO`                     |
 | 3.9% | 88.9ms |     1 | 88.9ms | 88.9ms | `functionArgs` | `sigsetjmp setjmp.h HAVE_SIGSETJMP`                               |
 | 3.6% | 83.5ms |     1 | 83.5ms | 83.5ms | `functionArgs` | `getpeername ${CURL_INCLUDES} HAVE_GETPEERNAME`                   |
+| 4.3% | 98.3ms |     1 | 98.3ms | 98.3ms | `location`     | `/src/curl/CMakeLists.txt:1072`                                   |
+| 4.3% | 98.1ms |     1 | 98.1ms | 98.1ms | `location`     | `/src/curl/CMakeLists.txt:1706`                                   |
+| 4.0% | 91.3ms |     1 | 91.3ms | 91.3ms | `location`     | `/src/curl/CMakeLists.txt:1832`                                   |
+| 3.9% | 88.9ms |     1 | 88.9ms | 88.9ms | `location`     | `/src/curl/CMakeLists.txt:1690`                                   |
+| 3.6% | 83.5ms |     1 | 83.5ms | 83.5ms | `location`     | `/src/curl/CMakeLists.txt:1711`                                   |
 
 ##### `__check_symbol_exists_impl`
 
@@ -546,83 +546,83 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |   Time | Count |   Mean |    Max | Attribute      | Value                                |
 | ---: | -----: | ----: | -----: | -----: | -------------- | ------------------------------------ |
-| 5.7% | 99.6ms |     1 | 99.6ms | 99.6ms | `location`     | `/src/curl/CMakeLists.txt:1729`      |
-| 5.5% | 95.6ms |     1 | 95.6ms | 95.6ms | `location`     | `/src/curl/CMakeLists.txt:1731`      |
-| 5.5% | 94.9ms |     1 | 94.9ms | 94.9ms | `location`     | `/src/curl/CMakeLists.txt:1693`      |
-| 5.2% | 91.0ms |     1 | 91.0ms | 91.0ms | `location`     | `/src/curl/CMakeLists.txt:1687`      |
-| 5.2% | 90.1ms |     1 | 90.1ms | 90.1ms | `location`     | `/src/curl/CMakeLists.txt:1732`      |
 | 5.7% | 99.6ms |     1 | 99.6ms | 99.6ms | `functionArgs` | `fchmod HAVE_FCHMOD`                 |
 | 5.5% | 95.6ms |     1 | 95.6ms | 95.6ms | `functionArgs` | `if_nametoindex HAVE_IF_NAMETOINDEX` |
 | 5.5% | 94.9ms |     1 | 94.9ms | 94.9ms | `functionArgs` | `getpwuid_r HAVE_GETPWUID_R`         |
 | 5.2% | 91.0ms |     1 | 91.0ms | 91.0ms | `functionArgs` | `utimes HAVE_UTIMES`                 |
 | 5.2% | 90.1ms |     1 | 90.1ms | 90.1ms | `functionArgs` | `realpath HAVE_REALPATH`             |
+| 5.7% | 99.6ms |     1 | 99.6ms | 99.6ms | `location`     | `/src/curl/CMakeLists.txt:1729`      |
+| 5.5% | 95.6ms |     1 | 95.6ms | 95.6ms | `location`     | `/src/curl/CMakeLists.txt:1731`      |
+| 5.5% | 94.9ms |     1 | 94.9ms | 94.9ms | `location`     | `/src/curl/CMakeLists.txt:1693`      |
+| 5.2% | 91.0ms |     1 | 91.0ms | 91.0ms | `location`     | `/src/curl/CMakeLists.txt:1687`      |
+| 5.2% | 90.1ms |     1 | 90.1ms | 90.1ms | `location`     | `/src/curl/CMakeLists.txt:1732`      |
 
 ##### `curl_internal_test`
 
 |     % |    Time | Count |   Mean |     Max | Attribute      | Value                           |
 | ----: | ------: | ----: | -----: | ------: | -------------- | ------------------------------- |
-| 58.4% | 853.0ms |    13 | 65.6ms | 132.6ms | `location`     | `/src/curl/CMakeLists.txt:1787` |
-| 10.3% | 150.6ms |     3 | 50.2ms |  81.2ms | `location`     | `/src/curl/CMakeLists.txt:1797` |
-|  5.9% |  86.4ms |     1 | 86.4ms |  86.4ms | `location`     | `/src/curl/CMakeLists.txt:1818` |
-|  5.9% |  86.0ms |     1 | 86.0ms |  86.0ms | `location`     | `/src/curl/CMakeLists.txt:1863` |
-|  5.2% |  75.3ms |     1 | 75.3ms |  75.3ms | `location`     | `/src/curl/CMakeLists.txt:1759` |
 | 58.4% | 853.0ms |    13 | 65.6ms | 132.6ms | `functionArgs` | `${_curl_test}`                 |
 | 10.3% | 150.6ms |     3 | 50.2ms |  81.2ms | `functionArgs` | `${_curl_test}_REENTRANT`       |
 |  5.9% |  86.4ms |     1 | 86.4ms |  86.4ms | `functionArgs` | `HAVE_FILE_OFFSET_BITS`         |
 |  5.9% |  86.0ms |     1 | 86.0ms |  86.0ms | `functionArgs` | `HAVE_GLIBC_STRERROR_R`         |
 |  5.2% |  75.3ms |     1 | 75.3ms |  75.3ms | `functionArgs` | `HAVE_FSETXATTR_5`              |
+| 58.4% | 853.0ms |    13 | 65.6ms | 132.6ms | `location`     | `/src/curl/CMakeLists.txt:1787` |
+| 10.3% | 150.6ms |     3 | 50.2ms |  81.2ms | `location`     | `/src/curl/CMakeLists.txt:1797` |
+|  5.9% |  86.4ms |     1 | 86.4ms |  86.4ms | `location`     | `/src/curl/CMakeLists.txt:1818` |
+|  5.9% |  86.0ms |     1 | 86.0ms |  86.0ms | `location`     | `/src/curl/CMakeLists.txt:1863` |
+|  5.2% |  75.3ms |     1 | 75.3ms |  75.3ms | `location`     | `/src/curl/CMakeLists.txt:1759` |
 
 ##### `check_include_file`
 
 |    % |   Time | Count |   Mean |    Max | Attribute      | Value                                                        |
 | ---: | -----: | ----: | -----: | -----: | -------------- | ------------------------------------------------------------ |
-| 7.1% | 97.9ms |    12 |  8.2ms | 97.5ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CheckTypeSize.cmake:458` |
-| 6.6% | 91.9ms |     1 | 91.9ms | 91.9ms | `location`     | `/src/curl/CMakeLists.txt:1586`                              |
-| 5.7% | 78.5ms |     1 | 78.5ms | 78.5ms | `location`     | `/src/curl/CMakeLists.txt:1608`                              |
-| 5.4% | 75.1ms |     1 | 75.1ms | 75.1ms | `location`     | `/src/curl/CMakeLists.txt:1585`                              |
-| 5.3% | 72.7ms |     1 | 72.7ms | 72.7ms | `location`     | `/src/curl/CMakeLists.txt:1600`                              |
 | 7.1% | 97.9ms |    12 |  8.2ms | 97.5ms | `functionArgs` | `stdint.h HAVE_STDINT_H`                                     |
 | 6.6% | 91.9ms |     1 | 91.9ms | 91.9ms | `functionArgs` | `sys/param.h HAVE_SYS_PARAM_H`                               |
 | 5.7% | 78.5ms |     1 | 78.5ms | 78.5ms | `functionArgs` | `poll.h HAVE_POLL_H`                                         |
 | 5.4% | 75.1ms |     1 | 75.1ms | 75.1ms | `functionArgs` | `sys/ioctl.h HAVE_SYS_IOCTL_H`                               |
 | 5.3% | 72.7ms |     1 | 72.7ms | 72.7ms | `functionArgs` | `locale.h HAVE_LOCALE_H`                                     |
+| 7.1% | 97.9ms |    12 |  8.2ms | 97.5ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CheckTypeSize.cmake:458` |
+| 6.6% | 91.9ms |     1 | 91.9ms | 91.9ms | `location`     | `/src/curl/CMakeLists.txt:1586`                              |
+| 5.7% | 78.5ms |     1 | 78.5ms | 78.5ms | `location`     | `/src/curl/CMakeLists.txt:1608`                              |
+| 5.4% | 75.1ms |     1 | 75.1ms | 75.1ms | `location`     | `/src/curl/CMakeLists.txt:1585`                              |
+| 5.3% | 72.7ms |     1 | 72.7ms | 72.7ms | `location`     | `/src/curl/CMakeLists.txt:1600`                              |
 
 ##### `check_type_size`
 
 |     % |    Time | Count |    Mean |     Max | Attribute      | Value                                |
 | ----: | ------: | ----: | ------: | ------: | -------------- | ------------------------------------ |
-| 21.5% | 206.5ms |     1 | 206.5ms | 206.5ms | `location`     | `/src/curl/CMakeLists.txt:1638`      |
-| 10.7% | 103.0ms |     1 | 103.0ms | 103.0ms | `location`     | `/src/curl/CMakeLists.txt:1766`      |
-|  9.6% |  92.1ms |     1 |  92.1ms |  92.1ms | `location`     | `/src/curl/CMakeLists.txt:1845`      |
-|  8.3% |  79.6ms |     1 |  79.6ms |  79.6ms | `location`     | `/src/curl/CMakeLists.txt:1639`      |
-|  7.6% |  72.7ms |     1 |  72.7ms |  72.7ms | `location`     | `/src/curl/CMakeLists.txt:1643`      |
 | 21.5% | 206.5ms |     1 | 206.5ms | 206.5ms | `functionArgs` | `size_t SIZEOF_SIZE_T`               |
 | 10.7% | 103.0ms |     1 | 103.0ms | 103.0ms | `functionArgs` | `sa_family_t SIZEOF_SA_FAMILY_T`     |
 |  9.6% |  92.1ms |     1 |  92.1ms |  92.1ms | `functionArgs` | `curl_socket_t SIZEOF_CURL_SOCKET_T` |
 |  8.3% |  79.6ms |     1 |  79.6ms |  79.6ms | `functionArgs` | `ssize_t SIZEOF_SSIZE_T`             |
 |  7.6% |  72.7ms |     1 |  72.7ms |  72.7ms | `functionArgs` | `time_t SIZEOF_TIME_T`               |
+| 21.5% | 206.5ms |     1 | 206.5ms | 206.5ms | `location`     | `/src/curl/CMakeLists.txt:1638`      |
+| 10.7% | 103.0ms |     1 | 103.0ms | 103.0ms | `location`     | `/src/curl/CMakeLists.txt:1766`      |
+|  9.6% |  92.1ms |     1 |  92.1ms |  92.1ms | `location`     | `/src/curl/CMakeLists.txt:1845`      |
+|  8.3% |  79.6ms |     1 |  79.6ms |  79.6ms | `location`     | `/src/curl/CMakeLists.txt:1639`      |
+|  7.6% |  72.7ms |     1 |  72.7ms |  72.7ms | `location`     | `/src/curl/CMakeLists.txt:1643`      |
 
 ##### `__check_type_size_impl`
 
 |      % |    Time | Count |   Mean |     Max | Attribute      | Value                                                                                                                                      |
 | -----: | ------: | ----: | -----: | ------: | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 100.0% | 804.9ms |    12 | 67.1ms | 102.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CheckTypeSize.cmake:476`                                                                               |
 | 100.0% | 804.9ms |    12 | 67.1ms | 102.1ms | `functionArgs` | `${TYPE} ${VARIABLE} ${_CHECK_TYPE_SIZE_RESULT_VARIABLE} ${_map_file} ${_CHECK_TYPE_SIZE_BUILTIN_TYPES_ONLY} ${_CHECK_TYPE_SIZE_LANGUAGE}` |
+| 100.0% | 804.9ms |    12 | 67.1ms | 102.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CheckTypeSize.cmake:476`                                                                               |
 
 ##### `check_include_file_concat_curl`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                            |
 | ----: | -----: | ----: | -----: | -----: | -------------- | -------------------------------- |
-| 10.5% | 82.1ms |     1 | 82.1ms | 82.1ms | `location`     | `/src/curl/CMakeLists.txt:1616`  |
-| 10.5% | 81.8ms |     1 | 81.8ms | 81.8ms | `location`     | `/src/curl/CMakeLists.txt:1605`  |
-|  9.9% | 77.3ms |     1 | 77.3ms | 77.3ms | `location`     | `/src/curl/CMakeLists.txt:1595`  |
-|  8.5% | 66.4ms |     1 | 66.4ms | 66.4ms | `location`     | `/src/curl/CMakeLists.txt:1597`  |
-|  8.5% | 66.1ms |     1 | 66.1ms | 66.1ms | `location`     | `/src/curl/CMakeLists.txt:1589`  |
 | 10.5% | 82.1ms |     1 | 82.1ms | 82.1ms | `functionArgs` | `unistd.h HAVE_UNISTD_H`         |
 | 10.5% | 81.8ms |     1 | 81.8ms | 81.8ms | `functionArgs` | `netinet/ip.h HAVE_NETINET_IP_H` |
 |  9.9% | 77.3ms |     1 | 77.3ms | 77.3ms | `functionArgs` | `arpa/inet.h HAVE_ARPA_INET_H`   |
 |  8.5% | 66.4ms |     1 | 66.4ms | 66.4ms | `functionArgs` | `ifaddrs.h HAVE_IFADDRS_H`       |
 |  8.5% | 66.1ms |     1 | 66.1ms | 66.1ms | `functionArgs` | `sys/select.h HAVE_SYS_SELECT_H` |
+| 10.5% | 82.1ms |     1 | 82.1ms | 82.1ms | `location`     | `/src/curl/CMakeLists.txt:1616`  |
+| 10.5% | 81.8ms |     1 | 81.8ms | 81.8ms | `location`     | `/src/curl/CMakeLists.txt:1605`  |
+|  9.9% | 77.3ms |     1 | 77.3ms | 77.3ms | `location`     | `/src/curl/CMakeLists.txt:1595`  |
+|  8.5% | 66.4ms |     1 | 66.4ms | 66.4ms | `location`     | `/src/curl/CMakeLists.txt:1597`  |
+|  8.5% | 66.1ms |     1 | 66.1ms | 66.1ms | `location`     | `/src/curl/CMakeLists.txt:1589`  |
 
 ##### `check_include_files`
 
@@ -651,71 +651,71 @@ Attribute values with the largest contribution to each span's total time.
 
 |     % |    Time | Count |    Mean |     Max | Attribute      | Value                                                                                                                    |
 | ----: | ------: | ----: | ------: | ------: | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 75.6% | 283.0ms |     1 | 283.0ms | 283.0ms | `location`     | `/src/curl/CMakeLists.txt:1881`                                                                                          |
-|  4.1% |  15.5ms |     1 |  15.5ms |  15.5ms | `location`     | `/src/curl/CMakeLists.txt:2504`                                                                                          |
-|  3.0% |  11.4ms |     8 |   1.4ms |   2.6ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:561`                                                             |
-|  1.9% |   7.1ms |     1 |   7.1ms |   7.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/Internal/CMakeCLinkerInformation.cmake:28`                                           |
-|  1.8% |   6.7ms |     1 |   6.7ms |   6.7ms | `location`     | `/src/curl/CMakeLists.txt:1970`                                                                                          |
 | 75.6% | 283.0ms |     1 | 283.0ms | 283.0ms | `functionArgs` | `CMake/OtherTests.cmake`                                                                                                 |
 |  6.1% |  22.8ms |    17 |   1.3ms |   2.6ms | `functionArgs` | `FindPackageHandleStandardArgs`                                                                                          |
 |  4.1% |  15.5ms |     1 |  15.5ms |  15.5ms | `functionArgs` | `CPack`                                                                                                                  |
 |  1.9% |   7.1ms |     1 |   7.1ms |   7.1ms | `functionArgs` | `Platform/Linker/${CMAKE_EFFECTIVE_SYSTEM_NAME}-${CMAKE_C_COMPILER_LINKER_ID}-C OPTIONAL RESULT_VARIABLE _INCLUDED_FILE` |
 |  1.8% |   6.7ms |     1 |   6.7ms |   6.7ms | `functionArgs` | `GNUInstallDirs`                                                                                                         |
+| 75.6% | 283.0ms |     1 | 283.0ms | 283.0ms | `location`     | `/src/curl/CMakeLists.txt:1881`                                                                                          |
+|  4.1% |  15.5ms |     1 |  15.5ms |  15.5ms | `location`     | `/src/curl/CMakeLists.txt:2504`                                                                                          |
+|  3.0% |  11.4ms |     8 |   1.4ms |   2.6ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:561`                                                             |
+|  1.9% |   7.1ms |     1 |   7.1ms |   7.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/Internal/CMakeCLinkerInformation.cmake:28`                                           |
+|  1.8% |   6.7ms |     1 |   6.7ms |   6.7ms | `location`     | `/src/curl/CMakeLists.txt:1970`                                                                                          |
 
 ##### `check_c_source_compiles`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                                                                                                                                                                                                                                                                                  |
 | ----: | -----: | ----: | -----: | -----: | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 28.9% | 78.9ms |     1 | 78.9ms | 78.9ms | `location`     | `/src/curl/CMake/OtherTests.cmake:54`                                                                                                                                                                                                                                                  |
-| 24.5% | 67.1ms |     1 | 67.1ms | 67.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindThreads.cmake:160`                                                                                                                                                                                                                             |
-| 23.7% | 64.9ms |     1 | 64.9ms | 64.9ms | `location`     | `/src/curl/CMake/OtherTests.cmake:101`                                                                                                                                                                                                                                                 |
-| 22.9% | 62.5ms |     1 | 62.5ms | 62.5ms | `location`     | `/src/curl/CMake/OtherTests.cmake:140`                                                                                                                                                                                                                                                 |
 | 28.9% | 78.9ms |     1 | 78.9ms | 78.9ms | `functionArgs` | `${_source_epilogue}   #ifdef _MSC_VER   #include <winsock2.h>   #endif   #ifndef _WIN32   #include <sys/time.h>   #endif   #include <time.h>   int main(void)   {     struct timeval ts;     ts.tv_sec  = 0;     ts.tv_usec = 0;     (void)ts;     return 0;   } HAVE_STRUCT_TIMEVAL` |
 | 24.5% | 67.1ms |     1 | 67.1ms | 67.1ms | `functionArgs` | `${PTHREAD_C_CXX_TEST_SOURCE} CMAKE_HAVE_LIBC_PTHREAD`                                                                                                                                                                                                                                 |
 | 23.7% | 64.9ms |     1 | 64.9ms | 64.9ms | `functionArgs` | `${_source_epilogue}     int main(void)     {     #ifndef h_errno       #error force compilation error     #endif       return 0;     } HAVE_H_ERRNO`                                                                                                                                  |
 | 22.9% | 62.5ms |     1 | 62.5ms | 62.5ms | `functionArgs` | `${_source_epilogue}     #include <sys/time.h>     #include <time.h>     int main(void)     {       struct timespec ts;       (void)clock_gettime(CLOCK_MONOTONIC_RAW, &ts);       return 0;     } HAVE_CLOCK_GETTIME_MONOTONIC_RAW`                                                   |
+| 28.9% | 78.9ms |     1 | 78.9ms | 78.9ms | `location`     | `/src/curl/CMake/OtherTests.cmake:54`                                                                                                                                                                                                                                                  |
+| 24.5% | 67.1ms |     1 | 67.1ms | 67.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindThreads.cmake:160`                                                                                                                                                                                                                             |
+| 23.7% | 64.9ms |     1 | 64.9ms | 64.9ms | `location`     | `/src/curl/CMake/OtherTests.cmake:101`                                                                                                                                                                                                                                                 |
+| 22.9% | 62.5ms |     1 | 62.5ms | 62.5ms | `location`     | `/src/curl/CMake/OtherTests.cmake:140`                                                                                                                                                                                                                                                 |
 
 ##### `find_package`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                             |
 | ----: | -----: | ----: | -----: | -----: | -------------- | --------------------------------- |
-| 28.6% | 70.0ms |     1 | 70.0ms | 70.0ms | `location`     | `/src/curl/CMakeLists.txt:638`    |
-| 18.4% | 45.1ms |     3 | 15.0ms | 17.3ms | `location`     | `/src/curl/CMake/Macros.cmake:69` |
-| 12.0% | 29.4ms |     1 | 29.4ms | 29.4ms | `location`     | `/src/curl/CMakeLists.txt:827`    |
-|  9.5% | 23.4ms |     1 | 23.4ms | 23.4ms | `location`     | `/src/curl/CMakeLists.txt:1163`   |
-|  9.5% | 23.1ms |     1 | 23.1ms | 23.1ms | `location`     | `/src/curl/CMakeLists.txt:1342`   |
 | 28.6% | 70.0ms |     1 | 70.0ms | 70.0ms | `functionArgs` | `Threads`                         |
 | 21.6% | 52.8ms |     8 |  6.6ms |  8.6ms | `functionArgs` | `PkgConfig QUIET`                 |
 | 12.0% | 29.4ms |     1 | 29.4ms | 29.4ms | `functionArgs` | `OpenSSL REQUIRED`                |
 |  9.5% | 23.4ms |     1 | 23.4ms | 23.4ms | `functionArgs` | `NGHTTP2 MODULE`                  |
 |  9.5% | 23.1ms |     1 | 23.1ms | 23.1ms | `functionArgs` | `Libpsl MODULE REQUIRED`          |
+| 28.6% | 70.0ms |     1 | 70.0ms | 70.0ms | `location`     | `/src/curl/CMakeLists.txt:638`    |
+| 18.4% | 45.1ms |     3 | 15.0ms | 17.3ms | `location`     | `/src/curl/CMake/Macros.cmake:69` |
+| 12.0% | 29.4ms |     1 | 29.4ms | 29.4ms | `location`     | `/src/curl/CMakeLists.txt:827`    |
+|  9.5% | 23.4ms |     1 | 23.4ms | 23.4ms | `location`     | `/src/curl/CMakeLists.txt:1163`   |
+|  9.5% | 23.1ms |     1 | 23.1ms | 23.1ms | `location`     | `/src/curl/CMakeLists.txt:1342`   |
 
 ##### `project`
 
 |      % |    Time | Count |    Mean |     Max | Attribute      | Value                                           |
 | -----: | ------: | ----: | ------: | ------: | -------------- | ----------------------------------------------- |
-| 100.0% | 201.8ms |     1 | 201.8ms | 201.8ms | `location`     | `/src/curl/CMakeLists.txt:65`                   |
 | 100.0% | 201.8ms |     1 | 201.8ms | 201.8ms | `functionArgs` | `CURL VERSION ${_curl_version_sem} LANGUAGES C` |
+| 100.0% | 201.8ms |     1 | 201.8ms | 201.8ms | `location`     | `/src/curl/CMakeLists.txt:65`                   |
 
 ##### `curl_openssl_check_exists`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                                                |
 | ----: | -----: | ----: | -----: | -----: | -------------- | ---------------------------------------------------- |
-| 53.0% | 98.7ms |     1 | 98.7ms | 98.7ms | `location`     | `/src/curl/CMakeLists.txt:1109`                      |
-| 47.0% | 87.3ms |     1 | 87.3ms | 87.3ms | `location`     | `/src/curl/CMakeLists.txt:1112`                      |
 | 53.0% | 98.7ms |     1 | 98.7ms | 98.7ms | `functionArgs` | `DES_ecb_encrypt openssl/des.h HAVE_DES_ECB_ENCRYPT` |
 | 47.0% | 87.3ms |     1 | 87.3ms | 87.3ms | `functionArgs` | `SSL_set0_wbio HAVE_SSL_SET0_WBIO`                   |
+| 53.0% | 98.7ms |     1 | 98.7ms | 98.7ms | `location`     | `/src/curl/CMakeLists.txt:1109`                      |
+| 47.0% | 87.3ms |     1 | 87.3ms | 87.3ms | `location`     | `/src/curl/CMakeLists.txt:1112`                      |
 
 ##### `check_struct_has_member`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                                                                            |
 | ----: | -----: | ----: | -----: | -----: | -------------- | -------------------------------------------------------------------------------- |
-| 39.4% | 68.9ms |     1 | 68.9ms | 68.9ms | `location`     | `/src/curl/CMakeLists.txt:692`                                                   |
-| 35.0% | 61.2ms |     1 | 61.2ms | 61.2ms | `location`     | `/src/curl/CMakeLists.txt:691`                                                   |
-| 25.6% | 44.8ms |     1 | 44.8ms | 44.8ms | `location`     | `/src/curl/CMakeLists.txt:1441`                                                  |
 | 39.4% | 68.9ms |     1 | 68.9ms | 68.9ms | `functionArgs` | `struct sockaddr_in6 sin6_addr netinet/in.h HAVE_SOCKADDR_IN6_SIN6_ADDR`         |
 | 35.0% | 61.2ms |     1 | 61.2ms | 61.2ms | `functionArgs` | `struct sockaddr_in6 sin6_scope_id netinet/in.h HAVE_SOCKADDR_IN6_SIN6_SCOPE_ID` |
 | 25.6% | 44.8ms |     1 | 44.8ms | 44.8ms | `functionArgs` | `struct sockaddr_un sun_path sys/un.h USE_UNIX_SOCKETS`                          |
+| 39.4% | 68.9ms |     1 | 68.9ms | 68.9ms | `location`     | `/src/curl/CMakeLists.txt:692`                                                   |
+| 35.0% | 61.2ms |     1 | 61.2ms | 61.2ms | `location`     | `/src/curl/CMakeLists.txt:691`                                                   |
+| 25.6% | 44.8ms |     1 | 44.8ms | 44.8ms | `location`     | `/src/curl/CMakeLists.txt:1441`                                                  |
 
 ##### `check_source_compiles`
 
@@ -730,52 +730,52 @@ Attribute values with the largest contribution to each span's total time.
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                                      |
 | ----: | -----: | ----: | -----: | -----: | -------------- | ------------------------------------------ |
-| 43.2% | 60.3ms |     1 | 60.3ms | 60.3ms | `location`     | `/src/curl/CMakeLists.txt:1987`            |
-| 40.3% | 56.3ms |     1 | 56.3ms | 56.3ms | `location`     | `/src/curl/docs/CMakeLists.txt:26`         |
-| 33.8% | 47.2ms |     1 | 47.2ms | 47.2ms | `location`     | `/src/curl/CMakeLists.txt:2000`            |
-| 32.1% | 44.8ms |     1 | 44.8ms | 44.8ms | `location`     | `/src/curl/docs/libcurl/CMakeLists.txt:87` |
-| 15.6% | 21.8ms |     1 | 21.8ms | 21.8ms | `location`     | `/src/curl/CMakeLists.txt:2004`            |
 | 43.2% | 60.3ms |     1 | 60.3ms | 60.3ms | `functionArgs` | `docs`                                     |
 | 40.3% | 56.3ms |     1 | 56.3ms | 56.3ms | `functionArgs` | `libcurl`                                  |
 | 33.8% | 47.2ms |     1 | 47.2ms | 47.2ms | `functionArgs` | `docs/examples`                            |
 | 32.1% | 44.8ms |     1 | 44.8ms | 44.8ms | `functionArgs` | `opts`                                     |
 | 15.6% | 21.8ms |     1 | 21.8ms | 21.8ms | `functionArgs` | `tests`                                    |
+| 43.2% | 60.3ms |     1 | 60.3ms | 60.3ms | `location`     | `/src/curl/CMakeLists.txt:1987`            |
+| 40.3% | 56.3ms |     1 | 56.3ms | 56.3ms | `location`     | `/src/curl/docs/CMakeLists.txt:26`         |
+| 33.8% | 47.2ms |     1 | 47.2ms | 47.2ms | `location`     | `/src/curl/CMakeLists.txt:2000`            |
+| 32.1% | 44.8ms |     1 | 44.8ms | 44.8ms | `location`     | `/src/curl/docs/libcurl/CMakeLists.txt:87` |
+| 15.6% | 21.8ms |     1 | 21.8ms | 21.8ms | `location`     | `/src/curl/CMakeLists.txt:2004`            |
 
 ##### `cmake_determine_compiler_abi`
 
 |      % |    Time | Count |    Mean |     Max | Attribute      | Value                                                            |
 | -----: | ------: | ----: | ------: | ------: | -------------- | ---------------------------------------------------------------- |
-| 100.0% | 118.1ms |     1 | 118.1ms | 118.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:26` |
 | 100.0% | 118.1ms |     1 | 118.1ms | 118.1ms | `functionArgs` | `C ${CMAKE_ROOT}/Modules/CMakeCCompilerABI.c`                    |
+| 100.0% | 118.1ms |     1 | 118.1ms | 118.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:26` |
 
 ##### `execute_process`
 
 |     % |   Time | Count |   Mean |    Max | Attribute      | Value                                                                                                                                                                                                                                                                                                                                                 |
 | ----: | -----: | ----: | -----: | -----: | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 30.3% | 31.7ms |     1 | 31.7ms | 31.7ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:983`                                                                                                                                                                                                                                                                               |
-| 14.8% | 15.5ms |    10 |  1.5ms |  3.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:1226`                                                                                                                                                                                                                                                                                         |
-| 11.1% | 11.6ms |     8 |  1.4ms |  2.6ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:530`                                                                                                                                                                                                                                                                                          |
-|  8.9% |  9.3ms |     1 |  9.3ms |  9.3ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPerl.cmake:103`                                                                                                                                                                                                                                                                                               |
-|  6.7% |  7.0ms |     9 |  0.8ms |  1.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:593`                                                                                                                                                                                                                                                                                          |
 | 30.3% | 31.7ms |     1 | 31.7ms | 31.7ms | `functionArgs` | `COMMAND ${CMAKE_${lang}_COMPILER} ${CMAKE_${lang}_COMPILER_ID_ARG1} ${userflags} ${testflags} ${CMAKE_${lang}_COMPILER_ID_FLAGS_ALWAYS} ${src} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT` |
 | 14.8% | 15.5ms |    10 |  1.5ms |  3.1ms | `functionArgs` | `COMMAND ${PKG_CONFIG_EXECUTABLE} ${PKG_CONFIG_ARGN} ${_pkg_check_modules_exist_query} OUTPUT_VARIABLE _pkgconfig_module_version RESULT_VARIABLE _pkgconfig_retval ERROR_VARIABLE _pkgconfig_error OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE`                                                                                  |
 | 11.1% | 11.6ms |     8 |  1.4ms |  2.6ms | `functionArgs` | `COMMAND ${PKG_CONFIG_EXECUTABLE} ${PKG_CONFIG_ARGN} --version OUTPUT_VARIABLE PkgConfig_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_VARIABLE _PKG_CONFIG_VERSION_ERROR ERROR_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE _PKG_CONFIG_VERSION_RESULT`                                                                                                |
 |  8.9% |  9.3ms |     1 |  9.3ms |  9.3ms | `functionArgs` | `COMMAND ${PERL_EXECUTABLE} -V:version OUTPUT_VARIABLE PERL_VERSION_OUTPUT_VARIABLE RESULT_VARIABLE PERL_VERSION_RESULT_VARIABLE ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE`                                                                                                                                                                        |
 |  5.8% |  6.1ms |     1 |  6.1ms |  6.1ms | `functionArgs` | `COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE RESULT_VARIABLE _res`                                                                                                                                                 |
+| 30.3% | 31.7ms |     1 | 31.7ms | 31.7ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/CMakeDetermineCompilerId.cmake:983`                                                                                                                                                                                                                                                                               |
+| 14.8% | 15.5ms |    10 |  1.5ms |  3.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:1226`                                                                                                                                                                                                                                                                                         |
+| 11.1% | 11.6ms |     8 |  1.4ms |  2.6ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:530`                                                                                                                                                                                                                                                                                          |
+|  8.9% |  9.3ms |     1 |  9.3ms |  9.3ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPerl.cmake:103`                                                                                                                                                                                                                                                                                               |
+|  6.7% |  7.0ms |     9 |  0.8ms |  1.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/FindPkgConfig.cmake:593`                                                                                                                                                                                                                                                                                          |
 
 ##### `check_c_source_runs`
 
 |      % |   Time | Count |   Mean |    Max | Attribute      | Value                                                                                                                                                      |
 | -----: | -----: | ----: | -----: | -----: | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 89.1ms |     1 | 89.1ms | 89.1ms | `location`     | `/src/curl/CMakeLists.txt:1852`                                                                                                                            |
 | 100.0% | 89.1ms |     1 | 89.1ms | 89.1ms | `functionArgs` | `     int main(int argc, char *argv[])     {       (void)argc;       argv[0][0] = ' ';       return (argv[0][0] == ' ') ? 0 : 1;     } HAVE_WRITABLE_ARGV` |
+| 100.0% | 89.1ms |     1 | 89.1ms | 89.1ms | `location`     | `/src/curl/CMakeLists.txt:1852`                                                                                                                            |
 
 ##### `try_run`
 
 |      % |   Time | Count |   Mean |    Max | Attribute      | Value                                                                                                                                                                                                                                                                                                                                                                                       |
 | -----: | -----: | ----: | -----: | -----: | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 88.1ms |     1 | 88.1ms | 88.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/Internal/CheckSourceRuns.cmake:76`                                                                                                                                                                                                                                                                                                                      |
 | 100.0% | 88.1ms |     1 | 88.1ms | 88.1ms | `functionArgs` | `${_var}_EXITCODE ${_var}_COMPILED SOURCE_FROM_VAR src.${_SRC_EXT} _source COMPILE_DEFINITIONS -D${_var} ${CMAKE_REQUIRED_DEFINITIONS} ${_CSR_ADD_LINK_OPTIONS} ${_CSR_ADD_LINK_LIBRARIES} CMAKE_FLAGS -DCOMPILE_DEFINITIONS:STRING=${CMAKE_REQUIRED_FLAGS} ${_CSR_EXTRA_CMAKE_ARGUMENTS} -DCMAKE_SKIP_RPATH:BOOL=${CMAKE_SKIP_RPATH} ${_CSR_INCLUDE_DIRECTORIES} ${_CSR_LINK_DIRECTORIES}` |
+| 100.0% | 88.1ms |     1 | 88.1ms | 88.1ms | `location`     | `/opt/cmake/share/cmake-4.5/Modules/Internal/CheckSourceRuns.cmake:76`                                                                                                                                                                                                                                                                                                                      |
 
 #### Threads
 
@@ -1941,21 +1941,21 @@ Categories accounting for at least 1.0% of self time.
 | 2.2% |   711 | `(unnamed)`                                                         |
 | 1.5% |   471 | `TRUE`                                                              |
 | 0.4% |   140 | `try_compile`                                                       |
-| 0.4% |   136 | `$<INSTALL_INTERFACE:include>;$<BUILD_INTERFACE:/src/curl/include>` |
-| 0.4% |   136 | `$<INSTALL_INTERFACE:include>`                                      |
 | 0.4% |   136 | `$<BUILD_INTERFACE:/src/curl/include>`                              |
+| 0.4% |   136 | `$<INSTALL_INTERFACE:include>`                                      |
+| 0.4% |   136 | `$<INSTALL_INTERFACE:include>;$<BUILD_INTERFACE:/src/curl/include>` |
 | 0.4% |   136 | `BUILD_INTERFACE`                                                   |
-| 0.4% |   132 | `CURL_NO_OLDIES;$<$<BOOL:>:WIN32_LEAN_AND_MEAN>`                    |
 | 0.4% |   132 | `$<$<BOOL:>:WIN32_LEAN_AND_MEAN>`                                   |
 | 0.4% |   132 | `$<BOOL:>`                                                          |
 | 0.4% |   132 | `BOOL`                                                              |
+| 0.4% |   132 | `CURL_NO_OLDIES;$<$<BOOL:>:WIN32_LEAN_AND_MEAN>`                    |
 | 0.4% |   119 | `OpenSSL::Crypto`                                                   |
 | 0.3% |    97 | `ZLIB::ZLIB`                                                        |
-| 0.3% |    95 | `OpenSSL::SSL`                                                      |
-| 0.3% |    95 | `CURL::nghttp2`                                                     |
-| 0.3% |    95 | `CURL::libpsl`                                                      |
 | 0.3% |    95 | `CURL::OpenSSL_Crypto`                                              |
 | 0.3% |    95 | `CURL::ZLIB`                                                        |
+| 0.3% |    95 | `CURL::libpsl`                                                      |
+| 0.3% |    95 | `CURL::nghttp2`                                                     |
+| 0.3% |    95 | `OpenSSL::SSL`                                                      |
 
 ##### Script
 
@@ -1978,8 +1978,8 @@ Categories accounting for at least 1.0% of self time.
 |  0.4% |   144 | `add_dependencies`                      |
 |  0.4% |   142 | `mark_as_advanced`                      |
 |  0.4% |   142 | `target_link_libraries`                 |
-|  0.4% |   139 | `target_compile_definitions`            |
 |  0.4% |   139 | `add_executable`                        |
+|  0.4% |   139 | `target_compile_definitions`            |
 |  0.4% |   117 | `cmake_check_common_init_compile_flags` |
 
 ##### Other

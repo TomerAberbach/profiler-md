@@ -24,16 +24,11 @@ Call paths to the hottest functions.
 │   │       ├── 813 samples (60.9%) CompileBroker::invoke_compiler_on_method(CompileTask*)
 │   │       │   ├── 568 samples (42.5%) C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)
 │   │       │   │   └── 568 samples (42.5%) Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)
-│   │       │   │       ├── 291 samples (21.8%) Compile::Code_Gen()
-│   │       │   │       │   ├── 162 samples (12.1%) PhaseChaitin::Register_Allocate()
-│   │       │   │       │   │   ├── 14 samples (1.0%) PhaseLive::compute(unsigned int)
-│   │       │   │       │   │   │   ├── 5 samples (0.4%) PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)
-│   │       │   │       │   │   │   └── 2 samples (0.1%, self 1.7% globally) tlv_get_addr
-│   │       │   │       │   │   └── 147 samples (11.0%) 22 more callees, led by (2.6%) PhaseChaitin::Split(unsigned int, ResourceArea*)
-│   │       │   │       │   └── 129 samples (9.7%) 7 more callees, led by (4.0%) Matcher::match()
-│   │       │   │       └── 277 samples (20.7%) 8 more callees, led by (14.7%) Compile::Optimize()
+│   │       │   │       └── 568 samples (42.5%) 9 more callees, led by (21.8%) Compile::Code_Gen()
 │   │       │   └── 245 samples (18.4%) 5 more callees, led by (17.6%) Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)
-│   │       └── … 13 samples (1.0%) __psynch_cvwait
+│   │       └── … 16 samples (1.2%) PlatformMonitor::wait(unsigned long long)
+│   │           ├── 13 samples (1.0%) __psynch_cvwait
+│   │           └── … 3 samples (0.2%, self 0.9% globally) __psynch_mutexwait
 │   └── 64 samples (4.8%) 4 more callees, led by (4.3%) WorkerThread::run()
 ├── 426 samples (31.9%) main(String[]) at org.jetbrains.kotlin.preloading.Preloader
 │   └── 426 samples (31.9%) run(String[])
@@ -46,17 +41,22 @@ Call paths to the hottest functions.
 │       │       │   │       │   └── 218 samples (16.3%) executePhase(ConfigurationPipelineArtifact)
 │       │       │   │       │       ├── 23 samples (1.7%) createEnvironmentAndSources(CompilerConfiguration, Disposable, String)
 │       │       │   │       │       │   └── 22 samples (1.6%) createProjectEnvironment(CompilerConfiguration, Disposable, EnvironmentConfigFiles) at org.jetbrains.kotlin.cli.jvm.compiler.legacy.pipeline.JvmCompilerPipelineKt
-│       │       │   │       │       │       ├── … 4 samples (0.3%) <clinit>() at org.jetbrains.kotlin.KtNodeTypes
-│       │       │   │       │       │       │   └── … 1 sample (0.1%, self 1.7% globally) InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)
+│       │       │   │       │       │       ├── … 4 samples (0.3%) <init>(Disposable, boolean) at com.intellij.core.JavaCoreApplicationEnvironment
+│       │       │   │       │       │       │   └── … 1 sample (0.1%, self 2.0% globally) SymbolTable::do_lookup(char const*, int, unsigned long)
 │       │       │   │       │       │       └── 12 samples (0.9%) 4 more callees, led by (0.3%) <init>(Disposable, KotlinCoreApplicationEnvironment, CompilerConfiguration) at org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment$ProjectEnvironment
-│       │       │   │       │       └── 195 samples (14.6%) 4 more callees, led by (12.0%) resolveAndCheckFir(FirSession, List, BaseDiagnosticsCollector) at org.jetbrains.kotlin.fir.pipeline.FirUtilsKt
+│       │       │   │       │       ├── 18 samples (1.3%) prepareJvmSessions(List, Name, CompilerConfiguration, VfsBasedProjectEnvironment, AbstractProjectFileSearchScope, DependencyListForCliModule, Function1, Function1, Function2, Function1)
+│       │       │   │       │       │   ├── 15 samples (1.1%) prepareSessions$default(SessionConstructionUtils, List, CompilerConfiguration, Name, TargetPlatform, boolean, DependencyListForCliModule, List, Function1, Function1, Function2, Function0, Function0, Function1, FirSessionProducer, Function4, int, Object) at org.jetbrains.kotlin.cli.common.SessionConstructionUtils …
+│       │       │   │       │       │   └── … 1 sample (0.1%, self 1.7% globally) InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)
+│       │       │   │       │       └── 177 samples (13.3%) 3 more callees, led by (12.0%) resolveAndCheckFir(FirSession, List, BaseDiagnosticsCollector) at org.jetbrains.kotlin.fir.pipeline.FirUtilsKt
 │       │       │   │       └── 89 samples (6.7%) 3 more callees, led by (4.2%) executePhase(PipelineArtifact) at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase
 │       │       │   └── 23 samples (1.7%) 2 more callees, led by (1.4%) phaseBody(LoggingContext, Object) at org.jetbrains.kotlin.backend.common.phaser.FileLoweringPhase
 │       │       └── 8 samples (0.6%) <clinit>() at org.jetbrains.kotlin.cli.common.ArgumentsKt …
 │       └── … 68 samples (5.1%) read(byte[], int, int) at java.util.zip.ZipInputStream
 │           └── … 62 samples (4.6%) Java_java_util_zip_Inflater_inflateBytesBytes
 │               ├── 50 samples (3.7%) inflate_fast
-│               └── 12 samples (0.9%) 2 more callees, led by (0.7%) inflate
+│               ├── 9 samples (0.7%) inflate …
+│               └── 3 samples (0.2%) jni_GetPrimitiveArrayCritical
+│                   └── 3 samples (0.2%, self 0.8% globally) pthread_jit_write_protect_np
 └── 9 samples (0.7%) 3 more root frames, led by (0.5%) [break_stack_range]
 ```
 
@@ -81,13 +81,13 @@ Functions with the most samples collected within the function body, excluding ca
 | 0.8% |      11 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)`                                                                                                | `<unknown>` |
 | 0.8% |      11 | `pthread_jit_write_protect_np`                                                                                                                                              | `<unknown>` |
 | 0.7% |      10 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`                                                                                                     | `<unknown>` |
-| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)`                                                                                                                                      | `<unknown>` |
 | 0.7% |       9 | `Matcher::xform(Node*, int)`                                                                                                                                                | `<unknown>` |
-| 0.7% |       9 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
+| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)`                                                                                                                                      | `<unknown>` |
 | 0.7% |       9 | `_platform_memset`                                                                                                                                                          | `<unknown>` |
-| 0.6% |       8 | `PhaseIterGVN::add_users_to_worklist(Node*)`                                                                                                                                | `<unknown>` |
+| 0.7% |       9 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
 | 0.6% |       8 | `LIR_OpVisitState::visit(LIR_Op*)`                                                                                                                                          | `<unknown>` |
-| 0.5% |       7 | `PhaseChaitin::Select()`                                                                                                                                                    | `<unknown>` |
+| 0.6% |       8 | `PhaseIterGVN::add_users_to_worklist(Node*)`                                                                                                                                | `<unknown>` |
+| 0.5% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)`                                                                                                                               | `<unknown>` |
 
 #### Categories
 
@@ -102,21 +102,21 @@ Categories accounting for at least 1.0% of self samples.
 | 1.0% |      14 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                            | `<unknown>` |
 | 0.8% |      11 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)` | `<unknown>` |
 | 0.7% |      10 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`      | `<unknown>` |
-| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)`                                       | `<unknown>` |
 | 0.7% |       9 | `Matcher::xform(Node*, int)`                                                 | `<unknown>` |
-| 0.6% |       8 | `PhaseIterGVN::add_users_to_worklist(Node*)`                                 | `<unknown>` |
+| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)`                                       | `<unknown>` |
 | 0.6% |       8 | `LIR_OpVisitState::visit(LIR_Op*)`                                           | `<unknown>` |
+| 0.6% |       8 | `PhaseIterGVN::add_users_to_worklist(Node*)`                                 | `<unknown>` |
+| 0.5% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)`                                | `<unknown>` |
+| 0.5% |       7 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)`                   | `<unknown>` |
+| 0.5% |       7 | `MachNode::rematerialize() const`                                            | `<unknown>` |
 | 0.5% |       7 | `PhaseChaitin::Select()`                                                     | `<unknown>` |
 | 0.5% |       7 | `PhaseIdealLoop::build_loop_late_post_work(Node*, bool)`                     | `<unknown>` |
 | 0.5% |       7 | `RelocIterator::set_limits(unsigned char*, unsigned char*)`                  | `<unknown>` |
-| 0.5% |       7 | `MachNode::rematerialize() const`                                            | `<unknown>` |
-| 0.5% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)`                                | `<unknown>` |
-| 0.5% |       7 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)`                   | `<unknown>` |
-| 0.4% |       6 | `ciObjectFactory::get_metadata(Metadata*)`                                   | `<unknown>` |
 | 0.4% |       6 | `GraphBuilder::iterate_bytecodes_for_block(int)`                             | `<unknown>` |
-| 0.4% |       6 | `Matcher::match_tree(Node const*)`                                           | `<unknown>` |
 | 0.4% |       6 | `LinearScan::assign_reg_num(GrowableArray<LIR_Op*>*, IntervalWalker*)`       | `<unknown>` |
+| 0.4% |       6 | `Matcher::match_tree(Node const*)`                                           | `<unknown>` |
 | 0.4% |       6 | `PhaseCFG::partial_latency_of_defs(Node*)`                                   | `<unknown>` |
+| 0.4% |       6 | `ciObjectFactory::get_metadata(Metadata*)`                                   | `<unknown>` |
 
 ##### Native
 
@@ -130,68 +130,68 @@ Categories accounting for at least 1.0% of self samples.
 | 1.1% |      15 | `__psynch_cvwait`                                                                                                                                                           | `<unknown>` |
 | 0.9% |      12 | `__psynch_mutexwait`                                                                                                                                                        | `<unknown>` |
 | 0.8% |      11 | `pthread_jit_write_protect_np`                                                                                                                                              | `<unknown>` |
-| 0.7% |       9 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
 | 0.7% |       9 | `_platform_memset`                                                                                                                                                          | `<unknown>` |
+| 0.7% |       9 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
 | 0.5% |       7 | `inflate_table`                                                                                                                                                             | `<unknown>` |
 | 0.4% |       6 | `UTF8::is_legal_utf8(unsigned char const*, int, bool)`                                                                                                                      | `<unknown>` |
 | 0.4% |       6 | `fwd_copy_again`                                                                                                                                                            | `<unknown>` |
 | 0.4% |       5 | `Arena::contains(void const*) const`                                                                                                                                        | `<unknown>` |
 | 0.4% |       5 | `resource_allocate_bytes(unsigned long, AllocFailStrategy::AllocFailEnum)`                                                                                                  | `<unknown>` |
 | 0.4% |       5 | `updateBytesCRC32`                                                                                                                                                          | `<unknown>` |
-| 0.3% |       4 | `SymbolTable::lookup_only(char const*, int, unsigned int&)`                                                                                                                 | `<unknown>` |
-| 0.3% |       4 | `NullCheckEliminator::iterate_one(BlockBegin*)`                                                                                                                             | `<unknown>` |
 | 0.3% |       4 | `ClassFileParser::skip_over_field_signature(char const*, bool, unsigned int, JavaThread*) const`                                                                            | `<unknown>` |
+| 0.3% |       4 | `NullCheckEliminator::iterate_one(BlockBegin*)`                                                                                                                             | `<unknown>` |
 | 0.3% |       4 | `SignatureStream::next()`                                                                                                                                                   | `<unknown>` |
+| 0.3% |       4 | `SymbolTable::lookup_only(char const*, int, unsigned int&)`                                                                                                                 | `<unknown>` |
 
 ##### Ours
 
-|    % | Samples | Function                                                                                                                                                     | Location                                                                      |
-| ---: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| 0.1% |       2 | `resolveVariableAccessAndSelectCandidateImpl(FirQualifiedAccessExpression, boolean, ResolutionMode, boolean, FirElement, Function1)`                         | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                      |
-| 0.1% |       2 | `fullyExpandedTypeWithSource(ConeClassLikeType, FirTypeRef, FirSession)`                                                                                     | `org.jetbrains.kotlin.fir.analysis.checkers.FirUpperBoundViolatedHelpersKt`   |
-| 0.1% |       1 | `visitEnd()`                                                                                                                                                 | `org.jetbrains.org.objectweb.asm.util.CheckSignatureAdapter`                  |
-| 0.1% |       1 | `newTypeCheckerState$default(TypeCheckerProviderContext, boolean, boolean, boolean, int, Object)`                                                            | `org.jetbrains.kotlin.types.model.TypeCheckerProviderContext`                 |
-| 0.1% |       1 | `getExpectedReceiverType(Candidate)`                                                                                                                         | `org.jetbrains.kotlin.fir.resolve.calls.stages.CheckExtensionReceiver`        |
-| 0.1% |       1 | `processCandidate(Candidate, ResolutionContext, boolean, boolean)`                                                                                           | `org.jetbrains.kotlin.fir.resolve.calls.stages.ResolutionStageRunner`         |
-| 0.1% |       1 | `getFileTypeByFile(VirtualFile)`                                                                                                                             | `com.intellij.core.CoreFileTypeRegistry`                                      |
-| 0.1% |       1 | `getChildren(LighterASTNode, Ref)`                                                                                                                           | `com.intellij.lang.impl.PsiBuilderImpl$MyTreeStructure`                       |
-| 0.1% |       1 | `reportErrors(LighterASTNode, FlyweightCapableTreeStructure, KotlinLightParser$LightTreeParsingErrorListener, Ref)`                                          | `org.jetbrains.kotlin.parsing.KotlinLightParser`                              |
-| 0.1% |       1 | `setSource(KtSourceElement)`                                                                                                                                 | `org.jetbrains.kotlin.fir.declarations.builder.FirPropertyAccessorBuilder`    |
-| 0.1% |       1 | `processCandidatesWithGivenImplicitReceiverAsValue(ImplicitReceiverValue, CallInfo, TowerGroup, Set, Set, Set, boolean, Continuation)`                       | `org.jetbrains.kotlin.fir.resolve.calls.tower.FirTowerResolveTask`            |
-| 0.1% |       1 | `getHasExplicitReturnType(FirCallableSymbol)`                                                                                                                | `org.jetbrains.kotlin.fir.analysis.checkers.declaration.DeclarationUtilsKt`   |
-| 0.1% |       1 | `visitDeclarationReference(IrDeclarationReference)`                                                                                                          | `org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid`                   |
-| 0.1% |       1 | `transform(IrTransformer, Object): IrElement`                                                                                                                | `org.jetbrains.kotlin.ir.expressions.IrExpression`                            |
-| 0.1% |       1 | `shouldBeFlexible(TypeVariableMarker)`                                                                                                                       | `org.jetbrains.kotlin.fir.resolve.inference.ConeConstraintSystemUtilContext`  |
-| 0.1% |       1 | `isContainedInInvariantOrContravariantPositionsWithDependencies(NewConstraintSystemImpl, FirSession, ConeTypeParameterBasedTypeVariable, FirCallableSymbol)` | `org.jetbrains.kotlin.fir.resolve.calls.stages.CollectTypeVariableUsagesInfo` |
-| 0.1% |       1 | `visitSimpleFunction(IrSimpleFunction)`                                                                                                                      | `org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid`                   |
-| 0.1% |       1 | `analyzeInstruction(AbstractInsnNode, int, Frame, Frame, Frame)`                                                                                             | `org.jetbrains.kotlin.codegen.optimization.common.FastAnalyzer`               |
-| 0.1% |       1 | `getContainingDeclaration(FirClassLikeSymbol, FirSession)`                                                                                                   | `org.jetbrains.kotlin.fir.resolve.DeclarationUtilsKt`                         |
-| 0.1% |       1 | `isIteratorMethodCall(AbstractInsnNode)`                                                                                                                     | `org.jetbrains.kotlin.codegen.optimization.boxing.BoxingInterpreterKt`        |
+|    % | Samples | Function                                                                                                                                                                                  | Location                                                                                                          |
+| ---: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 0.1% |       2 | `fullyExpandedTypeWithSource(ConeClassLikeType, FirTypeRef, FirSession)`                                                                                                                  | `org.jetbrains.kotlin.fir.analysis.checkers.FirUpperBoundViolatedHelpersKt`                                       |
+| 0.1% |       2 | `resolveVariableAccessAndSelectCandidateImpl(FirQualifiedAccessExpression, boolean, ResolutionMode, boolean, FirElement, Function1)`                                                      | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                                                          |
+| 0.1% |       1 | `<init>()`                                                                                                                                                                                | `org.jetbrains.kotlin.ir.types.AbstractIrTypeSubstitutor`                                                         |
+| 0.1% |       1 | `<init>(Candidate, ConeKotlinType, ConstraintSystemCompletionContext, TrivialConstraintTypeInferenceOracle)`                                                                              | `org.jetbrains.kotlin.fir.resolve.inference.CalculatorForNestedCall`                                              |
+| 0.1% |       1 | `<init>(CodedInputStream, ExtensionRegistryLite)`                                                                                                                                         | `org.jetbrains.kotlin.metadata.ProtoBuf$Annotation$Argument$Value`                                                |
+| 0.1% |       1 | `<init>(CommonBackendContext, HeaderInfoBuilder)`                                                                                                                                         | `org.jetbrains.kotlin.backend.common.lower.loops.handlers.ReversedHandler`                                        |
+| 0.1% |       1 | `<init>(ControlFlowGraph)`                                                                                                                                                                | `org.jetbrains.kotlin.fir.resolve.dfa.FirControlFlowGraphReferenceImpl`                                           |
+| 0.1% |       1 | `<init>(JvmTypeFactory)`                                                                                                                                                                  | `org.jetbrains.kotlin.load.kotlin.JvmDescriptorTypeWriter`                                                        |
+| 0.1% |       1 | `<init>(KtSourceElement, FirModuleData, FirDeclarationOrigin, FirTypeRef, FirPropertySymbol, FirDeclarationStatus, FirPropertyAccessorSymbol, FirResolvePhase, FirDeclarationAttributes)` | `org.jetbrains.kotlin.fir.declarations.impl.FirDefaultPropertyGetter`                                             |
+| 0.1% |       1 | `<init>(Object)`                                                                                                                                                                          | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitValue$originalExpression$2`                                       |
+| 0.1% |       1 | `<init>(Ref$BooleanRef, FirMissingDependencyClassProxy, CheckerContext, Set, Ref$ObjectRef)`                                                                                              | `org.jetbrains.kotlin.fir.analysis.checkers.expression.FirMissingDependencyClassProxy$$Lambda.0x0000007001709c88` |
+| 0.1% |       1 | `<init>(ResolutionContext, ConstraintStorage)`                                                                                                                                            | `org.jetbrains.kotlin.fir.resolve.calls.candidate.CandidateFactory`                                               |
+| 0.1% |       1 | `<init>(int, int, int, SourcePosition, FileMapping)`                                                                                                                                      | `org.jetbrains.kotlin.codegen.inline.RangeMapping`                                                                |
+| 0.1% |       1 | `acceptChildren(FirVisitor, Object)`                                                                                                                                                      | `org.jetbrains.kotlin.fir.declarations.impl.FirReceiverParameterImpl`                                             |
+| 0.1% |       1 | `acceptChildren(IrVisitor, Object)`                                                                                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrMemberAccessExpression`                                                    |
+| 0.1% |       1 | `addDeprecationIfPresent(DeclarationDescriptor, List)`                                                                                                                                    | `org.jetbrains.kotlin.resolve.deprecation.DeprecationResolver`                                                    |
+| 0.1% |       1 | `addSubtypeConstraint(KotlinTypeMarker, KotlinTypeMarker, boolean)`                                                                                                                       | `org.jetbrains.kotlin.resolve.calls.inference.components.TypeCheckerStateForConstraintSystem`                     |
+| 0.1% |       1 | `advance()`                                                                                                                                                                               | `org.jetbrains.kotlin.lexer._JetLexer`                                                                            |
+| 0.1% |       1 | `analyzeInstruction(AbstractInsnNode, int, Frame, Frame, Frame)`                                                                                                                          | `org.jetbrains.kotlin.codegen.optimization.common.FastAnalyzer`                                                   |
+| 0.1% |       1 | `argumentsCount(KotlinTypeMarker)`                                                                                                                                                        | `org.jetbrains.kotlin.fir.types.ConeTypeContext`                                                                  |
 
 ##### Standard library
 
-|    % | Samples | Function                                         | Location                                               |
-| ---: | ------: | ------------------------------------------------ | ------------------------------------------------------ |
-| 0.4% |       5 | `checkNotNullParameter(Object, String)`          | `kotlin.jvm.internal.Intrinsics`                       |
-| 0.3% |       4 | `areEqual(Object, Object)`                       | `kotlin.jvm.internal.Intrinsics`                       |
-| 0.3% |       4 | `sanitizeStackTrace(Throwable)`                  | `kotlin.jvm.internal.Intrinsics`                       |
-| 0.1% |       1 | `findBootstrapClass(String)`                     | `java.lang.ClassLoader`                                |
-| 0.1% |       1 | `boxingDescriptor(Wrapper)`                      | `java.lang.invoke.TypeConvertingMethodAdapter`         |
-| 0.1% |       1 | `get(Object)`                                    | `jdk.internal.util.ReferencedKeyMap`                   |
-| 0.1% |       1 | `hasNext()`                                      | `jdk.internal.jrtfs.JrtDirectoryStream$1`              |
-| 0.1% |       1 | `<init>(String, String, LambdaForm, MethodType)` | `java.lang.invoke.InvokerBytecodeGenerator`            |
-| 0.1% |       1 | `add(Object)`                                    | `java.util.HashSet`                                    |
-| 0.1% |       1 | `get(Object)`                                    | `java.util.HashMap`                                    |
-| 0.1% |       1 | `initialTryLock()`                               | `java.util.concurrent.locks.ReentrantLock$NonfairSync` |
-| 0.1% |       1 | `equals(Object)`                                 | `java.lang.Object`                                     |
-| 0.1% |       1 | `referencedTypes(ClassLoader, List)`             | `java.lang.reflect.Proxy$ProxyBuilder`                 |
-| 0.1% |       1 | `put11(int, int)`                                | `jdk.internal.org.objectweb.asm.ByteVector`            |
-| 0.1% |       1 | `defineClass(String, Resource)`                  | `java.net.URLClassLoader`                              |
-| 0.1% |       1 | `<init>()`                                       | `java.util.HashMap`                                    |
-| 0.1% |       1 | `getSecurityManager()`                           | `java.lang.System`                                     |
-| 0.1% |       1 | `getNode(Object)`                                | `java.util.HashMap`                                    |
-| 0.1% |       1 | `newInvokeSpecial(Object, Object)`               | `java.lang.invoke.DirectMethodHandle$Holder`           |
-| 0.1% |       1 | `append(char)`                                   | `java.lang.StringBuilder`                              |
+|    % | Samples | Function                                                | Location                                          |
+| ---: | ------: | ------------------------------------------------------- | ------------------------------------------------- |
+| 0.4% |       5 | `checkNotNullParameter(Object, String)`                 | `kotlin.jvm.internal.Intrinsics`                  |
+| 0.3% |       4 | `areEqual(Object, Object)`                              | `kotlin.jvm.internal.Intrinsics`                  |
+| 0.3% |       4 | `sanitizeStackTrace(Throwable)`                         | `kotlin.jvm.internal.Intrinsics`                  |
+| 0.1% |       1 | `<init>()`                                              | `java.util.HashMap`                               |
+| 0.1% |       1 | `<init>(Function0)`                                     | `kotlin.SafePublicationLazyImpl`                  |
+| 0.1% |       1 | `<init>(String, String, LambdaForm, MethodType)`        | `java.lang.invoke.InvokerBytecodeGenerator`       |
+| 0.1% |       1 | `<init>(int)`                                           | `java.lang.AbstractStringBuilder`                 |
+| 0.1% |       1 | `add(Object)`                                           | `java.util.HashSet`                               |
+| 0.1% |       1 | `addConstantMethodref(String, String, String, boolean)` | `jdk.internal.org.objectweb.asm.SymbolTable`      |
+| 0.1% |       1 | `addCount(long, int)`                                   | `java.util.concurrent.ConcurrentHashMap`          |
+| 0.1% |       1 | `append(char)`                                          | `java.lang.StringBuilder`                         |
+| 0.1% |       1 | `asCollection(Object[], boolean)`                       | `kotlin.collections.CollectionsKt__CollectionsKt` |
+| 0.1% |       1 | `boxingDescriptor(Wrapper)`                             | `java.lang.invoke.TypeConvertingMethodAdapter`    |
+| 0.1% |       1 | `clear()`                                               | `java.util.HashMap`                               |
+| 0.1% |       1 | `clone()`                                               | `java.lang.Object`                                |
+| 0.1% |       1 | `computeIfAbsent(Object, Function)`                     | `java.util.HashMap`                               |
+| 0.1% |       1 | `defineClass(String, Resource)`                         | `java.net.URLClassLoader`                         |
+| 0.1% |       1 | `emptyList()`                                           | `kotlin.collections.CollectionsKt__CollectionsKt` |
+| 0.1% |       1 | `entrySet()`                                            | `java.util.LinkedHashMap`                         |
+| 0.1% |       1 | `equals(Object)`                                        | `java.lang.Object`                                |
 
 ##### Garbage collector
 
@@ -201,21 +201,21 @@ Categories accounting for at least 1.0% of self samples.
 | 0.4% |       6 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)`                                                                                    | `<unknown>` |
 | 0.4% |       6 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)`                          | `<unknown>` |
 | 0.4% |       5 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` | `<unknown>` |
-| 0.1% |       2 | `G1ConcurrentMark::mark_in_bitmap(unsigned int, oopDesc*)`                                                                                                                 | `<unknown>` |
 | 0.1% |       2 | `G1CardSet::add_card(unsigned int, unsigned int, bool)`                                                                                                                    | `<unknown>` |
-| 0.1% |       2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)`                                                                      | `<unknown>` |
 | 0.1% |       2 | `G1CodeRootSet::add(nmethod*)`                                                                                                                                             | `<unknown>` |
+| 0.1% |       2 | `G1ConcurrentMark::mark_in_bitmap(unsigned int, oopDesc*)`                                                                                                                 | `<unknown>` |
+| 0.1% |       2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)`                                                                      | `<unknown>` |
+| 0.1% |       1 | `G1BlockOffsetTablePart::update_for_block_work(HeapWordImpl**, HeapWordImpl**)`                                                                                            | `<unknown>` |
+| 0.1% |       1 | `G1BuildCandidateRegionsTask::G1BuildCandidateRegionsClosure::do_heap_region(HeapRegion*)`                                                                                 | `<unknown>` |
+| 0.1% |       1 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)`                                                                                                                       | `<unknown>` |
+| 0.1% |       1 | `G1CMTask::make_reference_grey(oopDesc*)`                                                                                                                                  | `<unknown>` |
+| 0.1% |       1 | `G1CardSet::add_to_array(void*, unsigned int)`                                                                                                                             | `<unknown>` |
+| 0.1% |       1 | `G1CardSetHashTable::get_or_add(unsigned int, bool*)`                                                                                                                      | `<unknown>` |
+| 0.1% |       1 | `G1MMUTracker::when_sec(double, double)`                                                                                                                                   | `<unknown>` |
 | 0.1% |       1 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                                                              | `<unknown>` |
 | 0.1% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>(oopDesc*, G1CMOopClosure*)`                                                                             | `<unknown>` |
-| 0.1% |       1 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)`                                                                                                                       | `<unknown>` |
-| 0.1% |       1 | `G1BuildCandidateRegionsTask::G1BuildCandidateRegionsClosure::do_heap_region(HeapRegion*)`                                                                                 | `<unknown>` |
-| 0.1% |       1 | `G1CardSet::add_to_array(void*, unsigned int)`                                                                                                                             | `<unknown>` |
-| 0.1% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)`                                          | `<unknown>` |
-| 0.1% |       1 | `G1CardSetHashTable::get_or_add(unsigned int, bool*)`                                                                                                                      | `<unknown>` |
-| 0.1% |       1 | `G1BlockOffsetTablePart::update_for_block_work(HeapWordImpl**, HeapWordImpl**)`                                                                                            | `<unknown>` |
-| 0.1% |       1 | `G1MMUTracker::when_sec(double, double)`                                                                                                                                   | `<unknown>` |
-| 0.1% |       1 | `G1CMTask::make_reference_grey(oopDesc*)`                                                                                                                                  | `<unknown>` |
 | 0.1% |       1 | `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*, MemRegion)`                | `<unknown>` |
+| 0.1% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)`                                          | `<unknown>` |
 
 ##### JIT
 
@@ -224,9 +224,9 @@ Categories accounting for at least 1.0% of self samples.
 | 0.4% |       5 | `I2C/C2I adapters(0xb)`    | `<unknown>` |
 | 0.3% |       4 | `I2C/C2I adapters(0xbb)`   | `<unknown>` |
 | 0.2% |       3 | `itable stub`              | `<unknown>` |
-| 0.1% |       1 | `zero_blocks`              | `<unknown>` |
-| 0.1% |       1 | `I2C/C2I adapters(0xbbbb)` | `<unknown>` |
 | 0.1% |       1 | `I2C/C2I adapters(0xbbb)`  | `<unknown>` |
+| 0.1% |       1 | `I2C/C2I adapters(0xbbbb)` | `<unknown>` |
+| 0.1% |       1 | `zero_blocks`              | `<unknown>` |
 
 #### Callers
 
@@ -244,8 +244,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
 | 74.1% |      20 | `SymbolTable::lookup_only(char const*, int, unsigned int&)`                                             | `<unknown>` |
 | 18.5% |       5 | `ClassFileParser::parse_constant_pool_entries(ClassFileStream const*, ConstantPool*, int, JavaThread*)` | `<unknown>` |
-|  3.7% |       1 | `SymbolTable::new_symbol(char const*, int)`                                                             | `<unknown>` |
 |  3.7% |       1 | `SymbolTable::new_symbol(Symbol const*, int, int)`                                                      | `<unknown>` |
+|  3.7% |       1 | `SymbolTable::new_symbol(char const*, int)`                                                             | `<unknown>` |
 
 ##### `InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)` (`<unknown>`)
 
@@ -259,11 +259,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |    % | Samples | Caller                                                    | Location    |
 | ---: | ------: | --------------------------------------------------------- | ----------- |
+| 8.7% |       2 | `PhaseCFG::hoist_to_cheaper_block(Block*, Block*, Node*)` | `<unknown>` |
 | 8.7% |       2 | `PhaseLive::compute(unsigned int)`                        | `<unknown>` |
 | 8.7% |       2 | `ResourceBitMap::ResourceBitMap(unsigned long, bool)`     | `<unknown>` |
-| 8.7% |       2 | `PhaseCFG::hoist_to_cheaper_block(Block*, Block*, Node*)` | `<unknown>` |
-| 4.3% |       1 | `EncodePNode::Value(PhaseGVN*) const`                     | `<unknown>` |
-| 4.3% |       1 | `ciTypeFlow::flow_types()`                                | `<unknown>` |
+| 4.3% |       1 | `BlockListBuilder::make_block_at(int, BlockBegin*)`       | `<unknown>` |
+| 4.3% |       1 | `BlockListBuilder::set_leaders()`                         | `<unknown>` |
 
 ##### `PhaseChaitin::Split(unsigned int, ResourceArea*)` (`<unknown>`)
 
@@ -286,13 +286,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `IndexSetIterator::advance_and_next()` (`<unknown>`)
 
-|     % | Samples | Caller                                                               | Location    |
-| ----: | ------: | -------------------------------------------------------------------- | ----------- |
-| 28.6% |       4 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                    | `<unknown>` |
-| 21.4% |       3 | `PhaseIFG::re_insert(unsigned int)`                                  | `<unknown>` |
-| 21.4% |       3 | `PhaseIFG::effective_degree(unsigned int) const`                     | `<unknown>` |
-| 14.3% |       2 | `PhaseIFG::SquareUp()`                                               | `<unknown>` |
-|  7.1% |       1 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` | `<unknown>` |
+|     % | Samples | Caller                                            | Location    |
+| ----: | ------: | ------------------------------------------------- | ----------- |
+| 28.6% |       4 | `PhaseChaitin::build_ifg_physical(ResourceArea*)` | `<unknown>` |
+| 21.4% |       3 | `PhaseIFG::effective_degree(unsigned int) const`  | `<unknown>` |
+| 21.4% |       3 | `PhaseIFG::re_insert(unsigned int)`               | `<unknown>` |
+| 14.3% |       2 | `PhaseIFG::SquareUp()`                            | `<unknown>` |
+|  7.1% |       1 | `PhaseChaitin::build_ifg_virtual()`               | `<unknown>` |
 
 ##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
 
@@ -314,13 +314,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `pthread_jit_write_protect_np` (`<unknown>`)
 
-|     % | Samples | Caller                                                      | Location                                                                                           |
-| ----: | ------: | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 27.3% |       3 | `jni_GetPrimitiveArrayCritical`                             | `<unknown>`                                                                                        |
-| 18.2% |       2 | `JVM_IHashCode`                                             | `<unknown>`                                                                                        |
-|  9.1% |       1 | `InterpreterRuntime::newarray(JavaThread*, BasicType, int)` | `<unknown>`                                                                                        |
-|  9.1% |       1 | `simplifyTrivialInstructions(MethodNode)`                   | `org.jetbrains.kotlin.codegen.optimization.temporaryVals.TemporaryVariablesEliminationTransformer` |
-|  9.1% |       1 | `getControlFlowAnalyserCheckers()`                          | `org.jetbrains.kotlin.fir.analysis.checkers.CommonDeclarationCheckers`                             |
+|     % | Samples | Caller                                                      | Location                                                     |
+| ----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| 27.3% |       3 | `jni_GetPrimitiveArrayCritical`                             | `<unknown>`                                                  |
+| 18.2% |       2 | `JVM_IHashCode`                                             | `<unknown>`                                                  |
+|  9.1% |       1 | `<init>(String)`                                            | `java.text.MessageFormat`                                    |
+|  9.1% |       1 | `InterpreterRuntime::newarray(JavaThread*, BasicType, int)` | `<unknown>`                                                  |
+|  9.1% |       1 | `genAnnotations(IrDeclaration, List)`                       | `org.jetbrains.kotlin.backend.jvm.codegen.AnnotationCodegen` |
 
 ##### `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` (`<unknown>`)
 
@@ -328,54 +328,73 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------- | ----------- |
 | 100.0% |      10 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
-##### `PhaseChaitin::gather_lrg_masks(bool)` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       9 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
-
 ##### `Matcher::xform(Node*, int)` (`<unknown>`)
 
 |      % | Samples | Caller             | Location    |
 | -----: | ------: | ------------------ | ----------- |
 | 100.0% |       9 | `Matcher::match()` | `<unknown>` |
 
+##### `PhaseChaitin::gather_lrg_masks(bool)` (`<unknown>`)
+
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       9 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+
+##### `_platform_memset` (`<unknown>`)
+
+|     % | Samples | Caller                                                    | Location    |
+| ----: | ------: | --------------------------------------------------------- | ----------- |
+| 11.1% |       1 | `ArenaBitMap::ArenaBitMap(Arena*, unsigned long, bool)`   | `<unknown>` |
+| 11.1% |       1 | `BlockBegin::try_merge(ValueStack*, bool)`                | `<unknown>` |
+| 11.1% |       1 | `Compile::build_start_state(StartNode*, TypeFunc const*)` | `<unknown>` |
+| 11.1% |       1 | `GraphBuilder::iterate_all_blocks(bool)`                  | `<unknown>` |
+| 11.1% |       1 | `LinearScan::compute_local_live_sets()`                   | `<unknown>` |
+
 ##### `sys_icache_invalidate` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                                                                                                                                                                                            | Location    |
 | ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 22.2% |       2 | `nmethod::oops_do_process_weak(nmethod::OopsDoProcessor*)`                                                                                                                                                                                                        | `<unknown>` |
-| 22.2% |       2 | `nmethod::nmethod(Method*, CompilerType, int, int, int, CodeOffsets*, int, DebugInformationRecorder*, Dependencies*, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, CompLevel, char*, int, JVMCINMethodData*)` | `<unknown>` |
 | 22.2% |       2 | `CompiledIC::set_to_monomorphic(CompiledICInfo&)`                                                                                                                                                                                                                 | `<unknown>` |
+| 22.2% |       2 | `nmethod::nmethod(Method*, CompilerType, int, int, int, CodeOffsets*, int, DebugInformationRecorder*, Dependencies*, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, CompLevel, char*, int, JVMCINMethodData*)` | `<unknown>` |
+| 22.2% |       2 | `nmethod::oops_do_process_weak(nmethod::OopsDoProcessor*)`                                                                                                                                                                                                        | `<unknown>` |
+| 11.1% |       1 | `CodeBuffer::copy_code_to(CodeBlob*)`                                                                                                                                                                                                                             | `<unknown>` |
 | 11.1% |       1 | `CompiledDirectStaticCall::set_to_interpreted(methodHandle const&, unsigned char*)`                                                                                                                                                                               | `<unknown>` |
-| 11.1% |       1 | `ICStub::finalize()`                                                                                                                                                                                                                                              | `<unknown>` |
-
-##### `_platform_memset` (`<unknown>`)
-
-|     % | Samples | Caller                                                     | Location    |
-| ----: | ------: | ---------------------------------------------------------- | ----------- |
-| 11.1% |       1 | `PhiNode::make(Node*, Node*, Type const*, TypePtr const*)` | `<unknown>` |
-| 11.1% |       1 | `LinearScan::compute_local_live_sets()`                    | `<unknown>` |
-| 11.1% |       1 | `ArenaBitMap::ArenaBitMap(Arena*, unsigned long, bool)`    | `<unknown>` |
-| 11.1% |       1 | `BlockBegin::try_merge(ValueStack*, bool)`                 | `<unknown>` |
-| 11.1% |       1 | `PhaseChaitin::Register_Allocate()`                        | `<unknown>` |
-
-##### `PhaseIterGVN::add_users_to_worklist(Node*)` (`<unknown>`)
-
-|     % | Samples | Caller                                                | Location    |
-| ----: | ------: | ----------------------------------------------------- | ----------- |
-| 37.5% |       3 | `PhaseIterGVN::transform_old(Node*)`                  | `<unknown>` |
-| 37.5% |       3 | `PhaseIterGVN::PhaseIterGVN(PhaseGVN*)`               | `<unknown>` |
-| 12.5% |       1 | `RegionNode::Ideal(PhaseGVN*, bool)`                  | `<unknown>` |
-| 12.5% |       1 | `Node::set_req_X(unsigned int, Node*, PhaseIterGVN*)` | `<unknown>` |
 
 ##### `LIR_OpVisitState::visit(LIR_Op*)` (`<unknown>`)
 
 |     % | Samples | Caller                                                                 | Location    |
 | ----: | ------: | ---------------------------------------------------------------------- | ----------- |
 | 50.0% |       4 | `LinearScan::build_intervals()`                                        | `<unknown>` |
-| 25.0% |       2 | `LinearScan::compute_local_live_sets()`                                | `<unknown>` |
 | 25.0% |       2 | `LinearScan::assign_reg_num(GrowableArray<LIR_Op*>*, IntervalWalker*)` | `<unknown>` |
+| 25.0% |       2 | `LinearScan::compute_local_live_sets()`                                | `<unknown>` |
+
+##### `PhaseIterGVN::add_users_to_worklist(Node*)` (`<unknown>`)
+
+|     % | Samples | Caller                                                | Location    |
+| ----: | ------: | ----------------------------------------------------- | ----------- |
+| 37.5% |       3 | `PhaseIterGVN::PhaseIterGVN(PhaseGVN*)`               | `<unknown>` |
+| 37.5% |       3 | `PhaseIterGVN::transform_old(Node*)`                  | `<unknown>` |
+| 12.5% |       1 | `Node::set_req_X(unsigned int, Node*, PhaseIterGVN*)` | `<unknown>` |
+| 12.5% |       1 | `RegionNode::Ideal(PhaseGVN*, bool)`                  | `<unknown>` |
+
+##### `LinearScanWalker::alloc_free_reg(Interval*)` (`<unknown>`)
+
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |       7 | `LinearScanWalker::activate_current()` | `<unknown>` |
+
+##### `LinearScanWalker::free_collect_inactive_fixed(Interval*)` (`<unknown>`)
+
+|      % | Samples | Caller                                        | Location    |
+| -----: | ------: | --------------------------------------------- | ----------- |
+| 100.0% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)` | `<unknown>` |
+
+##### `MachNode::rematerialize() const` (`<unknown>`)
+
+|     % | Samples | Caller                                             | Location    |
+| ----: | ------: | -------------------------------------------------- | ----------- |
+| 71.4% |       5 | `PhaseChaitin::Split(unsigned int, ResourceArea*)` | `<unknown>` |
+| 28.6% |       2 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`  | `<unknown>` |
 
 ##### `PhaseChaitin::Select()` (`<unknown>`)
 
@@ -398,25 +417,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 14.3% |       1 | `CompiledIC::CompiledIC(CompiledMethod*, NativeCall*)`                     | `<unknown>` |
 | 14.3% |       1 | `NativeMovConstReg::set_data(long)`                                        | `<unknown>` |
 
-##### `MachNode::rematerialize() const` (`<unknown>`)
-
-|     % | Samples | Caller                                             | Location    |
-| ----: | ------: | -------------------------------------------------- | ----------- |
-| 71.4% |       5 | `PhaseChaitin::Split(unsigned int, ResourceArea*)` | `<unknown>` |
-| 28.6% |       2 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`  | `<unknown>` |
-
-##### `LinearScanWalker::alloc_free_reg(Interval*)` (`<unknown>`)
-
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |       7 | `LinearScanWalker::activate_current()` | `<unknown>` |
-
-##### `LinearScanWalker::free_collect_inactive_fixed(Interval*)` (`<unknown>`)
-
-|      % | Samples | Caller                                        | Location    |
-| -----: | ------: | --------------------------------------------- | ----------- |
-| 100.0% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)` | `<unknown>` |
-
 ##### `inflate_table` (`<unknown>`)
 
 |      % | Samples | Caller    | Location    |
@@ -430,27 +430,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 85.7% |       6 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` | `<unknown>` |
 | 14.3% |       1 | `G1CMTask::drain_local_queue(bool)`                              | `<unknown>` |
 
-##### `ciObjectFactory::get_metadata(Metadata*)` (`<unknown>`)
-
-|     % | Samples | Caller                                                                 | Location    |
-| ----: | ------: | ---------------------------------------------------------------------- | ----------- |
-| 33.3% |       2 | `ciObjectFactory::get(oopDesc*)`                                       | `<unknown>` |
-| 16.7% |       1 | `ciBytecodeStream::get_method(bool&, ciSignature**)`                   | `<unknown>` |
-| 16.7% |       1 | `ciReceiverTypeData::translate_receiver_data_from(ProfileData const*)` | `<unknown>` |
-| 16.7% |       1 | `ciObjectFactory::create_new_metadata(Metadata*)`                      | `<unknown>` |
-| 16.7% |       1 | `ciMethod::resolve_invoke(ciKlass*, ciKlass*, bool, bool)`             | `<unknown>` |
-
 ##### `GraphBuilder::iterate_bytecodes_for_block(int)` (`<unknown>`)
 
 |      % | Samples | Caller                                   | Location    |
 | -----: | ------: | ---------------------------------------- | ----------- |
 | 100.0% |       6 | `GraphBuilder::iterate_all_blocks(bool)` | `<unknown>` |
-
-##### `Matcher::match_tree(Node const*)` (`<unknown>`)
-
-|      % | Samples | Caller                       | Location    |
-| -----: | ------: | ---------------------------- | ----------- |
-| 100.0% |       6 | `Matcher::xform(Node*, int)` | `<unknown>` |
 
 ##### `LinearScan::assign_reg_num(GrowableArray<LIR_Op*>*, IntervalWalker*)` (`<unknown>`)
 
@@ -458,11 +442,27 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------ | ----------- |
 | 100.0% |       6 | `LinearScan::do_linear_scan()` | `<unknown>` |
 
+##### `Matcher::match_tree(Node const*)` (`<unknown>`)
+
+|      % | Samples | Caller                       | Location    |
+| -----: | ------: | ---------------------------- | ----------- |
+| 100.0% |       6 | `Matcher::xform(Node*, int)` | `<unknown>` |
+
 ##### `PhaseCFG::partial_latency_of_defs(Node*)` (`<unknown>`)
 
 |      % | Samples | Caller                           | Location    |
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       6 | `PhaseCFG::global_code_motion()` | `<unknown>` |
+
+##### `ciObjectFactory::get_metadata(Metadata*)` (`<unknown>`)
+
+|     % | Samples | Caller                                                                 | Location    |
+| ----: | ------: | ---------------------------------------------------------------------- | ----------- |
+| 33.3% |       2 | `ciObjectFactory::get(oopDesc*)`                                       | `<unknown>` |
+| 16.7% |       1 | `ciBytecodeStream::get_method(bool&, ciSignature**)`                   | `<unknown>` |
+| 16.7% |       1 | `ciMethod::resolve_invoke(ciKlass*, ciKlass*, bool, bool)`             | `<unknown>` |
+| 16.7% |       1 | `ciObjectFactory::create_new_metadata(Metadata*)`                      | `<unknown>` |
+| 16.7% |       1 | `ciReceiverTypeData::translate_receiver_data_from(ProfileData const*)` | `<unknown>` |
 
 ##### `UTF8::is_legal_utf8(unsigned char const*, int, bool)` (`<unknown>`)
 
@@ -501,11 +501,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                                                                                                                                                               | Location    |
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 20.0% |       1 | `CodeBuffer::finalize_oop_references(methodHandle const&)`                                                                                                                           | `<unknown>` |
-| 20.0% |       1 | `XHandlers::XHandlers(ciMethod*)`                                                                                                                                                    | `<unknown>` |
 | 20.0% |       1 | `ClassFileParser::copy_localvariable_table(ConstMethod const*, int, unsigned short*, void const**, int, unsigned short*, void const**, JavaThread*)`                                 | `<unknown>` |
-| 20.0% |       1 | `LinearScanWalker::LinearScanWalker(LinearScan*, Interval*, Interval*)`                                                                                                              | `<unknown>` |
 | 20.0% |       1 | `ClassVerifier::verify_invoke_instructions(RawBytecodeStream*, unsigned int, StackMapFrame*, bool, bool*, VerificationType, constantPoolHandle const&, StackMapTable*, JavaThread*)` | `<unknown>` |
+| 20.0% |       1 | `CodeBuffer::finalize_oop_references(methodHandle const&)`                                                                                                                           | `<unknown>` |
+| 20.0% |       1 | `LinearScanWalker::LinearScanWalker(LinearScan*, Interval*, Interval*)`                                                                                                              | `<unknown>` |
+| 20.0% |       1 | `XHandlers::XHandlers(ciMethod*)`                                                                                                                                                    | `<unknown>` |
 
 ##### `updateBytesCRC32` (`<unknown>`)
 
@@ -518,10 +518,10 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                               | Location                                                                                          |
 | ----: | ------: | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 20.0% |       1 | `<init>(int, int, Object[], MutabilityOwnership)`    | `kotlinx.collections.immutable.implementations.immutableMap.TrieNode`                             |
-| 20.0% |       1 | `invoke(TowerGroup)`                                 | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerResolveManager$1`                              |
-| 20.0% |       1 | `visitMethod(int, String, String, String, String[])` | `org.jetbrains.kotlin.codegen.inline.InlineCodegenUtilsKt$getMethodNode$$inlined$getMethodNode$1` |
 | 20.0% |       1 | `areEqual(IrClassifierSymbol, IrClassifierSymbol)`   | `org.jetbrains.kotlin.ir.symbols.FqNameEqualityChecker`                                           |
 | 20.0% |       1 | `getFirProvider(FirSession)`                         | `org.jetbrains.kotlin.fir.resolve.providers.FirProviderKt`                                        |
+| 20.0% |       1 | `invoke(TowerGroup)`                                 | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerResolveManager$1`                              |
+| 20.0% |       1 | `visitMethod(int, String, String, String, String[])` | `org.jetbrains.kotlin.codegen.inline.InlineCodegenUtilsKt$getMethodNode$$inlined$getMethodNode$1` |
 
 ##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
@@ -534,23 +534,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                                                                                                        | Location                                                                                       |
 | ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 20.0% |       1 | `joinFlow(Collection, Collection, boolean)`                                                                                   | `org.jetbrains.kotlin.fir.resolve.dfa.LogicSystem`                                             |
-| 20.0% |       1 | `findFirstVariableForFixation(ConstraintSystemCompletionContext, List, List, ConstraintSystemCompletionMode, ConeKotlinType)` | `org.jetbrains.kotlin.fir.resolve.inference.ConstraintSystemCompleter`                         |
 | 20.0% |       1 | `<init>(FirSession, PendingDiagnosticReporter)`                                                                               | `org.jetbrains.kotlin.fir.analysis.collectors.components.AbstractDiagnosticCollectorComponent` |
-| 20.0% |       1 | `reversePositionIndex$CollectionsKt__ReversedViewsKt(List, int)`                                                              | `kotlin.collections.CollectionsKt__ReversedViewsKt`                                            |
+| 20.0% |       1 | `findFirstVariableForFixation(ConstraintSystemCompletionContext, List, List, ConstraintSystemCompletionMode, ConeKotlinType)` | `org.jetbrains.kotlin.fir.resolve.inference.ConstraintSystemCompleter`                         |
 | 20.0% |       1 | `isValidIdentifier(String)`                                                                                                   | `org.jetbrains.kotlin.name.Name`                                                               |
-
-##### `SymbolTable::lookup_only(char const*, int, unsigned int&)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       4 | `ClassFileParser::parse_constant_pool_entries(ClassFileStream const*, ConstantPool*, int, JavaThread*)` | `<unknown>` |
-
-##### `NullCheckEliminator::iterate_one(BlockBegin*)` (`<unknown>`)
-
-|      % | Samples | Caller                               | Location    |
-| -----: | ------: | ------------------------------------ | ----------- |
-| 100.0% |       4 | `Optimizer::eliminate_null_checks()` | `<unknown>` |
+| 20.0% |       1 | `joinFlow(Collection, Collection, boolean)`                                                                                   | `org.jetbrains.kotlin.fir.resolve.dfa.LogicSystem`                                             |
+| 20.0% |       1 | `reversePositionIndex$CollectionsKt__ReversedViewsKt(List, int)`                                                              | `kotlin.collections.CollectionsKt__ReversedViewsKt`                                            |
 
 ##### `ClassFileParser::skip_over_field_signature(char const*, bool, unsigned int, JavaThread*) const` (`<unknown>`)
 
@@ -559,6 +547,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       2 | `ClassFileParser::parse_localvariable_table(ClassFileStream const*, unsigned int, unsigned short, unsigned int, unsigned short*, bool, JavaThread*)` | `<unknown>` |
 | 50.0% |       2 | `ClassFileParser::verify_legal_method_signature(Symbol const*, Symbol const*, JavaThread*) const`                                                    | `<unknown>` |
 
+##### `NullCheckEliminator::iterate_one(BlockBegin*)` (`<unknown>`)
+
+|      % | Samples | Caller                               | Location    |
+| -----: | ------: | ------------------------------------ | ----------- |
+| 100.0% |       4 | `Optimizer::eliminate_null_checks()` | `<unknown>` |
+
 ##### `SignatureStream::next()` (`<unknown>`)
 
 |     % | Samples | Caller                                                                      | Location    |
@@ -566,14 +560,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 75.0% |       3 | `SignatureStream::SignatureStream(Symbol const*, bool)`                     | `<unknown>` |
 | 25.0% |       1 | `StackMapFrame::set_locals_from_arg(methodHandle const&, VerificationType)` | `<unknown>` |
 
+##### `SymbolTable::lookup_only(char const*, int, unsigned int&)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       4 | `ClassFileParser::parse_constant_pool_entries(ClassFileStream const*, ConstantPool*, int, JavaThread*)` | `<unknown>` |
+
 ##### `areEqual(Object, Object)` (`kotlin.jvm.internal.Intrinsics`)
 
 |     % | Samples | Caller                                                                               | Location                                                                         |
 | ----: | ------: | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| 25.0% |       1 | `convertType(LighterASTNode)`                                                        | `org.jetbrains.kotlin.fir.lightTree.converter.LightTreeRawFirDeclarationBuilder` |
 | 25.0% |       1 | `getValue(Object, Object)`                                                           | `org.jetbrains.kotlin.fir.caches.FirThreadUnsafeCache`                           |
 | 25.0% |       1 | `hiddenStatusOfCall(FirCallableSymbol, boolean, boolean)`                            | `org.jetbrains.kotlin.fir.declarations.DeprecationUtilsKt`                       |
 | 25.0% |       1 | `withNullability(ConeKotlinType, boolean, ConeTypeContext, ConeAttributes, boolean)` | `org.jetbrains.kotlin.fir.types.TypeUtilsKt`                                     |
-| 25.0% |       1 | `convertType(LighterASTNode)`                                                        | `org.jetbrains.kotlin.fir.lightTree.converter.LightTreeRawFirDeclarationBuilder` |
 
 ##### `sanitizeStackTrace(Throwable)` (`kotlin.jvm.internal.Intrinsics`)
 
@@ -585,24 +585,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                                                                                                                                                                                                                                               | Location                                                                                                           |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 25.0% |       1 | `<init>(FirSession, ScopeSession, ConeSubstitutor, ReturnTypeCalculator, ConeTypeApproximator, FirDataFlowAnalyzer, IntegerLiteralAndOperatorApproximationTransformer, FirSamResolver, BodyResolveContext, FirCallCompletionResultsWriterTransformer$Mode, boolean)` | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer`                          |
 | 25.0% |       1 | `addPossibleNewConstraint(TypeVariableMarker, Constraint)`                                                                                                                                                                                                           | `org.jetbrains.kotlin.resolve.calls.inference.components.ConstraintInjector$TypeCheckerStateForConstraintInjector` |
 | 25.0% |       1 | `closeTransaction()`                                                                                                                                                                                                                                                 | `org.jetbrains.kotlin.resolve.calls.inference.model.NewConstraintSystemImpl$TransactionState`                      |
-| 25.0% |       1 | `<init>(FirSession, ScopeSession, ConeSubstitutor, ReturnTypeCalculator, ConeTypeApproximator, FirDataFlowAnalyzer, IntegerLiteralAndOperatorApproximationTransformer, FirSamResolver, BodyResolveContext, FirCallCompletionResultsWriterTransformer$Mode, boolean)` | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer`                          |
 | 25.0% |       1 | `preprocessNodeBeforeInline(MethodNode, Map)`                                                                                                                                                                                                                        | `org.jetbrains.kotlin.codegen.inline.MethodInliner`                                                                |
 
 ##### `itable stub` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                      | Location                                                         |
 | ----: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 33.3% |       1 | `hasNotNullSupertype(TypeCheckerState, RigidTypeMarker, TypeCheckerState$SupertypesPolicy)` | `org.jetbrains.kotlin.types.AbstractNullabilityChecker`          |
 | 33.3% |       1 | `lowerBoundIfFlexible(TypeSystemContext, KotlinTypeMarker)`                                 | `org.jetbrains.kotlin.types.model.TypeSystemContextContextualKt` |
 | 33.3% |       1 | `unwrapStubTypeVariableConstructor(TypeSystemContext, TypeConstructorMarker)`               | `org.jetbrains.kotlin.types.model.TypeSystemContextContextualKt` |
-| 33.3% |       1 | `hasNotNullSupertype(TypeCheckerState, RigidTypeMarker, TypeCheckerState$SupertypesPolicy)` | `org.jetbrains.kotlin.types.AbstractNullabilityChecker`          |
-
-##### `resolveVariableAccessAndSelectCandidateImpl(FirQualifiedAccessExpression, boolean, ResolutionMode, boolean, FirElement, Function1)` (`org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`)
-
-|      % | Samples | Caller                                                                                                                | Location                                                 |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 100.0% |       2 | `resolveVariableAccessAndSelectCandidate(FirQualifiedAccessExpression, boolean, boolean, FirElement, ResolutionMode)` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver` |
 
 ##### `fullyExpandedTypeWithSource(ConeClassLikeType, FirTypeRef, FirSession)` (`org.jetbrains.kotlin.fir.analysis.checkers.FirUpperBoundViolatedHelpersKt`)
 
@@ -610,11 +604,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 100.0% |       2 | `checkUpperBoundViolated(CheckerContext, DiagnosticReporter, FirTypeRef, ConeClassLikeType, boolean, KtSourceElement, boolean, boolean)` | `org.jetbrains.kotlin.fir.analysis.checkers.FirUpperBoundViolatedHelpersKt` |
 
-##### `G1ConcurrentMark::mark_in_bitmap(unsigned int, oopDesc*)` (`<unknown>`)
+##### `resolveVariableAccessAndSelectCandidateImpl(FirQualifiedAccessExpression, boolean, ResolutionMode, boolean, FirElement, Function1)` (`org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`)
 
-|      % | Samples | Caller                                             | Location    |
-| -----: | ------: | -------------------------------------------------- | ----------- |
-| 100.0% |       2 | `ClassLoaderData::oops_do(OopClosure*, int, bool)` | `<unknown>` |
+|      % | Samples | Caller                                                                                                                | Location                                                 |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 100.0% |       2 | `resolveVariableAccessAndSelectCandidate(FirQualifiedAccessExpression, boolean, boolean, FirElement, ResolutionMode)` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver` |
 
 ##### `G1CardSet::add_card(unsigned int, unsigned int, bool)` (`<unknown>`)
 
@@ -622,108 +616,120 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
-
-|     % | Samples | Caller                                                                                                                         | Location    |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 50.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
-| 50.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)`                | `<unknown>` |
-
 ##### `G1CodeRootSet::add(nmethod*)` (`<unknown>`)
 
 |      % | Samples | Caller                                | Location    |
 | -----: | ------: | ------------------------------------- | ----------- |
 | 100.0% |       2 | `nmethod::oops_do(OopClosure*, bool)` | `<unknown>` |
 
-##### `visitEnd()` (`org.jetbrains.org.objectweb.asm.util.CheckSignatureAdapter`)
+##### `G1ConcurrentMark::mark_in_bitmap(unsigned int, oopDesc*)` (`<unknown>`)
 
-|      % | Samples | Caller            | Location                                                     |
-| -----: | ------: | ----------------- | ------------------------------------------------------------ |
-| 100.0% |       1 | `writeClassEnd()` | `org.jetbrains.kotlin.codegen.signature.BothSignatureWriter` |
+|      % | Samples | Caller                                             | Location    |
+| -----: | ------: | -------------------------------------------------- | ----------- |
+| 100.0% |       2 | `ClassLoaderData::oops_do(OopClosure*, int, bool)` | `<unknown>` |
 
-##### `newTypeCheckerState$default(TypeCheckerProviderContext, boolean, boolean, boolean, int, Object)` (`org.jetbrains.kotlin.types.model.TypeCheckerProviderContext`)
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                   | Location                                                          |
-| -----: | ------: | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| 100.0% |       1 | `commonSuperType(TypeSystemCommonSuperTypesContext, List, int, boolean)` | `org.jetbrains.kotlin.resolve.calls.NewCommonSuperTypeCalculator` |
+|     % | Samples | Caller                                                                                                                         | Location    |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| 50.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)`                | `<unknown>` |
+| 50.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
 
-##### `getExpectedReceiverType(Candidate)` (`org.jetbrains.kotlin.fir.resolve.calls.stages.CheckExtensionReceiver`)
+##### `<init>()` (`org.jetbrains.kotlin.ir.types.AbstractIrTypeSubstitutor`)
 
-|      % | Samples | Caller                                                           | Location                                                               |
-| -----: | ------: | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 100.0% |       1 | `check(CheckerSink, ResolutionContext, Candidate, Continuation)` | `org.jetbrains.kotlin.fir.resolve.calls.stages.CheckExtensionReceiver` |
+|      % | Samples | Caller     | Location                                              |
+| -----: | ------: | ---------- | ----------------------------------------------------- |
+| 100.0% |       1 | `<init>()` | `org.jetbrains.kotlin.ir.types.BaseIrTypeSubstitutor` |
 
-##### `processCandidate(Candidate, ResolutionContext, boolean, boolean)` (`org.jetbrains.kotlin.fir.resolve.calls.stages.ResolutionStageRunner`)
+##### `<init>(Candidate, ConeKotlinType, ConstraintSystemCompletionContext, TrivialConstraintTypeInferenceOracle)` (`org.jetbrains.kotlin.fir.resolve.inference.CalculatorForNestedCall`)
 
-|      % | Samples | Caller                                                                                                         | Location                                                              |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| 100.0% |       1 | `processCandidate$default(ResolutionStageRunner, Candidate, ResolutionContext, boolean, boolean, int, Object)` | `org.jetbrains.kotlin.fir.resolve.calls.stages.ResolutionStageRunner` |
+|      % | Samples | Caller                                                                                  | Location                                                                |
+| -----: | ------: | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 100.0% |       1 | `computeCompletionMode(Candidate, InferenceComponents, ResolutionMode, ConeKotlinType)` | `org.jetbrains.kotlin.fir.resolve.inference.CompletionModeCalculatorKt` |
 
-##### `getFileTypeByFile(VirtualFile)` (`com.intellij.core.CoreFileTypeRegistry`)
+##### `<init>(CodedInputStream, ExtensionRegistryLite)` (`org.jetbrains.kotlin.metadata.ProtoBuf$Annotation$Argument$Value`)
 
-|      % | Samples | Caller          | Location                               |
-| -----: | ------: | --------------- | -------------------------------------- |
-| 100.0% |       1 | `getFileType()` | `com.intellij.openapi.vfs.VirtualFile` |
+|      % | Samples | Caller                                                        | Location                                                           |
+| -----: | ------: | ------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 100.0% |       1 | `<init>(CodedInputStream, ExtensionRegistryLite, ProtoBuf$1)` | `org.jetbrains.kotlin.metadata.ProtoBuf$Annotation$Argument$Value` |
 
-##### `getChildren(LighterASTNode, Ref)` (`com.intellij.lang.impl.PsiBuilderImpl$MyTreeStructure`)
+##### `<init>(CommonBackendContext, HeaderInfoBuilder)` (`org.jetbrains.kotlin.backend.common.lower.loops.handlers.ReversedHandler`)
 
-|      % | Samples | Caller                     | Location                                                |
-| -----: | ------: | -------------------------- | ------------------------------------------------------- |
-| 100.0% |       1 | `getChildren(Object, Ref)` | `com.intellij.lang.impl.PsiBuilderImpl$MyTreeStructure` |
+|      % | Samples | Caller                                    | Location                                                           |
+| -----: | ------: | ----------------------------------------- | ------------------------------------------------------------------ |
+| 100.0% |       1 | `<init>(CommonBackendContext, Function0)` | `org.jetbrains.kotlin.backend.common.lower.RangeHeaderInfoBuilder` |
 
-##### `reportErrors(LighterASTNode, FlyweightCapableTreeStructure, KotlinLightParser$LightTreeParsingErrorListener, Ref)` (`org.jetbrains.kotlin.parsing.KotlinLightParser`)
+##### `<init>(ControlFlowGraph)` (`org.jetbrains.kotlin.fir.resolve.dfa.FirControlFlowGraphReferenceImpl`)
 
-|      % | Samples | Caller                                                                                                              | Location                                         |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 100.0% |       1 | `reportErrors(LighterASTNode, FlyweightCapableTreeStructure, KotlinLightParser$LightTreeParsingErrorListener, Ref)` | `org.jetbrains.kotlin.parsing.KotlinLightParser` |
+|      % | Samples | Caller                      | Location                                                   |
+| -----: | ------: | --------------------------- | ---------------------------------------------------------- |
+| 100.0% |       1 | `exitFunction(FirFunction)` | `org.jetbrains.kotlin.fir.resolve.dfa.FirDataFlowAnalyzer` |
 
-##### `setSource(KtSourceElement)` (`org.jetbrains.kotlin.fir.declarations.builder.FirPropertyAccessorBuilder`)
+##### `<init>(JvmTypeFactory)` (`org.jetbrains.kotlin.load.kotlin.JvmDescriptorTypeWriter`)
 
-|      % | Samples | Caller                                                                                                                                                                                                 | Location                                                        |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| 100.0% |       1 | `buildCopy(FirPropertyAccessor, FirModuleData, FirDeclarationOrigin, FirTypeRef, FirPropertySymbol, ConeSimpleKotlinType, ConeClassLikeLookupTag, FirProperty, KtSourceElement, Visibility, Modality)` | `org.jetbrains.kotlin.fir.scopes.impl.FirFakeOverrideGenerator` |
+|      % | Samples | Caller     | Location                                                    |
+| -----: | ------: | ---------- | ----------------------------------------------------------- |
+| 100.0% |       1 | `<init>()` | `org.jetbrains.kotlin.codegen.signature.JvmSignatureWriter` |
 
-##### `processCandidatesWithGivenImplicitReceiverAsValue(ImplicitReceiverValue, CallInfo, TowerGroup, Set, Set, Set, boolean, Continuation)` (`org.jetbrains.kotlin.fir.resolve.calls.tower.FirTowerResolveTask`)
+##### `<init>(KtSourceElement, FirModuleData, FirDeclarationOrigin, FirTypeRef, FirPropertySymbol, FirDeclarationStatus, FirPropertyAccessorSymbol, FirResolvePhase, FirDeclarationAttributes)` (`org.jetbrains.kotlin.fir.declarations.impl.FirDefaultPropertyGetter`)
 
-|      % | Samples | Caller                                                      | Location                                                           |
-| -----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| 100.0% |       1 | `runResolverForNoReceiver(CallInfo, boolean, Continuation)` | `org.jetbrains.kotlin.fir.resolve.calls.tower.FirTowerResolveTask` |
+|      % | Samples | Caller                                                                                                                                                                                                                   | Location                                                              |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| 100.0% |       1 | `<init>(KtSourceElement, FirModuleData, FirDeclarationOrigin, FirTypeRef, FirPropertySymbol, FirDeclarationStatus, FirPropertyAccessorSymbol, FirResolvePhase, FirDeclarationAttributes, int, DefaultConstructorMarker)` | `org.jetbrains.kotlin.fir.declarations.impl.FirDefaultPropertyGetter` |
 
-##### `getHasExplicitReturnType(FirCallableSymbol)` (`org.jetbrains.kotlin.fir.analysis.checkers.declaration.DeclarationUtilsKt`)
+##### `<init>(Object)` (`org.jetbrains.kotlin.fir.resolve.calls.ImplicitValue$originalExpression$2`)
 
-|      % | Samples | Caller                                                      | Location                                                                                  |
-| -----: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `check(CheckerContext, DiagnosticReporter, FirDeclaration)` | `org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirAmbiguousAnonymousTypeChecker` |
+|      % | Samples | Caller                                            | Location                                               |
+| -----: | ------: | ------------------------------------------------- | ------------------------------------------------------ |
+| 100.0% |       1 | `<init>(ConeKotlinType, ConeKotlinType, boolean)` | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitValue` |
 
-##### `visitDeclarationReference(IrDeclarationReference)` (`org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid`)
+##### `<init>(Ref$BooleanRef, FirMissingDependencyClassProxy, CheckerContext, Set, Ref$ObjectRef)` (`org.jetbrains.kotlin.fir.analysis.checkers.expression.FirMissingDependencyClassProxy$$Lambda.0x0000007001709c88`)
 
-|      % | Samples | Caller                                        | Location                                                    |
-| -----: | ------: | --------------------------------------------- | ----------------------------------------------------------- |
-| 100.0% |       1 | `visitMemberAccess(IrMemberAccessExpression)` | `org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid` |
+|      % | Samples | Caller                                                             | Location                                             |
+| -----: | ------: | ------------------------------------------------------------------ | ---------------------------------------------------- |
+| 100.0% |       1 | `newInvokeSpecial(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001550000` |
 
-##### `transform(IrTransformer, Object): IrElement` (`org.jetbrains.kotlin.ir.expressions.IrExpression`)
+##### `<init>(ResolutionContext, ConstraintStorage)` (`org.jetbrains.kotlin.fir.resolve.calls.candidate.CandidateFactory`)
 
-|      % | Samples | Caller                                          | Location                                   |
-| -----: | ------: | ----------------------------------------------- | ------------------------------------------ |
-| 100.0% |       1 | `transformInPlace(List, IrTransformer, Object)` | `org.jetbrains.kotlin.ir.util.TransformKt` |
+|      % | Samples | Caller                                | Location                                                            |
+| -----: | ------: | ------------------------------------- | ------------------------------------------------------------------- |
+| 100.0% |       1 | `<init>(ResolutionContext, CallInfo)` | `org.jetbrains.kotlin.fir.resolve.calls.candidate.CandidateFactory` |
 
-##### `shouldBeFlexible(TypeVariableMarker)` (`org.jetbrains.kotlin.fir.resolve.inference.ConeConstraintSystemUtilContext`)
+##### `<init>(int, int, int, SourcePosition, FileMapping)` (`org.jetbrains.kotlin.codegen.inline.RangeMapping`)
 
-|      % | Samples | Caller                                                                               | Location                                                                         |
-| -----: | ------: | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| 100.0% |       1 | `directWithVariable(ConstraintIncorporator$Context, TypeVariableMarker, Constraint)` | `org.jetbrains.kotlin.resolve.calls.inference.components.ConstraintIncorporator` |
+|      % | Samples | Caller                                          | Location                                          |
+| -----: | ------: | ----------------------------------------------- | ------------------------------------------------- |
+| 100.0% |       1 | `mapNewInterval(int, int, int, SourcePosition)` | `org.jetbrains.kotlin.codegen.inline.FileMapping` |
 
-##### `isContainedInInvariantOrContravariantPositionsWithDependencies(NewConstraintSystemImpl, FirSession, ConeTypeParameterBasedTypeVariable, FirCallableSymbol)` (`org.jetbrains.kotlin.fir.resolve.calls.stages.CollectTypeVariableUsagesInfo`)
+##### `acceptChildren(FirVisitor, Object)` (`org.jetbrains.kotlin.fir.declarations.impl.FirReceiverParameterImpl`)
 
-|      % | Samples | Caller                                                           | Location                                                                      |
-| -----: | ------: | ---------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 100.0% |       1 | `check(CheckerSink, ResolutionContext, Candidate, Continuation)` | `org.jetbrains.kotlin.fir.resolve.calls.stages.CollectTypeVariableUsagesInfo` |
+|      % | Samples | Caller                            | Location                                                                          |
+| -----: | ------: | --------------------------------- | --------------------------------------------------------------------------------- |
+| 100.0% |       1 | `visitNestedElements(FirElement)` | `org.jetbrains.kotlin.fir.analysis.collectors.AbstractDiagnosticCollectorVisitor` |
 
-##### `visitSimpleFunction(IrSimpleFunction)` (`org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid`)
+##### `acceptChildren(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrMemberAccessExpression`)
 
-|      % | Samples | Caller                                        | Location                                                    |
-| -----: | ------: | --------------------------------------------- | ----------------------------------------------------------- |
-| 100.0% |       1 | `visitSimpleFunction(IrSimpleFunction, Void)` | `org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid` |
+|      % | Samples | Caller                                         | Location                                        |
+| -----: | ------: | ---------------------------------------------- | ----------------------------------------------- |
+| 100.0% |       1 | `acceptChildrenVoid(IrElement, IrVisitorVoid)` | `org.jetbrains.kotlin.ir.visitors.IrVisitorsKt` |
+
+##### `addDeprecationIfPresent(DeclarationDescriptor, List)` (`org.jetbrains.kotlin.resolve.deprecation.DeprecationResolver`)
+
+|      % | Samples | Caller                                      | Location                                                       |
+| -----: | ------: | ------------------------------------------- | -------------------------------------------------------------- |
+| 100.0% |       1 | `getOwnDeprecations(DeclarationDescriptor)` | `org.jetbrains.kotlin.resolve.deprecation.DeprecationResolver` |
+
+##### `addSubtypeConstraint(KotlinTypeMarker, KotlinTypeMarker, boolean)` (`org.jetbrains.kotlin.resolve.calls.inference.components.TypeCheckerStateForConstraintSystem`)
+
+|      % | Samples | Caller                                                                                                  | Location                                         |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 100.0% |       1 | `completeIsSubTypeOf(TypeCheckerState, TypeSystemContext, KotlinTypeMarker, KotlinTypeMarker, boolean)` | `org.jetbrains.kotlin.types.AbstractTypeChecker` |
+
+##### `advance()` (`org.jetbrains.kotlin.lexer._JetLexer`)
+
+|      % | Samples | Caller          | Location                         |
+| -----: | ------: | --------------- | -------------------------------- |
+| 100.0% |       1 | `locateToken()` | `com.intellij.lexer.FlexAdapter` |
 
 ##### `analyzeInstruction(AbstractInsnNode, int, Frame, Frame, Frame)` (`org.jetbrains.kotlin.codegen.optimization.common.FastAnalyzer`)
 
@@ -731,89 +737,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------- | --------------------------------------------------------------- |
 | 100.0% |       1 | `analyzeMainLoop()` | `org.jetbrains.kotlin.codegen.optimization.common.FastAnalyzer` |
 
-##### `getContainingDeclaration(FirClassLikeSymbol, FirSession)` (`org.jetbrains.kotlin.fir.resolve.DeclarationUtilsKt`)
+##### `argumentsCount(KotlinTypeMarker)` (`org.jetbrains.kotlin.fir.types.ConeTypeContext`)
 
-|      % | Samples | Caller                                                          | Location                                              |
-| -----: | ------: | --------------------------------------------------------------- | ----------------------------------------------------- |
-| 100.0% |       1 | `getContainingDeclaration(FirClassLikeDeclaration, FirSession)` | `org.jetbrains.kotlin.fir.resolve.DeclarationUtilsKt` |
-
-##### `isIteratorMethodCall(AbstractInsnNode)` (`org.jetbrains.kotlin.codegen.optimization.boxing.BoxingInterpreterKt`)
-
-|      % | Samples | Caller                                              | Location                                                             |
-| -----: | ------: | --------------------------------------------------- | -------------------------------------------------------------------- |
-| 100.0% |       1 | `naryOperation(AbstractInsnNode, List): BasicValue` | `org.jetbrains.kotlin.codegen.optimization.boxing.BoxingInterpreter` |
-
-##### `findBootstrapClass(String)` (`java.lang.ClassLoader`)
-
-|      % | Samples | Caller                             | Location                |
-| -----: | ------: | ---------------------------------- | ----------------------- |
-| 100.0% |       1 | `findBootstrapClassOrNull(String)` | `java.lang.ClassLoader` |
-
-##### `boxingDescriptor(Wrapper)` (`java.lang.invoke.TypeConvertingMethodAdapter`)
-
-|      % | Samples | Caller         | Location                                       |
-| -----: | ------: | -------------- | ---------------------------------------------- |
-| 100.0% |       1 | `box(Wrapper)` | `java.lang.invoke.TypeConvertingMethodAdapter` |
-
-##### `get(Object)` (`jdk.internal.util.ReferencedKeyMap`)
-
-|      % | Samples | Caller        | Location                             |
-| -----: | ------: | ------------- | ------------------------------------ |
-| 100.0% |       1 | `get(Object)` | `jdk.internal.util.ReferencedKeySet` |
-
-##### `hasNext()` (`jdk.internal.jrtfs.JrtDirectoryStream$1`)
-
-|      % | Samples | Caller                               | Location                                           |
-| -----: | ------: | ------------------------------------ | -------------------------------------------------- |
-| 100.0% |       1 | `toCollection(Iterable, Collection)` | `kotlin.collections.CollectionsKt___CollectionsKt` |
-
-##### `<init>(String, String, LambdaForm, MethodType)` (`java.lang.invoke.InvokerBytecodeGenerator`)
-
-|      % | Samples | Caller                                   | Location                                    |
-| -----: | ------: | ---------------------------------------- | ------------------------------------------- |
-| 100.0% |       1 | `<init>(String, LambdaForm, MethodType)` | `java.lang.invoke.InvokerBytecodeGenerator` |
-
-##### `add(Object)` (`java.util.HashSet`)
-
-|      % | Samples | Caller                               | Location                                 |
-| -----: | ------: | ------------------------------------ | ---------------------------------------- |
-| 100.0% |       1 | `toCollection(Object[], Collection)` | `kotlin.collections.ArraysKt___ArraysKt` |
-
-##### `get(Object)` (`java.util.HashMap`)
-
-|      % | Samples | Caller              | Location                                                 |
-| -----: | ------: | ------------------- | -------------------------------------------------------- |
-| 100.0% |       1 | `findClass(String)` | `org.jetbrains.kotlin.preloading.MemoryBasedClassLoader` |
-
-##### `initialTryLock()` (`java.util.concurrent.locks.ReentrantLock$NonfairSync`)
-
-|      % | Samples | Caller   | Location                                        |
-| -----: | ------: | -------- | ----------------------------------------------- |
-| 100.0% |       1 | `lock()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
-
-##### `equals(Object)` (`java.lang.Object`)
-
-|      % | Samples | Caller                     | Location                         |
-| -----: | ------: | -------------------------- | -------------------------------- |
-| 100.0% |       1 | `areEqual(Object, Object)` | `kotlin.jvm.internal.Intrinsics` |
-
-##### `referencedTypes(ClassLoader, List)` (`java.lang.reflect.Proxy$ProxyBuilder`)
-
-|      % | Samples | Caller                      | Location                               |
-| -----: | ------: | --------------------------- | -------------------------------------- |
-| 100.0% |       1 | `<init>(ClassLoader, List)` | `java.lang.reflect.Proxy$ProxyBuilder` |
-
-##### `put11(int, int)` (`jdk.internal.org.objectweb.asm.ByteVector`)
-
-|      % | Samples | Caller                                                  | Location                                      |
-| -----: | ------: | ------------------------------------------------------- | --------------------------------------------- |
-| 100.0% |       1 | `visitMethodInsn(int, String, String, String, boolean)` | `jdk.internal.org.objectweb.asm.MethodWriter` |
-
-##### `defineClass(String, Resource)` (`java.net.URLClassLoader`)
-
-|      % | Samples | Caller         | Location                    |
-| -----: | ------: | -------------- | --------------------------- |
-| 100.0% |       1 | `run(): Class` | `java.net.URLClassLoader$1` |
+|      % | Samples | Caller                         | Location                                             |
+| -----: | ------: | ------------------------------ | ---------------------------------------------------- |
+| 100.0% |       1 | `size(TypeArgumentListMarker)` | `org.jetbrains.kotlin.types.model.TypeSystemContext` |
 
 ##### `<init>()` (`java.util.HashMap`)
 
@@ -821,29 +749,143 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ------------------------- |
 | 100.0% |       1 | `<init>(Map)` | `java.util.LinkedHashMap` |
 
-##### `getSecurityManager()` (`java.lang.System`)
+##### `<init>(Function0)` (`kotlin.SafePublicationLazyImpl`)
 
-|      % | Samples | Caller             | Location          |
-| -----: | ------: | ------------------ | ----------------- |
-| 100.0% |       1 | `getClassLoader()` | `java.lang.Class` |
+|      % | Samples | Caller                                  | Location                   |
+| -----: | ------: | --------------------------------------- | -------------------------- |
+| 100.0% |       1 | `lazy(LazyThreadSafetyMode, Function0)` | `kotlin.LazyKt__LazyJVMKt` |
 
-##### `getNode(Object)` (`java.util.HashMap`)
+##### `<init>(String, String, LambdaForm, MethodType)` (`java.lang.invoke.InvokerBytecodeGenerator`)
 
-|      % | Samples | Caller        | Location                  |
-| -----: | ------: | ------------- | ------------------------- |
-| 100.0% |       1 | `get(Object)` | `java.util.LinkedHashMap` |
+|      % | Samples | Caller                                   | Location                                    |
+| -----: | ------: | ---------------------------------------- | ------------------------------------------- |
+| 100.0% |       1 | `<init>(String, LambdaForm, MethodType)` | `java.lang.invoke.InvokerBytecodeGenerator` |
 
-##### `newInvokeSpecial(Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
+##### `<init>(int)` (`java.lang.AbstractStringBuilder`)
 
-|      % | Samples | Caller                               | Location                           |
-| -----: | ------: | ------------------------------------ | ---------------------------------- |
-| 100.0% |       1 | `linkToTargetMethod(Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|      % | Samples | Caller     | Location                  |
+| -----: | ------: | ---------- | ------------------------- |
+| 100.0% |       1 | `<init>()` | `java.lang.StringBuilder` |
+
+##### `add(Object)` (`java.util.HashSet`)
+
+|      % | Samples | Caller                               | Location                                 |
+| -----: | ------: | ------------------------------------ | ---------------------------------------- |
+| 100.0% |       1 | `toCollection(Object[], Collection)` | `kotlin.collections.ArraysKt___ArraysKt` |
+
+##### `addConstantMethodref(String, String, String, boolean)` (`jdk.internal.org.objectweb.asm.SymbolTable`)
+
+|      % | Samples | Caller                                                  | Location                                      |
+| -----: | ------: | ------------------------------------------------------- | --------------------------------------------- |
+| 100.0% |       1 | `visitMethodInsn(int, String, String, String, boolean)` | `jdk.internal.org.objectweb.asm.MethodWriter` |
+
+##### `addCount(long, int)` (`java.util.concurrent.ConcurrentHashMap`)
+
+|      % | Samples | Caller                            | Location                                 |
+| -----: | ------: | --------------------------------- | ---------------------------------------- |
+| 100.0% |       1 | `putVal(Object, Object, boolean)` | `java.util.concurrent.ConcurrentHashMap` |
 
 ##### `append(char)` (`java.lang.StringBuilder`)
 
 |      % | Samples | Caller                                         | Location                                          |
 | -----: | ------: | ---------------------------------------------- | ------------------------------------------------- |
 | 100.0% |       1 | `readSourceFileWithMapping(InputStreamReader)` | `org.jetbrains.kotlin.KtSourceFileLinesMappingKt` |
+
+##### `asCollection(Object[], boolean)` (`kotlin.collections.CollectionsKt__CollectionsKt`)
+
+|      % | Samples | Caller                  | Location                                          |
+| -----: | ------: | ----------------------- | ------------------------------------------------- |
+| 100.0% |       1 | `arrayListOf(Object[])` | `kotlin.collections.CollectionsKt__CollectionsKt` |
+
+##### `boxingDescriptor(Wrapper)` (`java.lang.invoke.TypeConvertingMethodAdapter`)
+
+|      % | Samples | Caller         | Location                                       |
+| -----: | ------: | -------------- | ---------------------------------------------- |
+| 100.0% |       1 | `box(Wrapper)` | `java.lang.invoke.TypeConvertingMethodAdapter` |
+
+##### `clear()` (`java.util.HashMap`)
+
+|      % | Samples | Caller    | Location                  |
+| -----: | ------: | --------- | ------------------------- |
+| 100.0% |       1 | `clear()` | `java.util.LinkedHashMap` |
+
+##### `clone()` (`java.lang.Object`)
+
+|      % | Samples | Caller     | Location                                              |
+| -----: | ------: | ---------- | ----------------------------------------------------- |
+| 100.0% |       1 | `values()` | `org.jetbrains.kotlin.ir.types.SimpleTypeNullability` |
+
+##### `computeIfAbsent(Object, Function)` (`java.util.HashMap`)
+
+|      % | Samples | Caller                                    | Location                                                                    |
+| -----: | ------: | ----------------------------------------- | --------------------------------------------------------------------------- |
+| 100.0% |       1 | `trackDeclaration(IrDeclaration, Object)` | `org.jetbrains.kotlin.backend.common.linkage.issues.SignatureClashDetector` |
+
+##### `defineClass(String, Resource)` (`java.net.URLClassLoader`)
+
+|      % | Samples | Caller         | Location                    |
+| -----: | ------: | -------------- | --------------------------- |
+| 100.0% |       1 | `run(): Class` | `java.net.URLClassLoader$1` |
+
+##### `emptyList()` (`kotlin.collections.CollectionsKt__CollectionsKt`)
+
+|      % | Samples | Caller                                                                                                  | Location                                                        |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 100.0% |       1 | `<init>(int, int, IrDeclarationOrigin, IrFactory, Name, IrTypeParameterSymbol, Variance, int, boolean)` | `org.jetbrains.kotlin.ir.declarations.impl.IrTypeParameterImpl` |
+
+##### `entrySet()` (`java.util.LinkedHashMap`)
+
+|      % | Samples | Caller                                                         | Location                                                                                  |
+| -----: | ------: | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `transformFunctionCall(FirFunctionCall, ExpectedArgumentType)` | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer` |
+
+##### `equals(Object)` (`java.lang.Object`)
+
+|      % | Samples | Caller                     | Location                         |
+| -----: | ------: | -------------------------- | -------------------------------- |
+| 100.0% |       1 | `areEqual(Object, Object)` | `kotlin.jvm.internal.Intrinsics` |
+
+##### `G1BlockOffsetTablePart::update_for_block_work(HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                     | Location    |
+| -----: | ------: | -------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `HeapRegion::fill_range_with_dead_objects(HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
+
+##### `G1BuildCandidateRegionsTask::G1BuildCandidateRegionsClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                       | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
+
+##### `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` (`<unknown>`)
+
+|      % | Samples | Caller                                          | Location    |
+| -----: | ------: | ----------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1CMTask::do_marking_step(double, bool, bool)` | `<unknown>` |
+
+##### `G1CMTask::make_reference_grey(oopDesc*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                 | Location    |
+| -----: | ------: | ------------------------------------------------------ | ----------- |
+| 100.0% |       1 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)` | `<unknown>` |
+
+##### `G1CardSet::add_to_array(void*, unsigned int)` (`<unknown>`)
+
+|      % | Samples | Caller                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1CardSet::add_card(unsigned int, unsigned int, bool)` | `<unknown>` |
+
+##### `G1CardSetHashTable::get_or_add(unsigned int, bool*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1CardSet::add_card(unsigned int, unsigned int, bool)` | `<unknown>` |
+
+##### `G1MMUTracker::when_sec(double, double)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                        | Location    |
+| -----: | ------: | --------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1Policy::calculate_young_desired_length(unsigned long, unsigned long, unsigned long) const` | `<unknown>` |
 
 ##### `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` (`<unknown>`)
 
@@ -857,23 +899,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` | `<unknown>` |
 
-##### `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` (`<unknown>`)
+##### `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*, MemRegion)` (`<unknown>`)
 
-|      % | Samples | Caller                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1CMTask::do_marking_step(double, bool, bool)` | `<unknown>` |
-
-##### `G1BuildCandidateRegionsTask::G1BuildCandidateRegionsClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                       | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
-
-##### `G1CardSet::add_to_array(void*, unsigned int)` (`<unknown>`)
-
-|      % | Samples | Caller                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1CardSet::add_card(unsigned int, unsigned int, bool)` | `<unknown>` |
+|      % | Samples | Caller                                                 | Location    |
+| -----: | ------: | ------------------------------------------------------ | ----------- |
+| 100.0% |       1 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)` | `<unknown>` |
 
 ##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
@@ -881,35 +911,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` | `<unknown>` |
 
-##### `G1CardSetHashTable::get_or_add(unsigned int, bool*)` (`<unknown>`)
+##### `I2C/C2I adapters(0xbbbb)` (`<unknown>`)
 
-|      % | Samples | Caller                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1CardSet::add_card(unsigned int, unsigned int, bool)` | `<unknown>` |
-
-##### `G1BlockOffsetTablePart::update_for_block_work(HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                     | Location    |
-| -----: | ------: | -------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `HeapRegion::fill_range_with_dead_objects(HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
-
-##### `G1MMUTracker::when_sec(double, double)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                        | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1Policy::calculate_young_desired_length(unsigned long, unsigned long, unsigned long) const` | `<unknown>` |
-
-##### `G1CMTask::make_reference_grey(oopDesc*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                 | Location    |
-| -----: | ------: | ------------------------------------------------------ | ----------- |
-| 100.0% |       1 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)` | `<unknown>` |
-
-##### `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*, MemRegion)` (`<unknown>`)
-
-|      % | Samples | Caller                                                 | Location    |
-| -----: | ------: | ------------------------------------------------------ | ----------- |
-| 100.0% |       1 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)` | `<unknown>` |
+|      % | Samples | Caller                                                                                  | Location                                  |
+| -----: | ------: | --------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 100.0% |       1 | `setContainingClassForStaticMemberAttr(FirCallableDeclaration, ConeClassLikeLookupTag)` | `org.jetbrains.kotlin.fir.ClassMembersKt` |
 
 ##### `zero_blocks` (`<unknown>`)
 
@@ -917,38 +923,32 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ------------------------------- |
 | 100.0% |       1 | `<init>(int)` | `java.io.ByteArrayOutputStream` |
 
-##### `I2C/C2I adapters(0xbbbb)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                  | Location                                  |
-| -----: | ------: | --------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 100.0% |       1 | `setContainingClassForStaticMemberAttr(FirCallableDeclaration, ConeClassLikeLookupTag)` | `org.jetbrains.kotlin.fir.ClassMembersKt` |
-
 ### Total samples
 
 Functions with the most samples collected within the function and its callees.
 
-|     % | Samples | Function                                                                                           | Location                                                |
-| ----: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 67.4% |     900 | `_pthread_start`                                                                                   | `<unknown>`                                             |
-| 67.4% |     900 | `thread_start`                                                                                     | `<unknown>`                                             |
-| 67.3% |     899 | `Thread::call_run()`                                                                               | `<unknown>`                                             |
-| 67.3% |     899 | `thread_native_entry(Thread*)`                                                                     | `<unknown>`                                             |
-| 62.5% |     835 | `JavaThread::thread_main_inner()`                                                                  | `<unknown>`                                             |
-| 62.4% |     833 | `CompileBroker::compiler_thread_loop()`                                                            | `<unknown>`                                             |
-| 60.9% |     813 | `CompileBroker::invoke_compiler_on_method(CompileTask*)`                                           | `<unknown>`                                             |
-| 42.5% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`                                 | `<unknown>`                                             |
-| 42.5% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                          | `<unknown>`                                             |
-| 31.9% |     426 | `run(String[])`                                                                                    | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 31.9% |     426 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 26.3% |     351 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
-| 26.3% |     351 | `main(String[])`                                                                                   | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-| 26.3% |     351 | `invokeStatic(Object, Object)`                                                                     | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000`    |
-| 26.3% |     351 | `invoke(Object, Object, Object)`                                                                   | `java.lang.invoke.LambdaForm$MH.0x0000007001009400`     |
-| 26.3% |     351 | `invokeExact_MT(Object, Object, Object, Object)`                                                   | `java.lang.invoke.Invokers$Holder`                      |
-| 26.3% |     351 | `invokeImpl(Object, Object[])`                                                                     | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
-| 26.3% |     351 | `invoke(Object, Object[])`                                                                         | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
-| 26.3% |     351 | `invoke(Object, Object[])`                                                                         | `java.lang.reflect.Method`                              |
-| 26.2% |     350 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|     % | Samples | Function                                                                  | Location                                                |
+| ----: | ------: | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 67.4% |     900 | `_pthread_start`                                                          | `<unknown>`                                             |
+| 67.4% |     900 | `thread_start`                                                            | `<unknown>`                                             |
+| 67.3% |     899 | `Thread::call_run()`                                                      | `<unknown>`                                             |
+| 67.3% |     899 | `thread_native_entry(Thread*)`                                            | `<unknown>`                                             |
+| 62.5% |     835 | `JavaThread::thread_main_inner()`                                         | `<unknown>`                                             |
+| 62.4% |     833 | `CompileBroker::compiler_thread_loop()`                                   | `<unknown>`                                             |
+| 60.9% |     813 | `CompileBroker::invoke_compiler_on_method(CompileTask*)`                  | `<unknown>`                                             |
+| 42.5% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>`                                             |
+| 42.5% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`        | `<unknown>`                                             |
+| 31.9% |     426 | `main(String[])`                                                          | `org.jetbrains.kotlin.preloading.Preloader`             |
+| 31.9% |     426 | `run(String[])`                                                           | `org.jetbrains.kotlin.preloading.Preloader`             |
+| 26.3% |     351 | `invoke(Object, Object, Object)`                                          | `java.lang.invoke.LambdaForm$MH.0x0000007001009400`     |
+| 26.3% |     351 | `invoke(Object, Object[])`                                                | `java.lang.reflect.Method`                              |
+| 26.3% |     351 | `invoke(Object, Object[])`                                                | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
+| 26.3% |     351 | `invokeExact_MT(Object, Object, Object, Object)`                          | `java.lang.invoke.Invokers$Holder`                      |
+| 26.3% |     351 | `invokeImpl(Object, Object[])`                                            | `jdk.internal.reflect.DirectMethodHandleAccessor`       |
+| 26.3% |     351 | `invokeStatic(Object, Object)`                                            | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000`    |
+| 26.3% |     351 | `main(String[])`                                                          | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+| 26.3% |     351 | `main(String[])`                                                          | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
+| 26.2% |     350 | `doMain(CLICompiler, String[])`                                           | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
 #### Categories
 
@@ -960,18 +960,18 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
 | 62.4% |     833 | `CompileBroker::compiler_thread_loop()`                                                                 | `<unknown>` |
 | 60.9% |     813 | `CompileBroker::invoke_compiler_on_method(CompileTask*)`                                                | `<unknown>` |
-| 42.5% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`                                      | `<unknown>` |
 | 42.5% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                               | `<unknown>` |
+| 42.5% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`                                      | `<unknown>` |
 | 21.8% |     291 | `Compile::Code_Gen()`                                                                                   | `<unknown>` |
-| 17.5% |     234 | `Compilation::compile_method()`                                                                         | `<unknown>` |
 | 17.5% |     234 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
+| 17.5% |     234 | `Compilation::compile_method()`                                                                         | `<unknown>` |
 | 16.0% |     214 | `Compilation::compile_java_method()`                                                                    | `<unknown>` |
 | 14.7% |     196 | `Compile::Optimize()`                                                                                   | `<unknown>` |
 | 12.1% |     162 | `PhaseChaitin::Register_Allocate()`                                                                     | `<unknown>` |
 |  7.1% |      95 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)`                                                 | `<unknown>` |
 |  6.7% |      89 | `Compilation::emit_lir()`                                                                               | `<unknown>` |
-|  6.5% |      87 | `PhaseIdealLoop::build_and_optimize()`                                                                  | `<unknown>` |
 |  6.5% |      87 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)`                                           | `<unknown>` |
+|  6.5% |      87 | `PhaseIdealLoop::build_and_optimize()`                                                                  | `<unknown>` |
 |  5.8% |      77 | `Compilation::build_hir()`                                                                              | `<unknown>` |
 |  5.7% |      76 | `LinearScan::do_linear_scan()`                                                                          | `<unknown>` |
 |  4.3% |      57 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)`                                                    | `<unknown>` |
@@ -998,82 +998,82 @@ Categories accounting for at least 1.0% of self samples.
 |  4.6% |      61 | `Parse::do_call()`                                                                                                                             | `<unknown>` |
 |  4.3% |      58 | `ClassFileParser::ClassFileParser(ClassFileStream*, Symbol*, ClassLoaderData*, ClassLoadInfo const*, ClassFileParser::Publicity, JavaThread*)` | `<unknown>` |
 |  4.3% |      58 | `WorkerThread::run()`                                                                                                                          | `<unknown>` |
-|  4.3% |      57 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)`                                                                          | `<unknown>` |
 |  4.3% |      57 | `IR::IR(Compilation*, ciMethod*, int)`                                                                                                         | `<unknown>` |
-|  4.3% |      57 | `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)`                            | `<unknown>` |
-|  4.3% |      57 | `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)`                                | `<unknown>` |
+|  4.3% |      57 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)`                                                                          | `<unknown>` |
 |  4.3% |      57 | `JVM_DefineClassWithSource`                                                                                                                    | `<unknown>` |
+|  4.3% |      57 | `Java_java_lang_ClassLoader_defineClass1`                                                                                                      | `<unknown>` |
+|  4.3% |      57 | `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)`                            | `<unknown>` |
 
 ##### Ours
 
-|     % | Samples | Function                                                                                                                                      | Location                                                |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 31.9% |     426 | `run(String[])`                                                                                                                               | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 31.9% |     426 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.preloading.Preloader`             |
-| 26.3% |     351 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`  |
-| 26.3% |     351 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-| 26.2% |     350 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)`                                            | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-| 26.2% |     350 | `doMain(CLICompiler, String[])`                                                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-| 26.1% |     349 | `exec(PrintStream, Services, MessageRenderer, String[])`                                                                                      | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-| 26.1% |     349 | `exec(PrintStream, MessageRenderer, String[])`                                                                                                | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-| 26.1% |     349 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                                                                        | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-| 25.6% |     342 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                                                                   | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-| 25.0% |     334 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)`                                                                         | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-| 25.0% |     334 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)`                                                                        | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-| 25.0% |     334 | `execImpl(MessageCollector, Services, CommonCompilerArguments)`                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
-| 24.9% |     333 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)`                                           | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-| 24.9% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-| 24.9% |     333 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-| 24.9% |     332 | `runPhasedPipeline(ArgumentsPipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-| 24.7% |     330 | `phaseBody(PipelineContext, PipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase`       |
-| 24.7% |     330 | `phaseBody(LoggingContext, Object)`                                                                                                           | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase`       |
-| 24.7% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
+|     % | Samples | Function                                                                                                                                      | Location                                                    |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 31.9% |     426 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.preloading.Preloader`                 |
+| 31.9% |     426 | `run(String[])`                                                                                                                               | `org.jetbrains.kotlin.preloading.Preloader`                 |
+| 26.3% |     351 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+| 26.3% |     351 | `main(String[])`                                                                                                                              | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`      |
+| 26.2% |     350 | `doMain(CLICompiler, String[])`                                                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+| 26.2% |     350 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)`                                            | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+| 26.1% |     349 | `doMainNoExit(CLICompiler, String[], MessageRenderer)`                                                                                        | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion`     |
+| 26.1% |     349 | `exec(PrintStream, MessageRenderer, String[])`                                                                                                | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+| 26.1% |     349 | `exec(PrintStream, Services, MessageRenderer, String[])`                                                                                      | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+| 25.6% |     342 | `exec(MessageCollector, Services, CommonCompilerArguments)`                                                                                   | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+| 25.0% |     334 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)`                                                                        | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+| 25.0% |     334 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)`                                                                         | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                |
+| 25.0% |     334 | `execImpl(MessageCollector, Services, CommonCompilerArguments)`                                                                               | `org.jetbrains.kotlin.cli.common.CLICompiler`               |
+| 24.9% |     333 | `execute(CommonCompilerArguments, Services, MessageCollector)`                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+| 24.9% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+| 24.9% |     333 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)`                                           | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+| 24.9% |     332 | `runPhasedPipeline(ArgumentsPipelineArtifact)`                                                                                                | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`     |
+| 24.7% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase` |
+| 24.7% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`                                                                                    | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`     |
+| 24.7% |     330 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)`                                                                          | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`        |
 
 ##### Standard library
 
-|     % | Samples | Function                                                                                      | Location                                              |
-| ----: | ------: | --------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 26.3% |     351 | `invokeStatic(Object, Object)`                                                                | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000`  |
-| 26.3% |     351 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x0000007001009400`   |
-| 26.3% |     351 | `invokeExact_MT(Object, Object, Object, Object)`                                              | `java.lang.invoke.Invokers$Holder`                    |
-| 26.3% |     351 | `invokeImpl(Object, Object[])`                                                                | `jdk.internal.reflect.DirectMethodHandleAccessor`     |
-| 26.3% |     351 | `invoke(Object, Object[])`                                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`     |
-| 26.3% |     351 | `invoke(Object, Object[])`                                                                    | `java.lang.reflect.Method`                            |
-|  5.2% |      69 | `loadClass(String, boolean)`                                                                  | `java.lang.ClassLoader`                               |
-|  5.2% |      69 | `read(byte[], int, int)`                                                                      | `java.util.zip.ZipInputStream`                        |
-|  5.1% |      68 | `read(byte[])`                                                                                | `java.io.FilterInputStream`                           |
-|  4.8% |      64 | `read(byte[], int, int)`                                                                      | `java.util.zip.InflaterInputStream`                   |
-|  4.8% |      64 | `inflate(byte[], int, int)`                                                                   | `java.util.zip.Inflater`                              |
-|  4.7% |      63 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)`                                 | `java.util.zip.Inflater`                              |
-|  4.6% |      62 | `defineClass(String, byte[], int, int, ProtectionDomain)`                                     | `java.lang.ClassLoader`                               |
-|  4.6% |      61 | `defineClass(String, byte[], int, int)`                                                       | `java.lang.ClassLoader`                               |
-|  4.4% |      59 | `defineClass1(ClassLoader, String, byte[], int, int, ProtectionDomain, String)`               | `java.lang.ClassLoader`                               |
-|  3.5% |      47 | `resumeWith(Object)`                                                                          | `kotlin.coroutines.jvm.internal.BaseContinuationImpl` |
-|  1.2% |      16 | `getValue()`                                                                                  | `kotlin.UnsafeLazyImpl`                               |
-|  1.2% |      16 | `getValue()`                                                                                  | `kotlin.SafePublicationLazyImpl`                      |
-|  1.0% |      13 | `getValue()`                                                                                  | `kotlin.SynchronizedLazyImpl`                         |
-|  0.7% |       9 | `metafactory(MethodHandles$Lookup, String, MethodType, MethodType, MethodHandle, MethodType)` | `java.lang.invoke.LambdaMetafactory`                  |
+|     % | Samples | Function                                                                        | Location                                              |
+| ----: | ------: | ------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 26.3% |     351 | `invoke(Object, Object, Object)`                                                | `java.lang.invoke.LambdaForm$MH.0x0000007001009400`   |
+| 26.3% |     351 | `invoke(Object, Object[])`                                                      | `java.lang.reflect.Method`                            |
+| 26.3% |     351 | `invoke(Object, Object[])`                                                      | `jdk.internal.reflect.DirectMethodHandleAccessor`     |
+| 26.3% |     351 | `invokeExact_MT(Object, Object, Object, Object)`                                | `java.lang.invoke.Invokers$Holder`                    |
+| 26.3% |     351 | `invokeImpl(Object, Object[])`                                                  | `jdk.internal.reflect.DirectMethodHandleAccessor`     |
+| 26.3% |     351 | `invokeStatic(Object, Object)`                                                  | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000`  |
+|  5.2% |      69 | `loadClass(String, boolean)`                                                    | `java.lang.ClassLoader`                               |
+|  5.2% |      69 | `read(byte[], int, int)`                                                        | `java.util.zip.ZipInputStream`                        |
+|  5.1% |      68 | `read(byte[])`                                                                  | `java.io.FilterInputStream`                           |
+|  4.8% |      64 | `inflate(byte[], int, int)`                                                     | `java.util.zip.Inflater`                              |
+|  4.8% |      64 | `read(byte[], int, int)`                                                        | `java.util.zip.InflaterInputStream`                   |
+|  4.7% |      63 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)`                   | `java.util.zip.Inflater`                              |
+|  4.6% |      62 | `defineClass(String, byte[], int, int, ProtectionDomain)`                       | `java.lang.ClassLoader`                               |
+|  4.6% |      61 | `defineClass(String, byte[], int, int)`                                         | `java.lang.ClassLoader`                               |
+|  4.4% |      59 | `defineClass1(ClassLoader, String, byte[], int, int, ProtectionDomain, String)` | `java.lang.ClassLoader`                               |
+|  3.5% |      47 | `resumeWith(Object)`                                                            | `kotlin.coroutines.jvm.internal.BaseContinuationImpl` |
+|  1.2% |      16 | `getValue()`                                                                    | `kotlin.SafePublicationLazyImpl`                      |
+|  1.2% |      16 | `getValue()`                                                                    | `kotlin.UnsafeLazyImpl`                               |
+|  1.0% |      13 | `getValue()`                                                                    | `kotlin.SynchronizedLazyImpl`                         |
+|  0.7% |       9 | `checkNotNullParameter(Object, String)`                                         | `kotlin.jvm.internal.Intrinsics`                      |
 
 ##### Garbage collector
 
 |    % | Samples | Function                                                                                                                                                                                                                                                            | Location    |
 | ---: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 1.4% |      19 | `G1EvacuateRegionsBaseTask::work(unsigned int)`                                                                                                                                                                                                                     | `<unknown>` |
-| 1.2% |      16 | `G1CMTask::do_marking_step(double, bool, bool)`                                                                                                                                                                                                                     | `<unknown>` |
 | 1.2% |      16 | `G1CMConcurrentMarkingTask::work(unsigned int)`                                                                                                                                                                                                                     | `<unknown>` |
+| 1.2% |      16 | `G1CMTask::do_marking_step(double, bool, bool)`                                                                                                                                                                                                                     | `<unknown>` |
 | 1.2% |      16 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                                                                                                                        | `<unknown>` |
 | 1.1% |      15 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                                                                                                                                                       | `<unknown>` |
 | 1.0% |      14 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)`                                                                                                                                                     | `<unknown>` |
 | 1.0% |      14 | `G1RebuildRSAndScrubTask::work(unsigned int)`                                                                                                                                                                                                                       | `<unknown>` |
 | 1.0% |      13 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)`                                                                                                                                                                                            | `<unknown>` |
-| 0.9% |      12 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)`                                                                                                                                                                                                 | `<unknown>` |
-| 0.9% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
-| 0.9% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)`                                                                                                                                                                                                            | `<unknown>` |
-| 0.9% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)`                                                                                                                                                                                                             | `<unknown>` |
-| 0.9% |      12 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)`                                                                                                                                    | `<unknown>` |
-| 0.9% |      12 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)`                                                                                                                                                                                                    | `<unknown>` |
 | 0.9% |      12 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)`                                                                                                                                                                                                                | `<unknown>` |
 | 0.9% |      12 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)`                                                                                                                                                               | `<unknown>` |
+| 0.9% |      12 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)`                                                                                                                                    | `<unknown>` |
+| 0.9% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)`                                                                                                                                                                                                             | `<unknown>` |
+| 0.9% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)`                                                                                                                                                                                                            | `<unknown>` |
+| 0.9% |      12 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)`                                                                                                                                                                                                 | `<unknown>` |
+| 0.9% |      12 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)`                                                                                                                                                                                                    | `<unknown>` |
+| 0.9% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
 | 0.8% |      11 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)`                                                                                                                   | `<unknown>` |
 | 0.7% |      10 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)`                                                                                                                                                                             | `<unknown>` |
 | 0.6% |       8 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)`                                                                                                                                      | `<unknown>` |
@@ -1086,10 +1086,10 @@ Categories accounting for at least 1.0% of self samples.
 | 0.4% |       6 | `I2C/C2I adapters(0xb)`     | `<unknown>` |
 | 0.3% |       4 | `I2C/C2I adapters(0xbb)`    | `<unknown>` |
 | 0.2% |       3 | `itable stub`               | `<unknown>` |
-| 0.1% |       1 | `zero_blocks`               | `<unknown>` |
-| 0.1% |       1 | `I2C/C2I adapters(0xbbbb)`  | `<unknown>` |
 | 0.1% |       1 | `I2C/C2I adapters(0xbbb)`   | `<unknown>` |
+| 0.1% |       1 | `I2C/C2I adapters(0xbbbb)`  | `<unknown>` |
 | 0.1% |       1 | `I2C/C2I adapters(0xbbbbb)` | `<unknown>` |
+| 0.1% |       1 | `zero_blocks`               | `<unknown>` |
 
 #### Callers
 
@@ -1131,17 +1131,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------- | ----------- |
 | 100.0% |     813 | `CompileBroker::compiler_thread_loop()` | `<unknown>` |
 
-##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                    | Location    |
-| -----: | ------: | ------------------------------------------------------------------------- | ----------- |
-| 100.0% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
-
 ##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                   | Location    |
 | -----: | ------: | -------------------------------------------------------- | ----------- |
 | 100.0% |     568 | `CompileBroker::invoke_compiler_on_method(CompileTask*)` | `<unknown>` |
+
+##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                    | Location    |
+| -----: | ------: | ------------------------------------------------------------------------- | ----------- |
+| 100.0% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
@@ -1149,29 +1149,24 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ------------------------------------------- |
 | 100.0% |     426 | `main(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
 
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
-
-|      % | Samples | Caller           | Location                                     |
-| -----: | ------: | ---------------- | -------------------------------------------- |
-| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % | Samples | Caller                         | Location                                             |
-| -----: | ------: | ------------------------------ | ---------------------------------------------------- |
-| 100.0% |     351 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001008000`)
-
-|      % | Samples | Caller                           | Location                                            |
-| -----: | ------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% |     351 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001009400` |
-
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001009400`)
 
 |      % | Samples | Caller                                           | Location                           |
 | -----: | ------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% |     351 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % | Samples | Caller                                                                            | Location                                                                |
+| -----: | ------: | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 100.0% |     351 | `run(String[])`                                                                   | `org.jetbrains.kotlin.preloading.Preloader`                             |
+|   0.3% |       1 | `parsePreprocessedCommandLineArguments(List, CommonToolArguments, Lazy, boolean)` | `org.jetbrains.kotlin.cli.common.arguments.ParseCommandLineArgumentsKt` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % | Samples | Caller                     | Location                   |
+| -----: | ------: | -------------------------- | -------------------------- |
+| 100.0% |     351 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1185,24 +1180,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | ------------------------------------------------- |
 | 100.0% |     351 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001008000`)
 
-|      % | Samples | Caller                     | Location                   |
-| -----: | ------: | -------------------------- | -------------------------- |
-| 100.0% |     351 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+|      % | Samples | Caller                           | Location                                            |
+| -----: | ------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% |     351 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001009400` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
-|      % | Samples | Caller                                                                            | Location                                                                |
-| -----: | ------: | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 100.0% |     351 | `run(String[])`                                                                   | `org.jetbrains.kotlin.preloading.Preloader`                             |
-|   0.3% |       1 | `parsePreprocessedCommandLineArguments(List, CommonToolArguments, Lazy, boolean)` | `org.jetbrains.kotlin.cli.common.arguments.ParseCommandLineArgumentsKt` |
+|      % | Samples | Caller                         | Location                                             |
+| -----: | ------: | ------------------------------ | ---------------------------------------------------- |
+| 100.0% |     351 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000` |
 
-##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
 
-|      % | Samples | Caller                          | Location                                                |
-| -----: | ------: | ------------------------------- | ------------------------------------------------------- |
-| 100.0% |     350 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % | Samples | Caller           | Location                                     |
+| -----: | ------: | ---------------- | -------------------------------------------- |
+| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
 ##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -1210,17 +1204,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ------------------------------------------------------ |
 | 100.0% |     350 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
 
-##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
-|      % | Samples | Caller                                         | Location                                      |
-| -----: | ------: | ---------------------------------------------- | --------------------------------------------- |
-| 100.0% |     349 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % | Samples | Caller                                                 | Location                                                |
-| -----: | ------: | ------------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% |     349 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % | Samples | Caller                          | Location                                                |
+| -----: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 100.0% |     350 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
 ##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -1228,17 +1216,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 100.0% |     349 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
+##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+
+|      % | Samples | Caller                                                 | Location                                                |
+| -----: | ------: | ------------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% |     349 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+
+##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+
+|      % | Samples | Caller                                         | Location                                      |
+| -----: | ------: | ---------------------------------------------- | --------------------------------------------- |
+| 100.0% |     349 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
+
 ##### `exec(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |      % | Samples | Caller                                                   | Location                                      |
 | -----: | ------: | -------------------------------------------------------- | --------------------------------------------- |
 | 100.0% |     342 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % | Samples | Caller                                                                 | Location                                     |
-| -----: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% |     334 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
 ##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
@@ -1246,23 +1240,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------- | --------------------------------------------- |
 | 100.0% |     334 | `execImpl(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
+##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
+
+|      % | Samples | Caller                                                                 | Location                                     |
+| -----: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% |     334 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+
 ##### `execImpl(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |      % | Samples | Caller                                                      | Location                                      |
 | -----: | ------: | ----------------------------------------------------------- | --------------------------------------------- |
 | 100.0% |     334 | `exec(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % | Samples | Caller                                                                                                                                        | Location                                                |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % | Samples | Caller                                                         | Location                                                |
-| -----: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     333 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
 ##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
@@ -1270,23 +1258,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
 | 100.0% |     333 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
+##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % | Samples | Caller                                                         | Location                                                |
+| -----: | ------: | -------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     333 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % | Samples | Caller                                                                                                                                        | Location                                                |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
 ##### `runPhasedPipeline(ArgumentsPipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
 |      % | Samples | Caller                                                                                              | Location                                                |
 | -----: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 100.0% |     332 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
-##### `phaseBody(PipelineContext, PipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
+##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.backend.common.phaser.CompositePhase`)
 
-|      % | Samples | Caller                              | Location                                          |
-| -----: | ------: | ----------------------------------- | ------------------------------------------------- |
-| 100.0% |     330 | `phaseBody(LoggingContext, Object)` | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase` |
-
-##### `phaseBody(LoggingContext, Object)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
-
-|      % | Samples | Caller                                                     | Location                                                |
-| -----: | ------: | ---------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
+|      % | Samples | Caller                                                               | Location                                             |
+| -----: | ------: | -------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% |     330 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt` |
 
 ##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`)
 
@@ -1295,6 +1289,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)`            | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase`       |
 |   5.8% |      19 | `invoke(PhaseConfig, PhaserState, LoweringContext, IrModuleFragment)` | `org.jetbrains.kotlin.backend.common.phaser.PerformByIrFilePhase` |
 |   1.2% |       4 | `runPhase(NamedCompilerPhase, Object, boolean)`                       | `org.jetbrains.kotlin.backend.common.phaser.PhaseEngine`          |
+
+##### `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`)
+
+|      % | Samples | Caller                                         | Location                                                |
+| -----: | ------: | ---------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     330 | `runPhasedPipeline(ArgumentsPipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
 ##### `Compile::Code_Gen()` (`<unknown>`)
 
@@ -1308,17 +1308,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------- | ----------- |
 | 100.0% |     235 | `CompileBroker::invoke_compiler_on_method(CompileTask*)` | `<unknown>` |
 
-##### `Compilation::compile_method()` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |     234 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
-
 ##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                  | Location    |
 | -----: | ------: | ----------------------------------------------------------------------- | ----------- |
 | 100.0% |     234 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
+
+##### `Compilation::compile_method()` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |     234 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `Compilation::compile_java_method()` (`<unknown>`)
 
@@ -1351,17 +1351,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------ | ----------- |
 | 100.0% |      89 | `Compilation::compile_java_method()` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
-
-|      % | Samples | Caller                                                        | Location    |
-| -----: | ------: | ------------------------------------------------------------- | ----------- |
-| 100.0% |      87 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
-
 ##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
 |      % | Samples | Caller                                                  | Location    |
 | -----: | ------: | ------------------------------------------------------- | ----------- |
 | 100.0% |      87 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
+
+|      % | Samples | Caller                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |      87 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
 ##### `Compilation::build_hir()` (`<unknown>`)
 
@@ -1422,18 +1422,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------ | ----------- |
 | 100.0% |      67 | `Parse::do_all_blocks()` | `<unknown>` |
 
-##### `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`)
-
-|      % | Samples | Caller                   | Location                       |
-| -----: | ------: | ------------------------ | ------------------------------ |
-| 100.0% |      64 | `read(byte[], int, int)` | `java.util.zip.ZipInputStream` |
-
 ##### `inflate(byte[], int, int)` (`java.util.zip.Inflater`)
 
 |     % | Samples | Caller                   | Location                            |
 | ----: | ------: | ------------------------ | ----------------------------------- |
 | 98.4% |      63 | `read(byte[], int, int)` | `java.util.zip.InflaterInputStream` |
 |  1.6% |       1 | `inflate(byte[])`        | `java.util.zip.Inflater`            |
+
+##### `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`)
+
+|      % | Samples | Caller                   | Location                       |
+| -----: | ------: | ------------------------ | ------------------------------ |
+| 100.0% |      64 | `read(byte[], int, int)` | `java.util.zip.ZipInputStream` |
 
 ##### `Java_java_util_zip_Inflater_inflateBytesBytes` (`<unknown>`)
 
@@ -1498,6 +1498,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------- |
 | 100.0% |      57 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
 
+##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
+
+|      % | Samples | Caller                     | Location    |
+| -----: | ------: | -------------------------- | ----------- |
+| 100.0% |      57 | `Compilation::build_hir()` | `<unknown>` |
+
 ##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
 
 |      % | Samples | Caller                                             | Location    |
@@ -1505,30 +1511,24 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |      57 | `IR::IR(Compilation*, ciMethod*, int)`             | `<unknown>` |
 |   1.8% |       1 | `GraphBuilder::push_scope(ciMethod*, BlockBegin*)` | `<unknown>` |
 
-##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
-
-|      % | Samples | Caller                     | Location    |
-| -----: | ------: | -------------------------- | ----------- |
-| 100.0% |      57 | `Compilation::build_hir()` | `<unknown>` |
-
-##### `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                          | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      57 | `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)` | `<unknown>` |
-
-##### `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)` (`<unknown>`)
-
-|      % | Samples | Caller                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 100.0% |      57 | `JVM_DefineClassWithSource` | `<unknown>` |
-
 ##### `JVM_DefineClassWithSource` (`<unknown>`)
 
 |     % | Samples | Caller                                    | Location    |
 | ----: | ------: | ----------------------------------------- | ----------- |
 | 98.2% |      56 | `Java_java_lang_ClassLoader_defineClass1` | `<unknown>` |
 |  1.8% |       1 | `Java_java_lang_ClassLoader_defineClass2` | `<unknown>` |
+
+##### `Java_java_lang_ClassLoader_defineClass1` (`<unknown>`)
+
+|      % | Samples | Caller                                                                          | Location                |
+| -----: | ------: | ------------------------------------------------------------------------------- | ----------------------- |
+| 100.0% |      57 | `defineClass1(ClassLoader, String, byte[], int, int, ProtectionDomain, String)` | `java.lang.ClassLoader` |
+
+##### `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                          | Location    |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      57 | `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)` | `<unknown>` |
 
 ##### `PhaseIterGVN::optimize()` (`<unknown>`)
 
@@ -1568,16 +1568,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |      19 | `WorkerThread::run()` | `<unknown>` |
 
-##### `getValue()` (`kotlin.UnsafeLazyImpl`)
-
-|     % | Samples | Caller                                                       | Location                                                                                                                        |
-| ----: | ------: | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| 68.8% |      11 | `resolveVariableAccessAndSelectCandidateImpl$lambda$1(Lazy)` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                                                                        |
-| 12.5% |       2 | `getClassifierResolverResult()`                              | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.PlainJavaClassifierType`                                              |
-|  6.3% |       1 | `doApproximateCapturedType$lambda$4(Lazy)`                   | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                                                                           |
-|  6.3% |       1 | `approximateParametrizedType$lambda$1(Lazy)`                 | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                                                                           |
-|  6.3% |       1 | `getSamResolver()`                                           | `org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer$BodyResolveTransformerComponents` |
-
 ##### `getValue()` (`kotlin.SafePublicationLazyImpl`)
 
 |     % | Samples | Caller                     | Location                                                               |
@@ -1588,17 +1578,27 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 12.5% |       2 | `getCallableNamesCached()` | `org.jetbrains.kotlin.fir.scopes.impl.AbstractFirUseSiteMemberScope`   |
 | 12.5% |       2 | `getImplicitScope()`       | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue`         |
 
-##### `G1CMTask::do_marking_step(double, bool, bool)` (`<unknown>`)
+##### `getValue()` (`kotlin.UnsafeLazyImpl`)
 
-|      % | Samples | Caller                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |      16 | `G1CMConcurrentMarkingTask::work(unsigned int)` | `<unknown>` |
+|     % | Samples | Caller                                                       | Location                                                                                                                        |
+| ----: | ------: | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| 68.8% |      11 | `resolveVariableAccessAndSelectCandidateImpl$lambda$1(Lazy)` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                                                                        |
+| 12.5% |       2 | `getClassifierResolverResult()`                              | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.PlainJavaClassifierType`                                              |
+|  6.3% |       1 | `approximateParametrizedType$lambda$1(Lazy)`                 | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                                                                           |
+|  6.3% |       1 | `doApproximateCapturedType$lambda$4(Lazy)`                   | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                                                                           |
+|  6.3% |       1 | `getSamResolver()`                                           | `org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer$BodyResolveTransformerComponents` |
 
 ##### `G1CMConcurrentMarkingTask::work(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                | Location    |
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |      16 | `WorkerThread::run()` | `<unknown>` |
+
+##### `G1CMTask::do_marking_step(double, bool, bool)` (`<unknown>`)
+
+|      % | Samples | Caller                                          | Location    |
+| -----: | ------: | ----------------------------------------------- | ----------- |
+| 100.0% |      16 | `G1CMConcurrentMarkingTask::work(unsigned int)` | `<unknown>` |
 
 ##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
@@ -1628,57 +1628,19 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `getValue()` (`kotlin.SynchronizedLazyImpl`)
 
-|     % | Samples | Caller                                                                                     | Location                                                  |
-| ----: | ------: | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 23.1% |       3 | `getInstance()`                                                                            | `org.jetbrains.kotlin.builtins.DefaultBuiltIns$Companion` |
-| 15.4% |       2 | `getMyChildren()`                                                                          | `org.jetbrains.kotlin.cli.jvm.modules.CoreJrtVirtualFile` |
-| 15.4% |       2 | `getMyCallableNames()`                                                                     | `org.jetbrains.kotlin.fir.scopes.jvm.JvmMappedScope`      |
-|  7.7% |       1 | `toIrType(ConeKotlinType, ConversionTypeOrigin, List, boolean, boolean, boolean, boolean)` | `org.jetbrains.kotlin.fir.backend.Fir2IrTypeConverter`    |
-|  7.7% |       1 | `getSuperTypeRefs()`                                                                       | `org.jetbrains.kotlin.fir.java.declarations.FirJavaClass` |
+|     % | Samples | Caller                           | Location                                                                 |
+| ----: | ------: | -------------------------------- | ------------------------------------------------------------------------ |
+| 23.1% |       3 | `getInstance()`                  | `org.jetbrains.kotlin.builtins.DefaultBuiltIns$Companion`                |
+| 15.4% |       2 | `getMyCallableNames()`           | `org.jetbrains.kotlin.fir.scopes.jvm.JvmMappedScope`                     |
+| 15.4% |       2 | `getMyChildren()`                | `org.jetbrains.kotlin.cli.jvm.modules.CoreJrtVirtualFile`                |
+|  7.7% |       1 | `getDefaultPerformanceManager()` | `org.jetbrains.kotlin.cli.common.CLICompiler`                            |
+|  7.7% |       1 | `getMAP()`                       | `org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrorsDefaultMessages` |
 
 ##### `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                                          | Location    |
 | -----: | ------: | ----------------------------------------------- | ----------- |
 | 100.0% |      13 | `G1EvacuateRegionsBaseTask::work(unsigned int)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                                                                                                                                                                              | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
-
-##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` (`<unknown>`)
-
-|      % | Samples | Caller                                                   | Location    |
-| -----: | ------: | -------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                                           | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                   | Location    |
-| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
-| 100.0% |      12 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
-
-##### `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` (`<unknown>`)
-
-|     % | Samples | Caller                                               | Location    |
-| ----: | ------: | ---------------------------------------------------- | ----------- |
-| 41.7% |       5 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` | `<unknown>` |
-| 41.7% |       5 | `G1CMTask::drain_local_queue(bool)`                  | `<unknown>` |
-| 16.7% |       2 | `G1CMTask::do_marking_step(double, bool, bool)`      | `<unknown>` |
 
 ##### `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` (`<unknown>`)
 
@@ -1692,6 +1654,44 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | 58.3% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
 | 41.7% |       5 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)`                | `<unknown>` |
+
+##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |      12 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                                           | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                                                                                                                                                                              | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
+
+##### `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` (`<unknown>`)
+
+|     % | Samples | Caller                                               | Location    |
+| ----: | ------: | ---------------------------------------------------- | ----------- |
+| 41.7% |       5 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` | `<unknown>` |
+| 41.7% |       5 | `G1CMTask::drain_local_queue(bool)`                  | `<unknown>` |
+| 16.7% |       2 | `G1CMTask::do_marking_step(double, bool, bool)`      | `<unknown>` |
+
+##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` (`<unknown>`)
+
+|      % | Samples | Caller                                                   | Location    |
+| -----: | ------: | -------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
 
 ##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
@@ -1707,12 +1707,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 90.0% |       9 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                  | `<unknown>` |
 | 10.0% |       1 | `void G1ParCopyClosure<(G1Barrier)0, false>::do_oop_work<oopDesc*>(oopDesc**)` | `<unknown>` |
 
-##### `metafactory(MethodHandles$Lookup, String, MethodType, MethodType, MethodHandle, MethodType)` (`java.lang.invoke.LambdaMetafactory`)
+##### `checkNotNullParameter(Object, String)` (`kotlin.jvm.internal.Intrinsics`)
 
-|     % | Samples | Caller                                                                 | Location                                             |
-| ----: | ------: | ---------------------------------------------------------------------- | ---------------------------------------------------- |
-| 88.9% |       8 | `invokeStatic(Object, Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001230000` |
-| 11.1% |       1 | `invokeStatic(Object, Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder`         |
+|     % | Samples | Caller                                                                | Location                                                              |
+| ----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 11.1% |       1 | `<init>(int, int, Object[], MutabilityOwnership)`                     | `kotlinx.collections.immutable.implementations.immutableMap.TrieNode` |
+| 11.1% |       1 | `areEqual(IrClassifierSymbol, IrClassifierSymbol)`                    | `org.jetbrains.kotlin.ir.symbols.FqNameEqualityChecker`               |
+| 11.1% |       1 | `getAnnotationByClassId(FirAnnotationContainer, ClassId, FirSession)` | `org.jetbrains.kotlin.fir.declarations.FirAnnotationUtilsKt`          |
+| 11.1% |       1 | `getFirProvider(FirSession)`                                          | `org.jetbrains.kotlin.fir.resolve.providers.FirProviderKt`            |
+| 11.1% |       1 | `getValue(AbstractArrayMapOwner, KProperty)`                          | `org.jetbrains.kotlin.util.NullableArrayMapAccessor`                  |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
 
@@ -1731,34 +1734,28 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Caller                                                                                                                        | Location                                                                                       |
 | ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 16.7% |       1 | `joinFlow(Collection, Collection, boolean)`                                                                                   | `org.jetbrains.kotlin.fir.resolve.dfa.LogicSystem`                                             |
-| 16.7% |       1 | `findFirstVariableForFixation(ConstraintSystemCompletionContext, List, List, ConstraintSystemCompletionMode, ConeKotlinType)` | `org.jetbrains.kotlin.fir.resolve.inference.ConstraintSystemCompleter`                         |
 | 16.7% |       1 | `<init>(FirSession, PendingDiagnosticReporter)`                                                                               | `org.jetbrains.kotlin.fir.analysis.collectors.components.AbstractDiagnosticCollectorComponent` |
+| 16.7% |       1 | `findFirstVariableForFixation(ConstraintSystemCompletionContext, List, List, ConstraintSystemCompletionMode, ConeKotlinType)` | `org.jetbrains.kotlin.fir.resolve.inference.ConstraintSystemCompleter`                         |
 | 16.7% |       1 | `getAsFirStatement(LighterASTNode, String)`                                                                                   | `org.jetbrains.kotlin.fir.lightTree.converter.LightTreeRawFirExpressionBuilder`                |
-| 16.7% |       1 | `reversePositionIndex$CollectionsKt__ReversedViewsKt(List, int)`                                                              | `kotlin.collections.CollectionsKt__ReversedViewsKt`                                            |
+| 16.7% |       1 | `isValidIdentifier(String)`                                                                                                   | `org.jetbrains.kotlin.name.Name`                                                               |
+| 16.7% |       1 | `joinFlow(Collection, Collection, boolean)`                                                                                   | `org.jetbrains.kotlin.fir.resolve.dfa.LogicSystem`                                             |
 
 ##### `I2C/C2I adapters(0xbb)` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                                                                                                                                                                                               | Location                                                                                                           |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 25.0% |       1 | `<init>(FirSession, ScopeSession, ConeSubstitutor, ReturnTypeCalculator, ConeTypeApproximator, FirDataFlowAnalyzer, IntegerLiteralAndOperatorApproximationTransformer, FirSamResolver, BodyResolveContext, FirCallCompletionResultsWriterTransformer$Mode, boolean)` | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer`                          |
 | 25.0% |       1 | `addPossibleNewConstraint(TypeVariableMarker, Constraint)`                                                                                                                                                                                                           | `org.jetbrains.kotlin.resolve.calls.inference.components.ConstraintInjector$TypeCheckerStateForConstraintInjector` |
 | 25.0% |       1 | `closeTransaction()`                                                                                                                                                                                                                                                 | `org.jetbrains.kotlin.resolve.calls.inference.model.NewConstraintSystemImpl$TransactionState`                      |
-| 25.0% |       1 | `<init>(FirSession, ScopeSession, ConeSubstitutor, ReturnTypeCalculator, ConeTypeApproximator, FirDataFlowAnalyzer, IntegerLiteralAndOperatorApproximationTransformer, FirSamResolver, BodyResolveContext, FirCallCompletionResultsWriterTransformer$Mode, boolean)` | `org.jetbrains.kotlin.fir.resolve.transformers.FirCallCompletionResultsWriterTransformer`                          |
 | 25.0% |       1 | `preprocessNodeBeforeInline(MethodNode, Map)`                                                                                                                                                                                                                        | `org.jetbrains.kotlin.codegen.inline.MethodInliner`                                                                |
 
 ##### `itable stub` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                      | Location                                                         |
 | ----: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 33.3% |       1 | `hasNotNullSupertype(TypeCheckerState, RigidTypeMarker, TypeCheckerState$SupertypesPolicy)` | `org.jetbrains.kotlin.types.AbstractNullabilityChecker`          |
 | 33.3% |       1 | `lowerBoundIfFlexible(TypeSystemContext, KotlinTypeMarker)`                                 | `org.jetbrains.kotlin.types.model.TypeSystemContextContextualKt` |
 | 33.3% |       1 | `unwrapStubTypeVariableConstructor(TypeSystemContext, TypeConstructorMarker)`               | `org.jetbrains.kotlin.types.model.TypeSystemContextContextualKt` |
-| 33.3% |       1 | `hasNotNullSupertype(TypeCheckerState, RigidTypeMarker, TypeCheckerState$SupertypesPolicy)` | `org.jetbrains.kotlin.types.AbstractNullabilityChecker`          |
-
-##### `zero_blocks` (`<unknown>`)
-
-|      % | Samples | Caller        | Location                        |
-| -----: | ------: | ------------- | ------------------------------- |
-| 100.0% |       1 | `<init>(int)` | `java.io.ByteArrayOutputStream` |
 
 ##### `I2C/C2I adapters(0xbbbb)` (`<unknown>`)
 
@@ -1771,6 +1768,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller                                                                                                             | Location                                                                     |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | 100.0% |       1 | `addInitialEqualityConstraint(ConstraintInjector$Context, KotlinTypeMarker, KotlinTypeMarker, ConstraintPosition)` | `org.jetbrains.kotlin.resolve.calls.inference.components.ConstraintInjector` |
+
+##### `zero_blocks` (`<unknown>`)
+
+|      % | Samples | Caller        | Location                        |
+| -----: | ------: | ------------- | ------------------------------- |
+| 100.0% |       1 | `<init>(int)` | `java.io.ByteArrayOutputStream` |
 
 #### Callees
 
@@ -1796,8 +1799,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 92.9% |     835 | `JavaThread::thread_main_inner()` | `<unknown>` |
 |  6.5% |      58 | `WorkerThread::run()`             | `<unknown>` |
 |  0.4% |       4 | `VMThread::run()`                 | `<unknown>` |
-|  0.1% |       1 | `WatcherThread::run()`            | `<unknown>` |
 |  0.1% |       1 | `ConcurrentGCThread::run()`       | `<unknown>` |
+|  0.1% |       1 | `WatcherThread::run()`            | `<unknown>` |
 
 ##### `thread_native_entry(Thread*)` (`<unknown>`)
 
@@ -1818,18 +1821,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------------------------- | ----------- |
 | 97.6% |     813 | `CompileBroker::invoke_compiler_on_method(CompileTask*)` | `<unknown>` |
 |  2.2% |      18 | `CompileQueue::get(CompilerThread*)`                     | `<unknown>` |
-|  0.1% |       1 | `ciEnv::ciEnv(CompileTask*)`                             | `<unknown>` |
 |  0.1% |       1 | `HandleMark::~HandleMark()`                              | `<unknown>` |
+|  0.1% |       1 | `ciEnv::ciEnv(CompileTask*)`                             | `<unknown>` |
 
 ##### `CompileBroker::invoke_compiler_on_method(CompileTask*)` (`<unknown>`)
 
-|     % | Samples | Callee                                                                    | Location    |
-| ----: | ------: | ------------------------------------------------------------------------- | ----------- |
-| 69.9% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
-| 28.9% |     235 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`   | `<unknown>` |
-|  0.5% |       4 | `CompilationLog::log_compile(JavaThread*, CompileTask*)`                  | `<unknown>` |
-|  0.5% |       4 | `ciEnv::get_method_from_handle(Method*)`                                  | `<unknown>` |
-|  0.1% |       1 | `ciEnv::~ciEnv()`                                                         | `<unknown>` |
+|     % | Samples | Callee                                                                                                                                                            | Location    |
+| ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 69.9% |     568 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                                                                                         | `<unknown>` |
+| 28.9% |     235 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                                                                                           | `<unknown>` |
+|  0.5% |       4 | `CompilationLog::log_compile(JavaThread*, CompileTask*)`                                                                                                          | `<unknown>` |
+|  0.5% |       4 | `ciEnv::get_method_from_handle(Method*)`                                                                                                                          | `<unknown>` |
+|  0.1% |       1 | `AccessInternal::PostRuntimeDispatch<G1BarrierSet::AccessBarrier<548964ull, G1BarrierSet>, (AccessInternal::BarrierType)2, 548964ull>::oop_access_barrier(void*)` | `<unknown>` |
+
+##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                             | Location    |
+| -----: | ------: | ------------------------------------------------------------------ | ----------- |
+| 100.0% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
 
 ##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
 
@@ -1841,11 +1850,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.2% |       7 | `PhaseRemoveUseless::PhaseRemoveUseless(PhaseGVN*, Unique_Node_List&, Phase::PhaseNumber)` | `<unknown>` |
 |  0.4% |       2 | `TypeFunc::make(ciMethod*)`                                                                | `<unknown>` |
 
-##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
+##### `main(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
-|      % | Samples | Callee                                                             | Location    |
-| -----: | ------: | ------------------------------------------------------------------ | ----------- |
-| 100.0% |     568 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
+|      % | Samples | Callee          | Location                                    |
+| -----: | ------: | --------------- | ------------------------------------------- |
+| 100.0% |     426 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
 
 ##### `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
@@ -1855,36 +1864,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 17.4% |      74 | `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` | `org.jetbrains.kotlin.preloading.ClassPreloadingUtils` |
 |  0.2% |       1 | `joining(CharSequence)`                                                      | `java.util.stream.Collectors`                          |
 
-##### `main(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
-
-|      % | Samples | Callee          | Location                                    |
-| -----: | ------: | --------------- | ------------------------------------------- |
-| 100.0% |     426 | `run(String[])` | `org.jetbrains.kotlin.preloading.Preloader` |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
-
-|     % | Samples | Callee                          | Location                                                |
-| ----: | ------: | ------------------------------- | ------------------------------------------------------- |
-| 99.7% |     350 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
-|  0.3% |       1 | `<init>()`                      | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
-
-##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % | Samples | Callee           | Location                                               |
-| -----: | ------: | ---------------- | ------------------------------------------------------ |
-| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001008000`)
-
-|      % | Samples | Callee           | Location                                     |
-| -----: | ------: | ---------------- | -------------------------------------------- |
-| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001009400`)
 
 |      % | Samples | Callee                         | Location                                             |
 | -----: | ------: | ------------------------------ | ---------------------------------------------------- |
 | 100.0% |     351 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001008000` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % | Samples | Callee                     | Location                                          |
+| -----: | ------: | -------------------------- | ------------------------------------------------- |
+| 100.0% |     351 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|   0.3% |       1 | `acquireMethodAccessor()`  | `java.lang.reflect.Method`                        |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % | Samples | Callee                         | Location                                          |
+| -----: | ------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% |     351 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1898,18 +1895,30 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% |     351 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001008000`)
 
-|      % | Samples | Callee                         | Location                                          |
-| -----: | ------: | ------------------------------ | ------------------------------------------------- |
-| 100.0% |     351 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % | Samples | Callee           | Location                                     |
+| -----: | ------: | ---------------- | -------------------------------------------- |
+| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
-|      % | Samples | Callee                     | Location                                          |
-| -----: | ------: | -------------------------- | ------------------------------------------------- |
-| 100.0% |     351 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
-|   0.3% |       1 | `acquireMethodAccessor()`  | `java.lang.reflect.Method`                        |
+|      % | Samples | Callee           | Location                                               |
+| -----: | ------: | ---------------- | ------------------------------------------------------ |
+| 100.0% |     351 | `main(String[])` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion` |
+
+##### `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion`)
+
+|     % | Samples | Callee                          | Location                                                |
+| ----: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 99.7% |     350 | `doMain(CLICompiler, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|  0.3% |       1 | `<init>()`                      | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`            |
+
+##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+
+|      % | Samples | Callee                                                                                             | Location                                                |
+| -----: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     350 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
 ##### `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
@@ -1918,11 +1927,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.7% |     349 | `doMainNoExit(CLICompiler, String[], MessageRenderer)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 |  0.3% |       1 | `defaultMessageRenderer()`                             | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
 
-##### `doMain(CLICompiler, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
+##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
 
-|      % | Samples | Callee                                                                                             | Location                                                |
-| -----: | ------: | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     350 | `doMainNoExit$default(CLICompiler$Companion, CLICompiler, String[], MessageRenderer, int, Object)` | `org.jetbrains.kotlin.cli.common.CLICompiler$Companion` |
+|      % | Samples | Callee                                         | Location                                      |
+| -----: | ------: | ---------------------------------------------- | --------------------------------------------- |
+| 100.0% |     349 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
+
+##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
+
+|      % | Samples | Callee                                                   | Location                                      |
+| -----: | ------: | -------------------------------------------------------- | --------------------------------------------- |
+| 100.0% |     349 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 
 ##### `exec(PrintStream, Services, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
@@ -1932,24 +1947,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.7% |       6 | `parseCommandLineArguments$default(List, CommonToolArguments, boolean, int, Object)` | `org.jetbrains.kotlin.cli.common.arguments.ParseCommandLineArgumentsKt` |
 |  0.3% |       1 | `createArguments(): CommonCompilerArguments`                                         | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`                            |
 
-##### `exec(PrintStream, MessageRenderer, String[])` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
-
-|      % | Samples | Callee                                                   | Location                                      |
-| -----: | ------: | -------------------------------------------------------- | --------------------------------------------- |
-| 100.0% |     349 | `exec(PrintStream, Services, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
-##### `doMainNoExit(CLICompiler, String[], MessageRenderer)` (`org.jetbrains.kotlin.cli.common.CLICompiler$Companion`)
-
-|      % | Samples | Callee                                         | Location                                      |
-| -----: | ------: | ---------------------------------------------- | --------------------------------------------- |
-| 100.0% |     349 | `exec(PrintStream, MessageRenderer, String[])` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
-
 ##### `exec(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |     % | Samples | Callee                                                          | Location                                      |
 | ----: | ------: | --------------------------------------------------------------- | --------------------------------------------- |
 | 97.7% |     334 | `execImpl(MessageCollector, Services, CommonCompilerArguments)` | `org.jetbrains.kotlin.cli.common.CLICompiler` |
 |  2.3% |       8 | `<clinit>()`                                                    | `org.jetbrains.kotlin.cli.common.ArgumentsKt` |
+
+##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
+
+|      % | Samples | Callee                                                                | Location                                     |
+| -----: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% |     334 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
 
 ##### `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
 
@@ -1958,17 +1967,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.7% |     333 | `execute(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 |  0.3% |       1 | `getDefaultPerformanceManager()`                               | `org.jetbrains.kotlin.cli.common.CLICompiler`           |
 
-##### `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler`)
-
-|      % | Samples | Callee                                                                | Location                                     |
-| -----: | ------: | --------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% |     334 | `doExecutePhased(K2JVMCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
-
 ##### `execImpl(MessageCollector, Services, CommonCompilerArguments)` (`org.jetbrains.kotlin.cli.common.CLICompiler`)
 
 |      % | Samples | Callee                                                                 | Location                                     |
 | -----: | ------: | ---------------------------------------------------------------------- | -------------------------------------------- |
 | 100.0% |     334 | `doExecutePhased(CommonCompilerArguments, Services, MessageCollector)` | `org.jetbrains.kotlin.cli.jvm.K2JVMCompiler` |
+
+##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % | Samples | Callee                                                                                                                                        | Location                                                |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
+
+##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
+
+|      % | Samples | Callee                                                                                              | Location                                                |
+| -----: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     333 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
 
 ##### `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
@@ -1977,18 +1992,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.7% |     332 | `runPhasedPipeline(ArgumentsPipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`             |
 |  0.3% |       1 | `<init>(MessageCollector, boolean, boolean)`   | `org.jetbrains.kotlin.cli.common.messages.GroupingMessageCollector` |
 
-##### `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % | Samples | Callee                                                                                              | Location                                                |
-| -----: | ------: | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     333 | `executeAndReturnPipeLineArtifact(CommonCompilerArguments, Services, MessageCollector, Disposable)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
-##### `execute(CommonCompilerArguments, Services, MessageCollector)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
-
-|      % | Samples | Callee                                                                                                                                        | Location                                                |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 100.0% |     333 | `executeAndReturnPipeLineArtifact$default(AbstractCliPipeline, CommonCompilerArguments, Services, MessageCollector, Disposable, int, Object)` | `org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline` |
-
 ##### `runPhasedPipeline(ArgumentsPipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline`)
 
 |     % | Samples | Callee                                                                          | Location                                                                    |
@@ -1996,20 +1999,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.4% |     330 | `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)`            | `org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`                        |
 |  0.6% |       2 | `reportToMessageCollector(BaseDiagnosticsCollector, MessageCollector, boolean)` | `org.jetbrains.kotlin.cli.common.fir.FirDiagnosticsCompilerResultsReporter` |
 
-##### `phaseBody(PipelineContext, PipelineArtifact)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
+##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.backend.common.phaser.CompositePhase`)
 
-|     % | Samples | Callee                           | Location                                                              |
-| ----: | ------: | -------------------------------- | --------------------------------------------------------------------- |
-| 66.1% |     218 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase`      |
-| 23.9% |      79 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase`       |
-|  8.8% |      29 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase`        |
-|  1.2% |       4 | `executePhase(PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmConfigurationPipelinePhase` |
-
-##### `phaseBody(LoggingContext, Object)` (`org.jetbrains.kotlin.cli.pipeline.PipelinePhase`)
-
-|      % | Samples | Callee                                         | Location                                          |
-| -----: | ------: | ---------------------------------------------- | ------------------------------------------------- |
-| 100.0% |     330 | `phaseBody(PipelineContext, PipelineArtifact)` | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase` |
+|      % | Samples | Callee                                                     | Location                                                |
+| -----: | ------: | ---------------------------------------------------------- | ------------------------------------------------------- |
+| 100.0% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.config.phaser.NamedCompilerPhase` |
 
 ##### `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.NamedCompilerPhase`)
 
@@ -2018,6 +2012,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |     330 | `phaseBody(LoggingContext, Object)` | `org.jetbrains.kotlin.cli.pipeline.PipelinePhase`                |
 |   5.8% |      19 | `phaseBody(LoggingContext, Object)` | `org.jetbrains.kotlin.backend.common.phaser.FileLoweringPhase`   |
 |   1.2% |       4 | `phaseBody(LoggingContext, Object)` | `org.jetbrains.kotlin.backend.common.phaser.ModuleLoweringPhase` |
+
+##### `invokeToplevel(CompilerPhase, PhaseConfig, LoggingContext, Object)` (`org.jetbrains.kotlin.config.phaser.CompilerPhaseKt`)
+
+|      % | Samples | Callee                                                     | Location                                                    |
+| -----: | ------: | ---------------------------------------------------------- | ----------------------------------------------------------- |
+| 100.0% |     330 | `invoke(PhaseConfig, PhaserState, LoggingContext, Object)` | `org.jetbrains.kotlin.backend.common.phaser.CompositePhase` |
 
 ##### `Compile::Code_Gen()` (`<unknown>`)
 
@@ -2036,6 +2036,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.6% |     234 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
 |  0.4% |       1 | `Chunk::next_chop()`                                                                                    | `<unknown>` |
 
+##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Callee                          | Location    |
+| -----: | ------: | ------------------------------- | ----------- |
+| 100.0% |     234 | `Compilation::compile_method()` | `<unknown>` |
+
 ##### `Compilation::compile_method()` (`<unknown>`)
 
 |     % | Samples | Callee                                                                                                                                                                                         | Location    |
@@ -2044,12 +2050,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  7.7% |      18 | `ciEnv::register_method(ciMethod*, int, CodeOffsets*, int, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, bool, bool, bool, int, RTMState)` | `<unknown>` |
 |  0.4% |       1 | `Arena::grow(unsigned long, AllocFailStrategy::AllocFailEnum)`                                                                                                                                 | `<unknown>` |
 |  0.4% |       1 | `ciBaseObject::ident()`                                                                                                                                                                        | `<unknown>` |
-
-##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Callee                          | Location    |
-| -----: | ------: | ------------------------------- | ----------- |
-| 100.0% |     234 | `Compilation::compile_method()` | `<unknown>` |
 
 ##### `Compilation::compile_java_method()` (`<unknown>`)
 
@@ -2094,6 +2094,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 85.4% |      76 | `LinearScan::do_linear_scan()`              | `<unknown>` |
 | 14.6% |      13 | `BlockList::iterate_forward(BlockClosure*)` | `<unknown>` |
 
+##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
+
+|      % | Samples | Callee                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |      87 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
+
 ##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
 
 |     % | Samples | Callee                                                                  | Location    |
@@ -2104,12 +2110,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 10.3% |       9 | `PhaseIdealLoop::Dominators()`                                          | `<unknown>` |
 |  6.9% |       6 | `PhaseIdealLoop::build_loop_tree()`                                     | `<unknown>` |
 
-##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
-
-|      % | Samples | Callee                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |      87 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
-
 ##### `Compilation::build_hir()` (`<unknown>`)
 
 |     % | Samples | Callee                                            | Location    |
@@ -2118,7 +2118,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  9.1% |       7 | `IR::compute_use_counts()`                        | `<unknown>` |
 |  5.2% |       4 | `GlobalValueNumbering::GlobalValueNumbering(IR*)` | `<unknown>` |
 |  5.2% |       4 | `IR::eliminate_null_checks()`                     | `<unknown>` |
-|  2.6% |       2 | `IR::split_critical_edges()`                      | `<unknown>` |
+|  2.6% |       2 | `IR::compute_code()`                              | `<unknown>` |
 
 ##### `LinearScan::do_linear_scan()` (`<unknown>`)
 
@@ -2137,8 +2137,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 98.6% |      68 | `Parse::do_all_blocks()`    | `<unknown>` |
 |  2.9% |       2 | `Parse::create_entry_map()` | `<unknown>` |
 |  2.9% |       2 | `Parse::init_blocks()`      | `<unknown>` |
-|  1.4% |       1 | `ciMethod::method_data()`   | `<unknown>` |
 |  1.4% |       1 | `Parse::do_exits()`         | `<unknown>` |
+|  1.4% |       1 | `ciMethod::method_data()`   | `<unknown>` |
 
 ##### `ParseGenerator::generate(JVMState*)` (`<unknown>`)
 
@@ -2182,15 +2182,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 91.0% |      61 | `Parse::do_call()`                    | `<unknown>` |
 | 16.4% |      11 | `Parse::do_field_access(bool, bool)`  | `<unknown>` |
 | 13.4% |       9 | `Parse::do_one_bytecode()`            | `<unknown>` |
-|  4.5% |       3 | `Parse::do_if(BoolTest::mask, Node*)` | `<unknown>` |
 |  4.5% |       3 | `Parse::array_load(BasicType)`        | `<unknown>` |
-
-##### `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`)
-
-|     % | Samples | Callee                      | Location                            |
-| ----: | ------: | --------------------------- | ----------------------------------- |
-| 98.4% |      63 | `inflate(byte[], int, int)` | `java.util.zip.Inflater`            |
-|  1.6% |       1 | `fill()`                    | `java.util.zip.InflaterInputStream` |
+|  4.5% |       3 | `Parse::do_if(BoolTest::mask, Node*)` | `<unknown>` |
 
 ##### `inflate(byte[], int, int)` (`java.util.zip.Inflater`)
 
@@ -2198,6 +2191,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------- | ------------------------ |
 | 98.4% |      63 | `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` | `java.util.zip.Inflater` |
 |  1.6% |       1 | `monitorexit_nofpu Runtime1 stub`                             | `<unknown>`              |
+
+##### `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`)
+
+|     % | Samples | Callee                      | Location                            |
+| ----: | ------: | --------------------------- | ----------------------------------- |
+| 98.4% |      63 | `inflate(byte[], int, int)` | `java.util.zip.Inflater`            |
+|  1.6% |       1 | `fill()`                    | `java.util.zip.InflaterInputStream` |
 
 ##### `Java_java_util_zip_Inflater_inflateBytesBytes` (`<unknown>`)
 
@@ -2260,13 +2260,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `WorkerThread::run()` (`<unknown>`)
 
-|     % | Samples | Callee                                          | Location    |
-| ----: | ------: | ----------------------------------------------- | ----------- |
-| 32.8% |      19 | `G1EvacuateRegionsBaseTask::work(unsigned int)` | `<unknown>` |
-| 27.6% |      16 | `G1CMConcurrentMarkingTask::work(unsigned int)` | `<unknown>` |
-| 24.1% |      14 | `G1RebuildRSAndScrubTask::work(unsigned int)`   | `<unknown>` |
-|  5.2% |       3 | `semaphore_wait_trap`                           | `<unknown>` |
-|  3.4% |       2 | `G1CMRootRegionScanTask::work(unsigned int)`    | `<unknown>` |
+|     % | Samples | Callee                                            | Location    |
+| ----: | ------: | ------------------------------------------------- | ----------- |
+| 32.8% |      19 | `G1EvacuateRegionsBaseTask::work(unsigned int)`   | `<unknown>` |
+| 27.6% |      16 | `G1CMConcurrentMarkingTask::work(unsigned int)`   | `<unknown>` |
+| 24.1% |      14 | `G1RebuildRSAndScrubTask::work(unsigned int)`     | `<unknown>` |
+|  5.2% |       3 | `semaphore_wait_trap`                             | `<unknown>` |
+|  3.4% |       2 | `G1BuildCandidateRegionsTask::work(unsigned int)` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
 
@@ -2276,6 +2276,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  5.3% |       3 | `BlockBegin::iterate_preorder(BlockClosure*)`                     | `<unknown>` |
 |  3.5% |       2 | `BlockListBuilder::BlockListBuilder(Compilation*, IRScope*, int)` | `<unknown>` |
 
+##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
+
+|      % | Samples | Callee                                                                | Location    |
+| -----: | ------: | --------------------------------------------------------------------- | ----------- |
+| 100.0% |      57 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
+
 ##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
 
 |      % | Samples | Callee                                               | Location    |
@@ -2283,50 +2289,45 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |      57 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` | `<unknown>` |
 |   1.8% |       1 | `XHandlers::XHandlers(ciMethod*)`                    | `<unknown>` |
 
-##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
-
-|      % | Samples | Callee                                                                | Location    |
-| -----: | ------: | --------------------------------------------------------------------- | ----------- |
-| 100.0% |      57 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
-
-##### `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)` (`<unknown>`)
-
-|     % | Samples | Callee                                                                                                             | Location    |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 96.5% |      55 | `KlassFactory::create_from_stream(ClassFileStream*, Symbol*, ClassLoaderData*, ClassLoadInfo const&, JavaThread*)` | `<unknown>` |
-|  1.8% |       1 | `SystemDictionary::find_or_define_helper(Symbol*, Handle, InstanceKlass*, JavaThread*)`                            | `<unknown>` |
-|  1.8% |       1 | `SystemDictionary::define_instance_class(InstanceKlass*, Handle, JavaThread*)`                                     | `<unknown>` |
-
-##### `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)` (`<unknown>`)
-
-|      % | Samples | Callee                                                                                                              | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      57 | `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)` | `<unknown>` |
-
 ##### `JVM_DefineClassWithSource` (`<unknown>`)
 
 |      % | Samples | Callee                                                                                                          | Location    |
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      57 | `jvm_define_class_common(char const*, _jobject*, signed char const*, int, _jobject*, char const*, JavaThread*)` | `<unknown>` |
 
+##### `Java_java_lang_ClassLoader_defineClass1` (`<unknown>`)
+
+|     % | Samples | Callee                      | Location    |
+| ----: | ------: | --------------------------- | ----------- |
+| 98.2% |      56 | `JVM_DefineClassWithSource` | `<unknown>` |
+|  1.8% |       1 | `jni_GetStringUTFRegion`    | `<unknown>` |
+
+##### `SystemDictionary::resolve_class_from_stream(ClassFileStream*, Symbol*, Handle, ClassLoadInfo const&, JavaThread*)` (`<unknown>`)
+
+|     % | Samples | Callee                                                                                                             | Location    |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------------ | ----------- |
+| 96.5% |      55 | `KlassFactory::create_from_stream(ClassFileStream*, Symbol*, ClassLoaderData*, ClassLoadInfo const&, JavaThread*)` | `<unknown>` |
+|  1.8% |       1 | `SystemDictionary::define_instance_class(InstanceKlass*, Handle, JavaThread*)`                                     | `<unknown>` |
+|  1.8% |       1 | `SystemDictionary::find_or_define_helper(Symbol*, Handle, InstanceKlass*, JavaThread*)`                            | `<unknown>` |
+
 ##### `PhaseIterGVN::optimize()` (`<unknown>`)
 
 |     % | Samples | Callee                               | Location    |
 | ----: | ------: | ------------------------------------ | ----------- |
 | 89.3% |      50 | `PhaseIterGVN::transform_old(Node*)` | `<unknown>` |
+|  1.8% |       1 | `BoolNode::hash() const`             | `<unknown>` |
 |  1.8% |       1 | `Node::Identity(PhaseGVN*)`          | `<unknown>` |
 |  1.8% |       1 | `TypeInt::singleton() const`         | `<unknown>` |
-|  1.8% |       1 | `BoolNode::hash() const`             | `<unknown>` |
 
 ##### `Matcher::match()` (`<unknown>`)
 
-|     % | Samples | Callee                                                 | Location    |
-| ----: | ------: | ------------------------------------------------------ | ----------- |
-| 75.5% |      40 | `Matcher::xform(Node*, int)`                           | `<unknown>` |
-|  9.4% |       5 | `Matcher::find_shared(Node*)`                          | `<unknown>` |
-|  1.9% |       1 | `CatchNode::Opcode() const`                            | `<unknown>` |
-|  1.9% |       1 | `Matcher::find_shared_post_visit(Node*, unsigned int)` | `<unknown>` |
-|  1.9% |       1 | `ConNode::Opcode() const`                              | `<unknown>` |
+|     % | Samples | Callee                                             | Location    |
+| ----: | ------: | -------------------------------------------------- | ----------- |
+| 75.5% |      40 | `Matcher::xform(Node*, int)`                       | `<unknown>` |
+|  9.4% |       5 | `Matcher::find_shared(Node*)`                      | `<unknown>` |
+|  1.9% |       1 | `CallNode::match(ProjNode const*, Matcher const*)` | `<unknown>` |
+|  1.9% |       1 | `CatchNode::Opcode() const`                        | `<unknown>` |
+|  1.9% |       1 | `ConNode::Opcode() const`                          | `<unknown>` |
 
 ##### `GraphBuilder::iterate_all_blocks(bool)` (`<unknown>`)
 
@@ -2350,18 +2351,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                                                                                                                                    | Location    |
 | ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 68.4% |      13 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)`                                                                  | `<unknown>` |
-| 15.8% |       3 | `G1RemSet::scan_collection_set_code_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases)` | `<unknown>` |
 | 15.8% |       3 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)`                                                       | `<unknown>` |
-
-##### `getValue()` (`kotlin.UnsafeLazyImpl`)
-
-|     % | Samples | Callee     | Location                                                                                                                                                   |
-| ----: | ------: | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 68.8% |      11 | `invoke()` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver$$Lambda.0x00000070016828a0`                                                                        |
-| 12.5% |       2 | `invoke()` | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassSignatureParser$$Lambda.0x000000700160b4b8`                                           |
-|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x00000070016c3130`                                                                           |
-|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x000000700169b7d0`                                                                           |
-|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer$BodyResolveTransformerComponents$$Lambda.0x0000007001596e60` |
+| 15.8% |       3 | `G1RemSet::scan_collection_set_code_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases)` | `<unknown>` |
 
 ##### `getValue()` (`kotlin.SafePublicationLazyImpl`)
 
@@ -2371,7 +2362,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 25.0% |       4 | `invoke()` | `org.jetbrains.kotlin.fir.scopes.impl.FirClassDeclaredMemberScopeImpl$$Lambda.0x0000007001627d80` |
 | 18.8% |       3 | `invoke()` | `org.jetbrains.kotlin.fir.java.FirLazyJavaDeclarationList$$Lambda.0x000000700160f098`             |
 | 12.5% |       2 | `invoke()` | `org.jetbrains.kotlin.fir.scopes.impl.AbstractFirUseSiteMemberScope$$Lambda.0x000000700162f710`   |
-|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue$$Lambda.0x00000070016d0238`         |
+|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.builtins.BuiltInsLoader$Companion$$Lambda.0x0000007001759a18`               |
+
+##### `getValue()` (`kotlin.UnsafeLazyImpl`)
+
+|     % | Samples | Callee     | Location                                                                                                                                                   |
+| ----: | ------: | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 68.8% |      11 | `invoke()` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver$$Lambda.0x00000070016828a0`                                                                        |
+| 12.5% |       2 | `invoke()` | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassSignatureParser$$Lambda.0x000000700160b4b8`                                           |
+|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer$BodyResolveTransformerComponents$$Lambda.0x0000007001596e60` |
+|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x000000700169b7d0`                                                                           |
+|  6.3% |       1 | `invoke()` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x00000070016c3130`                                                                           |
+
+##### `G1CMConcurrentMarkingTask::work(unsigned int)` (`<unknown>`)
+
+|      % | Samples | Callee                                          | Location    |
+| -----: | ------: | ----------------------------------------------- | ----------- |
+| 100.0% |      16 | `G1CMTask::do_marking_step(double, bool, bool)` | `<unknown>` |
 
 ##### `G1CMTask::do_marking_step(double, bool, bool)` (`<unknown>`)
 
@@ -2380,12 +2387,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 75.0% |      12 | `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)`             | `<unknown>` |
 | 12.5% |       2 | `G1CMTask::drain_local_queue(bool)`                              | `<unknown>` |
 | 12.5% |       2 | `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` | `<unknown>` |
-
-##### `G1CMConcurrentMarkingTask::work(unsigned int)` (`<unknown>`)
-
-|      % | Samples | Callee                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |      16 | `G1CMTask::do_marking_step(double, bool, bool)` | `<unknown>` |
 
 ##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
@@ -2418,13 +2419,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `getValue()` (`kotlin.SynchronizedLazyImpl`)
 
-|     % | Samples | Callee     | Location                                                                             |
-| ----: | ------: | ---------- | ------------------------------------------------------------------------------------ |
-| 23.1% |       3 | `invoke()` | `org.jetbrains.kotlin.builtins.DefaultBuiltIns$$Lambda.0x0000007001755fe8`           |
-| 15.4% |       2 | `invoke()` | `org.jetbrains.kotlin.cli.jvm.modules.CoreJrtVirtualFile$$Lambda.0x0000007001390000` |
-| 15.4% |       2 | `invoke()` | `org.jetbrains.kotlin.fir.scopes.jvm.JvmMappedScope$$Lambda.0x000000700163b1a0`      |
-|  7.7% |       1 | `invoke()` | `org.jetbrains.kotlin.fir.backend.Fir2IrTypeConverter$$Lambda.0x0000007001786a30`    |
-|  7.7% |       1 | `invoke()` | `org.jetbrains.kotlin.fir.java.declarations.FirJavaClass$$Lambda.0x000000700160f940` |
+|     % | Samples | Callee     | Location                                                                                         |
+| ----: | ------: | ---------- | ------------------------------------------------------------------------------------------------ |
+| 23.1% |       3 | `invoke()` | `org.jetbrains.kotlin.builtins.DefaultBuiltIns$$Lambda.0x0000007001755fe8`                       |
+| 15.4% |       2 | `invoke()` | `org.jetbrains.kotlin.cli.jvm.modules.CoreJrtVirtualFile$$Lambda.0x0000007001390000`             |
+| 15.4% |       2 | `invoke()` | `org.jetbrains.kotlin.fir.scopes.jvm.JvmMappedScope$$Lambda.0x000000700163b1a0`                  |
+|  7.7% |       1 | `invoke()` | `org.jetbrains.kotlin.cli.common.CLICompiler$$Lambda.0x000000700100a000`                         |
+|  7.7% |       1 | `invoke()` | `org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMapKt$$Lambda.0x0000007001141e48` |
 
 ##### `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
@@ -2432,46 +2433,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 92.3% |      12 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` | `<unknown>` |
 |  7.7% |       1 | `G1RootProcessor::evacuate_roots(G1ParScanThreadState*, unsigned int)`                                                           | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
-
-|      % | Samples | Callee                                                        | Location    |
-| -----: | ------: | ------------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
-
-##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` (`<unknown>`)
-
-|      % | Samples | Callee                                                              | Location    |
-| -----: | ------: | ------------------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Callee                                                                                                                                                                                                                                                              | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Callee                                                   | Location    |
-| -----: | ------: | -------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
-
-|      % | Samples | Callee                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
-
-##### `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` (`<unknown>`)
-
-|     % | Samples | Callee                                                                                                                            | Location    |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 58.3% |       7 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)` | `<unknown>` |
-| 16.7% |       2 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)`                                                                            | `<unknown>` |
-|  8.3% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>(oopDesc*, G1CMOopClosure*)`                                    | `<unknown>` |
-|  8.3% |       1 | `os::elapsedTime()`                                                                                                               | `<unknown>` |
-|  8.3% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
 ##### `G1CMBitMap::iterate(G1CMBitMapClosure*, MemRegion)` (`<unknown>`)
 
@@ -2487,6 +2448,46 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 83.3% |      10 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
+##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
+
+|      % | Samples | Callee                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                   | Location    |
+| -----: | ------: | -------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                                                                                                                                                                                                                              | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
+
+|      % | Samples | Callee                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
+
+##### `void G1CMTask::process_grey_task_entry<true>(G1TaskQueueEntry)` (`<unknown>`)
+
+|     % | Samples | Callee                                                                                                                            | Location    |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 58.3% |       7 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)` | `<unknown>` |
+| 16.7% |       2 | `G1CMObjArrayProcessor::process_slice(HeapWordImpl**)`                                                                            | `<unknown>` |
+|  8.3% |       1 | `os::elapsedTime()`                                                                                                               | `<unknown>` |
+|  8.3% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>(oopDesc*, G1CMOopClosure*)`                                    | `<unknown>` |
+|  8.3% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>(G1CMOopClosure*, oopDesc*, Klass*)` | `<unknown>` |
+
+##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` (`<unknown>`)
+
+|      % | Samples | Callee                                                              | Location    |
+| -----: | ------: | ------------------------------------------------------------------- | ----------- |
+| 100.0% |      12 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` | `<unknown>` |
+
 ##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
 |     % | Samples | Callee                                                  | Location    |
@@ -2499,12 +2500,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 40.0% |       4 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
-##### `metafactory(MethodHandles$Lookup, String, MethodType, MethodType, MethodHandle, MethodType)` (`java.lang.invoke.LambdaMetafactory`)
+##### `checkNotNullParameter(Object, String)` (`kotlin.jvm.internal.Intrinsics`)
 
-|     % | Samples | Callee                                                                                                                   | Location                                       |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
-| 77.8% |       7 | `buildCallSite()`                                                                                                        | `java.lang.invoke.InnerClassLambdaMetafactory` |
-| 22.2% |       2 | `<init>(MethodHandles$Lookup, MethodType, String, MethodType, MethodHandle, MethodType, boolean, Class[], MethodType[])` | `java.lang.invoke.InnerClassLambdaMetafactory` |
+|     % | Samples | Callee                            | Location                         |
+| ----: | ------: | --------------------------------- | -------------------------------- |
+| 44.4% |       4 | `throwParameterIsNullNPE(String)` | `kotlin.jvm.internal.Intrinsics` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
 
@@ -2535,25 +2535,25 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 Call stacks with the most samples collected in their leaf frame.
 
-|    % | Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.4% |      46 | `inflate_fast` ← `Java_java_util_zip_Inflater_inflateBytesBytes` ← `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                                                               |
-| 1.6% |      22 | `PhaseChaitin::Split(unsigned int, ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                   |
-| 1.0% |      14 | `PhaseChaitin::build_ifg_physical(ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                    |
-| 1.0% |      13 | `__psynch_cvwait` ← `PlatformMonitor::wait(unsigned long long)` ← `Monitor::wait(unsigned long long)` ← `CompileQueue::get(CompilerThread*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 0.8% |      11 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)` ← `PhaseChaitin::post_allocate_copy_removal()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                          |
-| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                               |
-| 0.7% |       9 | `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                                          |
-| 0.5% |       7 | `PhaseChaitin::Select()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                             |
-| 0.5% |       7 | `inflate_table` ← `inflate` ← `Java_java_util_zip_Inflater_inflateBytesBytes` ← `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                                                  |
-| 0.5% |       7 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                 |
-| 0.5% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)` ← `LinearScanWalker::activate_current()` ← `IntervalWalker::walk_to(int)` ← `LinearScan::allocate_registers()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                              |
-| 0.5% |       7 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)` ← `LinearScanWalker::alloc_free_reg(Interval*)` ← `LinearScanWalker::activate_current()` ← `IntervalWalker::walk_to(int)` ← `LinearScan::allocate_registers()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start` |
-| 0.4% |       6 | `LinearScan::assign_reg_num(GrowableArray<LIR_Op*>*, IntervalWalker*)` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                    |
-| 0.4% |       6 | `Matcher::match_tree(Node const*)` ← `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                     |
-| 0.4% |       6 | `PhaseCFG::partial_latency_of_defs(Node*)` ← `PhaseCFG::global_code_motion()` ← `PhaseCFG::do_global_code_motion()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                        |
-| 0.4% |       5 | `PhaseChaitin::build_ifg_virtual()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                  |
-| 0.4% |       5 | `Arena::contains(void const*) const` ← `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                   |
-| 0.4% |       5 | `MachNode::rematerialize() const` ← `PhaseChaitin::Split(unsigned int, ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                               |
-| 0.4% |       5 | `updateBytesCRC32` ← `updateBytes(int, byte[], int, int)` (`java.util.zip.CRC32`) ← `update(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                                                                                                                                                                                                           |
-| 0.4% |       5 | `LinearScan::build_intervals()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                           |
+|    % | Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.4% |      46 | `inflate_fast` ← `Java_java_util_zip_Inflater_inflateBytesBytes` ← `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                                                                         |
+| 1.6% |      22 | `PhaseChaitin::Split(unsigned int, ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                             |
+| 1.0% |      14 | `PhaseChaitin::build_ifg_physical(ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                              |
+| 1.0% |      13 | `__psynch_cvwait` ← `PlatformMonitor::wait(unsigned long long)` ← `Monitor::wait(unsigned long long)` ← `CompileQueue::get(CompilerThread*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 0.8% |      11 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)` ← `PhaseChaitin::post_allocate_copy_removal()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                    |
+| 0.7% |       9 | `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                                                    |
+| 0.7% |       9 | `PhaseChaitin::gather_lrg_masks(bool)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                         |
+| 0.5% |       7 | `LinearScanWalker::alloc_free_reg(Interval*)` ← `LinearScanWalker::activate_current()` ← `IntervalWalker::walk_to(int)` ← `LinearScan::allocate_registers()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                        |
+| 0.5% |       7 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)` ← `LinearScanWalker::alloc_free_reg(Interval*)` ← `LinearScanWalker::activate_current()` ← `IntervalWalker::walk_to(int)` ← `LinearScan::allocate_registers()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`           |
+| 0.5% |       7 | `PhaseChaitin::Select()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                                                       |
+| 0.5% |       7 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                           |
+| 0.5% |       7 | `inflate_table` ← `inflate` ← `Java_java_util_zip_Inflater_inflateBytesBytes` ← `inflateBytesBytes(long, byte[], int, int, byte[], int, int)` (`java.util.zip.Inflater`) ← `inflate(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                                                            |
+| 0.4% |       6 | `LinearScan::assign_reg_num(GrowableArray<LIR_Op*>*, IntervalWalker*)` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                              |
+| 0.4% |       6 | `Matcher::match_tree(Node const*)` ← `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                               |
+| 0.4% |       6 | `PhaseCFG::partial_latency_of_defs(Node*)` ← `PhaseCFG::global_code_motion()` ← `PhaseCFG::do_global_code_motion()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                  |
+| 0.4% |       5 | `Arena::contains(void const*) const` ← `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                                                             |
+| 0.4% |       5 | `GraphBuilder::iterate_bytecodes_for_block(int)` ← `GraphBuilder::iterate_all_blocks(bool)` ← `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` ← `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` ← `IR::IR(Compilation*, ciMethod*, int)` ← `Compilation::build_hir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start` |
+| 0.4% |       5 | `LinearScan::build_intervals()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                     |
+| 0.4% |       5 | `LinearScan::compute_local_live_sets()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                             |
+| 0.4% |       5 | `MachNode::rematerialize() const` ← `PhaseChaitin::Split(unsigned int, ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` ← `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `_pthread_start` ← `thread_start`                                                                                                                                                                                                                                                         |

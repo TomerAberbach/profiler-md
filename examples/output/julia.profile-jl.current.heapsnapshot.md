@@ -207,9 +207,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 68.7% | 3.37 MiB |     7 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[<unknown>]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task` |
-|  9.8% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[7]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
-|  9.8% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[4]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
 |  9.8% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[1]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
+|  9.8% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[4]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
+|  9.8% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[7]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
 |  1.1% | 56.4 KiB | 1,425 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←.root_blocks– Method ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                           |
 
 ##### `Core.MethodInstance`
@@ -230,7 +230,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  5.9% |  164 KiB | 3,506 | `Core.BindingPartition ←.next– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`                                                             |
 |  1.9% | 52.2 KiB | 1,114 | `Core.BindingPartition ←.next– Core.BindingPartition ←.next– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`                               |
 |  0.4% | 10.1 KiB |   216 | `Core.BindingPartition ←.next– Core.BindingPartition ←.next– Core.BindingPartition ←.next– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)` |
-| <0.1% |     96 B |     2 | `Core.BindingPartition ←.partitions– Core.Binding ←[26]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`                                                     |
+| <0.1% |     96 B |     2 | `Core.BindingPartition ←.partitions– Core.Binding ←[0]– SimpleVector ←.bindings– BuildSettings ←(several paths)– (GC root)`                                              |
 
 ##### `Array{Any, 1}`
 
@@ -254,33 +254,33 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Core.Binding`
 
-|     % |    Size | Nodes | Path                                                                             |
-| ----: | ------: | ----: | -------------------------------------------------------------------------------- |
-| 11.3% | 172 KiB | 3,667 | `Core.Binding ←(several paths)– (GC root)`                                       |
-| <0.1% |    96 B |     2 | `Core.Binding ←[0]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`  |
-| <0.1% |    96 B |     2 | `Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`  |
-| <0.1% |    96 B |     2 | `Core.Binding ←[2]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`  |
-| <0.1% |    96 B |     2 | `Core.Binding ←[26]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)` |
+|     % |    Size | Nodes | Path                                                                                    |
+| ----: | ------: | ----: | --------------------------------------------------------------------------------------- |
+| 11.3% | 172 KiB | 3,667 | `Core.Binding ←(several paths)– (GC root)`                                              |
+| <0.1% |    96 B |     2 | `Core.Binding ←[0]– SimpleVector ←.bindings– BuildSettings ←(several paths)– (GC root)` |
+| <0.1% |    96 B |     2 | `Core.Binding ←[0]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
+| <0.1% |    96 B |     2 | `Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
+| <0.1% |    96 B |     2 | `Core.Binding ←[2]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
 
 ##### `Core.TypeName`
 
-|     % |     Size | Nodes | Path                                                                                |
-| ----: | -------: | ----: | ----------------------------------------------------------------------------------- |
-| 99.5% | 1.14 MiB | 9,940 | `Core.TypeName ←(several paths)– (GC root)`                                         |
-| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Core.WrappedException ←(several paths)– (GC root)`           |
-| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Core.MethodCache ←(several paths)– (GC root)`                |
-| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.Multimedia.AbstractDisplay ←(several paths)– (GC root)` |
-| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.Terminals.UnixTerminal ←(several paths)– (GC root)`     |
+|     % |     Size | Nodes | Path                                                                         |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------- |
+| 99.5% | 1.14 MiB | 9,940 | `Core.TypeName ←(several paths)– (GC root)`                                  |
+| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.AbstractBroadcasted ←(several paths)– (GC root)` |
+| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.AbstractMatch ←(several paths)– (GC root)`       |
+| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.AbstractPattern ←(several paths)– (GC root)`     |
+| <0.1% |    120 B |     1 | `Core.TypeName ←.name– Base.CFunction ←(several paths)– (GC root)`           |
 
 ##### `GlobalRef`
 
-|     % |    Size | Nodes | Path                                                                                                    |
-| ----: | ------: | ----: | ------------------------------------------------------------------------------------------------------- |
-| 11.3% | 114 KiB | 3,652 | `GlobalRef ←.globalref– Core.Binding ←(several paths)– (GC root)`                                       |
-| <0.1% |   480 B |    15 | `GlobalRef ←(several paths)– (GC root)`                                                                 |
-| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[26]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)` |
-| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[2]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`  |
-| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`  |
+|     % |    Size | Nodes | Path                                                                                                           |
+| ----: | ------: | ----: | -------------------------------------------------------------------------------------------------------------- |
+| 11.3% | 114 KiB | 3,652 | `GlobalRef ←.globalref– Core.Binding ←(several paths)– (GC root)`                                              |
+| <0.1% |   480 B |    15 | `GlobalRef ←(several paths)– (GC root)`                                                                        |
+| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[0]– SimpleVector ←.bindings– BuildSettings ←(several paths)– (GC root)` |
+| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[0]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
+| <0.1% |    64 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
 
 ##### `<foreign memory - malloc>`
 
@@ -306,8 +306,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % |     Size | Nodes | Path                                                                                                                                                                       |
 | ---: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←.value– Core.Binding ←[79]– SimpleVector ←.bindings– CoreLogging ←(several paths)– (GC root)` |
 | 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Base.Docs.DocStr} ←(several paths)– (GC root)`                                                                                   |
+| 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←.value– Core.Binding ←[79]– SimpleVector ←.bindings– CoreLogging ←(several paths)– (GC root)` |
 | 0.3% | 1.62 KiB |     5 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←(several paths)– (GC root)`                                                                   |
 | 0.3% | 1.32 KiB |     3 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Symbol} ←(several paths)– (GC root)`                                                                                             |
 | 0.3% | 1.32 KiB |     3 | `Memory{Symbol} ←.vals– Base.Dict{Symbol, Symbol} ←(several paths)– (GC root)`                                                                                             |
@@ -346,8 +346,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % |  Size | Nodes | Path                                                                                                                                                                                                                                                  |
 | ---: | ----: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 504 B |     7 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 | 0.2% | 504 B |     7 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`        |
+| 0.2% | 504 B |     7 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 | 0.1% | 288 B |     4 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[51]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
 | 0.1% | 216 B |     3 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[548]– SimpleVector ←.bindings– Filesystem ←(several paths)– (GC root)`   |
 | 0.1% | 144 B |     2 | `Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[3223]– SimpleVector ←.bindings– Compiler ←(several paths)– (GC root)`    |
@@ -359,28 +359,28 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 58.7% |  141 KiB | 5,046 | `Memory{UInt8} ←.speckeyset– Method ←(several paths)– (GC root)`                                                                                                                                                                                                     |
 |  0.6% | 1.42 KiB |     7 | `Memory{UInt8} ←.ref.mem– Array{UInt8, 1} ←.ios– Base.IOStream ←(several paths)– (GC root)`                                                                                                                                                                          |
 |  0.2% |    384 B |    16 | `Memory{UInt8} ←.speckeyset– Method ←(several paths)– Core.MethodTable ←(several paths)– (GC root)`                                                                                                                                                                  |
-|  0.1% |    280 B |     1 | `Memory{UInt8} ←.slots– Base.Dict{String, Any} ←[7]– Memory{Any} ←.vals– Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[52]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)` |
 |  0.1% |    280 B |     1 | `Memory{UInt8} ←.idxs– Base.IdSet{Base.Dict{String, Any}} ←.defined_tables– Base.TOML.Parser{nothing} ←.p– Base.TOMLCache{nothing} ←(several paths)– (GC root)`                                                                                                      |
+|  0.1% |    280 B |     1 | `Memory{UInt8} ←.slots– Base.Dict{String, Any} ←[7]– Memory{Any} ←.vals– Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[52]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)` |
 
 ##### `Base.Docs.Binding`
 
 |     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                              |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 |  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`        |
+|  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 |  0.1% |  96 B |     4 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[51]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
 | <0.1% |  72 B |     3 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[548]– SimpleVector ←.bindings– Filesystem ←(several paths)– (GC root)`   |
 | <0.1% |  48 B |     2 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[3223]– SimpleVector ←.bindings– Compiler ←(several paths)– (GC root)`    |
 
 ##### `Memory{Type}`
 
-|    % |  Size | Nodes | Path                                                                                                                                                                                                                                                             |
-| ---: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 280 B |     1 | `Memory{Type} ←.vals– Base.Dict{Char, Type} ←(several paths)– (GC root)`                                                                                                                                                                                         |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[379]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[105]– SimpleVector ←.bindings– BaseDocs ←(several paths)– (GC root)`       |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1551]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1483]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[721]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)`  |
+|    % |  Size | Nodes | Path                                                                                                                                                                                                                                                    |
+| ---: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.2% | 280 B |     1 | `Memory{Type} ←.vals– Base.Dict{Char, Type} ←(several paths)– (GC root)`                                                                                                                                                                                |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[49]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[53]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[105]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[197]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
 
 ##### `Memory{String}`
 
@@ -396,21 +396,21 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % |  Size | Nodes | Path                                                                                                                                                                                                                   |
 | ---: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 224 B |     7 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 | 0.2% | 224 B |     7 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`        |
+| 0.2% | 224 B |     7 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 | 0.1% | 128 B |     4 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[51]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
 | 0.1% |  96 B |     3 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[548]– SimpleVector ←.bindings– Filesystem ←(several paths)– (GC root)`   |
 | 0.1% |  64 B |     2 | `Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[3223]– SimpleVector ←.bindings– Compiler ←(several paths)– (GC root)`    |
 
 ##### `Base.IdDict{Any, Any}`
 
-|     % | Size | Nodes | Path                                                                                                                                                                                                                                |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←(several paths)– (GC root)`                                                                                                                                                                                 |
-| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)`                                                                           |
-| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.docs– Base.Docs.MultiDoc ←[31]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.docs– Base.Docs.MultiDoc ←[25]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.docs– Base.Docs.MultiDoc ←[17]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                                                                          |
+| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.storage– Task`                                                                                                                       |
+| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←(several paths)– (GC root)`                                                                                                           |
+| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)`    |
+| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[33]– SimpleVector ←.bindings– Artifacts ←(several paths)– (GC root)` |
+| <0.1% | 32 B |     1 | `Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[186]– SimpleVector ←.bindings– BLAS ←(several paths)– (GC root)`     |
 
 ##### `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}}`
 
@@ -418,8 +418,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 99.0% | 85.3 KiB | 3,641 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←(several paths)– (GC root)`                                                                           |
 |  0.2% |    192 B |     8 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[0]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
-|  0.2% |    144 B |     6 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[1]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
 |  0.2% |    144 B |     6 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←.specializations– Method ←(several paths)– (GC root)`                    |
+|  0.2% |    144 B |     6 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[1]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
 |  0.1% |    120 B |     5 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}} ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[2]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
 
 ##### `Memory{Union{Nothing, Bool}}`
@@ -444,23 +444,23 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Array{Type, 1}`
 
-|     % | Size | Nodes | Path                                                                                                                                                                                                                          |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[31]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[25]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[17]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[11]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[7]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)`  |
+|     % | Size | Nodes | Path                                                                                                                                                                                                                           |
+| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)`  |
+| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[11]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[15]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[23]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[25]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
 
 ##### `Base.Docs.MultiDoc`
 
-|     % | Size | Nodes | Path                                                                                                                                                                                                  |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[5]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)`  |
-| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[7]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)`  |
-| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[11]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[17]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
-| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[25]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[17]– SimpleVector ←.bindings– UUIDs ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                                                                                                                   |
+| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[1]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)`  |
+| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[11]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[15]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[23]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
+| <0.1% | 24 B |     1 | `Base.Docs.MultiDoc ←[25]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[31]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)` |
 
 ##### `Array{UInt64, 1}`
 
@@ -474,13 +474,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Core.TypeMapLevel`
 
-|    % | Size | Nodes | Path                                                                                                                                              |
-| ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`                                                                          |
-| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←.cache– Core.MethodCache ←.cache– Core.MethodTable ←(several paths)– (GC root)`                                               |
-| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[5]– Memory{Any} ←.tname– Core.TypeMapLevel ←.cache– Core.MethodCache ←.cache– Core.MethodTable ←(several paths)– (GC root)`  |
-| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[81]– Memory{Any} ←.targ– Core.TypeMapLevel ←.cache– Core.MethodCache ←.cache– Core.MethodTable ←(several paths)– (GC root)`  |
-| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[185]– Memory{Any} ←.targ– Core.TypeMapLevel ←.cache– Core.MethodCache ←.cache– Core.MethodTable ←(several paths)– (GC root)` |
+|    % | Size | Nodes | Path                                                                                                                   |
+| ---: | ---: | ----: | ---------------------------------------------------------------------------------------------------------------------- |
+| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`                                               |
+| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←.cache– Core.MethodCache ←.cache– Core.MethodTable ←(several paths)– (GC root)`                    |
+| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[29]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`  |
+| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[79]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`  |
+| 0.1% | 56 B |     1 | `Core.TypeMapLevel ←[175]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)` |
 
 ##### `Expr`
 
@@ -506,7 +506,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 2.7% | 1.03 KiB |    44 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Symbol}} ←.rettype– Core.CodeInstance ←(several paths)– (GC root)` |
 | 0.6% |    240 B |    10 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Int64}} ←(several paths)– (GC root)`                               |
 | 0.5% |    216 B |     9 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Symbol}} ←(several paths)– (GC root)`                              |
-| 0.4% |    168 B |     7 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Bool}} ←(several paths)– (GC root)`                                |
+| 0.4% |    168 B |     7 | `Core.TypeofVararg ←(several paths)– Core.MethodTable ←(several paths)– (GC root)`                                                  |
 
 ##### `Core.Const`
 
@@ -542,8 +542,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % |   Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                          |
 | ----: | -----: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 49.9% | 10 KiB |     1 | `Memory{StyledStrings.Face} ←.vals– Base.Dict{Symbol, StyledStrings.Face} ←.default– Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}} ←.[1]– NamedTuple{(:default, :current, :lock), Tuple{Base.Dict{Symbol, StyledStrings.Face}, Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}}, Base.ReentrantLock}} ←(several paths)– (GC root)` |
 | 49.9% | 10 KiB |     1 | `Memory{StyledStrings.Face} ←.vals– Base.Dict{Symbol, StyledStrings.Face} ←.[0]– NamedTuple{(:default, :current, :lock), Tuple{Base.Dict{Symbol, StyledStrings.Face}, Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}}, Base.ReentrantLock}} ←(several paths)– (GC root)`                                                                                 |
+| 49.9% | 10 KiB |     1 | `Memory{StyledStrings.Face} ←.vals– Base.Dict{Symbol, StyledStrings.Face} ←.default– Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}} ←.[1]– NamedTuple{(:default, :current, :lock), Tuple{Base.Dict{Symbol, StyledStrings.Face}, Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}}, Base.ReentrantLock}} ←(several paths)– (GC root)` |
 |  0.1% |   24 B |     1 | `Memory{StyledStrings.Face} ←.instance– Memory{StyledStrings.Face} ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                               |
 
 ##### `Memory{UInt16}`
@@ -553,8 +553,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 95.5% | 17.6 KiB |    25 | `Memory{UInt16} ←.speckeyset– Method ←(several paths)– (GC root)`        |
 |  0.4% |     72 B |     3 | `Memory{UInt16} ←.ref.mem– Array{UInt16, 1} ←(several paths)– (GC root)` |
 |  0.1% |     24 B |     1 | `Memory{UInt16} ← (GC root)`                                             |
-|  0.1% |     24 B |     1 | `Memory{UInt16} ←.bindingkeyset– Core ←(several paths)– (GC root)`       |
-|  0.1% |     24 B |     1 | `Memory{UInt16} ←.bindingkeyset– Libc ←(several paths)– (GC root)`       |
+|  0.1% |     24 B |     1 | `Memory{UInt16} ←.bindingkeyset– BLAS ←(several paths)– (GC root)`       |
+|  0.1% |     24 B |     1 | `Memory{UInt16} ←.bindingkeyset– Base ←(several paths)– (GC root)`       |
 
 ##### `Core.InterConditional`
 
@@ -564,17 +564,17 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  1.2% |    160 B |     5 | `Core.InterConditional ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←(several paths)– (GC root)`                                               |
 |  1.2% |    160 B |     5 | `Core.InterConditional ←.rettype_const– Core.CodeInstance ←.next– Core.CodeInstance ←(several paths)– (GC root)`                                                  |
 |  0.7% |     96 B |     3 | `Core.InterConditional ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←.specializations– Method ←(several paths)– (GC root)`                     |
-|  0.2% |     32 B |     1 | `Core.InterConditional ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[11]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
+|  0.2% |     32 B |     1 | `Core.InterConditional ←.rettype_const– Core.CodeInstance ←.cache– Core.MethodInstance ←[10]– SimpleVector ←.specializations– Method ←(several paths)– (GC root)` |
 
 ##### `LineNumberNode`
 
 |    % | Size | Nodes | Path                                                                                                                                                                                                                     |
 | ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0.6% | 72 B |     3 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[14]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[5]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[11]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
 | 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[4]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[22]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[5]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
 
 ##### `Memory{Base.TermCapability}`
 
@@ -625,13 +625,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Base.Dict{String, Any}`
 
-|    % |  Size | Nodes | Path                                                                                                                                                                                                                                          |
-| ---: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.1% | 216 B |     3 | `Base.Dict{String, Any} ←(several paths)– Base.TOMLCache{nothing} ←(several paths)– (GC root)`                                                                                                                                                |
-| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←(several paths)– (GC root)`                                                                                                                                                                                          |
-| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←.value– Core.Binding ←[49]– SimpleVector ←.bindings– __precompile_script ←(several paths)– (GC root)`                                                                                                                |
-| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[61]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)`                                                  |
-| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←[6]– Memory{Any} ←.vals– Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[61]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)` |
+|    % |  Size | Nodes | Path                                                                                                                                                                                         |
+| ---: | ----: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1% | 216 B |     3 | `Base.Dict{String, Any} ←(several paths)– Base.TOMLCache{nothing} ←(several paths)– (GC root)`                                                                                               |
+| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←(several paths)– (GC root)`                                                                                                                                         |
+| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←.value– Core.Binding ←[49]– SimpleVector ←.bindings– __precompile_script ←(several paths)– (GC root)`                                                               |
+| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[3]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)`  |
+| 0.7% |  72 B |     1 | `Base.Dict{String, Any} ←.d– Base.CachedTOMLDict ←[18]– Memory{Base.CachedTOMLDict} ←.vals– Base.Dict{String, Base.CachedTOMLDict} ←.d– Base.TOMLCache{nothing} ←(several paths)– (GC root)` |
 
 ##### `QuoteNode`
 
@@ -639,9 +639,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ---: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 3.3% | 160 B |    10 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
 | 1.7% |  80 B |     5 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[9]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←(several paths)– (GC root)`                                                                                                                    |
 | 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`                                                         |
 | 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[3]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
-| 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[4]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
 
 ##### `Base.SubString{String}`
 
@@ -679,9 +679,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 30.8% | 512 B |     8 | `Base.ReentrantLock ←(several paths)– (GC root)`                                                                                                                                                                                        |
 | 11.5% | 192 B |     3 | `Base.ReentrantLock ←.lock– Base.IOStream ←(several paths)– (GC root)`                                                                                                                                                                  |
-|  3.8% |  64 B |     1 | `Base.ReentrantLock ←.lock– Base.CoreLogging.ConsoleLogger ←.logger– Base.CoreLogging.LogState ←.value– Core.Binding ←(several paths)– (GC root)`                                                                                       |
-|  3.8% |  64 B |     1 | `Base.ReentrantLock ←.lock– Base.Lockable{Base.Dict{Base.GMP.BigInt, Random.DSFMT.GF2X}, Base.ReentrantLock} ←(several paths)– SimpleVector ←.bindings– DSFMT ←(several paths)– (GC root)`                                              |
+|  3.8% |  64 B |     1 | `Base.ReentrantLock ←.lock– Base.IOStream`                                                                                                                                                                                              |
 |  3.8% |  64 B |     1 | `Base.ReentrantLock ←.[2]– NamedTuple{(:default, :current, :lock), Tuple{Base.Dict{Symbol, StyledStrings.Face}, Base.ScopedValues.ScopedValue{Base.Dict{Symbol, StyledStrings.Face}}, Base.ReentrantLock}} ←(several paths)– (GC root)` |
+|  3.8% |  64 B |     1 | `Base.ReentrantLock ←.lock– Base.Lockable{Base.Dict{Random.DSFMT.GF2X, Array{Random.DSFMT.GF2X, 1}}, Base.ReentrantLock} ←(several paths)– (GC root)`                                                                                   |
 
 ##### `Core.IntrinsicFunction`
 
@@ -708,30 +708,30 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 80.0% | 1.13 KiB |    16 | `Base.Dict{UInt32, Nothing} ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                                                              |
-|  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[<unknown>]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[13]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)` |
+|  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[<unknown>]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[8]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`  |
 |  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[3]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[8]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`          |
 |  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[5]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[8]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`          |
-|  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[<unknown>]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[8]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)`  |
+|  5.0% |     72 B |     1 | `Base.Dict{UInt32, Nothing} ←[<unknown>]– Memory{Pair{String, Base.BinaryPlatforms.CPUID.ISA}} ←.ref.mem– Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1} ←[13]– Memory{Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.vals– Base.Dict{String, Array{Pair{String, Base.BinaryPlatforms.CPUID.ISA}, 1}} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←(several paths)– (GC root)` |
 
 ##### `Core.EvalInto`
 
-|    % | Size | Nodes | Path                                                                                                                                                     |
-| ---: | ---: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.4% | 32 B |     2 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
-| 2.4% | 32 B |     2 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– TOML ←(several paths)– (GC root)`          |
-| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– BlasFlag ←(several paths)– (GC root)`      |
-| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
-| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– BaseDocs ←(several paths)– (GC root)`      |
+|    % | Size | Nodes | Path                                                                                                                                                        |
+| ---: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.4% | 32 B |     2 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`            |
+| 2.4% | 32 B |     2 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– TOML ←(several paths)– (GC root)`             |
+| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)`           |
+| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– AnnotatedDisplay ←(several paths)– (GC root)` |
+| 1.2% | 16 B |     1 | `Core.EvalInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[2]– SimpleVector ←.bindings– Artifacts ←(several paths)– (GC root)`        |
 
 ##### `Base.IncludeInto`
 
-|    % | Size | Nodes | Path                                                                                                                                                        |
-| ---: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.4% | 32 B |     2 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`         |
-| 2.4% | 32 B |     2 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– TOML ←(several paths)– (GC root)`          |
-| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– BlasFlag ←(several paths)– (GC root)`      |
-| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
-| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– BaseDocs ←(several paths)– (GC root)`      |
+|    % | Size | Nodes | Path                                                                                                                                                           |
+| ---: | ---: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.4% | 32 B |     2 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– Libdl ←(several paths)– (GC root)`            |
+| 2.4% | 32 B |     2 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– TOML ←(several paths)– (GC root)`             |
+| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– Allocs ←(several paths)– (GC root)`           |
+| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– AnnotatedDisplay ←(several paths)– (GC root)` |
+| 1.2% | 16 B |     1 | `Base.IncludeInto ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[1]– SimpleVector ←.bindings– Artifacts ←(several paths)– (GC root)`        |
 
 ##### `Task`
 
@@ -786,28 +786,28 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 Constructors with the most instance bytes, including nodes only the instances keep alive.
 
-|     % |     Size | Instances | Constructor                                                             |
-| ----: | -------: | --------: | ----------------------------------------------------------------------- |
-| 44.4% | 60.4 MiB |    90,915 | `Core.CodeInstance`                                                     |
-| 35.0% | 47.6 MiB |   322,597 | `SimpleVector`                                                          |
-| 33.6% | 45.6 MiB |   113,154 | `Memory{Any}`                                                           |
-| 22.7% | 30.9 MiB |    78,017 | `Core.MethodInstance`                                                   |
-| 22.5% | 30.5 MiB |   185,957 | `Core.DebugInfo`                                                        |
-| 15.6% | 21.2 MiB |    27,230 | `Method`                                                                |
-| 12.1% | 16.4 MiB |   162,181 | `jl_datatype_t`                                                         |
-| 10.1% | 13.7 MiB |         1 | `Core.MethodTable`                                                      |
-|  9.9% | 13.4 MiB |       904 | `Core.TypeMapLevel`                                                     |
-|  9.4% | 12.8 MiB |    31,552 | `Core.TypeMapEntry`                                                     |
-|  9.2% | 12.5 MiB |   100,379 | `Array{Any, 1}`                                                         |
-|  8.1% |   11 MiB |       105 | `jl_module_t`                                                           |
-|  7.9% | 10.7 MiB |    32,451 | `Core.Binding`                                                          |
-|  5.8% | 7.92 MiB |    59,717 | `Core.BindingPartition`                                                 |
-|  4.0% | 5.45 MiB |         3 | `Task`                                                                  |
-|  3.8% | 5.11 MiB |     3,004 | `Base.IdDict{Any, Any}`                                                 |
-|  3.7% | 5.05 MiB |     2,778 | `Array{UInt64, 1}`                                                      |
-|  3.7% | 5.01 MiB |     3,108 | `Memory{UInt64}`                                                        |
-|  3.6% | 4.91 MiB |     2,925 | `Base.Docs.MultiDoc`                                                    |
-|  3.5% | 4.82 MiB |         2 | `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}}` |
+|     % |     Size | Instances | Constructor                                                               |
+| ----: | -------: | --------: | ------------------------------------------------------------------------- |
+| 44.4% | 60.4 MiB |    90,915 | `Core.CodeInstance`                                                       |
+| 35.0% | 47.6 MiB |   322,597 | `SimpleVector`                                                            |
+| 33.6% | 45.6 MiB |   113,154 | `Memory{Any}`                                                             |
+| 22.7% | 30.9 MiB |    78,017 | `Core.MethodInstance`                                                     |
+| 22.5% | 30.5 MiB |   185,957 | `Core.DebugInfo`                                                          |
+| 15.6% | 21.2 MiB |    27,230 | `Method`                                                                  |
+| 12.1% | 16.4 MiB |   162,181 | `jl_datatype_t`                                                           |
+| 10.1% | 13.7 MiB |         1 | `Core.MethodTable`                                                        |
+|  9.9% | 13.4 MiB |       904 | `Core.TypeMapLevel`                                                       |
+|  9.4% | 12.8 MiB |    31,552 | `Core.TypeMapEntry`                                                       |
+|  9.2% | 12.5 MiB |   100,379 | `Array{Any, 1}`                                                           |
+|  8.1% |   11 MiB |       105 | `jl_module_t`                                                             |
+|  7.9% | 10.7 MiB |    32,451 | `Core.Binding`                                                            |
+|  5.8% | 7.92 MiB |    59,717 | `Core.BindingPartition`                                                   |
+|  4.0% | 5.45 MiB |         3 | `Task`                                                                    |
+|  3.8% | 5.11 MiB |     3,004 | `Base.IdDict{Any, Any}`                                                   |
+|  3.7% | 5.05 MiB |     2,778 | `Array{UInt64, 1}`                                                        |
+|  3.7% | 5.01 MiB |     3,108 | `Memory{UInt64}`                                                          |
+|  3.6% | 4.91 MiB |     2,925 | `Base.Docs.MultiDoc`                                                      |
+|  3.5% | 4.82 MiB |         1 | `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1}` |
 
 #### Categories
 
@@ -822,8 +822,8 @@ Categories accounting for at least 1.0% of self size.
 |  9.2% | 12.5 MiB |   100,379 | `Array{Any, 1}`                                                           |
 |  3.7% | 5.05 MiB |     2,778 | `Array{UInt64, 1}`                                                        |
 |  3.7% | 5.01 MiB |     3,108 | `Memory{UInt64}`                                                          |
-|  3.5% | 4.82 MiB |         2 | `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}}`   |
 |  3.5% | 4.82 MiB |         1 | `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1}` |
+|  3.5% | 4.82 MiB |         2 | `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}}`   |
 |  0.4% |  618 KiB |     3,679 | `Tuple{Array{Union{Nothing, Bool}, 1}, Array{Any, 1}}`                    |
 |  0.4% |  525 KiB |     3,494 | `Memory{Symbol}`                                                          |
 |  0.4% |  500 KiB |     9,087 | `Memory{UInt8}`                                                           |
@@ -1073,9 +1073,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 67.3% | 3.37 MiB |     7 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[<unknown>]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task` |
-|  9.6% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[7]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
-|  9.6% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[4]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
 |  9.6% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[1]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
+|  9.6% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[4]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
+|  9.6% |  493 KiB |     1 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←[7]– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task`         |
 |  1.6% | 81.3 KiB | 1,425 | `Memory{UInt64} ←.ref.mem– Array{UInt64, 1} ←.root_blocks– Method ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                           |
 
 ##### `Base.Docs.MultiDoc`
@@ -1088,6 +1088,12 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 0.2% | 9.66 KiB |     1 | `Base.Docs.MultiDoc ←[79]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`            |
 | 0.2% | 9.35 KiB |     1 | `Base.Docs.MultiDoc ←[3163]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`         |
 
+##### `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1}`
+
+|      % |     Size | Nodes | Path                                                                                                                                                                                                                                                           |
+| -----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 4.82 MiB |     1 | `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task` |
+
 ##### `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}}`
 
 |      % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                            |
@@ -1095,21 +1101,15 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 100.0% | 4.82 MiB |     1 | `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.ref.mem– Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task` |
 |  <0.1% |     24 B |     1 | `Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←.instance– Memory{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}} ←(several paths)– (GC root)`                                                                                                                                                           |
 
-##### `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1}`
-
-|      % |     Size | Nodes | Path                                                                                                                                                                                                                                                           |
-| -----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 100.0% | 4.82 MiB |     1 | `Array{JSON3.Object{Base.CodeUnits{UInt8, String}, Array{UInt64, 1}}, 1} ←.local var– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.next frame– (stack frame) ←.stack– Task` |
-
 ##### `Core.TypeName`
 
-|     % |     Size | Nodes | Path                                                                            |
-| ----: | -------: | ----: | ------------------------------------------------------------------------------- |
-| 99.8% | 4.34 MiB | 9,940 | `Core.TypeName ←(several paths)– (GC root)`                                     |
-| <0.1% |    384 B |     1 | `Core.TypeName ←.name– Core.TypeMapEntry ←(several paths)– (GC root)`           |
-| <0.1% |    272 B |     1 | `Core.TypeName ←.name– Core.TypeMapLevel ←(several paths)– (GC root)`           |
-| <0.1% |    240 B |     1 | `Core.TypeName ←.name– Union ←(several paths)– (GC root)`                       |
-| <0.1% |    208 B |     1 | `Core.TypeName ←.name– Base.Terminals.UnixTerminal ←(several paths)– (GC root)` |
+|     % |     Size | Nodes | Path                                                                         |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------- |
+| 99.8% | 4.34 MiB | 9,940 | `Core.TypeName ←(several paths)– (GC root)`                                  |
+| <0.1% |    384 B |     1 | `Core.TypeName ←.name– Core.TypeMapEntry ←(several paths)– (GC root)`        |
+| <0.1% |    272 B |     1 | `Core.TypeName ←.name– Core.TypeMapLevel ←(several paths)– (GC root)`        |
+| <0.1% |    240 B |     1 | `Core.TypeName ←.name– Union ←(several paths)– (GC root)`                    |
+| <0.1% |    208 B |     1 | `Core.TypeName ←.name– Base.AbstractBroadcasted ←(several paths)– (GC root)` |
 
 ##### `Base.Docs.DocStr`
 
@@ -1157,9 +1157,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | ------: | ----: | ----------------------------------------------------------------------------------------------------------------- |
 | 10.5% | 114 KiB | 3,652 | `GlobalRef ←.globalref– Core.Binding ←(several paths)– (GC root)`                                                 |
 | <0.1% |   480 B |    15 | `GlobalRef ←(several paths)– (GC root)`                                                                           |
-| <0.1% |    79 B |     2 | `GlobalRef ←.globalref– Core.Binding ←[33]– SimpleVector ←.bindings– TOML ←(several paths)– (GC root)`            |
-| <0.1% |    79 B |     1 | `GlobalRef ←.globalref– Core.Binding ←[140]– SimpleVector ←.bindings– ReinferUtils ←(several paths)– (GC root)`   |
-| <0.1% |    79 B |     1 | `GlobalRef ←.globalref– Core.Binding ←[302]– SimpleVector ←.bindings– Precompilation ←(several paths)– (GC root)` |
+| <0.1% |    79 B |     1 | `GlobalRef ←.globalref– Core.Binding ←[6894]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`          |
+| <0.1% |    79 B |     1 | `GlobalRef ←.globalref– Core.Binding ←[6895]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`          |
+| <0.1% |    79 B |     1 | `GlobalRef ←.globalref– Core.Binding ←[299]– SimpleVector ←.bindings– Precompilation ←(several paths)– (GC root)` |
 
 ##### `<foreign memory - malloc>`
 
@@ -1201,8 +1201,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |    % |     Size | Nodes | Path                                                                                                                                                                       |
 | ---: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←.value– Core.Binding ←[79]– SimpleVector ←.bindings– CoreLogging ←(several paths)– (GC root)` |
 | 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Base.Docs.DocStr} ←(several paths)– (GC root)`                                                                                   |
+| 0.4% | 2.02 KiB |     1 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←.value– Core.Binding ←[79]– SimpleVector ←.bindings– CoreLogging ←(several paths)– (GC root)` |
 | 0.3% | 1.62 KiB |     5 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Nothing} ←.dict– Base.Set{Symbol} ←(several paths)– (GC root)`                                                                   |
 | 0.3% | 1.32 KiB |     3 | `Memory{Symbol} ←.keys– Base.Dict{Symbol, Symbol} ←(several paths)– (GC root)`                                                                                             |
 | 0.3% | 1.32 KiB |     3 | `Memory{Symbol} ←.vals– Base.Dict{Symbol, Symbol} ←(several paths)– (GC root)`                                                                                             |
@@ -1224,18 +1224,18 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 31.3% | 91.6 KiB |    25 | `Memory{UInt16} ←.speckeyset– Method ←(several paths)– (GC root)`           |
 | 21.8% |   64 KiB |     1 | `Memory{UInt16} ←.bindingkeyset– Base ←(several paths)– (GC root)`          |
 |  5.5% |   16 KiB |     1 | `Memory{UInt16} ← (GC root)`                                                |
-|  5.5% |   16 KiB |     1 | `Memory{UInt16} ←.bindingkeyset– LinearAlgebra ←(several paths)– (GC root)` |
 |  5.5% |   16 KiB |     1 | `Memory{UInt16} ←.bindingkeyset– Compiler ←(several paths)– (GC root)`      |
+|  5.5% |   16 KiB |     1 | `Memory{UInt16} ←.bindingkeyset– LinearAlgebra ←(several paths)– (GC root)` |
 
 ##### `Array{Type, 1}`
 
-|    % |  Size | Nodes | Path                                                                                                                                                                                                                                     |
-| ---: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[379]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[105]– SimpleVector ←.bindings– BaseDocs ←(several paths)– (GC root)`       |
-| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1551]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1483]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[721]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)`  |
-| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[703]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)`  |
+|    % |  Size | Nodes | Path                                                                                                                                                                                                                            |
+| ---: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[49]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[53]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[105]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
+| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[197]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
+| 0.1% | 120 B |     1 | `Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[257]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
 
 ##### `Array{Tuple{UInt64, UInt64, UInt64}, 1}`
 
@@ -1274,8 +1274,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                              |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 |  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`        |
+|  0.1% | 168 B |     7 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[21]– SimpleVector ←.bindings– Dates ←(several paths)– (GC root)`         |
 |  0.1% |  96 B |     4 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[51]– SimpleVector ←.bindings– MathConstants ←(several paths)– (GC root)` |
 | <0.1% |  72 B |     3 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[548]– SimpleVector ←.bindings– Filesystem ←(several paths)– (GC root)`   |
 | <0.1% |  48 B |     2 | `Base.Docs.Binding ←[5]– Memory{Any} ←.vals– Base.Dict{Symbol, Any} ←.data– Base.Docs.DocStr ←(several paths)– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[3223]– SimpleVector ←.bindings– Compiler ←(several paths)– (GC root)`    |
@@ -1292,13 +1292,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `Memory{Type}`
 
-|    % |  Size | Nodes | Path                                                                                                                                                                                                                                                             |
-| ---: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 280 B |     1 | `Memory{Type} ←.vals– Base.Dict{Char, Type} ←(several paths)– (GC root)`                                                                                                                                                                                         |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[379]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[105]– SimpleVector ←.bindings– BaseDocs ←(several paths)– (GC root)`       |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1551]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[1483]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)` |
-| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[721]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[269]– SimpleVector ←.bindings– LinearAlgebra ←(several paths)– (GC root)`  |
+|    % |  Size | Nodes | Path                                                                                                                                                                                                                                                    |
+| ---: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.2% | 280 B |     1 | `Memory{Type} ←.vals– Base.Dict{Char, Type} ←(several paths)– (GC root)`                                                                                                                                                                                |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[49]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[53]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)`  |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[105]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
+| 0.1% |  96 B |     1 | `Memory{Type} ←.ref.mem– Array{Type, 1} ←.order– Base.Docs.MultiDoc ←[197]– Memory{Any} ←.ht– Base.IdDict{Any, Any} ←.restriction– Core.BindingPartition ←.partitions– Core.Binding ←[7956]– SimpleVector ←.bindings– Base ←(several paths)– (GC root)` |
 
 ##### `Base.TOMLCache{nothing}`
 
@@ -1378,8 +1378,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 3.7% | 2.16 KiB |    91 | `Core.TypeofVararg ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                         |
 | 1.8% | 1.03 KiB |    44 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Symbol}} ←.rettype– Core.CodeInstance ←(several paths)– (GC root)`                                                                                                                                                                                                                     |
 | 1.2% |    704 B |     1 | `Core.TypeofVararg ←[0]– SimpleVector ←.parameters– Tuple{Vararg{Union{Real, Base.AbstractRange{var"#s126"} where var"#s126"<:Real, Array{var"#s125", N} where N where var"#s125"<:Union{Real, Base.AbstractCartesianIndex{N} where N}}}} ←.ub– TypeVar ←.var– UnionAll ←.body– UnionAll ←.body– UnionAll ←.body– UnionAll ←(several paths)– (GC root)` |
-| 0.9% |    504 B |     1 | `Core.TypeofVararg ←[1]– SimpleVector ←.parameters– Tuple{typeof(Base.hcat), Vararg{LinearAlgebra.Transpose{T, Array{T, 1}}}} ←.body– UnionAll ←(several paths)– Core.TypeMapLevel ←[6559]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`                                                                 |
 | 0.9% |    504 B |     1 | `Core.TypeofVararg ←[1]– SimpleVector ←.parameters– Tuple{typeof(Base.hcat), Vararg{LinearAlgebra.Adjoint{T, Array{T, 1}}}} ←.body– UnionAll ←(several paths)– Core.TypeMapLevel ←[6559]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`                                                                   |
+| 0.9% |    504 B |     1 | `Core.TypeofVararg ←[1]– SimpleVector ←.parameters– Tuple{typeof(Base.hcat), Vararg{LinearAlgebra.Transpose{T, Array{T, 1}}}} ←.body– UnionAll ←(several paths)– Core.TypeMapLevel ←[6559]– Memory{Any} ←.arg1– Core.TypeMapLevel ←.defs– Core.MethodTable ←(several paths)– (GC root)`                                                                 |
 
 ##### `Base.Compiler.AnalysisResults`
 
@@ -1449,10 +1449,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 |    % | Size | Nodes | Path                                                                                                                                                                                                                     |
 | ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0.6% | 72 B |     3 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[14]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[5]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[11]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
 | 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[4]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
-| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[22]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 0.4% | 48 B |     2 | `LineNumberNode ←[0]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[5]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`  |
 
 ##### `QuoteNode`
 
@@ -1460,9 +1460,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ---: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 3.2% | 160 B |    10 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
 | 1.6% |  80 B |     5 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[9]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
+| 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←(several paths)– (GC root)`                                                                                                                    |
 | 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[2]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)`                                                         |
 | 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[3]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
-| 1.3% |  64 B |     4 | `QuoteNode ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[1]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.args– Expr ←[4]– Memory{Any} ←.ref.mem– Array{Any, 1} ←.roots– Method ←(several paths)– (GC root)` |
 
 ##### `Core.CodeInfo`
 

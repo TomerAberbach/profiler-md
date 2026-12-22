@@ -64,8 +64,8 @@ Functions with the largest increase in instructions recorded within the function
 |  +0.6% |         +8 |         <0.1% |           1,257 → 1,265 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`          |
 |  +1.7% |         +8 |         <0.1% |               464 → 472 | `ZSTD_compressBlock_internal`   | `./lib/compress/zstd_compress.c`          |
 |    new |         +7 |  0.0% → <0.1% |                   0 → 7 | `0x00000000000087d0`            | `./programs/zstd`                         |
-|  +1.3% |         +5 |         <0.1% |               389 → 394 | `main`                          | `./programs/zstdcli.c`                    |
 |    new |         +5 |  0.0% → <0.1% |                   0 → 5 | `0x0000000000008874`            | `./programs/zstd`                         |
+|  +1.3% |         +5 |         <0.1% |               389 → 394 | `main`                          | `./programs/zstdcli.c`                    |
 
 ##### Native
 
@@ -125,8 +125,8 @@ Functions with the largest decrease in instructions recorded within the function
 | removed |       -5 |  <0.1% → 0.0% |                   5 → 0 | `0x0000000000008774`                              | `./programs/zstd`                         |
 |   -2.4% |       -2 |         <0.1% |                 83 → 81 | `ZSTDMT_createCCtx_advanced`                      | `./lib/compress/zstdmt_compress.c`        |
 |   -4.4% |       -2 |         <0.1% |                 45 → 43 | `ZSTD_compressBegin_internal`                     | `./lib/compress/zstd_compress.c`          |
+| removed |       -1 |  <0.1% → 0.0% |                   1 → 0 | `0x0000000000008790`                              | `./programs/zstd`                         |
 |   -0.6% |       -1 |         <0.1% |               167 → 166 | `FIO_determineHasStdinInput`                      | `./programs/fileio.c`                     |
-|   -1.4% |       -1 |         <0.1% |                 73 → 72 | `ZSTD_createCCtx`                                 | `./lib/compress/zstd_compress.c`          |
 |   -1.8% |       -1 |         <0.1% |                 56 → 55 | `ZSTDMT_createJobsTable`                          | `./lib/compress/zstdmt_compress.c`        |
 |   -0.6% |       -1 |         <0.1% |               176 → 175 | `ZSTD_CCtx_init_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
 
@@ -190,10 +190,10 @@ Lines with the largest change in contribution to each function's self instructio
 | Change | Delta |            % | Instructions | Location                                       |
 | -----: | ----: | -----------: | -----------: | ---------------------------------------------- |
 |    new |   +91 | 0.0% → 17.0% |       0 → 91 | `./lib/compress/zstd_preSplit.c:53`            |
-|    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_preSplit.c:231`           |
 |    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_compress.c:4646`          |
+|    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_preSplit.c:231`           |
 |    new |   +46 |  0.0% → 8.6% |       0 → 46 | `./lib/compress/zstd_compress_internal.h:1315` |
-|    new |   +42 |  0.0% → 7.8% |       0 → 42 | `./lib/compress/zstd_preSplit.c:162`           |
+|    new |   +42 |  0.0% → 7.8% |       0 → 42 | `./lib/compress/zstd_compress.c:4627`          |
 
 ##### `ZSTD_encodeSequences` (`./lib/common/bitstream.h`)
 
@@ -280,13 +280,13 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
 
-| Change | Delta |           % | Instructions | Location                                       |
-| -----: | ----: | ----------: | -----------: | ---------------------------------------------- |
-| -33.3% |   -18 | 3.5% → 2.3% |      54 → 36 | `./lib/compress/zstd_compress.c:6189 → 6317`   |
-| +50.0% |   +18 | 2.3% → 3.4% |      36 → 54 | `./lib/compress/zstd_compress.c:6411 → 6544`   |
-|    new |   +17 | 0.0% → 1.1% |       0 → 17 | `./lib/compress/zstdmt_compress.c:1587`        |
-| +33.3% |   +11 | 2.1% → 2.8% |      33 → 44 | `./lib/compress/zstdmt_compress.c:1829 → 1870` |
-| -20.0% |   -11 | 3.5% → 2.8% |      55 → 44 | `./lib/compress/zstdmt_compress.c:1830 → 1871` |
+|  Change | Delta |           % | Instructions | Location                                       |
+| ------: | ----: | ----------: | -----------: | ---------------------------------------------- |
+|  -33.3% |   -18 | 3.5% → 2.3% |      54 → 36 | `./lib/compress/zstd_compress.c:6189 → 6317`   |
+|  +50.0% |   +18 | 2.3% → 3.4% |      36 → 54 | `./lib/compress/zstd_compress.c:6411 → 6544`   |
+|     new |   +17 | 0.0% → 1.1% |       0 → 17 | `./lib/compress/zstdmt_compress.c:1587`        |
+| +157.1% |   +11 | 0.4% → 1.1% |       7 → 18 | `./lib/compress/zstd_compress.c:6371 → 6504`   |
+|  +33.3% |   +11 | 2.1% → 2.8% |      33 → 44 | `./lib/compress/zstdmt_compress.c:1829 → 1870` |
 
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
@@ -295,8 +295,8 @@ Lines with the largest change in contribution to each function's self instructio
 |     new |   +17 | 0.0% → 11.7% |       0 → 17 | `./lib/compress/zstdmt_compress.c:619`       |
 |  -76.5% |   -13 | 13.3% → 2.8% |       17 → 4 | `./lib/compress/zstdmt_compress.c:617 → 615` |
 |     new |    +8 |  0.0% → 5.5% |        0 → 8 | `./lib/compress/zstdmt_compress.c:586`       |
-| removed |    -4 |  3.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:718`       |
 |     new |    +4 |  0.0% → 2.8% |        0 → 4 | `./lib/compress/zstdmt_compress.c:618`       |
+| removed |    -4 |  3.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:718`       |
 
 ##### `_dl_relocate_object` (`elf/elf/do-rel.h`)
 
@@ -333,10 +333,10 @@ Lines with the largest change in contribution to each function's self instructio
 |  Change | Delta |             % | Instructions | Location                                     |
 | ------: | ----: | ------------: | -----------: | -------------------------------------------- |
 |     new |   +16 |   0.0% → 3.4% |       0 → 16 | `./lib/common/mem.h:318`                     |
+| removed |    -8 |   1.7% → 0.0% |        8 → 0 | `./lib/common/mem.h:316`                     |
+|  -50.0% |    -8 |   3.4% → 1.7% |       16 → 8 | `./lib/common/mem.h:317`                     |
 |  -14.3% |    -8 | 12.1% → 10.2% |      56 → 48 | `./lib/compress/zstd_compress.c:4551 → 4656` |
 | +100.0% |    +8 |   1.7% → 3.4% |       8 → 16 | `./lib/compress/zstd_compress.c:4554 → 4659` |
-|     new |    +8 |   0.0% → 1.7% |        0 → 8 | `./lib/compress/zstd_compress.c:4677`        |
-| removed |    -8 |   1.7% → 0.0% |        8 → 0 | `./lib/common/mem.h:316`                     |
 
 ##### `main` (`./programs/zstdcli.c`)
 
@@ -485,10 +485,10 @@ Lines with the largest change in contribution to each function's self instructio
 |  Change | Delta |            % | Instructions | Location                                     |
 | ------: | ----: | -----------: | -----------: | -------------------------------------------- |
 |  -77.8% |    -7 | 0.1% → <0.1% |        9 → 2 | `./lib/compress/zstdmt_compress.c:755 → 771` |
-| removed |    -4 | <0.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:746`       |
 |     new |    +4 | 0.0% → <0.1% |        0 → 4 | `./lib/compress/zstdmt_compress.c:733`       |
+| removed |    -4 | <0.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:746`       |
 | removed |    -2 | <0.1% → 0.0% |        2 → 0 | `./lib/compress/zstdmt_compress.c:620`       |
-| removed |    -2 | <0.1% → 0.0% |        2 → 0 | `./lib/compress/zstdmt_compress.c:737`       |
+|     new |    +2 | 0.0% → <0.1% |        0 → 2 | `./lib/compress/zstdmt_compress.c:728`       |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/common/mem.h`)
 
@@ -528,12 +528,6 @@ Lines with the largest change in contribution to each function's self instructio
 | -----: | ----: | ----------: | -----------: | ---------------------------------- |
 |  -6.7% |    -1 | 9.0% → 8.4% |      15 → 14 | `./programs/zstdcli.c:1591 → 1624` |
 
-##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |             % | Instructions | Location                                   |
-| -----: | ----: | ------------: | -----------: | ------------------------------------------ |
-| -10.0% |    -1 | 13.7% → 12.5% |       10 → 9 | `./lib/compress/zstd_compress.c:367 → 360` |
-
 ##### `ZSTDMT_createJobsTable` (`./lib/compress/zstdmt_compress.c`)
 
 |  Change | Delta |             % | Instructions | Location                        |
@@ -563,8 +557,8 @@ Functions with the largest increase in instructions recorded within the function
 |     +2.4% | +925,823 | 96.9% → 97.0% | 38,347,827 → 39,273,650 | `ZSTD_compress_frameChunk`      | `./lib/compress/zstd_compress.c`           |
 | +99963.9% | +753,728 |  <0.1% → 1.9% |           754 → 754,482 | `ZSTDMT_compressionJob`         | `./lib/compress/zstdmt_compress.c`         |
 |       new | +624,008 |   0.0% → 1.5% |             0 → 624,008 | `ZSTD_recordFingerprint_43`     | `./lib/compress/zstd_preSplit.c`           |
-|     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,568 → 19,170,285 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
 |     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,635 → 19,170,352 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress.c`           |
+|     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,568 → 19,170,285 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
 |       new | +449,422 |   0.0% → 1.1% |             0 → 449,422 | `ZSTD_splitBlock`               | `./lib/compress/zstd_preSplit.c`           |
 |     +2.1% | +407,106 | 49.8% → 49.7% | 19,696,431 → 20,103,537 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress.c`           |
 |     +2.1% | +407,106 | 49.8% → 49.7% | 19,696,318 → 20,103,424 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress_internal.h`  |
@@ -575,8 +569,8 @@ Functions with the largest increase in instructions recorded within the function
 |       new |     +822 |  0.0% → <0.1% |                 0 → 822 | `0x0000000000008840`            | `./programs/zstd`                          |
 |       ~0% |     +488 |   4.9% → 4.8% |   1,935,430 → 1,935,918 | `HIST_countFast_wksp`           | `./lib/compress/hist.c`                    |
 |       ~0% |     +439 |   3.5% → 3.4% |   1,376,670 → 1,377,109 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
-|       ~0% |     +396 | 30.6% → 29.9% | 12,118,064 → 12,118,460 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
 |       ~0% |     +396 | 30.6% → 29.9% | 12,117,184 → 12,117,580 | `ZSTD_encodeSequences`          | `./lib/common/bitstream.h`                 |
+|       ~0% |     +396 | 30.6% → 29.9% | 12,118,064 → 12,118,460 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
 |       ~0% |     +396 | 30.6% → 29.9% | 12,119,320 → 12,119,716 | `ZSTD_encodeSequences`          | `./lib/compress/zstd_compress_sequences.c` |
 |       ~0% |     +257 | 11.5% → 11.2% |   4,530,626 → 4,530,883 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`           |
 |       new |     +251 |  0.0% → <0.1% |                 0 → 251 | `ZSTD_checkCParams`             | `./lib/compress/zstd_compress.c`           |
@@ -588,8 +582,8 @@ Functions with the largest increase in instructions recorded within the function
 |     +2.4% | +925,823 | 96.9% → 97.0% | 38,347,827 → 39,273,650 | `ZSTD_compress_frameChunk`      | `./lib/compress/zstd_compress.c`           |
 | +99963.9% | +753,728 |  <0.1% → 1.9% |           754 → 754,482 | `ZSTDMT_compressionJob`         | `./lib/compress/zstdmt_compress.c`         |
 |       new | +624,008 |   0.0% → 1.5% |             0 → 624,008 | `ZSTD_recordFingerprint_43`     | `./lib/compress/zstd_preSplit.c`           |
-|     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,568 → 19,170,285 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
 |     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,635 → 19,170,352 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress.c`           |
+|     +2.8% | +518,717 | 47.2% → 47.4% | 18,651,568 → 19,170,285 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
 |       new | +449,422 |   0.0% → 1.1% |             0 → 449,422 | `ZSTD_splitBlock`               | `./lib/compress/zstd_preSplit.c`           |
 |     +2.1% | +407,106 | 49.8% → 49.7% | 19,696,431 → 20,103,537 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress.c`           |
 |     +2.1% | +407,106 | 49.8% → 49.7% | 19,696,318 → 20,103,424 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress_internal.h`  |
@@ -599,8 +593,8 @@ Functions with the largest increase in instructions recorded within the function
 |       new |     +822 |  0.0% → <0.1% |                 0 → 822 | `0x0000000000008840`            | `./programs/zstd`                          |
 |       ~0% |     +488 |   4.9% → 4.8% |   1,935,430 → 1,935,918 | `HIST_countFast_wksp`           | `./lib/compress/hist.c`                    |
 |       ~0% |     +439 |   3.5% → 3.4% |   1,376,670 → 1,377,109 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
-|       ~0% |     +396 | 30.6% → 29.9% | 12,118,064 → 12,118,460 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
 |       ~0% |     +396 | 30.6% → 29.9% | 12,117,184 → 12,117,580 | `ZSTD_encodeSequences`          | `./lib/common/bitstream.h`                 |
+|       ~0% |     +396 | 30.6% → 29.9% | 12,118,064 → 12,118,460 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
 |       ~0% |     +396 | 30.6% → 29.9% | 12,119,320 → 12,119,716 | `ZSTD_encodeSequences`          | `./lib/compress/zstd_compress_sequences.c` |
 |       ~0% |     +257 | 11.5% → 11.2% |   4,530,626 → 4,530,883 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`           |
 |       new |     +251 |  0.0% → <0.1% |                 0 → 251 | `ZSTD_checkCParams`             | `./lib/compress/zstd_compress.c`           |
@@ -611,12 +605,12 @@ Functions with the largest increase in instructions recorded within the function
 | Change |   Delta |            % |    Instructions | Function               | Location                                         |
 | -----: | ------: | -----------: | --------------: | ---------------------- | ------------------------------------------------ |
 | +20.4% | +15,587 |         0.2% | 76,590 → 92,177 | `__GI_memset`          | `sysdeps/aarch64/memset.S`                       |
+|  +0.1% |     +55 |         0.2% | 85,718 → 85,773 | `__GI___tunables_init` | `elf/elf/dl-tunables.c`                          |
+|  +0.1% |     +55 |         0.2% | 86,446 → 86,501 | `_dl_start`            | `elf/elf/do-rel.h`                               |
 |  +0.1% |     +55 |         0.2% | 86,681 → 86,736 | `_dl_start`            | `elf/get-dynamic-info.h`                         |
+|  +0.1% |     +55 |         0.2% | 80,883 → 80,938 | `_dl_sysdep_start`     | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
 |  +0.1% |     +55 |         0.2% | 86,003 → 86,058 | `_dl_sysdep_start`     | `sysdeps/unix/sysv/linux/dl-sysdep.c`            |
 |  +0.1% |     +55 |         0.2% | 80,782 → 80,837 | `dl_main`              | `elf/elf/rtld.c`                                 |
-|  +0.1% |     +55 |         0.2% | 86,446 → 86,501 | `_dl_start`            | `elf/elf/do-rel.h`                               |
-|  +0.1% |     +55 |         0.2% | 85,718 → 85,773 | `__GI___tunables_init` | `elf/elf/dl-tunables.c`                          |
-|  +0.1% |     +55 |         0.2% | 80,883 → 80,938 | `_dl_sysdep_start`     | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
 |  +0.2% |     +28 |        <0.1% | 12,356 → 12,384 | `_dl_relocate_object`  | `sysdeps/generic/ldsodefs.h`                     |
 |  +0.6% |     +14 |        <0.1% |   2,523 → 2,537 | `_dl_relocate_object`  | `elf/elf/do-rel.h`                               |
 |  +0.5% |     +13 |        <0.1% |   2,526 → 2,539 | `handle_preload_list`  | `elf/elf/rtld.c`                                 |
@@ -631,70 +625,70 @@ Functions with the largest decrease in instructions recorded within the function
 
 |  Change |  Delta |            % |          Instructions | Function                                          | Location                                  |
 | ------: | -----: | -----------: | --------------------: | ------------------------------------------------- | ----------------------------------------- |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     894,608 → 889,585 | `HUF_compress_internal`                           | `./lib/compress/huf_compress.c`           |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     894,944 → 889,921 | `HUF_compress4X_repeat`                           | `./lib/compress/huf_compress.c`           |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     897,920 → 892,897 | `ZSTD_compressLiterals`                           | `./lib/compress/zstd_compress_literals.c` |
 |   -0.6% | -5,023 |  2.3% → 2.2% |     894,080 → 889,057 | `HIST_count_wksp`                                 | `./lib/compress/hist.c`                   |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     894,944 → 889,921 | `HUF_compress4X_repeat`                           | `./lib/compress/huf_compress.c`           |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     894,608 → 889,585 | `HUF_compress_internal`                           | `./lib/compress/huf_compress.c`           |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     897,920 → 892,897 | `ZSTD_compressLiterals`                           | `./lib/compress/zstd_compress_literals.c` |
 |   -0.2% | -4,535 |  7.2% → 7.0% | 2,829,254 → 2,824,719 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                   |
-|   -0.7% | -3,124 |         1.1% |     429,016 → 425,892 | `HUF_compressCTable_internal.isra.0`              | `./lib/compress/huf_compress.c`           |
 |   -0.7% | -3,124 |         1.1% |     428,768 → 425,644 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`           |
+|   -0.7% | -3,124 |         1.1% |     429,016 → 425,892 | `HUF_compressCTable_internal.isra.0`              | `./lib/compress/huf_compress.c`           |
 | removed |   -822 | <0.1% → 0.0% |               822 → 0 | `0x0000000000008740`                              | `./programs/zstd`                         |
 |   -8.4% |   -820 |        <0.1% |         9,792 → 8,972 | `HUF_simpleQuickSort`                             | `./lib/compress/huf_compress.c`           |
 |     ~0% |   -279 |  3.5% → 3.4% | 1,370,282 → 1,370,003 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h` |
-|   -0.1% |   -241 |         0.7% |     277,173 → 276,932 | `_dl_init`                                        | `elf/elf/dl-init.c`                       |
 |   -0.1% |   -241 |         0.7% |     276,150 → 275,909 | `(below main)`                                    | `./programs/zstd`                         |
-|   -0.1% |   -241 |         0.7% |     283,536 → 283,295 | `_dl_runtime_resolve`                             | `sysdeps/aarch64/dl-trampoline.S`         |
-|   -0.1% |   -241 |         0.7% |     275,441 → 275,200 | `__libc_start_main@@GLIBC_2.34`                   | `csu/libc-start.c`                        |
-|   -0.1% |   -241 |         0.7% |     274,481 → 274,240 | `main`                                            | `./programs/zstdcli.c`                    |
-|   -0.1% |   -241 |         0.7% |     271,657 → 271,416 | `FIO_createPreferences`                           | `./programs/fileio.c`                     |
+|   -0.1% |   -241 |         0.7% |     274,544 → 274,303 | `(below main)`                                    | `sysdeps/nptl/libc_start_call_main.h`     |
 |   -0.1% |   -241 |         0.7% |     269,326 → 269,085 | `FIO_createContext`                               | `./programs/fileio.c`                     |
+|   -0.1% |   -241 |         0.7% |     271,657 → 271,416 | `FIO_createPreferences`                           | `./programs/fileio.c`                     |
 |   -0.1% |   -241 |         0.7% |     275,425 → 275,184 | `__cxa_atexit`                                    | `stdlib/stdlib/cxa_atexit.c`              |
 |   -0.1% |   -241 |         0.7% |     275,422 → 275,181 | `__internal_atexit`                               | `stdlib/stdlib/cxa_atexit.c`              |
-|   -0.1% |   -241 |         0.7% |     274,544 → 274,303 | `(below main)`                                    | `sysdeps/nptl/libc_start_call_main.h`     |
+|   -0.1% |   -241 |         0.7% |     275,441 → 275,200 | `__libc_start_main@@GLIBC_2.34`                   | `csu/libc-start.c`                        |
+|   -0.1% |   -241 |         0.7% |     277,173 → 276,932 | `_dl_init`                                        | `elf/elf/dl-init.c`                       |
+|   -0.1% |   -241 |         0.7% |     283,536 → 283,295 | `_dl_runtime_resolve`                             | `sysdeps/aarch64/dl-trampoline.S`         |
+|   -0.1% |   -241 |         0.7% |     274,481 → 274,240 | `main`                                            | `./programs/zstdcli.c`                    |
 
 ##### Ours
 
 |  Change |  Delta |            % |          Instructions | Function                                          | Location                                  |
 | ------: | -----: | -----------: | --------------------: | ------------------------------------------------- | ----------------------------------------- |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     894,608 → 889,585 | `HUF_compress_internal`                           | `./lib/compress/huf_compress.c`           |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     894,944 → 889,921 | `HUF_compress4X_repeat`                           | `./lib/compress/huf_compress.c`           |
-|   -0.6% | -5,023 |  2.3% → 2.2% |     897,920 → 892,897 | `ZSTD_compressLiterals`                           | `./lib/compress/zstd_compress_literals.c` |
 |   -0.6% | -5,023 |  2.3% → 2.2% |     894,080 → 889,057 | `HIST_count_wksp`                                 | `./lib/compress/hist.c`                   |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     894,944 → 889,921 | `HUF_compress4X_repeat`                           | `./lib/compress/huf_compress.c`           |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     894,608 → 889,585 | `HUF_compress_internal`                           | `./lib/compress/huf_compress.c`           |
+|   -0.6% | -5,023 |  2.3% → 2.2% |     897,920 → 892,897 | `ZSTD_compressLiterals`                           | `./lib/compress/zstd_compress_literals.c` |
 |   -0.2% | -4,535 |  7.2% → 7.0% | 2,829,254 → 2,824,719 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                   |
-|   -0.7% | -3,124 |         1.1% |     429,016 → 425,892 | `HUF_compressCTable_internal.isra.0`              | `./lib/compress/huf_compress.c`           |
 |   -0.7% | -3,124 |         1.1% |     428,768 → 425,644 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`           |
+|   -0.7% | -3,124 |         1.1% |     429,016 → 425,892 | `HUF_compressCTable_internal.isra.0`              | `./lib/compress/huf_compress.c`           |
 | removed |   -822 | <0.1% → 0.0% |               822 → 0 | `0x0000000000008740`                              | `./programs/zstd`                         |
 |   -8.4% |   -820 |        <0.1% |         9,792 → 8,972 | `HUF_simpleQuickSort`                             | `./lib/compress/huf_compress.c`           |
 |     ~0% |   -279 |  3.5% → 3.4% | 1,370,282 → 1,370,003 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h` |
 |   -0.1% |   -241 |         0.7% |     276,150 → 275,909 | `(below main)`                                    | `./programs/zstd`                         |
-|   -0.1% |   -241 |         0.7% |     274,481 → 274,240 | `main`                                            | `./programs/zstdcli.c`                    |
-|   -0.1% |   -241 |         0.7% |     271,657 → 271,416 | `FIO_createPreferences`                           | `./programs/fileio.c`                     |
 |   -0.1% |   -241 |         0.7% |     269,326 → 269,085 | `FIO_createContext`                               | `./programs/fileio.c`                     |
+|   -0.1% |   -241 |         0.7% |     271,657 → 271,416 | `FIO_createPreferences`                           | `./programs/fileio.c`                     |
+|   -0.1% |   -241 |         0.7% |     274,481 → 274,240 | `main`                                            | `./programs/zstdcli.c`                    |
 |     ~0% |   -231 |  6.6% → 6.4% | 2,594,708 → 2,594,477 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress.c`          |
 |   -6.3% |   -120 |        <0.1% |         1,891 → 1,771 | `UTIL_allocateFileNamesTable`                     | `./programs/util.c`                       |
 |     ~0% |    -98 |         0.6% |     235,987 → 235,889 | `FIO_compressFilename_srcFile`                    | `./programs/fileio.c`                     |
-|     ~0% |    -94 |  0.7% → 0.6% |     259,761 → 259,667 | `UTIL_getFileSize`                                | `./programs/util.c`                       |
-|     ~0% |    -94 |  0.7% → 0.6% |     259,082 → 258,988 | `FIO_createCResources`                            | `./programs/fileio.c`                     |
 |     ~0% |    -94 |  0.7% → 0.6% |     259,779 → 259,685 | `FIO_compressFilename`                            | `./programs/fileio.c`                     |
+|     ~0% |    -94 |  0.7% → 0.6% |     259,082 → 258,988 | `FIO_createCResources`                            | `./programs/fileio.c`                     |
+|     ~0% |    -94 |  0.7% → 0.6% |     259,761 → 259,667 | `UTIL_getFileSize`                                | `./programs/util.c`                       |
 
 ##### Native
 
 |  Change | Delta |            % |      Instructions | Function                         | Location                              |
 | ------: | ----: | -----------: | ----------------: | -------------------------------- | ------------------------------------- |
-|   -0.1% |  -241 |         0.7% | 277,173 → 276,932 | `_dl_init`                       | `elf/elf/dl-init.c`                   |
-|   -0.1% |  -241 |         0.7% | 283,536 → 283,295 | `_dl_runtime_resolve`            | `sysdeps/aarch64/dl-trampoline.S`     |
-|   -0.1% |  -241 |         0.7% | 275,441 → 275,200 | `__libc_start_main@@GLIBC_2.34`  | `csu/libc-start.c`                    |
+|   -0.1% |  -241 |         0.7% | 274,544 → 274,303 | `(below main)`                   | `sysdeps/nptl/libc_start_call_main.h` |
 |   -0.1% |  -241 |         0.7% | 275,425 → 275,184 | `__cxa_atexit`                   | `stdlib/stdlib/cxa_atexit.c`          |
 |   -0.1% |  -241 |         0.7% | 275,422 → 275,181 | `__internal_atexit`              | `stdlib/stdlib/cxa_atexit.c`          |
-|   -0.1% |  -241 |         0.7% | 274,544 → 274,303 | `(below main)`                   | `sysdeps/nptl/libc_start_call_main.h` |
-|   -0.1% |  -186 |         0.9% | 363,936 → 363,750 | `_dl_start`                      | `elf/elf/rtld.c`                      |
+|   -0.1% |  -241 |         0.7% | 275,441 → 275,200 | `__libc_start_main@@GLIBC_2.34`  | `csu/libc-start.c`                    |
+|   -0.1% |  -241 |         0.7% | 277,173 → 276,932 | `_dl_init`                       | `elf/elf/dl-init.c`                   |
+|   -0.1% |  -241 |         0.7% | 283,536 → 283,295 | `_dl_runtime_resolve`            | `sysdeps/aarch64/dl-trampoline.S`     |
 |   -0.1% |  -186 |         0.9% | 363,941 → 363,755 | `(below main)`                   | `sysdeps/aarch64/dl-start.S`          |
+|   -0.1% |  -186 |         0.9% | 363,936 → 363,750 | `_dl_start`                      | `elf/elf/rtld.c`                      |
 |  -33.0% |  -125 |        <0.1% |         379 → 254 | `strcmp (libc.so.6)`             | `sysdeps/aarch64/strcmp.S`            |
 |  -50.0% |  -106 |        <0.1% |         212 → 106 | `getenv`                         | `stdlib/stdlib/getenv.c`              |
 |     ~0% |   -64 |         0.5% | 183,023 → 182,959 | `__GI_memcpy`                    | `sysdeps/aarch64/memcpy.S`            |
-|   -1.7% |   -32 |        <0.1% |     1,866 → 1,834 | `new_do_write`                   | `libio/libio/fileops.c`               |
 |   -3.9% |   -32 |        <0.1% |         819 → 787 | `_IO_default_xsputn`             | `libio/libio/genops.c`                |
 |   -2.0% |   -32 |        <0.1% |     1,622 → 1,590 | `_IO_do_write@@GLIBC_2.17`       | `libio/libio/fileops.c`               |
+|   -1.7% |   -32 |        <0.1% |     1,866 → 1,834 | `new_do_write`                   | `libio/libio/fileops.c`               |
 |  -50.0% |   -20 |        <0.1% |           40 → 20 | `__GI_strlen`                    | `sysdeps/aarch64/strlen.S`            |
 |   -0.1% |   -11 |        <0.1% |     8,444 → 8,433 | `__pthread_mutex_unlock_usercnt` | `nptl/nptl/pthread_mutex_unlock.c`    |
 | removed |   -10 | <0.1% → 0.0% |            10 → 0 | `0x000000000010c4e8`             | `<unknown>`                           |
@@ -753,8 +747,8 @@ Callers with the largest change in contribution to each function's total instruc
 
 | Change |    Delta |      % |            Instructions |             Calls | Caller                          | Location                                  |
 | -----: | -------: | -----: | ----------------------: | ----------------: | ------------------------------- | ----------------------------------------- |
-|  +1.5% | +301,189 | 100.0% | 20,043,157 → 20,344,346 | 122,209 → 122,215 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
 |  +1.5% | +301,189 | 100.0% | 20,042,901 → 20,344,090 |                 8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|  +1.5% | +301,189 | 100.0% | 20,043,157 → 20,344,346 | 122,209 → 122,215 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_double_fast.c`)
 
@@ -790,18 +784,18 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | -----: | --------------------: | ----: | -------------------------- | ----------------------- |
 |    ~0% |  +439 | 100.0% | 1,376,670 → 1,377,109 |    24 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
 
+##### `ZSTD_encodeSequences` (`./lib/common/bitstream.h`)
+
+| Change | Delta |      % |            Instructions | Calls | Caller                 | Location                   |
+| -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | -------------------------- |
+|    ~0% |  +396 | 100.0% | 12,116,392 → 12,116,788 |     8 | `ZSTD_encodeSequences` | `./lib/common/bitstream.h` |
+|    ~0% |  +396 | 100.0% | 12,117,184 → 12,117,580 |     8 | `ZSTD_encodeSequences` | `./lib/common/mem.h`       |
+
 ##### `ZSTD_encodeSequences` (`./lib/common/mem.h`)
 
 | Change | Delta |      % |            Instructions | Calls | Caller                 | Location                                   |
 | -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | ------------------------------------------ |
 |    ~0% |  +396 | 100.0% | 12,118,064 → 12,118,460 |     8 | `ZSTD_encodeSequences` | `./lib/compress/zstd_compress_sequences.c` |
-
-##### `ZSTD_encodeSequences` (`./lib/common/bitstream.h`)
-
-| Change | Delta |      % |            Instructions | Calls | Caller                 | Location                   |
-| -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | -------------------------- |
-|    ~0% |  +396 | 100.0% | 12,117,184 → 12,117,580 |     8 | `ZSTD_encodeSequences` | `./lib/common/mem.h`       |
-|    ~0% |  +396 | 100.0% | 12,116,392 → 12,116,788 |     8 | `ZSTD_encodeSequences` | `./lib/common/bitstream.h` |
 
 ##### `ZSTD_checkCParams` (`./lib/compress/zstd_compress.c`)
 
@@ -815,12 +809,31 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | ----: | ----------------: | ----: | ---------------------- | ------------------------------- |
 |  +0.1% |  +141 | 91.6% | 228,349 → 228,490 |    32 | `FSE_buildCTable_wksp` | `./lib/compress/fse_compress.c` |
 
+##### `__GI___tunables_init` (`elf/elf/dl-tunables.c`)
+
+| Change | Delta |      % |    Instructions | Calls | Caller             | Location                              |
+| -----: | ----: | -----: | --------------: | ----: | ------------------ | ------------------------------------- |
+|  +0.1% |   +55 | 100.0% | 85,718 → 85,773 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/dl-sysdep.c` |
+
+##### `_dl_start` (`elf/elf/do-rel.h`)
+
+| Change | Delta |      % |    Instructions | Calls | Caller      | Location                 |
+| -----: | ----: | -----: | --------------: | ----: | ----------- | ------------------------ |
+|  +0.1% |   +55 |  99.6% | 86,086 → 86,141 |     1 | `_dl_start` | `elf/elf/do-rel.h`       |
+|  +0.1% |   +55 | 100.0% | 86,446 → 86,501 |     1 | `_dl_start` | `elf/get-dynamic-info.h` |
+
 ##### `_dl_start` (`elf/get-dynamic-info.h`)
 
 | Change | Delta |      % |    Instructions | Calls | Caller      | Location                 |
 | -----: | ----: | -----: | --------------: | ----: | ----------- | ------------------------ |
 |  +0.1% |   +55 | 100.0% | 86,681 → 86,736 |     1 | `_dl_start` | `elf/elf/rtld.c`         |
 |  +0.1% |   +55 |  99.9% | 86,613 → 86,668 |     1 | `_dl_start` | `elf/get-dynamic-info.h` |
+
+##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/aarch64/cpu-features.c`)
+
+| Change | Delta |      % |    Instructions | Calls | Caller                 | Location                |
+| -----: | ----: | -----: | --------------: | ----: | ---------------------- | ----------------------- |
+|  +0.1% |   +55 | 100.0% | 80,883 → 80,938 |     1 | `__GI___tunables_init` | `elf/elf/dl-tunables.c` |
 
 ##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/dl-sysdep.c`)
 
@@ -832,27 +845,8 @@ Callers with the largest change in contribution to each function's total instruc
 
 | Change | Delta |      % |    Instructions | Calls | Caller             | Location                                         |
 | -----: | ----: | -----: | --------------: | ----: | ------------------ | ------------------------------------------------ |
-|  +0.1% |   +55 |  99.9% | 80,722 → 80,777 |     1 | `dl_main`          | `elf/elf/rtld.c`                                 |
 |  +0.1% |   +55 | 100.0% | 80,782 → 80,837 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
-
-##### `_dl_start` (`elf/elf/do-rel.h`)
-
-| Change | Delta |      % |    Instructions | Calls | Caller      | Location                 |
-| -----: | ----: | -----: | --------------: | ----: | ----------- | ------------------------ |
-|  +0.1% |   +55 | 100.0% | 86,446 → 86,501 |     1 | `_dl_start` | `elf/get-dynamic-info.h` |
-|  +0.1% |   +55 |  99.6% | 86,086 → 86,141 |     1 | `_dl_start` | `elf/elf/do-rel.h`       |
-
-##### `__GI___tunables_init` (`elf/elf/dl-tunables.c`)
-
-| Change | Delta |      % |    Instructions | Calls | Caller             | Location                              |
-| -----: | ----: | -----: | --------------: | ----: | ------------------ | ------------------------------------- |
-|  +0.1% |   +55 | 100.0% | 85,718 → 85,773 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/dl-sysdep.c` |
-
-##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/aarch64/cpu-features.c`)
-
-| Change | Delta |      % |    Instructions | Calls | Caller                 | Location                |
-| -----: | ----: | -----: | --------------: | ----: | ---------------------- | ----------------------- |
-|  +0.1% |   +55 | 100.0% | 80,883 → 80,938 |     1 | `__GI___tunables_init` | `elf/elf/dl-tunables.c` |
+|  +0.1% |   +55 |  99.9% | 80,722 → 80,777 |     1 | `dl_main`          | `elf/elf/rtld.c`                                 |
 
 ##### `handle_preload_list` (`elf/elf/rtld.c`)
 
@@ -878,6 +872,12 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | ------------: | -----------: | ----: | --------------------- | --------------------------------- |
 |  +0.8% |    +5 | 26.2% → 26.4% |    627 → 632 |     1 | `_dl_runtime_resolve` | `sysdeps/aarch64/dl-trampoline.S` |
 
+##### `HIST_count_wksp` (`./lib/compress/hist.c`)
+
+| Change |  Delta |      % |      Instructions | Calls | Caller                  | Location                        |
+| -----: | -----: | -----: | ----------------: | ----: | ----------------------- | ------------------------------- |
+|  -0.6% | -5,023 | 100.0% | 894,080 → 889,057 |     8 | `HUF_compress_internal` | `./lib/compress/huf_compress.c` |
+
 ##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
 
 | Change |  Delta |             % |      Instructions | Calls | Caller                     | Location                        |
@@ -890,12 +890,6 @@ Callers with the largest change in contribution to each function's total instruc
 | Change |  Delta |     % |      Instructions | Calls | Caller                  | Location                                  |
 | -----: | -----: | ----: | ----------------: | ----: | ----------------------- | ----------------------------------------- |
 |  -0.6% | -5,023 | 99.7% | 895,240 → 890,217 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
-
-##### `HIST_count_wksp` (`./lib/compress/hist.c`)
-
-| Change |  Delta |      % |      Instructions | Calls | Caller                  | Location                        |
-| -----: | -----: | -----: | ----------------: | ----: | ----------------------- | ------------------------------- |
-|  -0.6% | -5,023 | 100.0% | 894,080 → 889,057 |     8 | `HUF_compress_internal` | `./lib/compress/huf_compress.c` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
@@ -930,53 +924,29 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | -----: | --------------------: | ----: | ----------------- | -------------------------------- |
 |    ~0% |  -279 | 100.0% | 1,370,282 → 1,370,003 |     8 | `ZSTD_seqToCodes` | `./lib/compress/zstd_compress.c` |
 
-##### `_dl_init` (`elf/elf/dl-init.c`)
-
-| Change | Delta |      % |      Instructions | Calls | Caller      | Location         |
-| -----: | ----: | -----: | ----------------: | ----: | ----------- | ---------------- |
-|  -0.1% |  -241 | 100.0% | 277,173 → 276,932 |     1 | `_dl_start` | `elf/elf/rtld.c` |
-
 ##### `(below main)` (`./programs/zstd`)
 
 | Change | Delta |      % |      Instructions | Calls | Caller     | Location            |
 | -----: | ----: | -----: | ----------------: | ----: | ---------- | ------------------- |
 |  -0.1% |  -241 | 100.0% | 276,150 → 275,909 |     1 | `_dl_init` | `elf/elf/dl-init.c` |
 
-##### `_dl_runtime_resolve` (`sysdeps/aarch64/dl-trampoline.S`)
+##### `(below main)` (`sysdeps/nptl/libc_start_call_main.h`)
 
-|  Change | Delta |           % |      Instructions | Calls | Caller               | Location                         |
-| ------: | ----: | ----------: | ----------------: | ----: | -------------------- | -------------------------------- |
-| removed |  -775 | 0.3% → 0.0% |           775 → 0 | 1 → 0 | `0x0000000000008740` | `./programs/zstd`                |
-|     new |  +775 | 0.0% → 0.3% |           0 → 775 | 0 → 1 | `0x0000000000008840` | `./programs/zstd`                |
-|   -0.1% |  -241 |       97.4% | 276,129 → 275,888 |     1 | `(below main)`       | `./programs/zstd`                |
-|   +0.5% |    +5 |        0.4% |     1,054 → 1,059 |     1 | `malloc`             | `malloc/malloc/malloc.c`         |
-|   +0.4% |    +5 |        0.4% |     1,212 → 1,217 |     1 | `ZSTD_createCCtx`    | `./lib/compress/zstd_compress.c` |
-
-##### `__libc_start_main@@GLIBC_2.34` (`csu/libc-start.c`)
-
-| Change | Delta |      % |      Instructions | Calls | Caller                | Location                          |
-| -----: | ----: | -----: | ----------------: | ----: | --------------------- | --------------------------------- |
-|  -0.1% |  -241 | 100.0% | 275,441 → 275,200 |     1 | `_dl_runtime_resolve` | `sysdeps/aarch64/dl-trampoline.S` |
-|  -0.1% |  -241 |  99.9% | 275,296 → 275,055 |     1 | `__internal_atexit`   | `stdlib/stdlib/cxa_atexit.c`      |
-
-##### `main` (`./programs/zstdcli.c`)
-
-| Change | Delta |      % |      Instructions | Calls | Caller              | Location                              |
-| -----: | ----: | -----: | ----------------: | ----: | ------------------- | ------------------------------------- |
-|  -0.1% |  -241 |  97.8% | 268,420 → 268,179 |     1 | `FIO_createContext` | `./programs/fileio.c`                 |
-|  -0.1% |  -241 | 100.0% | 274,481 → 274,240 |     1 | `(below main)`      | `sysdeps/nptl/libc_start_call_main.h` |
-
-##### `FIO_createPreferences` (`./programs/fileio.c`)
-
-| Change | Delta |      % |      Instructions | Calls | Caller | Location               |
-| -----: | ----: | -----: | ----------------: | ----: | ------ | ---------------------- |
-|  -0.1% |  -241 | 100.0% | 271,657 → 271,416 |     1 | `main` | `./programs/zstdcli.c` |
+| Change | Delta |      % |      Instructions | Calls | Caller                          | Location           |
+| -----: | ----: | -----: | ----------------: | ----: | ------------------------------- | ------------------ |
+|  -0.1% |  -241 | 100.0% | 274,544 → 274,303 |     1 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c` |
 
 ##### `FIO_createContext` (`./programs/fileio.c`)
 
 | Change | Delta |      % |      Instructions | Calls | Caller                  | Location              |
 | -----: | ----: | -----: | ----------------: | ----: | ----------------------- | --------------------- |
 |  -0.1% |  -241 | 100.0% | 269,326 → 269,085 |     1 | `FIO_createPreferences` | `./programs/fileio.c` |
+
+##### `FIO_createPreferences` (`./programs/fileio.c`)
+
+| Change | Delta |      % |      Instructions | Calls | Caller | Location               |
+| -----: | ----: | -----: | ----------------: | ----: | ------ | ---------------------- |
+|  -0.1% |  -241 | 100.0% | 271,657 → 271,416 |     1 | `main` | `./programs/zstdcli.c` |
 
 ##### `__cxa_atexit` (`stdlib/stdlib/cxa_atexit.c`)
 
@@ -990,11 +960,35 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | -----: | ----------------: | ----: | -------------- | ---------------------------- |
 |  -0.1% |  -241 | 100.0% | 275,422 → 275,181 |     1 | `__cxa_atexit` | `stdlib/stdlib/cxa_atexit.c` |
 
-##### `(below main)` (`sysdeps/nptl/libc_start_call_main.h`)
+##### `__libc_start_main@@GLIBC_2.34` (`csu/libc-start.c`)
 
-| Change | Delta |      % |      Instructions | Calls | Caller                          | Location           |
-| -----: | ----: | -----: | ----------------: | ----: | ------------------------------- | ------------------ |
-|  -0.1% |  -241 | 100.0% | 274,544 → 274,303 |     1 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c` |
+| Change | Delta |      % |      Instructions | Calls | Caller                | Location                          |
+| -----: | ----: | -----: | ----------------: | ----: | --------------------- | --------------------------------- |
+|  -0.1% |  -241 |  99.9% | 275,296 → 275,055 |     1 | `__internal_atexit`   | `stdlib/stdlib/cxa_atexit.c`      |
+|  -0.1% |  -241 | 100.0% | 275,441 → 275,200 |     1 | `_dl_runtime_resolve` | `sysdeps/aarch64/dl-trampoline.S` |
+
+##### `_dl_init` (`elf/elf/dl-init.c`)
+
+| Change | Delta |      % |      Instructions | Calls | Caller      | Location         |
+| -----: | ----: | -----: | ----------------: | ----: | ----------- | ---------------- |
+|  -0.1% |  -241 | 100.0% | 277,173 → 276,932 |     1 | `_dl_start` | `elf/elf/rtld.c` |
+
+##### `_dl_runtime_resolve` (`sysdeps/aarch64/dl-trampoline.S`)
+
+|  Change | Delta |           % |      Instructions | Calls | Caller               | Location                         |
+| ------: | ----: | ----------: | ----------------: | ----: | -------------------- | -------------------------------- |
+| removed |  -775 | 0.3% → 0.0% |           775 → 0 | 1 → 0 | `0x0000000000008740` | `./programs/zstd`                |
+|     new |  +775 | 0.0% → 0.3% |           0 → 775 | 0 → 1 | `0x0000000000008840` | `./programs/zstd`                |
+|   -0.1% |  -241 |       97.4% | 276,129 → 275,888 |     1 | `(below main)`       | `./programs/zstd`                |
+|   +0.4% |    +5 |        0.4% |     1,212 → 1,217 |     1 | `ZSTD_createCCtx`    | `./lib/compress/zstd_compress.c` |
+|   +0.5% |    +5 |        0.4% |     1,054 → 1,059 |     1 | `malloc`             | `malloc/malloc/malloc.c`         |
+
+##### `main` (`./programs/zstdcli.c`)
+
+| Change | Delta |      % |      Instructions | Calls | Caller              | Location                              |
+| -----: | ----: | -----: | ----------------: | ----: | ------------------- | ------------------------------------- |
+|  -0.1% |  -241 | 100.0% | 274,481 → 274,240 |     1 | `(below main)`      | `sysdeps/nptl/libc_start_call_main.h` |
+|  -0.1% |  -241 |  97.8% | 268,420 → 268,179 |     1 | `FIO_createContext` | `./programs/fileio.c`                 |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress.c`)
 
@@ -1009,11 +1003,11 @@ Callers with the largest change in contribution to each function's total instruc
 |    ~0% |   -98 |        100.0% | 235,987 → 235,889 |     1 | `FIO_createCResources` | `./programs/fileio.c` |
 |    ~0% |   -25 | 92.9% → 93.0% | 219,348 → 219,323 |     1 | `UTIL_getFileSizeStat` | `./programs/util.c`   |
 
-##### `UTIL_getFileSize` (`./programs/util.c`)
+##### `FIO_compressFilename` (`./programs/fileio.c`)
 
-| Change | Delta |      % |      Instructions | Calls | Caller                 | Location              |
-| -----: | ----: | -----: | ----------------: | ----: | ---------------------- | --------------------- |
-|    ~0% |   -94 | 100.0% | 259,761 → 259,667 |     1 | `FIO_compressFilename` | `./programs/fileio.c` |
+| Change | Delta |    % |    Instructions | Calls | Caller                         | Location              |
+| -----: | ----: | ---: | --------------: | ----: | ------------------------------ | --------------------- |
+|    ~0% |    +2 | 5.3% | 13,756 → 13,758 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ##### `FIO_createCResources` (`./programs/fileio.c`)
 
@@ -1021,11 +1015,11 @@ Callers with the largest change in contribution to each function's total instruc
 | -----: | ----: | -----: | ----------------: | ----: | ------------------ | ------------------- |
 |    ~0% |   -94 | 100.0% | 259,082 → 258,988 |     1 | `UTIL_getFileSize` | `./programs/util.c` |
 
-##### `FIO_compressFilename` (`./programs/fileio.c`)
+##### `UTIL_getFileSize` (`./programs/util.c`)
 
-| Change | Delta |    % |    Instructions | Calls | Caller                         | Location              |
-| -----: | ----: | ---: | --------------: | ----: | ------------------------------ | --------------------- |
-|    ~0% |    +2 | 5.3% | 13,756 → 13,758 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+| Change | Delta |      % |      Instructions | Calls | Caller                 | Location              |
+| -----: | ----: | -----: | ----------------: | ----: | ---------------------- | --------------------- |
+|    ~0% |   -94 | 100.0% | 259,761 → 259,667 |     1 | `FIO_compressFilename` | `./programs/fileio.c` |
 
 ##### `_dl_start` (`elf/elf/rtld.c`)
 
@@ -1039,9 +1033,9 @@ Callers with the largest change in contribution to each function's total instruc
 | Change | Delta |             % | Instructions | Calls | Caller                         | Location                      |
 | -----: | ----: | ------------: | -----------: | ----: | ------------------------------ | ----------------------------- |
 | -54.3% |   -50 | 24.3% → 16.5% |      92 → 42 |     2 | `FIO_openSrcFile`              | `./programs/fileio.c`         |
-| -28.4% |   -25 | 23.2% → 24.8% |      88 → 63 |     3 | `main`                         | `./programs/zstdcli.c`        |
-| -54.3% |   -25 |  12.1% → 8.3% |      46 → 21 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c`         |
 | -37.3% |   -25 | 17.7% → 16.5% |      67 → 42 |     2 | `AIO_ReadPool_setFile`         | `./programs/fileio_asyncio.c` |
+| -54.3% |   -25 |  12.1% → 8.3% |      46 → 21 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c`         |
+| -28.4% |   -25 | 23.2% → 24.8% |      88 → 63 |     3 | `main`                         | `./programs/zstdcli.c`        |
 
 ##### `getenv` (`stdlib/stdlib/getenv.c`)
 
@@ -1101,17 +1095,17 @@ Callees with the largest change in contribution to each function's total instruc
 |    new | +613,655 | 0.0% → 98.3% |  0 → 613,655 |   0 → 7 | `ZSTD_recordFingerprint_43` | `./lib/compress/zstd_preSplit.c` |
 |    new |  +10,976 |  0.0% → 1.8% |   0 → 10,976 | 0 → 112 | `__GI_memset`               | `sysdeps/aarch64/memset.S`       |
 
-##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress_internal.h`)
-
-| Change |    Delta |      % |            Instructions | Calls | Callee                     | Location                         |
-| -----: | -------: | -----: | ----------------------: | ----: | -------------------------- | -------------------------------- |
-|  +2.8% | +518,717 | 100.0% | 18,651,550 → 19,170,267 |     1 | `ZSTD_compress_frameChunk` | `./lib/compress/zstd_compress.c` |
-
 ##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress.c`)
 
 | Change |    Delta |      % |            Instructions | Calls | Callee                    | Location                                  |
 | -----: | -------: | -----: | ----------------------: | ----: | ------------------------- | ----------------------------------------- |
 |  +2.8% | +518,717 | 100.0% | 18,651,568 → 19,170,285 |     1 | `ZSTD_compressEnd_public` | `./lib/compress/zstd_compress_internal.h` |
+
+##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress_internal.h`)
+
+| Change |    Delta |      % |            Instructions | Calls | Callee                     | Location                         |
+| -----: | -------: | -----: | ----------------------: | ----: | -------------------------- | -------------------------------- |
+|  +2.8% | +518,717 | 100.0% | 18,651,550 → 19,170,267 |     1 | `ZSTD_compress_frameChunk` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`)
 
@@ -1174,17 +1168,17 @@ Callees with the largest change in contribution to each function's total instruc
 |    ~0% |  +409 | 93.0% | 1,280,691 → 1,281,100 |    16 | `HIST_countFast_wksp` | `./lib/compress/hist.c`         |
 |    ~0% |   +30 |  6.9% |       95,363 → 95,393 |    24 | `FSE_normalizeCount`  | `./lib/compress/fse_compress.c` |
 
-##### `ZSTD_encodeSequences` (`./lib/common/mem.h`)
-
-| Change | Delta |      % |            Instructions | Calls | Callee                 | Location                   |
-| -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | -------------------------- |
-|    ~0% |  +396 | 100.0% | 12,117,184 → 12,117,580 |     8 | `ZSTD_encodeSequences` | `./lib/common/bitstream.h` |
-
 ##### `ZSTD_encodeSequences` (`./lib/common/bitstream.h`)
 
 | Change | Delta |      % |            Instructions | Calls | Callee                 | Location                   |
 | -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | -------------------------- |
 |    ~0% |  +396 | 100.0% | 12,116,392 → 12,116,788 |     8 | `ZSTD_encodeSequences` | `./lib/common/bitstream.h` |
+
+##### `ZSTD_encodeSequences` (`./lib/common/mem.h`)
+
+| Change | Delta |      % |            Instructions | Calls | Callee                 | Location                   |
+| -----: | ----: | -----: | ----------------------: | ----: | ---------------------- | -------------------------- |
+|    ~0% |  +396 | 100.0% | 12,117,184 → 12,117,580 |     8 | `ZSTD_encodeSequences` | `./lib/common/bitstream.h` |
 
 ##### `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`)
 
@@ -1211,12 +1205,31 @@ Callees with the largest change in contribution to each function's total instruc
 | -----: | ----: | ----: | ----------------: | ----: | ---------------------- | ------------------------------- |
 |  +0.1% |  +141 | 91.6% | 228,349 → 228,490 |    32 | `FSE_buildCTable_wksp` | `./lib/compress/fse_compress.c` |
 
+##### `__GI___tunables_init` (`elf/elf/dl-tunables.c`)
+
+| Change | Delta |     % |    Instructions | Calls | Callee             | Location                                         |
+| -----: | ----: | ----: | --------------: | ----: | ------------------ | ------------------------------------------------ |
+|  +0.1% |   +55 | 94.4% | 80,883 → 80,938 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
+
+##### `_dl_start` (`elf/elf/do-rel.h`)
+
+| Change | Delta |     % |    Instructions | Calls | Callee      | Location           |
+| -----: | ----: | ----: | --------------: | ----: | ----------- | ------------------ |
+|  +0.1% |   +55 | 99.6% | 86,086 → 86,141 |     1 | `_dl_start` | `elf/elf/do-rel.h` |
+|  +0.1% |   +55 | 99.6% | 86,071 → 86,126 |     1 | `_dl_start` | `elf/elf/rtld.c`   |
+
 ##### `_dl_start` (`elf/get-dynamic-info.h`)
 
 | Change | Delta |     % |    Instructions | Calls | Callee      | Location                 |
 | -----: | ----: | ----: | --------------: | ----: | ----------- | ------------------------ |
-|  +0.1% |   +55 | 99.9% | 86,613 → 86,668 |     1 | `_dl_start` | `elf/get-dynamic-info.h` |
 |  +0.1% |   +55 | 99.7% | 86,446 → 86,501 |     1 | `_dl_start` | `elf/elf/do-rel.h`       |
+|  +0.1% |   +55 | 99.9% | 86,613 → 86,668 |     1 | `_dl_start` | `elf/get-dynamic-info.h` |
+
+##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/aarch64/cpu-features.c`)
+
+| Change | Delta |     % |    Instructions | Calls | Callee    | Location         |
+| -----: | ----: | ----: | --------------: | ----: | --------- | ---------------- |
+|  +0.1% |   +55 | 99.9% | 80,782 → 80,837 |     1 | `dl_main` | `elf/elf/rtld.c` |
 
 ##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/dl-sysdep.c`)
 
@@ -1229,25 +1242,6 @@ Callees with the largest change in contribution to each function's total instruc
 | Change | Delta |     % |    Instructions | Calls | Callee    | Location         |
 | -----: | ----: | ----: | --------------: | ----: | --------- | ---------------- |
 |  +0.1% |   +55 | 99.9% | 80,722 → 80,777 |     1 | `dl_main` | `elf/elf/rtld.c` |
-
-##### `_dl_start` (`elf/elf/do-rel.h`)
-
-| Change | Delta |     % |    Instructions | Calls | Callee      | Location           |
-| -----: | ----: | ----: | --------------: | ----: | ----------- | ------------------ |
-|  +0.1% |   +55 | 99.6% | 86,086 → 86,141 |     1 | `_dl_start` | `elf/elf/do-rel.h` |
-|  +0.1% |   +55 | 99.6% | 86,071 → 86,126 |     1 | `_dl_start` | `elf/elf/rtld.c`   |
-
-##### `__GI___tunables_init` (`elf/elf/dl-tunables.c`)
-
-| Change | Delta |     % |    Instructions | Calls | Callee             | Location                                         |
-| -----: | ----: | ----: | --------------: | ----: | ------------------ | ------------------------------------------------ |
-|  +0.1% |   +55 | 94.4% | 80,883 → 80,938 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
-
-##### `_dl_sysdep_start` (`sysdeps/unix/sysv/linux/aarch64/cpu-features.c`)
-
-| Change | Delta |     % |    Instructions | Calls | Callee    | Location         |
-| -----: | ----: | ----: | --------------: | ----: | --------- | ---------------- |
-|  +0.1% |   +55 | 99.9% | 80,782 → 80,837 |     1 | `dl_main` | `elf/elf/rtld.c` |
 
 ##### `handle_preload_list` (`elf/elf/rtld.c`)
 
@@ -1269,11 +1263,11 @@ Callees with the largest change in contribution to each function's total instruc
 |  +0.5% |    +5 |  1.6% |   1,054 → 1,059 |     1 | `_dl_runtime_resolve`     | `sysdeps/aarch64/dl-trampoline.S` |
 |    ~0% |    +4 | 95.9% | 61,786 → 61,790 |     1 | `ZSTD_resetCCtx_internal` | `./lib/compress/zstd_cwksp.h`     |
 
-##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
+##### `HIST_count_wksp` (`./lib/compress/hist.c`)
 
-| Change |  Delta |     % |      Instructions | Calls | Callee            | Location                |
-| -----: | -----: | ----: | ----------------: | ----: | ----------------- | ----------------------- |
-|  -0.6% | -5,023 | 99.9% | 894,080 → 889,057 |     8 | `HIST_count_wksp` | `./lib/compress/hist.c` |
+| Change |  Delta |      % |      Instructions | Calls | Callee                     | Location                |
+| -----: | -----: | -----: | ----------------: | ----: | -------------------------- | ----------------------- |
+|  -0.6% | -5,023 | 100.0% | 893,896 → 888,873 |     8 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
 
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
@@ -1281,17 +1275,17 @@ Callees with the largest change in contribution to each function's total instruc
 | -----: | -----: | -----: | ----------------: | ----: | ----------------------- | ------------------------------- |
 |  -0.6% | -5,023 | 100.0% | 894,608 → 889,585 |     8 | `HUF_compress_internal` | `./lib/compress/huf_compress.c` |
 
+##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
+
+| Change |  Delta |     % |      Instructions | Calls | Callee            | Location                |
+| -----: | -----: | ----: | ----------------: | ----: | ----------------- | ----------------------- |
+|  -0.6% | -5,023 | 99.9% | 894,080 → 889,057 |     8 | `HIST_count_wksp` | `./lib/compress/hist.c` |
+
 ##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
 
 | Change |  Delta |     % |      Instructions | Calls | Callee                  | Location                                  |
 | -----: | -----: | ----: | ----------------: | ----: | ----------------------- | ----------------------------------------- |
 |  -0.6% | -5,023 | 99.7% | 895,240 → 890,217 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
-
-##### `HIST_count_wksp` (`./lib/compress/hist.c`)
-
-| Change |  Delta |      % |      Instructions | Calls | Callee                     | Location                |
-| -----: | -----: | -----: | ----------------: | ----: | -------------------------- | ----------------------- |
-|  -0.6% | -5,023 | 100.0% | 893,896 → 888,873 |     8 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
@@ -1301,17 +1295,17 @@ Callees with the largest change in contribution to each function's total instruc
 |    ~0% |   +439 | 48.7% → 48.8% | 1,376,670 → 1,377,109 |    24 | `ZSTD_buildCTable`      | `./lib/compress/zstd_compress_sequences.c` |
 |    ~0% |    -65 |          5.4% |     153,989 → 153,924 |     1 | `HUF_buildCTable_wksp`  | `./lib/compress/huf_compress.c`            |
 
-##### `HUF_compressCTable_internal.isra.0` (`./lib/compress/huf_compress.c`)
-
-| Change |  Delta |     % |      Instructions | Calls | Callee                                            | Location                        |
-| -----: | -----: | ----: | ----------------: | ----: | ------------------------------------------------- | ------------------------------- |
-|  -0.7% | -3,124 | 99.9% | 428,768 → 425,644 |     8 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c` |
-
 ##### `HUF_compress1X_usingCTable_internal.constprop.0` (`./lib/compress/huf_compress.c`)
 
 | Change |  Delta |     % |      Instructions | Calls | Callee                                            | Location                        |
 | -----: | -----: | ----: | ----------------: | ----: | ------------------------------------------------- | ------------------------------- |
 |  -0.7% | -2,353 | 75.0% | 321,697 → 319,344 |    16 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c` |
+
+##### `HUF_compressCTable_internal.isra.0` (`./lib/compress/huf_compress.c`)
+
+| Change |  Delta |     % |      Instructions | Calls | Callee                                            | Location                        |
+| -----: | -----: | ----: | ----------------: | ----: | ------------------------------------------------- | ------------------------------- |
+|  -0.7% | -3,124 | 99.9% | 428,768 → 425,644 |     8 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c` |
 
 ##### `0x0000000000008740` (`./programs/zstd`)
 
@@ -1327,53 +1321,29 @@ Callees with the largest change in contribution to each function's total instruc
 |      — |     — |  — |            — | 17 → 15 | `HUF_simpleQuickSort`  | `./lib/compress/huf_compress.c` |
 |      — |     — |  — |            — |   7 → 6 | `HUF_buildCTable_wksp` | `./lib/compress/huf_compress.c` |
 
-##### `_dl_init` (`elf/elf/dl-init.c`)
-
-| Change | Delta |     % |      Instructions | Calls | Callee         | Location          |
-| -----: | ----: | ----: | ----------------: | ----: | -------------- | ----------------- |
-|  -0.1% |  -241 | 99.6% | 276,150 → 275,909 |     1 | `(below main)` | `./programs/zstd` |
-
 ##### `(below main)` (`./programs/zstd`)
 
 | Change | Delta |      % |      Instructions | Calls | Callee                | Location                          |
 | -----: | ----: | -----: | ----------------: | ----: | --------------------- | --------------------------------- |
 |  -0.1% |  -241 | 100.0% | 276,129 → 275,888 |     1 | `_dl_runtime_resolve` | `sysdeps/aarch64/dl-trampoline.S` |
 
-##### `_dl_runtime_resolve` (`sysdeps/aarch64/dl-trampoline.S`)
+##### `(below main)` (`sysdeps/nptl/libc_start_call_main.h`)
 
-| Change | Delta |     % |      Instructions | Calls | Callee                          | Location                   |
-| -----: | ----: | ----: | ----------------: | ----: | ------------------------------- | -------------------------- |
-|  -0.1% |  -241 | 97.1% | 275,441 → 275,200 |     1 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c`         |
-|  +1.2% |    +5 |  0.2% |         428 → 433 |     1 | `__GI_memset`                   | `sysdeps/aarch64/memset.S` |
-|  +0.8% |    +5 |  0.2% |         627 → 632 |     1 | `calloc`                        | `malloc/malloc/malloc.c`   |
-
-##### `__libc_start_main@@GLIBC_2.34` (`csu/libc-start.c`)
-
-|  Change | Delta |            % |      Instructions | Calls | Callee               | Location                              |
-| ------: | ----: | -----------: | ----------------: | ----: | -------------------- | ------------------------------------- |
-|   -0.1% |  -241 |       100.0% | 275,425 → 275,184 |     1 | `__cxa_atexit`       | `stdlib/stdlib/cxa_atexit.c`          |
-|   -0.1% |  -241 |        99.7% | 274,544 → 274,303 |     1 | `(below main)`       | `sysdeps/nptl/libc_start_call_main.h` |
-| removed |   -11 | <0.1% → 0.0% |            11 → 0 | 1 → 0 | `0x0000000000008790` | `./programs/zstd`                     |
-|     new |   +11 | 0.0% → <0.1% |            0 → 11 | 0 → 1 | `0x0000000000008890` | `./programs/zstd`                     |
-
-##### `main` (`./programs/zstdcli.c`)
-
-| Change | Delta |     % |      Instructions | Calls | Callee                  | Location                   |
-| -----: | ----: | ----: | ----------------: | ----: | ----------------------- | -------------------------- |
-|  -0.1% |  -241 | 99.0% | 271,657 → 271,416 |     1 | `FIO_createPreferences` | `./programs/fileio.c`      |
-| -28.4% |   -25 | <0.1% |           88 → 63 |     3 | `strcmp (libc.so.6)`    | `sysdeps/aarch64/strcmp.S` |
-
-##### `FIO_createPreferences` (`./programs/fileio.c`)
-
-| Change | Delta |     % |      Instructions | Calls | Callee              | Location              |
-| -----: | ----: | ----: | ----------------: | ----: | ------------------- | --------------------- |
-|  -0.1% |  -241 | 99.1% | 269,326 → 269,085 |     1 | `FIO_createContext` | `./programs/fileio.c` |
+| Change | Delta |      % |      Instructions | Calls | Callee | Location               |
+| -----: | ----: | -----: | ----------------: | ----: | ------ | ---------------------- |
+|  -0.1% |  -241 | 100.0% | 274,481 → 274,240 |     1 | `main` | `./programs/zstdcli.c` |
 
 ##### `FIO_createContext` (`./programs/fileio.c`)
 
 | Change | Delta |     % |      Instructions | Calls | Callee | Location               |
 | -----: | ----: | ----: | ----------------: | ----: | ------ | ---------------------- |
 |  -0.1% |  -241 | 99.7% | 268,420 → 268,179 |     1 | `main` | `./programs/zstdcli.c` |
+
+##### `FIO_createPreferences` (`./programs/fileio.c`)
+
+| Change | Delta |     % |      Instructions | Calls | Callee              | Location              |
+| -----: | ----: | ----: | ----------------: | ----: | ------------------- | --------------------- |
+|  -0.1% |  -241 | 99.1% | 269,326 → 269,085 |     1 | `FIO_createContext` | `./programs/fileio.c` |
 
 ##### `__cxa_atexit` (`stdlib/stdlib/cxa_atexit.c`)
 
@@ -1389,11 +1359,35 @@ Callees with the largest change in contribution to each function's total instruc
 | removed |   -10 | <0.1% → 0.0% |            10 → 0 | 1 → 0 | `0x000000000010c4e8`            | `<unknown>`        |
 |     new |   +10 | 0.0% → <0.1% |            0 → 10 | 0 → 1 | `0x000000000010c580`            | `<unknown>`        |
 
-##### `(below main)` (`sysdeps/nptl/libc_start_call_main.h`)
+##### `__libc_start_main@@GLIBC_2.34` (`csu/libc-start.c`)
 
-| Change | Delta |      % |      Instructions | Calls | Callee | Location               |
-| -----: | ----: | -----: | ----------------: | ----: | ------ | ---------------------- |
-|  -0.1% |  -241 | 100.0% | 274,481 → 274,240 |     1 | `main` | `./programs/zstdcli.c` |
+|  Change | Delta |            % |      Instructions | Calls | Callee               | Location                              |
+| ------: | ----: | -----------: | ----------------: | ----: | -------------------- | ------------------------------------- |
+|   -0.1% |  -241 |        99.7% | 274,544 → 274,303 |     1 | `(below main)`       | `sysdeps/nptl/libc_start_call_main.h` |
+|   -0.1% |  -241 |       100.0% | 275,425 → 275,184 |     1 | `__cxa_atexit`       | `stdlib/stdlib/cxa_atexit.c`          |
+| removed |   -11 | <0.1% → 0.0% |            11 → 0 | 1 → 0 | `0x0000000000008790` | `./programs/zstd`                     |
+|     new |   +11 | 0.0% → <0.1% |            0 → 11 | 0 → 1 | `0x0000000000008890` | `./programs/zstd`                     |
+
+##### `_dl_init` (`elf/elf/dl-init.c`)
+
+| Change | Delta |     % |      Instructions | Calls | Callee         | Location          |
+| -----: | ----: | ----: | ----------------: | ----: | -------------- | ----------------- |
+|  -0.1% |  -241 | 99.6% | 276,150 → 275,909 |     1 | `(below main)` | `./programs/zstd` |
+
+##### `_dl_runtime_resolve` (`sysdeps/aarch64/dl-trampoline.S`)
+
+| Change | Delta |     % |      Instructions | Calls | Callee                          | Location                   |
+| -----: | ----: | ----: | ----------------: | ----: | ------------------------------- | -------------------------- |
+|  -0.1% |  -241 | 97.1% | 275,441 → 275,200 |     1 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c`         |
+|  +1.2% |    +5 |  0.2% |         428 → 433 |     1 | `__GI_memset`                   | `sysdeps/aarch64/memset.S` |
+|  +0.8% |    +5 |  0.2% |         627 → 632 |     1 | `calloc`                        | `malloc/malloc/malloc.c`   |
+
+##### `main` (`./programs/zstdcli.c`)
+
+| Change | Delta |     % |      Instructions | Calls | Callee                  | Location                   |
+| -----: | ----: | ----: | ----------------: | ----: | ----------------------- | -------------------------- |
+|  -0.1% |  -241 | 99.0% | 271,657 → 271,416 |     1 | `FIO_createPreferences` | `./programs/fileio.c`      |
+| -28.4% |   -25 | <0.1% |           88 → 63 |     3 | `strcmp (libc.so.6)`    | `sysdeps/aarch64/strcmp.S` |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress.c`)
 
@@ -1415,11 +1409,12 @@ Callees with the largest change in contribution to each function's total instruc
 | -54.3% |   -25 | <0.1% |           46 → 21 |     1 | `strcmp (libc.so.6)`   | `sysdeps/aarch64/strcmp.S` |
 |    ~0% |    +2 |  5.8% |   13,756 → 13,758 |     1 | `FIO_compressFilename` | `./programs/fileio.c`      |
 
-##### `UTIL_getFileSize` (`./programs/util.c`)
+##### `FIO_compressFilename` (`./programs/fileio.c`)
 
-| Change | Delta |     % |      Instructions | Calls | Callee                 | Location              |
-| -----: | ----: | ----: | ----------------: | ----: | ---------------------- | --------------------- |
-|    ~0% |   -94 | 99.7% | 259,082 → 258,988 |     1 | `FIO_createCResources` | `./programs/fileio.c` |
+| Change | Delta |      % |      Instructions | Calls | Callee               | Location                      |
+| -----: | ----: | -----: | ----------------: | ----: | -------------------- | ----------------------------- |
+|    ~0% |   -94 | 100.0% | 259,761 → 259,667 |     1 | `UTIL_getFileSize`   | `./programs/util.c`           |
+|    ~0% |    +2 |   5.3% |   13,754 → 13,756 |     1 | `AIO_WritePool_free` | `./programs/fileio_asyncio.c` |
 
 ##### `FIO_createCResources` (`./programs/fileio.c`)
 
@@ -1428,12 +1423,17 @@ Callees with the largest change in contribution to each function's total instruc
 |    ~0% |   -98 | 91.1% | 235,987 → 235,889 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c`            |
 |    ~0% |    +4 |  8.9% |   23,042 → 23,046 |     1 | `ZSTD_createCCtx`              | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_compressFilename` (`./programs/fileio.c`)
+##### `UTIL_getFileSize` (`./programs/util.c`)
 
-| Change | Delta |      % |      Instructions | Calls | Callee               | Location                      |
-| -----: | ----: | -----: | ----------------: | ----: | -------------------- | ----------------------------- |
-|    ~0% |   -94 | 100.0% | 259,761 → 259,667 |     1 | `UTIL_getFileSize`   | `./programs/util.c`           |
-|    ~0% |    +2 |   5.3% |   13,754 → 13,756 |     1 | `AIO_WritePool_free` | `./programs/fileio_asyncio.c` |
+| Change | Delta |     % |      Instructions | Calls | Callee                 | Location              |
+| -----: | ----: | ----: | ----------------: | ----: | ---------------------- | --------------------- |
+|    ~0% |   -94 | 99.7% | 259,082 → 258,988 |     1 | `FIO_createCResources` | `./programs/fileio.c` |
+
+##### `(below main)` (`sysdeps/aarch64/dl-start.S`)
+
+| Change | Delta |      % |      Instructions | Calls | Callee      | Location         |
+| -----: | ----: | -----: | ----------------: | ----: | ----------- | ---------------- |
+|  -0.1% |  -186 | 100.0% | 363,936 → 363,750 |     1 | `_dl_start` | `elf/elf/rtld.c` |
 
 ##### `_dl_start` (`elf/elf/rtld.c`)
 
@@ -1443,23 +1443,11 @@ Callees with the largest change in contribution to each function's total instruc
 |  +0.1% |   +55 |         23.8% |   86,681 → 86,736 |     1 | `_dl_start`        | `elf/get-dynamic-info.h`              |
 |  +0.1% |   +55 | 23.6% → 23.7% |   86,003 → 86,058 |     1 | `_dl_sysdep_start` | `sysdeps/unix/sysv/linux/dl-sysdep.c` |
 
-##### `(below main)` (`sysdeps/aarch64/dl-start.S`)
-
-| Change | Delta |      % |      Instructions | Calls | Callee      | Location         |
-| -----: | ----: | -----: | ----------------: | ----: | ----------- | ---------------- |
-|  -0.1% |  -186 | 100.0% | 363,936 → 363,750 |     1 | `_dl_start` | `elf/elf/rtld.c` |
-
 ##### `getenv` (`stdlib/stdlib/getenv.c`)
 
 | Change | Delta |     % | Instructions | Calls | Callee        | Location                   |
 | -----: | ----: | ----: | -----------: | ----: | ------------- | -------------------------- |
 | -50.0% |   -20 | 18.9% |      40 → 20 | 2 → 1 | `__GI_strlen` | `sysdeps/aarch64/strlen.S` |
-
-##### `new_do_write` (`libio/libio/fileops.c`)
-
-| Change | Delta |             % | Instructions | Calls | Callee                        | Location                |
-| -----: | ----: | ------------: | -----------: | ----: | ----------------------------- | ----------------------- |
-|  -3.8% |   -32 | 45.5% → 44.5% |    849 → 817 |     3 | `_IO_file_xsputn@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
 ##### `_IO_default_xsputn` (`libio/libio/genops.c`)
 
@@ -1472,6 +1460,12 @@ Callees with the largest change in contribution to each function's total instruc
 | Change | Delta |     % |  Instructions | Calls | Callee         | Location                |
 | -----: | ----: | ----: | ------------: | ----: | -------------- | ----------------------- |
 |  -2.0% |   -32 | 97.0% | 1,574 → 1,542 |     5 | `new_do_write` | `libio/libio/fileops.c` |
+
+##### `new_do_write` (`libio/libio/fileops.c`)
+
+| Change | Delta |             % | Instructions | Calls | Callee                        | Location                |
+| -----: | ----: | ------------: | -----------: | ----: | ----------------------------- | ----------------------- |
+|  -3.8% |   -32 | 45.5% → 44.5% |    849 → 817 |     3 | `_IO_file_xsputn@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
 ##### `0x000000000010c4e8` (`<unknown>`)
 

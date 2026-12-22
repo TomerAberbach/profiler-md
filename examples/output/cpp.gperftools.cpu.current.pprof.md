@@ -69,21 +69,21 @@ Functions with the most time spent within the function body, excluding callees.
 | ---: | -----: | ------: | ---------------------------------------------------------------------------------------------- | -------------------------------------- |
 | 8.2% | 49.0ms |      49 | `fmt::v12::detail::buffer::append`                                                             | `./base.h:1845`                        |
 | 6.9% | 41.0ms |      41 | `fmt::v12::detail::parse_format_specs`                                                         | `./base.h:1461`                        |
-| 4.7% | 28.0ms |      28 | `fmt::v12::detail::utf8_decode`                                                                | `./format.h:590`                       |
 | 4.7% | 28.0ms |      28 | `fmt::v12::detail::copy_noinline`                                                              | `./format.h:568`                       |
+| 4.7% | 28.0ms |      28 | `fmt::v12::detail::utf8_decode`                                                                | `./format.h:590`                       |
 | 4.2% | 25.0ms |      25 | `fmt::v12::detail::parse_format_string`                                                        | `./base.h:1646`                        |
-| 3.0% | 18.0ms |      18 | `fmt::v12::detail::format_float`                                                               | `./format.h:3134`                      |
 | 3.0% | 18.0ms |      18 | `0x9e6c0`                                                                                      | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| 3.0% | 18.0ms |      18 | `fmt::v12::detail::format_float`                                                               | `./format.h:3134`                      |
 | 2.7% | 16.0ms |      16 | `0x9d100`                                                                                      | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 2.7% | 16.0ms |      16 | `std::__cxx11::basic_string::_M_dispose`                                                       | `<unknown>`                            |
-| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field`                                                    | `./base.h:1599`                        |
 | 2.5% | 15.0ms |      15 | `fmt::v12::detail::buffer::push_back`                                                          | `./base.h:1832`                        |
+| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field`                                                    | `./base.h:1599`                        |
 | 2.3% | 14.0ms |      14 | `fmt::v12::detail::buffer::try_reserve`                                                        | `./base.h:1828`                        |
 | 2.0% | 12.0ms |      12 | `fmt::v12::detail::parse_dynamic_spec`                                                         | `./base.h:1400`                        |
 | 2.0% | 12.0ms |      12 | `operator delete`                                                                              | `<unknown>`                            |
-| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()`     | `./format.h`                           |
-| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint`                                                         | `./format.h:632`                       |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::do_format_decimal`                                                          | `./format.h:1207`                      |
+| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint`                                                         | `./format.h:632`                       |
+| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()`     | `./format.h`                           |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::write()::{lambda(unsigned int, fmt::v12::basic_string_view)#1}::operator()` | `./format.h`                           |
 | 1.7% | 10.0ms |      10 | `fmt::v12::detail::parse_nonnegative_int`                                                      | `./base.h:1312`                        |
 | 1.7% | 10.0ms |      10 | `std::__cxx11::basic_string::_M_create`                                                        | `<unknown>`                            |
@@ -98,24 +98,24 @@ Categories accounting for at least 1.0% of self time.
 | ---: | -----: | ------: | ---------------------------------------------------------------------------------------------- | -------------------- |
 | 8.2% | 49.0ms |      49 | `fmt::v12::detail::buffer::append`                                                             | `./base.h:1845`      |
 | 6.9% | 41.0ms |      41 | `fmt::v12::detail::parse_format_specs`                                                         | `./base.h:1461`      |
-| 4.7% | 28.0ms |      28 | `fmt::v12::detail::utf8_decode`                                                                | `./format.h:590`     |
 | 4.7% | 28.0ms |      28 | `fmt::v12::detail::copy_noinline`                                                              | `./format.h:568`     |
+| 4.7% | 28.0ms |      28 | `fmt::v12::detail::utf8_decode`                                                                | `./format.h:590`     |
 | 4.2% | 25.0ms |      25 | `fmt::v12::detail::parse_format_string`                                                        | `./base.h:1646`      |
 | 3.0% | 18.0ms |      18 | `fmt::v12::detail::format_float`                                                               | `./format.h:3134`    |
-| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field`                                                    | `./base.h:1599`      |
 | 2.5% | 15.0ms |      15 | `fmt::v12::detail::buffer::push_back`                                                          | `./base.h:1832`      |
+| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field`                                                    | `./base.h:1599`      |
 | 2.3% | 14.0ms |      14 | `fmt::v12::detail::buffer::try_reserve`                                                        | `./base.h:1828`      |
 | 2.0% | 12.0ms |      12 | `fmt::v12::detail::parse_dynamic_spec`                                                         | `./base.h:1400`      |
-| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()`     | `./format.h`         |
-| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint`                                                         | `./format.h:632`     |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::do_format_decimal`                                                          | `./format.h:1207`    |
+| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint`                                                         | `./format.h:632`     |
+| 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()`     | `./format.h`         |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::write()::{lambda(unsigned int, fmt::v12::basic_string_view)#1}::operator()` | `./format.h`         |
 | 1.7% | 10.0ms |      10 | `fmt::v12::detail::parse_nonnegative_int`                                                      | `./base.h:1312`      |
 | 1.5% |  9.0ms |       9 | `fmt::v12::detail::write_int`                                                                  | `./format.h:2050`    |
-| 1.3% |  8.0ms |       8 | `fmt::v12::detail::write_padded`                                                               | `./format.h:1675`    |
+| 1.3% |  8.0ms |       8 | `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power`                                | `./format-inl.h:376` |
 | 1.3% |  8.0ms |       8 | `fmt::v12::detail::parse_format_specs()::{unnamed type#1}::operator()`                         | `./base.h:1476`      |
 | 1.3% |  8.0ms |       8 | `fmt::v12::detail::write_fixed`                                                                | `./format.h:2487`    |
-| 1.3% |  8.0ms |       8 | `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power`                                | `./format-inl.h:376` |
+| 1.3% |  8.0ms |       8 | `fmt::v12::detail::write_padded`                                                               | `./format.h:1675`    |
 
 ##### Native
 
@@ -131,16 +131,16 @@ Categories accounting for at least 1.0% of self time.
 | 0.7% |  4.0ms |       4 | `0x8faf4`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 | 0.5% |  3.0ms |       3 | `0x9d11c`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 | 0.5% |  3.0ms |       3 | `0x9d234`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-| 0.3% |  2.0ms |       2 | `operator new`                           | `<unknown>`                                      |
-| 0.3% |  2.0ms |       2 | `0x9e6f8`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 | 0.3% |  2.0ms |       2 | `0x9a104`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 | 0.3% |  2.0ms |       2 | `0x9a8f4`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 | 0.3% |  2.0ms |       2 | `0x9d184`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
+| 0.3% |  2.0ms |       2 | `0x9e6f8`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 | 0.3% |  2.0ms |       2 | `0x9e70c`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
-| 0.2% |  1.0ms |       1 | `0x9e6e8`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
-| 0.2% |  1.0ms |       1 | `0x9d190`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
-| 0.2% |  1.0ms |       1 | `0x9d138`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
+| 0.3% |  2.0ms |       2 | `operator new`                           | `<unknown>`                                      |
+| 0.2% |  1.0ms |       1 | `0x8faa0`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 | 0.2% |  1.0ms |       1 | `0x8fb44`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
+| 0.2% |  1.0ms |       1 | `0x9a8f0`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
+| 0.2% |  1.0ms |       1 | `0x9d114`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 
 ##### Standard library
 
@@ -162,8 +162,8 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | --------------- |
 | 51.0% | 25.0ms |      25 | `./base.h:1853` |
 | 22.4% | 11.0ms |      11 | `./base.h:1854` |
-| 10.2% |  5.0ms |       5 | `./base.h:1852` |
 | 10.2% |  5.0ms |       5 | `./base.h:1846` |
+| 10.2% |  5.0ms |       5 | `./base.h:1852` |
 |  4.1% |  2.0ms |       2 | `./base.h:1857` |
 
 ##### `fmt::v12::detail::parse_format_specs` (`./base.h:1461`)
@@ -176,22 +176,22 @@ Lines with the largest contribution to each function's self time.
 |  9.8% |  4.0ms |       4 | `./base.h:1596` |
 |  7.3% |  3.0ms |       3 | `./base.h:1471` |
 
-##### `fmt::v12::detail::utf8_decode` (`./format.h:590`)
-
-|     % |  Time | Samples | Location         |
-| ----: | ----: | ------: | ---------------- |
-| 28.6% | 8.0ms |       8 | `./format.h:595` |
-| 21.4% | 6.0ms |       6 | `./format.h:622` |
-| 10.7% | 3.0ms |       3 | `./format.h:621` |
-| 10.7% | 3.0ms |       3 | `./format.h:593` |
-|  7.1% | 2.0ms |       2 | `./format.h:592` |
-
 ##### `fmt::v12::detail::copy_noinline` (`./format.h:568`)
 
 |     % |   Time | Samples | Location         |
 | ----: | -----: | ------: | ---------------- |
 | 60.7% | 17.0ms |      17 | `./format.h:571` |
 | 39.3% | 11.0ms |      11 | `./format.h:568` |
+
+##### `fmt::v12::detail::utf8_decode` (`./format.h:590`)
+
+|     % |  Time | Samples | Location         |
+| ----: | ----: | ------: | ---------------- |
+| 28.6% | 8.0ms |       8 | `./format.h:595` |
+| 21.4% | 6.0ms |       6 | `./format.h:622` |
+| 10.7% | 3.0ms |       3 | `./format.h:593` |
+| 10.7% | 3.0ms |       3 | `./format.h:621` |
+|  7.1% | 2.0ms |       2 | `./format.h:592` |
 
 ##### `fmt::v12::detail::parse_format_string` (`./base.h:1646`)
 
@@ -210,16 +210,8 @@ Lines with the largest contribution to each function's self time.
 | 16.7% | 3.0ms |       3 | `./format.h:3152` |
 | 16.7% | 3.0ms |       3 | `./format.h:3199` |
 | 16.7% | 3.0ms |       3 | `./format.h:3205` |
-|  5.6% | 1.0ms |       1 | `./format.h:3217` |
 |  5.6% | 1.0ms |       1 | `./format.h:3208` |
-
-##### `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`)
-
-|     % |  Time | Samples | Location        |
-| ----: | ----: | ------: | --------------- |
-| 46.7% | 7.0ms |       7 | `./base.h:1609` |
-| 33.3% | 5.0ms |       5 | `./base.h:1643` |
-| 20.0% | 3.0ms |       3 | `./base.h:1640` |
+|  5.6% | 1.0ms |       1 | `./format.h:3217` |
 
 ##### `fmt::v12::detail::buffer::push_back` (`./base.h:1832`)
 
@@ -228,6 +220,14 @@ Lines with the largest contribution to each function's self time.
 | 73.3% | 11.0ms |      11 | `./base.h:1834` |
 | 20.0% |  3.0ms |       3 | `./base.h:1832` |
 |  6.7% |  1.0ms |       1 | `./base.h:1835` |
+
+##### `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`)
+
+|     % |  Time | Samples | Location        |
+| ----: | ----: | ------: | --------------- |
+| 46.7% | 7.0ms |       7 | `./base.h:1609` |
+| 33.3% | 5.0ms |       5 | `./base.h:1643` |
+| 20.0% | 3.0ms |       3 | `./base.h:1640` |
 
 ##### `fmt::v12::detail::buffer::try_reserve` (`./base.h:1828`)
 
@@ -243,28 +243,28 @@ Lines with the largest contribution to each function's self time.
 | 33.3% | 4.0ms |       4 | `./base.h:1400` |
 | 25.0% | 3.0ms |       3 | `./base.h:1408` |
 
-##### `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` (`./format.h`)
-
-|     % |   Time | Samples | Location         |
-| ----: | -----: | ------: | ---------------- |
-| 90.9% | 10.0ms |      10 | `./format.h:637` |
-|  9.1% |  1.0ms |       1 | `./format.h:639` |
-
-##### `fmt::v12::detail::for_each_codepoint` (`./format.h:632`)
-
-|     % |  Time | Samples | Location         |
-| ----: | ----: | ------: | ---------------- |
-| 54.5% | 6.0ms |       6 | `./format.h:645` |
-| 18.2% | 2.0ms |       2 | `./format.h:655` |
-| 18.2% | 2.0ms |       2 | `./format.h:633` |
-|  9.1% | 1.0ms |       1 | `./format.h:663` |
-
 ##### `fmt::v12::detail::do_format_decimal` (`./format.h:1207`)
 
 |     % |  Time | Samples | Location          |
 | ----: | ----: | ------: | ----------------- |
 | 63.6% | 7.0ms |       7 | `./format.h:1219` |
 | 36.4% | 4.0ms |       4 | `./format.h:1223` |
+
+##### `fmt::v12::detail::for_each_codepoint` (`./format.h:632`)
+
+|     % |  Time | Samples | Location         |
+| ----: | ----: | ------: | ---------------- |
+| 54.5% | 6.0ms |       6 | `./format.h:645` |
+| 18.2% | 2.0ms |       2 | `./format.h:633` |
+| 18.2% | 2.0ms |       2 | `./format.h:655` |
+|  9.1% | 1.0ms |       1 | `./format.h:663` |
+
+##### `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` (`./format.h`)
+
+|     % |   Time | Samples | Location         |
+| ----: | -----: | ------: | ---------------- |
+| 90.9% | 10.0ms |      10 | `./format.h:637` |
+|  9.1% |  1.0ms |       1 | `./format.h:639` |
 
 ##### `fmt::v12::detail::write()::{lambda(unsigned int, fmt::v12::basic_string_view)#1}::operator()` (`./format.h`)
 
@@ -292,13 +292,13 @@ Lines with the largest contribution to each function's self time.
 | 11.1% | 1.0ms |       1 | `./format.h:2062` |
 | 11.1% | 1.0ms |       1 | `./format.h:2104` |
 
-##### `fmt::v12::detail::write_padded` (`./format.h:1675`)
+##### `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power` (`./format-inl.h:376`)
 
-|     % |  Time | Samples | Location          |
-| ----: | ----: | ------: | ----------------- |
-| 37.5% | 3.0ms |       3 | `./format.h:1688` |
-| 37.5% | 3.0ms |       3 | `./format.h:1685` |
-| 25.0% | 2.0ms |       2 | `./format.h:1692` |
+|     % |  Time | Samples | Location              |
+| ----: | ----: | ------: | --------------------- |
+| 62.5% | 5.0ms |       5 | `./format-inl.h:1086` |
+| 25.0% | 2.0ms |       2 | `./format-inl.h:376`  |
+| 12.5% | 1.0ms |       1 | `./format-inl.h:1066` |
 
 ##### `fmt::v12::detail::parse_format_specs()::{unnamed type#1}::operator()` (`./base.h:1476`)
 
@@ -315,13 +315,13 @@ Lines with the largest contribution to each function's self time.
 | 12.5% | 1.0ms |       1 | `./format.h:2522` |
 | 12.5% | 1.0ms |       1 | `./format.h:2539` |
 
-##### `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power` (`./format-inl.h:376`)
+##### `fmt::v12::detail::write_padded` (`./format.h:1675`)
 
-|     % |  Time | Samples | Location              |
-| ----: | ----: | ------: | --------------------- |
-| 62.5% | 5.0ms |       5 | `./format-inl.h:1086` |
-| 25.0% | 2.0ms |       2 | `./format-inl.h:376`  |
-| 12.5% | 1.0ms |       1 | `./format-inl.h:1066` |
+|     % |  Time | Samples | Location          |
+| ----: | ----: | ------: | ----------------- |
+| 37.5% | 3.0ms |       3 | `./format.h:1685` |
+| 37.5% | 3.0ms |       3 | `./format.h:1688` |
+| 25.0% | 2.0ms |       2 | `./format.h:1692` |
 
 ##### `std::char_traits::assign` (`/usr/include/c++/12/bits/char_traits.h:347`)
 
@@ -333,8 +333,8 @@ Lines with the largest contribution to each function's self time.
 
 |     % |  Time | Samples | Location                                     |
 | ----: | ----: | ------: | -------------------------------------------- |
-| 50.0% | 1.0ms |       1 | `/usr/include/c++/12/bits/char_traits.h:431` |
 | 50.0% | 1.0ms |       1 | `/usr/include/c++/12/bits/char_traits.h:425` |
+| 50.0% | 1.0ms |       1 | `/usr/include/c++/12/bits/char_traits.h:431` |
 
 ##### `std::__cxx11::basic_string::_Alloc_hider::_Alloc_hider` (`/usr/include/c++/12/bits/basic_string.h:199`)
 
@@ -370,12 +370,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 41.0ms |      41 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
-##### `fmt::v12::detail::utf8_decode` (`./format.h:590`)
-
-|      % |   Time | Samples | Caller                                                                                     | Location     |
-| -----: | -----: | ------: | ------------------------------------------------------------------------------------------ | ------------ |
-| 100.0% | 28.0ms |      28 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` | `./format.h` |
-
 ##### `fmt::v12::detail::copy_noinline` (`./format.h:568`)
 
 |     % |   Time | Samples | Caller                                                   | Location          |
@@ -384,17 +378,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 21.4% |  6.0ms |       6 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
 |  7.1% |  2.0ms |       2 | `fmt::v12::detail::write_significand`                    | `./format.h:2428` |
 
+##### `fmt::v12::detail::utf8_decode` (`./format.h:590`)
+
+|      % |   Time | Samples | Caller                                                                                     | Location     |
+| -----: | -----: | ------: | ------------------------------------------------------------------------------------------ | ------------ |
+| 100.0% | 28.0ms |      28 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` | `./format.h` |
+
 ##### `fmt::v12::detail::parse_format_string` (`./base.h:1646`)
 
 |      % |   Time | Samples | Caller                         | Location              |
 | -----: | -----: | ------: | ------------------------------ | --------------------- |
 | 100.0% | 25.0ms |      25 | `fmt::v12::detail::vformat_to` | `./format-inl.h:1456` |
-
-##### `fmt::v12::detail::format_float` (`./format.h:3134`)
-
-|      % |   Time | Samples | Caller                    | Location          |
-| -----: | -----: | ------: | ------------------------- | ----------------- |
-| 100.0% | 18.0ms |      18 | `fmt::v12::detail::write` | `./format.h:3434` |
 
 ##### `0x9e6c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -402,6 +396,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | -----: | ------: | -------------------------------------------------------- | ----------------- |
 | 66.7% | 12.0ms |      12 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
 | 33.3% |  6.0ms |       6 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772` |
+
+##### `fmt::v12::detail::format_float` (`./format.h:3134`)
+
+|      % |   Time | Samples | Caller                    | Location          |
+| -----: | -----: | ------: | ------------------------- | ----------------- |
+| 100.0% | 18.0ms |      18 | `fmt::v12::detail::write` | `./format.h:3434` |
 
 ##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -416,17 +416,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ------------------------------- | ----------------- |
 | 100.0% | 16.0ms |      16 | `fmt::v12::detail::write_float` | `./format.h:2592` |
 
-##### `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`)
-
-|      % |   Time | Samples | Caller                                  | Location        |
-| -----: | -----: | ------: | --------------------------------------- | --------------- |
-| 100.0% | 15.0ms |      15 | `fmt::v12::detail::parse_format_string` | `./base.h:1646` |
-
 ##### `fmt::v12::detail::buffer::push_back` (`./base.h:1832`)
 
 |      % |   Time | Samples | Caller                                | Location        |
 | -----: | -----: | ------: | ------------------------------------- | --------------- |
 | 100.0% | 15.0ms |      15 | `fmt::v12::basic_appender::operator=` | `./base.h:2478` |
+
+##### `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`)
+
+|      % |   Time | Samples | Caller                                  | Location        |
+| -----: | -----: | ------: | --------------------------------------- | --------------- |
+| 100.0% | 15.0ms |      15 | `fmt::v12::detail::parse_format_string` | `./base.h:1646` |
 
 ##### `fmt::v12::detail::buffer::try_reserve` (`./base.h:1828`)
 
@@ -450,11 +450,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 12.0ms |      12 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` (`./format.h`)
+##### `fmt::v12::detail::do_format_decimal` (`./format.h:1207`)
 
-|      % |   Time | Samples | Caller                                 | Location         |
-| -----: | -----: | ------: | -------------------------------------- | ---------------- |
-| 100.0% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint` | `./format.h:632` |
+|      % |   Time | Samples | Caller                        | Location          |
+| -----: | -----: | ------: | ----------------------------- | ----------------- |
+| 100.0% | 11.0ms |      11 | `fmt::v12::detail::write_int` | `./format.h:2050` |
 
 ##### `fmt::v12::detail::for_each_codepoint` (`./format.h:632`)
 
@@ -462,11 +462,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ------------------------- | ----------------- |
 | 100.0% | 11.0ms |      11 | `fmt::v12::detail::write` | `./format.h:2159` |
 
-##### `fmt::v12::detail::do_format_decimal` (`./format.h:1207`)
+##### `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` (`./format.h`)
 
-|      % |   Time | Samples | Caller                        | Location          |
-| -----: | -----: | ------: | ----------------------------- | ----------------- |
-| 100.0% | 11.0ms |      11 | `fmt::v12::detail::write_int` | `./format.h:2050` |
+|      % |   Time | Samples | Caller                                 | Location         |
+| -----: | -----: | ------: | -------------------------------------- | ---------------- |
+| 100.0% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint` | `./format.h:632` |
 
 ##### `fmt::v12::detail::write()::{lambda(unsigned int, fmt::v12::basic_string_view)#1}::operator()` (`./format.h`)
 
@@ -492,12 +492,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 9.0ms |       9 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
-##### `fmt::v12::detail::write_padded` (`./format.h:1675`)
+##### `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power` (`./format-inl.h:376`)
 
-|     % |  Time | Samples | Caller                           | Location          |
-| ----: | ----: | ------: | -------------------------------- | ----------------- |
-| 75.0% | 6.0ms |       6 | `fmt::v12::detail::write_padded` | `./format.h:1696` |
-| 25.0% | 2.0ms |       2 | `fmt::v12::detail::write`        | `./format.h:2159` |
+|     % |  Time | Samples | Caller                                          | Location              |
+| ----: | ----: | ------: | ----------------------------------------------- | --------------------- |
+| 75.0% | 6.0ms |       6 | `fmt::v12::detail::dragonbox::get_cached_power` | `./format-inl.h:1146` |
+| 25.0% | 2.0ms |       2 | `fmt::v12::detail::write`                       | `./format.h:3434`     |
 
 ##### `fmt::v12::detail::parse_format_specs()::{unnamed type#1}::operator()` (`./base.h:1476`)
 
@@ -512,22 +512,22 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 75.0% | 6.0ms |       6 | `fmt::v12::detail::write_float`                     | `./format.h:2592` |
 | 25.0% | 2.0ms |       2 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
-##### `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power` (`./format-inl.h:376`)
+##### `fmt::v12::detail::write_padded` (`./format.h:1675`)
 
-|     % |  Time | Samples | Caller                                          | Location              |
-| ----: | ----: | ------: | ----------------------------------------------- | --------------------- |
-| 75.0% | 6.0ms |       6 | `fmt::v12::detail::dragonbox::get_cached_power` | `./format-inl.h:1146` |
-| 25.0% | 2.0ms |       2 | `fmt::v12::detail::write`                       | `./format.h:3434`     |
+|     % |  Time | Samples | Caller                           | Location          |
+| ----: | ----: | ------: | -------------------------------- | ----------------- |
+| 75.0% | 6.0ms |       6 | `fmt::v12::detail::write_padded` | `./format.h:1696` |
+| 25.0% | 2.0ms |       2 | `fmt::v12::detail::write`        | `./format.h:2159` |
 
 ##### `_init` (`<unknown>`)
 
 |     % |  Time | Samples | Caller                                                   | Location                               |
 | ----: | ----: | ------: | -------------------------------------------------------- | -------------------------------------- |
 | 33.3% | 2.0ms |       2 | `fmt::v12::detail::write_float`                          | `./format.h:2592`                      |
-| 16.7% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]`                           | `./format-inl.h:1446`                  |
 | 16.7% | 1.0ms |       1 | `0x27743`                                                | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768`                      |
 | 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772`                      |
+| 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768`                      |
+| 16.7% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]`                           | `./format-inl.h:1446`                  |
 
 ##### `__libc_malloc` (`<unknown>`)
 
@@ -559,19 +559,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------------------------------------- | --------------------------------------------- |
 | 100.0% | 3.0ms |       3 | `std::__cxx11::basic_string::_M_set_length` | `/usr/include/c++/12/bits/basic_string.h:265` |
 
-##### `operator new` (`<unknown>`)
-
-|      % |  Time | Samples | Caller                                     | Location                                        |
-| -----: | ----: | ------: | ------------------------------------------ | ----------------------------------------------- |
-| 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_M_construct` | `/usr/include/c++/12/bits/basic_string.tcc:217` |
-
-##### `0x9e6f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|     % |  Time | Samples | Caller                                                   | Location          |
-| ----: | ----: | ------: | -------------------------------------------------------- | ----------------- |
-| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772` |
-| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
-
 ##### `0x9a104` (`/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30`)
 
 |      % |  Time | Samples | Caller                         | Location              |
@@ -590,11 +577,24 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 2.0ms |       2 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
+##### `0x9e6f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|     % |  Time | Samples | Caller                                                   | Location          |
+| ----: | ----: | ------: | -------------------------------------------------------- | ----------------- |
+| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772` |
+| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
+
 ##### `0x9e70c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Time | Samples | Caller                                              | Location          |
 | -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 2.0ms |       2 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
+
+##### `operator new` (`<unknown>`)
+
+|      % |  Time | Samples | Caller                                     | Location                                        |
+| -----: | ----: | ------: | ------------------------------------------ | ----------------------------------------------- |
+| 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_M_construct` | `/usr/include/c++/12/bits/basic_string.tcc:217` |
 
 ##### `std::char_traits::copy` (`/usr/include/c++/12/bits/char_traits.h:423`)
 
@@ -602,29 +602,29 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------------------------------- | --------------------------------------------- |
 | 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_S_copy` | `/usr/include/c++/12/bits/basic_string.h:418` |
 
-##### `0x9e6e8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x8faa0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|      % |  Time | Samples | Caller                                              | Location          |
-| -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
-| 100.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
-
-##### `0x9d190` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Time | Samples | Caller                         | Location              |
-| -----: | ----: | ------: | ------------------------------ | --------------------- |
-| 100.0% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]` | `./format-inl.h:1446` |
-
-##### `0x9d138` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Time | Samples | Caller                         | Location              |
-| -----: | ----: | ------: | ------------------------------ | --------------------- |
-| 100.0% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]` | `./format-inl.h:1446` |
+|      % |  Time | Samples | Caller  | Location    |
+| -----: | ----: | ------: | ------- | ----------- |
+| 100.0% | 1.0ms |       1 | `cfree` | `<unknown>` |
 
 ##### `0x8fb44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Time | Samples | Caller  | Location    |
 | -----: | ----: | ------: | ------- | ----------- |
 | 100.0% | 1.0ms |       1 | `cfree` | `<unknown>` |
+
+##### `0x9a8f0` (`/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30`)
+
+|      % |  Time | Samples | Caller    | Location                               |
+| -----: | ----: | ------: | --------- | -------------------------------------- |
+| 100.0% | 1.0ms |       1 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % |  Time | Samples | Caller                                              | Location          |
+| -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
+| 100.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
 ##### `std::__cxx11::basic_string::_Alloc_hider::_Alloc_hider` (`/usr/include/c++/12/bits/basic_string.h:199`)
 
@@ -712,17 +712,17 @@ Categories accounting for at least 1.0% of self time.
 |   2.7% |  16.0ms |      16 | `std::__cxx11::basic_string::_M_dispose` | `<unknown>`                                      |
 |   2.0% |  12.0ms |      12 | `operator delete`                        | `<unknown>`                                      |
 |   1.7% |  10.0ms |      10 | `std::__cxx11::basic_string::_M_create`  | `<unknown>`                                      |
-|   1.2% |   7.0ms |       7 | `operator new`                           | `<unknown>`                                      |
 |   1.2% |   7.0ms |       7 | `cfree`                                  | `<unknown>`                                      |
+|   1.2% |   7.0ms |       7 | `operator new`                           | `<unknown>`                                      |
 |   1.0% |   6.0ms |       6 | `_init`                                  | `<unknown>`                                      |
 |   0.8% |   5.0ms |       5 | `__libc_malloc`                          | `<unknown>`                                      |
 |   0.7% |   4.0ms |       4 | `0x8faf4`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 |   0.5% |   3.0ms |       3 | `0x9d11c`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 |   0.5% |   3.0ms |       3 | `0x9d234`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-|   0.3% |   2.0ms |       2 | `0x9e6f8`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 |   0.3% |   2.0ms |       2 | `0x9a104`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 |   0.3% |   2.0ms |       2 | `0x9a8f4`                                | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 |   0.3% |   2.0ms |       2 | `0x9d184`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
+|   0.3% |   2.0ms |       2 | `0x9e6f8`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 |   0.3% |   2.0ms |       2 | `0x9e70c`                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`           |
 
 ##### Standard library
@@ -736,12 +736,12 @@ Categories accounting for at least 1.0% of self time.
 | 1.3% |  8.0ms |       8 | `std::__cxx11::basic_string::_M_dispose`                 | `/usr/include/c++/12/bits/basic_string.h:283`   |
 | 1.2% |  7.0ms |       7 | `std::__new_allocator::deallocate`                       | `/usr/include/c++/12/bits/new_allocator.h:142`  |
 | 1.2% |  7.0ms |       7 | `std::allocator_traits::deallocate`                      | `/usr/include/c++/12/bits/alloc_traits.h:495`   |
-| 0.5% |  3.0ms |       3 | `std::char_traits::assign`                               | `/usr/include/c++/12/bits/char_traits.h:347`    |
 | 0.5% |  3.0ms |       3 | `std::__cxx11::basic_string::_M_set_length`              | `/usr/include/c++/12/bits/basic_string.h:265`   |
-| 0.3% |  2.0ms |       2 | `std::char_traits::copy`                                 | `/usr/include/c++/12/bits/char_traits.h:423`    |
+| 0.5% |  3.0ms |       3 | `std::char_traits::assign`                               | `/usr/include/c++/12/bits/char_traits.h:347`    |
 | 0.3% |  2.0ms |       2 | `std::__cxx11::basic_string::_S_copy`                    | `/usr/include/c++/12/bits/basic_string.h:418`   |
 | 0.3% |  2.0ms |       2 | `std::__cxx11::basic_string::_S_copy_chars`              | `/usr/include/c++/12/bits/basic_string.h:475`   |
 | 0.3% |  2.0ms |       2 | `std::__cxx11::basic_string::basic_string`               | `/usr/include/c++/12/bits/basic_string.h:515`   |
+| 0.3% |  2.0ms |       2 | `std::char_traits::copy`                                 | `/usr/include/c++/12/bits/char_traits.h:423`    |
 | 0.2% |  1.0ms |       1 | `std::__cxx11::basic_string::_Alloc_hider::_Alloc_hider` | `/usr/include/c++/12/bits/basic_string.h:199`   |
 
 #### Callers
@@ -952,17 +952,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------------------------------------- | --------------------------------------------- |
 | 100.0% | 8.0ms |       8 | `std::__cxx11::basic_string::~basic_string` | `/usr/include/c++/12/bits/basic_string.h:794` |
 
-##### `operator new` (`<unknown>`)
-
-|      % |  Time | Samples | Caller                                     | Location                                        |
-| -----: | ----: | ------: | ------------------------------------------ | ----------------------------------------------- |
-| 100.0% | 7.0ms |       7 | `std::__cxx11::basic_string::_M_construct` | `/usr/include/c++/12/bits/basic_string.tcc:217` |
-
 ##### `cfree` (`<unknown>`)
 
 |      % |  Time | Samples | Caller                             | Location                                       |
 | -----: | ----: | ------: | ---------------------------------- | ---------------------------------------------- |
 | 100.0% | 7.0ms |       7 | `std::__new_allocator::deallocate` | `/usr/include/c++/12/bits/new_allocator.h:142` |
+
+##### `operator new` (`<unknown>`)
+
+|      % |  Time | Samples | Caller                                     | Location                                        |
+| -----: | ----: | ------: | ------------------------------------------ | ----------------------------------------------- |
+| 100.0% | 7.0ms |       7 | `std::__cxx11::basic_string::_M_construct` | `/usr/include/c++/12/bits/basic_string.tcc:217` |
 
 ##### `std::__new_allocator::deallocate` (`/usr/include/c++/12/bits/new_allocator.h:142`)
 
@@ -981,10 +981,10 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |     % |  Time | Samples | Caller                                                   | Location                               |
 | ----: | ----: | ------: | -------------------------------------------------------- | -------------------------------------- |
 | 33.3% | 2.0ms |       2 | `fmt::v12::detail::write_float`                          | `./format.h:2592`                      |
-| 16.7% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]`                           | `./format-inl.h:1446`                  |
 | 16.7% | 1.0ms |       1 | `0x27743`                                                | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768`                      |
 | 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772`                      |
+| 16.7% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768`                      |
+| 16.7% | 1.0ms |       1 | `fmt::v12::vformat[abi:cxx11]`                           | `./format-inl.h:1446`                  |
 
 ##### `__libc_malloc` (`<unknown>`)
 
@@ -1010,12 +1010,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 3.0ms |       3 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `std::char_traits::assign` (`/usr/include/c++/12/bits/char_traits.h:347`)
-
-|      % |  Time | Samples | Caller                                      | Location                                      |
-| -----: | ----: | ------: | ------------------------------------------- | --------------------------------------------- |
-| 100.0% | 3.0ms |       3 | `std::__cxx11::basic_string::_M_set_length` | `/usr/include/c++/12/bits/basic_string.h:265` |
-
 ##### `std::__cxx11::basic_string::_M_set_length` (`/usr/include/c++/12/bits/basic_string.h:265`)
 
 |     % |  Time | Samples | Caller                                     | Location                                        |
@@ -1023,12 +1017,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 66.7% | 2.0ms |       2 | `std::__cxx11::basic_string::basic_string` | `/usr/include/c++/12/bits/basic_string.h:515`   |
 | 33.3% | 1.0ms |       1 | `std::__cxx11::basic_string::_M_construct` | `/usr/include/c++/12/bits/basic_string.tcc:217` |
 
-##### `0x9e6f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `std::char_traits::assign` (`/usr/include/c++/12/bits/char_traits.h:347`)
 
-|     % |  Time | Samples | Caller                                                   | Location          |
-| ----: | ----: | ------: | -------------------------------------------------------- | ----------------- |
-| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772` |
-| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
+|      % |  Time | Samples | Caller                                      | Location                                      |
+| -----: | ----: | ------: | ------------------------------------------- | --------------------------------------------- |
+| 100.0% | 3.0ms |       3 | `std::__cxx11::basic_string::_M_set_length` | `/usr/include/c++/12/bits/basic_string.h:265` |
 
 ##### `0x9a104` (`/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30`)
 
@@ -1048,17 +1041,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 2.0ms |       2 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
 
+##### `0x9e6f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|     % |  Time | Samples | Caller                                                   | Location          |
+| ----: | ----: | ------: | -------------------------------------------------------- | ----------------- |
+| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_format_specs`      | `./format.h:3772` |
+| 50.0% | 1.0ms |       1 | `fmt::v12::detail::format_handler::on_replacement_field` | `./format.h:3768` |
+
 ##### `0x9e70c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Time | Samples | Caller                                              | Location          |
 | -----: | ----: | ------: | --------------------------------------------------- | ----------------- |
 | 100.0% | 2.0ms |       2 | `fmt::v12::detail::format_handler::on_format_specs` | `./format.h:3772` |
-
-##### `std::char_traits::copy` (`/usr/include/c++/12/bits/char_traits.h:423`)
-
-|      % |  Time | Samples | Caller                                | Location                                      |
-| -----: | ----: | ------: | ------------------------------------- | --------------------------------------------- |
-| 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_S_copy` | `/usr/include/c++/12/bits/basic_string.h:418` |
 
 ##### `std::__cxx11::basic_string::_S_copy` (`/usr/include/c++/12/bits/basic_string.h:418`)
 
@@ -1079,6 +1073,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | -------------------------------------------------- | ----------------- |
 | 100.0% | 2.0ms |       2 | `fmt::v12::detail::digit_grouping::digit_grouping` | `./format.h:1878` |
 
+##### `std::char_traits::copy` (`/usr/include/c++/12/bits/char_traits.h:423`)
+
+|      % |  Time | Samples | Caller                                | Location                                      |
+| -----: | ----: | ------: | ------------------------------------- | --------------------------------------------- |
+| 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_S_copy` | `/usr/include/c++/12/bits/basic_string.h:418` |
+
 ##### `std::__cxx11::basic_string::_Alloc_hider::_Alloc_hider` (`/usr/include/c++/12/bits/basic_string.h:199`)
 
 |      % |  Time | Samples | Caller                                     | Location                                      |
@@ -1097,7 +1097,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.0% |  12.0ms |      12 | `operator delete` | `<unknown>`                                      |
 |  0.5% |   3.0ms |       3 | `0x9d234`         | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 |  0.3% |   2.0ms |       2 | `0x9a8f4`         | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-|  0.2% |   1.0ms |       1 | `_init`           | `<unknown>`                                      |
+|  0.2% |   1.0ms |       1 | `0x9a8f0`         | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
 
 ##### `__libc_start_main` (`<unknown>`)
 
@@ -1176,7 +1176,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 30.1% | 34.0ms |      34 | `fmt::v12::detail::format_float`                                | `./format.h:3134`    |
 |  1.8% |  2.0ms |       2 | `fmt::v12::basic_memory_buffer::basic_memory_buffer`            | `./format.h:826`     |
 |  1.8% |  2.0ms |       2 | `fmt::v12::detail::dragonbox::cache_accessor::get_cached_power` | `./format-inl.h:376` |
-|  0.9% |  1.0ms |       1 | `fmt::v12::basic_specs::align`                                  | `./base.h:744`       |
+|  0.9% |  1.0ms |       1 | `fmt::v12::basic_memory_buffer::~basic_memory_buffer`           | `./format.h:832`     |
 
 ##### `fmt::v12::detail::write` (`./format.h:2159`)
 
@@ -1269,8 +1269,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | --------------------------------------------------- | ----------------- |
 | 73.3% | 33.0ms |      33 | `fmt::v12::detail::write_padded`                    | `./format.h:1696` |
 |  4.4% |  2.0ms |       2 | `fmt::v12::detail::digit_grouping::digit_grouping`  | `./format.h:1878` |
-|  2.2% |  1.0ms |       1 | `fmt::v12::detail::to_unsigned`                     | `./base.h:432`    |
 |  2.2% |  1.0ms |       1 | `fmt::v12::detail::digit_grouping::~digit_grouping` | `./format.h:1856` |
+|  2.2% |  1.0ms |       1 | `fmt::v12::detail::to_unsigned`                     | `./base.h:432`    |
 
 ##### `std::__cxx11::basic_string::basic_string` (`/usr/include/c++/12/bits/basic_string.h:612`)
 
@@ -1305,19 +1305,19 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------------------------------------- | --------------------------------------------- |
 | 100.0% | 8.0ms |       8 | `std::__cxx11::basic_string::_M_destroy` | `/usr/include/c++/12/bits/basic_string.h:291` |
 
-##### `operator new` (`<unknown>`)
-
-|     % |  Time | Samples | Callee          | Location    |
-| ----: | ----: | ------: | --------------- | ----------- |
-| 71.4% | 5.0ms |       5 | `__libc_malloc` | `<unknown>` |
-
 ##### `cfree` (`<unknown>`)
 
 |     % |  Time | Samples | Callee    | Location                               |
 | ----: | ----: | ------: | --------- | -------------------------------------- |
 | 57.1% | 4.0ms |       4 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| 14.3% | 1.0ms |       1 | `0x8fb44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 14.3% | 1.0ms |       1 | `0x8faa0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| 14.3% | 1.0ms |       1 | `0x8fb44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `operator new` (`<unknown>`)
+
+|     % |  Time | Samples | Callee          | Location    |
+| ----: | ----: | ------: | --------------- | ----------- |
+| 71.4% | 5.0ms |       5 | `__libc_malloc` | `<unknown>` |
 
 ##### `std::__new_allocator::deallocate` (`/usr/include/c++/12/bits/new_allocator.h:142`)
 
@@ -1341,8 +1341,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 |      % |  Time | Samples | Callee                                | Location                                      |
 | -----: | ----: | ------: | ------------------------------------- | --------------------------------------------- |
-| 100.0% | 2.0ms |       2 | `std::char_traits::copy`              | `/usr/include/c++/12/bits/char_traits.h:423`  |
 | 100.0% | 2.0ms |       2 | `std::__cxx11::basic_string::_S_copy` | `/usr/include/c++/12/bits/basic_string.h:418` |
+| 100.0% | 2.0ms |       2 | `std::char_traits::copy`              | `/usr/include/c++/12/bits/char_traits.h:423`  |
 
 ##### `std::__cxx11::basic_string::_S_copy_chars` (`/usr/include/c++/12/bits/basic_string.h:475`)
 
@@ -1371,14 +1371,14 @@ Common call stack: `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__lib
 | 3.0% | 18.0ms |      18 | `fmt::v12::detail::format_float` (`./format.h:3134`) ← `fmt::v12::detail::write` (3434) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                      |
 | 2.8% | 17.0ms |      17 | `fmt::v12::detail::buffer::append` (`./base.h:1845`) ← `fmt::v12::detail::copy` (2068) ← `fmt::v12::detail::copy_noinline` (`./format.h:568`) ← `fmt::v12::detail::format_handler::on_text` (3752) ← `fmt::v12::detail::parse_format_string` (`./base.h:1646`) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                             |
 | 2.7% | 16.0ms |      16 | `std::__cxx11::basic_string::_M_dispose` ← `fmt::v12::detail::write_float` (`./format.h:2592`) ← `fmt::v12::detail::write` (3434) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                            |
-| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                                                                                                                                                             |
 | 2.5% | 15.0ms |      15 | `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `fmt::v12::vformat[abi:cxx11]` (`./format-inl.h:1446`) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 2.5% | 15.0ms |      15 | `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                                                                                                                                                             |
 | 2.2% | 13.0ms |      13 | `fmt::v12::detail::buffer::append` (`./base.h:1845`) ← `fmt::v12::detail::copy` (2068) ← `fmt::v12::detail::copy_noinline` (`./format.h:568`) ← `fmt::v12::detail::format_handler::on_replacement_field` (3768) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                           |
-| 2.0% | 12.0ms |      12 | `operator delete`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 2.0% | 12.0ms |      12 | `0x9e6c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `fmt::v12::detail::format_handler::on_replacement_field` (`./format.h:3768`) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                         |
+| 2.0% | 12.0ms |      12 | `operator delete`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| 1.8% | 11.0ms |      11 | `fmt::v12::detail::do_format_decimal` (`./format.h:1207`) ← `fmt::v12::detail::write_int` (2050) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                             |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint` (`./format.h:632`) ← `fmt::v12::detail::write` (2159) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                 |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` (`./format.h`) ← `fmt::v12::detail::for_each_codepoint` (632) ← `fmt::v12::detail::write` (2159) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                  |
-| 1.8% | 11.0ms |      11 | `fmt::v12::detail::do_format_decimal` (`./format.h:1207`) ← `fmt::v12::detail::write_int` (2050) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                             |
 | 1.8% | 11.0ms |      11 | `fmt::v12::detail::write()::{lambda(unsigned int, fmt::v12::basic_string_view)#1}::operator()` (`./format.h`) ← `fmt::v12::detail::for_each_codepoint()::{lambda(char const*, char const*)#1}::operator()` ← `fmt::v12::detail::for_each_codepoint` (632) ← `fmt::v12::detail::write` (2159) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`) |
 | 1.7% | 10.0ms |      10 | `std::__cxx11::basic_string::_M_create` ← `fmt::v12::vformat[abi:cxx11]` (`./format-inl.h:1446`) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 1.5% |  9.0ms |       9 | `fmt::v12::detail::write_int` (`./format.h:2050`) ← `fmt::v12::detail::format_handler::on_format_specs` (3772) ← `fmt::v12::detail::parse_replacement_field` (`./base.h:1599`) ← `fmt::v12::detail::parse_format_string` (1646) ← `fmt::v12::detail::vformat_to` (`./format-inl.h:1456`) ← `fmt::v12::vformat[abi:cxx11]` (1446) ← `fmt::v12::format` (`./format.h:4335`) ← `main` (`/out/profile.cpp:8`)                                                                                                                                                                                                                                            |

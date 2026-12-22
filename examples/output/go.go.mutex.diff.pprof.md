@@ -127,19 +127,19 @@ Functions with the largest increase in time blocked within the function and its 
 | +219.5% | +0.53ms |  0.1% → 0.5% |  0.2ms → 0.8ms |     68 → 95 | `runtime.(*mheap).freeSpan`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:1666`                        |
 |  +47.5% | +0.24ms |  0.3% → 0.4% |  0.5ms → 0.8ms |     77 → 95 | `runtime.mallocgcSmallScanNoHeader`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`                       |
 |  +30.9% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |    94 → 100 | `runtime.(*mcache).prepareForSweep`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:350`                        |
-|  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`                         |
 |  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirep`                                     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259`                         |
+|  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`                         |
 | +146.5% | +0.16ms |  0.1% → 0.2% |  0.1ms → 0.3ms |     24 → 38 | `internal/runtime/maps.(*Map).growToSmall`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:598`             |
-| +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`                         |
 | +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaim`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832`                         |
-|  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`                      |
+| +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`                         |
 |  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).releaseAll`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`                        |
-|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `runtime.newarray`                                     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`                       |
-|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`                       |
+|  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`                      |
 |  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newGroups`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`           |
-|     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.handoff`                                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`                       |
+|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`                       |
+|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `runtime.newarray`                                     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`                       |
 |     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.(*gcWork).balance`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356`                       |
 |     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.gcDrainMarkWorkerIdle`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcmark.go:1167`                      |
+|     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.handoff`                                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`                       |
 |  +18.3% | +0.13ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   124 → 146 | `runtime.mapassign_faststr`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263` |
 |   +5.1% | +0.13ms |  1.3% → 1.6% |  2.6ms → 2.7ms |     36 → 41 | `runtime.gosched_m`                                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4349`                         |
 |  +10.8% | +0.12ms |  0.6% → 0.7% |  1.1ms → 1.2ms |   175 → 185 | `runtime.(*sweepLocked).sweep`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcsweep.go:505`                      |
@@ -151,18 +151,18 @@ Functions with the largest increase in time blocked within the function and its 
 | +219.5% | +0.53ms |  0.1% → 0.5% |  0.2ms → 0.8ms |     68 → 95 | `runtime.(*mheap).freeSpan`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:1666`                        |
 |  +47.5% | +0.24ms |  0.3% → 0.4% |  0.5ms → 0.8ms |     77 → 95 | `runtime.mallocgcSmallScanNoHeader`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`                       |
 |  +30.9% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |    94 → 100 | `runtime.(*mcache).prepareForSweep`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:350`                        |
-|  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`                         |
 |  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirep`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259`                         |
+|  +30.4% | +0.23ms |  0.4% → 0.6% |  0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`                         |
 | +146.5% | +0.16ms |  0.1% → 0.2% |  0.1ms → 0.3ms |     24 → 38 | `internal/runtime/maps.(*Map).growToSmall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:598`             |
-| +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`                         |
 | +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaim`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832`                         |
-|  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`                      |
+| +422.4% | +0.15ms | <0.1% → 0.1% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`                         |
 |  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).releaseAll`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`                        |
-|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `runtime.newarray`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`                       |
-|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`                       |
+|  +20.6% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`                      |
 |  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newGroups`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`           |
-|     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.handoff`                          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`                       |
+|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`                       |
+|  +18.9% | +0.14ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   121 → 144 | `runtime.newarray`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`                       |
 |     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.(*gcWork).balance`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356`                       |
+|     new | +0.13ms |  0.0% → 0.1% |    0ms → 0.1ms |       0 → 2 | `runtime.handoff`                          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`                       |
 |  +18.3% | +0.13ms |  0.4% → 0.5% |  0.7ms → 0.9ms |   124 → 146 | `runtime.mapassign_faststr`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263` |
 |   +5.1% | +0.13ms |  1.3% → 1.6% |  2.6ms → 2.7ms |     36 → 41 | `runtime.gosched_m`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4349`                         |
 | +223.4% | +0.09ms | <0.1% → 0.1% | 41.9µs → 0.1ms |      8 → 12 | `reflect.(*MapIter).Value`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`                           |
@@ -186,8 +186,8 @@ Functions with the largest decrease in time blocked within the function and its 
 | -11.1% |  -7.55ms | 34.9% → 36.1% |   67.9ms → 60.4ms |     868 → 852 | `runtime.gcBgMarkWorker`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750`         |
 | -10.8% |  -7.52ms | 35.8% → 37.2% |   69.8ms → 62.3ms | 1,109 → 1,098 | `runtime.systemstack`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`     |
 | -12.3% |  -5.73ms | 23.9% → 24.4% |   46.6ms → 40.9ms |   1,061 → 964 | `runtime.runSafePointFn`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`        |
-|  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachPInternal`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 |  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachP`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`        |
+|  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachPInternal`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | -22.1% |  -4.90ms | 11.4% → 10.3% |   22.2ms → 17.3ms |     554 → 546 | `runtime._LostContendedRuntimeLock`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5741`        |
 | -13.0% |  -3.04ms | 12.0% → 12.1% |   23.3ms → 20.3ms |     419 → 430 | `runtime.gcMarkDone.forEachP.func5`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112`        |
 | -29.2% |  -2.93ms |   5.1% → 4.2% |    10.0ms → 7.1ms |     560 → 481 | `runtime.gcstopm`                          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3296`        |
@@ -209,15 +209,15 @@ Functions with the largest decrease in time blocked within the function and its 
 | -14.8% |  -9.45ms | 32.6% → 32.4% |   63.6ms → 54.2ms | 1,925 → 1,694 | `runtime.findRunnable`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3389`        |
 | -10.8% |  -7.52ms | 35.8% → 37.2% |   69.8ms → 62.3ms | 1,109 → 1,098 | `runtime.systemstack`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`     |
 | -12.3% |  -5.73ms | 23.9% → 24.4% |   46.6ms → 40.9ms |   1,061 → 964 | `runtime.runSafePointFn`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`        |
-|  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachPInternal`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 |  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachP`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`        |
+|  -9.4% |  -5.70ms | 31.1% → 32.9% |   60.6ms → 54.9ms |     729 → 726 | `runtime.forEachPInternal`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | -23.3% |  -1.91ms |   4.2% → 3.8% |     8.2ms → 6.3ms |     235 → 217 | `runtime.stopTheWorldWithSema` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1628`        |
 |  -5.9% |  -1.00ms |   8.7% → 9.5% |   16.9ms → 15.9ms |     465 → 458 | `runtime.mcall`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`     |
 | -34.9% |  -0.92ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 55 | `runtime.sysmon`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486`        |
 | -22.9% |  -0.91ms |   2.0% → 1.8% |     4.0ms → 3.1ms |     249 → 227 | `runtime.stopm`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2992`        |
-| -34.3% |  -0.90ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 56 | `runtime.mstart1`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`        |
-| -34.3% |  -0.90ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 56 | `runtime.mstart0`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`        |
 | -34.3% |  -0.90ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 56 | `runtime.mstart`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`     |
+| -34.3% |  -0.90ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 56 | `runtime.mstart0`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`        |
+| -34.3% |  -0.90ms |   1.4% → 1.0% |     2.6ms → 1.7ms |       66 → 56 | `runtime.mstart1`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`        |
 | -37.5% |  -0.87ms |   1.2% → 0.9% |     2.3ms → 1.4ms |       55 → 44 | `runtime.incidlelocked`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6355`        |
 | -37.5% |  -0.87ms |   1.2% → 0.9% |     2.3ms → 1.4ms |       55 → 44 | `runtime.retake`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6630`        |
 
@@ -257,17 +257,17 @@ Callers with the largest change in contribution to each function's total time. I
 | +30.4% | +0.23ms | 100.0% → 99.6% | 0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274` |
 |    new | +3.75µs |    0.0% → 0.4% |   0ms → 3.8µs |       0 → 1 | `runtime.gcMarkTermination.func4` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1545`  |
 
-##### `runtime.acquirepNoTrace` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`)
-
-| Change |   Delta |      % |          Time | Contentions | Caller             | Location                                                                                  |
-| -----: | ------: | -----: | ------------: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
-| +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.acquirep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259` |
-
 ##### `runtime.acquirep` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259`)
 
 | Change |   Delta |      % |          Time | Contentions | Caller          | Location                                                                                  |
 | -----: | ------: | -----: | ------------: | ----------: | --------------- | ----------------------------------------------------------------------------------------- |
 | +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.stopm` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2992` |
+
+##### `runtime.acquirepNoTrace` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`)
+
+| Change |   Delta |      % |          Time | Contentions | Caller             | Location                                                                                  |
+| -----: | ------: | -----: | ------------: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
+| +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.acquirep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259` |
 
 ##### `internal/runtime/maps.(*Map).growToSmall` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:598`)
 
@@ -275,23 +275,17 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -----: | ------------: | ----------: | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | +146.5% | +0.16ms | 100.0% | 0.1ms → 0.3ms |     24 → 38 | `runtime.mapassign_faststr` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263` |
 
-##### `runtime.(*mheap).reclaimChunk` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`)
-
-|  Change |   Delta |      % |           Time | Contentions | Caller                     | Location                                                                                  |
-| ------: | ------: | -----: | -------------: | ----------: | -------------------------- | ----------------------------------------------------------------------------------------- |
-| +422.4% | +0.15ms | 100.0% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaim` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832` |
-
 ##### `runtime.(*mheap).reclaim` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832`)
 
 |  Change |   Delta |      % |           Time | Contentions | Caller                         | Location                                                                                   |
 | ------: | ------: | -----: | -------------: | ----------: | ------------------------------ | ------------------------------------------------------------------------------------------ |
 | +422.4% | +0.15ms | 100.0% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).alloc.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:1011` |
 
-##### `runtime.(*mcentral).uncacheSpan` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`)
+##### `runtime.(*mheap).reclaimChunk` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller                         | Location                                                                                   |
-| -----: | ------: | -----: | ------------: | ----------: | ------------------------------ | ------------------------------------------------------------------------------------------ |
-| +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).releaseAll` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290` |
+|  Change |   Delta |      % |           Time | Contentions | Caller                     | Location                                                                                  |
+| ------: | ------: | -----: | -------------: | ----------: | -------------------------- | ----------------------------------------------------------------------------------------- |
+| +422.4% | +0.15ms | 100.0% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaim` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832` |
 
 ##### `runtime.(*mcache).releaseAll` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`)
 
@@ -299,17 +293,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------ |
 | +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).prepareForSweep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:350` |
 
-##### `runtime.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`)
+##### `runtime.(*mcentral).uncacheSpan` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller                           | Location                                                                                    |
-| -----: | ------: | -----: | ------------: | ----------: | -------------------------------- | ------------------------------------------------------------------------------------------- |
-| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230` |
-
-##### `internal/runtime/maps.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`)
-
-| Change |   Delta |      % |          Time | Contentions | Caller                            | Location                                                                                                |
-| -----: | ------: | -----: | ------------: | ----------: | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newGroups` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318` |
+| Change |   Delta |      % |          Time | Contentions | Caller                         | Location                                                                                   |
+| -----: | ------: | -----: | ------------: | ----------: | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).releaseAll` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290` |
 
 ##### `internal/runtime/maps.newGroups` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`)
 
@@ -318,11 +306,17 @@ Callers with the largest change in contribution to each function's total time. I
 | +146.5% |  +0.16ms | 14.9% → 30.9% | 0.1ms → 0.3ms |     24 → 38 | `internal/runtime/maps.(*Map).growToSmall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:598`   |
 |   -3.5% | -21.35µs | 85.1% → 69.1% |         0.6ms |    97 → 106 | `internal/runtime/maps.(*table).reset`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/table.go:101` |
 
-##### `runtime.handoff` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`)
+##### `internal/runtime/maps.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`)
 
-| Change |   Delta |             % |        Time | Contentions | Caller                      | Location                                                                                    |
-| -----: | ------: | ------------: | ----------: | ----------: | --------------------------- | ------------------------------------------------------------------------------------------- |
-|    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.(*gcWork).balance` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356` |
+| Change |   Delta |      % |          Time | Contentions | Caller                            | Location                                                                                                |
+| -----: | ------: | -----: | ------------: | ----------: | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newGroups` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318` |
+
+##### `runtime.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`)
+
+| Change |   Delta |      % |          Time | Contentions | Caller                           | Location                                                                                    |
+| -----: | ------: | -----: | ------------: | ----------: | -------------------------------- | ------------------------------------------------------------------------------------------- |
+| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230` |
 
 ##### `runtime.(*gcWork).balance` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356`)
 
@@ -335,6 +329,12 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |   Delta |             % |        Time | Contentions | Caller                         | Location                                                                                 |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------ | ---------------------------------------------------------------------------------------- |
 |    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.gcBgMarkWorker.func2` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1847` |
+
+##### `runtime.handoff` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`)
+
+| Change |   Delta |             % |        Time | Contentions | Caller                      | Location                                                                                    |
+| -----: | ------: | ------------: | ----------: | ----------: | --------------------------- | ------------------------------------------------------------------------------------------- |
+|    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.(*gcWork).balance` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356` |
 
 ##### `runtime.mapassign_faststr` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263`)
 
@@ -444,19 +444,19 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ----------: | ---------------------- | ----------------------------------------------------------------------------------------- |
 | -12.3% | -5.73ms | 100.0% | 46.6ms → 40.9ms | 1,061 → 964 | `runtime.findRunnable` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3389` |
 
-##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
-
-| Change |   Delta |             % |            Time | Contentions | Caller                                     | Location                                                                                  |
-| -----: | ------: | ------------: | --------------: | ----------: | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| -13.0% | -3.04ms | 38.4% → 36.9% | 23.3ms → 20.3ms |   419 → 430 | `runtime.gcMarkDone.forEachP.func5`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
-|  -7.1% | -2.66ms | 61.6% → 63.1% | 37.3ms → 34.7ms |   310 → 296 | `runtime.gcMarkTermination.forEachP.func7` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
-
 ##### `runtime.forEachP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`)
 
 | Change |   Delta |             % |            Time | Contentions | Caller                      | Location                                                                                 |
 | -----: | ------: | ------------: | --------------: | ----------: | --------------------------- | ---------------------------------------------------------------------------------------- |
 | -13.0% | -3.04ms | 38.4% → 36.9% | 23.3ms → 20.3ms |   419 → 430 | `runtime.gcMarkDone`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015` |
 |  -7.1% | -2.66ms | 61.6% → 63.1% | 37.3ms → 34.7ms |   310 → 296 | `runtime.gcMarkTermination` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1344` |
+
+##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
+
+| Change |   Delta |             % |            Time | Contentions | Caller                                     | Location                                                                                  |
+| -----: | ------: | ------------: | --------------: | ----------: | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| -13.0% | -3.04ms | 38.4% → 36.9% | 23.3ms → 20.3ms |   419 → 430 | `runtime.gcMarkDone.forEachP.func5`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
+|  -7.1% | -2.66ms | 61.6% → 63.1% | 37.3ms → 34.7ms |   310 → 296 | `runtime.gcMarkTermination.forEachP.func7` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
 
 ##### `runtime.gcMarkDone.forEachP.func5` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112`)
 
@@ -488,7 +488,7 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | ------------: | ----------: | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | -26.4% |  -1.88ms | 86.8% → 83.3% | 7.1ms → 5.2ms |   133 → 122 | `runtime.gcMarkDone.func2`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1083`  |
 |  -4.2% | -45.05µs | 13.2% → 16.5% | 1.1ms → 1.0ms |    102 → 94 | `runtime.gcStart.func2`      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:834`   |
-|    new | +16.87µs |   0.0% → 0.3% |  0ms → 16.9µs |       0 → 1 | `runtime.stopTheWorld.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1536` |
+|    new | +16.88µs |   0.0% → 0.3% |  0ms → 16.9µs |       0 → 1 | `runtime.stopTheWorld.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1536` |
 
 ##### `runtime.gcMarkDone.func2` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1083`)
 
@@ -509,17 +509,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -34.0% | -1.18ms | 87.2% → 74.7% | 3.5ms → 2.3ms |   214 → 188 | `runtime.gcstopm`      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3296` |
 | +52.9% | +0.27ms | 12.8% → 25.3% | 0.5ms → 0.8ms |     35 → 39 | `runtime.findRunnable` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3389` |
 
-##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
-
-| Change |   Delta |      % |          Time | Contentions | Caller            | Location                                                                                  |
-| -----: | ------: | -----: | ------------: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
-| -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
-
 ##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
 | Change |   Delta |      % |          Time | Contentions | Caller           | Location                                                                                     |
 | -----: | ------: | -----: | ------------: | ----------: | ---------------- | -------------------------------------------------------------------------------------------- |
 | -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
+
+##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
+
+| Change |   Delta |      % |          Time | Contentions | Caller            | Location                                                                                  |
+| -----: | ------: | -----: | ------------: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
+| -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
 
 ##### `runtime.incidlelocked` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6355`)
 
@@ -565,23 +565,29 @@ Callees with the largest change in contribution to each function's total time. I
 |  +20.6% | +0.14ms | 91.5% → 84.3% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcache).releaseAll` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290` |
 | +140.5% | +0.09ms |  8.5% → 15.7% | 0.1ms → 0.2ms |       5 → 6 | `runtime.stackcache_clear`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/stack.go:320`  |
 
-##### `runtime.acquirepNoTrace` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`)
-
-| Change |   Delta |      % |          Time | Contentions | Callee                              | Location                                                                                   |
-| -----: | ------: | -----: | ------------: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------ |
-| +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.(*mcache).prepareForSweep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:350` |
-
 ##### `runtime.acquirep` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259`)
 
 | Change |   Delta |      % |          Time | Contentions | Callee                    | Location                                                                                  |
 | -----: | ------: | -----: | ------------: | ----------: | ------------------------- | ----------------------------------------------------------------------------------------- |
 | +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.acquirepNoTrace` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274` |
 
+##### `runtime.acquirepNoTrace` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`)
+
+| Change |   Delta |      % |          Time | Contentions | Callee                              | Location                                                                                   |
+| -----: | ------: | -----: | ------------: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| +30.4% | +0.23ms | 100.0% | 0.8ms → 1.0ms |     94 → 99 | `runtime.(*mcache).prepareForSweep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:350` |
+
 ##### `internal/runtime/maps.(*Map).growToSmall` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:598`)
 
 |  Change |   Delta |      % |          Time | Contentions | Callee                            | Location                                                                                                |
 | ------: | ------: | -----: | ------------: | ----------: | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | +146.5% | +0.16ms | 100.0% | 0.1ms → 0.3ms |     24 → 38 | `internal/runtime/maps.newGroups` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318` |
+
+##### `runtime.(*mheap).reclaim` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832`)
+
+|  Change |   Delta |      % |           Time | Contentions | Callee                          | Location                                                                                  |
+| ------: | ------: | -----: | -------------: | ----------: | ------------------------------- | ----------------------------------------------------------------------------------------- |
+| +422.4% | +0.15ms | 100.0% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912` |
 
 ##### `runtime.(*mheap).reclaimChunk` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`)
 
@@ -590,11 +596,11 @@ Callees with the largest change in contribution to each function's total time. I
 | +1076.2% | +0.14ms | 38.2% → 86.1% |  13.5µs → 0.2ms |       3 → 9 | `runtime.unlock`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
 |   +17.8% | +3.87µs | 61.8% → 13.9% | 21.7µs → 25.6µs |       5 → 9 | `runtime.(*sweepLocked).sweep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcsweep.go:505`     |
 
-##### `runtime.(*mheap).reclaim` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:832`)
+##### `runtime.(*mcache).releaseAll` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`)
 
-|  Change |   Delta |      % |           Time | Contentions | Callee                          | Location                                                                                  |
-| ------: | ------: | -----: | -------------: | ----------: | ------------------------------- | ----------------------------------------------------------------------------------------- |
-| +422.4% | +0.15ms | 100.0% | 35.2µs → 0.2ms |      8 → 18 | `runtime.(*mheap).reclaimChunk` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912` |
+| Change |   Delta |      % |          Time | Contentions | Callee                            | Location                                                                                     |
+| -----: | ------: | -----: | ------------: | ----------: | --------------------------------- | -------------------------------------------------------------------------------------------- |
+| +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205` |
 
 ##### `runtime.(*mcentral).uncacheSpan` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`)
 
@@ -602,17 +608,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ----------: | ------------------------------ | -------------------------------------------------------------------------------------------- |
 | +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*sweepLocked).sweep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcsweep.go:505` |
 
-##### `runtime.(*mcache).releaseAll` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`)
+##### `internal/runtime/maps.newGroups` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee                            | Location                                                                                     |
-| -----: | ------: | -----: | ------------: | ----------: | --------------------------------- | -------------------------------------------------------------------------------------------- |
-| +20.6% | +0.14ms | 100.0% | 0.7ms → 0.8ms |     89 → 94 | `runtime.(*mcentral).uncacheSpan` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205` |
-
-##### `runtime.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`)
-
-| Change |   Delta |      % |          Time | Contentions | Callee             | Location                                                                                    |
-| -----: | ------: | -----: | ------------: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
-| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
+| Change |   Delta |      % |          Time | Contentions | Callee                           | Location                                                                                    |
+| -----: | ------: | -----: | ------------: | ----------: | -------------------------------- | ------------------------------------------------------------------------------------------- |
+| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230` |
 
 ##### `internal/runtime/maps.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230`)
 
@@ -620,17 +620,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
 | +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `runtime.newarray` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199` |
 
-##### `internal/runtime/maps.newGroups` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`)
+##### `runtime.newarray` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2199`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee                           | Location                                                                                    |
-| -----: | ------: | -----: | ------------: | ----------: | -------------------------------- | ------------------------------------------------------------------------------------------- |
-| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `internal/runtime/maps.newarray` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2230` |
-
-##### `runtime.handoff` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`)
-
-| Change |   Delta |             % |        Time | Contentions | Callee             | Location                                                                                    |
-| -----: | ------: | ------------: | ----------: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
-|    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.getempty` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:424` |
+| Change |   Delta |      % |          Time | Contentions | Callee             | Location                                                                                    |
+| -----: | ------: | -----: | ------------: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
+| +18.9% | +0.14ms | 100.0% | 0.7ms → 0.9ms |   121 → 144 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
 
 ##### `runtime.(*gcWork).balance` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:356`)
 
@@ -643,6 +637,12 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |   Delta |             % |        Time | Contentions | Callee            | Location                                                                                     |
 | -----: | ------: | ------------: | ----------: | ----------: | ----------------- | -------------------------------------------------------------------------------------------- |
 |    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.gcDrain` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcmark.go:1239` |
+
+##### `runtime.handoff` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:509`)
+
+| Change |   Delta |             % |        Time | Contentions | Callee             | Location                                                                                    |
+| -----: | ------: | ------------: | ----------: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
+|    new | +0.13ms | 0.0% → 100.0% | 0ms → 0.1ms |       0 → 2 | `runtime.getempty` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcwork.go:424` |
 
 ##### `runtime.mapassign_faststr` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263`)
 
@@ -763,18 +763,18 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ----------: | ---------------- | ------------------------------------------------------------------------------------------------ |
 | -12.3% | -5.73ms | 100.0% | 46.6ms → 40.9ms | 1,061 → 964 | `runtime.unlock` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
 
+##### `runtime.forEachP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`)
+
+| Change |   Delta |      % |            Time | Contentions | Callee                | Location                                                                                     |
+| -----: | ------: | -----: | --------------: | ----------: | --------------------- | -------------------------------------------------------------------------------------------- |
+|  -9.4% | -5.70ms | 100.0% | 60.6ms → 54.9ms |   729 → 726 | `runtime.systemstack` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
+
 ##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
 
 | Change |   Delta |            % |            Time | Contentions | Callee                            | Location                                                                                         |
 | -----: | ------: | -----------: | --------------: | ----------: | --------------------------------- | ------------------------------------------------------------------------------------------------ |
 |  -9.4% | -5.70ms |       100.0% | 60.6ms → 54.9ms |   729 → 725 | `runtime.unlock`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
 |    new | +3.75µs | 0.0% → <0.1% |     0ms → 3.8µs |       0 → 1 | `runtime.gcMarkTermination.func4` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1545`         |
-
-##### `runtime.forEachP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`)
-
-| Change |   Delta |      % |            Time | Contentions | Callee                | Location                                                                                     |
-| -----: | ------: | -----: | --------------: | ----------: | --------------------- | -------------------------------------------------------------------------------------------- |
-|  -9.4% | -5.70ms | 100.0% | 60.6ms → 54.9ms |   729 → 726 | `runtime.systemstack` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
 
 ##### `runtime.gcMarkDone.forEachP.func5` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112`)
 
@@ -836,12 +836,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -35.4% | -1.14ms | 81.0% → 67.9% | 3.2ms → 2.1ms |   155 → 128 | `runtime.unlock`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
 | +30.4% | +0.23ms | 19.0% → 32.1% | 0.8ms → 1.0ms |     94 → 99 | `runtime.acquirep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6259`        |
 
-##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
+##### `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)
 
-| Change |    Delta |              % |          Time | Contentions | Callee             | Location                                                                                  |
-| -----: | -------: | -------------: | ------------: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
-| -34.9% |  -0.92ms | 100.0% → 99.0% | 2.6ms → 1.7ms |     66 → 55 | `runtime.sysmon`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486` |
-|    new | +17.21µs |    0.0% → 1.0% |  0ms → 17.2µs |       0 → 1 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
+| Change |   Delta |      % |          Time | Contentions | Callee            | Location                                                                                  |
+| -----: | ------: | -----: | ------------: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
+| -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
 
 ##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
@@ -849,11 +848,12 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
 | -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904` |
 
-##### `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)
+##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee            | Location                                                                                  |
-| -----: | ------: | -----: | ------------: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
-| -34.3% | -0.90ms | 100.0% | 2.6ms → 1.7ms |     66 → 56 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
+| Change |    Delta |              % |          Time | Contentions | Callee             | Location                                                                                  |
+| -----: | -------: | -------------: | ------------: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
+| -34.9% |  -0.92ms | 100.0% → 99.0% | 2.6ms → 1.7ms |     66 → 55 | `runtime.sysmon`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486` |
+|    new | +17.21µs |    0.0% → 1.0% |  0ms → 17.2µs |       0 → 1 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
 
 ##### `runtime.incidlelocked` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6355`)
 
@@ -894,7 +894,7 @@ Call stacks with the largest increase in time blocked in their leaf frame.
 |      new | +43.63µs | 0.0% → <0.1% |   0ms → 43.6µs |       0 → 1 | `runtime.unlock` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260`) ← `runtime.(*mheap).reclaimChunk` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:912`) ← `runtime.(*mheap).reclaim` (832) ← `runtime.(*mheap).alloc.func1` (1011) ← `runtime.systemstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`) ← `runtime.(*mheap).alloc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:1006`) ← `runtime.(*mcache).allocLarge` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:242`) ← `runtime.mallocgcLarge` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1687`) ← `runtime.mallocgc` (1067) ← `runtime.growslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`) ← `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`) ← `bytes.(*Buffer).grow` (144) ← `bytes.(*Buffer).Write` (193) ← `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205) ← `main.workload.func1` (`./profile.go:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |      new | +39.12µs | 0.0% → <0.1% |   0ms → 39.1µs |       0 → 1 | `runtime.unlock` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260`) ← `runtime.setprofilebucket` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:2717`) ← `runtime.mProf_Malloc.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:463`) ← `runtime.systemstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`) ← `runtime.mProf_Malloc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:437`) ← `runtime.profilealloc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2238`) ← `runtime.mallocgcSmallScanHeader` (1594) ← `runtime.mallocgc` (1067) ← `runtime.newarray` (2199) ← `internal/runtime/maps.newarray` (2230) ← `internal/runtime/maps.newGroups` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/group.go:318`) ← `internal/runtime/maps.(*table).reset` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/table.go:101`) ← `internal/runtime/maps.newTable` (73) ← `internal/runtime/maps.(*Map).growToTable` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/map.go:608`) ← `runtime.mapassign_faststr` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/internal/runtime/maps/runtime_faststr.go:263`) ← `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102) ← `main.workload.func1` (`./profile.go:25`)                                                                                                                                                                                                                 |
 |  +194.8% | +35.71µs |        <0.1% | 18.3µs → 0.1ms |       1 → 2 | `runtime.unlock` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260`) ← `runtime.freeSpecial` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mheap.go:2786`) ← `runtime.(*sweepLocked).sweep` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgcsweep.go:505`) ← `runtime.(*mcentral).uncacheSpan` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcentral.go:205`) ← `runtime.(*mcache).releaseAll` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mcache.go:290`) ← `runtime.(*mcache).prepareForSweep` (350) ← `runtime.acquirepNoTrace` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6274`) ← `runtime.acquirep` (6259) ← `runtime.stopm` (2992) ← `runtime.findRunnable` (3389) ← `runtime.schedule` (4135) ← `runtime.goschedImpl` (4307) ← `runtime.gopreempt_m` (4361) ← `runtime.newstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/stack.go:1026`) ← `runtime.morestack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:457`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|      new | +34.87µs | 0.0% → <0.1% |   0ms → 34.9µs |       0 → 1 | `runtime.unlock` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260`) ← `runtime.stopTheWorldWithSema` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1628`) ← `runtime.gcStart.func2` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:834`) ← `runtime.systemstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`) ← `runtime.gcStart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`) ← `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`) ← `runtime.mallocgc` (1067) ← `runtime.makeslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:102`) ← `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205) ← `main.workload.func1` (`./profile.go:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|      new | +34.88µs | 0.0% → <0.1% |   0ms → 34.9µs |       0 → 1 | `runtime.unlock` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260`) ← `runtime.stopTheWorldWithSema` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1628`) ← `runtime.gcStart.func2` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:834`) ← `runtime.systemstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`) ← `runtime.gcStart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`) ← `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`) ← `runtime.mallocgc` (1067) ← `runtime.makeslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:102`) ← `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205) ← `main.workload.func1` (`./profile.go:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### Improvements
 

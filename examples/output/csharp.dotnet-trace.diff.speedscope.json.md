@@ -788,8 +788,8 @@ Functions with the largest increase in time spent within the function and its ca
 | +17.4% |  +19.19ms |   2.3% → 2.7% | 110.6ms → 129.7ms | `UNMANAGED_CODE_TIME`                                                                                            | `<unknown>`                                                                          |
 | +11.3% |  +19.02ms |   3.6% → 3.9% | 168.2ms → 187.2ms | `ParseObject()`                                                                                                  | `Newtonsoft.Json.JsonTextReader`                                                     |
 | +14.7% |  +14.89ms |   2.1% → 2.4% | 101.2ms → 116.1ms | `ParseReadNumber(ReadType, wchar, int32)`                                                                        | `Newtonsoft.Json.JsonTextReader`                                                     |
-|  +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                                        |
 |  +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String)`                                                                                      | `Newtonsoft.Json.JsonConvert`                                                        |
+|  +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                                        |
 |    new |  +13.47ms |   0.0% → 0.3% |      0ms → 13.5ms | `SetValue(Object, Object)`                                                                                       | `Newtonsoft.Json.Serialization.DynamicValueProvider`                                 |
 |  +8.7% |  +10.48ms |   2.5% → 2.7% | 120.1ms → 130.6ms | `ReadStringIntoBuffer(wchar)`                                                                                    | `Newtonsoft.Json.JsonTextReader`                                                     |
 |  +5.5% |   +8.23ms |   3.2% → 3.3% | 149.5ms → 157.7ms | `ParseProperty()`                                                                                                | `Newtonsoft.Json.JsonTextReader`                                                     |
@@ -810,8 +810,8 @@ Functions with the largest increase in time spent within the function and its ca
 |     new |  +20.52ms |   0.0% → 0.4% |      0ms → 20.5ms | `GetValue(Object)`                                                                                               | `Newtonsoft.Json.Serialization.DynamicValueProvider`         |
 |  +11.3% |  +19.02ms |   3.6% → 3.9% | 168.2ms → 187.2ms | `ParseObject()`                                                                                                  | `Newtonsoft.Json.JsonTextReader`                             |
 |  +14.7% |  +14.89ms |   2.1% → 2.4% | 101.2ms → 116.1ms | `ParseReadNumber(ReadType, wchar, int32)`                                                                        | `Newtonsoft.Json.JsonTextReader`                             |
-|   +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                |
 |   +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String)`                                                                                      | `Newtonsoft.Json.JsonConvert`                                |
+|   +6.5% |  +14.77ms |   4.8% → 5.1% | 226.0ms → 240.8ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                |
 |     new |  +13.47ms |   0.0% → 0.3% |      0ms → 13.5ms | `SetValue(Object, Object)`                                                                                       | `Newtonsoft.Json.Serialization.DynamicValueProvider`         |
 |   +8.7% |  +10.48ms |   2.5% → 2.7% | 120.1ms → 130.6ms | `ReadStringIntoBuffer(wchar)`                                                                                    | `Newtonsoft.Json.JsonTextReader`                             |
 |   +5.5% |   +8.23ms |   3.2% → 3.3% | 149.5ms → 157.7ms | `ParseProperty()`                                                                                                | `Newtonsoft.Json.JsonTextReader`                             |
@@ -838,12 +838,12 @@ Functions with the largest increase in time spent within the function and its ca
 |     new |  +4.05ms |   0.0% → 0.1% |       0ms → 4.0ms | ``FilterCustomAttributeRecord(MetadataToken, MetadataImport&, RuntimeModule, MetadataToken, RuntimeType, bool, ListBuilder`1<Object>&, RuntimeType&, IRuntimeMethodInfo&, bool&)`` | `System.Reflection.CustomAttribute`                                                     |
 |  +31.2% |  +3.80ms |          0.3% |   12.2ms → 16.0ms | `IndexOf(!0[], !0, int32, int32)`                                                                                                                                                  | ``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]``                 |
 | +206.9% |  +2.78ms |  <0.1% → 0.1% |     1.3ms → 4.1ms | `AppendWithExpansion(wchar&, int32)`                                                                                                                                               | `System.Text.StringBuilder`                                                             |
-|     new |  +2.69ms |   0.0% → 0.1% |       0ms → 2.7ms | `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])`                                                                                                               | `System.ModuleHandle`                                                                   |
 |     new |  +2.69ms |   0.0% → 0.1% |       0ms → 2.7ms | `ResolveType(int32, Type[], Type[])`                                                                                                                                               | `System.Reflection.RuntimeModule`                                                       |
+|     new |  +2.69ms |   0.0% → 0.1% |       0ms → 2.7ms | `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])`                                                                                                               | `System.ModuleHandle`                                                                   |
 |  +99.0% |  +2.68ms |          0.1% |     2.7ms → 5.4ms | ``AddCustomAttributes(ListBuilder`1<Object>&, RuntimeModule, int32, RuntimeType, bool, ListBuilder`1<Object>)``                                                                    | `System.Reflection.CustomAttribute`                                                     |
 |  +18.2% |  +2.46ms |          0.3% |   13.5ms → 16.0ms | `IndexOf(!!0[], !!0, int32, int32)`                                                                                                                                                | `System.Array`                                                                          |
 |     new |  +1.45ms |  0.0% → <0.1% |       0ms → 1.4ms | `Write(wchar)`                                                                                                                                                                     | `System.IO.StringWriter`                                                                |
-|   +9.8% |  +1.44ms |          0.3% |   14.7ms → 16.1ms | `EnsureDescriptorsInitialized()`                                                                                                                                                   | `System.Diagnostics.Tracing.EventSource`                                                |
+|   +9.8% |  +1.44ms |          0.3% |   14.7ms → 16.1ms | `.cctor()`                                                                                                                                                                         | `System.Diagnostics.Tracing.NativeRuntimeEventSource`                                   |
 
 ##### Native
 
@@ -897,8 +897,8 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -15.4% | -12.31ms |   1.7% → 1.4% |   79.9ms → 67.6ms | `ParseValue()`                                                                                                   | `Newtonsoft.Json.JsonTextReader`                                               |
 |  -39.5% | -12.18ms |   0.7% → 0.4% |   30.9ms → 18.7ms | `CheckForCircularReference(JsonWriter, Object, JsonProperty, JsonContract, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`                   |
 |  -64.0% | -12.07ms |   0.4% → 0.1% |    18.9ms → 6.8ms | `EnsureType(JsonReader, Object, CultureInfo, JsonContract, Type)`                                                | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`                   |
-|  -11.7% | -10.56ms |   1.9% → 1.7% |   90.2ms → 79.6ms | `SerializeObject(Object, Type, JsonSerializerSettings)`                                                          | `Newtonsoft.Json.JsonConvert`                                                  |
 |  -11.7% | -10.56ms |   1.9% → 1.7% |   90.2ms → 79.6ms | `SerializeObject(Object)`                                                                                        | `Newtonsoft.Json.JsonConvert`                                                  |
+|  -11.7% | -10.56ms |   1.9% → 1.7% |   90.2ms → 79.6ms | `SerializeObject(Object, Type, JsonSerializerSettings)`                                                          | `Newtonsoft.Json.JsonConvert`                                                  |
 |  -71.8% | -10.53ms |   0.3% → 0.1% |    14.7ms → 4.1ms | `EnsureDecimalPlace(float64, String)`                                                                            | `Newtonsoft.Json.JsonConvert`                                                  |
 |  -22.3% |  -6.57ms |   0.6% → 0.5% |   29.4ms → 22.9ms | `Get(!0)`                                                                                                        | ``Newtonsoft.Json.Utilities.ThreadSafeStore`2[System.__Canon,System.__Canon]`` |
 |  -22.3% |  -6.57ms |   0.6% → 0.5% |   29.4ms → 22.9ms | `ResolveContract(Type)`                                                                                          | `Newtonsoft.Json.Serialization.DefaultContractResolver`                        |
@@ -922,10 +922,10 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -22.3% |  -6.57ms | 0.6% → 0.5% | 29.4ms → 22.9ms | ``GetOrAdd(!0, Func`2<!0, !1>)``                                                                 | ``System.Collections.Concurrent.ConcurrentDictionary`2[System.__Canon,System.__Canon]`` |
 |  -44.7% |  -5.45ms | 0.3% → 0.1% |  12.2ms → 6.7ms | `ToString()`                                                                                     | `System.Text.StringBuilder`                                                             |
 |  -66.4% |  -5.39ms | 0.2% → 0.1% |   8.1ms → 2.7ms | `RoundNumber(NumberBuffer&, int32, bool)`                                                        | `System.Number`                                                                         |
-|  -66.6% |  -5.32ms | 0.2% → 0.1% |   8.0ms → 2.7ms | `CreateManifestString()`                                                                         | `System.Diagnostics.Tracing.ManifestBuilder`                                            |
 |  -66.6% |  -5.32ms | 0.2% → 0.1% |   8.0ms → 2.7ms | `CreateManifest()`                                                                               | `System.Diagnostics.Tracing.ManifestBuilder`                                            |
-| removed |  -5.32ms | 0.1% → 0.0% |     5.3ms → 0ms | ``PickPivotAndPartition(Span`1<!0>)``                                                            | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``                  |
+|  -66.6% |  -5.32ms | 0.2% → 0.1% |   8.0ms → 2.7ms | `CreateManifestString()`                                                                         | `System.Diagnostics.Tracing.ManifestBuilder`                                            |
 | removed |  -5.32ms | 0.1% → 0.0% |     5.3ms → 0ms | ``IntroSort(Span`1<!0>, int32)``                                                                 | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``                  |
+| removed |  -5.32ms | 0.1% → 0.0% |     5.3ms → 0ms | ``PickPivotAndPartition(Span`1<!0>)``                                                            | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``                  |
 | removed |  -5.32ms | 0.1% → 0.0% |     5.3ms → 0ms | ``Sort(Span`1<!0>, IComparer`1<!0>)``                                                            | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``                  |
 
 #### Callers
@@ -1026,17 +1026,17 @@ Callers with the largest change in contribution to each function's total time. I
 | +14.6% | +13.56ms | 92.1% → 91.9% | 93.2ms → 106.8ms | `ReadNumberValue(ReadType)` | `Newtonsoft.Json.JsonTextReader` |
 | +16.6% |  +1.33ms |   7.9% → 8.1% |    8.0ms → 9.4ms | `ParseNumber(ReadType)`     | `Newtonsoft.Json.JsonTextReader` |
 
-##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
-
-| Change |    Delta |      % |              Time | Caller                      | Location                      |
-| -----: | -------: | -----: | ----------------: | --------------------------- | ----------------------------- |
-|  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `DeserializeObject(String)` | `Newtonsoft.Json.JsonConvert` |
-
 ##### `DeserializeObject(String)` (`Newtonsoft.Json.JsonConvert`)
 
 | Change |    Delta |      % |              Time | Caller   | Location          |
 | -----: | -------: | -----: | ----------------: | -------- | ----------------- |
 |  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `Main()` | `Profile.Program` |
+
+##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
+
+| Change |    Delta |      % |              Time | Caller                      | Location                      |
+| -----: | -------: | -----: | ----------------: | --------------------------- | ----------------------------- |
+|  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `DeserializeObject(String)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `SetValue(Object, Object)` (`Newtonsoft.Json.Serialization.DynamicValueProvider`)
 
@@ -1175,17 +1175,17 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -----: | ------------: | ------------- | -------------------------------- |
 | +206.9% | +2.78ms | 100.0% | 1.3ms → 4.1ms | `WriteNull()` | `Newtonsoft.Json.JsonTextWriter` |
 
-##### `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
-
-| Change |   Delta |             % |        Time | Caller                               | Location                          |
-| -----: | ------: | ------------: | ----------: | ------------------------------------ | --------------------------------- |
-|    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | `ResolveType(int32, Type[], Type[])` | `System.Reflection.RuntimeModule` |
-
 ##### `ResolveType(int32, Type[], Type[])` (`System.Reflection.RuntimeModule`)
 
 | Change |   Delta |             % |        Time | Caller                                                                                                                                                                             | Location                            |
 | -----: | ------: | ------------: | ----------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 |    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | ``FilterCustomAttributeRecord(MetadataToken, MetadataImport&, RuntimeModule, MetadataToken, RuntimeType, bool, ListBuilder`1<Object>&, RuntimeType&, IRuntimeMethodInfo&, bool&)`` | `System.Reflection.CustomAttribute` |
+
+##### `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
+
+| Change |   Delta |             % |        Time | Caller                               | Location                          |
+| -----: | ------: | ------------: | ----------: | ------------------------------------ | --------------------------------- |
+|    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | `ResolveType(int32, Type[], Type[])` | `System.Reflection.RuntimeModule` |
 
 ##### ``AddCustomAttributes(ListBuilder`1<Object>&, RuntimeModule, int32, RuntimeType, bool, ListBuilder`1<Object>)`` (`System.Reflection.CustomAttribute`)
 
@@ -1206,11 +1206,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------------------- | -------------------------------- |
 |    new | +1.45ms | 0.0% → 100.0% | 0ms → 1.4ms | `WriteStartArray()` | `Newtonsoft.Json.JsonTextWriter` |
 
-##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
+##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
 
-| Change |   Delta |      % |            Time | Caller                             | Location                                 |
-| -----: | ------: | -----: | --------------: | ---------------------------------- | ---------------------------------------- |
-|  +9.8% | +1.44ms | 100.0% | 14.7ms → 16.1ms | `DoCommand(EventCommandEventArgs)` | `System.Diagnostics.Tracing.EventSource` |
+| Change |   Delta |      % |            Time | Caller                            | Location                                    |
+| -----: | ------: | -----: | --------------: | --------------------------------- | ------------------------------------------- |
+|  +9.8% | +1.44ms | 100.0% | 14.7ms → 16.1ms | `StartAssemblyLoad(Guid&, Guid&)` | `System.Runtime.Loader.AssemblyLoadContext` |
 
 ##### `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -1346,17 +1346,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | -------------: | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | -64.0% | -12.07ms | 100.0% | 18.9ms → 6.8ms | `CreateValueInternal(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `SerializeObject(Object, Type, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
-
-| Change |    Delta |      % |            Time | Caller                    | Location                      |
-| -----: | -------: | -----: | --------------: | ------------------------- | ----------------------------- |
-| -11.7% | -10.56ms | 100.0% | 90.2ms → 79.6ms | `SerializeObject(Object)` | `Newtonsoft.Json.JsonConvert` |
-
 ##### `SerializeObject(Object)` (`Newtonsoft.Json.JsonConvert`)
 
 | Change |    Delta |      % |            Time | Caller   | Location          |
 | -----: | -------: | -----: | --------------: | -------- | ----------------- |
 | -11.7% | -10.56ms | 100.0% | 90.2ms → 79.6ms | `Main()` | `Profile.Program` |
+
+##### `SerializeObject(Object, Type, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
+
+| Change |    Delta |      % |            Time | Caller                    | Location                      |
+| -----: | -------: | -----: | --------------: | ------------------------- | ----------------------------- |
+| -11.7% | -10.56ms | 100.0% | 90.2ms → 79.6ms | `SerializeObject(Object)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `EnsureDecimalPlace(float64, String)` (`Newtonsoft.Json.JsonConvert`)
 
@@ -1443,29 +1443,29 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ------------------------------------------------------------------------------------------- | --------------- |
 | -66.4% | -5.39ms | 100.0% | 8.1ms → 2.7ms | ``NumberToString(ValueListBuilder`1<!!0>&, NumberBuffer&, wchar, int32, NumberFormatInfo)`` | `System.Number` |
 
-##### `CreateManifestString()` (`System.Diagnostics.Tracing.ManifestBuilder`)
-
-| Change |   Delta |      % |          Time | Caller             | Location                                     |
-| -----: | ------: | -----: | ------------: | ------------------ | -------------------------------------------- |
-| -66.6% | -5.32ms | 100.0% | 8.0ms → 2.7ms | `CreateManifest()` | `System.Diagnostics.Tracing.ManifestBuilder` |
-
 ##### `CreateManifest()` (`System.Diagnostics.Tracing.ManifestBuilder`)
 
 | Change |   Delta |      % |          Time | Caller                                                                          | Location                                 |
 | -----: | ------: | -----: | ------------: | ------------------------------------------------------------------------------- | ---------------------------------------- |
 | -66.6% | -5.32ms | 100.0% | 8.0ms → 2.7ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` | `System.Diagnostics.Tracing.EventSource` |
 
-##### ``PickPivotAndPartition(Span`1<!0>)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
+##### `CreateManifestString()` (`System.Diagnostics.Tracing.ManifestBuilder`)
 
-|  Change |   Delta |             % |        Time | Caller                           | Location                                                               |
-| ------: | ------: | ------------: | ----------: | -------------------------------- | ---------------------------------------------------------------------- |
-| removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | ``IntroSort(Span`1<!0>, int32)`` | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]`` |
+| Change |   Delta |      % |          Time | Caller             | Location                                     |
+| -----: | ------: | -----: | ------------: | ------------------ | -------------------------------------------- |
+| -66.6% | -5.32ms | 100.0% | 8.0ms → 2.7ms | `CreateManifest()` | `System.Diagnostics.Tracing.ManifestBuilder` |
 
 ##### ``IntroSort(Span`1<!0>, int32)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
 
 |  Change |   Delta |             % |        Time | Caller                                | Location                                                               |
 | ------: | ------: | ------------: | ----------: | ------------------------------------- | ---------------------------------------------------------------------- |
 | removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | ``Sort(Span`1<!0>, IComparer`1<!0>)`` | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]`` |
+
+##### ``PickPivotAndPartition(Span`1<!0>)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
+
+|  Change |   Delta |             % |        Time | Caller                           | Location                                                               |
+| ------: | ------: | ------------: | ----------: | -------------------------------- | ---------------------------------------------------------------------- |
+| removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | ``IntroSort(Span`1<!0>, int32)`` | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]`` |
 
 ##### ``Sort(Span`1<!0>, IComparer`1<!0>)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
 
@@ -1591,17 +1591,17 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -1.33ms |   1.3% → 0.0% |     1.3ms → 0ms | `UNMANAGED_CODE_TIME`                                                        | `<unknown>`                              |
 |   -2.5% | -0.95ms | 37.4% → 31.7% | 37.8ms → 36.9ms | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number`                          |
 
-##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
-
-| Change |    Delta |      % |              Time | Callee                                                    | Location                      |
-| -----: | -------: | -----: | ----------------: | --------------------------------------------------------- | ----------------------------- |
-|  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `DeserializeObject(String, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
-
 ##### `DeserializeObject(String)` (`Newtonsoft.Json.JsonConvert`)
 
 | Change |    Delta |      % |              Time | Callee                                              | Location                      |
 | -----: | -------: | -----: | ----------------: | --------------------------------------------------- | ----------------------------- |
 |  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `DeserializeObject(String, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
+
+##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
+
+| Change |    Delta |      % |              Time | Callee                                                    | Location                      |
+| -----: | -------: | -----: | ----------------: | --------------------------------------------------------- | ----------------------------- |
+|  +6.5% | +14.77ms | 100.0% | 226.0ms → 240.8ms | `DeserializeObject(String, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `SetValue(Object, Object)` (`Newtonsoft.Json.Serialization.DynamicValueProvider`)
 
@@ -1702,17 +1702,17 @@ Callees with the largest change in contribution to each function's total time. I
 | +106.6% | +1.43ms | 100.0% → 67.3% | 1.3ms → 2.8ms | `Memmove(unsigned int8&, unsigned int8&, unsigned int)` | `System.Buffer`             |
 |     new | +1.35ms |   0.0% → 32.7% |   0ms → 1.3ms | `ExpandByABlock(int32)`                                 | `System.Text.StringBuilder` |
 
-##### `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
-
-| Change |   Delta |             % |        Time | Callee | Location    |
-| -----: | ------: | ------------: | ----------: | ------ | ----------- |
-|    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | `?!?`  | `<unknown>` |
-
 ##### `ResolveType(int32, Type[], Type[])` (`System.Reflection.RuntimeModule`)
 
 | Change |   Delta |             % |        Time | Callee                                                               | Location              |
 | -----: | ------: | ------------: | ----------: | -------------------------------------------------------------------- | --------------------- |
 |    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` | `System.ModuleHandle` |
+
+##### `ResolveTypeHandle(int32, RuntimeTypeHandle[], RuntimeTypeHandle[])` (`System.ModuleHandle`)
+
+| Change |   Delta |             % |        Time | Callee | Location    |
+| -----: | ------: | ------------: | ----------: | ------ | ----------- |
+|    new | +2.69ms | 0.0% → 100.0% | 0ms → 2.7ms | `?!?`  | `<unknown>` |
 
 ##### ``AddCustomAttributes(ListBuilder`1<Object>&, RuntimeModule, int32, RuntimeType, bool, ListBuilder`1<Object>)`` (`System.Reflection.CustomAttribute`)
 
@@ -1728,12 +1728,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -------------: | --------------: | --------------------------------- | ----------------------------------------------------------------------- |
 | +31.2% | +3.80ms | 90.1% → 100.0% | 12.2ms → 16.0ms | `IndexOf(!0[], !0, int32, int32)` | ``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]`` |
 
-##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
+##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
 
-| Change |   Delta |              % |            Time | Callee                                                                          | Location                                 |
-| -----: | ------: | -------------: | --------------: | ------------------------------------------------------------------------------- | ---------------------------------------- |
-|    new | +5.36ms |   0.0% → 33.2% |     0ms → 5.4ms | `DefineEventPipeEvents()`                                                       | `System.Diagnostics.Tracing.EventSource` |
-| -26.6% | -3.91ms | 100.0% → 66.8% | 14.7ms → 10.8ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` | `System.Diagnostics.Tracing.EventSource` |
+| Change |   Delta |      % |            Time | Callee    | Location                                              |
+| -----: | ------: | -----: | --------------: | --------- | ----------------------------------------------------- |
+|  +9.8% | +1.44ms | 100.0% | 14.7ms → 16.1ms | `.ctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
 
 ##### `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -1891,18 +1890,18 @@ Callees with the largest change in contribution to each function's total time. I
 | -56.1% | -6.78ms | 59.9% → 66.1% | 12.1ms → 5.3ms | ``FormatGeneral(ValueListBuilder`1<!!0>&, NumberBuffer&, int32, NumberFormatInfo, wchar, bool)`` | `System.Number` |
 | -66.4% | -5.39ms | 40.1% → 33.9% |  8.1ms → 2.7ms | `RoundNumber(NumberBuffer&, int32, bool)`                                                        | `System.Number` |
 
+##### `SerializeObject(Object)` (`Newtonsoft.Json.JsonConvert`)
+
+| Change |    Delta |      % |            Time | Callee                                                  | Location                      |
+| -----: | -------: | -----: | --------------: | ------------------------------------------------------- | ----------------------------- |
+| -11.7% | -10.56ms | 100.0% | 90.2ms → 79.6ms | `SerializeObject(Object, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
+
 ##### `SerializeObject(Object, Type, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
 
 | Change |    Delta |             % |            Time | Callee                                                  | Location                         |
 | -----: | -------: | ------------: | --------------: | ------------------------------------------------------- | -------------------------------- |
 | -12.1% | -10.56ms | 97.0% → 96.6% | 87.5ms → 77.0ms | `SerializeObjectInternal(Object, Type, JsonSerializer)` | `Newtonsoft.Json.JsonConvert`    |
 |  -0.1% |  -2.67µs |   3.0% → 3.4% |           2.7ms | `CreateDefault(JsonSerializerSettings)`                 | `Newtonsoft.Json.JsonSerializer` |
-
-##### `SerializeObject(Object)` (`Newtonsoft.Json.JsonConvert`)
-
-| Change |    Delta |      % |            Time | Callee                                                  | Location                      |
-| -----: | -------: | -----: | --------------: | ------------------------------------------------------- | ----------------------------- |
-| -11.7% | -10.56ms | 100.0% | 90.2ms → 79.6ms | `SerializeObject(Object, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `EnsureDecimalPlace(float64, String)` (`Newtonsoft.Json.JsonConvert`)
 
@@ -1966,6 +1965,12 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -4.07ms |  33.4% → 0.0% |   4.1ms → 0ms | `UNMANAGED_CODE_TIME`                                   | `<unknown>`     |
 |  -59.7% | -4.02ms | 55.4% → 40.5% | 6.7ms → 2.7ms | `Memmove(unsigned int8&, unsigned int8&, unsigned int)` | `System.Buffer` |
 
+##### `CreateManifest()` (`System.Diagnostics.Tracing.ManifestBuilder`)
+
+| Change |   Delta |      % |          Time | Callee                   | Location                                     |
+| -----: | ------: | -----: | ------------: | ------------------------ | -------------------------------------------- |
+| -66.6% | -5.32ms | 100.0% | 8.0ms → 2.7ms | `CreateManifestString()` | `System.Diagnostics.Tracing.ManifestBuilder` |
+
 ##### `CreateManifestString()` (`System.Diagnostics.Tracing.ManifestBuilder`)
 
 |  Change |   Delta |            % |        Time | Callee                                  | Location                                                                 |
@@ -1976,23 +1981,17 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -1.34ms | 16.7% → 0.0% | 1.3ms → 0ms | `UNMANAGED_CODE_TIME`                   | `<unknown>`                                                              |
 |     new | +1.33ms | 0.0% → 49.7% | 0ms → 1.3ms | ``Sort(int32, int32, IComparer`1<!0>)`` | ``System.Collections.Generic.List`1[System.Int32]``                      |
 
-##### `CreateManifest()` (`System.Diagnostics.Tracing.ManifestBuilder`)
+##### ``IntroSort(Span`1<!0>, int32)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
 
-| Change |   Delta |      % |          Time | Callee                   | Location                                     |
-| -----: | ------: | -----: | ------------: | ------------------------ | -------------------------------------------- |
-| -66.6% | -5.32ms | 100.0% | 8.0ms → 2.7ms | `CreateManifestString()` | `System.Diagnostics.Tracing.ManifestBuilder` |
+|  Change |   Delta |             % |        Time | Callee                                | Location                                                               |
+| ------: | ------: | ------------: | ----------: | ------------------------------------- | ---------------------------------------------------------------------- |
+| removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | ``PickPivotAndPartition(Span`1<!0>)`` | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]`` |
 
 ##### ``PickPivotAndPartition(Span`1<!0>)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
 
 |  Change |   Delta |             % |        Time | Callee                | Location    |
 | ------: | ------: | ------------: | ----------: | --------------------- | ----------- |
 | removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | `UNMANAGED_CODE_TIME` | `<unknown>` |
-
-##### ``IntroSort(Span`1<!0>, int32)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
-
-|  Change |   Delta |             % |        Time | Callee                                | Location                                                               |
-| ------: | ------: | ------------: | ----------: | ------------------------------------- | ---------------------------------------------------------------------- |
-| removed | -5.32ms | 100.0% → 0.0% | 5.3ms → 0ms | ``PickPivotAndPartition(Span`1<!0>)`` | ``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]`` |
 
 ##### ``Sort(Span`1<!0>, IComparer`1<!0>)`` (``System.Collections.Generic.GenericArraySortHelper`1[System.UInt64]``)
 

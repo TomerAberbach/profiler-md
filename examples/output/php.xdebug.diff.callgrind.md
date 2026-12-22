@@ -1441,7 +1441,7 @@ Callees with the largest change in contribution to each function's total time. I
 | +227.3% |  +0.17ms |          1.3% |   0.1ms → 0.2ms |    34 | `Symfony\Component\Console\Command\Command->getDefinition`  | `./vendor/symfony/console/Command/Command.php:402` |
 | +122.0% | +12.16µs |   0.2% → 0.1% | 10.0µs → 22.1µs |    68 | `Symfony\Component\Console\Command\Command->getName`        | `./vendor/symfony/console/Command/Command.php:508` |
 | +221.8% | +11.40µs |          0.1% |  5.1µs → 16.5µs |    34 | `Symfony\Component\Console\Command\Command->getAliases`     | `./vendor/symfony/console/Command/Command.php:631` |
-|  +63.5% |  +4.03µs |          0.1% |  6.4µs → 10.4µs |    34 | `Symfony\Component\Console\Command\Command->isEnabled`      | `./vendor/symfony/console/Command/Command.php:180` |
+|  +63.5% |  +4.03µs |          0.1% |  6.3µs → 10.4µs |    34 | `Symfony\Component\Console\Command\Command->isEnabled`      | `./vendor/symfony/console/Command/Command.php:180` |
 
 ###### `Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator->isAccepted` (`./vendor/symfony/finder/Iterator/MultiplePcreFilterIterator.php:56`)
 
@@ -1781,7 +1781,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -84.6% | -203.74ms | 58.2% → 49.6% | 240.7ms → 37.0ms |    45 | `JsonSchema\SchemaStorage->resolveRefSchema`        | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:159`             |
 | -68.0% |   -1.45ms |   0.5% → 0.9% |    2.1ms → 0.7ms |    45 | `JsonSchema\Constraints\Factory->createInstanceFor` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php:188`       |
 | -62.0% |  -25.01µs |         <0.1% |  40.4µs → 15.4µs |    45 | `JsonSchema\Constraints\BaseConstraint->getErrors`  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/BaseConstraint.php:81` |
-| -52.8% |   -8.22µs |         <0.1% |   15.6µs → 7.4µs |    45 | `JsonSchema\Constraints\BaseConstraint->addErrors`  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/BaseConstraint.php:68` |
+| -52.8% |   -8.22µs |         <0.1% |   15.6µs → 7.3µs |    45 | `JsonSchema\Constraints\BaseConstraint->addErrors`  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/BaseConstraint.php:68` |
 | -19.9% |   -1.74µs |         <0.1% |    8.7µs → 7.0µs |    45 | `JsonSchema\Constraints\Factory->getSchemaStorage`  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php:142`       |
 
 ###### `(anonymous)` (`./vendor/composer/ClassLoader.php:575`)
@@ -2000,11 +2000,11 @@ Functions with the largest increase in memory growth within the function body, e
 |   +180.0% |      +144 B |        <0.1% |        80 B → 224 B | `Composer\Factory::getComposerFile`                       | `./src/Composer/Factory.php:239 → 224`                                   |
 |     +2.0% |      +128 B |        <0.1% | 6.41 KiB → 6.53 KiB | `Composer\Util\Platform::getEnv`                          | `./src/Composer/Util/Platform.php:62 → 64`                               |
 |       new |      +128 B | 0.0% → <0.1% |         0 B → 128 B | `hash`                                                    | `<unknown>`                                                              |
-|    +60.0% |      +120 B |        <0.1% |       200 B → 320 B | `Symfony\Component\Process\Process->updateStatus`         | `./vendor/symfony/process/Process.php:1340`                              |
 |    +31.3% |      +120 B |        <0.1% |       384 B → 504 B | `Symfony\Component\Process\Process->start`                | `./vendor/symfony/process/Process.php:298`                               |
+|    +60.0% |      +120 B |        <0.1% |       200 B → 320 B | `Symfony\Component\Process\Process->updateStatus`         | `./vendor/symfony/process/Process.php:1340`                              |
 |       new |      +112 B | 0.0% → <0.1% |         0 B → 112 B | `bin2hex`                                                 | `<unknown>`                                                              |
-|     +5.0% |       +80 B |        <0.1% | 1.57 KiB → 1.65 KiB | `require`                                                 | `./vendor/symfony/polyfill-mbstring/bootstrap80.php:1`                   |
 |       new |       +80 B | 0.0% → <0.1% |          0 B → 80 B | `random_bytes`                                            | `<unknown>`                                                              |
+|     +5.0% |       +80 B |        <0.1% | 1.57 KiB → 1.65 KiB | `require`                                                 | `./vendor/symfony/polyfill-mbstring/bootstrap80.php:1`                   |
 |     +5.7% |       +40 B |        <0.1% |       704 B → 744 B | `Composer\Autoload\AutoloadGenerator->parseAutoloadsType` | `./src/Composer/Autoload/AutoloadGenerator.php:1218`                     |
 
 ###### Third-party
@@ -2016,8 +2016,8 @@ Functions with the largest increase in memory growth within the function body, e
 |    +13.6% |  +3.843 KiB |         0.2% | 28.3 KiB → 32.1 KiB | `Symfony\Component\Process\Pipes\UnixPipes->readAndWrite` | `./vendor/symfony/process/Pipes/UnixPipes.php:102`                       |
 |     +0.6% |      +504 B |         0.6% | 83.9 KiB → 84.4 KiB | `JsonSchema\SchemaStorage->expandRefs`                    | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83` |
 |    +35.3% |      +240 B |        <0.1% |       680 B → 920 B | `Symfony\Component\Process\Process->checkTimeout`         | `./vendor/symfony/process/Process.php:1196`                              |
-|    +60.0% |      +120 B |        <0.1% |       200 B → 320 B | `Symfony\Component\Process\Process->updateStatus`         | `./vendor/symfony/process/Process.php:1340`                              |
 |    +31.3% |      +120 B |        <0.1% |       384 B → 504 B | `Symfony\Component\Process\Process->start`                | `./vendor/symfony/process/Process.php:298`                               |
+|    +60.0% |      +120 B |        <0.1% |       200 B → 320 B | `Symfony\Component\Process\Process->updateStatus`         | `./vendor/symfony/process/Process.php:1340`                              |
 |     +5.0% |       +80 B |        <0.1% | 1.57 KiB → 1.65 KiB | `require`                                                 | `./vendor/symfony/polyfill-mbstring/bootstrap80.php:1`                   |
 
 ###### Standard library
@@ -2124,20 +2124,20 @@ Functions with the largest increase in memory growth within the function and its
 |    +61.0% |  +75.25 KiB |   0.9% → 1.5% |   123 KiB → 199 KiB | `Composer\Package\Loader\ArrayLoader->load`                  | `./src/Composer/Package/Loader/ArrayLoader.php:49`                                      |
 |    +11.9% | +64.953 KiB |   4.1% → 4.7% |   547 KiB → 612 KiB | `JsonSchema\Constraints\Constraint->checkUndefined`          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
 |    +11.9% | +64.953 KiB |   4.1% → 4.7% |   547 KiB → 612 KiB | `JsonSchema\Constraints\SchemaConstraint->check`             | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
-| +27306.7% |     +64 KiB |  <0.1% → 0.5% |    240 B → 64.2 KiB | `include`                                                    | `./vendor/symfony/console/Exception/ExceptionInterface.php:1`                           |
 |   +700.2% |     +64 KiB |   0.1% → 0.6% | 9.14 KiB → 73.1 KiB | `Symfony\Component\Console\Input\ArgvInput->addLongOption`   | `./vendor/symfony/console/Input/ArgvInput.php:216`                                      |
 |   +694.2% |     +64 KiB |   0.1% → 0.6% | 9.22 KiB → 73.2 KiB | `Symfony\Component\Console\Input\ArgvInput->parseLongOption` | `./vendor/symfony/console/Input/ArgvInput.php:139`                                      |
+| +27306.7% |     +64 KiB |  <0.1% → 0.5% |    240 B → 64.2 KiB | `include`                                                    | `./vendor/symfony/console/Exception/ExceptionInterface.php:1`                           |
 |    +14.0% | +52.265 KiB |   2.8% → 3.3% |   374 KiB → 426 KiB | `Symfony\Component\Console\Command\Command->__construct`     | `./vendor/symfony/console/Command/Command.php:99`                                       |
 |     +0.2% | +17.929 KiB | 73.6% → 74.8% | 9.53 MiB → 9.55 MiB | `{main}`                                                     | `./bin/composer:1`                                                                      |
 |     +0.2% | +16.789 KiB | 68.6% → 69.8% | 8.89 MiB → 8.91 MiB | `Composer\Autoload\ClassLoader->loadClass`                   | `./vendor/composer/ClassLoader.php:423`                                                 |
 |     +0.3% | +16.109 KiB | 37.8% → 38.5% |  4.9 MiB → 4.92 MiB | `Composer\Factory->createComposer`                           | `./src/Composer/Factory.php:284 → 281`                                                  |
 |     +0.3% | +16.039 KiB | 37.7% → 38.4% | 4.88 MiB → 4.89 MiB | `Composer\Factory::create`                                   | `./src/Composer/Factory.php:617`                                                        |
-|     +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Console\Application->getComposer`                  | `./src/Composer/Console/Application.php:539 → 535`                                      |
-|     +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Command\BaseCommand->tryComposer`                  | `./src/Composer/Command/BaseCommand.php:122`                                            |
 |     +0.3% | +15.976 KiB | 37.7% → 38.4% |  4.88 MiB → 4.9 MiB | `Composer\Command\BaseCommand->initialize`                   | `./src/Composer/Command/BaseCommand.php:221`                                            |
-|     +0.3% | +15.976 KiB | 40.2% → 40.9% | 5.21 MiB → 5.22 MiB | `Symfony\Component\Console\Command\Command->run`             | `./vendor/symfony/console/Command/Command.php:250`                                      |
-|     +0.3% | +15.976 KiB | 40.1% → 40.8% | 5.19 MiB → 5.21 MiB | `Symfony\Component\Console\Application->doRunCommand`        | `./vendor/symfony/console/Application.php:990`                                          |
+|     +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Command\BaseCommand->tryComposer`                  | `./src/Composer/Command/BaseCommand.php:122`                                            |
+|     +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Console\Application->getComposer`                  | `./src/Composer/Console/Application.php:539 → 535`                                      |
 |     +0.3% | +15.976 KiB | 40.7% → 41.5% | 5.27 MiB → 5.29 MiB | `Symfony\Component\Console\Application->doRun`               | `./vendor/symfony/console/Application.php:220`                                          |
+|     +0.3% | +15.976 KiB | 40.1% → 40.8% | 5.19 MiB → 5.21 MiB | `Symfony\Component\Console\Application->doRunCommand`        | `./vendor/symfony/console/Application.php:990`                                          |
+|     +0.3% | +15.976 KiB | 40.2% → 40.9% | 5.21 MiB → 5.22 MiB | `Symfony\Component\Console\Command\Command->run`             | `./vendor/symfony/console/Command/Command.php:250`                                      |
 |     +1.2% | +15.757 KiB |  9.7% → 10.0% | 1.26 MiB → 1.27 MiB | `Composer\Package\Loader\RootPackageLoader->load`            | `./src/Composer/Package/Loader/RootPackageLoader.php:74`                                |
 |     +0.2% | +14.164 KiB | 67.9% → 69.0% | 8.79 MiB → 8.81 MiB | `(anonymous)`                                                | `./vendor/composer/ClassLoader.php:575`                                                 |
 
@@ -2147,14 +2147,14 @@ Functions with the largest increase in memory growth within the function and its
 | --------: | ----------: | ------------: | ------------------: | ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 |    +11.9% | +64.953 KiB |   4.1% → 4.7% |   547 KiB → 612 KiB | `JsonSchema\Constraints\Constraint->checkUndefined`          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
 |    +11.9% | +64.953 KiB |   4.1% → 4.7% |   547 KiB → 612 KiB | `JsonSchema\Constraints\SchemaConstraint->check`             | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
-| +27306.7% |     +64 KiB |  <0.1% → 0.5% |    240 B → 64.2 KiB | `include`                                                    | `./vendor/symfony/console/Exception/ExceptionInterface.php:1`                           |
 |   +700.2% |     +64 KiB |   0.1% → 0.6% | 9.14 KiB → 73.1 KiB | `Symfony\Component\Console\Input\ArgvInput->addLongOption`   | `./vendor/symfony/console/Input/ArgvInput.php:216`                                      |
 |   +694.2% |     +64 KiB |   0.1% → 0.6% | 9.22 KiB → 73.2 KiB | `Symfony\Component\Console\Input\ArgvInput->parseLongOption` | `./vendor/symfony/console/Input/ArgvInput.php:139`                                      |
+| +27306.7% |     +64 KiB |  <0.1% → 0.5% |    240 B → 64.2 KiB | `include`                                                    | `./vendor/symfony/console/Exception/ExceptionInterface.php:1`                           |
 |    +14.0% | +52.265 KiB |   2.8% → 3.3% |   374 KiB → 426 KiB | `Symfony\Component\Console\Command\Command->__construct`     | `./vendor/symfony/console/Command/Command.php:99`                                       |
 |     +0.2% | +16.789 KiB | 68.6% → 69.8% | 8.89 MiB → 8.91 MiB | `Composer\Autoload\ClassLoader->loadClass`                   | `./vendor/composer/ClassLoader.php:423`                                                 |
-|     +0.3% | +15.976 KiB | 40.2% → 40.9% | 5.21 MiB → 5.22 MiB | `Symfony\Component\Console\Command\Command->run`             | `./vendor/symfony/console/Command/Command.php:250`                                      |
-|     +0.3% | +15.976 KiB | 40.1% → 40.8% | 5.19 MiB → 5.21 MiB | `Symfony\Component\Console\Application->doRunCommand`        | `./vendor/symfony/console/Application.php:990`                                          |
 |     +0.3% | +15.976 KiB | 40.7% → 41.5% | 5.27 MiB → 5.29 MiB | `Symfony\Component\Console\Application->doRun`               | `./vendor/symfony/console/Application.php:220`                                          |
+|     +0.3% | +15.976 KiB | 40.1% → 40.8% | 5.19 MiB → 5.21 MiB | `Symfony\Component\Console\Application->doRunCommand`        | `./vendor/symfony/console/Application.php:990`                                          |
+|     +0.3% | +15.976 KiB | 40.2% → 40.9% | 5.21 MiB → 5.22 MiB | `Symfony\Component\Console\Command\Command->run`             | `./vendor/symfony/console/Command/Command.php:250`                                      |
 |     +0.2% | +14.164 KiB | 67.9% → 69.0% | 8.79 MiB → 8.81 MiB | `(anonymous)`                                                | `./vendor/composer/ClassLoader.php:575`                                                 |
 |     +0.1% | +10.406 KiB | 63.7% → 64.8% | 8.25 MiB → 8.26 MiB | `Symfony\Component\Console\Application->run`                 | `./vendor/symfony/console/Application.php:137`                                          |
 |     +7.1% |  +8.593 KiB |   0.9% → 1.0% |   120 KiB → 129 KiB | `Symfony\Component\Process\Process->run`                     | `./vendor/symfony/process/Process.php:251`                                              |
@@ -2186,9 +2186,9 @@ Functions with the largest increase in memory growth within the function and its
 |  +0.2% | +17.929 KiB | 73.6% → 74.8% | 9.53 MiB → 9.55 MiB | `{main}`                                                               | `./bin/composer:1`                                            |
 |  +0.3% | +16.109 KiB | 37.8% → 38.5% |  4.9 MiB → 4.92 MiB | `Composer\Factory->createComposer`                                     | `./src/Composer/Factory.php:284 → 281`                        |
 |  +0.3% | +16.039 KiB | 37.7% → 38.4% | 4.88 MiB → 4.89 MiB | `Composer\Factory::create`                                             | `./src/Composer/Factory.php:617`                              |
-|  +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Console\Application->getComposer`                            | `./src/Composer/Console/Application.php:539 → 535`            |
-|  +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Command\BaseCommand->tryComposer`                            | `./src/Composer/Command/BaseCommand.php:122`                  |
 |  +0.3% | +15.976 KiB | 37.7% → 38.4% |  4.88 MiB → 4.9 MiB | `Composer\Command\BaseCommand->initialize`                             | `./src/Composer/Command/BaseCommand.php:221`                  |
+|  +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Command\BaseCommand->tryComposer`                            | `./src/Composer/Command/BaseCommand.php:122`                  |
+|  +0.3% | +15.976 KiB | 37.6% → 38.3% | 4.87 MiB → 4.89 MiB | `Composer\Console\Application->getComposer`                            | `./src/Composer/Console/Application.php:539 → 535`            |
 |  +1.2% | +15.757 KiB |  9.7% → 10.0% | 1.26 MiB → 1.27 MiB | `Composer\Package\Loader\RootPackageLoader->load`                      | `./src/Composer/Package/Loader/RootPackageLoader.php:74`      |
 |  +0.2% | +14.125 KiB | 65.7% → 66.9% | 8.52 MiB → 8.53 MiB | `Composer\Console\Application->run`                                    | `./src/Composer/Console/Application.php:142`                  |
 |  +0.1% | +10.476 KiB | 62.5% → 63.5% |  8.09 MiB → 8.1 MiB | `Composer\Console\Application->doRun`                                  | `./src/Composer/Console/Application.php:151`                  |
@@ -2196,11 +2196,11 @@ Functions with the largest increase in memory growth within the function and its
 |  +0.2% |  +1.187 KiB |   5.0% → 5.1% |   662 KiB → 663 KiB | `Composer\Util\HttpDownloader->__construct`                            | `./src/Composer/Util/HttpDownloader.php:69`                   |
 |  +0.1% |  +1.078 KiB |   6.0% → 6.1% |   797 KiB → 798 KiB | `Composer\Factory::createHttpDownloader`                               | `./src/Composer/Factory.php:639`                              |
 |  +0.1% |      +840 B |   4.8% → 4.9% |   633 KiB → 634 KiB | `Composer\Factory->createDownloadManager`                              | `./src/Composer/Factory.php:506`                              |
-|  +0.1% |      +784 B |   5.8% → 5.9% |             776 KiB | `Composer\Json\JsonFile::validateJsonSchema`                           | `./src/Composer/Json/JsonFile.php:227`                        |
 |  +0.1% |      +784 B |   5.9% → 6.0% |   777 KiB → 778 KiB | `Composer\Json\JsonFile->validateSchema`                               | `./src/Composer/Json/JsonFile.php:201`                        |
+|  +0.1% |      +784 B |   5.8% → 5.9% |             776 KiB | `Composer\Json\JsonFile::validateJsonSchema`                           | `./src/Composer/Json/JsonFile.php:227`                        |
 |  +1.2% |      +600 B |          0.4% | 47.6 KiB → 48.1 KiB | `Composer\Json\JsonFile->__construct`                                  | `./src/Composer/Json/JsonFile.php:64`                         |
 |  +0.6% |      +416 B |          0.5% | 70.7 KiB → 71.1 KiB | `Composer\Repository\ComposerRepository->__construct`                  | `./src/Composer/Repository/ComposerRepository.php:138`        |
-|  +0.1% |      +416 B |          3.2% |             422 KiB | `Composer\Repository\RepositoryManager->createRepository`              | `./src/Composer/Repository/RepositoryManager.php:124`         |
+|  +0.1% |      +416 B |          3.2% |             421 KiB | `Composer\Repository\RepositoryFactory::createRepos`                   | `./src/Composer/Repository/RepositoryFactory.php:152`         |
 
 ##### Improvements
 
@@ -2208,8 +2208,8 @@ Functions with the largest decrease in memory growth within the function and its
 
 | Change |        Delta |             % |       Memory growth | Function                                                             | Location                                                              |
 | -----: | -----------: | ------------: | ------------------: | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`          |
 | -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->format`        | `./vendor/symfony/console/Formatter/OutputFormatter.php:135`          |
+| -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`          |
 | -39.0% |   -82.25 KiB |   1.6% → 1.0% |   211 KiB → 129 KiB | `preg_match_all`                                                     | `<unknown>`                                                           |
 | -64.0% |      -75 KiB |   0.9% → 0.3% |  117 KiB → 42.2 KiB | `Symfony\Component\Console\Color->apply`                             | `./vendor/symfony/console/Color.php:70`                               |
 | -16.0% |  -64.007 KiB |   3.0% → 2.6% |   401 KiB → 337 KiB | `Composer\Package\Version\VersionGuesser->guessVersion`              | `./src/Composer/Package/Version/VersionGuesser.php:66`                |
@@ -2226,15 +2226,15 @@ Functions with the largest decrease in memory growth within the function and its
 | -64.0% |      -11 KiB |  0.1% → <0.1% | 17.2 KiB → 6.19 KiB | `Symfony\Component\Console\Formatter\OutputFormatterStyle->apply`    | `./vendor/symfony/console/Formatter/OutputFormatterStyle.php:95`      |
 |  -8.7% |  -10.804 KiB |          0.9% |   124 KiB → 114 KiB | `Composer\Command\InitCommand->configure`                            | `./src/Composer/Command/InitCommand.php:51`                           |
 |  -0.4% |  -10.375 KiB | 19.2% → 19.4% | 2.48 MiB → 2.47 MiB | `Composer\Console\Application->getDefaultCommands`                   | `./src/Composer/Console/Application.php:598 → 594`                    |
-|  -0.4% |  -10.375 KiB | 19.4% → 19.7% | 2.52 MiB → 2.51 MiB | `Symfony\Component\Console\Application->init`                        | `./vendor/symfony/console/Application.php:1290`                       |
 |  -0.4% |  -10.375 KiB | 19.6% → 19.8% | 2.53 MiB → 2.52 MiB | `Symfony\Component\Console\Application->find`                        | `./vendor/symfony/console/Application.php:671`                        |
+|  -0.4% |  -10.375 KiB | 19.4% → 19.7% | 2.52 MiB → 2.51 MiB | `Symfony\Component\Console\Application->init`                        | `./vendor/symfony/console/Application.php:1290`                       |
 
 ###### Third-party
 
 | Change |        Delta |             % |       Memory growth | Function                                                                 | Location                                                              |
 | -----: | -----------: | ------------: | ------------------: | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap`     | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`          |
 | -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->format`            | `./vendor/symfony/console/Formatter/OutputFormatter.php:135`          |
+| -65.3% | -123.437 KiB |   1.4% → 0.5% |  189 KiB → 65.6 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap`     | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`          |
 | -64.0% |      -75 KiB |   0.9% → 0.3% |  117 KiB → 42.2 KiB | `Symfony\Component\Console\Color->apply`                                 | `./vendor/symfony/console/Color.php:70`                               |
 | -64.0% |    -37.5 KiB |   0.4% → 0.2% | 58.6 KiB → 21.1 KiB | `Symfony\Component\Console\Color->set`                                   | `./vendor/symfony/console/Color.php:75`                               |
 | -64.0% |    -37.5 KiB |   0.4% → 0.2% | 58.6 KiB → 21.1 KiB | `Symfony\Component\Console\Color->unset`                                 | `./vendor/symfony/console/Color.php:94`                               |
@@ -2242,8 +2242,8 @@ Functions with the largest decrease in memory growth within the function and its
 | -78.4% |  -13.875 KiB |  0.1% → <0.1% | 17.7 KiB → 3.81 KiB | `Symfony\Component\Console\Output\StreamOutput->doWrite`                 | `./vendor/symfony/console/Output/StreamOutput.php:67`                 |
 | -63.6% |   -13.75 KiB |   0.2% → 0.1% | 21.6 KiB → 7.86 KiB | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack->pop`     | `./vendor/symfony/console/Formatter/OutputFormatterStyleStack.php:58` |
 | -64.0% |      -11 KiB |  0.1% → <0.1% | 17.2 KiB → 6.19 KiB | `Symfony\Component\Console\Formatter\OutputFormatterStyle->apply`        | `./vendor/symfony/console/Formatter/OutputFormatterStyle.php:95`      |
-|  -0.4% |  -10.375 KiB | 19.4% → 19.7% | 2.52 MiB → 2.51 MiB | `Symfony\Component\Console\Application->init`                            | `./vendor/symfony/console/Application.php:1290`                       |
 |  -0.4% |  -10.375 KiB | 19.6% → 19.8% | 2.53 MiB → 2.52 MiB | `Symfony\Component\Console\Application->find`                            | `./vendor/symfony/console/Application.php:671`                        |
+|  -0.4% |  -10.375 KiB | 19.4% → 19.7% | 2.52 MiB → 2.51 MiB | `Symfony\Component\Console\Application->init`                            | `./vendor/symfony/console/Application.php:1290`                       |
 | -64.0% |    -6.75 KiB |  0.1% → <0.1% |  10.5 KiB → 3.8 KiB | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack->push`    | `./vendor/symfony/console/Formatter/OutputFormatterStyleStack.php:46` |
 | -64.0% |       -3 KiB |         <0.1% | 4.69 KiB → 1.69 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->applyCurrentStyle` | `./vendor/symfony/console/Formatter/OutputFormatter.php:241`          |
 |  -2.6% |       -560 B |          0.2% | 21.4 KiB → 20.9 KiB | `Symfony\Component\Process\Process->wait`                                | `./vendor/symfony/process/Process.php:416`                            |
@@ -2279,8 +2279,8 @@ Functions with the largest decrease in memory growth within the function and its
 |  -0.8% |      -568 B |          0.5% |   68 KiB → 67.4 KiB | `Composer\IO\BaseIO->loadConfiguration`                    | `./src/Composer/IO/BaseIO.php:116`                      |
 |  -9.1% |       -80 B |         <0.1% |       880 B → 800 B | `Composer\Util\ProcessExecutor->{closure}`                 | `./src/Composer/Util/ProcessExecutor.php:126`           |
 |  -3.9% |       -24 B |         <0.1% |       616 B → 592 B | `Composer\Console\Application::{closure}`                  | `./src/Composer/Console/Application.php:353 → 349`      |
-|    ~0% |        -8 B |          2.3% |             304 KiB | `Composer\Package\Version\VersionGuesser->guessGitVersion` | `./src/Composer/Package/Version/VersionGuesser.php:128` |
 |    ~0% |        -8 B |          3.5% |             458 KiB | `Composer\Autoload\AutoloadGenerator->dump`                | `./src/Composer/Autoload/AutoloadGenerator.php:176`     |
+|    ~0% |        -8 B |          2.3% |             304 KiB | `Composer\Package\Version\VersionGuesser->guessGitVersion` | `./src/Composer/Package/Version/VersionGuesser.php:128` |
 
 ##### Callers
 
@@ -2310,12 +2310,6 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----------: | ----: | ----------------: | ----: | -------------------------------- | -------------------------------------------------------------------- |
 | +11.9% | +64.953 KiB | 99.9% | 547 KiB → 612 KiB |     1 | `JsonSchema\Validator->validate` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39` |
 
-###### `include` (`./vendor/symfony/console/Exception/ExceptionInterface.php:1`)
-
-|    Change |   Delta |      % |    Memory growth | Calls | Caller        | Location                                |
-| --------: | ------: | -----: | ---------------: | ----: | ------------- | --------------------------------------- |
-| +27306.7% | +64 KiB | 100.0% | 240 B → 64.2 KiB |     1 | `(anonymous)` | `./vendor/composer/ClassLoader.php:575` |
-
 ###### `Symfony\Component\Console\Input\ArgvInput->addLongOption` (`./vendor/symfony/console/Input/ArgvInput.php:216`)
 
 |  Change |   Delta |      % |       Memory growth | Calls | Caller                                                       | Location                                           |
@@ -2328,6 +2322,12 @@ Callers with the largest change in contribution to each function's total memory 
 | ------: | ------: | ------------: | ------------------: | ----: | ------------------------------------------------------- | ------------------------------------------------- |
 | +750.9% | +64 KiB | 92.5% → 99.1% | 8.52 KiB → 72.5 KiB |     2 | `Symfony\Component\Console\Input\ArgvInput->parseToken` | `./vendor/symfony/console/Input/ArgvInput.php:75` |
 
+###### `include` (`./vendor/symfony/console/Exception/ExceptionInterface.php:1`)
+
+|    Change |   Delta |      % |    Memory growth | Calls | Caller        | Location                                |
+| --------: | ------: | -----: | ---------------: | ----: | ------------- | --------------------------------------- |
+| +27306.7% | +64 KiB | 100.0% | 240 B → 64.2 KiB |     1 | `(anonymous)` | `./vendor/composer/ClassLoader.php:575` |
+
 ###### `Symfony\Component\Console\Command\Command->__construct` (`./vendor/symfony/console/Command/Command.php:99`)
 
 | Change |       Delta |             % |     Memory growth | Calls | Caller                                             | Location                                           |
@@ -2339,8 +2339,8 @@ Callers with the largest change in contribution to each function's total memory 
 |   Change |       Delta |             % |       Memory growth | Calls | Caller                                                     | Location                                                |
 | -------: | ----------: | ------------: | ------------------: | ----: | ---------------------------------------------------------- | ------------------------------------------------------- |
 |   +60.0% |  +73.25 KiB |   1.3% → 2.1% |   122 KiB → 195 KiB | 1 → 2 | `Composer\Package\Loader\ArrayLoader->createObject`        | `./src/Composer/Package/Loader/ArrayLoader.php:109`     |
-| +2685.9% |     +64 KiB |  <0.1% → 0.7% | 2.38 KiB → 66.4 KiB |     1 | `Symfony\Component\Console\Input\ArgvInput->addLongOption` | `./vendor/symfony/console/Input/ArgvInput.php:216`      |
 |   -65.8% |     -64 KiB |   1.1% → 0.4% | 97.3 KiB → 33.3 KiB |     1 | `Composer\Package\Version\VersionGuesser->guessSvnVersion` | `./src/Composer/Package/Version/VersionGuesser.php:388` |
+| +2685.9% |     +64 KiB |  <0.1% → 0.7% | 2.38 KiB → 66.4 KiB |     1 | `Symfony\Component\Console\Input\ArgvInput->addLongOption` | `./vendor/symfony/console/Input/ArgvInput.php:216`      |
 |    -3.2% | -63.687 KiB | 22.1% → 21.3% |  1.96 MiB → 1.9 MiB |    31 | `Composer\Console\Application->getDefaultCommands`         | `./src/Composer/Console/Application.php:598 → 594`      |
 |    -7.5% |  -8.804 KiB |   1.3% → 1.2% |   118 KiB → 109 KiB | 2 → 1 | `Composer\Command\InitCommand->configure`                  | `./src/Composer/Command/InitCommand.php:51`             |
 
@@ -2356,11 +2356,11 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------------- |
 |  +0.3% | +15.976 KiB | 99.9% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Console\Application->getComposer` | `./src/Composer/Console/Application.php:539 → 535` |
 
-###### `Composer\Console\Application->getComposer` (`./src/Composer/Console/Application.php:535`)
+###### `Composer\Command\BaseCommand->initialize` (`./src/Composer/Command/BaseCommand.php:221`)
 
-| Change |       Delta |      % |       Memory growth | Calls | Caller                                      | Location                                     |
-| -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------- |
-|  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->tryComposer` | `./src/Composer/Command/BaseCommand.php:122` |
+| Change |       Delta |      % |       Memory growth | Calls | Caller                                           | Location                                           |
+| -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------------ | -------------------------------------------------- |
+|  +0.3% | +15.976 KiB | 100.0% | 4.88 MiB → 4.89 MiB |     1 | `Symfony\Component\Console\Command\Command->run` | `./vendor/symfony/console/Command/Command.php:250` |
 
 ###### `Composer\Command\BaseCommand->tryComposer` (`./src/Composer/Command/BaseCommand.php:122`)
 
@@ -2368,17 +2368,17 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------ | -------------------------------------------- |
 |  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->initialize` | `./src/Composer/Command/BaseCommand.php:221` |
 
-###### `Composer\Command\BaseCommand->initialize` (`./src/Composer/Command/BaseCommand.php:221`)
+###### `Composer\Console\Application->getComposer` (`./src/Composer/Console/Application.php:535`)
 
-| Change |       Delta |      % |       Memory growth | Calls | Caller                                           | Location                                           |
-| -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------------ | -------------------------------------------------- |
-|  +0.3% | +15.976 KiB | 100.0% | 4.88 MiB → 4.89 MiB |     1 | `Symfony\Component\Console\Command\Command->run` | `./vendor/symfony/console/Command/Command.php:250` |
+| Change |       Delta |      % |       Memory growth | Calls | Caller                                      | Location                                     |
+| -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------- |
+|  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->tryComposer` | `./src/Composer/Command/BaseCommand.php:122` |
 
-###### `Symfony\Component\Console\Command\Command->run` (`./vendor/symfony/console/Command/Command.php:250`)
+###### `Symfony\Component\Console\Application->doRun` (`./vendor/symfony/console/Application.php:220`)
 
-| Change |       Delta |     % |       Memory growth | Calls | Caller                                                | Location                                       |
-| -----: | ----------: | ----: | ------------------: | ----: | ----------------------------------------------------- | ---------------------------------------------- |
-|  +0.3% | +15.976 KiB | 99.7% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Application->doRunCommand` | `./vendor/symfony/console/Application.php:990` |
+| Change |       Delta |     % |       Memory growth | Calls | Caller                                | Location                                     |
+| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------- | -------------------------------------------- |
+|  +0.3% | +15.976 KiB | 99.9% | 5.27 MiB → 5.28 MiB |     1 | `Composer\Console\Application->doRun` | `./src/Composer/Console/Application.php:151` |
 
 ###### `Symfony\Component\Console\Application->doRunCommand` (`./vendor/symfony/console/Application.php:990`)
 
@@ -2386,11 +2386,11 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----------: | -----: | ------------------: | ----: | ---------------------------------------------- | ---------------------------------------------- |
 |  +0.3% | +15.976 KiB | 100.0% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Application->doRun` | `./vendor/symfony/console/Application.php:220` |
 
-###### `Symfony\Component\Console\Application->doRun` (`./vendor/symfony/console/Application.php:220`)
+###### `Symfony\Component\Console\Command\Command->run` (`./vendor/symfony/console/Command/Command.php:250`)
 
-| Change |       Delta |     % |       Memory growth | Calls | Caller                                | Location                                     |
-| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------- | -------------------------------------------- |
-|  +0.3% | +15.976 KiB | 99.9% | 5.27 MiB → 5.28 MiB |     1 | `Composer\Console\Application->doRun` | `./src/Composer/Console/Application.php:151` |
+| Change |       Delta |     % |       Memory growth | Calls | Caller                                                | Location                                       |
+| -----: | ----------: | ----: | ------------------: | ----: | ----------------------------------------------------- | ---------------------------------------------- |
+|  +0.3% | +15.976 KiB | 99.7% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Application->doRunCommand` | `./vendor/symfony/console/Application.php:990` |
 
 ###### `Composer\Package\Loader\RootPackageLoader->load` (`./src/Composer/Package/Loader/RootPackageLoader.php:74`)
 
@@ -2459,8 +2459,8 @@ Callers with the largest change in contribution to each function's total memory 
 
 | Change | Delta |            % | Memory growth | Calls | Caller                                    | Location                               |
 | -----: | ----: | -----------: | ------------: | ----: | ----------------------------------------- | -------------------------------------- |
-|    new | +64 B | 0.0% → 50.0% |    0 B → 64 B | 0 → 1 | `Composer\Package\Locker::getContentHash` | `./src/Composer/Package/Locker.php:81` |
 |    new | +64 B | 0.0% → 50.0% |    0 B → 64 B | 0 → 1 | `Composer\Package\Locker->__construct`    | `./src/Composer/Package/Locker.php:65` |
+|    new | +64 B | 0.0% → 50.0% |    0 B → 64 B | 0 → 1 | `Composer\Package\Locker::getContentHash` | `./src/Composer/Package/Locker.php:81` |
 
 ###### `bin2hex` (`<unknown>`)
 
@@ -2512,17 +2512,17 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | -----: | -----: | ----------------: | ----: | ---------------------------------- | -------------------------------------- |
 |  +0.1% | +840 B | 100.0% | 633 KiB → 634 KiB |     1 | `Composer\Factory->createComposer` | `./src/Composer/Factory.php:284 → 281` |
 
-###### `Composer\Json\JsonFile::validateJsonSchema` (`./src/Composer/Json/JsonFile.php:227`)
-
-| Change |  Delta |      % | Memory growth | Calls | Caller                                   | Location                               |
-| -----: | -----: | -----: | ------------: | ----: | ---------------------------------------- | -------------------------------------- |
-|  +0.1% | +784 B | 100.0% |       776 KiB |     1 | `Composer\Json\JsonFile->validateSchema` | `./src/Composer/Json/JsonFile.php:201` |
-
 ###### `Composer\Json\JsonFile->validateSchema` (`./src/Composer/Json/JsonFile.php:201`)
 
 | Change |  Delta |      % |     Memory growth | Calls | Caller                             | Location                               |
 | -----: | -----: | -----: | ----------------: | ----: | ---------------------------------- | -------------------------------------- |
 |  +0.1% | +784 B | 100.0% | 777 KiB → 778 KiB |     1 | `Composer\Factory->createComposer` | `./src/Composer/Factory.php:284 → 281` |
+
+###### `Composer\Json\JsonFile::validateJsonSchema` (`./src/Composer/Json/JsonFile.php:227`)
+
+| Change |  Delta |      % | Memory growth | Calls | Caller                                   | Location                               |
+| -----: | -----: | -----: | ------------: | ----: | ---------------------------------------- | -------------------------------------- |
+|  +0.1% | +784 B | 100.0% |       776 KiB |     1 | `Composer\Json\JsonFile->validateSchema` | `./src/Composer/Json/JsonFile.php:201` |
 
 ###### `Composer\Json\JsonFile->__construct` (`./src/Composer/Json/JsonFile.php:64`)
 
@@ -2536,23 +2536,23 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | -----: | ----: | ------------------: | ----: | --------------------------------------------------------- | ----------------------------------------------------- |
 |  +0.6% | +416 B | 99.4% | 70.3 KiB → 70.7 KiB |     1 | `Composer\Repository\RepositoryManager->createRepository` | `./src/Composer/Repository/RepositoryManager.php:124` |
 
-###### `Composer\Repository\RepositoryManager->createRepository` (`./src/Composer/Repository/RepositoryManager.php:124`)
+###### `Composer\Repository\RepositoryFactory::createRepos` (`./src/Composer/Repository/RepositoryFactory.php:152`)
 
-| Change |  Delta |     % | Memory growth | Calls | Caller                                               | Location                                              |
-| -----: | -----: | ----: | ------------: | ----: | ---------------------------------------------------- | ----------------------------------------------------- |
-|  +0.1% | +416 B | 99.7% |       421 KiB |     1 | `Composer\Repository\RepositoryFactory::createRepos` | `./src/Composer/Repository/RepositoryFactory.php:152` |
-
-###### `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` (`./vendor/symfony/console/Formatter/OutputFormatter.php:143`)
-
-| Change |        Delta |      % |      Memory growth |   Calls | Caller                                                        | Location                                                     |
-| -----: | -----------: | -----: | -----------------: | ------: | ------------------------------------------------------------- | ------------------------------------------------------------ |
-| -65.3% | -123.437 KiB | 100.0% | 189 KiB → 65.6 KiB | 50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatter->format` | `./vendor/symfony/console/Formatter/OutputFormatter.php:135` |
+| Change |  Delta |      % | Memory growth | Calls | Caller                                                | Location                                             |
+| -----: | -----: | -----: | ------------: | ----: | ----------------------------------------------------- | ---------------------------------------------------- |
+|  +0.1% | +416 B | 100.0% |       421 KiB |     1 | `Composer\Repository\RepositoryFactory::defaultRepos` | `./src/Composer/Repository/RepositoryFactory.php:80` |
 
 ###### `Symfony\Component\Console\Formatter\OutputFormatter->format` (`./vendor/symfony/console/Formatter/OutputFormatter.php:135`)
 
 | Change |       Delta |            % |      Memory growth |   Calls | Caller                                           | Location                                         |
 | -----: | ----------: | -----------: | -----------------: | ------: | ------------------------------------------------ | ------------------------------------------------ |
 | -76.4% | -14.937 KiB | 10.3% → 7.0% | 19.5 KiB → 4.6 KiB | 50 → 18 | `Symfony\Component\Console\Output\Output->write` | `./vendor/symfony/console/Output/Output.php:138` |
+
+###### `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` (`./vendor/symfony/console/Formatter/OutputFormatter.php:143`)
+
+| Change |        Delta |      % |      Memory growth |   Calls | Caller                                                        | Location                                                     |
+| -----: | -----------: | -----: | -----------------: | ------: | ------------------------------------------------------------- | ------------------------------------------------------------ |
+| -65.3% | -123.437 KiB | 100.0% | 189 KiB → 65.6 KiB | 50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatter->format` | `./vendor/symfony/console/Formatter/OutputFormatter.php:135` |
 
 ###### `preg_match_all` (`<unknown>`)
 
@@ -2646,17 +2646,17 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----------: | ----: | ------------------: | ----: | --------------------------------------------- | ----------------------------------------------- |
 |  -0.4% | -10.375 KiB | 99.6% | 2.47 MiB → 2.46 MiB |     1 | `Symfony\Component\Console\Application->init` | `./vendor/symfony/console/Application.php:1290` |
 
-###### `Symfony\Component\Console\Application->init` (`./vendor/symfony/console/Application.php:1290`)
-
-| Change |       Delta |      % |       Memory growth | Calls | Caller                                        | Location                                       |
-| -----: | ----------: | -----: | ------------------: | ----: | --------------------------------------------- | ---------------------------------------------- |
-|  -0.4% | -10.375 KiB | 100.0% | 2.52 MiB → 2.51 MiB |     3 | `Symfony\Component\Console\Application->find` | `./vendor/symfony/console/Application.php:671` |
-
 ###### `Symfony\Component\Console\Application->find` (`./vendor/symfony/console/Application.php:671`)
 
 | Change |       Delta |     % |       Memory growth | Calls | Caller                                | Location                                     |
 | -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------- | -------------------------------------------- |
 |  -0.4% | -10.375 KiB | 99.7% | 2.53 MiB → 2.52 MiB |     2 | `Composer\Console\Application->doRun` | `./src/Composer/Console/Application.php:151` |
+
+###### `Symfony\Component\Console\Application->init` (`./vendor/symfony/console/Application.php:1290`)
+
+| Change |       Delta |      % |       Memory growth | Calls | Caller                                        | Location                                       |
+| -----: | ----------: | -----: | ------------------: | ----: | --------------------------------------------- | ---------------------------------------------- |
+|  -0.4% | -10.375 KiB | 100.0% | 2.52 MiB → 2.51 MiB |     3 | `Symfony\Component\Console\Application->find` | `./vendor/symfony/console/Application.php:671` |
 
 ###### `Symfony\Component\Console\Formatter\OutputFormatterStyleStack->push` (`./vendor/symfony/console/Formatter/OutputFormatterStyleStack.php:46`)
 
@@ -2705,10 +2705,10 @@ Callers with the largest change in contribution to each function's total memory 
 
 |  Change | Delta |            % | Memory growth | Calls | Caller                                      | Location                                            |
 | ------: | ----: | -----------: | ------------: | ----: | ------------------------------------------- | --------------------------------------------------- |
-| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Console\Application::{closure}`   | `./src/Composer/Console/Application.php:353`        |
-| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Package\Locker::getContentHash`   | `./src/Composer/Package/Locker.php:81`              |
-| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Package\Locker->__construct`      | `./src/Composer/Package/Locker.php:65`              |
 | removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Autoload\AutoloadGenerator->dump` | `./src/Composer/Autoload/AutoloadGenerator.php:176` |
+| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Console\Application::{closure}`   | `./src/Composer/Console/Application.php:353`        |
+| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Package\Locker->__construct`      | `./src/Composer/Package/Locker.php:65`              |
+| removed | -64 B | 25.0% → 0.0% |    64 B → 0 B | 1 → 0 | `Composer\Package\Locker::getContentHash`   | `./src/Composer/Package/Locker.php:81`              |
 
 ###### `fread` (`<unknown>`)
 
@@ -2758,17 +2758,17 @@ Callers with the largest change in contribution to each function's total memory 
 | -----: | ----: | -----: | ------------: | ----: | ------------------------------ | ------------------------------------- |
 |  -3.9% | -24 B | 100.0% | 616 B → 592 B |     1 | `Composer\Util\Silencer::call` | `./src/Composer/Util/Silencer.php:63` |
 
-###### `Composer\Package\Version\VersionGuesser->guessGitVersion` (`./src/Composer/Package/Version/VersionGuesser.php:128`)
-
-| Change | Delta |     % | Memory growth | Calls | Caller                                                  | Location                                               |
-| -----: | ----: | ----: | ------------: | ----: | ------------------------------------------------------- | ------------------------------------------------------ |
-|    ~0% |  -8 B | 99.9% |       303 KiB |     1 | `Composer\Package\Version\VersionGuesser->guessVersion` | `./src/Composer/Package/Version/VersionGuesser.php:66` |
-
 ###### `Composer\Autoload\AutoloadGenerator->dump` (`./src/Composer/Autoload/AutoloadGenerator.php:176`)
 
 | Change | Delta |     % | Memory growth | Calls | Caller                                          | Location                                            |
 | -----: | ----: | ----: | ------------: | ----: | ----------------------------------------------- | --------------------------------------------------- |
 |    ~0% |  +8 B | 76.2% |       349 KiB |     1 | `Composer\Command\DumpAutoloadCommand->execute` | `./src/Composer/Command/DumpAutoloadCommand.php:57` |
+
+###### `Composer\Package\Version\VersionGuesser->guessGitVersion` (`./src/Composer/Package/Version/VersionGuesser.php:128`)
+
+| Change | Delta |     % | Memory growth | Calls | Caller                                                  | Location                                               |
+| -----: | ----: | ----: | ------------: | ----: | ------------------------------------------------------- | ------------------------------------------------------ |
+|    ~0% |  -8 B | 99.9% |       303 KiB |     1 | `Composer\Package\Version\VersionGuesser->guessVersion` | `./src/Composer/Package/Version/VersionGuesser.php:66` |
 
 ##### Callees
 
@@ -2841,11 +2841,11 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | ----------: | -----: | ------------------: | ----: | ---------------------------------- | -------------------------------------- |
 |  +0.3% | +16.039 KiB | 100.0% | 4.88 MiB → 4.89 MiB |     1 | `Composer\Factory->createComposer` | `./src/Composer/Factory.php:284 → 281` |
 
-###### `Composer\Console\Application->getComposer` (`./src/Composer/Console/Application.php:535`)
+###### `Composer\Command\BaseCommand->initialize` (`./src/Composer/Command/BaseCommand.php:221`)
 
-| Change |       Delta |      % |       Memory growth | Calls | Callee                     | Location                         |
-| -----: | ----------: | -----: | ------------------: | ----: | -------------------------- | -------------------------------- |
-|  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Factory::create` | `./src/Composer/Factory.php:617` |
+| Change |       Delta |     % |       Memory growth | Calls | Callee                                      | Location                                     |
+| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------- |
+|  +0.3% | +15.976 KiB | 99.8% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->tryComposer` | `./src/Composer/Command/BaseCommand.php:122` |
 
 ###### `Composer\Command\BaseCommand->tryComposer` (`./src/Composer/Command/BaseCommand.php:122`)
 
@@ -2853,17 +2853,17 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------------- |
 |  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Console\Application->getComposer` | `./src/Composer/Console/Application.php:539 → 535` |
 
-###### `Composer\Command\BaseCommand->initialize` (`./src/Composer/Command/BaseCommand.php:221`)
+###### `Composer\Console\Application->getComposer` (`./src/Composer/Console/Application.php:535`)
 
-| Change |       Delta |     % |       Memory growth | Calls | Callee                                      | Location                                     |
-| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------------- | -------------------------------------------- |
-|  +0.3% | +15.976 KiB | 99.8% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->tryComposer` | `./src/Composer/Command/BaseCommand.php:122` |
+| Change |       Delta |      % |       Memory growth | Calls | Callee                     | Location                         |
+| -----: | ----------: | -----: | ------------------: | ----: | -------------------------- | -------------------------------- |
+|  +0.3% | +15.976 KiB | 100.0% | 4.87 MiB → 4.89 MiB |     1 | `Composer\Factory::create` | `./src/Composer/Factory.php:617` |
 
-###### `Symfony\Component\Console\Command\Command->run` (`./vendor/symfony/console/Command/Command.php:250`)
+###### `Symfony\Component\Console\Application->doRun` (`./vendor/symfony/console/Application.php:220`)
 
-| Change |       Delta |     % |       Memory growth | Calls | Callee                                     | Location                                     |
-| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------------ | -------------------------------------------- |
-|  +0.3% | +15.976 KiB | 93.7% | 4.88 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->initialize` | `./src/Composer/Command/BaseCommand.php:221` |
+| Change |       Delta |     % |       Memory growth | Calls | Callee                                                | Location                                       |
+| -----: | ----------: | ----: | ------------------: | ----: | ----------------------------------------------------- | ---------------------------------------------- |
+|  +0.3% | +15.976 KiB | 98.4% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Application->doRunCommand` | `./vendor/symfony/console/Application.php:990` |
 
 ###### `Symfony\Component\Console\Application->doRunCommand` (`./vendor/symfony/console/Application.php:990`)
 
@@ -2871,11 +2871,11 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | ----------: | -----: | ------------------: | ----: | ------------------------------------------------ | -------------------------------------------------- |
 |  +0.3% | +15.976 KiB | 100.0% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Command\Command->run` | `./vendor/symfony/console/Command/Command.php:250` |
 
-###### `Symfony\Component\Console\Application->doRun` (`./vendor/symfony/console/Application.php:220`)
+###### `Symfony\Component\Console\Command\Command->run` (`./vendor/symfony/console/Command/Command.php:250`)
 
-| Change |       Delta |     % |       Memory growth | Calls | Callee                                                | Location                                       |
-| -----: | ----------: | ----: | ------------------: | ----: | ----------------------------------------------------- | ---------------------------------------------- |
-|  +0.3% | +15.976 KiB | 98.4% | 5.19 MiB → 5.21 MiB |     1 | `Symfony\Component\Console\Application->doRunCommand` | `./vendor/symfony/console/Application.php:990` |
+| Change |       Delta |     % |       Memory growth | Calls | Callee                                     | Location                                     |
+| -----: | ----------: | ----: | ------------------: | ----: | ------------------------------------------ | -------------------------------------------- |
+|  +0.3% | +15.976 KiB | 93.7% | 4.88 MiB → 4.89 MiB |     1 | `Composer\Command\BaseCommand->initialize` | `./src/Composer/Command/BaseCommand.php:221` |
 
 ###### `Composer\Package\Loader\RootPackageLoader->load` (`./src/Composer/Package/Loader/RootPackageLoader.php:74`)
 
@@ -2994,18 +2994,18 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | -----: | ----: | ----------------: | ----: | ------------------------------------------ | --------------------------------------- |
 |  +0.1% | +840 B | 99.5% | 630 KiB → 631 KiB |    13 | `Composer\Autoload\ClassLoader->loadClass` | `./vendor/composer/ClassLoader.php:423` |
 
+###### `Composer\Json\JsonFile->validateSchema` (`./src/Composer/Json/JsonFile.php:201`)
+
+| Change |  Delta |     % | Memory growth | Calls | Callee                                       | Location                               |
+| -----: | -----: | ----: | ------------: | ----: | -------------------------------------------- | -------------------------------------- |
+|  +0.1% | +784 B | 99.8% |       776 KiB |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./src/Composer/Json/JsonFile.php:227` |
+
 ###### `Composer\Json\JsonFile::validateJsonSchema` (`./src/Composer/Json/JsonFile.php:227`)
 
 | Change |  Delta |             % |       Memory growth | Calls | Callee                                     | Location                                                             |
 | -----: | -----: | ------------: | ------------------: | ----: | ------------------------------------------ | -------------------------------------------------------------------- |
 |  +0.1% | +976 B | 82.1% → 82.2% |   637 KiB → 638 KiB |     1 | `JsonSchema\Validator->check`              | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76` |
 |  -0.7% | -192 B |          3.3% | 25.8 KiB → 25.7 KiB |     1 | `Composer\Autoload\ClassLoader->loadClass` | `./vendor/composer/ClassLoader.php:423`                              |
-
-###### `Composer\Json\JsonFile->validateSchema` (`./src/Composer/Json/JsonFile.php:201`)
-
-| Change |  Delta |     % | Memory growth | Calls | Callee                                       | Location                               |
-| -----: | -----: | ----: | ------------: | ----: | -------------------------------------------- | -------------------------------------- |
-|  +0.1% | +784 B | 99.8% |       776 KiB |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./src/Composer/Json/JsonFile.php:227` |
 
 ###### `Composer\Json\JsonFile->__construct` (`./src/Composer/Json/JsonFile.php:64`)
 
@@ -3019,11 +3019,17 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | -----: | ----: | ------------------: | ----: | ------------------------------------------ | --------------------------------------- |
 |  +0.6% | +416 B | 96.4% | 68.2 KiB → 68.6 KiB |     2 | `Composer\Autoload\ClassLoader->loadClass` | `./vendor/composer/ClassLoader.php:423` |
 
-###### `Composer\Repository\RepositoryManager->createRepository` (`./src/Composer/Repository/RepositoryManager.php:124`)
+###### `Composer\Repository\RepositoryFactory::createRepos` (`./src/Composer/Repository/RepositoryFactory.php:152`)
 
-| Change |  Delta |     % |       Memory growth | Calls | Callee                                                | Location                                               |
-| -----: | -----: | ----: | ------------------: | ----: | ----------------------------------------------------- | ------------------------------------------------------ |
-|  +0.6% | +416 B | 16.7% | 70.3 KiB → 70.7 KiB |     1 | `Composer\Repository\ComposerRepository->__construct` | `./src/Composer/Repository/ComposerRepository.php:138` |
+| Change |  Delta |     % | Memory growth | Calls | Callee                                                    | Location                                              |
+| -----: | -----: | ----: | ------------: | ----: | --------------------------------------------------------- | ----------------------------------------------------- |
+|  +0.1% | +416 B | 99.9% |       421 KiB |     1 | `Composer\Repository\RepositoryManager->createRepository` | `./src/Composer/Repository/RepositoryManager.php:124` |
+
+###### `Symfony\Component\Console\Formatter\OutputFormatter->format` (`./vendor/symfony/console/Formatter/OutputFormatter.php:135`)
+
+| Change |        Delta |      % |      Memory growth |   Calls | Callee                                                               | Location                                                     |
+| -----: | -----------: | -----: | -----------------: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------ |
+| -65.3% | -123.437 KiB | 100.0% | 189 KiB → 65.6 KiB | 50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143` |
 
 ###### `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` (`./vendor/symfony/console/Formatter/OutputFormatter.php:143`)
 
@@ -3034,12 +3040,6 @@ Callees with the largest change in contribution to each function's total memory 
 | -64.0% |   -6.75 KiB |   5.6% → 5.8% |  10.5 KiB → 3.8 KiB |  50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack->push`    | `./vendor/symfony/console/Formatter/OutputFormatterStyleStack.php:46` |
 | -64.0% |      -3 KiB |   2.5% → 2.6% | 4.69 KiB → 1.69 KiB | 150 → 54 | `Symfony\Component\Console\Formatter\OutputFormatter->applyCurrentStyle` | `./vendor/symfony/console/Formatter/OutputFormatter.php:241`          |
 | -64.0% |   -1.75 KiB |   1.4% → 1.5% |  2.73 KiB → 1,008 B |  50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack->pop`     | `./vendor/symfony/console/Formatter/OutputFormatterStyleStack.php:58` |
-
-###### `Symfony\Component\Console\Formatter\OutputFormatter->format` (`./vendor/symfony/console/Formatter/OutputFormatter.php:135`)
-
-| Change |        Delta |      % |      Memory growth |   Calls | Callee                                                               | Location                                                     |
-| -----: | -----------: | -----: | -----------------: | ------: | -------------------------------------------------------------------- | ------------------------------------------------------------ |
-| -65.3% | -123.437 KiB | 100.0% | 189 KiB → 65.6 KiB | 50 → 18 | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143` |
 
 ###### `Symfony\Component\Console\Color->apply` (`./vendor/symfony/console/Color.php:70`)
 
@@ -3120,17 +3120,17 @@ Callees with the largest change in contribution to each function's total memory 
 |  -3.2% | -63.687 KiB | 78.9% → 76.7% | 1.96 MiB → 1.9 MiB |    31 | `Composer\Autoload\ClassLoader->loadClass`               | `./vendor/composer/ClassLoader.php:423`           |
 | +18.1% | +53.312 KiB | 11.6% → 13.7% |  294 KiB → 348 KiB |    30 | `Symfony\Component\Console\Command\Command->__construct` | `./vendor/symfony/console/Command/Command.php:99` |
 
-###### `Symfony\Component\Console\Application->init` (`./vendor/symfony/console/Application.php:1290`)
-
-| Change |       Delta |     % |       Memory growth | Calls | Callee                                             | Location                                           |
-| -----: | ----------: | ----: | ------------------: | ----: | -------------------------------------------------- | -------------------------------------------------- |
-|  -0.4% | -10.375 KiB | 98.2% | 2.47 MiB → 2.46 MiB |     1 | `Composer\Console\Application->getDefaultCommands` | `./src/Composer/Console/Application.php:598 → 594` |
-
 ###### `Symfony\Component\Console\Application->find` (`./vendor/symfony/console/Application.php:671`)
 
 | Change |       Delta |     % |       Memory growth | Calls | Callee                                        | Location                                        |
 | -----: | ----------: | ----: | ------------------: | ----: | --------------------------------------------- | ----------------------------------------------- |
 |  -0.4% | -10.375 KiB | 99.3% | 2.52 MiB → 2.51 MiB |     3 | `Symfony\Component\Console\Application->init` | `./vendor/symfony/console/Application.php:1290` |
+
+###### `Symfony\Component\Console\Application->init` (`./vendor/symfony/console/Application.php:1290`)
+
+| Change |       Delta |     % |       Memory growth | Calls | Callee                                             | Location                                           |
+| -----: | ----------: | ----: | ------------------: | ----: | -------------------------------------------------- | -------------------------------------------------- |
+|  -0.4% | -10.375 KiB | 98.2% | 2.47 MiB → 2.46 MiB |     1 | `Composer\Console\Application->getDefaultCommands` | `./src/Composer/Console/Application.php:598 → 594` |
 
 ###### `Symfony\Component\Process\Process->wait` (`./vendor/symfony/process/Process.php:416`)
 
@@ -3138,8 +3138,8 @@ Callees with the largest change in contribution to each function's total memory 
 | -----: | -----: | ------------: | ------------------: | ------: | ------------------------------------------------- | ------------------------------------------- |
 |  -2.8% | -528 B | 85.0% → 84.8% | 18.2 KiB → 17.7 KiB | 14 → 13 | `Symfony\Component\Process\Process->readPipes`    | `./vendor/symfony/process/Process.php:1437` |
 | +42.9% | +240 B |   2.6% → 3.7% |       560 B → 800 B | 23 → 24 | `Symfony\Component\Process\Process->isRunning`    | `./vendor/symfony/process/Process.php:863`  |
-| +20.0% | +120 B |   2.7% → 3.4% |       600 B → 720 B |       8 | `Symfony\Component\Process\Process->updateStatus` | `./vendor/symfony/process/Process.php:1340` |
 | +25.0% | +120 B |   2.2% → 2.8% |       480 B → 600 B | 15 → 16 | `Symfony\Component\Process\Process->checkTimeout` | `./vendor/symfony/process/Process.php:1196` |
+| +20.0% | +120 B |   2.7% → 3.4% |       600 B → 720 B |       8 | `Symfony\Component\Process\Process->updateStatus` | `./vendor/symfony/process/Process.php:1340` |
 
 ###### `Symfony\Component\Process\Process->{closure}` (`./vendor/symfony/process/Process.php:1324`)
 
@@ -3163,17 +3163,17 @@ Callees with the largest change in contribution to each function's total memory 
 |     new | +48 B |  0.0% → 8.1% |    0 B → 48 B | 0 → 1 | `bin2hex`      | `<unknown>` |
 |     new | +32 B |  0.0% → 5.4% |    0 B → 32 B | 0 → 1 | `random_bytes` | `<unknown>` |
 
+###### `Composer\Autoload\AutoloadGenerator->dump` (`./src/Composer/Autoload/AutoloadGenerator.php:176`)
+
+|  Change | Delta |            % | Memory growth | Calls | Callee         | Location    |
+| ------: | ----: | -----------: | ------------: | ----: | -------------- | ----------- |
+|     new | +64 B | 0.0% → <0.1% |    0 B → 64 B | 0 → 1 | `bin2hex`      | `<unknown>` |
+| removed | -64 B | <0.1% → 0.0% |    64 B → 0 B | 1 → 0 | `md5`          | `<unknown>` |
+| removed | -56 B | <0.1% → 0.0% |    56 B → 0 B | 1 → 0 | `uniqid`       | `<unknown>` |
+|     new | +48 B | 0.0% → <0.1% |    0 B → 48 B | 0 → 1 | `random_bytes` | `<unknown>` |
+
 ###### `Composer\Package\Version\VersionGuesser->guessGitVersion` (`./src/Composer/Package/Version/VersionGuesser.php:128`)
 
 | Change | Delta |     % | Memory growth | Calls | Callee                                     | Location                                |
 | -----: | ----: | ----: | ------------: | ----: | ------------------------------------------ | --------------------------------------- |
 |    ~0% |  -8 B | 30.8% |      93.6 KiB |     1 | `Composer\Autoload\ClassLoader->loadClass` | `./vendor/composer/ClassLoader.php:423` |
-
-###### `Composer\Autoload\AutoloadGenerator->dump` (`./src/Composer/Autoload/AutoloadGenerator.php:176`)
-
-|  Change | Delta |            % | Memory growth | Calls | Callee         | Location    |
-| ------: | ----: | -----------: | ------------: | ----: | -------------- | ----------- |
-| removed | -64 B | <0.1% → 0.0% |    64 B → 0 B | 1 → 0 | `md5`          | `<unknown>` |
-|     new | +64 B | 0.0% → <0.1% |    0 B → 64 B | 0 → 1 | `bin2hex`      | `<unknown>` |
-| removed | -56 B | <0.1% → 0.0% |    56 B → 0 B | 1 → 0 | `uniqid`       | `<unknown>` |
-|     new | +48 B | 0.0% → <0.1% |    0 B → 48 B | 0 → 1 | `random_bytes` | `<unknown>` |

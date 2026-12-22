@@ -74,13 +74,13 @@ Functions with the most samples collected within the function body, excluding ca
 | 4.1% |      81 | `ParseProperty()`                                                                                                                                                          | `Newtonsoft.Json.JsonTextReader`                             |
 | 3.7% |      72 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`                                                             | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 2.5% |      50 | `0x128c4`                                                                                                                                                                  | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`           |
-| 2.5% |      49 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)``                                                | `Newtonsoft.Json.Utilities.JavaScriptUtils`                  |
 | 2.5% |      49 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`                                                                      | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| 2.5% |      49 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)``                                                | `Newtonsoft.Json.Utilities.JavaScriptUtils`                  |
 | 2.4% |      48 | `ReadForType(JsonContract, bool)`                                                                                                                                          | `Newtonsoft.Json.JsonReader`                                 |
 | 2.3% |      46 | ``SetupReader(JsonReader, CultureInfo&, Nullable`1<DateTimeZoneHandling>&, Nullable`1<DateParseHandling>&, Nullable`1<FloatParseHandling>&, Nullable`1<int32>&, string&)`` | `Newtonsoft.Json.JsonSerializer`                             |
 | 2.2% |      44 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                                                                                 | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 2.1% |      41 | `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)`                                                                                        | `System.Number`                                              |
 | 2.1% |      41 | `Read()`                                                                                                                                                                   | `Newtonsoft.Json.JsonTextReader`                             |
+| 2.1% |      41 | `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)`                                                                                        | `System.Number`                                              |
 | 1.8% |      36 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)`                                                                                                                        | `Newtonsoft.Json.JsonWriter`                                 |
 | 1.8% |      35 | `CheckForCircularReference(JsonWriter, object, JsonProperty, JsonContract, JsonContainerContract, JsonProperty)`                                                           | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 1.7% |      34 | `ReadNumberValue(ReadType)`                                                                                                                                                | `Newtonsoft.Json.JsonTextReader`                             |
@@ -102,8 +102,8 @@ Categories accounting for at least 1.0% of self samples.
 | 5.2% |     102 | `ReadStringIntoBuffer(char)`                                                                                                                                               | `Newtonsoft.Json.JsonTextReader`                             |
 | 4.1% |      81 | `ParseProperty()`                                                                                                                                                          | `Newtonsoft.Json.JsonTextReader`                             |
 | 3.7% |      72 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`                                                             | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 2.5% |      49 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)``                                                | `Newtonsoft.Json.Utilities.JavaScriptUtils`                  |
 | 2.5% |      49 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`                                                                      | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| 2.5% |      49 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)``                                                | `Newtonsoft.Json.Utilities.JavaScriptUtils`                  |
 | 2.4% |      48 | `ReadForType(JsonContract, bool)`                                                                                                                                          | `Newtonsoft.Json.JsonReader`                                 |
 | 2.3% |      46 | ``SetupReader(JsonReader, CultureInfo&, Nullable`1<DateTimeZoneHandling>&, Nullable`1<DateParseHandling>&, Nullable`1<FloatParseHandling>&, Nullable`1<int32>&, string&)`` | `Newtonsoft.Json.JsonSerializer`                             |
 | 2.2% |      44 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                                                                                 | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
@@ -126,22 +126,22 @@ Categories accounting for at least 1.0% of self samples.
 | 0.7% |      14 | `0xa2e04`  | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                 |
 | 0.4% |       7 | `0x12900`  | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
 | 0.4% |       7 | `0x5bef48` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.3% |       5 | `0x5bf144` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.3% |       5 | `0x4f1b04` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       4 | `0x5bf034` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       4 | `0x5bf028` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       4 | `0x5bef3c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       4 | `0x5bd958` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.3% |       5 | `0x5bf144` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       4 | `0x2f0368` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       4 | `0x5bd958` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       4 | `0x5bef3c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       4 | `0x5bef6c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       3 | `0x3c2998` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       3 | `0x44d628` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.2% |       3 | `0x2f0e64` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       4 | `0x5bf028` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       4 | `0x5bf034` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       3 | `0x2efaa8` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       3 | `0x2f0e64` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       3 | `0x3c2998` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       3 | `0x41144c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.2% |       3 | `0x44d628` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       3 | `0x4f2ce0` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 0.2% |       3 | `0x593ce0` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 0.1% |       2 | `0x474fc8` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 0.1% |       2 | `0x128f4`  | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
 
 ##### Standard library
 
@@ -154,19 +154,19 @@ Categories accounting for at least 1.0% of self samples.
 | 0.7% |      14 | `AddWithResize(!0)`                                                                               | ``System.Collections.Generic.List`1[System.__Canon]``                   |
 | 0.7% |      13 | ``FormatFloat(ValueListBuilder`1<!!1>&, !!0, ReadOnlySpan`1<char>, NumberFormatInfo)``            | `System.Number`                                                         |
 | 0.6% |      12 | `TryRun(!!0, int32, Number/NumberBuffer&)`                                                        | `System.Number+Grisu3`                                                  |
-| 0.5% |      10 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)``                      | `System.Number`                                                         |
 | 0.5% |      10 | `GetType()`                                                                                       | `System.Object`                                                         |
+| 0.5% |      10 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)``                      | `System.Number`                                                         |
 | 0.4% |       7 | `Ctor(char[], int32, int32)`                                                                      | `System.String`                                                         |
-| 0.3% |       5 | `FormatFloat(!!0, string, NumberFormatInfo)`                                                      | `System.Number`                                                         |
 | 0.3% |       5 | `AppendWithExpansion(char&, int32)`                                                               | `System.Text.StringBuilder`                                             |
-| 0.2% |       4 | `Write(string)`                                                                                   | `System.IO.StringWriter`                                                |
+| 0.3% |       5 | `FormatFloat(!!0, string, NumberFormatInfo)`                                                      | `System.Number`                                                         |
 | 0.2% |       4 | `IndexOf(!0[], !0, int32, int32)`                                                                 | ``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]`` |
 | 0.2% |       4 | `StelemRef(object[], native int, object)`                                                         | `System.Runtime.CompilerServices.CastHelpers`                           |
+| 0.2% |       4 | `Write(string)`                                                                                   | `System.IO.StringWriter`                                                |
 | 0.2% |       3 | `AddWithResize(!0)`                                                                               | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``     |
-| 0.2% |       3 | `Concat(string, string)`                                                                          | `System.String`                                                         |
 | 0.2% |       3 | `ChkCastInterface(void*, object)`                                                                 | `System.Runtime.CompilerServices.CastHelpers`                           |
+| 0.2% |       3 | `Concat(string, string)`                                                                          | `System.String`                                                         |
 | 0.2% |       3 | `NumberToFloatingPointBits(Number/NumberBuffer&)`                                                 | `System.Number`                                                         |
-| 0.1% |       2 | `System.Collections.ICollection.CopyTo(Array, int32)`                                             | ``System.Collections.Generic.List`1[System.__Canon]``                   |
+| 0.1% |       2 | `DigitsToUInt64(uint8*, int32)`                                                                   | `System.Number`                                                         |
 
 ##### JIT
 
@@ -176,47 +176,47 @@ Categories accounting for at least 1.0% of self samples.
 | 1.4% |      27 | `0xbc`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.7% |      13 | `0x64`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.4% |       7 | `0x5ad7e8`                                                                                                                                                 | `/memfd:doublemapper` |
-| 0.3% |       5 | `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.3% |       5 | `0x14`                                                                                                                                                     | `/memfd:doublemapper` |
+| 0.3% |       5 | `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
+| 0.2% |       4 | `0x1312b8`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.2% |       4 | `0x50`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.2% |       4 | ``CreateSystem.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]()`` | `dynamicClass`        |
-| 0.2% |       4 | `0x1312b8`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.2% |       4 | `lambda_method7(Closure /* MT: 0xffff4418d308 */, object, object)`                                                                                         | `dynamicClass`        |
-| 0.2% |       3 | `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
-| 0.2% |       3 | `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.2% |       3 | `lambda_method2(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
-| 0.1% |       2 | `0xc0`                                                                                                                                                     | `/memfd:doublemapper` |
+| 0.2% |       3 | `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
+| 0.2% |       3 | `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.1% |       2 | `0x10`                                                                                                                                                     | `/memfd:doublemapper` |
-| 0.1% |       2 | `lambda_method10(Closure /* MT: 0xffff4418d308 */, object, object)`                                                                                        | `dynamicClass`        |
-| 0.1% |       2 | `0x43a608`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x131198`                                                                                                                                                 | `/memfd:doublemapper` |
+| 0.1% |       2 | `0x43a608`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x5c9cf8`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x5c9d00`                                                                                                                                                 | `/memfd:doublemapper` |
+| 0.1% |       2 | `0xc0`                                                                                                                                                     | `/memfd:doublemapper` |
+| 0.1% |       2 | `0xe010`                                                                                                                                                   | `/memfd:doublemapper` |
 
 ##### Kernel
 
-|    % | Samples | Function                       | Location  |
-| ---: | ------: | ------------------------------ | --------- |
-| 0.1% |       2 | `nr_blockdev_pages`            | `vmlinux` |
-| 0.1% |       2 | `__arm64_sys_prlimit64`        | `vmlinux` |
-| 0.1% |       1 | `do_dentry_open`               | `vmlinux` |
-| 0.1% |       1 | `el0_svc`                      | `vmlinux` |
-| 0.1% |       1 | `__account_obj_stock`          | `vmlinux` |
-| 0.1% |       1 | `obj_cgroup_charge_account`    | `vmlinux` |
-| 0.1% |       1 | `call_rcu`                     | `vmlinux` |
-| 0.1% |       1 | `kmem_cache_alloc_noprof`      | `vmlinux` |
-| 0.1% |       1 | `__arm64_sys_mmap`             | `vmlinux` |
-| 0.1% |       1 | `link_path_walk`               | `vmlinux` |
-| 0.1% |       1 | `lookup_fast`                  | `vmlinux` |
-| 0.1% |       1 | `__arch_copy_to_user`          | `vmlinux` |
-| 0.1% |       1 | `set_root`                     | `vmlinux` |
-| 0.1% |       1 | `kfree`                        | `vmlinux` |
-| 0.1% |       1 | `__mmap_region`                | `vmlinux` |
-| 0.1% |       1 | `putname`                      | `vmlinux` |
-| 0.1% |       1 | `number`                       | `vmlinux` |
-| 0.1% |       1 | `dnotify_flush`                | `vmlinux` |
-| 0.1% |       1 | `__d_lookup_rcu`               | `vmlinux` |
-| 0.1% |       1 | `membarrier_private_expedited` | `vmlinux` |
+|    % | Samples | Function                        | Location  |
+| ---: | ------: | ------------------------------- | --------- |
+| 0.1% |       2 | `__arm64_sys_prlimit64`         | `vmlinux` |
+| 0.1% |       2 | `nr_blockdev_pages`             | `vmlinux` |
+| 0.1% |       1 | `__account_obj_stock`           | `vmlinux` |
+| 0.1% |       1 | `__arch_copy_to_user`           | `vmlinux` |
+| 0.1% |       1 | `__arm64_sys_mmap`              | `vmlinux` |
+| 0.1% |       1 | `__call_rcu_common.constprop.0` | `vmlinux` |
+| 0.1% |       1 | `__d_lookup_rcu`                | `vmlinux` |
+| 0.1% |       1 | `__mmap_region`                 | `vmlinux` |
+| 0.1% |       1 | `call_rcu`                      | `vmlinux` |
+| 0.1% |       1 | `dnotify_flush`                 | `vmlinux` |
+| 0.1% |       1 | `do_dentry_open`                | `vmlinux` |
+| 0.1% |       1 | `el0_svc`                       | `vmlinux` |
+| 0.1% |       1 | `kfree`                         | `vmlinux` |
+| 0.1% |       1 | `kmem_cache_alloc_noprof`       | `vmlinux` |
+| 0.1% |       1 | `link_path_walk`                | `vmlinux` |
+| 0.1% |       1 | `lookup_fast`                   | `vmlinux` |
+| 0.1% |       1 | `membarrier_private_expedited`  | `vmlinux` |
+| 0.1% |       1 | `number`                        | `vmlinux` |
+| 0.1% |       1 | `obj_cgroup_charge_account`     | `vmlinux` |
+| 0.1% |       1 | `putname`                       | `vmlinux` |
 
 #### Callers
 
@@ -267,12 +267,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |  6.0% |       3 | `FormatFloat(!!0, string, NumberFormatInfo)` | `System.Number`                                                        |
 |  6.0% |       3 | `WriteNull()`                                | `Newtonsoft.Json.JsonTextWriter`                                       |
 
-##### ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)`` (`Newtonsoft.Json.Utilities.JavaScriptUtils`)
-
-|      % | Samples | Caller                                              | Location                     |
-| -----: | ------: | --------------------------------------------------- | ---------------------------- |
-| 100.0% |      49 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)` | `Newtonsoft.Json.JsonWriter` |
-
 ##### `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
 |     % | Samples | Caller                                                                                                         | Location                                                     |
@@ -281,6 +275,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 42.9% |      21 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  8.2% |       4 | `Serialize(JsonWriter, object, Type)`                                                                          | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  2.0% |       1 | `SerializeInternal(JsonWriter, object, Type)`                                                                  | `Newtonsoft.Json.JsonSerializer`                             |
+
+##### ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)`` (`Newtonsoft.Json.Utilities.JavaScriptUtils`)
+
+|      % | Samples | Caller                                              | Location                     |
+| -----: | ------: | --------------------------------------------------- | ---------------------------- |
+| 100.0% |      49 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)` | `Newtonsoft.Json.JsonWriter` |
 
 ##### `ReadForType(JsonContract, bool)` (`Newtonsoft.Json.JsonReader`)
 
@@ -304,20 +304,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |      44 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
+##### `Read()` (`Newtonsoft.Json.JsonTextReader`)
+
+|     % | Samples | Caller                                                                                                    | Location                                                     |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 39.0% |      16 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 39.0% |      16 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 22.0% |       9 | `ReadForType(JsonContract, bool)`                                                                         | `Newtonsoft.Json.JsonReader`                                 |
+
 ##### `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)` (`System.Number`)
 
 |     % | Samples | Caller                                                                       | Location                         |
 | ----: | ------: | ---------------------------------------------------------------------------- | -------------------------------- |
 | 95.1% |      39 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number`                  |
 |  4.9% |       2 | `ParseReadNumber(ReadType, char, int32)`                                     | `Newtonsoft.Json.JsonTextReader` |
-
-##### `Read()` (`Newtonsoft.Json.JsonTextReader`)
-
-|     % | Samples | Caller                                                                                                    | Location                                                     |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 39.0% |      16 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 39.0% |      16 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 22.0% |       9 | `ReadForType(JsonContract, bool)`                                                                         | `Newtonsoft.Json.JsonReader`                                 |
 
 ##### `WriteValue(JsonWriter, PrimitiveTypeCode, object)` (`Newtonsoft.Json.JsonWriter`)
 
@@ -372,8 +372,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 13.8% |       4 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 13.8% |       4 | `ReadNumberValue(ReadType)`                                                    | `Newtonsoft.Json.JsonTextReader`                             |
 | 13.8% |       4 | `ReadStringValue(ReadType)`                                                    | `Newtonsoft.Json.JsonTextReader`                             |
-| 10.3% |       3 | `System.Collections.IList.Add(object)`                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
 | 10.3% |       3 | `ParseProperty()`                                                              | `Newtonsoft.Json.JsonTextReader`                             |
+| 10.3% |       3 | `System.Collections.IList.Add(object)`                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
 
 ##### `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
 
@@ -389,8 +389,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 18.5% |       5 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 14.8% |       4 | `ReadStringValue(ReadType)`                                                                               | `Newtonsoft.Json.JsonTextReader`                             |
 | 11.1% |       3 | `Main()`                                                                                                  | `Profile.Program`                                            |
-|  7.4% |       2 | `ParseProperty()`                                                                                         | `Newtonsoft.Json.JsonTextReader`                             |
 |  7.4% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  7.4% |       2 | `ParseProperty()`                                                                                         | `Newtonsoft.Json.JsonTextReader`                             |
 
 ##### `ParseObject()` (`Newtonsoft.Json.JsonTextReader`)
 
@@ -404,8 +404,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                                                         | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | 90.5% |      19 | `ReadForType(JsonContract, bool)`                                              | `Newtonsoft.Json.JsonReader`                                 |
-|  4.8% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  4.8% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  4.8% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `Push(JsonContainerType)` (`Newtonsoft.Json.JsonReader`)
 
@@ -447,25 +447,19 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `0x64` (`/memfd:doublemapper`)
 
-|     % | Samples | Caller                                   | Location                                                |
-| ----: | ------: | ---------------------------------------- | ------------------------------------------------------- |
-| 15.4% |       2 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader`                        |
-| 15.4% |       2 | `ParseValue()`                           | `Newtonsoft.Json.JsonTextReader`                        |
-|  7.7% |       1 | `SetValue(object, object)`               | `Newtonsoft.Json.Serialization.ExpressionValueProvider` |
-|  7.7% |       1 | `Main()`                                 | `Profile.Program`                                       |
-|  7.7% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader`                        |
+|     % | Samples | Caller                                   | Location                         |
+| ----: | ------: | ---------------------------------------- | -------------------------------- |
+| 15.4% |       2 | `ParseValue()`                           | `Newtonsoft.Json.JsonTextReader` |
+| 15.4% |       2 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
+|  7.7% |       1 | `Main()`                                 | `Profile.Program`                |
+|  7.7% |       1 | `ParseProperty()`                        | `Newtonsoft.Json.JsonTextReader` |
+|  7.7% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `TryRun(!!0, int32, Number/NumberBuffer&)` (`System.Number+Grisu3`)
 
 |      % | Samples | Caller                                                                                 | Location        |
 | -----: | ------: | -------------------------------------------------------------------------------------- | --------------- |
 | 100.0% |      12 | ``FormatFloat(ValueListBuilder`1<!!1>&, !!0, ReadOnlySpan`1<char>, NumberFormatInfo)`` | `System.Number` |
-
-##### ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` (`System.Number`)
-
-|      % | Samples | Caller                                   | Location                         |
-| -----: | ------: | ---------------------------------------- | -------------------------------- |
-| 100.0% |      10 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `GetType()` (`System.Object`)
 
@@ -474,15 +468,21 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 80.0% |       8 | `EnsureType(JsonReader, object, CultureInfo, JsonContract, Type)`                                              | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 20.0% |       2 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
+##### ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` (`System.Number`)
+
+|      % | Samples | Caller                                   | Location                         |
+| -----: | ------: | ---------------------------------------- | -------------------------------- |
+| 100.0% |      10 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
+
 ##### `0x12900` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`)
 
-|     % | Samples | Caller                | Location                                                               |
-| ----: | ------: | --------------------- | ---------------------------------------------------------------------- |
-| 28.6% |       2 | `0x2f06f4`            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 14.3% |       1 | `0x5bf174`            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 14.3% |       1 | `WriteValue(float64)` | `Newtonsoft.Json.JsonTextWriter`                                       |
-| 14.3% |       1 | `0x5be2bc`            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 14.3% |       1 | `GetValue(object)`    | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
+|     % | Samples | Caller                            | Location                                                               |
+| ----: | ------: | --------------------------------- | ---------------------------------------------------------------------- |
+| 28.6% |       2 | `0x2f06f4`                        | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 14.3% |       1 | `0x5be2bc`                        | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 14.3% |       1 | `0x5bf174`                        | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 14.3% |       1 | `GetValue(object)`                | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
+| 14.3% |       1 | `ParseReadString(char, ReadType)` | `Newtonsoft.Json.JsonTextReader`                                       |
 
 ##### `0x5bef48` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -490,8 +490,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | 28.6% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
 | 14.3% |       1 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 14.3% |       1 | `GetValue(object)`                                                                                        | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
 | 14.3% |       1 | `CreateNewList(JsonReader, JsonArrayContract, bool&)`                                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
+| 14.3% |       1 | `GetValue(object)`                                                                                        | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
 | 14.3% |       1 | `Main()`                                                                                                  | `Profile.Program`                                                      |
 
 ##### `Ctor(char[], int32, int32)` (`System.String`)
@@ -500,8 +500,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ---------------------------------------- | -------------------------------- |
 | 42.9% |       3 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
 | 28.6% |       2 | `ParseReadString(char, ReadType)`        | `Newtonsoft.Json.JsonTextReader` |
-| 14.3% |       1 | `ReadStringValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
 | 14.3% |       1 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
+| 14.3% |       1 | `ReadStringValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `0x5ad7e8` (`/memfd:doublemapper`)
 
@@ -510,28 +510,22 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 57.1% |       4 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 42.9% |       3 | `Serialize(JsonWriter, object, Type)`                                                                          | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
+##### `0x4f1b04` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|     % | Samples | Caller     | Location                                                               |
+| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 40.0% |       2 | `0x472f78` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 40.0% |       2 | `0x47311c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 20.0% |       1 | `0x47013c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+
 ##### `0x5bf144` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |     % | Samples | Caller                                                                                                         | Location                                                               |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | 40.0% |       2 | `ReadForType(JsonContract, bool)`                                                                              | `Newtonsoft.Json.JsonReader`                                           |
-| 20.0% |       1 | `Main()`                                                                                                       | `Profile.Program`                                                      |
 | 20.0% |       1 | `0x5be2bc`                                                                                                     | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 20.0% |       1 | `Main()`                                                                                                       | `Profile.Program`                                                      |
 | 20.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
-
-##### `0x4f1b04` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|     % | Samples | Caller     | Location                                                               |
-| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 40.0% |       2 | `0x47311c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 40.0% |       2 | `0x472f78` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 20.0% |       1 | `0x47013c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-
-##### `FormatFloat(!!0, string, NumberFormatInfo)` (`System.Number`)
-
-|      % | Samples | Caller                | Location                         |
-| -----: | ------: | --------------------- | -------------------------------- |
-| 100.0% |       5 | `WriteValue(float64)` | `Newtonsoft.Json.JsonTextWriter` |
 
 ##### `AppendWithExpansion(char&, int32)` (`System.Text.StringBuilder`)
 
@@ -539,12 +533,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | -------------------------------- |
 | 100.0% |       5 | `WriteNull()` | `Newtonsoft.Json.JsonTextWriter` |
 
-##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
+##### `FormatFloat(!!0, string, NumberFormatInfo)` (`System.Number`)
 
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 60.0% |       3 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 40.0% |       2 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+|      % | Samples | Caller                | Location                         |
+| -----: | ------: | --------------------- | -------------------------------- |
+| 100.0% |       5 | `WriteValue(float64)` | `Newtonsoft.Json.JsonTextWriter` |
 
 ##### `0x14` (`/memfd:doublemapper`)
 
@@ -553,38 +546,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 60.0% |       3 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 40.0% |       2 | `ParsePostValue(bool)`                                                                                       | `Newtonsoft.Json.JsonTextReader`                             |
 
-##### `0x5bf034` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|     % | Samples | Caller                                       | Location                         |
-| ----: | ------: | -------------------------------------------- | -------------------------------- |
-| 25.0% |       1 | `WriteValue(float64)`                        | `Newtonsoft.Json.JsonTextWriter` |
-| 25.0% |       1 | `ParseReadString(char, ReadType)`            | `Newtonsoft.Json.JsonTextReader` |
-| 25.0% |       1 | `FormatFloat(!!0, string, NumberFormatInfo)` | `System.Number`                  |
-| 25.0% |       1 | `ParseReadNumber(ReadType, char, int32)`     | `Newtonsoft.Json.JsonTextReader` |
-
-##### `0x5bf028` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|     % | Samples | Caller                                   | Location                         |
-| ----: | ------: | ---------------------------------------- | -------------------------------- |
-| 50.0% |       2 | `ParseReadString(char, ReadType)`        | `Newtonsoft.Json.JsonTextReader` |
-| 50.0% |       2 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
-
-##### `0x5bef3c` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|     % | Samples | Caller                                                                                                    | Location                                                               |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 25.0% |       1 | `GetValue(object)`                                                                                        | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
-| 25.0% |       1 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 25.0% |       1 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
-| 25.0% |       1 | `Main()`                                                                                                  | `Profile.Program`                                                      |
-
-##### `0x5bd958` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
 |     % | Samples | Caller                                                                                                       | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       2 | `System.Collections.IList.Add(object)`                                                                       | ``System.Collections.Generic.List`1[System.__Canon]``        |
-| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 25.0% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                   | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 60.0% |       3 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| 40.0% |       2 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
 
 ##### `0x2f0368` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -592,20 +559,46 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | 100.0% |       4 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
+##### `0x5bd958` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 50.0% |       2 | `System.Collections.IList.Add(object)`                                                                       | ``System.Collections.Generic.List`1[System.__Canon]``        |
+| 25.0% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                   | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
+##### `0x5bef3c` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|     % | Samples | Caller                                                                                                    | Location                                                               |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 25.0% |       1 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 25.0% |       1 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
+| 25.0% |       1 | `GetValue(object)`                                                                                        | `Newtonsoft.Json.Serialization.ExpressionValueProvider`                |
+| 25.0% |       1 | `Main()`                                                                                                  | `Profile.Program`                                                      |
+
 ##### `0x5bef6c` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |     % | Samples | Caller                                                                                                       | Location                                                               |
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | 50.0% |       2 | `CreateNewList(JsonReader, JsonArrayContract, bool&)`                                                        | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
-| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
 | 25.0% |       1 | `0x5be2bc`                                                                                                   | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
 
-##### `Write(string)` (`System.IO.StringWriter`)
+##### `0x5bf028` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 75.0% |       3 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)`                                                          | `Newtonsoft.Json.JsonWriter`                                 |
-| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+|     % | Samples | Caller                                   | Location                         |
+| ----: | ------: | ---------------------------------------- | -------------------------------- |
+| 50.0% |       2 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
+| 50.0% |       2 | `ParseReadString(char, ReadType)`        | `Newtonsoft.Json.JsonTextReader` |
+
+##### `0x5bf034` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|     % | Samples | Caller                                       | Location                         |
+| ----: | ------: | -------------------------------------------- | -------------------------------- |
+| 25.0% |       1 | `FormatFloat(!!0, string, NumberFormatInfo)` | `System.Number`                  |
+| 25.0% |       1 | `ParseReadNumber(ReadType, char, int32)`     | `Newtonsoft.Json.JsonTextReader` |
+| 25.0% |       1 | `ParseReadString(char, ReadType)`            | `Newtonsoft.Json.JsonTextReader` |
+| 25.0% |       1 | `WriteValue(float64)`                        | `Newtonsoft.Json.JsonTextWriter` |
 
 ##### `IndexOf(!0[], !0, int32, int32)` (``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]``)
 
@@ -621,6 +614,21 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 25.0% |       1 | `AddWithResize(!0)`                                                                                          | ``System.Collections.Generic.List`1[System.__Canon]``        |
 | 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                       | ``System.Collections.Generic.List`1[System.__Canon]``        |
 
+##### `Write(string)` (`System.IO.StringWriter`)
+
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 75.0% |       3 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)`                                                          | `Newtonsoft.Json.JsonWriter`                                 |
+| 25.0% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
+##### `0x1312b8` (`/memfd:doublemapper`)
+
+|     % | Samples | Caller                                                                                                         | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 50.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 25.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
+
 ##### `0x50` (`/memfd:doublemapper`)
 
 |     % | Samples | Caller                                                                                                    | Location                                                               |
@@ -635,20 +643,26 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       4 | `CreateNewList(JsonReader, JsonArrayContract, bool&)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `0x1312b8` (`/memfd:doublemapper`)
-
-|     % | Samples | Caller                                                                                                         | Location                                                     |
-| ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 50.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
-| 25.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-
 ##### `lambda_method7(Closure /* MT: 0xffff4418d308 */, object, object)` (`dynamicClass`)
 
 |     % | Samples | Caller                                                                         | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       2 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
 | 50.0% |       2 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 50.0% |       2 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+
+##### `0x2efaa8` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|      % | Samples | Caller                                                | Location                                              |
+| -----: | ------: | ----------------------------------------------------- | ----------------------------------------------------- |
+| 100.0% |       3 | `System.Collections.ICollection.CopyTo(Array, int32)` | ``System.Collections.Generic.List`1[System.__Canon]`` |
+
+##### `0x2f0e64` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 33.3% |       1 | `DeserializeInternal(JsonReader, Type)`                                                                      | `Newtonsoft.Json.JsonSerializer`                             |
+| 33.3% |       1 | `SerializeInternal(JsonWriter, object, Type)`                                                                | `Newtonsoft.Json.JsonSerializer`                             |
+| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
 ##### `0x3c2998` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -657,27 +671,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
 | 33.3% |       1 | `0x4127ec`                                                                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `0x44d628` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x41144c` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |      % | Samples | Caller                                                                     | Location                                                     |
 | -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       3 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `0x2f0e64` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 33.3% |       1 | `SerializeInternal(JsonWriter, object, Type)`                                                                | `Newtonsoft.Json.JsonSerializer`                             |
-| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 33.3% |       1 | `DeserializeInternal(JsonReader, Type)`                                                                      | `Newtonsoft.Json.JsonSerializer`                             |
-
-##### `0x2efaa8` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
-
-|      % | Samples | Caller                                                | Location                                              |
-| -----: | ------: | ----------------------------------------------------- | ----------------------------------------------------- |
-| 100.0% |       3 | `System.Collections.ICollection.CopyTo(Array, int32)` | ``System.Collections.Generic.List`1[System.__Canon]`` |
-
-##### `0x41144c` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x44d628` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |      % | Samples | Caller                                                                     | Location                                                     |
 | -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -702,39 +702,25 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------- | ---------------------------- |
 | 100.0% |       3 | `Push(JsonContainerType)` | `Newtonsoft.Json.JsonReader` |
 
+##### `ChkCastInterface(void*, object)` (`System.Runtime.CompilerServices.CastHelpers`)
+
+|     % | Samples | Caller                                                                                                | Location                                                     |
+| ----: | ------: | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 33.3% |       1 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 33.3% |       1 | `CreateNewList(JsonReader, JsonArrayContract, bool&)`                                                 | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 33.3% |       1 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
 ##### `Concat(string, string)` (`System.String`)
 
 |      % | Samples | Caller                | Location                         |
 | -----: | ------: | --------------------- | -------------------------------- |
 | 100.0% |       3 | `WriteValue(float64)` | `Newtonsoft.Json.JsonTextWriter` |
 
-##### `ChkCastInterface(void*, object)` (`System.Runtime.CompilerServices.CastHelpers`)
-
-|     % | Samples | Caller                                                                                                | Location                                                     |
-| ----: | ------: | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 33.3% |       1 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 33.3% |       1 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 33.3% |       1 | `CreateNewList(JsonReader, JsonArrayContract, bool&)`                                                 | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
 ##### `NumberToFloatingPointBits(Number/NumberBuffer&)` (`System.Number`)
 
 |      % | Samples | Caller                                                                       | Location        |
 | -----: | ------: | ---------------------------------------------------------------------------- | --------------- |
 | 100.0% |       3 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number` |
-
-##### `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
-
-|      % | Samples | Caller             | Location                                                |
-| -----: | ------: | ------------------ | ------------------------------------------------------- |
-| 100.0% |       3 | `GetValue(object)` | `Newtonsoft.Json.Serialization.ExpressionValueProvider` |
-
-##### `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
-
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 33.3% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                               | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 33.3% |       1 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
-| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
 ##### `lambda_method2(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
@@ -743,23 +729,33 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 33.3% |       1 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
 
-##### `0x474fc8` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
-|      % | Samples | Caller     | Location                                                               |
-| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 100.0% |       2 | `0x472f78` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 33.3% |       1 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+| 33.3% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                               | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `System.Collections.ICollection.CopyTo(Array, int32)` (``System.Collections.Generic.List`1[System.__Canon]``)
+##### `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
-|      % | Samples | Caller                                                                     | Location                                                     |
-| -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% |       2 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|      % | Samples | Caller             | Location                                                |
+| -----: | ------: | ------------------ | ------------------------------------------------------- |
+| 100.0% |       3 | `GetValue(object)` | `Newtonsoft.Json.Serialization.ExpressionValueProvider` |
 
-##### `0xc0` (`/memfd:doublemapper`)
+##### `0x128f4` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`)
 
-|      % | Samples | Caller                                                                                                    | Location                                                     |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|     % | Samples | Caller                                                                                                         | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 50.0% |       1 | `ParseReadString(char, ReadType)`                                                                              | `Newtonsoft.Json.JsonTextReader`                             |
+| 50.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
+##### `DigitsToUInt64(uint8*, int32)` (`System.Number`)
+
+|     % | Samples | Caller                                                                       | Location        |
+| ----: | ------: | ---------------------------------------------------------------------------- | --------------- |
+| 50.0% |       1 | `NumberToFloatingPointBits(Number/NumberBuffer&)`                            | `System.Number` |
+| 50.0% |       1 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number` |
 
 ##### `0x10` (`/memfd:doublemapper`)
 
@@ -767,25 +763,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------- | -------------------------------- |
 | 100.0% |       2 | `ParseValue()` | `Newtonsoft.Json.JsonTextReader` |
 
-##### `lambda_method10(Closure /* MT: 0xffff4418d308 */, object, object)` (`dynamicClass`)
-
-|     % | Samples | Caller                                                                         | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       1 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
-| 50.0% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
-##### `0x43a608` (`/memfd:doublemapper`)
-
-|      % | Samples | Caller                                                                     | Location                                                     |
-| -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
 ##### `0x131198` (`/memfd:doublemapper`)
 
 |     % | Samples | Caller                                   | Location                                                               |
 | ----: | ------: | ---------------------------------------- | ---------------------------------------------------------------------- |
 | 50.0% |       1 | `0x5be2bc`                               | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 50.0% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader`                                       |
+
+##### `0x43a608` (`/memfd:doublemapper`)
+
+|      % | Samples | Caller                                                                     | Location                                                     |
+| -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `0x5c9cf8` (`/memfd:doublemapper`)
 
@@ -799,17 +788,78 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `nr_blockdev_pages` (`vmlinux`)
+##### `0xc0` (`/memfd:doublemapper`)
 
-|      % | Samples | Caller       | Location  |
-| -----: | ------: | ------------ | --------- |
-| 100.0% |       2 | `si_meminfo` | `vmlinux` |
+|      % | Samples | Caller                                                                                                    | Location                                                     |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+
+##### `0xe010` (`/memfd:doublemapper`)
+
+|     % | Samples | Caller                                                                     | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 50.0% |       1 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 50.0% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `__arm64_sys_prlimit64` (`vmlinux`)
 
 |      % | Samples | Caller                       | Location  |
 | -----: | ------: | ---------------------------- | --------- |
 | 100.0% |       2 | `invoke_syscall.constprop.0` | `vmlinux` |
+
+##### `nr_blockdev_pages` (`vmlinux`)
+
+|      % | Samples | Caller       | Location  |
+| -----: | ------: | ------------ | --------- |
+| 100.0% |       2 | `si_meminfo` | `vmlinux` |
+
+##### `__account_obj_stock` (`vmlinux`)
+
+|      % | Samples | Caller             | Location  |
+| -----: | ------: | ------------------ | --------- |
+| 100.0% |       1 | `refill_obj_stock` | `vmlinux` |
+
+##### `__arch_copy_to_user` (`vmlinux`)
+
+|      % | Samples | Caller          | Location  |
+| -----: | ------: | --------------- | --------- |
+| 100.0% |       1 | `seq_read_iter` | `vmlinux` |
+
+##### `__arm64_sys_mmap` (`vmlinux`)
+
+|      % | Samples | Caller       | Location  |
+| -----: | ------: | ------------ | --------- |
+| 100.0% |       1 | `do_el0_svc` | `vmlinux` |
+
+##### `__call_rcu_common.constprop.0` (`vmlinux`)
+
+|      % | Samples | Caller     | Location  |
+| -----: | ------: | ---------- | --------- |
+| 100.0% |       1 | `call_rcu` | `vmlinux` |
+
+##### `__d_lookup_rcu` (`vmlinux`)
+
+|      % | Samples | Caller           | Location  |
+| -----: | ------: | ---------------- | --------- |
+| 100.0% |       1 | `link_path_walk` | `vmlinux` |
+
+##### `__mmap_region` (`vmlinux`)
+
+|      % | Samples | Caller        | Location  |
+| -----: | ------: | ------------- | --------- |
+| 100.0% |       1 | `mmap_region` | `vmlinux` |
+
+##### `call_rcu` (`vmlinux`)
+
+|      % | Samples | Caller                | Location  |
+| -----: | ------: | --------------------- | --------- |
+| 100.0% |       1 | `security_inode_free` | `vmlinux` |
+
+##### `dnotify_flush` (`vmlinux`)
+
+|      % | Samples | Caller              | Location  |
+| -----: | ------: | ------------------- | --------- |
+| 100.0% |       1 | `__arm64_sys_close` | `vmlinux` |
 
 ##### `do_dentry_open` (`vmlinux`)
 
@@ -823,35 +873,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------- | --------- |
 | 100.0% |       1 | `[selfowner] selfowner_init` | `vmlinux` |
 
-##### `__account_obj_stock` (`vmlinux`)
+##### `kfree` (`vmlinux`)
 
-|      % | Samples | Caller             | Location  |
-| -----: | ------: | ------------------ | --------- |
-| 100.0% |       1 | `refill_obj_stock` | `vmlinux` |
-
-##### `obj_cgroup_charge_account` (`vmlinux`)
-
-|      % | Samples | Caller                         | Location  |
-| -----: | ------: | ------------------------------ | --------- |
-| 100.0% |       1 | `__memcg_slab_post_alloc_hook` | `vmlinux` |
-
-##### `call_rcu` (`vmlinux`)
-
-|      % | Samples | Caller                | Location  |
-| -----: | ------: | --------------------- | --------- |
-| 100.0% |       1 | `security_inode_free` | `vmlinux` |
+|      % | Samples | Caller   | Location  |
+| -----: | ------: | -------- | --------- |
+| 100.0% |       1 | `kvfree` | `vmlinux` |
 
 ##### `kmem_cache_alloc_noprof` (`vmlinux`)
 
 |      % | Samples | Caller        | Location  |
 | -----: | ------: | ------------- | --------- |
 | 100.0% |       1 | `single_open` | `vmlinux` |
-
-##### `__arm64_sys_mmap` (`vmlinux`)
-
-|      % | Samples | Caller       | Location  |
-| -----: | ------: | ------------ | --------- |
-| 100.0% |       1 | `do_el0_svc` | `vmlinux` |
 
 ##### `link_path_walk` (`vmlinux`)
 
@@ -865,35 +897,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | --------- |
 | 100.0% |       1 | `path_openat` | `vmlinux` |
 
-##### `__arch_copy_to_user` (`vmlinux`)
+##### `membarrier_private_expedited` (`vmlinux`)
 
-|      % | Samples | Caller          | Location  |
-| -----: | ------: | --------------- | --------- |
-| 100.0% |       1 | `seq_read_iter` | `vmlinux` |
-
-##### `set_root` (`vmlinux`)
-
-|      % | Samples | Caller         | Location  |
-| -----: | ------: | -------------- | --------- |
-| 100.0% |       1 | `nd_jump_root` | `vmlinux` |
-
-##### `kfree` (`vmlinux`)
-
-|      % | Samples | Caller   | Location  |
-| -----: | ------: | -------- | --------- |
-| 100.0% |       1 | `kvfree` | `vmlinux` |
-
-##### `__mmap_region` (`vmlinux`)
-
-|      % | Samples | Caller        | Location  |
-| -----: | ------: | ------------- | --------- |
-| 100.0% |       1 | `mmap_region` | `vmlinux` |
-
-##### `putname` (`vmlinux`)
-
-|      % | Samples | Caller               | Location  |
-| -----: | ------: | -------------------- | --------- |
-| 100.0% |       1 | `__arm64_sys_openat` | `vmlinux` |
+|      % | Samples | Caller                   | Location  |
+| -----: | ------: | ------------------------ | --------- |
+| 100.0% |       1 | `__arm64_sys_membarrier` | `vmlinux` |
 
 ##### `number` (`vmlinux`)
 
@@ -901,23 +909,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | --------- |
 | 100.0% |       1 | `vsnprintf` | `vmlinux` |
 
-##### `dnotify_flush` (`vmlinux`)
+##### `obj_cgroup_charge_account` (`vmlinux`)
 
-|      % | Samples | Caller              | Location  |
-| -----: | ------: | ------------------- | --------- |
-| 100.0% |       1 | `__arm64_sys_close` | `vmlinux` |
+|      % | Samples | Caller                         | Location  |
+| -----: | ------: | ------------------------------ | --------- |
+| 100.0% |       1 | `__memcg_slab_post_alloc_hook` | `vmlinux` |
 
-##### `__d_lookup_rcu` (`vmlinux`)
+##### `putname` (`vmlinux`)
 
-|      % | Samples | Caller           | Location  |
-| -----: | ------: | ---------------- | --------- |
-| 100.0% |       1 | `link_path_walk` | `vmlinux` |
-
-##### `membarrier_private_expedited` (`vmlinux`)
-
-|      % | Samples | Caller                   | Location  |
-| -----: | ------: | ------------------------ | --------- |
-| 100.0% |       1 | `__arm64_sys_membarrier` | `vmlinux` |
+|      % | Samples | Caller               | Location  |
+| -----: | ------: | -------------------- | --------- |
+| 100.0% |       1 | `__arm64_sys_openat` | `vmlinux` |
 
 ### Total samples
 
@@ -925,22 +927,22 @@ Functions with the most samples collected within the function and its callees.
 
 |     % | Samples | Function                                                                                                  | Location                                                                  |
 | ----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 99.2% |   1,957 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `0x438354`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x1f198`                                                                                                 | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x2026c`                                                                                                 | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x284c4`                                                                                                 | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
+| 99.2% |   1,957 | `0x2b948`                                                                                                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
 | 99.2% |   1,957 | `0x32e5d4`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 | 99.2% |   1,957 | `0x32e930`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 | 99.2% |   1,957 | `0x3549dc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `coreclr_execute_assembly`                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `0x2b948`                                                                                                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-| 99.2% |   1,957 | `corehost_main`                                                                                           | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-| 99.2% |   1,957 | `0x2026c`                                                                                                 | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
-| 99.2% |   1,957 | `0x1f198`                                                                                                 | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
-| 99.2% |   1,957 | `hostfxr_main_startupinfo`                                                                                | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x438354`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x607c`                                                                                                  | `/usr/share/dotnet/dotnet`                                                |
 | 99.2% |   1,957 | `0x6c4c`                                                                                                  | `/usr/share/dotnet/dotnet`                                                |
 | 99.2% |   1,957 | `0x6f08`                                                                                                  | `/usr/share/dotnet/dotnet`                                                |
-| 99.2% |   1,957 | `0x284c4`                                                                                                 | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
 | 99.2% |   1,957 | `__libc_start_main`                                                                                       | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
-| 99.2% |   1,957 | `0x607c`                                                                                                  | `/usr/share/dotnet/dotnet`                                                |
+| 99.2% |   1,957 | `coreclr_execute_assembly`                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `corehost_main`                                                                                           | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+| 99.2% |   1,957 | `hostfxr_main_startupinfo`                                                                                | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
 | 98.6% |   1,945 | `Main()`                                                                                                  | `Profile.Program`                                                         |
 | 64.7% |   1,275 | `DeserializeInternal(JsonReader, Type)`                                                                   | `Newtonsoft.Json.JsonSerializer`                                          |
 | 62.0% |   1,223 | `Deserialize(JsonReader, Type, bool)`                                                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`              |
@@ -979,22 +981,22 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                   | Location                                                                  |
 | ----: | ------: | -------------------------- | ------------------------------------------------------------------------- |
-| 99.2% |   1,957 | `0x5be2bc`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `0x438354`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x1f198`                  | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x2026c`                  | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x284c4`                  | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
+| 99.2% |   1,957 | `0x2b948`                  | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
 | 99.2% |   1,957 | `0x32e5d4`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 | 99.2% |   1,957 | `0x32e930`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 | 99.2% |   1,957 | `0x3549dc`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `coreclr_execute_assembly` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
-| 99.2% |   1,957 | `0x2b948`                  | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-| 99.2% |   1,957 | `corehost_main`            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-| 99.2% |   1,957 | `0x2026c`                  | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
-| 99.2% |   1,957 | `0x1f198`                  | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
-| 99.2% |   1,957 | `hostfxr_main_startupinfo` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
+| 99.2% |   1,957 | `0x438354`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x5be2bc`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `0x607c`                   | `/usr/share/dotnet/dotnet`                                                |
 | 99.2% |   1,957 | `0x6c4c`                   | `/usr/share/dotnet/dotnet`                                                |
 | 99.2% |   1,957 | `0x6f08`                   | `/usr/share/dotnet/dotnet`                                                |
-| 99.2% |   1,957 | `0x284c4`                  | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
 | 99.2% |   1,957 | `__libc_start_main`        | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                    |
-| 99.2% |   1,957 | `0x607c`                   | `/usr/share/dotnet/dotnet`                                                |
+| 99.2% |   1,957 | `coreclr_execute_assembly` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
+| 99.2% |   1,957 | `corehost_main`            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+| 99.2% |   1,957 | `hostfxr_main_startupinfo` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`                        |
 |  5.0% |      99 | `0x474fd0`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 |  4.8% |      95 | `0x5b5194`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
 |  3.4% |      67 | `0x58a318`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`    |
@@ -1007,9 +1009,9 @@ Categories accounting for at least 1.0% of self samples.
 | 2.7% |      54 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)``                      | `System.Number`                                                         |
 | 2.6% |      51 | `FormatFloat(!!0, string, NumberFormatInfo)`                                                      | `System.Number`                                                         |
 | 2.1% |      42 | `Ctor(char[], int32, int32)`                                                                      | `System.String`                                                         |
-| 2.1% |      41 | `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)`               | `System.Number`                                                         |
 | 2.1% |      41 | ``FormatFloat(ValueListBuilder`1<!!1>&, !!0, ReadOnlySpan`1<char>, NumberFormatInfo)``            | `System.Number`                                                         |
 | 2.1% |      41 | `System.Collections.IList.Add(object)`                                                            | ``System.Collections.Generic.List`1[System.__Canon]``                   |
+| 2.1% |      41 | `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)`               | `System.Number`                                                         |
 | 1.6% |      31 | `Memmove(uint8&, uint8&, native uint)`                                                            | `System.SpanHelpers`                                                    |
 | 0.8% |      16 | `AddWithResize(!0)`                                                                               | ``System.Collections.Generic.List`1[System.__Canon]``                   |
 | 0.8% |      16 | ``NumberToString(ValueListBuilder`1<!!0>&, Number/NumberBuffer&, char, int32, NumberFormatInfo)`` | `System.Number`                                                         |
@@ -1021,8 +1023,8 @@ Categories accounting for at least 1.0% of self samples.
 | 0.4% |       7 | `ToString()`                                                                                      | `System.Text.StringBuilder`                                             |
 | 0.3% |       6 | `Write(string)`                                                                                   | `System.IO.StringWriter`                                                |
 | 0.2% |       4 | `AddWithResize(!0)`                                                                               | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``     |
-| 0.2% |       4 | `NumberToFloatingPointBits(Number/NumberBuffer&)`                                                 | `System.Number`                                                         |
 | 0.2% |       4 | `IndexOf(!0[], !0, int32, int32)`                                                                 | ``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]`` |
+| 0.2% |       4 | `NumberToFloatingPointBits(Number/NumberBuffer&)`                                                 | `System.Number`                                                         |
 | 0.2% |       4 | `StelemRef(object[], native int, object)`                                                         | `System.Runtime.CompilerServices.CastHelpers`                           |
 
 ##### JIT
@@ -1033,63 +1035,75 @@ Categories accounting for at least 1.0% of self samples.
 | 1.4% |      27 | `0xbc`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.7% |      13 | `0x64`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.4% |       7 | `0x5ad7e8`                                                                                                                                                 | `/memfd:doublemapper` |
-| 0.3% |       6 | `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.3% |       6 | `lambda_method2(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
+| 0.3% |       6 | `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.3% |       5 | `0x14`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.3% |       5 | ``CreateSystem.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]()`` | `dynamicClass`        |
-| 0.2% |       4 | `0x50`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.2% |       4 | `0x1312b8`                                                                                                                                                 | `/memfd:doublemapper` |
+| 0.2% |       4 | `0x50`                                                                                                                                                     | `/memfd:doublemapper` |
 | 0.2% |       4 | `lambda_method7(Closure /* MT: 0xffff4418d308 */, object, object)`                                                                                         | `dynamicClass`        |
-| 0.2% |       3 | `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.2% |       3 | `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
-| 0.1% |       2 | `0xc0`                                                                                                                                                     | `/memfd:doublemapper` |
+| 0.2% |       3 | `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)`                                                                                                 | `dynamicClass`        |
 | 0.1% |       2 | `0x10`                                                                                                                                                     | `/memfd:doublemapper` |
-| 0.1% |       2 | `lambda_method10(Closure /* MT: 0xffff4418d308 */, object, object)`                                                                                        | `dynamicClass`        |
-| 0.1% |       2 | `0x43a608`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x131198`                                                                                                                                                 | `/memfd:doublemapper` |
+| 0.1% |       2 | `0x43a608`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x5c9cf8`                                                                                                                                                 | `/memfd:doublemapper` |
 | 0.1% |       2 | `0x5c9d00`                                                                                                                                                 | `/memfd:doublemapper` |
+| 0.1% |       2 | `0xc0`                                                                                                                                                     | `/memfd:doublemapper` |
+| 0.1% |       2 | `0xe010`                                                                                                                                                   | `/memfd:doublemapper` |
 
 ##### Kernel
 
-|    % | Samples | Function                       | Location  |
-| ---: | ------: | ------------------------------ | --------- |
-| 1.2% |      23 | `el0_svc`                      | `vmlinux` |
-| 1.2% |      23 | `[selfowner] selfowner_init`   | `vmlinux` |
-| 1.2% |      23 | `el0t_64_sync`                 | `vmlinux` |
-| 1.1% |      22 | `do_el0_svc`                   | `vmlinux` |
-| 1.1% |      21 | `invoke_syscall.constprop.0`   | `vmlinux` |
-| 0.4% |       8 | `__arm64_sys_openat`           | `vmlinux` |
-| 0.4% |       7 | `path_openat`                  | `vmlinux` |
-| 0.4% |       7 | `do_file_open`                 | `vmlinux` |
-| 0.4% |       7 | `do_sys_openat2`               | `vmlinux` |
-| 0.3% |       5 | `seq_read_iter`                | `vmlinux` |
-| 0.3% |       5 | `proc_reg_read_iter`           | `vmlinux` |
-| 0.3% |       5 | `vfs_read`                     | `vmlinux` |
-| 0.3% |       5 | `ksys_read`                    | `vmlinux` |
-| 0.3% |       5 | `__arm64_sys_read`             | `vmlinux` |
-| 0.2% |       3 | `do_dentry_open`               | `vmlinux` |
-| 0.2% |       3 | `vfs_open`                     | `vmlinux` |
-| 0.2% |       3 | `__arm64_sys_close`            | `vmlinux` |
-| 0.2% |       3 | `meminfo_proc_show`            | `vmlinux` |
-| 0.1% |       2 | `obj_cgroup_charge_account`    | `vmlinux` |
-| 0.1% |       2 | `__memcg_slab_post_alloc_hook` | `vmlinux` |
+|    % | Samples | Function                     | Location  |
+| ---: | ------: | ---------------------------- | --------- |
+| 1.2% |      23 | `[selfowner] selfowner_init` | `vmlinux` |
+| 1.2% |      23 | `el0_svc`                    | `vmlinux` |
+| 1.2% |      23 | `el0t_64_sync`               | `vmlinux` |
+| 1.1% |      22 | `do_el0_svc`                 | `vmlinux` |
+| 1.1% |      21 | `invoke_syscall.constprop.0` | `vmlinux` |
+| 0.4% |       8 | `__arm64_sys_openat`         | `vmlinux` |
+| 0.4% |       7 | `do_file_open`               | `vmlinux` |
+| 0.4% |       7 | `do_sys_openat2`             | `vmlinux` |
+| 0.4% |       7 | `path_openat`                | `vmlinux` |
+| 0.3% |       5 | `__arm64_sys_read`           | `vmlinux` |
+| 0.3% |       5 | `ksys_read`                  | `vmlinux` |
+| 0.3% |       5 | `proc_reg_read_iter`         | `vmlinux` |
+| 0.3% |       5 | `seq_read_iter`              | `vmlinux` |
+| 0.3% |       5 | `vfs_read`                   | `vmlinux` |
+| 0.2% |       3 | `__arm64_sys_close`          | `vmlinux` |
+| 0.2% |       3 | `do_dentry_open`             | `vmlinux` |
+| 0.2% |       3 | `meminfo_proc_show`          | `vmlinux` |
+| 0.2% |       3 | `vfs_open`                   | `vmlinux` |
+| 0.1% |       2 | `__arm64_sys_mmap`           | `vmlinux` |
+| 0.1% |       2 | `__arm64_sys_prlimit64`      | `vmlinux` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `0x5be2bc` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x1f198` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
 
-|      % | Samples | Caller     | Location                                                               |
-| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x438354` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|      % | Samples | Caller                     | Location                                           |
+| -----: | ------: | -------------------------- | -------------------------------------------------- |
+| 100.0% |   1,957 | `hostfxr_main_startupinfo` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
 
-##### `0x438354` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x2026c` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
 
-|      % | Samples | Caller     | Location                                                               |
-| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x32e5d4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|      % | Samples | Caller    | Location                                           |
+| -----: | ------: | --------- | -------------------------------------------------- |
+| 100.0% |   1,957 | `0x1f198` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
+
+##### `0x284c4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller              | Location                               |
+| -----: | ------: | ------------------- | -------------------------------------- |
+| 100.0% |   1,957 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x2b948` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+
+|      % | Samples | Caller          | Location                                                                  |
+| -----: | ------: | --------------- | ------------------------------------------------------------------------- |
+| 100.0% |   1,957 | `corehost_main` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
 
 ##### `0x32e5d4` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -1109,41 +1123,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | ---------------------------------------------------------------------- |
 | 100.0% |   1,957 | `coreclr_execute_assembly` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `coreclr_execute_assembly` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x438354` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
-|      % | Samples | Caller    | Location                                                                  |
-| -----: | ------: | --------- | ------------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x2b948` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+|      % | Samples | Caller     | Location                                                               |
+| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 100.0% |   1,957 | `0x32e5d4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `0x2b948` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+##### `0x5be2bc` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
-|      % | Samples | Caller          | Location                                                                  |
-| -----: | ------: | --------------- | ------------------------------------------------------------------------- |
-| 100.0% |   1,957 | `corehost_main` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-
-##### `corehost_main` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
-
-|      % | Samples | Caller    | Location                                           |
-| -----: | ------: | --------- | -------------------------------------------------- |
-| 100.0% |   1,957 | `0x2026c` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
-
-##### `0x2026c` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Caller    | Location                                           |
-| -----: | ------: | --------- | -------------------------------------------------- |
-| 100.0% |   1,957 | `0x1f198` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
-
-##### `0x1f198` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Caller                     | Location                                           |
-| -----: | ------: | -------------------------- | -------------------------------------------------- |
-| 100.0% |   1,957 | `hostfxr_main_startupinfo` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
-
-##### `hostfxr_main_startupinfo` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Caller   | Location                   |
-| -----: | ------: | -------- | -------------------------- |
-| 100.0% |   1,957 | `0x6c4c` | `/usr/share/dotnet/dotnet` |
+|      % | Samples | Caller     | Location                                                               |
+| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 100.0% |   1,957 | `0x438354` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `0x6c4c` (`/usr/share/dotnet/dotnet`)
 
@@ -1157,17 +1147,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | -------------------------------------- |
 | 100.0% |   1,957 | `0x284c4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x284c4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller              | Location                               |
-| -----: | ------: | ------------------- | -------------------------------------- |
-| 100.0% |   1,957 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % | Samples | Caller   | Location                   |
 | -----: | ------: | -------- | -------------------------- |
 | 100.0% |   1,957 | `0x607c` | `/usr/share/dotnet/dotnet` |
+
+##### `coreclr_execute_assembly` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+
+|      % | Samples | Caller    | Location                                                                  |
+| -----: | ------: | --------- | ------------------------------------------------------------------------- |
+| 100.0% |   1,957 | `0x2b948` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+
+##### `corehost_main` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+
+|      % | Samples | Caller    | Location                                           |
+| -----: | ------: | --------- | -------------------------------------------------- |
+| 100.0% |   1,957 | `0x2026c` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
+
+##### `hostfxr_main_startupinfo` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
+
+|      % | Samples | Caller   | Location                   |
+| -----: | ------: | -------- | -------------------------- |
+| 100.0% |   1,957 | `0x6c4c` | `/usr/share/dotnet/dotnet` |
 
 ##### `Main()` (`Profile.Program`)
 
@@ -1274,8 +1276,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller                                                                         | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | 98.6% |     144 | `ReadForType(JsonContract, bool)`                                              | `Newtonsoft.Json.JsonReader`                                 |
-|  0.7% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  0.7% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  0.7% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `ReadStringIntoBuffer(char)` (`Newtonsoft.Json.JsonTextReader`)
 
@@ -1299,8 +1301,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller     | Location                                                               |
 | ----: | ------: | ---------- | ---------------------------------------------------------------------- |
 | 39.4% |      39 | `0x472f78` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-| 30.3% |      30 | `0x47311c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 30.3% |      30 | `0x472c7c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 30.3% |      30 | `0x47311c` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `ParseReadNumber(ReadType, char, int32)` (`Newtonsoft.Json.JsonTextReader`)
 
@@ -1358,15 +1360,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------------------------------- | -------------------------------- |
 | 78.6% |      33 | `ParseReadString(char, ReadType)`        | `Newtonsoft.Json.JsonTextReader` |
 | 16.7% |       7 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
-|  2.4% |       1 | `ReadStringValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
 |  2.4% |       1 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
-
-##### `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)` (`System.Number`)
-
-|     % | Samples | Caller                                                                       | Location                         |
-| ----: | ------: | ---------------------------------------------------------------------------- | -------------------------------- |
-| 95.1% |      39 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number`                  |
-|  4.9% |       2 | `ParseReadNumber(ReadType, char, int32)`                                     | `Newtonsoft.Json.JsonTextReader` |
+|  2.4% |       1 | `ReadStringValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
 
 ##### ``FormatFloat(ValueListBuilder`1<!!1>&, !!0, ReadOnlySpan`1<char>, NumberFormatInfo)`` (`System.Number`)
 
@@ -1380,6 +1375,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 97.6% |      40 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  2.4% |       1 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+
+##### `TryParseNumber(!!0*&, !!0*, NumberStyles, Number/NumberBuffer&, NumberFormatInfo)` (`System.Number`)
+
+|     % | Samples | Caller                                                                       | Location                         |
+| ----: | ------: | ---------------------------------------------------------------------------- | -------------------------------- |
+| 95.1% |      39 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number`                  |
+|  4.9% |       2 | `ParseReadNumber(ReadType, char, int32)`                                     | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `Memmove(uint8&, uint8&, native uint)` (`System.SpanHelpers`)
 
@@ -1398,8 +1400,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 13.8% |       4 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 13.8% |       4 | `ReadNumberValue(ReadType)`                                                    | `Newtonsoft.Json.JsonTextReader`                             |
 | 13.8% |       4 | `ReadStringValue(ReadType)`                                                    | `Newtonsoft.Json.JsonTextReader`                             |
-| 10.3% |       3 | `System.Collections.IList.Add(object)`                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
 | 10.3% |       3 | `ParseProperty()`                                                              | `Newtonsoft.Json.JsonTextReader`                             |
+| 10.3% |       3 | `System.Collections.IList.Add(object)`                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
 
 ##### `0xbc` (`/memfd:doublemapper`)
 
@@ -1408,14 +1410,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 18.5% |       5 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 14.8% |       4 | `ReadStringValue(ReadType)`                                                                               | `Newtonsoft.Json.JsonTextReader`                             |
 | 11.1% |       3 | `Main()`                                                                                                  | `Profile.Program`                                            |
-|  7.4% |       2 | `ParseProperty()`                                                                                         | `Newtonsoft.Json.JsonTextReader`                             |
 |  7.4% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
-##### `el0_svc` (`vmlinux`)
-
-|      % | Samples | Caller                       | Location  |
-| -----: | ------: | ---------------------------- | --------- |
-| 100.0% |      23 | `[selfowner] selfowner_init` | `vmlinux` |
+|  7.4% |       2 | `ParseProperty()`                                                                                         | `Newtonsoft.Json.JsonTextReader`                             |
 
 ##### `[selfowner] selfowner_init` (`vmlinux`)
 
@@ -1423,15 +1419,21 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------- | --------- |
 | 100.0% |      23 | `el0t_64_sync` | `vmlinux` |
 
+##### `el0_svc` (`vmlinux`)
+
+|      % | Samples | Caller                       | Location  |
+| -----: | ------: | ---------------------------- | --------- |
+| 100.0% |      23 | `[selfowner] selfowner_init` | `vmlinux` |
+
 ##### `el0t_64_sync` (`vmlinux`)
 
 |     % | Samples | Caller             | Location                               |
 | ----: | ------: | ------------------ | -------------------------------------- |
 | 34.8% |       8 | `__open`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 21.7% |       5 | `__read`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  8.7% |       2 | `syscall`          | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  8.7% |       2 | `mmap`             | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  8.7% |       2 | `__close_nocancel` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  8.7% |       2 | `__getrlimit`      | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  8.7% |       2 | `mmap`             | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `do_el0_svc` (`vmlinux`)
 
@@ -1472,13 +1474,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `0x64` (`/memfd:doublemapper`)
 
-|     % | Samples | Caller                                   | Location                                                |
-| ----: | ------: | ---------------------------------------- | ------------------------------------------------------- |
-| 15.4% |       2 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader`                        |
-| 15.4% |       2 | `ParseValue()`                           | `Newtonsoft.Json.JsonTextReader`                        |
-|  7.7% |       1 | `SetValue(object, object)`               | `Newtonsoft.Json.Serialization.ExpressionValueProvider` |
-|  7.7% |       1 | `Main()`                                 | `Profile.Program`                                       |
-|  7.7% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader`                        |
+|     % | Samples | Caller                                   | Location                         |
+| ----: | ------: | ---------------------------------------- | -------------------------------- |
+| 15.4% |       2 | `ParseValue()`                           | `Newtonsoft.Json.JsonTextReader` |
+| 15.4% |       2 | `ReadNumberValue(ReadType)`              | `Newtonsoft.Json.JsonTextReader` |
+|  7.7% |       1 | `Main()`                                 | `Profile.Program`                |
+|  7.7% |       1 | `ParseProperty()`                        | `Newtonsoft.Json.JsonTextReader` |
+|  7.7% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `TryRun(!!0, int32, Number/NumberBuffer&)` (`System.Number+Grisu3`)
 
@@ -1518,12 +1520,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 57.1% |       4 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 42.9% |       3 | `Serialize(JsonWriter, object, Type)`                                                                          | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `path_openat` (`vmlinux`)
-
-|      % | Samples | Caller         | Location  |
-| -----: | ------: | -------------- | --------- |
-| 100.0% |       7 | `do_file_open` | `vmlinux` |
-
 ##### `do_file_open` (`vmlinux`)
 
 |      % | Samples | Caller           | Location  |
@@ -1536,6 +1532,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------- | --------- |
 | 100.0% |       7 | `__arm64_sys_openat` | `vmlinux` |
 
+##### `path_openat` (`vmlinux`)
+
+|      % | Samples | Caller         | Location  |
+| -----: | ------: | -------------- | --------- |
+| 100.0% |       7 | `do_file_open` | `vmlinux` |
+
 ##### `Write(string)` (`System.IO.StringWriter`)
 
 |     % | Samples | Caller                                                                                                       | Location                                                     |
@@ -1543,19 +1545,19 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 83.3% |       5 | `WriteValue(JsonWriter, PrimitiveTypeCode, object)`                                                          | `Newtonsoft.Json.JsonWriter`                                 |
 | 16.7% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
-
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       3 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
-| 50.0% |       3 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-
 ##### `lambda_method2(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
 |     % | Samples | Caller                                                                                                       | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | 66.7% |       4 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
 | 33.3% |       2 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
+##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
+
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 50.0% |       3 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+| 50.0% |       3 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
 ##### `0x14` (`/memfd:doublemapper`)
 
@@ -1570,23 +1572,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       5 | `CreateNewList(JsonReader, JsonArrayContract, bool&)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `seq_read_iter` (`vmlinux`)
+##### `__arm64_sys_read` (`vmlinux`)
 
-|      % | Samples | Caller               | Location  |
-| -----: | ------: | -------------------- | --------- |
-| 100.0% |       5 | `proc_reg_read_iter` | `vmlinux` |
-
-##### `proc_reg_read_iter` (`vmlinux`)
-
-|      % | Samples | Caller     | Location  |
-| -----: | ------: | ---------- | --------- |
-| 100.0% |       5 | `vfs_read` | `vmlinux` |
-
-##### `vfs_read` (`vmlinux`)
-
-|      % | Samples | Caller      | Location  |
-| -----: | ------: | ----------- | --------- |
-| 100.0% |       5 | `ksys_read` | `vmlinux` |
+|      % | Samples | Caller                       | Location  |
+| -----: | ------: | ---------------------------- | --------- |
+| 100.0% |       5 | `invoke_syscall.constprop.0` | `vmlinux` |
 
 ##### `ksys_read` (`vmlinux`)
 
@@ -1594,11 +1584,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | --------- |
 | 100.0% |       5 | `__arm64_sys_read` | `vmlinux` |
 
-##### `__arm64_sys_read` (`vmlinux`)
+##### `proc_reg_read_iter` (`vmlinux`)
 
-|      % | Samples | Caller                       | Location  |
-| -----: | ------: | ---------------------------- | --------- |
-| 100.0% |       5 | `invoke_syscall.constprop.0` | `vmlinux` |
+|      % | Samples | Caller     | Location  |
+| -----: | ------: | ---------- | --------- |
+| 100.0% |       5 | `vfs_read` | `vmlinux` |
+
+##### `seq_read_iter` (`vmlinux`)
+
+|      % | Samples | Caller               | Location  |
+| -----: | ------: | -------------------- | --------- |
+| 100.0% |       5 | `proc_reg_read_iter` | `vmlinux` |
+
+##### `vfs_read` (`vmlinux`)
+
+|      % | Samples | Caller      | Location  |
+| -----: | ------: | ----------- | --------- |
+| 100.0% |       5 | `ksys_read` | `vmlinux` |
 
 ##### `AddWithResize(!0)` (``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``)
 
@@ -1607,17 +1609,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 75.0% |       3 | `Push(JsonContainerType)`                                                                                      | `Newtonsoft.Json.JsonReader`                                 |
 | 25.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `NumberToFloatingPointBits(Number/NumberBuffer&)` (`System.Number`)
-
-|      % | Samples | Caller                                                                       | Location        |
-| -----: | ------: | ---------------------------------------------------------------------------- | --------------- |
-| 100.0% |       4 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number` |
-
 ##### `IndexOf(!0[], !0, int32, int32)` (``System.Collections.Generic.ObjectEqualityComparer`1[System.__Canon]``)
 
 |      % | Samples | Caller                                                                                                           | Location                                                     |
 | -----: | ------: | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       4 | `CheckForCircularReference(JsonWriter, object, JsonProperty, JsonContract, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
+##### `NumberToFloatingPointBits(Number/NumberBuffer&)` (`System.Number`)
+
+|      % | Samples | Caller                                                                       | Location        |
+| -----: | ------: | ---------------------------------------------------------------------------- | --------------- |
+| 100.0% |       4 | ``TryParseFloat(ReadOnlySpan`1<!!0>, NumberStyles, NumberFormatInfo, !!1&)`` | `System.Number` |
 
 ##### `StelemRef(object[], native int, object)` (`System.Runtime.CompilerServices.CastHelpers`)
 
@@ -1627,6 +1629,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 25.0% |       1 | `AddWithResize(!0)`                                                                                          | ``System.Collections.Generic.List`1[System.__Canon]``        |
 | 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                       | ``System.Collections.Generic.List`1[System.__Canon]``        |
 
+##### `0x1312b8` (`/memfd:doublemapper`)
+
+|     % | Samples | Caller                                                                                                         | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 50.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 25.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
+
 ##### `0x50` (`/memfd:doublemapper`)
 
 |     % | Samples | Caller                                                                                                    | Location                                                               |
@@ -1635,20 +1645,20 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 25.0% |       1 | `0x5be2bc`                                                                                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 25.0% |       1 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
 
-##### `0x1312b8` (`/memfd:doublemapper`)
-
-|     % | Samples | Caller                                                                                                         | Location                                                     |
-| ----: | ------: | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 50.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)`                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 25.0% |       1 | `System.Collections.IList.Add(object)`                                                                         | ``System.Collections.Generic.List`1[System.__Canon]``        |
-| 25.0% |       1 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-
 ##### `lambda_method7(Closure /* MT: 0xffff4418d308 */, object, object)` (`dynamicClass`)
 
 |     % | Samples | Caller                                                                         | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       2 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
 | 50.0% |       2 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 50.0% |       2 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+
+##### `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
+
+|     % | Samples | Caller                                                                                                       | Location                                                     |
+| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 33.3% |       1 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+| 33.3% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                               | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
 ##### `lambda_method5(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
@@ -1656,13 +1666,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | ------------------------------------------------------- |
 | 100.0% |       3 | `GetValue(object)` | `Newtonsoft.Json.Serialization.ExpressionValueProvider` |
 
-##### `lambda_method4(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
+##### `__arm64_sys_close` (`vmlinux`)
 
-|     % | Samples | Caller                                                                                                       | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 33.3% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)`                               | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-| 33.3% |       1 | `GetValue(object)`                                                                                           | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
-| 33.3% |       1 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+|      % | Samples | Caller                       | Location  |
+| -----: | ------: | ---------------------------- | --------- |
+| 100.0% |       3 | `invoke_syscall.constprop.0` | `vmlinux` |
 
 ##### `do_dentry_open` (`vmlinux`)
 
@@ -1670,29 +1678,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | --------- |
 | 100.0% |       3 | `vfs_open` | `vmlinux` |
 
-##### `vfs_open` (`vmlinux`)
-
-|      % | Samples | Caller        | Location  |
-| -----: | ------: | ------------- | --------- |
-| 100.0% |       3 | `path_openat` | `vmlinux` |
-
-##### `__arm64_sys_close` (`vmlinux`)
-
-|      % | Samples | Caller                       | Location  |
-| -----: | ------: | ---------------------------- | --------- |
-| 100.0% |       3 | `invoke_syscall.constprop.0` | `vmlinux` |
-
 ##### `meminfo_proc_show` (`vmlinux`)
 
 |      % | Samples | Caller          | Location  |
 | -----: | ------: | --------------- | --------- |
 | 100.0% |       3 | `seq_read_iter` | `vmlinux` |
 
-##### `0xc0` (`/memfd:doublemapper`)
+##### `vfs_open` (`vmlinux`)
 
-|      % | Samples | Caller                                                                                                    | Location                                                     |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|      % | Samples | Caller        | Location  |
+| -----: | ------: | ------------- | --------- |
+| 100.0% |       3 | `path_openat` | `vmlinux` |
 
 ##### `0x10` (`/memfd:doublemapper`)
 
@@ -1700,25 +1696,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------- | -------------------------------- |
 | 100.0% |       2 | `ParseValue()` | `Newtonsoft.Json.JsonTextReader` |
 
-##### `lambda_method10(Closure /* MT: 0xffff4418d308 */, object, object)` (`dynamicClass`)
-
-|     % | Samples | Caller                                                                         | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 50.0% |       1 | `SetValue(object, object)`                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
-| 50.0% |       1 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
-##### `0x43a608` (`/memfd:doublemapper`)
-
-|      % | Samples | Caller                                                                     | Location                                                     |
-| -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-
 ##### `0x131198` (`/memfd:doublemapper`)
 
 |     % | Samples | Caller                                   | Location                                                               |
 | ----: | ------: | ---------------------------------------- | ---------------------------------------------------------------------- |
 | 50.0% |       1 | `0x5be2bc`                               | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 50.0% |       1 | `ParseReadNumber(ReadType, char, int32)` | `Newtonsoft.Json.JsonTextReader`                                       |
+
+##### `0x43a608` (`/memfd:doublemapper`)
+
+|      % | Samples | Caller                                                                     | Location                                                     |
+| -----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% |       2 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `0x5c9cf8` (`/memfd:doublemapper`)
 
@@ -1732,38 +1721,59 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `obj_cgroup_charge_account` (`vmlinux`)
+##### `0xc0` (`/memfd:doublemapper`)
 
-|      % | Samples | Caller                         | Location  |
-| -----: | ------: | ------------------------------ | --------- |
-| 100.0% |       2 | `__memcg_slab_post_alloc_hook` | `vmlinux` |
+|      % | Samples | Caller                                                                                                    | Location                                                     |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% |       2 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `__memcg_slab_post_alloc_hook` (`vmlinux`)
+##### `0xe010` (`/memfd:doublemapper`)
 
-|     % | Samples | Caller                    | Location  |
-| ----: | ------: | ------------------------- | --------- |
-| 50.0% |       1 | `__kvmalloc_node_noprof`  | `vmlinux` |
-| 50.0% |       1 | `kmem_cache_alloc_noprof` | `vmlinux` |
+|     % | Samples | Caller                                                                     | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 50.0% |       1 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 50.0% |       1 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+
+##### `__arm64_sys_mmap` (`vmlinux`)
+
+|     % | Samples | Caller                       | Location  |
+| ----: | ------: | ---------------------------- | --------- |
+| 50.0% |       1 | `do_el0_svc`                 | `vmlinux` |
+| 50.0% |       1 | `invoke_syscall.constprop.0` | `vmlinux` |
+
+##### `__arm64_sys_prlimit64` (`vmlinux`)
+
+|      % | Samples | Caller                       | Location  |
+| -----: | ------: | ---------------------------- | --------- |
+| 100.0% |       2 | `invoke_syscall.constprop.0` | `vmlinux` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `0x5be2bc` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x1f198` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
 
-|     % | Samples | Callee     | Location                                                               |
-| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 99.4% |   1,945 | `Main()`   | `Profile.Program`                                                      |
-|  0.1% |       2 | `0x5bef80` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  0.1% |       1 | `0x5bef48` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  0.1% |       1 | `0xbc`     | `/memfd:doublemapper`                                                  |
-|  0.1% |       1 | `0x50`     | `/memfd:doublemapper`                                                  |
+|      % | Samples | Callee    | Location                                           |
+| -----: | ------: | --------- | -------------------------------------------------- |
+| 100.0% |   1,957 | `0x2026c` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
 
-##### `0x438354` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x2026c` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
 
-|      % | Samples | Callee     | Location                                                               |
-| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x5be2bc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|      % | Samples | Callee          | Location                                                                  |
+| -----: | ------: | --------------- | ------------------------------------------------------------------------- |
+| 100.0% |   1,957 | `corehost_main` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+
+##### `0x284c4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Callee   | Location                   |
+| -----: | ------: | -------- | -------------------------- |
+| 100.0% |   1,957 | `0x6f08` | `/usr/share/dotnet/dotnet` |
+
+##### `0x2b948` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+
+|      % | Samples | Callee                     | Location                                                               |
+| -----: | ------: | -------------------------- | ---------------------------------------------------------------------- |
+| 100.0% |   1,957 | `coreclr_execute_assembly` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `0x32e5d4` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -1783,41 +1793,27 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | ---------------------------------------------------------------------- |
 | 100.0% |   1,957 | `0x32e930` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `coreclr_execute_assembly` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
+##### `0x438354` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |      % | Samples | Callee     | Location                                                               |
 | -----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x3549dc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 100.0% |   1,957 | `0x5be2bc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `0x2b948` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+##### `0x5be2bc` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
-|      % | Samples | Callee                     | Location                                                               |
-| -----: | ------: | -------------------------- | ---------------------------------------------------------------------- |
-| 100.0% |   1,957 | `coreclr_execute_assembly` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|     % | Samples | Callee     | Location                                                               |
+| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 99.4% |   1,945 | `Main()`   | `Profile.Program`                                                      |
+|  0.1% |       2 | `0x5bef80` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  0.1% |       1 | `0x128c4`  | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
+|  0.1% |       1 | `0x12900`  | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
+|  0.1% |       1 | `0x131198` | `/memfd:doublemapper`                                                  |
 
-##### `corehost_main` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+##### `0x607c` (`/usr/share/dotnet/dotnet`)
 
-|      % | Samples | Callee    | Location                                                                  |
-| -----: | ------: | --------- | ------------------------------------------------------------------------- |
-| 100.0% |   1,957 | `0x2b948` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-
-##### `0x2026c` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Callee          | Location                                                                  |
-| -----: | ------: | --------------- | ------------------------------------------------------------------------- |
-| 100.0% |   1,957 | `corehost_main` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
-
-##### `0x1f198` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Callee    | Location                                           |
-| -----: | ------: | --------- | -------------------------------------------------- |
-| 100.0% |   1,957 | `0x2026c` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
-
-##### `hostfxr_main_startupinfo` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
-
-|      % | Samples | Callee    | Location                                           |
-| -----: | ------: | --------- | -------------------------------------------------- |
-| 100.0% |   1,957 | `0x1f198` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
+|      % | Samples | Callee              | Location                               |
+| -----: | ------: | ------------------- | -------------------------------------- |
+| 100.0% |   1,957 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x6c4c` (`/usr/share/dotnet/dotnet`)
 
@@ -1831,23 +1827,29 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | -------------------------- |
 | 100.0% |   1,957 | `0x6c4c` | `/usr/share/dotnet/dotnet` |
 
-##### `0x284c4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Callee   | Location                   |
-| -----: | ------: | -------- | -------------------------- |
-| 100.0% |   1,957 | `0x6f08` | `/usr/share/dotnet/dotnet` |
-
 ##### `__libc_start_main` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % | Samples | Callee    | Location                               |
 | -----: | ------: | --------- | -------------------------------------- |
 | 100.0% |   1,957 | `0x284c4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x607c` (`/usr/share/dotnet/dotnet`)
+##### `coreclr_execute_assembly` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
-|      % | Samples | Callee              | Location                               |
-| -----: | ------: | ------------------- | -------------------------------------- |
-| 100.0% |   1,957 | `__libc_start_main` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|      % | Samples | Callee     | Location                                                               |
+| -----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 100.0% |   1,957 | `0x3549dc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+
+##### `corehost_main` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so`)
+
+|      % | Samples | Callee    | Location                                                                  |
+| -----: | ------: | --------- | ------------------------------------------------------------------------- |
+| 100.0% |   1,957 | `0x2b948` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libhostpolicy.so` |
+
+##### `hostfxr_main_startupinfo` (`/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so`)
+
+|      % | Samples | Callee    | Location                                           |
+| -----: | ------: | --------- | -------------------------------------------------- |
+| 100.0% |   1,957 | `0x1f198` | `/usr/share/dotnet/host/fxr/10.0.16/libhostfxr.so` |
 
 ##### `Main()` (`Profile.Program`)
 
@@ -1878,13 +1880,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
 
-|     % | Samples | Callee                                                                         | Location                                                     |
-| ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| 94.2% |   1,110 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-|  4.1% |      48 | `ParseProperty()`                                                              | `Newtonsoft.Json.JsonTextReader`                             |
-|  1.4% |      16 | `Read()`                                                                       | `Newtonsoft.Json.JsonTextReader`                             |
-|  0.4% |       5 | `ParseObject()`                                                                | `Newtonsoft.Json.JsonTextReader`                             |
-|  0.2% |       2 | `0xc0`                                                                         | `/memfd:doublemapper`                                        |
+|     % | Samples | Callee                                                                         | Location                                                               |
+| ----: | ------: | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| 94.2% |   1,110 | `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`           |
+|  4.1% |      48 | `ParseProperty()`                                                              | `Newtonsoft.Json.JsonTextReader`                                       |
+|  1.4% |      16 | `Read()`                                                                       | `Newtonsoft.Json.JsonTextReader`                                       |
+|  0.4% |       5 | `ParseObject()`                                                                | `Newtonsoft.Json.JsonTextReader`                                       |
+|  0.2% |       2 | `0x5bef48`                                                                     | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
 
@@ -1922,8 +1924,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | 97.6% |     604 | `Serialize(JsonWriter, object, Type)`                                                                 | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
 |  1.8% |      11 | `0x5befbc`                                                                                            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  0.2% |       1 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
 |  0.2% |       1 | `0x2f0e64`                                                                                            | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  0.2% |       1 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`           |
 
 ##### `Serialize(JsonWriter, object, Type)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -1932,8 +1934,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 97.7% |     590 | `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  0.7% |       4 | `SerializeValue(JsonWriter, object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`        | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  0.5% |       3 | `0x5ad7e8`                                                                                                   | `/memfd:doublemapper`                                        |
-|  0.2% |       1 | `GetCloseTokenForType(JsonContainerType)`                                                                    | `Newtonsoft.Json.JsonWriter`                                 |
 |  0.2% |       1 | `0x3c`                                                                                                       | `/memfd:doublemapper`                                        |
+|  0.2% |       1 | `0x64`                                                                                                       | `/memfd:doublemapper`                                        |
 
 ##### `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -1947,13 +1949,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `ReadForType(JsonContract, bool)` (`Newtonsoft.Json.JsonReader`)
 
-|     % | Samples | Callee                                  | Location                         |
-| ----: | ------: | --------------------------------------- | -------------------------------- |
-| 33.6% |     149 | `ReadNumberValue(ReadType)`             | `Newtonsoft.Json.JsonTextReader` |
-| 32.5% |     144 | `ReadStringValue(ReadType)`             | `Newtonsoft.Json.JsonTextReader` |
-| 14.9% |      66 | `ParseValue()`                          | `Newtonsoft.Json.JsonTextReader` |
-|  5.4% |      24 | `Read()`                                | `Newtonsoft.Json.JsonTextReader` |
-|  0.5% |       2 | `FinishReadQuotedStringValue(ReadType)` | `Newtonsoft.Json.JsonTextReader` |
+|     % | Samples | Callee                      | Location                                                               |
+| ----: | ------: | --------------------------- | ---------------------------------------------------------------------- |
+| 33.6% |     149 | `ReadNumberValue(ReadType)` | `Newtonsoft.Json.JsonTextReader`                                       |
+| 32.5% |     144 | `ReadStringValue(ReadType)` | `Newtonsoft.Json.JsonTextReader`                                       |
+| 14.9% |      66 | `ParseValue()`              | `Newtonsoft.Json.JsonTextReader`                                       |
+|  5.4% |      24 | `Read()`                    | `Newtonsoft.Json.JsonTextReader`                                       |
+|  0.5% |       2 | `0x5bf144`                  | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -1983,7 +1985,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  6.0% |       9 | `ReadNumberCharIntoBuffer(char, int32)`  | `Newtonsoft.Json.JsonTextReader` |
 |  2.7% |       4 | `0x3c`                                   | `/memfd:doublemapper`            |
 |  1.3% |       2 | `0x64`                                   | `/memfd:doublemapper`            |
-|  0.7% |       1 | `Ctor(char[], int32, int32)`             | `System.String`                  |
+|  0.7% |       1 | `0x4c`                                   | `/memfd:doublemapper`            |
 
 ##### `ParseProperty()` (`Newtonsoft.Json.JsonTextReader`)
 
@@ -2001,28 +2003,28 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 34.9% |      51 | `ParseReadString(char, ReadType)` | `Newtonsoft.Json.JsonTextReader` |
 | 28.1% |      41 | `ReadStringIntoBuffer(char)`      | `Newtonsoft.Json.JsonTextReader` |
 | 15.1% |      22 | `ParsePostValue(bool)`            | `Newtonsoft.Json.JsonTextReader` |
-|  2.7% |       4 | `0xbc`                            | `/memfd:doublemapper`            |
 |  2.7% |       4 | `0x3c`                            | `/memfd:doublemapper`            |
+|  2.7% |       4 | `0xbc`                            | `/memfd:doublemapper`            |
 
 ##### `Read()` (`Newtonsoft.Json.JsonTextReader`)
 
-|     % | Samples | Callee                     | Location                                                               |
-| ----: | ------: | -------------------------- | ---------------------------------------------------------------------- |
-| 46.5% |      47 | `ParsePostValue(bool)`     | `Newtonsoft.Json.JsonTextReader`                                       |
-|  8.9% |       9 | `0x5bf174`                 | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  1.0% |       1 | `ReadChars(int32, bool)`   | `Newtonsoft.Json.JsonTextReader`                                       |
-|  1.0% |       1 | `SetStateBasedOnCurrent()` | `Newtonsoft.Json.JsonReader`                                           |
-|  1.0% |       1 | `0x3c`                     | `/memfd:doublemapper`                                                  |
+|     % | Samples | Callee                   | Location                                                               |
+| ----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
+| 46.5% |      47 | `ParsePostValue(bool)`   | `Newtonsoft.Json.JsonTextReader`                                       |
+|  8.9% |       9 | `0x5bf174`               | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  1.0% |       1 | `0x3c`                   | `/memfd:doublemapper`                                                  |
+|  1.0% |       1 | `0xbc`                   | `/memfd:doublemapper`                                                  |
+|  1.0% |       1 | `ReadChars(int32, bool)` | `Newtonsoft.Json.JsonTextReader`                                       |
 
 ##### `0x474fd0` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
 |     % | Samples | Callee     | Location                                                               |
 | ----: | ------: | ---------- | ---------------------------------------------------------------------- |
 | 96.0% |      95 | `0x5b5194` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  1.0% |       1 | `0x5b50c4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  1.0% |       1 | `0x5b5174` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  1.0% |       1 | `0x5b51e4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  1.0% |       1 | `0x5b5214` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  1.0% |       1 | `0x5b50c4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `ParseReadNumber(ReadType, char, int32)` (`Newtonsoft.Json.JsonTextReader`)
 
@@ -2041,8 +2043,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 70.5% |      67 | `0x58afdc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 25.3% |      24 | `0x58b034` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  2.1% |       2 | `0x58ada8` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  1.1% |       1 | `0x58adf4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  1.1% |       1 | `0x58ad70` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  1.1% |       1 | `0x58adf4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `WriteValue(float64)` (`Newtonsoft.Json.JsonTextWriter`)
 
@@ -2051,18 +2053,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 68.0% |      51 | `FormatFloat(!!0, string, NumberFormatInfo)` | `System.Number`                                                        |
 |  4.0% |       3 | `Concat(string, string)`                     | `System.String`                                                        |
 |  2.7% |       2 | `0x128c4`                                    | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
-|  1.3% |       1 | `0x5bf034`                                   | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  1.3% |       1 | `0x12900`                                    | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
 |  1.3% |       1 | `0x5bf000`                                   | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `ParsePostValue(bool)` (`Newtonsoft.Json.JsonTextReader`)
 
-|     % | Samples | Callee                              | Location                     |
-| ----: | ------: | ----------------------------------- | ---------------------------- |
-| 31.9% |      22 | `ValidateEnd(JsonToken)`            | `Newtonsoft.Json.JsonReader` |
-| 14.5% |      10 | `SetStateBasedOnCurrent()`          | `Newtonsoft.Json.JsonReader` |
-|  4.3% |       3 | `GetTypeForCloseToken(JsonToken)`   | `Newtonsoft.Json.JsonReader` |
-|  2.9% |       2 | `0x14`                              | `/memfd:doublemapper`        |
-|  1.4% |       1 | `SetToken(JsonToken, object, bool)` | `Newtonsoft.Json.JsonReader` |
+|     % | Samples | Callee                            | Location                     |
+| ----: | ------: | --------------------------------- | ---------------------------- |
+| 31.9% |      22 | `ValidateEnd(JsonToken)`          | `Newtonsoft.Json.JsonReader` |
+| 14.5% |      10 | `SetStateBasedOnCurrent()`        | `Newtonsoft.Json.JsonReader` |
+|  4.3% |       3 | `GetTypeForCloseToken(JsonToken)` | `Newtonsoft.Json.JsonReader` |
+|  2.9% |       2 | `0x14`                            | `/memfd:doublemapper`        |
+|  1.4% |       1 | `0x3c`                            | `/memfd:doublemapper`        |
 
 ##### `0x58a318` (`/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so`)
 
@@ -2117,21 +2119,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------- | ---------------------------------------------------------------------- |
 | 24.4% |      10 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[System.__Canon]``                  |
 |  7.3% |       3 | `0x3c`              | `/memfd:doublemapper`                                                  |
-|  4.9% |       2 | `0x5bd958`          | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  4.9% |       2 | `0x128c4`           | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`                     |
-|  2.4% |       1 | `0x5bf12c`          | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-
-##### `el0_svc` (`vmlinux`)
-
-|     % | Samples | Callee       | Location  |
-| ----: | ------: | ------------ | --------- |
-| 95.7% |      22 | `do_el0_svc` | `vmlinux` |
+|  4.9% |       2 | `0x5bd958`          | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  2.4% |       1 | `0x13120c`          | `/memfd:doublemapper`                                                  |
 
 ##### `[selfowner] selfowner_init` (`vmlinux`)
 
 |      % | Samples | Callee    | Location  |
 | -----: | ------: | --------- | --------- |
 | 100.0% |      23 | `el0_svc` | `vmlinux` |
+
+##### `el0_svc` (`vmlinux`)
+
+|     % | Samples | Callee       | Location  |
+| ----: | ------: | ------------ | --------- |
+| 95.7% |      22 | `do_el0_svc` | `vmlinux` |
 
 ##### `el0t_64_sync` (`vmlinux`)
 
@@ -2148,20 +2150,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `invoke_syscall.constprop.0` (`vmlinux`)
 
-|     % | Samples | Callee                  | Location  |
-| ----: | ------: | ----------------------- | --------- |
-| 38.1% |       8 | `__arm64_sys_openat`    | `vmlinux` |
-| 23.8% |       5 | `__arm64_sys_read`      | `vmlinux` |
-| 14.3% |       3 | `__arm64_sys_close`     | `vmlinux` |
-|  9.5% |       2 | `__arm64_sys_prlimit64` | `vmlinux` |
-|  4.8% |       1 | `__arm64_sys_mmap`      | `vmlinux` |
+|     % | Samples | Callee                   | Location  |
+| ----: | ------: | ------------------------ | --------- |
+| 38.1% |       8 | `__arm64_sys_openat`     | `vmlinux` |
+| 23.8% |       5 | `__arm64_sys_read`       | `vmlinux` |
+| 14.3% |       3 | `__arm64_sys_close`      | `vmlinux` |
+|  9.5% |       2 | `__arm64_sys_prlimit64`  | `vmlinux` |
+|  4.8% |       1 | `__arm64_sys_membarrier` | `vmlinux` |
 
 ##### `AddWithResize(!0)` (``System.Collections.Generic.List`1[System.__Canon]``)
 
 |    % | Samples | Callee                                    | Location                                                               |
 | ---: | ------: | ----------------------------------------- | ---------------------------------------------------------------------- |
-| 6.3% |       1 | `StelemRef(object[], native int, object)` | `System.Runtime.CompilerServices.CastHelpers`                          |
 | 6.3% |       1 | `0x5bf174`                                | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+| 6.3% |       1 | `StelemRef(object[], native int, object)` | `System.Runtime.CompilerServices.CastHelpers`                          |
 
 ##### `Read(char[], int32, int32)` (`System.IO.StringReader`)
 
@@ -2176,8 +2178,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 21.4% |       3 | `0x2efaa8` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 14.3% |       2 | `0x2efbec` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 | 14.3% |       2 | `0x2f0318` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-|  7.1% |       1 | `0x2efbd4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 |  7.1% |       1 | `0x2efb88` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+|  7.1% |       1 | `0x2efbd4` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `AppendWithExpansion(char&, int32)` (`System.Text.StringBuilder`)
 
@@ -2196,17 +2198,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                 | Location                                                               |
 | ----: | ------: | -------------------------------------- | ---------------------------------------------------------------------- |
-| 42.9% |       3 | `Memmove(uint8&, uint8&, native uint)` | `System.SpanHelpers`                                                   |
 | 42.9% |       3 | `0x5bf174`                             | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
-
-##### `path_openat` (`vmlinux`)
-
-|     % | Samples | Callee           | Location  |
-| ----: | ------: | ---------------- | --------- |
-| 42.9% |       3 | `vfs_open`       | `vmlinux` |
-| 28.6% |       2 | `link_path_walk` | `vmlinux` |
-| 14.3% |       1 | `lookup_fast`    | `vmlinux` |
-| 14.3% |       1 | `path_init`      | `vmlinux` |
+| 42.9% |       3 | `Memmove(uint8&, uint8&, native uint)` | `System.SpanHelpers`                                                   |
 
 ##### `do_file_open` (`vmlinux`)
 
@@ -2220,17 +2213,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------- | --------- |
 | 100.0% |       7 | `do_file_open` | `vmlinux` |
 
+##### `path_openat` (`vmlinux`)
+
+|     % | Samples | Callee           | Location  |
+| ----: | ------: | ---------------- | --------- |
+| 42.9% |       3 | `vfs_open`       | `vmlinux` |
+| 28.6% |       2 | `link_path_walk` | `vmlinux` |
+| 14.3% |       1 | `lookup_fast`    | `vmlinux` |
+| 14.3% |       1 | `path_init`      | `vmlinux` |
+
 ##### `Write(string)` (`System.IO.StringWriter`)
 
 |     % | Samples | Callee                                 | Location             |
 | ----: | ------: | -------------------------------------- | -------------------- |
 | 33.3% |       2 | `Memmove(uint8&, uint8&, native uint)` | `System.SpanHelpers` |
-
-##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
-
-|     % | Samples | Callee     | Location                                                               |
-| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
-| 16.7% |       1 | `0x5befbc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
 ##### `lambda_method2(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
 
@@ -2238,31 +2234,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------- | ---------------------------------------------------------------------- |
 | 50.0% |       3 | `0x5befbc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
+##### `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)` (`dynamicClass`)
+
+|     % | Samples | Callee     | Location                                                               |
+| ----: | ------: | ---------- | ---------------------------------------------------------------------- |
+| 16.7% |       1 | `0x5befbc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
+
 ##### ``CreateSystem.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]()`` (`dynamicClass`)
 
 |     % | Samples | Callee     | Location                                                               |
 | ----: | ------: | ---------- | ---------------------------------------------------------------------- |
 | 20.0% |       1 | `0x5befbc` | `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so` |
 
-##### `seq_read_iter` (`vmlinux`)
+##### `__arm64_sys_read` (`vmlinux`)
 
-|     % | Samples | Callee                   | Location  |
-| ----: | ------: | ------------------------ | --------- |
-| 60.0% |       3 | `meminfo_proc_show`      | `vmlinux` |
-| 20.0% |       1 | `__kvmalloc_node_noprof` | `vmlinux` |
-| 20.0% |       1 | `__arch_copy_to_user`    | `vmlinux` |
-
-##### `proc_reg_read_iter` (`vmlinux`)
-
-|      % | Samples | Callee          | Location  |
-| -----: | ------: | --------------- | --------- |
-| 100.0% |       5 | `seq_read_iter` | `vmlinux` |
-
-##### `vfs_read` (`vmlinux`)
-
-|      % | Samples | Callee               | Location  |
-| -----: | ------: | -------------------- | --------- |
-| 100.0% |       5 | `proc_reg_read_iter` | `vmlinux` |
+|      % | Samples | Callee      | Location  |
+| -----: | ------: | ----------- | --------- |
+| 100.0% |       5 | `ksys_read` | `vmlinux` |
 
 ##### `ksys_read` (`vmlinux`)
 
@@ -2270,11 +2258,25 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | --------- |
 | 100.0% |       5 | `vfs_read` | `vmlinux` |
 
-##### `__arm64_sys_read` (`vmlinux`)
+##### `proc_reg_read_iter` (`vmlinux`)
 
-|      % | Samples | Callee      | Location  |
-| -----: | ------: | ----------- | --------- |
-| 100.0% |       5 | `ksys_read` | `vmlinux` |
+|      % | Samples | Callee          | Location  |
+| -----: | ------: | --------------- | --------- |
+| 100.0% |       5 | `seq_read_iter` | `vmlinux` |
+
+##### `seq_read_iter` (`vmlinux`)
+
+|     % | Samples | Callee                   | Location  |
+| ----: | ------: | ------------------------ | --------- |
+| 60.0% |       3 | `meminfo_proc_show`      | `vmlinux` |
+| 20.0% |       1 | `__arch_copy_to_user`    | `vmlinux` |
+| 20.0% |       1 | `__kvmalloc_node_noprof` | `vmlinux` |
+
+##### `vfs_read` (`vmlinux`)
+
+|      % | Samples | Callee               | Location  |
+| -----: | ------: | -------------------- | --------- |
+| 100.0% |       5 | `proc_reg_read_iter` | `vmlinux` |
 
 ##### `AddWithResize(!0)` (``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``)
 
@@ -2288,24 +2290,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------- | --------------- |
 | 25.0% |       1 | `DigitsToUInt64(uint8*, int32)` | `System.Number` |
 
-##### `do_dentry_open` (`vmlinux`)
-
-|     % | Samples | Callee          | Location  |
-| ----: | ------: | --------------- | --------- |
-| 66.7% |       2 | `proc_reg_open` | `vmlinux` |
-
-##### `vfs_open` (`vmlinux`)
-
-|      % | Samples | Callee           | Location  |
-| -----: | ------: | ---------------- | --------- |
-| 100.0% |       3 | `do_dentry_open` | `vmlinux` |
-
 ##### `__arm64_sys_close` (`vmlinux`)
 
 |     % | Samples | Callee            | Location  |
 | ----: | ------: | ----------------- | --------- |
 | 66.7% |       2 | `fput_close_sync` | `vmlinux` |
 | 33.3% |       1 | `dnotify_flush`   | `vmlinux` |
+
+##### `do_dentry_open` (`vmlinux`)
+
+|     % | Samples | Callee          | Location  |
+| ----: | ------: | --------------- | --------- |
+| 66.7% |       2 | `proc_reg_open` | `vmlinux` |
 
 ##### `meminfo_proc_show` (`vmlinux`)
 
@@ -2314,17 +2310,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 66.7% |       2 | `si_meminfo`             | `vmlinux` |
 | 33.3% |       1 | `hugetlb_report_meminfo` | `vmlinux` |
 
-##### `obj_cgroup_charge_account` (`vmlinux`)
+##### `vfs_open` (`vmlinux`)
 
-|     % | Samples | Callee             | Location  |
-| ----: | ------: | ------------------ | --------- |
-| 50.0% |       1 | `refill_obj_stock` | `vmlinux` |
+|      % | Samples | Callee           | Location  |
+| -----: | ------: | ---------------- | --------- |
+| 100.0% |       3 | `do_dentry_open` | `vmlinux` |
 
-##### `__memcg_slab_post_alloc_hook` (`vmlinux`)
+##### `__arm64_sys_mmap` (`vmlinux`)
 
-|      % | Samples | Callee                      | Location  |
-| -----: | ------: | --------------------------- | --------- |
-| 100.0% |       2 | `obj_cgroup_charge_account` | `vmlinux` |
+|     % | Samples | Callee            | Location  |
+| ----: | ------: | ----------------- | --------- |
+| 50.0% |       1 | `ksys_mmap_pgoff` | `vmlinux` |
 
 ## Hottest call stacks
 
@@ -2346,8 +2342,8 @@ Common call stack: `Main()` (`Profile.Program`) ← `0x5be2bc` (`/usr/share/dotn
 | 1.2% |      23 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 1.1% |      22 | `ReadNumberValue(ReadType)` (`Newtonsoft.Json.JsonTextReader`) ← `ReadForType(JsonContract, bool)` (`Newtonsoft.Json.JsonReader`) ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                   |
 | 1.1% |      22 | `ReadStringIntoBuffer(char)` (`Newtonsoft.Json.JsonTextReader`) ← `ParseProperty()` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                 |
-| 1.1% |      21 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)`` (`Newtonsoft.Json.Utilities.JavaScriptUtils`) ← `WriteValue(JsonWriter, PrimitiveTypeCode, object)` (`Newtonsoft.Json.JsonWriter`) ← `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`) ← `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` ← `Serialize(JsonWriter, object, Type)` ← `SerializeInternal(JsonWriter, object, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 1.1% |      21 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                             |
+| 1.1% |      21 | ``WriteEscapedJavaScriptString(TextWriter, string, char, bool, bool[], StringEscapeHandling, IArrayPool`1<char>, char[]&)`` (`Newtonsoft.Json.Utilities.JavaScriptUtils`) ← `WriteValue(JsonWriter, PrimitiveTypeCode, object)` (`Newtonsoft.Json.JsonWriter`) ← `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`) ← `SerializeObject(JsonWriter, object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` ← `Serialize(JsonWriter, object, Type)` ← `SerializeInternal(JsonWriter, object, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 1.0% |      19 | `ReadForType(JsonContract, bool)` (`Newtonsoft.Json.JsonReader`) ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                    |
 | 0.9% |      18 | `ReadStringIntoBuffer(char)` (`Newtonsoft.Json.JsonTextReader`) ← `ParseProperty()` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.9% |      17 | `ParseObject()` (`Newtonsoft.Json.JsonTextReader`) ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`) ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, string)` ← `CreateList(JsonReader, Type, JsonContract, JsonProperty, object, string)` ← `PopulateObject(object, JsonReader, JsonObjectContract, JsonProperty, string)` ← `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, object)` ← `Deserialize(JsonReader, Type, bool)` ← `DeserializeInternal(JsonReader, Type)` (`Newtonsoft.Json.JsonSerializer`)                                                                                                                                                                                                                                                                                                                  |

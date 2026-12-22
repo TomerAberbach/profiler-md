@@ -106,18 +106,18 @@ Functions with the most bytes retained within the function and its callees.
 |     % |     Size | Function                                                                                                                                                                                            | Location                                         |
 | ----: | -------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | 73.5% |   71 KiB | `(anonymous)`                                                                                                                                                                                       | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-| 73.5% |   71 KiB | `call_init`                                                                                                                                                                                         | `elf/elf/dl-init.c`                              |
-| 73.5% |   71 KiB | `_dl_init`                                                                                                                                                                                          | `elf/elf/dl-init.c`                              |
 | 73.5% |   71 KiB | `(below main)`                                                                                                                                                                                      | `sysdeps/aarch64/dl-start.S`                     |
+| 73.5% |   71 KiB | `_dl_init`                                                                                                                                                                                          | `elf/elf/dl-init.c`                              |
+| 73.5% |   71 KiB | `call_init`                                                                                                                                                                                         | `elf/elf/dl-init.c`                              |
 | 26.5% | 25.6 KiB | `main`                                                                                                                                                                                              | `/out/profile.cpp`                               |
 | 18.2% | 17.6 KiB | `_M_construct<char const*>`                                                                                                                                                                         | `/usr/include/c++/12/bits/basic_string.tcc`      |
 | 18.2% | 17.6 KiB | `basic_string`                                                                                                                                                                                      | `/usr/include/c++/12/bits/basic_string.h`        |
-| 18.2% | 17.6 KiB | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`                                     |
 | 18.2% | 17.6 KiB | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)`                                                                                   | `./format-inl.h`                                 |
+| 18.2% | 17.6 KiB | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`                                     |
 | 18.2% | 17.6 KiB | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >`                                             | `./format.h`                                     |
-|  8.3% |    8 KiB | `allocate`                                                                                                                                                                                          | `/usr/include/c++/12/bits/new_allocator.h`       |
-|  8.3% |    8 KiB | `allocate`                                                                                                                                                                                          | `/usr/include/c++/12/bits/alloc_traits.h`        |
 |  8.3% |    8 KiB | `_M_allocate`                                                                                                                                                                                       | `/usr/include/c++/12/bits/stl_vector.h`          |
+|  8.3% |    8 KiB | `allocate`                                                                                                                                                                                          | `/usr/include/c++/12/bits/alloc_traits.h`        |
+|  8.3% |    8 KiB | `allocate`                                                                                                                                                                                          | `/usr/include/c++/12/bits/new_allocator.h`       |
 |  8.3% |    8 KiB | `reserve`                                                                                                                                                                                           | `/usr/include/c++/12/bits/vector.tcc`            |
 
 #### Categories
@@ -129,9 +129,9 @@ Categories accounting for at least 1.0% of self size.
 |     % |   Size | Function       | Location                                         |
 | ----: | -----: | -------------- | ------------------------------------------------ |
 | 73.5% | 71 KiB | `(anonymous)`  | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-| 73.5% | 71 KiB | `call_init`    | `elf/elf/dl-init.c`                              |
-| 73.5% | 71 KiB | `_dl_init`     | `elf/elf/dl-init.c`                              |
 | 73.5% | 71 KiB | `(below main)` | `sysdeps/aarch64/dl-start.S`                     |
+| 73.5% | 71 KiB | `_dl_init`     | `elf/elf/dl-init.c`                              |
+| 73.5% | 71 KiB | `call_init`    | `elf/elf/dl-init.c`                              |
 
 ##### Standard library
 
@@ -139,9 +139,9 @@ Categories accounting for at least 1.0% of self size.
 | ----: | -------: | --------------------------- | ------------------------------------------- |
 | 18.2% | 17.6 KiB | `_M_construct<char const*>` | `/usr/include/c++/12/bits/basic_string.tcc` |
 | 18.2% | 17.6 KiB | `basic_string`              | `/usr/include/c++/12/bits/basic_string.h`   |
-|  8.3% |    8 KiB | `allocate`                  | `/usr/include/c++/12/bits/new_allocator.h`  |
-|  8.3% |    8 KiB | `allocate`                  | `/usr/include/c++/12/bits/alloc_traits.h`   |
 |  8.3% |    8 KiB | `_M_allocate`               | `/usr/include/c++/12/bits/stl_vector.h`     |
+|  8.3% |    8 KiB | `allocate`                  | `/usr/include/c++/12/bits/alloc_traits.h`   |
+|  8.3% |    8 KiB | `allocate`                  | `/usr/include/c++/12/bits/new_allocator.h`  |
 |  8.3% |    8 KiB | `reserve`                   | `/usr/include/c++/12/bits/vector.tcc`       |
 
 #### Callers
@@ -154,18 +154,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------- | ------------------- |
 | 100.0% | 71 KiB | `call_init` | `elf/elf/dl-init.c` |
 
-##### `call_init` (`elf/elf/dl-init.c`)
-
-|      % |   Size | Caller      | Location            |
-| -----: | -----: | ----------- | ------------------- |
-| 100.0% | 71 KiB | `call_init` | `elf/elf/dl-init.c` |
-| 100.0% | 71 KiB | `_dl_init`  | `elf/elf/dl-init.c` |
-
 ##### `_dl_init` (`elf/elf/dl-init.c`)
 
 |      % |   Size | Caller         | Location                     |
 | -----: | -----: | -------------- | ---------------------------- |
 | 100.0% | 71 KiB | `(below main)` | `sysdeps/aarch64/dl-start.S` |
+
+##### `call_init` (`elf/elf/dl-init.c`)
+
+|      % |   Size | Caller      | Location            |
+| -----: | -----: | ----------- | ------------------- |
+| 100.0% | 71 KiB | `_dl_init`  | `elf/elf/dl-init.c` |
+| 100.0% | 71 KiB | `call_init` | `elf/elf/dl-init.c` |
 
 ##### `_M_construct<char const*>` (`/usr/include/c++/12/bits/basic_string.tcc`)
 
@@ -179,17 +179,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 17.6 KiB | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-|      % |     Size | Caller                                                                                                            | Location         |
-| -----: | -------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
-| 100.0% | 17.6 KiB | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
-
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
 |     % |     Size | Caller                                                                                                                                                  | Location     |
 | ----: | -------: | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | 99.9% | 17.6 KiB | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` | `./format.h` |
+
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
+
+|      % |     Size | Caller                                                                                                            | Location         |
+| -----: | -------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 100.0% | 17.6 KiB | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
 ##### `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` (`./format.h`)
 
@@ -197,11 +197,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------ | ------------------ |
 | 100.0% | 17.6 KiB | `main` | `/out/profile.cpp` |
 
-##### `allocate` (`/usr/include/c++/12/bits/new_allocator.h`)
+##### `_M_allocate` (`/usr/include/c++/12/bits/stl_vector.h`)
 
-|      % |  Size | Caller     | Location                                  |
-| -----: | ----: | ---------- | ----------------------------------------- |
-| 100.0% | 8 KiB | `allocate` | `/usr/include/c++/12/bits/alloc_traits.h` |
+|      % |  Size | Caller    | Location                              |
+| -----: | ----: | --------- | ------------------------------------- |
+| 100.0% | 8 KiB | `reserve` | `/usr/include/c++/12/bits/vector.tcc` |
 
 ##### `allocate` (`/usr/include/c++/12/bits/alloc_traits.h`)
 
@@ -209,11 +209,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------------- | --------------------------------------- |
 | 100.0% | 8 KiB | `_M_allocate` | `/usr/include/c++/12/bits/stl_vector.h` |
 
-##### `_M_allocate` (`/usr/include/c++/12/bits/stl_vector.h`)
+##### `allocate` (`/usr/include/c++/12/bits/new_allocator.h`)
 
-|      % |  Size | Caller    | Location                              |
-| -----: | ----: | --------- | ------------------------------------- |
-| 100.0% | 8 KiB | `reserve` | `/usr/include/c++/12/bits/vector.tcc` |
+|      % |  Size | Caller     | Location                                  |
+| -----: | ----: | ---------- | ----------------------------------------- |
+| 100.0% | 8 KiB | `allocate` | `/usr/include/c++/12/bits/alloc_traits.h` |
 
 ##### `reserve` (`/usr/include/c++/12/bits/vector.tcc`)
 
@@ -225,12 +225,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `call_init` (`elf/elf/dl-init.c`)
+##### `(below main)` (`sysdeps/aarch64/dl-start.S`)
 
-|      % |   Size | Callee        | Location                                         |
-| -----: | -----: | ------------- | ------------------------------------------------ |
-| 100.0% | 71 KiB | `(anonymous)` | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
-| 100.0% | 71 KiB | `call_init`   | `elf/elf/dl-init.c`                              |
+|      % |   Size | Callee     | Location            |
+| -----: | -----: | ---------- | ------------------- |
+| 100.0% | 71 KiB | `_dl_init` | `elf/elf/dl-init.c` |
 
 ##### `_dl_init` (`elf/elf/dl-init.c`)
 
@@ -238,11 +237,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------- | ------------------- |
 | 100.0% | 71 KiB | `call_init` | `elf/elf/dl-init.c` |
 
-##### `(below main)` (`sysdeps/aarch64/dl-start.S`)
+##### `call_init` (`elf/elf/dl-init.c`)
 
-|      % |   Size | Callee     | Location            |
-| -----: | -----: | ---------- | ------------------- |
-| 100.0% | 71 KiB | `_dl_init` | `elf/elf/dl-init.c` |
+|      % |   Size | Callee        | Location                                         |
+| -----: | -----: | ------------- | ------------------------------------------------ |
+| 100.0% | 71 KiB | `(anonymous)` | `/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30` |
+| 100.0% | 71 KiB | `call_init`   | `elf/elf/dl-init.c`                              |
 
 ##### `main` (`/out/profile.cpp`)
 
@@ -257,17 +257,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------------------- | ------------------------------------------- |
 | 100.0% | 17.6 KiB | `_M_construct<char const*>` | `/usr/include/c++/12/bits/basic_string.tcc` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-|      % |     Size | Callee         | Location                                  |
-| -----: | -------: | -------------- | ----------------------------------------- |
-| 100.0% | 17.6 KiB | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
-
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
 |      % |     Size | Callee                                                                                                                                                                                              | Location     |
 | -----: | -------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 17.6 KiB | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h` |
+
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
+
+|      % |     Size | Callee         | Location                                  |
+| -----: | -------: | -------------- | ----------------------------------------- |
+| 100.0% | 17.6 KiB | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ##### `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` (`./format.h`)
 
@@ -275,17 +275,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
 | 100.0% | 17.6 KiB | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
-##### `allocate` (`/usr/include/c++/12/bits/alloc_traits.h`)
-
-|      % |  Size | Callee     | Location                                   |
-| -----: | ----: | ---------- | ------------------------------------------ |
-| 100.0% | 8 KiB | `allocate` | `/usr/include/c++/12/bits/new_allocator.h` |
-
 ##### `_M_allocate` (`/usr/include/c++/12/bits/stl_vector.h`)
 
 |      % |  Size | Callee     | Location                                  |
 | -----: | ----: | ---------- | ----------------------------------------- |
 | 100.0% | 8 KiB | `allocate` | `/usr/include/c++/12/bits/alloc_traits.h` |
+
+##### `allocate` (`/usr/include/c++/12/bits/alloc_traits.h`)
+
+|      % |  Size | Callee     | Location                                   |
+| -----: | ----: | ---------- | ------------------------------------------ |
+| 100.0% | 8 KiB | `allocate` | `/usr/include/c++/12/bits/new_allocator.h` |
 
 ##### `reserve` (`/usr/include/c++/12/bits/vector.tcc`)
 
@@ -314,5 +314,5 @@ Gauges with the most readings.
 
 | Gauge        | Readings | Min |      Max | First |     Last | Trend                  |
 | ------------ | -------: | --: | -------: | ----: | -------: | ---------------------- |
-| `heap`       |       72 | 0 B |   97 KiB |   0 B |   97 KiB | `▇▇▇▇▇▇▇▇▇▇██████████` |
 | `extra heap` |       72 | 0 B | 3.65 KiB |   0 B | 3.65 KiB | `▂▂▂▃▃▃▄▄▅▅▆▆▆▇▇▇▇███` |
+| `heap`       |       72 | 0 B |   97 KiB |   0 B |   97 KiB | `▇▇▇▇▇▇▇▇▇▇██████████` |

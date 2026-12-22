@@ -2,6 +2,9 @@ import { expect, test } from 'vitest'
 import {
   formatBytes,
   formatBytesDelta,
+  formatCount,
+  formatCountArrow,
+  formatDecimal,
   formatMicroseconds,
   formatMilliseconds,
   formatMillisecondsDelta,
@@ -99,4 +102,41 @@ test.each([
   [`0.8ms`, `a`],
 ])(`indefiniteArticleOf %s is %s`, (formattedNumber, expected) => {
   expect(indefiniteArticleOf(formattedNumber)).toBe(expected)
+})
+
+test.each([
+  { name: `formatMilliseconds`, format: formatMilliseconds, expected: `0.2ms` },
+  {
+    name: `formatDecimal`,
+    format: (value: number) => formatDecimal(value, 1),
+    expected: `0.1`,
+  },
+])(
+  `$name formats sums of the same numbers added in different orders alike`,
+  ({ format, expected }) => {
+    const justBelowHalfway = 0.01 + 0.01 + 0.13
+    const justAboveHalfway = 0.13 + 0.01 + 0.01
+
+    const formatted = [justBelowHalfway, justAboveHalfway].map(format)
+
+    expect(formatted).toStrictEqual([expected, expected])
+  },
+)
+
+test.each([
+  [1_234_567_890_123_457, `1,234,567,890,123,457`],
+  [1_234_567_890_123.5, `1,234,567,890,123.5`],
+  [2 ** 64, `18,446,744,073,709,552,000`],
+])(`formatCount shows every digit of %f`, (count, expected) => {
+  expect(formatCount(count)).toBe(expected)
+})
+
+test(`formatCount and formatCountArrow state sums of the same numbers added in different orders alike`, () => {
+  const justBelowOne = 0.7 + 0.2 + 0.1
+  const one = 0.1 + 0.2 + 0.7
+
+  expect(justBelowOne).not.toBe(one)
+  expect(formatCount(justBelowOne, `sample`)).toBe(`1 sample`)
+  expect(formatCount(one, `sample`)).toBe(`1 sample`)
+  expect(formatCountArrow(justBelowOne, one, `sample`)).toBe(`1 sample`)
 })

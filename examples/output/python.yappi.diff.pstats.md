@@ -757,7 +757,7 @@ Callers with the largest change in contribution to each function's total time. I
 | +10.8% | +1.51ms | 99.4% → 99.5% | 14.1ms → 15.6ms | 24,389 | `Line.__str__`                                 | `./black/lines.py:490 → 479`              |
 |  +9.4% | +2.12µs |          0.2% | 22.5µs → 24.6µs |     44 | `_process_class`                               | `/usr/lib/python3.11/dataclasses.py:884`  |
 |  +3.5% | +1.84µs |   0.4% → 0.3% |           0.1ms |    123 | `replace`                                      | `/usr/lib/python3.11/dataclasses.py:1443` |
-|  +6.0% | +0.29µs |         <0.1% |   4.9µs → 5.2µs |     12 | `BracketTracker.delimiter_count_with_priority` | `./black/brackets.py:149`                 |
+|  +6.0% | +0.30µs |         <0.1% |   4.9µs → 5.2µs |     12 | `BracketTracker.delimiter_count_with_priority` | `./black/brackets.py:149`                 |
 | +35.8% | +0.21µs |         <0.1% |   0.6µs → 0.8µs |      1 | `<module>`                                     | `./black/nodes.py:1`                      |
 
 ##### `<method 'isascii' of 'str' objects>` (`builtins`)
@@ -1211,7 +1211,7 @@ Callers with the largest change in contribution to each function's total time. I
 | -41.6% |  -0.44ms | 58.4% → 44.2% |  1.1ms → 0.6ms | 206 → 163 | `_collect_parameters`    | `/usr/lib/python3.11/typing.py:245`           |
 | -96.4% | -34.37µs |   2.0% → 0.1% | 35.7µs → 1.3µs |         2 | `<module>`               | `/usr/lib/python3.11/logging/__init__.py:1`   |
 | +37.5% | +27.79µs |   4.1% → 7.3% |          0.1ms |       144 | `_load_unlocked`         | `<frozen importlib._bootstrap>:666`           |
-|  +5.6% |  +9.40µs |  9.4% → 12.8% |          0.2ms |       342 | `_get_spec`              | `<frozen importlib._bootstrap_external>:1464` |
+|  +5.6% |  +9.41µs |  9.4% → 12.8% |          0.2ms |       342 | `_get_spec`              | `<frozen importlib._bootstrap_external>:1464` |
 |  +5.2% |  +7.45µs |  7.9% → 10.8% |  0.1ms → 0.2ms |       123 | `_is_dataclass_instance` | `/usr/lib/python3.11/dataclasses.py:1241`     |
 
 ##### `create_dynamic` (`_imp`)
@@ -1755,7 +1755,7 @@ Callees with the largest change in contribution to each function's total time. I
 | +26.4% |  +2.95ms | 94.3% → 93.5% | 11.2ms → 14.1ms |   125 | `loads`            | `marshal`                           |
 | +45.3% | +30.53µs |          0.6% |           0.1ms |   125 | `_fix_co_filename` | `_imp`                              |
 | +13.6% | +10.62µs |   0.7% → 0.6% |           0.1ms |   125 | `_verbose_message` | `<frozen importlib._bootstrap>:244` |
-| +16.1% |  +9.08µs |   0.5% → 0.4% |           0.1ms |   125 | `isinstance`       | `builtins`                          |
+| +16.1% |  +9.09µs |   0.5% → 0.4% |           0.1ms |   125 | `isinstance`       | `builtins`                          |
 
 ##### `Logger.isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py:1734`)
 
@@ -1803,7 +1803,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | --------------: | ----: | ---------------------- | --------------------------------------------- |
 | +11.0% | +1.94ms | 88.1% → 87.4% | 17.5ms → 19.5ms |   342 | `FileFinder.find_spec` | `<frozen importlib._bootstrap_external>:1604` |
 | +23.6% | +0.23ms |   4.8% → 5.3% |   1.0ms → 1.2ms |   403 | `_path_importer_cache` | `<frozen importlib._bootstrap_external>:1421` |
-|  +5.6% | +9.40µs |          0.8% |           0.2ms |   342 | `hasattr`              | `builtins`                                    |
+|  +5.6% | +9.41µs |          0.8% |           0.2ms |   342 | `hasattr`              | `builtins`                                    |
 |  +2.9% | +5.02µs |   0.9% → 0.8% |           0.2ms |   403 | `isinstance`           | `builtins`                                    |
 | +38.2% | +4.41µs |          0.1% | 11.5µs → 16.0µs |    16 | `ModuleSpec.__init__`  | `<frozen importlib._bootstrap>:357`           |
 
@@ -1920,7 +1920,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |            Time | Calls | Callee                        | Location                         |
 | -----: | -------: | ------------: | --------------: | ----: | ----------------------------- | -------------------------------- |
 | -69.5% | -48.50ms | 99.6% → 99.0% | 69.8ms → 21.3ms |    33 | `LineGenerator.visit_default` | `./black/linegen.py:134`         |
-|  -2.2% |  -2.30µs |   0.1% → 0.5% |           0.1ms |    66 | `Node.prev_sibling`           | `./blib2to3/pytree.py:207 → 196` |
+|  -2.2% |  -2.29µs |   0.1% → 0.5% |           0.1ms |    66 | `Node.prev_sibling`           | `./blib2to3/pytree.py:207 → 196` |
 
 ##### `Parser.push` (`./blib2to3/pgen2/parse.py:374`)
 
@@ -2121,7 +2121,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | --------------: | ----: | ------------------------------------- | ----------------------------------------- |
 | -10.9% | -2.99ms | 88.7% → 88.1% | 27.4ms → 24.4ms |    60 | `_compile`                            | `/usr/lib/python3.11/re/_compiler.py:37`  |
 |  -5.9% | -0.19ms | 10.4% → 10.9% |   3.2ms → 3.0ms |    60 | `_compile_info`                       | `/usr/lib/python3.11/re/_compiler.py:509` |
-|  +0.7% | +0.20µs |          0.1% | 27.5µs → 27.7µs |    60 | `<method 'append' of 'list' objects>` | `builtins`                                |
+|  +0.7% | +0.21µs |          0.1% | 27.5µs → 27.7µs |    60 | `<method 'append' of 'list' objects>` | `builtins`                                |
 
 ##### `_compile` (`/usr/lib/python3.11/re/_compiler.py:37`)
 

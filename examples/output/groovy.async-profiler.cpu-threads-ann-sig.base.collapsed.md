@@ -26,7 +26,7 @@ Call paths to the hottest functions.
 │   │       │   │       ├── 187 samples (28.5%) Compile::Code_Gen()
 │   │       │   │       │   ├── 107 samples (16.3%) PhaseChaitin::Register_Allocate()
 │   │       │   │       │   │   ├── 22 samples (3.4%, self 2.3%) PhaseChaitin::Split(unsigned int, ResourceArea*)
-│   │       │   │       │   │   │   └── 7 samples (1.1%) 5 more callees, led by (0.3%) PhaseChaitin::split_USE(MachSpillCopyNode::SpillType, Node*, Block*, Node*, unsigned int, unsigned int, bool, bool, GrowableArray<unsigned int>, int)
+│   │       │   │       │   │   │   └── 7 samples (1.1%) 5 more callees, led by (0.3%) PhaseChaitin::split_DEF(Node*, Block*, int, unsigned int, Node**, Node**, GrowableArray<unsigned int>, int)
 │   │       │   │       │   │   ├── 5 samples (0.8%) PhaseChaitin::Simplify()
 │   │       │   │       │   │   │   └── 2 samples (0.3%, self 1.5% globally) IndexSetIterator::advance_and_next()
 │   │       │   │       │   │   └── 80 samples (12.2%) 16 more callees, led by (2.4%) PhaseChaitin::build_ifg_physical(ResourceArea*)
@@ -44,7 +44,7 @@ Call paths to the hottest functions.
 │   │       │   │   │   │   │       │       ├── … 1 sample (0.2%, self 1.8% globally) tlv_get_addr
 │   │       │   │   │   │   │       │       └── 7 samples (1.1%) 5 more callees, led by (0.5%) ciMethod::ensure_method_data()
 │   │       │   │   │   │   │       ├── … 2 samples (0.3%, self 1.8% globally) InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)
-│   │       │   │   │   │   │       └── 6 samples (0.9%) 6 more callees, led by (0.2%) ciKlass::is_subtype_of(ciKlass*)
+│   │       │   │   │   │   │       └── 6 samples (0.9%) 6 more callees, led by (0.2%) GraphBuilder::null_check(Instruction*)
 │   │       │   │   │   │   └── 9 samples (1.4%) 5 more callees, led by (0.6%) GlobalValueNumbering::GlobalValueNumbering(IR*)
 │   │       │   │   │   └── 37 samples (5.6%) 3 more callees, led by (3.4%) Compilation::emit_lir()
 │   │       │   │   └── 7 samples (1.1%) 2 more callees, led by (0.9%) ciEnv::register_method(ciMethod*, int, CodeOffsets*, int, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, bool, bool, bool, int, RTMState)
@@ -72,21 +72,21 @@ Functions with the most samples collected within the function body, excluding ca
 | 1.8% |      12 | `tlv_get_addr`                                                                                                                                                              | `<unknown>`                                            |
 | 1.7% |      11 | `pthread_jit_write_protect_np`                                                                                                                                              | `<unknown>`                                            |
 | 1.5% |      10 | `IndexSetIterator::advance_and_next()`                                                                                                                                      | `<unknown>`                                            |
-| 1.2% |       8 | `PhaseChaitin::gather_lrg_masks(bool)`                                                                                                                                      | `<unknown>`                                            |
 | 1.2% |       8 | `MultiNode::is_CFG() const`                                                                                                                                                 | `<unknown>`                                            |
+| 1.2% |       8 | `PhaseChaitin::gather_lrg_masks(bool)`                                                                                                                                      | `<unknown>`                                            |
 | 1.2% |       8 | `PhaseIdealLoop::Dominators()`                                                                                                                                              | `<unknown>`                                            |
-| 1.1% |       7 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)`                                                                                                | `<unknown>`                                            |
-| 1.1% |       7 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`                                                                                                     | `<unknown>`                                            |
 | 1.1% |       7 | `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>(DIR_Chunk* const&)` | `<unknown>`                                            |
 | 1.1% |       7 | `Node::dominates(Node*, Node_List&)`                                                                                                                                        | `<unknown>`                                            |
-| 0.9% |       6 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)`                                                               | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
-| 0.9% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                                                                                           | `<unknown>`                                            |
-| 0.9% |       6 | `_platform_memset`                                                                                                                                                          | `<unknown>`                                            |
+| 1.1% |       7 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)`                                                                                                | `<unknown>`                                            |
+| 1.1% |       7 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`                                                                                                     | `<unknown>`                                            |
 | 0.9% |       6 | `IndexSet::initialize(unsigned int)`                                                                                                                                        | `<unknown>`                                            |
+| 0.9% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                                                                                           | `<unknown>`                                            |
 | 0.9% |       6 | `__psynch_mutexwait`                                                                                                                                                        | `<unknown>`                                            |
-| 0.8% |       5 | `__psynch_cvwait`                                                                                                                                                           | `<unknown>`                                            |
+| 0.9% |       6 | `_platform_memset`                                                                                                                                                          | `<unknown>`                                            |
+| 0.9% |       6 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)`                                                               | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 | 0.8% |       5 | `PhaseLive::compute(unsigned int)`                                                                                                                                          | `<unknown>`                                            |
-| 0.6% |       4 | `PhaseAggressiveCoalesce::insert_copies(Matcher&)`                                                                                                                          | `<unknown>`                                            |
+| 0.8% |       5 | `__psynch_cvwait`                                                                                                                                                           | `<unknown>`                                            |
+| 0.6% |       4 | `Arena::contains(void const*) const`                                                                                                                                        | `<unknown>`                                            |
 
 #### Categories
 
@@ -98,24 +98,24 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ---------------------------------------------------------------------------- | ----------- |
 | 2.3% |      15 | `PhaseChaitin::Split(unsigned int, ResourceArea*)`                           | `<unknown>` |
 | 1.5% |      10 | `IndexSetIterator::advance_and_next()`                                       | `<unknown>` |
-| 1.2% |       8 | `PhaseChaitin::gather_lrg_masks(bool)`                                       | `<unknown>` |
 | 1.2% |       8 | `MultiNode::is_CFG() const`                                                  | `<unknown>` |
+| 1.2% |       8 | `PhaseChaitin::gather_lrg_masks(bool)`                                       | `<unknown>` |
 | 1.2% |       8 | `PhaseIdealLoop::Dominators()`                                               | `<unknown>` |
+| 1.1% |       7 | `Node::dominates(Node*, Node_List&)`                                         | `<unknown>` |
 | 1.1% |       7 | `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)` | `<unknown>` |
 | 1.1% |       7 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`      | `<unknown>` |
-| 1.1% |       7 | `Node::dominates(Node*, Node_List&)`                                         | `<unknown>` |
-| 0.9% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                            | `<unknown>` |
 | 0.9% |       6 | `IndexSet::initialize(unsigned int)`                                         | `<unknown>` |
+| 0.9% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                            | `<unknown>` |
 | 0.8% |       5 | `PhaseLive::compute(unsigned int)`                                           | `<unknown>` |
-| 0.6% |       4 | `PhaseAggressiveCoalesce::insert_copies(Matcher&)`                           | `<unknown>` |
-| 0.6% |       4 | `TypeInstPtr::hash() const`                                                  | `<unknown>` |
-| 0.6% |       4 | `ciObjectFactory::get_metadata(Metadata*)`                                   | `<unknown>` |
-| 0.6% |       4 | `PhiNode::Ideal(PhaseGVN*, bool)`                                            | `<unknown>` |
-| 0.6% |       4 | `PhaseIdealLoop::build_loop_tree_impl(Node*, int)`                           | `<unknown>` |
-| 0.6% |       4 | `PhaseIdealLoop::build_loop_late_post_work(Node*, bool)`                     | `<unknown>` |
-| 0.6% |       4 | `Node_Backward_Iterator::next()`                                             | `<unknown>` |
-| 0.6% |       4 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)`         | `<unknown>` |
 | 0.6% |       4 | `Compile::identify_useful_nodes(Unique_Node_List&)`                          | `<unknown>` |
+| 0.6% |       4 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)`                   | `<unknown>` |
+| 0.6% |       4 | `Node_Backward_Iterator::next()`                                             | `<unknown>` |
+| 0.6% |       4 | `PhaseAggressiveCoalesce::insert_copies(Matcher&)`                           | `<unknown>` |
+| 0.6% |       4 | `PhaseIdealLoop::build_loop_late_post_work(Node*, bool)`                     | `<unknown>` |
+| 0.6% |       4 | `PhaseIdealLoop::build_loop_tree_impl(Node*, int)`                           | `<unknown>` |
+| 0.6% |       4 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)`         | `<unknown>` |
+| 0.6% |       4 | `PhiNode::Ideal(PhaseGVN*, bool)`                                            | `<unknown>` |
+| 0.6% |       4 | `TypeInstPtr::hash() const`                                                  | `<unknown>` |
 
 ##### Native
 
@@ -125,47 +125,47 @@ Categories accounting for at least 1.0% of self samples.
 | 1.8% |      12 | `tlv_get_addr`                                                                                                                                                              | `<unknown>` |
 | 1.7% |      11 | `pthread_jit_write_protect_np`                                                                                                                                              | `<unknown>` |
 | 1.1% |       7 | `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>(DIR_Chunk* const&)` | `<unknown>` |
-| 0.9% |       6 | `_platform_memset`                                                                                                                                                          | `<unknown>` |
 | 0.9% |       6 | `__psynch_mutexwait`                                                                                                                                                        | `<unknown>` |
+| 0.9% |       6 | `_platform_memset`                                                                                                                                                          | `<unknown>` |
 | 0.8% |       5 | `__psynch_cvwait`                                                                                                                                                           | `<unknown>` |
-| 0.6% |       4 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
 | 0.6% |       4 | `Arena::contains(void const*) const`                                                                                                                                        | `<unknown>` |
-| 0.6% |       4 | `vmSymbols::find_sid(Symbol const*)`                                                                                                                                        | `<unknown>` |
-| 0.6% |       4 | `semaphore_wait_trap`                                                                                                                                                       | `<unknown>` |
 | 0.6% |       4 | `_platform_memmove`                                                                                                                                                         | `<unknown>` |
+| 0.6% |       4 | `semaphore_wait_trap`                                                                                                                                                       | `<unknown>` |
+| 0.6% |       4 | `sys_icache_invalidate`                                                                                                                                                     | `<unknown>` |
+| 0.6% |       4 | `vmSymbols::find_sid(Symbol const*)`                                                                                                                                        | `<unknown>` |
 | 0.5% |       3 | `CompiledMethod::cleanup_inline_caches_impl(bool, bool)`                                                                                                                    | `<unknown>` |
 | 0.5% |       3 | `FieldInfoReader::read_field_info(FieldInfo&)`                                                                                                                              | `<unknown>` |
-| 0.3% |       2 | `inflate_fast`                                                                                                                                                              | `<unknown>` |
-| 0.3% |       2 | `ResourceBitMap::ResourceBitMap(unsigned long, bool)`                                                                                                                       | `<unknown>` |
-| 0.3% |       2 | `bsearch`                                                                                                                                                                   | `<unknown>` |
 | 0.3% |       2 | `Continuation::is_return_barrier_entry(unsigned char*)`                                                                                                                     | `<unknown>` |
-| 0.3% |       2 | `java_lang_Throwable::fill_in_stack_trace(Handle, methodHandle const&, JavaThread*)`                                                                                        | `<unknown>` |
+| 0.3% |       2 | `ResourceBitMap::ResourceBitMap(unsigned long, bool)`                                                                                                                       | `<unknown>` |
+| 0.3% |       2 | `__open_nocancel`                                                                                                                                                           | `<unknown>` |
 | 0.3% |       2 | `__psynch_cvbroad`                                                                                                                                                          | `<unknown>` |
+| 0.3% |       2 | `__psynch_mutexdrop`                                                                                                                                                        | `<unknown>` |
+| 0.3% |       2 | `_qsort`                                                                                                                                                                    | `<unknown>` |
 
 ##### Standard library
 
-|    % | Samples | Function                                                                                                      | Location                                                 |
-| ---: | ------: | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 0.9% |       6 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`   |
-| 0.3% |       2 | `join(PredictionContext, PredictionContext, PredictionContextCache)`                                          | `groovyjarjarantlr4.v4.runtime.atn.PredictionContext`    |
-| 0.3% |       2 | `valueOf(long)`                                                                                               | `java.lang.Long`                                         |
-| 0.3% |       2 | `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)`                              | `java.lang.invoke.BoundMethodHandle$Species_LLLLLL`      |
-| 0.3% |       2 | `getContext()`                                                                                                | `groovyjarjarantlr4.v4.runtime.atn.ATNConfig`            |
-| 0.2% |       1 | `isEpsilon()`                                                                                                 | `groovyjarjarantlr4.v4.runtime.atn.EpsilonTransition`    |
-| 0.2% |       1 | `execATN(DFA, TokenStream, int, SimulatorState)`                                                              | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`   |
-| 0.2% |       1 | `invoke(Object, Object)`                                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070012b7000`      |
-| 0.2% |       1 | `computeAllFrames()`                                                                                          | `jdk.internal.org.objectweb.asm.MethodWriter`            |
-| 0.2% |       1 | `decompress(ByteBuffer, int)`                                                                                 | `jdk.internal.jimage.ImageLocation`                      |
-| 0.2% |       1 | `execute(Lexer, CharStream, int)`                                                                             | `groovyjarjarantlr4.v4.runtime.atn.LexerActionExecutor`  |
-| 0.2% |       1 | `getBytes(byte[], int, byte)`                                                                                 | `java.lang.String`                                       |
-| 0.2% |       1 | `isInitialized()`                                                                                             | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
-| 0.2% |       1 | `CENFLG(byte[], int)`                                                                                         | `jdk.nio.zipfs.ZipConstants`                             |
-| 0.2% |       1 | `map(Function)`                                                                                               | `java.util.stream.ReferencePipeline`                     |
-| 0.2% |       1 | `forName(String, boolean, ClassLoader, Class)`                                                                | `java.lang.Class`                                        |
-| 0.2% |       1 | `hashCode()`                                                                                                  | `java.lang.String`                                       |
-| 0.2% |       1 | `visit(int, int, String, String, String, String[])`                                                           | `jdk.internal.org.objectweb.asm.ClassWriter`             |
-| 0.2% |       1 | `lastIndexOf(int, int)`                                                                                       | `java.lang.String`                                       |
-| 0.2% |       1 | `newReflectionData(SoftReference, int)`                                                                       | `java.lang.Class`                                        |
+|    % | Samples | Function                                                                                                                                                           | Location                                                           |
+| ---: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| 0.9% |       6 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)`                                                      | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`             |
+| 0.3% |       2 | `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)`                                                                                   | `java.lang.invoke.BoundMethodHandle$Species_LLLLLL`                |
+| 0.3% |       2 | `getContext()`                                                                                                                                                     | `groovyjarjarantlr4.v4.runtime.atn.ATNConfig`                      |
+| 0.3% |       2 | `join(PredictionContext, PredictionContext, PredictionContextCache)`                                                                                               | `groovyjarjarantlr4.v4.runtime.atn.PredictionContext`              |
+| 0.3% |       2 | `valueOf(long)`                                                                                                                                                    | `java.lang.Long`                                                   |
+| 0.2% |       1 | `<init>(CharSequence)`                                                                                                                                             | `java.util.StringJoiner`                                           |
+| 0.2% |       1 | `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object, Object)`                                                                           | `java.lang.invoke.BoundMethodHandle$Species_LLLLLLL`               |
+| 0.2% |       1 | `<init>(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`                                                                         | `org.codehaus.groovy.vmplugin.v8.IndyInterface$FallbackSupplier`   |
+| 0.2% |       1 | `<init>(ParserRuleContext, int)`                                                                                                                                   | `org.apache.groovy.parser.antlr4.GroovyParser$StatementContext`    |
+| 0.2% |       1 | `CENFLG(byte[], int)`                                                                                                                                              | `jdk.nio.zipfs.ZipConstants`                                       |
+| 0.2% |       1 | `addConstantMemberReference(int, String, String, String)`                                                                                                          | `jdk.internal.org.objectweb.asm.SymbolTable`                       |
+| 0.2% |       1 | `addCount(long, int)`                                                                                                                                              | `java.util.concurrent.ConcurrentHashMap`                           |
+| 0.2% |       1 | `apply(Object)`                                                                                                                                                    | `org.codehaus.groovy.vmplugin.v9.Java9$$Lambda.0x00000070010be078` |
+| 0.2% |       1 | `checkIndex(int, int)`                                                                                                                                             | `java.lang.String`                                                 |
+| 0.2% |       1 | `collector(Object, Object)`                                                                                                                                        | `java.lang.invoke.LambdaForm$MH.0x0000007001031800`                |
+| 0.2% |       1 | `collector(Object, Object, Object)`                                                                                                                                | `java.lang.invoke.LambdaForm$MH.0x00000070010a1000`                |
+| 0.2% |       1 | `computeAllFrames()`                                                                                                                                               | `jdk.internal.org.objectweb.asm.MethodWriter`                      |
+| 0.2% |       1 | `computeIfAbsent(Object, Function)`                                                                                                                                | `java.util.concurrent.ConcurrentHashMap`                           |
+| 0.2% |       1 | `createConstructorOrMethodNodeForClass(GroovyParser$MethodDeclarationContext, ModifierManager, String, ClassNode, Parameter[], ClassNode[], Statement, ClassNode)` | `org.apache.groovy.parser.antlr4.AstBuilder`                       |
+| 0.2% |       1 | `decompress(ByteBuffer, int)`                                                                                                                                      | `jdk.internal.jimage.ImageLocation`                                |
 
 ##### Garbage collector
 
@@ -173,12 +173,12 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 0.3% |       2 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                                                              | `<unknown>` |
 | 0.3% |       2 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)`                                                                                                       | `<unknown>` |
-| 0.2% |       1 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` | `<unknown>` |
-| 0.2% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)`                                                                                    | `<unknown>` |
-| 0.2% |       1 | `void InstanceRefKlass::oop_oop_iterate_fields<narrowOop, G1RebuildRemSetClosure, AlwaysContains>(oopDesc*, G1RebuildRemSetClosure*, AlwaysContains&)`                     | `<unknown>` |
-| 0.2% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)`                                                             | `<unknown>` |
-| 0.2% |       1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)`                          | `<unknown>` |
 | 0.2% |       1 | `G1BarrierSet::invalidate(MemRegion)`                                                                                                                                      | `<unknown>` |
+| 0.2% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)`                                                                                    | `<unknown>` |
+| 0.2% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)`                                                             | `<unknown>` |
+| 0.2% |       1 | `void InstanceRefKlass::oop_oop_iterate_fields<narrowOop, G1RebuildRemSetClosure, AlwaysContains>(oopDesc*, G1RebuildRemSetClosure*, AlwaysContains&)`                     | `<unknown>` |
+| 0.2% |       1 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` | `<unknown>` |
+| 0.2% |       1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)`                          | `<unknown>` |
 
 #### Callers
 
@@ -201,11 +201,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |    % | Samples | Caller                                                                                                                                                                        | Location    |
 | ---: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 8.3% |       1 | `BlockBegin::BlockBegin(int)`                                                                                                                                                 | `<unknown>` |
 | 8.3% |       1 | `BlockListBuilder::BlockListBuilder(Compilation*, IRScope*, int)`                                                                                                             | `<unknown>` |
-| 8.3% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                                                                                             | `<unknown>` |
-| 8.3% |       1 | `PhaseIterGVN::transform_old(Node*)`                                                                                                                                          | `<unknown>` |
+| 8.3% |       1 | `ClassLoader::load_class(Symbol*, bool, JavaThread*)`                                                                                                                         | `<unknown>` |
+| 8.3% |       1 | `GraphKit::add_parse_predicate(Deoptimization::DeoptReason, int)`                                                                                                             | `<unknown>` |
 | 8.3% |       1 | `LoadNode::make(PhaseGVN&, Node*, Node*, Node*, TypePtr const*, Type const*, BasicType, MemNode::MemOrd, LoadNode::ControlDependency, bool, bool, bool, bool, unsigned char)` | `<unknown>` |
-| 8.3% |       1 | `PhaseLive::compute(unsigned int)`                                                                                                                                            | `<unknown>` |
 
 ##### `pthread_jit_write_protect_np` (`<unknown>`)
 
@@ -213,9 +213,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | --------------------------------------------------------------------- | ----------- |
 | 27.3% |       3 | `InterpreterRuntime::ldc(JavaThread*, bool)`                          | `<unknown>` |
 | 18.2% |       2 | `jni_GetStringUTFLength`                                              | `<unknown>` |
-|  9.1% |       1 | `JVM_IHashCode`                                                       | `<unknown>` |
 |  9.1% |       1 | `InterpreterRuntime::anewarray(JavaThread*, ConstantPool*, int, int)` | `<unknown>` |
-|  9.1% |       1 | `JVM_ReferenceClear`                                                  | `<unknown>` |
+|  9.1% |       1 | `JVM_IHashCode`                                                       | `<unknown>` |
+|  9.1% |       1 | `JVM_NewArray`                                                        | `<unknown>` |
 
 ##### `IndexSetIterator::advance_and_next()` (`<unknown>`)
 
@@ -223,15 +223,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | -------------------------------------------------------------------- | ----------- |
 | 20.0% |       2 | `PhaseChaitin::Simplify()`                                           | `<unknown>` |
 | 20.0% |       2 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` | `<unknown>` |
-| 10.0% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                    | `<unknown>` |
-| 10.0% |       1 | `PhaseIFG::remove_node(unsigned int)`                                | `<unknown>` |
+| 10.0% |       1 | `PhaseChaitin::Register_Allocate()`                                  | `<unknown>` |
 | 10.0% |       1 | `PhaseChaitin::Select()`                                             | `<unknown>` |
-
-##### `PhaseChaitin::gather_lrg_masks(bool)` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       8 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+| 10.0% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                    | `<unknown>` |
 
 ##### `MultiNode::is_CFG() const` (`<unknown>`)
 
@@ -239,14 +233,34 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ----------------------------------------------------------------------- | ----------- |
 | 50.0% |       4 | `PhaseIdealLoop::build_and_optimize()`                                  | `<unknown>` |
 | 25.0% |       2 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` | `<unknown>` |
-| 12.5% |       1 | `RegionNode::is_unreachable_region(PhaseGVN const*)`                    | `<unknown>` |
 | 12.5% |       1 | `PhaseIdealLoop::build_loop_tree()`                                     | `<unknown>` |
+| 12.5% |       1 | `RegionNode::is_unreachable_region(PhaseGVN const*)`                    | `<unknown>` |
+
+##### `PhaseChaitin::gather_lrg_masks(bool)` (`<unknown>`)
+
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       8 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
 
 ##### `PhaseIdealLoop::Dominators()` (`<unknown>`)
 
 |      % | Samples | Caller                                 | Location    |
 | -----: | ------: | -------------------------------------- | ----------- |
 | 100.0% |       8 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
+
+##### `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>(DIR_Chunk* const&)` (`<unknown>`)
+
+|     % | Samples | Caller                                                                                                                                                          | Location    |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 42.9% |       3 | `DebugInformationRecorder::describe_scope(int, methodHandle const&, ciMethod*, int, bool, bool, bool, bool, bool, bool, DebugToken*, DebugToken*, DebugToken*)` | `<unknown>` |
+| 42.9% |       3 | `DebugInformationRecorder::serialize_scope_values(GrowableArray<ScopeValue*>*)`                                                                                 | `<unknown>` |
+| 14.3% |       1 | `DebugInformationRecorder::dump_object_pool(GrowableArray<ScopeValue*>*)`                                                                                       | `<unknown>` |
+
+##### `Node::dominates(Node*, Node_List&)` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       7 | `MemNode::all_controls_dominate(Node*, Node*)` | `<unknown>` |
 
 ##### `PhaseChaitin::elide_copy(Node*, int, Block*, Node_List*, Node_List*, bool)` (`<unknown>`)
 
@@ -260,19 +274,33 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------- | ----------- |
 | 100.0% |       7 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
-##### `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>(DIR_Chunk* const&)` (`<unknown>`)
+##### `IndexSet::initialize(unsigned int)` (`<unknown>`)
 
-|     % | Samples | Caller                                                                                                                                                          | Location    |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 42.9% |       3 | `DebugInformationRecorder::serialize_scope_values(GrowableArray<ScopeValue*>*)`                                                                                 | `<unknown>` |
-| 42.9% |       3 | `DebugInformationRecorder::describe_scope(int, methodHandle const&, ciMethod*, int, bool, bool, bool, bool, bool, bool, DebugToken*, DebugToken*, DebugToken*)` | `<unknown>` |
-| 14.3% |       1 | `DebugInformationRecorder::dump_object_pool(GrowableArray<ScopeValue*>*)`                                                                                       | `<unknown>` |
+|     % | Samples | Caller                             | Location    |
+| ----: | ------: | ---------------------------------- | ----------- |
+| 83.3% |       5 | `PhaseIFG::init(unsigned int)`     | `<unknown>` |
+| 16.7% |       1 | `PhaseLive::compute(unsigned int)` | `<unknown>` |
 
-##### `Node::dominates(Node*, Node_List&)` (`<unknown>`)
+##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
 
-|      % | Samples | Caller                                         | Location    |
-| -----: | ------: | ---------------------------------------------- | ----------- |
-| 100.0% |       7 | `MemNode::all_controls_dominate(Node*, Node*)` | `<unknown>` |
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       6 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+
+##### `__psynch_mutexwait` (`<unknown>`)
+
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       6 | `_pthread_mutex_firstfit_lock_slow` | `<unknown>` |
+
+##### `_platform_memset` (`<unknown>`)
+
+|     % | Samples | Caller                                       | Location    |
+| ----: | ------: | -------------------------------------------- | ----------- |
+| 33.3% |       2 | `PhaseChaitin::Register_Allocate()`          | `<unknown>` |
+| 33.3% |       2 | `PhaseIdealLoop::build_and_optimize()`       | `<unknown>` |
+| 16.7% |       1 | `Compilation::build_hir()`                   | `<unknown>` |
+| 16.7% |       1 | `PhaseValues::uncached_makecon(Type const*)` | `<unknown>` |
 
 ##### `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` (`groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`)
 
@@ -281,33 +309,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 83.3% |       5 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 | 16.7% |       1 | `closure(ATNConfigSet, ATNConfigSet, boolean, boolean, PredictionContextCache, boolean)`                      | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 
-##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
+##### `PhaseLive::compute(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                              | Location    |
 | -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       6 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
-
-##### `_platform_memset` (`<unknown>`)
-
-|     % | Samples | Caller                                       | Location    |
-| ----: | ------: | -------------------------------------------- | ----------- |
-| 33.3% |       2 | `PhaseIdealLoop::build_and_optimize()`       | `<unknown>` |
-| 33.3% |       2 | `PhaseChaitin::Register_Allocate()`          | `<unknown>` |
-| 16.7% |       1 | `Compilation::build_hir()`                   | `<unknown>` |
-| 16.7% |       1 | `PhaseValues::uncached_makecon(Type const*)` | `<unknown>` |
-
-##### `IndexSet::initialize(unsigned int)` (`<unknown>`)
-
-|     % | Samples | Caller                             | Location    |
-| ----: | ------: | ---------------------------------- | ----------- |
-| 83.3% |       5 | `PhaseIFG::init(unsigned int)`     | `<unknown>` |
-| 16.7% |       1 | `PhaseLive::compute(unsigned int)` | `<unknown>` |
-
-##### `__psynch_mutexwait` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       6 | `_pthread_mutex_firstfit_lock_slow` | `<unknown>` |
+| 100.0% |       5 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
 
 ##### `__psynch_cvwait` (`<unknown>`)
 
@@ -315,67 +321,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------- | ----------- |
 | 100.0% |       5 | `PlatformMonitor::wait(unsigned long long)` | `<unknown>` |
 
-##### `PhaseLive::compute(unsigned int)` (`<unknown>`)
+##### `Arena::contains(void const*) const` (`<unknown>`)
 
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       5 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
-
-##### `PhaseAggressiveCoalesce::insert_copies(Matcher&)` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       4 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
-
-##### `TypeInstPtr::hash() const` (`<unknown>`)
-
-|     % | Samples | Caller                             | Location    |
-| ----: | ------: | ---------------------------------- | ----------- |
-| 50.0% |       2 | `PhiNode::hash() const`            | `<unknown>` |
-| 25.0% |       1 | `NodeHash::hash_insert(Node*)`     | `<unknown>` |
-| 25.0% |       1 | `Dict::Insert(void*, void*, bool)` | `<unknown>` |
-
-##### `ciObjectFactory::get_metadata(Metadata*)` (`<unknown>`)
-
-|     % | Samples | Caller                                                                                    | Location    |
-| ----: | ------: | ----------------------------------------------------------------------------------------- | ----------- |
-| 50.0% |       2 | `ciEnv::get_klass_by_index_impl(constantPoolHandle const&, int, bool&, ciInstanceKlass*)` | `<unknown>` |
-| 50.0% |       2 | `ciMethod::ensure_method_data(methodHandle const&)`                                       | `<unknown>` |
-
-##### `PhiNode::Ideal(PhaseGVN*, bool)` (`<unknown>`)
-
-|     % | Samples | Caller                               | Location    |
-| ----: | ------: | ------------------------------------ | ----------- |
-| 50.0% |       2 | `PhaseIterGVN::optimize()`           | `<unknown>` |
-| 25.0% |       1 | `PhaseIterGVN::transform_old(Node*)` | `<unknown>` |
-| 25.0% |       1 | `Parse::do_exits()`                  | `<unknown>` |
-
-##### `PhaseIdealLoop::build_loop_tree_impl(Node*, int)` (`<unknown>`)
-
-|     % | Samples | Caller                                 | Location    |
-| ----: | ------: | -------------------------------------- | ----------- |
-| 75.0% |       3 | `PhaseIdealLoop::build_loop_tree()`    | `<unknown>` |
-| 25.0% |       1 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
-
-##### `PhaseIdealLoop::build_loop_late_post_work(Node*, bool)` (`<unknown>`)
-
-|     % | Samples | Caller                                                                 | Location    |
-| ----: | ------: | ---------------------------------------------------------------------- | ----------- |
-| 75.0% |       3 | `PhaseIdealLoop::build_loop_late(VectorSet&, Node_List&, Node_Stack&)` | `<unknown>` |
-| 25.0% |       1 | `PhaseIdealLoop::build_and_optimize()`                                 | `<unknown>` |
-
-##### `Node_Backward_Iterator::next()` (`<unknown>`)
-
-|     % | Samples | Caller                                             | Location    |
-| ----: | ------: | -------------------------------------------------- | ----------- |
-| 50.0% |       2 | `PhaseCFG::global_code_motion()`                   | `<unknown>` |
-| 50.0% |       2 | `PhaseCFG::schedule_late(VectorSet&, Node_Stack&)` | `<unknown>` |
-
-##### `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` (`<unknown>`)
-
-|      % | Samples | Caller                             | Location    |
-| -----: | ------: | ---------------------------------- | ----------- |
-| 100.0% |       4 | `PhaseLive::compute(unsigned int)` | `<unknown>` |
+|      % | Samples | Caller                       | Location    |
+| -----: | ------: | ---------------------------- | ----------- |
+| 100.0% |       4 | `Matcher::xform(Node*, int)` | `<unknown>` |
 
 ##### `Compile::identify_useful_nodes(Unique_Node_List&)` (`<unknown>`)
 
@@ -384,26 +334,69 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 75.0% |       3 | `PhaseRemoveUseless::PhaseRemoveUseless(PhaseGVN*, Unique_Node_List&, Phase::PhaseNumber)` | `<unknown>` |
 | 25.0% |       1 | `Matcher::specialize_generic_vector_operands()`                                            | `<unknown>` |
 
-##### `sys_icache_invalidate` (`<unknown>`)
+##### `LinearScanWalker::free_collect_inactive_fixed(Interval*)` (`<unknown>`)
 
-|     % | Samples | Caller                                                                                                                                                                                                                                                            | Location    |
-| ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 25.0% |       1 | `SharedRuntime::reresolve_call_site(JavaThread*)`                                                                                                                                                                                                                 | `<unknown>` |
-| 25.0% |       1 | `CompiledIC::set_to_clean(bool)`                                                                                                                                                                                                                                  | `<unknown>` |
-| 25.0% |       1 | `CompiledIC::set_to_monomorphic(CompiledICInfo&)`                                                                                                                                                                                                                 | `<unknown>` |
-| 25.0% |       1 | `nmethod::nmethod(Method*, CompilerType, int, int, int, CodeOffsets*, int, DebugInformationRecorder*, Dependencies*, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, CompLevel, char*, int, JVMCINMethodData*)` | `<unknown>` |
+|      % | Samples | Caller                                        | Location    |
+| -----: | ------: | --------------------------------------------- | ----------- |
+| 100.0% |       4 | `LinearScanWalker::alloc_free_reg(Interval*)` | `<unknown>` |
 
-##### `Arena::contains(void const*) const` (`<unknown>`)
+##### `Node_Backward_Iterator::next()` (`<unknown>`)
 
-|      % | Samples | Caller                       | Location    |
-| -----: | ------: | ---------------------------- | ----------- |
-| 100.0% |       4 | `Matcher::xform(Node*, int)` | `<unknown>` |
+|     % | Samples | Caller                                             | Location    |
+| ----: | ------: | -------------------------------------------------- | ----------- |
+| 50.0% |       2 | `PhaseCFG::global_code_motion()`                   | `<unknown>` |
+| 50.0% |       2 | `PhaseCFG::schedule_late(VectorSet&, Node_Stack&)` | `<unknown>` |
 
-##### `vmSymbols::find_sid(Symbol const*)` (`<unknown>`)
+##### `PhaseAggressiveCoalesce::insert_copies(Matcher&)` (`<unknown>`)
 
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |       4 | `ciObjectFactory::get_symbol(Symbol*)` | `<unknown>` |
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       4 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_loop_late_post_work(Node*, bool)` (`<unknown>`)
+
+|     % | Samples | Caller                                                                 | Location    |
+| ----: | ------: | ---------------------------------------------------------------------- | ----------- |
+| 75.0% |       3 | `PhaseIdealLoop::build_loop_late(VectorSet&, Node_List&, Node_Stack&)` | `<unknown>` |
+| 25.0% |       1 | `PhaseIdealLoop::build_and_optimize()`                                 | `<unknown>` |
+
+##### `PhaseIdealLoop::build_loop_tree_impl(Node*, int)` (`<unknown>`)
+
+|     % | Samples | Caller                                 | Location    |
+| ----: | ------: | -------------------------------------- | ----------- |
+| 75.0% |       3 | `PhaseIdealLoop::build_loop_tree()`    | `<unknown>` |
+| 25.0% |       1 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
+
+##### `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` (`<unknown>`)
+
+|      % | Samples | Caller                             | Location    |
+| -----: | ------: | ---------------------------------- | ----------- |
+| 100.0% |       4 | `PhaseLive::compute(unsigned int)` | `<unknown>` |
+
+##### `PhiNode::Ideal(PhaseGVN*, bool)` (`<unknown>`)
+
+|     % | Samples | Caller                               | Location    |
+| ----: | ------: | ------------------------------------ | ----------- |
+| 50.0% |       2 | `PhaseIterGVN::optimize()`           | `<unknown>` |
+| 25.0% |       1 | `Parse::do_exits()`                  | `<unknown>` |
+| 25.0% |       1 | `PhaseIterGVN::transform_old(Node*)` | `<unknown>` |
+
+##### `TypeInstPtr::hash() const` (`<unknown>`)
+
+|     % | Samples | Caller                             | Location    |
+| ----: | ------: | ---------------------------------- | ----------- |
+| 50.0% |       2 | `PhiNode::hash() const`            | `<unknown>` |
+| 25.0% |       1 | `Dict::Insert(void*, void*, bool)` | `<unknown>` |
+| 25.0% |       1 | `NodeHash::hash_insert(Node*)`     | `<unknown>` |
+
+##### `_platform_memmove` (`<unknown>`)
+
+|     % | Samples | Caller                                                 | Location    |
+| ----: | ------: | ------------------------------------------------------ | ----------- |
+| 25.0% |       1 | `Node_Array::grow(unsigned int)`                       | `<unknown>` |
+| 25.0% |       1 | `PhaseIdealLoop::set_idom(Node*, Node*, unsigned int)` | `<unknown>` |
+| 25.0% |       1 | `Type::Initialize(Compile*)`                           | `<unknown>` |
+| 25.0% |       1 | `outputStream::print(char const*, ...)`                | `<unknown>` |
 
 ##### `semaphore_wait_trap` (`<unknown>`)
 
@@ -411,14 +404,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       4 | `WorkerThread::run()` | `<unknown>` |
 
-##### `_platform_memmove` (`<unknown>`)
+##### `sys_icache_invalidate` (`<unknown>`)
 
-|     % | Samples | Caller                                                 | Location    |
-| ----: | ------: | ------------------------------------------------------ | ----------- |
-| 25.0% |       1 | `Node_Array::grow(unsigned int)`                       | `<unknown>` |
-| 25.0% |       1 | `Type::Initialize(Compile*)`                           | `<unknown>` |
-| 25.0% |       1 | `PhaseIdealLoop::set_idom(Node*, Node*, unsigned int)` | `<unknown>` |
-| 25.0% |       1 | `outputStream::print(char const*, ...)`                | `<unknown>` |
+|     % | Samples | Caller                                                                                                                                                                                                                                                            | Location    |
+| ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 25.0% |       1 | `CompiledIC::set_to_clean(bool)`                                                                                                                                                                                                                                  | `<unknown>` |
+| 25.0% |       1 | `CompiledIC::set_to_monomorphic(CompiledICInfo&)`                                                                                                                                                                                                                 | `<unknown>` |
+| 25.0% |       1 | `SharedRuntime::reresolve_call_site(JavaThread*)`                                                                                                                                                                                                                 | `<unknown>` |
+| 25.0% |       1 | `nmethod::nmethod(Method*, CompilerType, int, int, int, CodeOffsets*, int, DebugInformationRecorder*, Dependencies*, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, CompLevel, char*, int, JVMCINMethodData*)` | `<unknown>` |
+
+##### `vmSymbols::find_sid(Symbol const*)` (`<unknown>`)
+
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |       4 | `ciObjectFactory::get_symbol(Symbol*)` | `<unknown>` |
 
 ##### `CompiledMethod::cleanup_inline_caches_impl(bool, bool)` (`<unknown>`)
 
@@ -434,25 +433,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 33.3% |       1 | `JavaFieldStream::JavaFieldStream(InstanceKlass const*)`                    | `<unknown>` |
 | 33.3% |       1 | `ciInstanceKlass::compute_nonstatic_fields_impl(GrowableArray<ciField*>*)`  | `<unknown>` |
 
-##### `inflate_fast` (`<unknown>`)
-
-|      % | Samples | Caller                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |       2 | `Java_java_util_zip_Inflater_inflateBytesBytes` | `<unknown>` |
-
-##### `ResourceBitMap::ResourceBitMap(unsigned long, bool)` (`<unknown>`)
-
-|     % | Samples | Caller                               | Location    |
-| ----: | ------: | ------------------------------------ | ----------- |
-| 50.0% |       1 | `Optimizer::eliminate_null_checks()` | `<unknown>` |
-| 50.0% |       1 | `BlockBegin::BlockBegin(int)`        | `<unknown>` |
-
-##### `bsearch` (`<unknown>`)
-
-|      % | Samples | Caller                                               | Location    |
-| -----: | ------: | ---------------------------------------------------- | ----------- |
-| 100.0% |       2 | `encoding_for_logical_immediate(unsigned long long)` | `<unknown>` |
-
 ##### `Continuation::is_return_barrier_entry(unsigned char*)` (`<unknown>`)
 
 |     % | Samples | Caller                                                       | Location    |
@@ -460,17 +440,51 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `SharedRuntime::resolve_sub_helper(bool, bool, JavaThread*)` | `<unknown>` |
 | 50.0% |       1 | `frame::sender_for_compiled_frame(RegisterMap*) const`       | `<unknown>` |
 
-##### `java_lang_Throwable::fill_in_stack_trace(Handle, methodHandle const&, JavaThread*)` (`<unknown>`)
+##### `ResourceBitMap::ResourceBitMap(unsigned long, bool)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                  | Location    |
-| -----: | ------: | ----------------------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `java_lang_Throwable::fill_in_stack_trace(Handle, methodHandle const&)` | `<unknown>` |
+|     % | Samples | Caller                               | Location    |
+| ----: | ------: | ------------------------------------ | ----------- |
+| 50.0% |       1 | `BlockBegin::BlockBegin(int)`        | `<unknown>` |
+| 50.0% |       1 | `Optimizer::eliminate_null_checks()` | `<unknown>` |
+
+##### `__open_nocancel` (`<unknown>`)
+
+|     % | Samples | Caller               | Location    |
+| ----: | ------: | -------------------- | ----------- |
+| 50.0% |       1 | `__opendir2`         | `<unknown>` |
+| 50.0% |       1 | `fopen$DARWIN_EXTSN` | `<unknown>` |
 
 ##### `__psynch_cvbroad` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                                                              | Location    |
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `CompileBroker::create_compile_task(CompileQueue*, int, methodHandle const&, int, int, methodHandle const&, int, CompileTask::CompileReason, bool)` | `<unknown>` |
+
+##### `__psynch_mutexdrop` (`<unknown>`)
+
+|      % | Samples | Caller                                | Location    |
+| -----: | ------: | ------------------------------------- | ----------- |
+| 100.0% |       2 | `_pthread_mutex_firstfit_unlock_slow` | `<unknown>` |
+
+##### `_qsort` (`<unknown>`)
+
+|     % | Samples | Caller                                                   | Location    |
+| ----: | ------: | -------------------------------------------------------- | ----------- |
+| 50.0% |       1 | `PhaseBlockLayout::grow_traces()`                        | `<unknown>` |
+| 50.0% |       1 | `TypeInterfaces::make(GrowableArray<ciInstanceKlass*>*)` | `<unknown>` |
+
+##### `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)` (`java.lang.invoke.BoundMethodHandle$Species_LLLLLL`)
+
+|      % | Samples | Caller                                                                         | Location                                            |
+| -----: | ------: | ------------------------------------------------------------------------------ | --------------------------------------------------- |
+| 100.0% |       2 | `make(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.BoundMethodHandle$Species_LLLLLL` |
+
+##### `getContext()` (`groovyjarjarantlr4.v4.runtime.atn.ATNConfig`)
+
+|     % | Samples | Caller                                                                                | Location                                              |
+| ----: | ------: | ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 50.0% |       1 | `equals(ATNConfig)`                                                                   | `groovyjarjarantlr4.v4.runtime.atn.ATNConfig`         |
+| 50.0% |       1 | `getEpsilonTarget(CharStream, ATNConfig, Transition, ATNConfigSet, boolean, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.LexerATNSimulator` |
 
 ##### `join(PredictionContext, PredictionContext, PredictionContextCache)` (`groovyjarjarantlr4.v4.runtime.atn.PredictionContext`)
 
@@ -484,19 +498,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------------- | ------------------------------------------------ |
 | 100.0% |       2 | `add(ATNConfig, PredictionContextCache)` | `groovyjarjarantlr4.v4.runtime.atn.ATNConfigSet` |
 
-##### `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)` (`java.lang.invoke.BoundMethodHandle$Species_LLLLLL`)
-
-|      % | Samples | Caller                                                                         | Location                                            |
-| -----: | ------: | ------------------------------------------------------------------------------ | --------------------------------------------------- |
-| 100.0% |       2 | `make(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.BoundMethodHandle$Species_LLLLLL` |
-
-##### `getContext()` (`groovyjarjarantlr4.v4.runtime.atn.ATNConfig`)
-
-|     % | Samples | Caller                                                                                | Location                                              |
-| ----: | ------: | ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 50.0% |       1 | `getEpsilonTarget(CharStream, ATNConfig, Transition, ATNConfigSet, boolean, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.LexerATNSimulator` |
-| 50.0% |       1 | `equals(ATNConfig)`                                                                   | `groovyjarjarantlr4.v4.runtime.atn.ATNConfig`         |
-
 ##### `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                                                              | Location    |
@@ -509,53 +510,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` | `<unknown>` |
 
-##### `isEpsilon()` (`groovyjarjarantlr4.v4.runtime.atn.EpsilonTransition`)
+##### `<init>(CharSequence)` (`java.util.StringJoiner`)
 
-|      % | Samples | Caller                                                                                                        | Location                                               |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 100.0% |       1 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
+|      % | Samples | Caller                                | Location                       |
+| -----: | ------: | ------------------------------------- | ------------------------------ |
+| 100.0% |       1 | `sharedToGenericString(int, boolean)` | `java.lang.reflect.Executable` |
 
-##### `execATN(DFA, TokenStream, int, SimulatorState)` (`groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`)
+##### `<init>(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object, Object)` (`java.lang.invoke.BoundMethodHandle$Species_LLLLLLL`)
 
-|      % | Samples | Caller                                           | Location                                               |
-| -----: | ------: | ------------------------------------------------ | ------------------------------------------------------ |
-| 100.0% |       1 | `execDFA(DFA, TokenStream, int, SimulatorState)` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
+|      % | Samples | Caller                                                                                 | Location                                             |
+| -----: | ------: | -------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% |       1 | `make(MethodType, LambdaForm, Object, Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.BoundMethodHandle$Species_LLLLLLL` |
 
-##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070012b7000`)
+##### `<init>(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface$FallbackSupplier`)
 
-|      % | Samples | Caller                                   | Location                           |
-| -----: | ------: | ---------------------------------------- | ---------------------------------- |
-| 100.0% |       1 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|      % | Samples | Caller                                                                                        | Location                                        |
+| -----: | ------: | --------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 100.0% |       1 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
-##### `computeAllFrames()` (`jdk.internal.org.objectweb.asm.MethodWriter`)
+##### `<init>(ParserRuleContext, int)` (`org.apache.groovy.parser.antlr4.GroovyParser$StatementContext`)
 
-|      % | Samples | Caller                | Location                                      |
-| -----: | ------: | --------------------- | --------------------------------------------- |
-| 100.0% |       1 | `visitMaxs(int, int)` | `jdk.internal.org.objectweb.asm.MethodWriter` |
-
-##### `decompress(ByteBuffer, int)` (`jdk.internal.jimage.ImageLocation`)
-
-|      % | Samples | Caller               | Location                               |
-| -----: | ------: | -------------------- | -------------------------------------- |
-| 100.0% |       1 | `getAttributes(int)` | `jdk.internal.jimage.BasicImageReader` |
-
-##### `execute(Lexer, CharStream, int)` (`groovyjarjarantlr4.v4.runtime.atn.LexerActionExecutor`)
-
-|      % | Samples | Caller                                                        | Location                                              |
-| -----: | ------: | ------------------------------------------------------------- | ----------------------------------------------------- |
-| 100.0% |       1 | `accept(CharStream, LexerActionExecutor, int, int, int, int)` | `groovyjarjarantlr4.v4.runtime.atn.LexerATNSimulator` |
-
-##### `getBytes(byte[], int, byte)` (`java.lang.String`)
-
-|      % | Samples | Caller                                        | Location           |
-| -----: | ------: | --------------------------------------------- | ------------------ |
-| 100.0% |       1 | `join(String, String, String, String[], int)` | `java.lang.String` |
-
-##### `isInitialized()` (`org.codehaus.groovy.runtime.metaclass.ClosureMetaClass`)
-
-|      % | Samples | Caller         | Location                                                 |
-| -----: | ------: | -------------- | -------------------------------------------------------- |
-| 100.0% |       1 | `initialize()` | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
+|      % | Samples | Caller        | Location                                       |
+| -----: | ------: | ------------- | ---------------------------------------------- |
+| 100.0% |       1 | `statement()` | `org.apache.groovy.parser.antlr4.GroovyParser` |
 
 ##### `CENFLG(byte[], int)` (`jdk.nio.zipfs.ZipConstants`)
 
@@ -563,47 +540,71 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `readCEN(ZipFileSystem, ZipFileSystem$IndexNode)` | `jdk.nio.zipfs.ZipFileSystem$Entry` |
 
-##### `map(Function)` (`java.util.stream.ReferencePipeline`)
+##### `addConstantMemberReference(int, String, String, String)` (`jdk.internal.org.objectweb.asm.SymbolTable`)
 
-|      % | Samples | Caller              | Location                                                  |
-| -----: | ------: | ------------------- | --------------------------------------------------------- |
-| 100.0% |       1 | `setGuards(Object)` | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
+|      % | Samples | Caller                                                  | Location                                     |
+| -----: | ------: | ------------------------------------------------------- | -------------------------------------------- |
+| 100.0% |       1 | `addConstantMethodref(String, String, String, boolean)` | `jdk.internal.org.objectweb.asm.SymbolTable` |
 
-##### `forName(String, boolean, ClassLoader, Class)` (`java.lang.Class`)
+##### `addCount(long, int)` (`java.util.concurrent.ConcurrentHashMap`)
 
-|      % | Samples | Caller                                  | Location          |
-| -----: | ------: | --------------------------------------- | ----------------- |
-| 100.0% |       1 | `forName(String, boolean, ClassLoader)` | `java.lang.Class` |
+|      % | Samples | Caller                            | Location                                 |
+| -----: | ------: | --------------------------------- | ---------------------------------------- |
+| 100.0% |       1 | `putVal(Object, Object, boolean)` | `java.util.concurrent.ConcurrentHashMap` |
 
-##### `hashCode()` (`java.lang.String`)
+##### `apply(Object)` (`org.codehaus.groovy.vmplugin.v9.Java9$$Lambda.0x00000070010be078`)
 
-|      % | Samples | Caller              | Location                                     |
-| -----: | ------: | ------------------- | -------------------------------------------- |
-| 100.0% |       1 | `hash(int, String)` | `jdk.internal.org.objectweb.asm.SymbolTable` |
+|      % | Samples | Caller                                                             | Location                      |
+| -----: | ------: | ------------------------------------------------------------------ | ----------------------------- |
+| 100.0% |       1 | `lambda$uniqKeysMapAccumulator$1(Function, Function, Map, Object)` | `java.util.stream.Collectors` |
 
-##### `visit(int, int, String, String, String, String[])` (`jdk.internal.org.objectweb.asm.ClassWriter`)
+##### `checkIndex(int, int)` (`java.lang.String`)
 
-|      % | Samples | Caller                 | Location                                       |
-| -----: | ------: | ---------------------- | ---------------------------------------------- |
-| 100.0% |       1 | `generateInnerClass()` | `java.lang.invoke.InnerClassLambdaMetafactory` |
+|      % | Samples | Caller                | Location                 |
+| -----: | ------: | --------------------- | ------------------------ |
+| 100.0% |       1 | `charAt(byte[], int)` | `java.lang.StringLatin1` |
 
-##### `lastIndexOf(int, int)` (`java.lang.String`)
+##### `collector(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001031800`)
 
-|      % | Samples | Caller             | Location           |
-| -----: | ------: | ------------------ | ------------------ |
-| 100.0% |       1 | `lastIndexOf(int)` | `java.lang.String` |
+|      % | Samples | Caller                   | Location                                            |
+| -----: | ------: | ------------------------ | --------------------------------------------------- |
+| 100.0% |       1 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
 
-##### `newReflectionData(SoftReference, int)` (`java.lang.Class`)
+##### `collector(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1000`)
 
-|      % | Samples | Caller             | Location          |
-| -----: | ------: | ------------------ | ----------------- |
-| 100.0% |       1 | `reflectionData()` | `java.lang.Class` |
+|      % | Samples | Caller                        | Location                                            |
+| -----: | ------: | ----------------------------- | --------------------------------------------------- |
+| 100.0% |       1 | `invoke(Object, Object, int)` | `java.lang.invoke.LambdaForm$MH.0x00000070010d0800` |
 
-##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` (`<unknown>`)
+##### `computeAllFrames()` (`jdk.internal.org.objectweb.asm.MethodWriter`)
 
-|      % | Samples | Caller                                                                                  | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` | `<unknown>` |
+|      % | Samples | Caller                | Location                                      |
+| -----: | ------: | --------------------- | --------------------------------------------- |
+| 100.0% |       1 | `visitMaxs(int, int)` | `jdk.internal.org.objectweb.asm.MethodWriter` |
+
+##### `computeIfAbsent(Object, Function)` (`java.util.concurrent.ConcurrentHashMap`)
+
+|      % | Samples | Caller                | Location                    |
+| -----: | ------: | --------------------- | --------------------------- |
+| 100.0% |       1 | `getPropName(String)` | `groovy.lang.MetaClassImpl` |
+
+##### `createConstructorOrMethodNodeForClass(GroovyParser$MethodDeclarationContext, ModifierManager, String, ClassNode, Parameter[], ClassNode[], Statement, ClassNode)` (`org.apache.groovy.parser.antlr4.AstBuilder`)
+
+|      % | Samples | Caller                                                          | Location                                     |
+| -----: | ------: | --------------------------------------------------------------- | -------------------------------------------- |
+| 100.0% |       1 | `visitMethodDeclaration(GroovyParser$MethodDeclarationContext)` | `org.apache.groovy.parser.antlr4.AstBuilder` |
+
+##### `decompress(ByteBuffer, int)` (`jdk.internal.jimage.ImageLocation`)
+
+|      % | Samples | Caller               | Location                               |
+| -----: | ------: | -------------------- | -------------------------------------- |
+| 100.0% |       1 | `getAttributes(int)` | `jdk.internal.jimage.BasicImageReader` |
+
+##### `G1BarrierSet::invalidate(MemRegion)` (`<unknown>`)
+
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       1 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` (`<unknown>`)
 
@@ -611,29 +612,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
 
-##### `void InstanceRefKlass::oop_oop_iterate_fields<narrowOop, G1RebuildRemSetClosure, AlwaysContains>(oopDesc*, G1RebuildRemSetClosure*, AlwaysContains&)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                         | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)` | `<unknown>` |
-
 ##### `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                | Location    |
 | -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
 
+##### `void InstanceRefKlass::oop_oop_iterate_fields<narrowOop, G1RebuildRemSetClosure, AlwaysContains>(oopDesc*, G1RebuildRemSetClosure*, AlwaysContains&)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                         | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)` | `<unknown>` |
+
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                  | Location    |
+| -----: | ------: | --------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` | `<unknown>` |
+
 ##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                | Location    |
 | -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
-
-##### `G1BarrierSet::invalidate(MemRegion)` (`<unknown>`)
-
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       1 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
 
 ### Total samples
 
@@ -654,11 +655,11 @@ Functions with the most samples collected within the function and its callees.
 | 22.1% |     145 | `main(String[])`                                                                              | `org.codenarc.CodeNarc`                              |
 | 21.7% |     142 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`      |
 | 21.5% |     141 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
-| 21.4% |     140 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 21.4% |     140 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800`  |
+| 21.4% |     140 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 21.4% |     140 | `linkToCallSite(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
-| 21.2% |     139 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 21.2% |     139 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00`  |
+| 21.2% |     139 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 21.2% |     139 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800`  |
 | 21.1% |     138 | `Compile::Optimize()`                                                                         | `<unknown>`                                          |
 
@@ -678,10 +679,10 @@ Categories accounting for at least 1.0% of self samples.
 | 21.1% |     138 | `Compile::Optimize()`                                                                                   | `<unknown>` |
 | 16.3% |     107 | `PhaseChaitin::Register_Allocate()`                                                                     | `<unknown>` |
 | 13.3% |      87 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)`                                                 | `<unknown>` |
-| 11.9% |      78 | `Compilation::compile_method()`                                                                         | `<unknown>` |
 | 11.9% |      78 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
-| 11.3% |      74 | `PhaseIdealLoop::build_and_optimize()`                                                                  | `<unknown>` |
+| 11.9% |      78 | `Compilation::compile_method()`                                                                         | `<unknown>` |
 | 11.3% |      74 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)`                                           | `<unknown>` |
+| 11.3% |      74 | `PhaseIdealLoop::build_and_optimize()`                                                                  | `<unknown>` |
 | 10.8% |      71 | `Compilation::compile_java_method()`                                                                    | `<unknown>` |
 |  6.6% |      43 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)`                                                  | `<unknown>` |
 |  6.3% |      41 | `PhaseIterGVN::optimize()`                                                                              | `<unknown>` |
@@ -707,14 +708,14 @@ Categories accounting for at least 1.0% of self samples.
 |  6.0% |      39 | `Parse::do_one_block()`                                                                                                                                               | `<unknown>` |
 |  5.2% |      34 | `Parse::do_call()`                                                                                                                                                    | `<unknown>` |
 |  4.6% |      30 | `PredictedCallGenerator::generate(JVMState*)`                                                                                                                         | `<unknown>` |
-|  3.8% |      25 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)`                                                                                                 | `<unknown>` |
 |  3.8% |      25 | `IR::IR(Compilation*, ciMethod*, int)`                                                                                                                                | `<unknown>` |
+|  3.8% |      25 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)`                                                                                                 | `<unknown>` |
 |  3.4% |      22 | `WorkerThread::run()`                                                                                                                                                 | `<unknown>` |
 |  1.8% |      12 | `InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)` | `<unknown>` |
 |  1.8% |      12 | `tlv_get_addr`                                                                                                                                                        | `<unknown>` |
-|  1.7% |      11 | `pthread_jit_write_protect_np`                                                                                                                                        | `<unknown>` |
 |  1.7% |      11 | `InstanceKlass::uncached_lookup_method(Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::PrivateLookupMode) const`                                      | `<unknown>` |
 |  1.7% |      11 | `LinkResolver::resolve_method(LinkInfo const&, Bytecodes::Code, JavaThread*)`                                                                                         | `<unknown>` |
+|  1.7% |      11 | `pthread_jit_write_protect_np`                                                                                                                                        | `<unknown>` |
 
 ##### Standard library
 
@@ -722,22 +723,22 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | --------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | 21.7% |     142 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`      |
 | 21.5% |     141 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
-| 21.4% |     140 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 21.4% |     140 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800`  |
+| 21.4% |     140 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
 | 21.4% |     140 | `linkToCallSite(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                   |
-| 21.2% |     139 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 21.2% |     139 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00`  |
+| 21.2% |     139 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 21.2% |     139 | `reinvoke(Object, Object, Object)`                                                            | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800`  |
-| 20.3% |     133 | `invokeVirtual(Object, Object, Object, Object)`                                               | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
 | 20.3% |     133 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800`  |
+| 20.3% |     133 | `invokeVirtual(Object, Object, Object, Object)`                                               | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
 | 19.7% |     129 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000070010c7400`  |
-| 19.7% |     129 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
 | 19.7% |     129 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x00000070010c6800`  |
+| 19.7% |     129 | `invokeVirtual(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
 | 19.5% |     128 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000700108e000`  |
 | 19.5% |     128 | `linkToCallSite(Object, Object)`                                                              | `java.lang.invoke.Invokers$Holder`                   |
+| 19.2% |     126 | `guard(Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$MH.0x000000700109a000`  |
 | 19.2% |     126 | `guardWithCatch(Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x0000007001098400`  |
 | 19.2% |     126 | `reinvoke(Object, Object)`                                                                    | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00`  |
-| 19.2% |     126 | `guard(Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$MH.0x000000700109a000`  |
 | 18.9% |     124 | `invokeSpecial(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`         |
 | 18.9% |     124 | `invokeVirtual(Object, Object)`                                                               | `java.lang.invoke.DirectMethodHandle$Holder`         |
 
@@ -749,22 +750,22 @@ Categories accounting for at least 1.0% of self samples.
 | 1.1% |       7 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)`                                                                                                                                                                                            | `<unknown>` |
 | 0.9% |       6 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                                                                                                                                                       | `<unknown>` |
 | 0.9% |       6 | `G1ParallelCleaningTask::work(unsigned int)`                                                                                                                                                                                                                        | `<unknown>` |
+| 0.8% |       5 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)`                                                                                                                                    | `<unknown>` |
+| 0.8% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)`                                                                                                                                                                                                             | `<unknown>` |
+| 0.8% |       5 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)`                                                                                                                                                                                                            | `<unknown>` |
 | 0.8% |       5 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)`                                                                                                                                                                                                 | `<unknown>` |
 | 0.8% |       5 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
-| 0.8% |       5 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)`                                                                                                                                                                                                            | `<unknown>` |
-| 0.8% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)`                                                                                                                                                                                                             | `<unknown>` |
-| 0.8% |       5 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)`                                                                                                                                    | `<unknown>` |
-| 0.5% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)`                                                                                                                                                               | `<unknown>` |
-| 0.5% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)`                                                                                                                                      | `<unknown>` |
 | 0.5% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)`                                                                                                                                                     | `<unknown>` |
-| 0.5% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                                                                                                                        | `<unknown>` |
+| 0.5% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)`                                                                                                                                      | `<unknown>` |
+| 0.5% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)`                                                                                                                                                               | `<unknown>` |
 | 0.5% |       3 | `G1RebuildRSAndScrubTask::work(unsigned int)`                                                                                                                                                                                                                       | `<unknown>` |
-| 0.3% |       2 | `G1ParEvacuateFollowersClosure::offer_termination()`                                                                                                                                                                                                                | `<unknown>` |
-| 0.3% |       2 | `G1ParEvacuateFollowersClosure::do_void()`                                                                                                                                                                                                                          | `<unknown>` |
+| 0.5% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                                                                                                                        | `<unknown>` |
 | 0.3% |       2 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)`                                                                                                                                                                                 | `<unknown>` |
-| 0.3% |       2 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)`                                                                                                                                                                                                | `<unknown>` |
+| 0.3% |       2 | `G1ParEvacuateFollowersClosure::do_void()`                                                                                                                                                                                                                          | `<unknown>` |
+| 0.3% |       2 | `G1ParEvacuateFollowersClosure::offer_termination()`                                                                                                                                                                                                                | `<unknown>` |
+| 0.3% |       2 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)`                                                                                                                                                                             | `<unknown>` |
 | 0.3% |       2 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                                                                                                                                                                                                      | `<unknown>` |
-| 0.3% |       2 | `G1RootProcessor::process_java_roots(G1RootClosures*, G1GCPhaseTimes*, unsigned int)`                                                                                                                                                                               | `<unknown>` |
+| 0.3% |       2 | `G1RootProcessor::evacuate_roots(G1ParScanThreadState*, unsigned int)`                                                                                                                                                                                              | `<unknown>` |
 
 #### Callers
 
@@ -841,6 +842,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 64.5% |      91 | `invoke(Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070011bb800` |
 | 16.3% |      23 | `invoke(Object, Object, Object)`                 | `java.lang.invoke.LambdaForm$MH.0x00000070012de000` |
 
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1800`)
+
+|      % | Samples | Caller                                   | Location                                            |
+| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% |     140 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder`                  |
+|  22.9% |      32 | `reinvoke(Object, Object, Object)`       | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
+
 ##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |      % | Samples | Caller                                                                                           | Location                                               |
@@ -848,13 +856,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     140 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface`        |
 |  45.7% |      64 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`        |
 |   0.7% |       1 | `invokeImpl(Object[])`                                                                           | `jdk.internal.reflect.DirectConstructorHandleAccessor` |
-
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1800`)
-
-|      % | Samples | Caller                                   | Location                                            |
-| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% |     140 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder`                  |
-|  22.9% |      32 | `reinvoke(Object, Object, Object)`       | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
 
 ##### `linkToCallSite(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -866,14 +867,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  38.6% |      54 | `collectViolations(SourceCode, RuleSet)` | `org.codenarc.analyzer.AbstractSourceAnalyzer`                             |
 |  37.1% |      52 | `doCall(Object)`                         | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1` |
 
-##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
+##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
 
 |      % | Samples | Caller                             | Location                                            |
 | -----: | ------: | ---------------------------------- | --------------------------------------------------- |
 | 100.0% |     139 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
 |  69.1% |      96 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
-##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
+##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
 
 |      % | Samples | Caller                             | Location                                            |
 | -----: | ------: | ---------------------------------- | --------------------------------------------------- |
@@ -896,6 +897,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------ | ----------- |
 | 100.0% |     138 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
 
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a9800`)
+
+|      % | Samples | Caller                                   | Location                                            |
+| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% |     133 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
+
 ##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
 
 |      % | Samples | Caller                                           | Location                                            |
@@ -903,20 +910,20 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     133 | `invoke(Object, Object, Object)`                 | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800` |
 |  60.9% |      81 | `guardWithCatch(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010d3000` |
 |   1.5% |       2 | `invoke(Object, Object)`                         | `java.lang.invoke.LambdaForm$MH.0x00000070010c9c00` |
-|   0.8% |       1 | `invoke(Object, Object, int, Object)`            | `java.lang.invoke.LambdaForm$MH.0x0000007001209800` |
 |   0.8% |       1 | `invoke(Object, Object, int)`                    | `java.lang.invoke.LambdaForm$MH.0x00000070010cc800` |
-
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a9800`)
-
-|      % | Samples | Caller                                   | Location                                            |
-| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% |     133 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
+|   0.8% |       1 | `invoke(Object, Object, int, Object)`            | `java.lang.invoke.LambdaForm$MH.0x0000007001209800` |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c7400`)
 
 |      % | Samples | Caller                                   | Location                           |
 | -----: | ------: | ---------------------------------------- | ---------------------------------- |
 | 100.0% |     129 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+
+|      % | Samples | Caller                                   | Location                                            |
+| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% |     129 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 
 ##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
@@ -925,12 +932,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     129 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010c6800` |
 |   3.9% |       5 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010c7800` |
 |   1.6% |       2 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001121000` |
-
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
-
-|      % | Samples | Caller                                   | Location                                            |
-| -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% |     129 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
 
@@ -946,8 +947,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 96.9% |     124 | `execute(String[])`      | `org.codenarc.CodeNarc`                  |
 | 40.6% |      52 | `getAst()`               | `org.codenarc.source.AbstractSourceCode` |
 | 15.6% |      20 | `execute()`              | `org.codenarc.CodeNarcRunner`            |
-| 11.7% |      15 | `createInitialRuleSet()` | `org.codenarc.CodeNarcRunner`            |
 | 11.7% |      15 | `buildRuleSet()`         | `org.codenarc.CodeNarcRunner`            |
+| 11.7% |      15 | `createInitialRuleSet()` | `org.codenarc.CodeNarcRunner`            |
+
+##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
+
+|      % | Samples | Caller                             | Location                                            |
+| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% |     126 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
+|  29.4% |      37 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `guardWithCatch(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001098400`)
 
@@ -963,13 +971,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     126 | `guard(Object, Object)`  | `java.lang.invoke.LambdaForm$MH.0x000000700109a000` |
 |  97.6% |     123 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700109bc00` |
 |  34.9% |      44 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700109ac00` |
-
-##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
-
-|      % | Samples | Caller                             | Location                                            |
-| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% |     126 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
-|  29.4% |      37 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `invokeSpecial(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
@@ -1001,17 +1002,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 50.6% |      44 | `Compile::Optimize()`                                  | `<unknown>` |
 | 49.4% |      43 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
-##### `Compilation::compile_method()` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      78 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
-
 ##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                  | Location    |
 | -----: | ------: | ----------------------------------------------------------------------- | ----------- |
 | 100.0% |      78 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
+
+##### `Compilation::compile_method()` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      78 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
 
@@ -1019,17 +1020,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------- | ----------- |
 | 100.0% |      78 | `CompileBroker::invoke_compiler_on_method(CompileTask*)` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
-
-|      % | Samples | Caller                                                        | Location    |
-| -----: | ------: | ------------------------------------------------------------- | ----------- |
-| 100.0% |      74 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
-
 ##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
 |      % | Samples | Caller                                                  | Location    |
 | -----: | ------: | ------------------------------------------------------- | ----------- |
 | 100.0% |      74 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
+
+|      % | Samples | Caller                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |      74 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
 ##### `Compilation::compile_java_method()` (`<unknown>`)
 
@@ -1109,17 +1110,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |      30 | `Parse::do_call()`                            | `<unknown>` |
 |  36.7% |      11 | `PredictedCallGenerator::generate(JVMState*)` | `<unknown>` |
 
-##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
-
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |      25 | `IR::IR(Compilation*, ciMethod*, int)` | `<unknown>` |
-
 ##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |      25 | `Compilation::build_hir()` | `<unknown>` |
+
+##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
+
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |      25 | `IR::IR(Compilation*, ciMethod*, int)` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
 
@@ -1150,21 +1151,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |    % | Samples | Caller                                                                                                                                                                        | Location    |
 | ---: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 8.3% |       1 | `BlockBegin::BlockBegin(int)`                                                                                                                                                 | `<unknown>` |
 | 8.3% |       1 | `BlockListBuilder::BlockListBuilder(Compilation*, IRScope*, int)`                                                                                                             | `<unknown>` |
-| 8.3% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                                                                                             | `<unknown>` |
-| 8.3% |       1 | `PhaseIterGVN::transform_old(Node*)`                                                                                                                                          | `<unknown>` |
+| 8.3% |       1 | `ClassLoader::load_class(Symbol*, bool, JavaThread*)`                                                                                                                         | `<unknown>` |
+| 8.3% |       1 | `GraphKit::add_parse_predicate(Deoptimization::DeoptReason, int)`                                                                                                             | `<unknown>` |
 | 8.3% |       1 | `LoadNode::make(PhaseGVN&, Node*, Node*, Node*, TypePtr const*, Type const*, BasicType, MemNode::MemOrd, LoadNode::ControlDependency, bool, bool, bool, bool, unsigned char)` | `<unknown>` |
-| 8.3% |       1 | `PhaseLive::compute(unsigned int)`                                                                                                                                            | `<unknown>` |
-
-##### `pthread_jit_write_protect_np` (`<unknown>`)
-
-|     % | Samples | Caller                                                                | Location    |
-| ----: | ------: | --------------------------------------------------------------------- | ----------- |
-| 27.3% |       3 | `InterpreterRuntime::ldc(JavaThread*, bool)`                          | `<unknown>` |
-| 18.2% |       2 | `jni_GetStringUTFLength`                                              | `<unknown>` |
-|  9.1% |       1 | `JVM_IHashCode`                                                       | `<unknown>` |
-|  9.1% |       1 | `InterpreterRuntime::anewarray(JavaThread*, ConstantPool*, int, int)` | `<unknown>` |
-|  9.1% |       1 | `JVM_ReferenceClear`                                                  | `<unknown>` |
 
 ##### `InstanceKlass::uncached_lookup_method(Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::PrivateLookupMode) const` (`<unknown>`)
 
@@ -1180,8 +1171,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ----------------------------------------------------------------------------- | ----------- |
 | 63.6% |       7 | `LinkResolver::linktime_resolve_virtual_method(LinkInfo const&, JavaThread*)` | `<unknown>` |
 | 18.2% |       2 | `LinkResolver::linktime_resolve_static_method(LinkInfo const&, JavaThread*)`  | `<unknown>` |
-|  9.1% |       1 | `LinkResolver::linktime_resolve_virtual_method_or_null(LinkInfo const&)`      | `<unknown>` |
 |  9.1% |       1 | `LinkResolver::linktime_resolve_special_method(LinkInfo const&, JavaThread*)` | `<unknown>` |
+|  9.1% |       1 | `LinkResolver::linktime_resolve_virtual_method_or_null(LinkInfo const&)`      | `<unknown>` |
+
+##### `pthread_jit_write_protect_np` (`<unknown>`)
+
+|     % | Samples | Caller                                                                | Location    |
+| ----: | ------: | --------------------------------------------------------------------- | ----------- |
+| 27.3% |       3 | `InterpreterRuntime::ldc(JavaThread*, bool)`                          | `<unknown>` |
+| 18.2% |       2 | `jni_GetStringUTFLength`                                              | `<unknown>` |
+|  9.1% |       1 | `InterpreterRuntime::anewarray(JavaThread*, ConstantPool*, int, int)` | `<unknown>` |
+|  9.1% |       1 | `JVM_IHashCode`                                                       | `<unknown>` |
+|  9.1% |       1 | `JVM_NewArray`                                                        | `<unknown>` |
 
 ##### `G1EvacuateRegionsBaseTask::work(unsigned int)` (`<unknown>`)
 
@@ -1208,6 +1209,24 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       6 | `WorkerThread::run()` | `<unknown>` |
 
+##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |       5 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                                           | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+
 ##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                                                                                                                                                                              | Location    |
@@ -1220,29 +1239,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------- | ----------- |
 | 100.0% |       5 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
 
-##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
 
-|      % | Samples | Caller                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                                           | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       5 | `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                   | Location    |
-| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
-| 100.0% |       5 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
-
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                                         | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
+|      % | Samples | Caller                                                                                       | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
 
@@ -1250,17 +1251,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                       | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
-
-##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
-
-|      % | Samples | Caller                                        | Location    |
-| -----: | ------: | --------------------------------------------- | ----------- |
-| 100.0% |       3 | `G1RebuildRSAndScrubTask::work(unsigned int)` | `<unknown>` |
+|      % | Samples | Caller                                                                                                                         | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
 
 ##### `G1RebuildRSAndScrubTask::work(unsigned int)` (`<unknown>`)
 
@@ -1268,17 +1263,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       3 | `WorkerThread::run()` | `<unknown>` |
 
-##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
+##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       2 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
-
-##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
-
-|      % | Samples | Caller                                                                              | Location    |
-| -----: | ------: | ----------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
+|      % | Samples | Caller                                        | Location    |
+| -----: | ------: | --------------------------------------------- | ----------- |
+| 100.0% |       3 | `G1RebuildRSAndScrubTask::work(unsigned int)` | `<unknown>` |
 
 ##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
@@ -1286,11 +1275,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------------------- | ----------- |
 | 100.0% |       2 | `G1EvacuateRegionsBaseTask::work(unsigned int)` | `<unknown>` |
 
-##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)` (`<unknown>`)
+##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
 
-|      % | Samples | Caller                                                         | Location    |
-| -----: | ------: | -------------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` | `<unknown>` |
+|      % | Samples | Caller                                                                              | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       2 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
+
+##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
+
+|      % | Samples | Caller                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |       2 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
+
+##### `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` (`<unknown>`)
+
+|      % | Samples | Caller                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |       2 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` (`<unknown>`)
 
@@ -1298,11 +1299,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
 
-##### `G1RootProcessor::process_java_roots(G1RootClosures*, G1GCPhaseTimes*, unsigned int)` (`<unknown>`)
+##### `G1RootProcessor::evacuate_roots(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                 | Location    |
-| -----: | ------: | ---------------------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `G1RootProcessor::evacuate_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |       2 | `G1EvacuateRegionsTask::scan_roots(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
 
 #### Callees
 
@@ -1363,8 +1364,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                                                             | Location    |
 | ----: | ------: | ------------------------------------------------------------------ | ----------- |
 | 99.5% |     376 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
-|  0.3% |       1 | `Compile::~Compile()`                                              | `<unknown>` |
 |  0.3% |       1 | `Chunk::next_chop()`                                               | `<unknown>` |
+|  0.3% |       1 | `Compile::~Compile()`                                              | `<unknown>` |
 
 ##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
 
@@ -1409,6 +1410,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |     141 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 |  48.9% |      69 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1800`)
+
+|      % | Samples | Callee                                                                                      | Location                                             |
+| -----: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% |     140 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
+
 ##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |     % | Samples | Callee                   | Location                                            |
@@ -1419,17 +1426,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 67.9% |      95 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070011b2000` |
 | 65.7% |      92 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001205400` |
 
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1800`)
-
-|      % | Samples | Callee                                                                                      | Location                                             |
-| -----: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% |     140 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
-
 ##### `linkToCallSite(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
 |      % | Samples | Callee                           | Location                                            |
 | -----: | ------: | -------------------------------- | --------------------------------------------------- |
 | 100.0% |     140 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800` |
+
+##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
+
+|      % | Samples | Callee                             | Location                                            |
+| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% |     139 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
+|  69.1% |      96 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+|   0.7% |       1 | `invoke(Object, Object, Object)`   | `java.lang.invoke.LambdaForm$MH.0x00000070010c6c00` |
 
 ##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
 
@@ -1441,20 +1450,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 38.1% |      53 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000007001219400`  |
 | 33.8% |      47 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x000000700122cc00`  |
 
-##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
-
-|      % | Samples | Callee                             | Location                                            |
-| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% |     139 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
-|  69.1% |      96 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-|   0.7% |       1 | `invoke(Object, Object, Object)`   | `java.lang.invoke.LambdaForm$MH.0x00000070010c6c00` |
-
 ##### `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa800`)
 
 |      % | Samples | Callee                                   | Location                                            |
 | -----: | ------: | ---------------------------------------- | --------------------------------------------------- |
-| 100.0% |     139 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 | 100.0% |     139 | `guard(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00` |
+| 100.0% |     139 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 |  23.0% |      32 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800` |
 |  16.5% |      23 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000070012de000` |
 |   5.8% |       8 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000070012e7400` |
@@ -1466,8 +1467,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 31.9% |      44 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 | 31.2% |      43 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)`  | `<unknown>` |
 | 17.4% |      24 | `PhaseIterGVN::optimize()`                              | `<unknown>` |
-|  4.3% |       6 | `PhaseMacroExpand::expand_macro_nodes()`                | `<unknown>` |
 |  4.3% |       6 | `PhaseCCP::PhaseCCP(PhaseIterGVN*)`                     | `<unknown>` |
+|  4.3% |       6 | `PhaseMacroExpand::expand_macro_nodes()`                | `<unknown>` |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a9800`)
+
+|      % | Samples | Callee                                          | Location                                             |
+| -----: | ------: | ----------------------------------------------- | ---------------------------------------------------- |
+| 100.0% |     133 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
 
 ##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
 
@@ -1479,18 +1486,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 18.0% |      24 | `doMethodInvoke(Object, Object[])`       | `org.codehaus.groovy.runtime.dgm$207`          |
 | 10.5% |      14 | `doMethodInvoke(Object, Object[])`       | `org.codehaus.groovy.runtime.dgm$1008`         |
 
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010a9800`)
-
-|      % | Samples | Callee                                          | Location                                             |
-| -----: | ------: | ----------------------------------------------- | ---------------------------------------------------- |
-| 100.0% |     133 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
-
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c7400`)
 
 |      % | Samples | Callee                             | Location                                            |
 | -----: | ------: | ---------------------------------- | --------------------------------------------------- |
 | 100.0% |     129 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
 |  69.8% |      90 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+
+|      % | Samples | Callee                                  | Location                                     |
+| -----: | ------: | --------------------------------------- | -------------------------------------------- |
+| 100.0% |     129 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
@@ -1501,12 +1508,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |   1.6% |       2 | `writeTitle(Writer)`                   | `org.codenarc.report.TextReportWriter` |
 |   0.8% |       1 | `registerPluginsForClassNames(String)` | `org.codenarc.CodeNarcRunner`          |
 |   0.8% |       1 | `validate(Source)`                     | `javax.xml.validation.Validator`       |
-
-##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
-
-|      % | Samples | Callee                                  | Location                                     |
-| -----: | ------: | --------------------------------------- | -------------------------------------------- |
-| 100.0% |     129 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
 
@@ -1523,6 +1524,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |     128 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
 |   0.8% |       1 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000700109b400` |
 
+##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
+
+|      % | Samples | Callee                             | Location                                            |
+| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% |     126 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
+|  29.4% |      37 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
 ##### `guardWithCatch(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001098400`)
 
 |     % | Samples | Callee                                  | Location                                            |
@@ -1537,16 +1545,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Callee                           | Location                                            |
 | -----: | ------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% |     126 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001098400` |
 | 100.0% |     126 | `guard(Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x000000700109a000` |
+| 100.0% |     126 | `guardWithCatch(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001098400` |
 |   0.8% |       1 | `invoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
-
-##### `guard(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
-
-|      % | Samples | Callee                             | Location                                            |
-| -----: | ------: | ---------------------------------- | --------------------------------------------------- |
-| 100.0% |     126 | `reinvoke(Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
-|  29.4% |      37 | `delegate(Object, Object): Object` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `invokeSpecial(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
@@ -1564,9 +1565,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------- | ------------------------------------------ |
 | 99.2% |     123 | `execute()`               | `org.codenarc.CodeNarcRunner`              |
 | 12.1% |      15 | `createInitialRuleSet()`  | `org.codenarc.CodeNarcRunner`              |
-|  0.8% |       1 | `getLines()`              | `org.codenarc.source.AbstractSourceCode`   |
 |  0.8% |       1 | `createSourceAnalyzer()`  | `org.codenarc.CodeNarc`                    |
 |  0.8% |       1 | `getFormattedTimestamp()` | `org.codenarc.report.AbstractReportWriter` |
+|  0.8% |       1 | `getLines()`              | `org.codenarc.source.AbstractSourceCode`   |
 
 ##### `PhaseChaitin::Register_Allocate()` (`<unknown>`)
 
@@ -1586,6 +1587,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 13.8% |      12 | `PhaseIterGVN::optimize()`                                    | `<unknown>` |
 |  1.1% |       1 | `Chunk::next_chop()`                                          | `<unknown>` |
 
+##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Callee                          | Location    |
+| -----: | ------: | ------------------------------- | ----------- |
+| 100.0% |      78 | `Compilation::compile_method()` | `<unknown>` |
+
 ##### `Compilation::compile_method()` (`<unknown>`)
 
 |     % | Samples | Callee                                                                                                                                                                                         | Location    |
@@ -1594,17 +1601,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  7.7% |       6 | `ciEnv::register_method(ciMethod*, int, CodeOffsets*, int, CodeBuffer*, int, OopMapSet*, ExceptionHandlerTable*, ImplicitExceptionTable*, AbstractCompiler*, bool, bool, bool, int, RTMState)` | `<unknown>` |
 |  1.3% |       1 | `Dependencies::assert_common_1(Dependencies::DepType, ciBaseObject*)`                                                                                                                          | `<unknown>` |
 
-##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Callee                          | Location    |
-| -----: | ------: | ------------------------------- | ----------- |
-| 100.0% |      78 | `Compilation::compile_method()` | `<unknown>` |
-
 ##### `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
 
 |      % | Samples | Callee                                                                                                  | Location    |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      78 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
+
+##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
+
+|      % | Samples | Callee                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |      74 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
 ##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
 
@@ -1615,12 +1622,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 14.9% |      11 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` | `<unknown>` |
 | 10.8% |       8 | `PhaseIdealLoop::Dominators()`                                          | `<unknown>` |
 |  6.8% |       5 | `PhaseIdealLoop::build_loop_tree()`                                     | `<unknown>` |
-
-##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
-
-|      % | Samples | Callee                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |      74 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
 ##### `Compilation::compile_java_method()` (`<unknown>`)
 
@@ -1643,8 +1644,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------ | ----------- |
 | 90.2% |      37 | `PhaseIterGVN::transform_old(Node*)` | `<unknown>` |
 |  4.9% |       2 | `PhiNode::Ideal(PhaseGVN*, bool)`    | `<unknown>` |
-|  2.4% |       1 | `StoreNode::Identity(PhaseGVN*)`     | `<unknown>` |
 |  2.4% |       1 | `MemBarNode::hash() const`           | `<unknown>` |
+|  2.4% |       1 | `StoreNode::Identity(PhaseGVN*)`     | `<unknown>` |
 
 ##### `Parse::Parse(JVMState*, ciMethod*, float)` (`<unknown>`)
 
@@ -1681,13 +1682,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `PhaseIterGVN::transform_old(Node*)` (`<unknown>`)
 
-|     % | Samples | Callee                                     | Location    |
-| ----: | ------: | ------------------------------------------ | ----------- |
-| 13.5% |       5 | `NodeHash::hash_find_insert(Node*)`        | `<unknown>` |
-| 13.5% |       5 | `RegionNode::Ideal(PhaseGVN*, bool)`       | `<unknown>` |
-| 13.5% |       5 | `StoreNode::Ideal(PhaseGVN*, bool)`        | `<unknown>` |
-|  8.1% |       3 | `LoadNode::Ideal(PhaseGVN*, bool)`         | `<unknown>` |
-|  5.4% |       2 | `PhaseIterGVN::subsume_node(Node*, Node*)` | `<unknown>` |
+|     % | Samples | Callee                               | Location    |
+| ----: | ------: | ------------------------------------ | ----------- |
+| 13.5% |       5 | `NodeHash::hash_find_insert(Node*)`  | `<unknown>` |
+| 13.5% |       5 | `RegionNode::Ideal(PhaseGVN*, bool)` | `<unknown>` |
+| 13.5% |       5 | `StoreNode::Ideal(PhaseGVN*, bool)`  | `<unknown>` |
+|  8.1% |       3 | `LoadNode::Ideal(PhaseGVN*, bool)`   | `<unknown>` |
+|  5.4% |       2 | `IfNode::Ideal(PhaseGVN*, bool)`     | `<unknown>` |
 
 ##### `Compilation::build_hir()` (`<unknown>`)
 
@@ -1696,8 +1697,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 73.5% |      25 | `IR::IR(Compilation*, ciMethod*, int)`            | `<unknown>` |
 | 11.8% |       4 | `GlobalValueNumbering::GlobalValueNumbering(IR*)` | `<unknown>` |
 |  5.9% |       2 | `IR::eliminate_null_checks()`                     | `<unknown>` |
-|  2.9% |       1 | `_platform_memset`                                | `<unknown>` |
 |  2.9% |       1 | `Constant::hash() const`                          | `<unknown>` |
+|  2.9% |       1 | `IR::compute_use_counts()`                        | `<unknown>` |
 
 ##### `Parse::do_call()` (`<unknown>`)
 
@@ -1716,8 +1717,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 68.8% |      22 | `Matcher::xform(Node*, int)`                         | `<unknown>` |
 | 18.8% |       6 | `Matcher::find_shared(Node*)`                        | `<unknown>` |
 |  6.3% |       2 | `Matcher::specialize_generic_vector_operands()`      | `<unknown>` |
-|  3.1% |       1 | `MultiNode::match(ProjNode const*, Matcher const*)`  | `<unknown>` |
 |  3.1% |       1 | `MemBarNode::match(ProjNode const*, Matcher const*)` | `<unknown>` |
+|  3.1% |       1 | `MultiNode::match(ProjNode const*, Matcher const*)`  | `<unknown>` |
 
 ##### `PredictedCallGenerator::generate(JVMState*)` (`<unknown>`)
 
@@ -1725,20 +1726,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------- | ----------- |
 | 100.0% |      30 | `ParseGenerator::generate(JVMState*)`                           | `<unknown>` |
 |  36.7% |      11 | `PredictedCallGenerator::generate(JVMState*)`                   | `<unknown>` |
-|   3.3% |       1 | `GraphKit::type_check_receiver(Node*, ciKlass*, float, Node**)` | `<unknown>` |
 |   3.3% |       1 | `DirectCallGenerator::generate(JVMState*)`                      | `<unknown>` |
-
-##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
-
-|     % | Samples | Callee                                               | Location    |
-| ----: | ------: | ---------------------------------------------------- | ----------- |
-| 96.0% |      24 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` | `<unknown>` |
+|   3.3% |       1 | `GraphKit::type_check_receiver(Node*, ciKlass*, float, Node**)` | `<unknown>` |
 
 ##### `IR::IR(Compilation*, ciMethod*, int)` (`<unknown>`)
 
 |      % | Samples | Callee                                                                | Location    |
 | -----: | ------: | --------------------------------------------------------------------- | ----------- |
 | 100.0% |      25 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
+
+##### `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` (`<unknown>`)
+
+|     % | Samples | Callee                                               | Location    |
+| ----: | ------: | ---------------------------------------------------- | ----------- |
+| 96.0% |      24 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
 
@@ -1795,14 +1796,32 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                                                                  | Location    |
 | ----: | ------: | --------------------------------------------------------------------------------------- | ----------- |
-| 33.3% |       2 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                          | `<unknown>` |
 | 33.3% |       2 | `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` | `<unknown>` |
+| 33.3% |       2 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                          | `<unknown>` |
 
 ##### `G1ParallelCleaningTask::work(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Callee                                       | Location    |
 | -----: | ------: | -------------------------------------------- | ----------- |
 | 100.0% |       6 | `CodeCacheUnloadingTask::work(unsigned int)` | `<unknown>` |
+
+##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
+
+|      % | Samples | Callee                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                   | Location    |
+| -----: | ------: | -------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                                                                                                                                                                                                                              | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
 
 ##### `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` (`<unknown>`)
 
@@ -1816,23 +1835,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------- | ----------- |
 | 100.0% |       5 | `G1ScanHRForRegionClosure::scan_memregion(unsigned int, MemRegion)` | `<unknown>` |
 
-##### `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` (`<unknown>`)
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
 
-|      % | Samples | Callee                                                                                                                                                                                                                                                              | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       5 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>(G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)&&)` | `<unknown>` |
+|      % | Samples | Callee                                                                                                                         | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
 
-##### `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
 
-|      % | Samples | Callee                                                   | Location    |
-| -----: | ------: | -------------------------------------------------------- | ----------- |
-| 100.0% |       5 | `G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots(G1ParScanThreadState*, unsigned int, G1GCPhaseTimes::GCParPhases, G1GCPhaseTimes::GCParPhases, bool)` (`<unknown>`)
-
-|      % | Samples | Callee                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       5 | `G1ScanHRForRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+|      % | Samples | Callee                                                                                                | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
 
@@ -1841,17 +1854,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 66.7% |       2 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>(oopDesc*, G1RebuildRemSetClosure*)`                                    | `<unknown>` |
 | 33.3% |       1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1RebuildRemSetClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` (`<unknown>`)
+##### `G1RebuildRSAndScrubTask::work(unsigned int)` (`<unknown>`)
 
-|      % | Samples | Callee                                                                                                | Location    |
-| -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
-
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` (`<unknown>`)
-
-|      % | Samples | Callee                                                                                                                         | Location    |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb(HeapRegion*, HeapWordImpl**, HeapWordImpl**)` | `<unknown>` |
+|      % | Samples | Callee                                                                                       | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
 
 ##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
@@ -1859,17 +1866,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region(HeapRegion*, HeapWordImpl**)` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::work(unsigned int)` (`<unknown>`)
+##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
-|      % | Samples | Callee                                                                                       | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       3 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
-
-##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
-
-|      % | Samples | Callee                                                     | Location    |
-| -----: | ------: | ---------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `TaskTerminator::offer_termination(TerminatorTerminator*)` | `<unknown>` |
+|      % | Samples | Callee                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |       2 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
 
 ##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
 
@@ -1877,11 +1878,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------------- | ----------- |
 | 100.0% |       2 | `G1ParEvacuateFollowersClosure::offer_termination()` | `<unknown>` |
 
-##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
+##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
 
-|      % | Samples | Callee                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       2 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
+|      % | Samples | Callee                                                     | Location    |
+| -----: | ------: | ---------------------------------------------------------- | ----------- |
+| 100.0% |       2 | `TaskTerminator::offer_termination(TerminatorTerminator*)` | `<unknown>` |
+
+##### `G1ParScanThreadState::do_copy_to_survivor_space(G1HeapRegionAttr, oopDesc*, markWord)` (`<unknown>`)
+
+|     % | Samples | Callee                                                                                                                                                                     | Location    |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 50.0% |       1 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>(G1ScanEvacuatedObjClosure*, oopDesc*, Klass*)` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` (`<unknown>`)
 
@@ -1889,12 +1896,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)` | `<unknown>` |
 
-##### `G1RootProcessor::process_java_roots(G1RootClosures*, G1GCPhaseTimes*, unsigned int)` (`<unknown>`)
+##### `G1RootProcessor::evacuate_roots(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
-|     % | Samples | Callee                                                                    | Location    |
-| ----: | ------: | ------------------------------------------------------------------------- | ----------- |
-| 50.0% |       1 | `ClassLoaderDataGraph::roots_cld_do(CLDClosure*, CLDClosure*)`            | `<unknown>` |
-| 50.0% |       1 | `Threads::possibly_parallel_oops_do(bool, OopClosure*, CodeBlobClosure*)` | `<unknown>` |
+|      % | Samples | Callee                                                                                | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       2 | `G1RootProcessor::process_java_roots(G1RootClosures*, G1GCPhaseTimes*, unsigned int)` | `<unknown>` |
 
 ## Hottest call stacks
 
@@ -1910,17 +1916,17 @@ Common call stack: `Thread::call_run()` ← `thread_native_entry(Thread*)` ← `
 | 0.9% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                    |
 | 0.8% |       5 | `IndexSet::initialize(unsigned int)` ← `PhaseIFG::init(unsigned int)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                |
 | 0.8% |       5 | `PhaseLive::compute(unsigned int)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                                   |
-| 0.6% |       4 | `PhaseAggressiveCoalesce::insert_copies(Matcher&)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                   |
-| 0.6% |       4 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                 |
 | 0.6% |       4 | `Arena::contains(void const*) const` ← `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                   |
-| 0.6% |       4 | `semaphore_wait_trap` ← `WorkerThread::run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| 0.6% |       4 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` ← `PhaseLive::compute(unsigned int)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                            |
-| 0.6% |       4 | `PhaseIdealLoop::Dominators()` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                 |
-| 0.6% |       4 | `PhaseIdealLoop::Dominators()` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                          |
 | 0.6% |       4 | `LinearScanWalker::free_collect_inactive_fixed(Interval*)` ← `LinearScanWalker::alloc_free_reg(Interval*)` ← `LinearScanWalker::activate_current()` ← `IntervalWalker::walk_to(int)` ← `LinearScan::allocate_registers()` ← `LinearScan::do_linear_scan()` ← `Compilation::emit_lir()` ← `Compilation::compile_java_method()` ← `Compilation::compile_method()` ← `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` ← `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()` |
-| 0.5% |       3 | `PhaseChaitin::post_allocate_copy_removal()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                         |
-| 0.5% |       3 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                        |
-| 0.5% |       3 | `Node::dominates(Node*, Node_List&)` ← `MemNode::all_controls_dominate(Node*, Node*)` ← `InitializeNode::detect_init_independence(Node*, PhaseGVN*)` ← `InitializeNode::can_capture_store(StoreNode*, PhaseGVN*, bool)` ← `StoreNode::Ideal(PhaseGVN*, bool)` ← `PhaseIterGVN::transform_old(Node*)` ← `PhaseIterGVN::optimize()` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                          |
-| 0.5% |       3 | `PhaseOutput::fill_buffer(CodeBuffer*, unsigned int*)` ← `PhaseOutput::Output()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                           |
-| 0.5% |       3 | `PhaseOutput::BuildOopMaps()` ← `PhaseOutput::Output()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                                                    |
+| 0.6% |       4 | `PhaseAggressiveCoalesce::insert_copies(Matcher&)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                   |
+| 0.6% |       4 | `PhaseIdealLoop::Dominators()` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                          |
+| 0.6% |       4 | `PhaseIdealLoop::Dominators()` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                 |
+| 0.6% |       4 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                 |
+| 0.6% |       4 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` ← `PhaseLive::compute(unsigned int)` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                            |
+| 0.6% |       4 | `semaphore_wait_trap` ← `WorkerThread::run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 0.5% |       3 | `CompiledMethod::cleanup_inline_caches_impl(bool, bool)` ← `CompiledMethod::unload_nmethod_caches(bool)` ← `nmethod::do_unloading(bool)` ← `CodeCacheUnloadingTask::work(unsigned int)` ← `G1ParallelCleaningTask::work(unsigned int)` ← `WorkerThread::run()`                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 0.5% |       3 | `Matcher::xform(Node*, int)` ← `Matcher::match()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                                                          |
 | 0.5% |       3 | `MultiNode::is_CFG() const` ← `PhaseIdealLoop::build_and_optimize()` ← `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` ← `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                             |
+| 0.5% |       3 | `Node::dominates(Node*, Node_List&)` ← `MemNode::all_controls_dominate(Node*, Node*)` ← `InitializeNode::detect_init_independence(Node*, PhaseGVN*)` ← `InitializeNode::can_capture_store(StoreNode*, PhaseGVN*, bool)` ← `StoreNode::Ideal(PhaseGVN*, bool)` ← `PhaseIterGVN::transform_old(Node*)` ← `PhaseIterGVN::optimize()` ← `Compile::Optimize()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                          |
+| 0.5% |       3 | `PhaseCFG::insert_anti_dependences(Block*, Node*, bool)` ← `PhaseCFG::schedule_late(VectorSet&, Node_Stack&)` ← `PhaseCFG::global_code_motion()` ← `PhaseCFG::do_global_code_motion()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                     |
+| 0.5% |       3 | `PhaseChaitin::post_allocate_copy_removal()` ← `PhaseChaitin::Register_Allocate()` ← `Compile::Code_Gen()` ← `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` ← `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` ← `CompileBroker::invoke_compiler_on_method(CompileTask*)` ← `CompileBroker::compiler_thread_loop()` ← `JavaThread::thread_main_inner()`                                                                                                                                                                                                                                                                                         |

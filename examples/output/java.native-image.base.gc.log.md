@@ -102,5 +102,5 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                         | Readings |               Min |     Mean |              Max |    First |     Last | Trend                  |
 | ----------------------------- | -------: | ----------------: | -------: | ---------------: | -------: | -------: | ---------------------- |
-| `Heap used before collection` |      263 |   48.6 MiB at 0ms |  107 MiB | 176 MiB at 6.92s | 48.6 MiB | 73.3 MiB | `▃▄▄▅▅▇█▆▅▅██▆▅▅▄▅▅▆▄` |
 | `Heap used after collection`  |      263 | 5.54 MiB at 8.97s | 39.1 MiB | 107 MiB at 6.87s |   14 MiB | 36.8 MiB | `▂▂▃▄▄▆█▅▃▄▇█▅▄▄▃▄▄▄▄` |
+| `Heap used before collection` |      263 |   48.6 MiB at 0ms |  107 MiB | 176 MiB at 6.92s | 48.6 MiB | 73.3 MiB | `▃▄▄▅▅▇█▆▅▅██▆▅▅▄▅▅▆▄` |

@@ -29,20 +29,20 @@ Functions with the largest increase in samples collected within the function bod
 |  +28.6% |   +18 | 4.0% → 4.9% | 63 → 81 | `Nokogiri::Gumbo.fragment [c function]`                                  | `<unknown>`                                                                                                    |
 |  +60.0% |   +18 | 1.9% → 2.9% | 30 → 48 | `Nokogiri::HTML4::Document.new [c function]`                             | `<unknown>`                                                                                                    |
 |  +26.4% |   +14 | 3.3% → 4.0% | 53 → 67 | `Nokogiri::XML::Node#html_standard_serialize [c function]`               | `<unknown>`                                                                                                    |
-|  +73.3% |   +11 | 0.9% → 1.6% | 15 → 26 | `String#gsub [c function]`                                               | `<unknown>`                                                                                                    |
 | +157.1% |   +11 | 0.4% → 1.1% |  7 → 18 | `Loofah::ScrubBehavior::Node#scrub!`                                     | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+|  +73.3% |   +11 | 0.9% → 1.6% | 15 → 26 | `String#gsub [c function]`                                               | `<unknown>`                                                                                                    |
 |  +47.8% |   +11 | 1.5% → 2.0% | 23 → 34 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` | `<unknown>`                                                                                                    |
 | +200.0% |   +10 | 0.3% → 0.9% |  5 → 15 | `Kernel#lambda [c function]`                                             | `<unknown>`                                                                                                    |
 |  +62.5% |   +10 | 1.0% → 1.6% | 16 → 26 | `Nokogiri::XML::Node#children [c function]`                              | `<unknown>`                                                                                                    |
 | +133.3% |    +8 | 0.4% → 0.8% |  6 → 14 | `IO#read [c function]`                                                   | `<unknown>`                                                                                                    |
 | +266.7% |    +8 | 0.2% → 0.7% |  3 → 11 | `Random.urandom [c function]`                                            | `<unknown>`                                                                                                    |
 |  +41.2% |    +7 | 1.1% → 1.4% | 17 → 24 | `Class#new [c function]`                                                 | `<unknown>`                                                                                                    |
-| +350.0% |    +7 | 0.1% → 0.5% |   2 → 9 | `Nokogiri::XML::Node#internal_subset [c function]`                       | `<unknown>`                                                                                                    |
-|  +35.0% |    +7 | 1.3% → 1.6% | 20 → 27 | `String#split [c function]`                                              | `<unknown>`                                                                                                    |
 | +700.0% |    +7 | 0.1% → 0.5% |   1 → 8 | `Loofah::ScrubBehavior.resolve_scrubber`                                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
 |  +38.9% |    +7 | 1.1% → 1.5% | 18 → 25 | `Nokogiri::HTML5::Node#write_to`                                         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`                          |
+| +350.0% |    +7 | 0.1% → 0.5% |   2 → 9 | `Nokogiri::XML::Node#internal_subset [c function]`                       | `<unknown>`                                                                                                    |
 | +350.0% |    +7 | 0.1% → 0.5% |   2 → 9 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`                         | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                                |
 | +116.7% |    +7 | 0.4% → 0.8% |  6 → 13 | `Rails::HTML::PermitScrubber#skip_node?`                                 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                                |
+|  +35.0% |    +7 | 1.3% → 1.6% | 20 → 27 | `String#split [c function]`                                              | `<unknown>`                                                                                                    |
 |  +24.0% |    +6 | 1.6% → 1.9% | 25 → 31 | `Array#each`                                                             | `<unknown>`                                                                                                    |
 
 ##### Native
@@ -63,37 +63,37 @@ Functions with the largest increase in samples collected within the function bod
 |  +35.0% |    +7 | 1.3% → 1.6% | 20 → 27 | `String#split [c function]`                                | `<unknown>` |
 | +100.0% |    +5 | 0.3% → 0.6% |  5 → 10 | `Array#flatten [c function]`                               | `<unknown>` |
 | +133.3% |    +4 | 0.2% → 0.4% |   3 → 7 | `File.directory? [c function]`                             | `<unknown>` |
+|     new |    +4 | 0.0% → 0.2% |   0 → 4 | `Kernel#Array [c function]`                                | `<unknown>` |
 | +400.0% |    +4 | 0.1% → 0.3% |   1 → 5 | `Kernel#block_given? [c function]`                         | `<unknown>` |
 |  +23.5% |    +4 | 1.1% → 1.3% | 17 → 21 | `Kernel#require_relative [c function]`                     | `<unknown>` |
-|     new |    +4 | 0.0% → 0.2% |   0 → 4 | `Kernel#Array [c function]`                                | `<unknown>` |
 | +150.0% |    +3 | 0.1% → 0.3% |   2 → 5 | `Array#initialize_copy [c function]`                       | `<unknown>` |
 |  +23.1% |    +3 | 0.8% → 1.0% | 13 → 16 | `Array#join [c function]`                                  | `<unknown>` |
 | +150.0% |    +3 | 0.1% → 0.3% |   2 → 5 | `Class#allocate [c function]`                              | `<unknown>` |
 
 ##### Third-party
 
-|  Change | Delta |           % | Samples | Function                                                        | Location                                                                                                       |
-| ------: | ----: | ----------: | ------: | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-|     new |   +19 | 0.0% → 1.1% |  0 → 19 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
-| +157.1% |   +11 | 0.4% → 1.1% |  7 → 18 | `Loofah::ScrubBehavior::Node#scrub!`                            | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
-| +700.0% |    +7 | 0.1% → 0.5% |   1 → 8 | `Loofah::ScrubBehavior.resolve_scrubber`                        | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
-|  +38.9% |    +7 | 1.1% → 1.5% | 18 → 25 | `Nokogiri::HTML5::Node#write_to`                                | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`                          |
-| +350.0% |    +7 | 0.1% → 0.5% |   2 → 9 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`                | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                                |
-| +116.7% |    +7 | 0.4% → 0.8% |  6 → 13 | `Rails::HTML::PermitScrubber#skip_node?`                        | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                                |
-| +300.0% |    +6 | 0.1% → 0.5% |   2 → 8 | `block in scrub!`                                               | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
-|  +60.0% |    +6 | 0.6% → 1.0% | 10 → 16 | `Nokogiri::HTML5::DocumentFragment#initialize`                  | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`             |
-|     new |    +6 | 0.0% → 0.4% |   0 → 6 | `Nokogiri::XML::Node#xml?`                                      | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
-| +500.0% |    +5 | 0.1% → 0.4% |   1 → 6 | `I18n::Base#normalize_keys`                                     | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
-| +250.0% |    +5 | 0.1% → 0.4% |   2 → 7 | `Loofah::HTML5::Scrub.prefixed_attribute_name`                  | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                               |
-|  +35.7% |    +5 | 0.9% → 1.1% | 14 → 19 | `Loofah::Scrubber#traverse_conditionally_bottom_up`             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
-| +500.0% |    +5 | 0.1% → 0.4% |   1 → 6 | `Nokogiri::XML::Node#to_format`                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
-| +400.0% |    +4 | 0.1% → 0.3% |   1 → 5 | `Loofah::DocumentDecorator#initialize`                          | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
-| +200.0% |    +4 | 0.1% → 0.4% |   2 → 6 | `I18n::Base#normalize_key`                                      | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
-|  +66.7% |    +4 | 0.4% → 0.6% |  6 → 10 | `Nokogiri::XML::Node#cdata?`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
-|     new |    +4 | 0.0% → 0.2% |   0 → 4 | `ActionDispatch::Http::MimeNegotiation#params_readable?`        | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb`                         |
-|  +27.3% |    +3 | 0.7% → 0.8% | 11 → 14 | `block in each`                                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`                        |
-|  +25.0% |    +3 | 0.8% → 0.9% | 12 → 15 | `block (2 levels) in translate`                                 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                             |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `Kernel#require`                                                | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb`                                        |
+|  Change | Delta |           % | Samples | Function                                                                                      | Location                                                                                                       |
+| ------: | ----: | ----------: | ------: | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+|     new |   +19 | 0.0% → 1.1% |  0 → 19 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`                               | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
+| +157.1% |   +11 | 0.4% → 1.1% |  7 → 18 | `Loofah::ScrubBehavior::Node#scrub!`                                                          | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+| +700.0% |    +7 | 0.1% → 0.5% |   1 → 8 | `Loofah::ScrubBehavior.resolve_scrubber`                                                      | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+|  +38.9% |    +7 | 1.1% → 1.5% | 18 → 25 | `Nokogiri::HTML5::Node#write_to`                                                              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`                          |
+| +350.0% |    +7 | 0.1% → 0.5% |   2 → 9 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`                                              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                                |
+| +116.7% |    +7 | 0.4% → 0.8% |  6 → 13 | `Rails::HTML::PermitScrubber#skip_node?`                                                      | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                                |
+|  +60.0% |    +6 | 0.6% → 1.0% | 10 → 16 | `Nokogiri::HTML5::DocumentFragment#initialize`                                                | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`             |
+|     new |    +6 | 0.0% → 0.4% |   0 → 6 | `Nokogiri::XML::Node#xml?`                                                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
+| +300.0% |    +6 | 0.1% → 0.5% |   2 → 8 | `block in scrub!`                                                                             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+| +500.0% |    +5 | 0.1% → 0.4% |   1 → 6 | `I18n::Base#normalize_keys`                                                                   | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
+| +250.0% |    +5 | 0.1% → 0.4% |   2 → 7 | `Loofah::HTML5::Scrub.prefixed_attribute_name`                                                | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                               |
+|  +35.7% |    +5 | 0.9% → 1.1% | 14 → 19 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                                           | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
+| +500.0% |    +5 | 0.1% → 0.4% |   1 → 6 | `Nokogiri::XML::Node#to_format`                                                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
+|     new |    +4 | 0.0% → 0.2% |   0 → 4 | `ActionDispatch::Http::MimeNegotiation#params_readable?`                                      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb`                         |
+| +200.0% |    +4 | 0.1% → 0.4% |   2 → 6 | `I18n::Base#normalize_key`                                                                    | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
+| +400.0% |    +4 | 0.1% → 0.3% |   1 → 5 | `Loofah::DocumentDecorator#initialize`                                                        | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+|  +66.7% |    +4 | 0.4% → 0.6% |  6 → 10 | `Nokogiri::XML::Node#cdata?`                                                                  | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                            |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`                             |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `ActionView::Helpers::UrlHelper#link_to`                                                      | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb`                                |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `ActionView::OutputBuffer#safe_concat`                                                        | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb`                                           |
 
 ##### Unknown
 
@@ -102,17 +102,17 @@ Functions with the largest increase in samples collected within the function bod
 |  +47.8% |   +11 | 1.5% → 2.0% | 23 → 34 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128`                | `<unknown>` |
 |  +24.0% |    +6 | 1.6% → 1.9% | 25 → 31 | `Array#each`                                                                            | `<unknown>` |
 | +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `block (2 levels) in _app_views_statuses_index_html_erb___4544376073180091116_3128`     | `<unknown>` |
-| +100.0% |    +1 |        0.1% |   1 → 2 | `Time#initialize`                                                                       | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `#<Class:0xffff86726ec0>#_app_views_statuses_index_html_erb___4544376073180091116_3128` | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActionController::Base#allow_forgery_protection`                                       | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `Kernel#tap`                                                                            | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter#validate_float?`                          | `<unknown>` |
-| +100.0% |    +1 |        0.1% |   1 → 2 | `IO#readline`                                                                           | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActionController::Base.logger`                                                         | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActionController::Base#csrf_token_storage_strategy`                                    | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActionController::Base.logger`                                                         | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter#validate_float?`                          | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter.namespace`                                | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::TaggedLogging#pop_tags`                                                 | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `Dir.glob`                                                                              | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter.namespace`                                | `<unknown>` |
+| +100.0% |    +1 |        0.1% |   1 → 2 | `IO#readline`                                                                           | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `Kernel#tap`                                                                            | `<unknown>` |
+| +100.0% |    +1 |        0.1% |   1 → 2 | `Time#initialize`                                                                       | `<unknown>` |
 
 #### Improvements
 
@@ -124,17 +124,17 @@ Functions with the largest decrease in samples collected within the function bod
 | -61.3% |   -19 | 2.0% → 0.7% |  31 → 12 | `Hash#merge [c function]`                                           | `<unknown>`                                                                                       |
 | -90.0% |   -18 | 1.3% → 0.1% |   20 → 2 | `Hash#transform_keys [c function]`                                  | `<unknown>`                                                                                       |
 | -51.7% |   -15 | 1.8% → 0.8% |  29 → 14 | `String#gsub! [c function]`                                         | `<unknown>`                                                                                       |
-| -82.4% |   -14 | 1.1% → 0.2% |   17 → 3 | `Hash#except [c function]`                                          | `<unknown>`                                                                                       |
 | -66.7% |   -14 | 1.3% → 0.4% |   21 → 7 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`  | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
+| -82.4% |   -14 | 1.1% → 0.2% |   17 → 3 | `Hash#except [c function]`                                          | `<unknown>`                                                                                       |
 | -50.0% |   -13 | 1.6% → 0.8% |  26 → 13 | `Kernel#dup [c function]`                                           | `<unknown>`                                                                                       |
 | -60.0% |   -12 | 1.3% → 0.5% |   20 → 8 | `ActionView::OutputBuffer#<<`                                       | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb`                              |
 | -62.5% |   -10 | 1.0% → 0.4% |   16 → 6 | `Nokogiri::XML::DocumentFragment.new`                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`  |
 | -66.7% |   -10 | 0.9% → 0.3% |   15 → 5 | `Nokogiri::XML::NodeSet#to_html`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`           |
 | -50.0% |    -8 | 1.0% → 0.5% |   16 → 8 | `Nokogiri::XML::Document#decorators`                                | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`           |
-| -12.0% |    -6 | 3.2% → 2.6% |  50 → 44 | `Digest::Base#<< [c function]`                                      | `<unknown>`                                                                                       |
-| -85.7% |    -6 | 0.4% → 0.1% |    7 → 1 | `Hash#merge! [c function]`                                          | `<unknown>`                                                                                       |
 | -85.7% |    -6 | 0.4% → 0.1% |    7 → 1 | `ActionView::Helpers::TagHelper::TagBuilder#content_tag_string`     | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`                   |
 | -85.7% |    -6 | 0.4% → 0.1% |    7 → 1 | `ActionView::Helpers::UrlHelper#convert_options_to_data_attributes` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb`                   |
+| -12.0% |    -6 | 3.2% → 2.6% |  50 → 44 | `Digest::Base#<< [c function]`                                      | `<unknown>`                                                                                       |
+| -85.7% |    -6 | 0.4% → 0.1% |    7 → 1 | `Hash#merge! [c function]`                                          | `<unknown>`                                                                                       |
 | -50.0% |    -6 | 0.8% → 0.4% |   12 → 6 | `I18n::Backend::Base#translate`                                     | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb`                                     |
 | -71.4% |    -5 | 0.4% → 0.1% |    7 → 2 | `ERB::Util.html_escape [c function]`                                | `<unknown>`                                                                                       |
 | -83.3% |    -5 | 0.4% → 0.1% |    6 → 1 | `Integer#upto [c function]`                                         | `<unknown>`                                                                                       |
@@ -180,16 +180,16 @@ Functions with the largest decrease in samples collected within the function bod
 |  -50.0% |    -6 | 0.8% → 0.4% |  12 → 6 | `I18n::Backend::Base#translate`                                                                            | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb`                                     |
 |  -83.3% |    -5 | 0.4% → 0.1% |   6 → 1 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                                                                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                  |
 |  -83.3% |    -5 | 0.4% → 0.1% |   6 → 1 | `Nokogiri::XML::Node#attributes`                                                                           | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`               |
-|  -71.4% |    -5 | 0.4% → 0.1% |   7 → 2 | `Rails::HTML::PermitScrubber#scrub`                                                                        | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
 |  -71.4% |    -5 | 0.4% → 0.1% |   7 → 2 | `Rails::HTML::Concern::Serializer::UTF8Encode#serialize`                                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                   |
-| removed |    -4 | 0.3% → 0.0% |   4 → 0 | `Rails::HTML::PermitScrubber#initialize`                                                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
-|  -16.7% |    -4 | 1.5% → 1.2% | 24 → 20 | `Nokogiri::XML::NodeSet#each`                                                                              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`           |
+|  -71.4% |    -5 | 0.4% → 0.1% |   7 → 2 | `Rails::HTML::PermitScrubber#scrub`                                                                        | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
 | removed |    -4 | 0.3% → 0.0% |   4 → 0 | `I18n::Utils.except`                                                                                       | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb`                                            |
-| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `block in parse`                                                                                           | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb`                  |
+|  -16.7% |    -4 | 1.5% → 1.2% | 24 → 20 | `Nokogiri::XML::NodeSet#each`                                                                              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`           |
+| removed |    -4 | 0.3% → 0.0% |   4 → 0 | `Rails::HTML::PermitScrubber#initialize`                                                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
 |  -60.0% |    -3 | 0.3% → 0.1% |   5 → 2 | `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#parameterize_args` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`                |
-| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `block in define_url_helper`                                                                               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`                |
-|  -75.0% |    -3 | 0.3% → 0.1% |   4 → 1 | `ActiveSupport::CoreExt::ERBUtil#html_escape`                                                              | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/erb/util.rb`              |
 | removed |    -3 | 0.2% → 0.0% |   3 → 0 | `ActionView::Helpers::TagHelper::TagBuilder#tag_option`                                                    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`                   |
+|  -75.0% |    -3 | 0.3% → 0.1% |   4 → 1 | `ActiveSupport::CoreExt::ERBUtil#html_escape`                                                              | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/erb/util.rb`              |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `Loofah.html5_fragment`                                                                                    | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah.rb`                                              |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `block in define_url_helper`                                                                               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`                |
 
 ##### Unknown
 
@@ -198,14 +198,14 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -2 | 0.1% → 0.0% |   2 → 0 | `ActionView::Helpers::ControllerHelper#response`         | `<unknown>` |
 | removed |    -2 | 0.1% → 0.0% |   2 → 0 | `ActiveSupport::NumberHelper::NumberConverter#namespace` | `<unknown>` |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `<compiled>`                                             | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionController::Metal#session`                        | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `AbstractController::Base.config`                        | `<unknown>` |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionController::Base#default_url_options`             | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionController::Base._renderers`                      | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionController::Metal#session`                        | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionDispatch::Callbacks#__callbacks`                  | `<unknown>` |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionView::LookupContext::Accessors#formats=`          | `<unknown>` |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `Array#select`                                           | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionDispatch::Callbacks#__callbacks`                  | `<unknown>` |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `Hash#initialize`                                        | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `AbstractController::Base.config`                        | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `ActionController::Base._renderers`                      | `<unknown>` |
 
 #### Lines
 
@@ -259,12 +259,6 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | -------- |
 | +24.0% |    +6 | 100.0% | 25 → 31 | 231      |
 
-##### `block in scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
-
-|  Change | Delta |      % | Samples | Location                                                         |
-| ------: | ----: | -----: | ------: | ---------------------------------------------------------------- |
-| +300.0% |    +6 | 100.0% |   2 → 8 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:53` |
-
 ##### `Nokogiri::HTML5::DocumentFragment#initialize` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`)
 
 | Change | Delta |      % | Samples | Location                                                                                               |
@@ -276,6 +270,12 @@ Lines with the largest change in contribution to each function's self samples.
 | Change | Delta |             % | Samples | Location                                                                                 |
 | -----: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------- |
 |    new |    +6 | 0.0% → 100.0% |   0 → 6 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1274` |
+
+##### `block in scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
+
+|  Change | Delta |      % | Samples | Location                                                         |
+| ------: | ----: | -----: | ------: | ---------------------------------------------------------------- |
+| +300.0% |    +6 | 100.0% |   2 → 8 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:53` |
 
 ##### `I18n::Base#normalize_keys` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`)
 
@@ -301,11 +301,11 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | ---------------------------------------------------------------------------------------- |
 | +500.0% |    +5 | 100.0% |   1 → 6 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1679` |
 
-##### `Loofah::DocumentDecorator#initialize` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
+##### `ActionDispatch::Http::MimeNegotiation#params_readable?` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb`)
 
-|  Change | Delta |      % | Samples | Location                                                          |
-| ------: | ----: | -----: | ------: | ----------------------------------------------------------------- |
-| +400.0% |    +4 | 100.0% |   1 → 5 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:130` |
+| Change | Delta |             % | Samples | Location                                                                                   |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------------------------ |
+|    new |    +4 | 0.0% → 100.0% |   0 → 4 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb:227` |
 
 ##### `I18n::Base#normalize_key` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`)
 
@@ -313,47 +313,41 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | ---------------------------------------------------- |
 | +200.0% |    +4 | 100.0% |   2 → 6 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb:492` |
 
+##### `Loofah::DocumentDecorator#initialize` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
+
+|  Change | Delta |      % | Samples | Location                                                          |
+| ------: | ----: | -----: | ------: | ----------------------------------------------------------------- |
+| +400.0% |    +4 | 100.0% |   1 → 5 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:130` |
+
 ##### `Nokogiri::XML::Node#cdata?` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
 
 | Change | Delta |      % | Samples | Location                                                                                 |
 | -----: | ----: | -----: | ------: | ---------------------------------------------------------------------------------------- |
 | +66.7% |    +4 | 100.0% |  6 → 10 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1269` |
 
-##### `ActionDispatch::Http::MimeNegotiation#params_readable?` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb`)
+##### `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`)
 
-| Change | Delta |             % | Samples | Location                                                                                   |
-| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------------------------ |
-|    new |    +4 | 0.0% → 100.0% |   0 → 4 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb:227` |
+| Change | Delta |             % | Samples | Location                                                                               |
+| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:232` |
 
-##### `block in each` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+##### `ActionView::Helpers::UrlHelper#link_to` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb`)
 
-| Change | Delta |      % | Samples | Location                                                                                    |
-| -----: | ----: | -----: | ------: | ------------------------------------------------------------------------------------------- |
-| +27.3% |    +3 | 100.0% | 11 → 14 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:238` |
+| Change | Delta |             % | Samples | Location                                                                            |
+| -----: | ----: | ------------: | ------: | ----------------------------------------------------------------------------------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb:208` |
 
-##### `block (2 levels) in translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`)
+##### `ActionView::OutputBuffer#safe_concat` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb`)
 
-| Change | Delta |      % | Samples | Location                                                              |
-| -----: | ----: | -----: | ------: | --------------------------------------------------------------------- |
-| +25.0% |    +3 | 100.0% | 12 → 15 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb:63` |
-
-##### `Kernel#require` (`/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb`)
-
-| Change | Delta |             % | Samples | Location                                                                   |
-| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------- |
-|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:43` |
+| Change | Delta |             % | Samples | Location                                                                |
+| -----: | ----: | ------------: | ------: | ----------------------------------------------------------------------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:59` |
 
 ##### `block (2 levels) in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`<unknown>`)
 
 |  Change | Delta |      % | Samples | Location |
 | ------: | ----: | -----: | ------: | -------- |
 | +200.0% |    +2 | 100.0% |   1 → 3 | 19       |
-
-##### `Time#initialize` (`<unknown>`)
-
-|  Change | Delta |      % | Samples | Location |
-| ------: | ----: | -----: | ------: | -------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | 453      |
 
 ##### `#<Class:0xffff86726ec0>#_app_views_statuses_index_html_erb___4544376073180091116_3128` (`<unknown>`)
 
@@ -367,23 +361,11 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | 86       |
 
-##### `Kernel#tap` (`<unknown>`)
+##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Location |
 | -----: | ----: | ------------: | ------: | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 93       |
-
-##### `ActiveSupport::NumberHelper::NumberConverter#validate_float?` (`<unknown>`)
-
-| Change | Delta |             % | Samples | Location |
-| -----: | ----: | ------------: | ------: | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 17       |
-
-##### `IO#readline` (`<unknown>`)
-
-|  Change | Delta |      % | Samples | Location |
-| ------: | ----: | -----: | ------: | -------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | 135      |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 106      |
 
 ##### `ActionController::Base.logger` (`<unknown>`)
 
@@ -391,11 +373,17 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | 12       |
 
-##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter#validate_float?` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Location |
 | -----: | ----: | ------------: | ------: | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 106      |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 17       |
+
+##### `ActiveSupport::NumberHelper::NumberConverter.namespace` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Location |
+| -----: | ----: | ------------: | ------: | -------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 14       |
 
 ##### `ActiveSupport::TaggedLogging#pop_tags` (`<unknown>`)
 
@@ -409,11 +397,23 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | -------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | 413      |
 
-##### `ActiveSupport::NumberHelper::NumberConverter.namespace` (`<unknown>`)
+##### `IO#readline` (`<unknown>`)
+
+|  Change | Delta |      % | Samples | Location |
+| ------: | ----: | -----: | ------: | -------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | 135      |
+
+##### `Kernel#tap` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Location |
 | -----: | ----: | ------------: | ------: | -------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 14       |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | 93       |
+
+##### `Time#initialize` (`<unknown>`)
+
+|  Change | Delta |      % | Samples | Location |
+| ------: | ----: | -----: | ------: | -------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | 453      |
 
 ##### `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`)
 
@@ -475,29 +475,17 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | --------------------------------------------------------------------------------------- |
 | -83.3% |    -5 | 100.0% |   6 → 1 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:741` |
 
-##### `Rails::HTML::PermitScrubber#scrub` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
-
-| Change | Delta |      % | Samples | Location                                                                           |
-| -----: | ----: | -----: | ------: | ---------------------------------------------------------------------------------- |
-| -71.4% |    -5 | 100.0% |   7 → 2 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:80` |
-
 ##### `Rails::HTML::Concern::Serializer::UTF8Encode#serialize` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`)
 
 | Change | Delta |      % | Samples | Location                                                                            |
 | -----: | ----: | -----: | ------: | ----------------------------------------------------------------------------------- |
 | -71.4% |    -5 | 100.0% |   7 → 2 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:193` |
 
-##### `Rails::HTML::PermitScrubber#initialize` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
+##### `Rails::HTML::PermitScrubber#scrub` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
 
-|  Change | Delta |             % | Samples | Location                                                                           |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------- |
-| removed |    -4 | 100.0% → 0.0% |   4 → 0 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:56` |
-
-##### `Nokogiri::XML::NodeSet#each` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
-
-| Change | Delta |      % | Samples | Location                                                                                    |
-| -----: | ----: | -----: | ------: | ------------------------------------------------------------------------------------------- |
-| -16.7% |    -4 | 100.0% | 24 → 20 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:240` |
+| Change | Delta |      % | Samples | Location                                                                           |
+| -----: | ----: | -----: | ------: | ---------------------------------------------------------------------------------- |
+| -71.4% |    -5 | 100.0% |   7 → 2 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:80` |
 
 ##### `I18n::Utils.except` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb`)
 
@@ -505,12 +493,17 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------------------------------------------------------- |
 | removed |    -4 | 100.0% → 0.0% |   4 → 0 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb:9` |
 
-##### `block in parse` (`/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb`)
+##### `Nokogiri::XML::NodeSet#each` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
 
-|  Change | Delta |            % | Samples | Location                                                                             |
-| ------: | ----: | -----------: | ------: | ------------------------------------------------------------------------------------ |
-| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb:473` |
-| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb:380` |
+| Change | Delta |      % | Samples | Location                                                                                    |
+| -----: | ----: | -----: | ------: | ------------------------------------------------------------------------------------------- |
+| -16.7% |    -4 | 100.0% | 24 → 20 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:240` |
+
+##### `Rails::HTML::PermitScrubber#initialize` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
+
+|  Change | Delta |             % | Samples | Location                                                                           |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------- |
+| removed |    -4 | 100.0% → 0.0% |   4 → 0 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:56` |
 
 ##### `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#parameterize_args` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`)
 
@@ -518,11 +511,11 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | -------------------------------------------------------------------------------------- |
 | -60.0% |    -3 | 100.0% |   5 → 2 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:256` |
 
-##### `block in define_url_helper` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`)
+##### `ActionView::Helpers::TagHelper::TagBuilder#tag_option` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`)
 
-|  Change | Delta |             % | Samples | Location                                                                               |
-| ------: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------- |
-| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:344` |
+|  Change | Delta |             % | Samples | Location                                                                            |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------------------------------------- |
+| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb:310` |
 
 ##### `ActiveSupport::CoreExt::ERBUtil#html_escape` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/erb/util.rb`)
 
@@ -530,11 +523,17 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | --------------------------------------------------------------------------------------- |
 | -75.0% |    -3 | 100.0% |   4 → 1 | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/erb/util.rb:17` |
 
-##### `ActionView::Helpers::TagHelper::TagBuilder#tag_option` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`)
+##### `Loofah.html5_fragment` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah.rb`)
 
-|  Change | Delta |             % | Samples | Location                                                                            |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------------------------------------- |
-| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb:310` |
+|  Change | Delta |             % | Samples | Location                                                 |
+| ------: | ----: | ------------: | ------: | -------------------------------------------------------- |
+| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah.rb:104` |
+
+##### `block in define_url_helper` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb`)
+
+|  Change | Delta |             % | Samples | Location                                                                               |
+| ------: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------- |
+| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:344` |
 
 ##### `ActionView::Helpers::ControllerHelper#response` (`<unknown>`)
 
@@ -554,17 +553,35 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | 4        |
 
-##### `ActionController::Metal#session` (`<unknown>`)
+##### `AbstractController::Base.config` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Location |
 | ------: | ----: | ------------: | ------: | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 176      |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 49       |
 
 ##### `ActionController::Base#default_url_options` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Location |
 | ------: | ----: | ------------: | ------: | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | 100      |
+
+##### `ActionController::Base._renderers` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Location |
+| ------: | ----: | ------------: | ------: | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 43       |
+
+##### `ActionController::Metal#session` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Location |
+| ------: | ----: | ------------: | ------: | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 176      |
+
+##### `ActionDispatch::Callbacks#__callbacks` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Location |
+| ------: | ----: | ------------: | ------: | -------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 70       |
 
 ##### `ActionView::LookupContext::Accessors#formats=` (`<unknown>`)
 
@@ -578,29 +595,11 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | 276      |
 
-##### `ActionDispatch::Callbacks#__callbacks` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Location |
-| ------: | ----: | ------------: | ------: | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 70       |
-
 ##### `Hash#initialize` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Location |
 | ------: | ----: | ------------: | ------: | -------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | 39       |
-
-##### `AbstractController::Base.config` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Location |
-| ------: | ----: | ------------: | ------: | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 49       |
-
-##### `ActionController::Base._renderers` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Location |
-| ------: | ----: | ------------: | ------: | -------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | 43       |
 
 ### Total samples
 
@@ -617,18 +616,18 @@ Functions with the largest increase in samples collected within the function and
 |  +26.3% |   +26 |  6.3% → 7.5% |      99 → 125 | `Nokogiri::HTML5::Node#write_to`                                         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`                          |
 |  +48.0% |   +24 |  3.2% → 4.4% |       50 → 74 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` | `<unknown>`                                                                                                    |
 | +275.0% |   +22 |  0.5% → 1.8% |        8 → 30 | `ActionView::Helpers::UrlHelper#link_to`                                 | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb`                                |
-|  +28.6% |   +18 |  4.0% → 4.9% |       63 → 81 | `Nokogiri::Gumbo.fragment [c function]`                                  | `<unknown>`                                                                                                    |
-| +360.0% |   +18 |  0.3% → 1.4% |        5 → 23 | `I18n::Base#normalize_keys`                                              | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
 | +300.0% |   +18 |  0.4% → 1.4% |        6 → 24 | `I18n::Backend::Simple::Implementation#lookup`                           | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`                                                |
+| +360.0% |   +18 |  0.3% → 1.4% |        5 → 23 | `I18n::Base#normalize_keys`                                              | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
 | +225.0% |   +18 |  0.5% → 1.6% |        8 → 26 | `Loofah::ScrubBehavior::Node#scrub!`                                     | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+|  +28.6% |   +18 |  4.0% → 4.9% |       63 → 81 | `Nokogiri::Gumbo.fragment [c function]`                                  | `<unknown>`                                                                                                    |
 |  +30.9% |   +17 |  3.5% → 4.3% |       55 → 72 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse`                       | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
 |  +27.5% |   +14 |  3.2% → 3.9% |       51 → 65 | `Nokogiri::HTML4::Document.new [c function]`                             | `<unknown>`                                                                                                    |
 |  +26.4% |   +14 |  3.3% → 4.0% |       53 → 67 | `Nokogiri::XML::Node#html_standard_serialize [c function]`               | `<unknown>`                                                                                                    |
 |  +87.5% |   +14 |  1.0% → 1.8% |       16 → 30 | `String#gsub [c function]`                                               | `<unknown>`                                                                                                    |
 |  +33.3% |   +12 |  2.3% → 2.9% |       36 → 48 | `Rails::HTML::PermitScrubber#scrub`                                      | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                                |
+| +137.5% |   +11 |  0.5% → 1.1% |        8 → 19 | `ActionDispatch::Journey::Format::Parameter#escape`                      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 | +137.5% |   +11 |  0.5% → 1.1% |        8 → 19 | `ActionDispatch::Journey::Router::Utils.escape_segment`                  | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`                          |
 | +137.5% |   +11 |  0.5% → 1.1% |        8 → 19 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape_segment`      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`                          |
-| +137.5% |   +11 |  0.5% → 1.1% |        8 → 19 | `ActionDispatch::Journey::Format::Parameter#escape`                      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 | +137.5% |   +11 |  0.5% → 1.1% |        8 → 19 | `block in <class:Format>`                                                | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 
 ##### Native
@@ -651,9 +650,9 @@ Functions with the largest increase in samples collected within the function and
 | +233.3% |    +7 |  0.2% → 0.6% |    3 → 10 | `StringIO.new [c function]`                                | `<unknown>` |
 | +100.0% |    +5 |  0.3% → 0.6% |    5 → 10 | `Array#flatten [c function]`                               | `<unknown>` |
 | +133.3% |    +4 |  0.2% → 0.4% |     3 → 7 | `File.directory? [c function]`                             | `<unknown>` |
+|     new |    +4 |  0.0% → 0.2% |     0 → 4 | `Kernel#Array [c function]`                                | `<unknown>` |
 | +400.0% |    +4 |  0.1% → 0.3% |     1 → 5 | `Kernel#block_given? [c function]`                         | `<unknown>` |
 | +200.0% |    +4 |  0.1% → 0.4% |     2 → 6 | `StringIO#initialize [c function]`                         | `<unknown>` |
-|     new |    +4 |  0.0% → 0.2% |     0 → 4 | `Kernel#Array [c function]`                                | `<unknown>` |
 | +150.0% |    +3 |  0.1% → 0.3% |     2 → 5 | `Array#initialize_copy [c function]`                       | `<unknown>` |
 
 ##### Third-party
@@ -663,14 +662,14 @@ Functions with the largest increase in samples collected within the function and
 | +108.3% |   +26 | 1.5% → 3.0% |  24 → 50 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`     | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
 |  +26.3% |   +26 | 6.3% → 7.5% | 99 → 125 | `Nokogiri::HTML5::Node#write_to`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`                          |
 | +275.0% |   +22 | 0.5% → 1.8% |   8 → 30 | `ActionView::Helpers::UrlHelper#link_to`                            | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb`                                |
-| +360.0% |   +18 | 0.3% → 1.4% |   5 → 23 | `I18n::Base#normalize_keys`                                         | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
 | +300.0% |   +18 | 0.4% → 1.4% |   6 → 24 | `I18n::Backend::Simple::Implementation#lookup`                      | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`                                                |
+| +360.0% |   +18 | 0.3% → 1.4% |   5 → 23 | `I18n::Base#normalize_keys`                                         | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
 | +225.0% |   +18 | 0.5% → 1.6% |   8 → 26 | `Loofah::ScrubBehavior::Node#scrub!`                                | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
 |  +30.9% |   +17 | 3.5% → 4.3% |  55 → 72 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse`                  | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
 |  +33.3% |   +12 | 2.3% → 2.9% |  36 → 48 | `Rails::HTML::PermitScrubber#scrub`                                 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                                |
+| +137.5% |   +11 | 0.5% → 1.1% |   8 → 19 | `ActionDispatch::Journey::Format::Parameter#escape`                 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 | +137.5% |   +11 | 0.5% → 1.1% |   8 → 19 | `ActionDispatch::Journey::Router::Utils.escape_segment`             | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`                          |
 | +137.5% |   +11 | 0.5% → 1.1% |   8 → 19 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape_segment` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`                          |
-| +137.5% |   +11 | 0.5% → 1.1% |   8 → 19 | `ActionDispatch::Journey::Format::Parameter#escape`                 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 | +137.5% |   +11 | 0.5% → 1.1% |   8 → 19 | `block in <class:Format>`                                           | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 |  +84.6% |   +11 | 0.8% → 1.4% |  13 → 24 | `block in evaluate`                                                 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                              |
 |  +83.3% |   +10 | 0.8% → 1.3% |  12 → 22 | `Nokogiri::HTML5::DocumentFragment#initialize`                      | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`             |
@@ -679,7 +678,7 @@ Functions with the largest increase in samples collected within the function and
 | +266.7% |    +8 | 0.2% → 0.7% |   3 → 11 | `SecureRandom.gen_random_urandom`                                   | `/usr/local/bundle/gems/securerandom-0.4.1/lib/securerandom.rb`                                                |
 | +133.3% |    +8 | 0.4% → 0.8% |   6 → 14 | `TZInfo::DataSources::ZoneinfoReader#check_read`                    | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb`                               |
 | +116.7% |    +7 | 0.4% → 0.8% |   6 → 13 | `I18n::Base#config`                                                 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`                                                               |
-| +700.0% |    +7 | 0.1% → 0.5% |    1 → 8 | `Loofah::ScrubBehavior.resolve_scrubber`                            | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
+| +233.3% |    +7 | 0.2% → 0.6% |   3 → 10 | `Loofah::HTML5::Scrub.prefixed_attribute_name`                      | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                               |
 
 ##### Unknown
 
@@ -688,17 +687,17 @@ Functions with the largest increase in samples collected within the function and
 |  +48.0% |   +24 | 3.2% → 4.4% | 50 → 74 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128`                     | `<unknown>` |
 | +700.0% |    +7 | 0.1% → 0.5% |   1 → 8 | `I18n::Base#default_separator`                                                               | `<unknown>` |
 | +400.0% |    +4 | 0.1% → 0.3% |   1 → 5 | `block (2 levels) in _app_views_statuses_index_html_erb___4544376073180091116_3128`          | `<unknown>` |
-| +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `ActiveSupport::BroadcastLogger#info`                                                        | `<unknown>` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `ActionController::Base.logger`                                                              | `<unknown>` |
 |     new |    +2 | 0.0% → 0.1% |   0 → 2 | `ActionController::Base#csrf_token_storage_strategy`                                         | `<unknown>` |
-| +100.0% |    +1 |        0.1% |   1 → 2 | `Time#initialize`                                                                            | `<unknown>` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `ActionController::Base.logger`                                                              | `<unknown>` |
+| +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `ActiveSupport::BroadcastLogger#info`                                                        | `<unknown>` |
 |  +16.7% |    +1 |        0.4% |   6 → 7 | `#<Class:0xffff86726ec0>#_app_views_layouts_application_html_erb___2491431836859781413_3952` | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `#<Class:0xffff86726ec0>#_app_views_statuses_index_html_erb___4544376073180091116_3128`      | `<unknown>` |
-|  +33.3% |    +1 |        0.2% |   3 → 4 | `Kernel#tap`                                                                                 | `<unknown>` |
-| +100.0% |    +1 |        0.1% |   1 → 2 | `IO#readline`                                                                                | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter.namespace`                                     | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::TaggedLogging#pop_tags`                                                      | `<unknown>` |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `Dir.glob`                                                                                   | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter.namespace`                                     | `<unknown>` |
+| +100.0% |    +1 |        0.1% |   1 → 2 | `IO#readline`                                                                                | `<unknown>` |
+|  +33.3% |    +1 |        0.2% |   3 → 4 | `Kernel#tap`                                                                                 | `<unknown>` |
+| +100.0% |    +1 |        0.1% |   1 → 2 | `Time#initialize`                                                                            | `<unknown>` |
 
 #### Improvements
 
@@ -715,15 +714,15 @@ Functions with the largest decrease in samples collected within the function and
 | -67.7% |   -21 |   2.0% → 0.6% |   31 → 10 | `Nokogiri::XML::NodeSet#to_html`                                   | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`           |
 | -61.3% |   -19 |   2.0% → 0.7% |   31 → 12 | `Hash#merge [c function]`                                          | `<unknown>`                                                                                       |
 | -90.5% |   -19 |   1.3% → 0.1% |    21 → 2 | `Hash#symbolize_keys`                                              | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/hash/keys.rb`             |
-| -90.0% |   -18 |   1.3% → 0.1% |    20 → 2 | `Hash#transform_keys [c function]`                                 | `<unknown>`                                                                                       |
 | -81.8% |   -18 |   1.4% → 0.2% |    22 → 4 | `ActiveSupport::NumberHelper::NumberConverter#format_options`      | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
+| -90.0% |   -18 |   1.3% → 0.1% |    20 → 2 | `Hash#transform_keys [c function]`                                 | `<unknown>`                                                                                       |
 | -85.7% |   -18 |   1.3% → 0.2% |    21 → 3 | `I18n::Utils.except`                                               | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb`                                            |
 | -60.7% |   -17 |   1.8% → 0.7% |   28 → 11 | `ActionView::OutputBuffer#<<`                                      | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb`                              |
-| -44.4% |   -16 |   2.3% → 1.2% |   36 → 20 | `Kernel#dup [c function]`                                          | `<unknown>`                                                                                       |
 | -55.2% |   -16 |   1.8% → 0.8% |   29 → 13 | `I18n::Backend::Fallbacks#translate`                               | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                |
+| -44.4% |   -16 |   2.3% → 1.2% |   36 → 20 | `Kernel#dup [c function]`                                          | `<unknown>`                                                                                       |
 | -51.7% |   -15 |   1.8% → 0.8% |   29 → 14 | `String#gsub! [c function]`                                        | `<unknown>`                                                                                       |
-| -82.4% |   -14 |   1.1% → 0.2% |    17 → 3 | `Hash#except [c function]`                                         | `<unknown>`                                                                                       |
 | -87.5% |   -14 |   1.0% → 0.1% |    16 → 2 | `ActionView::Helpers::NumberHelper#delegate_number_helper_method`  | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`                |
+| -82.4% |   -14 |   1.1% → 0.2% |    17 → 3 | `Hash#except [c function]`                                         | `<unknown>`                                                                                       |
 | -33.3% |   -13 |   2.5% → 1.6% |   39 → 26 | `ActionView::Helpers::TagHelper#content_tag`                       | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`                   |
 | -34.4% |   -11 |   2.0% → 1.3% |   32 → 21 | `ActionView::Helpers::TagHelper::TagBuilder#content_tag_string`    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`                   |
 
@@ -783,24 +782,24 @@ Functions with the largest decrease in samples collected within the function and
 | ------: | ----: | ------------: | --------: | ---------------------------------------------------------------- | ----------- |
 |  -29.6% |   -79 | 16.9% → 11.3% | 267 → 188 | `Array#each`                                                     | `<unknown>` |
 |  -83.3% |   -10 |   0.8% → 0.1% |    12 → 2 | `Integer#times`                                                  | `<unknown>` |
-| removed |    -2 |   0.1% → 0.0% |     2 → 0 | `ActionView::ViewPaths#formats=`                                 | `<unknown>` |
-| removed |    -2 |   0.1% → 0.0% |     2 → 0 | `ActionView::Helpers::ControllerHelper#response`                 | `<unknown>` |
 |  -66.7% |    -2 |   0.2% → 0.1% |     3 → 1 | `ActionController::Base::HelperMethods#protect_against_forgery?` | `<unknown>` |
+| removed |    -2 |   0.1% → 0.0% |     2 → 0 | `ActionView::Helpers::ControllerHelper#response`                 | `<unknown>` |
+| removed |    -2 |   0.1% → 0.0% |     2 → 0 | `ActionView::ViewPaths#formats=`                                 | `<unknown>` |
 | removed |    -1 |   0.1% → 0.0% |     1 → 0 | `<compiled>`                                                     | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `AbstractController::Base.config`                                | `<unknown>` |
 | removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base#_renderers`                              | `<unknown>` |
+|  -50.0% |    -1 |          0.1% |     2 → 1 | `ActionController::Base#allow_forgery_protection`                | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base#default_url_options`                     | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base._renderers`                              | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base.default_static_extension`                | `<unknown>` |
 |  -33.3% |    -1 |   0.2% → 0.1% |     3 → 2 | `ActionController::Metal#content_type=`                          | `<unknown>` |
 | removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Metal#media_type`                             | `<unknown>` |
-|  -50.0% |    -1 |          0.1% |     2 → 1 | `ActionController::Base#allow_forgery_protection`                | `<unknown>` |
 | removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Metal#session`                                | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base.default_static_extension`                | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionController::Base#default_url_options`                     | `<unknown>` |
-|  -16.7% |    -1 |   0.4% → 0.3% |     6 → 5 | `Array#map`                                                      | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionView::LookupContext::Accessors#formats=`                  | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `Array#select`                                                   | `<unknown>` |
 | removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionDispatch::Callbacks#__callbacks`                          | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActionView::LookupContext::Accessors#formats=`                  | `<unknown>` |
 |  -50.0% |    -1 |          0.1% |     2 → 1 | `ActiveSupport::NumberHelper::NumberConverter#namespace`         | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `Hash#initialize`                                                | `<unknown>` |
-| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `AbstractController::Base.config`                                | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActiveSupport::NumberHelper::NumberConverter#validate_float`    | `<unknown>` |
+| removed |    -1 |   0.1% → 0.0% |     1 → 0 | `ActiveSupport::NumberHelper::NumberConverter.validate_float`    | `<unknown>` |
 
 #### Callers
 
@@ -843,11 +842,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | --------: | ------: | ------------------------------------------------------------------------ | ----------- |
 |      — |     — | — → 93.3% |  — → 28 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` | `<unknown>` |
 
-##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
+##### `I18n::Backend::Simple::Implementation#lookup` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`)
 
-| Change | Delta |  % | Samples | Caller                                         | Location                                                                                           |
-| -----: | ----: | -: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|      — |     — |  — |       — | `Nokogiri::HTML5::DocumentFragment#initialize` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
+| Change | Delta |  % | Samples | Caller                          | Location                                                      |
+| -----: | ----: | -: | ------: | ------------------------------- | ------------------------------------------------------------- |
+|      — |     — |  — |       — | `I18n::Backend::Base#translate` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb` |
 
 ##### `I18n::Base#normalize_keys` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`)
 
@@ -855,18 +854,18 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | ---------------------------------------------- | --------------------------------------------------------------- |
 | +360.0% |   +18 | 100.0% |  5 → 23 | `I18n::Backend::Simple::Implementation#lookup` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb` |
 
-##### `I18n::Backend::Simple::Implementation#lookup` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`)
-
-| Change | Delta |  % | Samples | Caller                          | Location                                                      |
-| -----: | ----: | -: | ------: | ------------------------------- | ------------------------------------------------------------- |
-|      — |     — |  — |       — | `I18n::Backend::Base#translate` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb` |
-
 ##### `Loofah::ScrubBehavior::Node#scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
 | Change | Delta |  % | Samples | Caller                                           | Location                                                                        |
 | -----: | ----: | -: | ------: | ------------------------------------------------ | ------------------------------------------------------------------------------- |
 |      — |     — |  — |       — | `block in scrub!`                                | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                   |
 |      — |     — |  — |       — | `Rails::HTML::Concern::Scrubber::SafeList#scrub` | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb` |
+
+##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
+
+| Change | Delta |  % | Samples | Caller                                         | Location                                                                                           |
+| -----: | ----: | -: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+|      — |     — |  — |       — | `Nokogiri::HTML5::DocumentFragment#initialize` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
 
 ##### `Loofah::HtmlFragmentBehavior::ClassMethods#parse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
@@ -892,8 +891,8 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | +180.0% |    +9 | 31.3% → 46.7% |  5 → 14 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape_segment` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb` |
 |  +66.7% |    +2 | 18.8% → 16.7% |   3 → 5 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape`         | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb` |
-| +100.0% |    +2 | 12.5% → 13.3% |   2 → 4 | `Loofah::HTML5::Scrub.decode_numeric_character_references`          | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                      |
 |     new |    +2 |   0.0% → 6.7% |   0 → 2 | `Loofah::HTML5::Scrub.allowed_uri?`                                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                      |
+| +100.0% |    +2 | 12.5% → 13.3% |   2 → 4 | `Loofah::HTML5::Scrub.decode_numeric_character_references`          | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                      |
 |  -20.0% |    -1 | 31.3% → 13.3% |   5 → 4 | `block in force_correct_attribute_escaping!`                        | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                      |
 
 ##### `Rails::HTML::PermitScrubber#scrub` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
@@ -901,6 +900,12 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |  % | Samples | Caller                                              | Location                                                      |
 | -----: | ----: | -: | ------: | --------------------------------------------------- | ------------------------------------------------------------- |
 |      — |     — |  — |       — | `Loofah::Scrubber#traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
+
+##### `ActionDispatch::Journey::Format::Parameter#escape` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
+
+|  Change | Delta |      % | Samples | Caller              | Location                                                                          |
+| ------: | ----: | -----: | ------: | ------------------- | --------------------------------------------------------------------------------- |
+| +137.5% |   +11 | 100.0% |  8 → 19 | `block in evaluate` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb` |
 
 ##### `ActionDispatch::Journey::Router::Utils.escape_segment` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`)
 
@@ -913,12 +918,6 @@ Callers with the largest change in contribution to each function's total samples
 |  Change | Delta |      % | Samples | Caller                                                  | Location                                                                              |
 | ------: | ----: | -----: | ------: | ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | +137.5% |   +11 | 100.0% |  8 → 19 | `ActionDispatch::Journey::Router::Utils.escape_segment` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb` |
-
-##### `ActionDispatch::Journey::Format::Parameter#escape` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
-
-|  Change | Delta |      % | Samples | Caller              | Location                                                                          |
-| ------: | ----: | -----: | ------: | ------------------- | --------------------------------------------------------------------------------- |
-| +137.5% |   +11 | 100.0% |  8 → 19 | `block in evaluate` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb` |
 
 ##### `block in <class:Format>` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
 
@@ -995,26 +994,26 @@ Callers with the largest change in contribution to each function's total samples
 | +100.0% |    +3 | 100.0% → 85.7% |   3 → 6 | `block in enum_timezones` | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_data_source.rb` |
 |     new |    +1 |   0.0% → 14.3% |   0 → 1 | `block in expanded`       | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/paths.rb`                            |
 
-##### `Kernel#block_given? [c function]` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                           | Location                                                                                |
-| ------: | ----: | ------------: | ------: | -------------------------------- | --------------------------------------------------------------------------------------- |
-|     new |    +4 |  0.0% → 80.0% |   0 → 4 | `Nokogiri::XML::NodeSet#each`    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `TZInfo::Timestamp.for`          | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/timestamp.rb`                           |
-|     new |    +1 |  0.0% → 20.0% |   0 → 1 | `Nokogiri::HTML5::Node#write_to` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`   |
-
-##### `StringIO#initialize [c function]` (`<unknown>`)
-
-|  Change | Delta |      % | Samples | Caller                      | Location    |
-| ------: | ----: | -----: | ------: | --------------------------- | ----------- |
-| +200.0% |    +4 | 100.0% |   2 → 6 | `StringIO.new [c function]` | `<unknown>` |
-
 ##### `Kernel#Array [c function]` (`<unknown>`)
 
 | Change | Delta |            % | Samples | Caller                                         | Location                                                                                |
 | -----: | ----: | -----------: | ------: | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
 |    new |    +3 | 0.0% → 75.0% |   0 → 3 | `ActionView::AbstractRenderer#prepend_formats` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/renderer/abstract_renderer.rb` |
 |    new |    +1 | 0.0% → 25.0% |   0 → 1 | `ActionDispatch::SSL#flag_cookies_as_secure!`  | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb`         |
+
+##### `Kernel#block_given? [c function]` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                           | Location                                                                                |
+| ------: | ----: | ------------: | ------: | -------------------------------- | --------------------------------------------------------------------------------------- |
+|     new |    +4 |  0.0% → 80.0% |   0 → 4 | `Nokogiri::XML::NodeSet#each`    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
+|     new |    +1 |  0.0% → 20.0% |   0 → 1 | `Nokogiri::HTML5::Node#write_to` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`   |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `TZInfo::Timestamp.for`          | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/timestamp.rb`                           |
+
+##### `StringIO#initialize [c function]` (`<unknown>`)
+
+|  Change | Delta |      % | Samples | Caller                      | Location    |
+| ------: | ----: | -----: | ------: | --------------------------- | ----------- |
+| +200.0% |    +4 | 100.0% |   2 → 6 | `StringIO.new [c function]` | `<unknown>` |
 
 ##### `Array#initialize_copy [c function]` (`<unknown>`)
 
@@ -1066,11 +1065,11 @@ Callers with the largest change in contribution to each function's total samples
 | +500.0% |    +5 | 16.7% → 46.2% |   1 → 6 | `I18n::Base#default_separator` | `<unknown>`                                      |
 |  +50.0% |    +2 | 66.7% → 46.2% |   4 → 6 | `I18n::Base#translate`         | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
 
-##### `Loofah::ScrubBehavior.resolve_scrubber` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
+##### `Loofah::HTML5::Scrub.prefixed_attribute_name` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`)
 
-|  Change | Delta |      % | Samples | Caller                               | Location                                                      |
-| ------: | ----: | -----: | ------: | ------------------------------------ | ------------------------------------------------------------- |
-| +700.0% |    +7 | 100.0% |   1 → 8 | `Loofah::ScrubBehavior::Node#scrub!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
+|  Change | Delta |      % | Samples | Caller                                        | Location                                                                        |
+| ------: | ----: | -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| +233.3% |    +7 | 100.0% |  3 → 10 | `Rails::HTML::PermitScrubber#scrub_attribute` | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb` |
 
 ##### `I18n::Base#default_separator` (`<unknown>`)
 
@@ -1084,11 +1083,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -: | ------: | ------------ | ----------- |
 |      — |     — |  — |       — | `Array#each` | `<unknown>` |
 
-##### `ActiveSupport::BroadcastLogger#info` (`<unknown>`)
+##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
 
-|  Change | Delta |      % | Samples | Caller                         | Location                                                         |
-| ------: | ----: | -----: | ------: | ------------------------------ | ---------------------------------------------------------------- |
-| +200.0% |    +2 | 100.0% |   1 → 3 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb` |
+| Change | Delta |             % | Samples | Caller                     | Location                                                                                            |
+| -----: | ----: | ------------: | ------: | -------------------------- | --------------------------------------------------------------------------------------------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `block in real_csrf_token` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb` |
 
 ##### `ActionController::Base.logger` (`<unknown>`)
 
@@ -1096,17 +1095,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | ---------------------------------------- | --------------------------------------------------------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `ActionController::LogSubscriber#logger` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/log_subscriber.rb` |
 
-##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
+##### `ActiveSupport::BroadcastLogger#info` (`<unknown>`)
 
-| Change | Delta |             % | Samples | Caller                     | Location                                                                                            |
-| -----: | ----: | ------------: | ------: | -------------------------- | --------------------------------------------------------------------------------------------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `block in real_csrf_token` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb` |
-
-##### `Time#initialize` (`<unknown>`)
-
-|  Change | Delta |      % | Samples | Caller                   | Location    |
-| ------: | ----: | -----: | ------: | ------------------------ | ----------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | `Class#new [c function]` | `<unknown>` |
+|  Change | Delta |      % | Samples | Caller                         | Location                                                         |
+| ------: | ----: | -----: | ------: | ------------------------------ | ---------------------------------------------------------------- |
+| +200.0% |    +2 | 100.0% |   1 → 3 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb` |
 
 ##### `#<Class:0xffff86726ec0>#_app_views_layouts_application_html_erb___2491431836859781413_3952` (`<unknown>`)
 
@@ -1120,21 +1113,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -: | ------: | --------------------------------- | ----------- |
 |      — |     — |  — |       — | `Kernel#public_send [c function]` | `<unknown>` |
 
-##### `Kernel#tap` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter.namespace` (`<unknown>`)
 
-|  Change | Delta |             % | Samples | Caller                                                          | Location                                                                                 |
-| ------: | ----: | ------------: | ------: | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `Nokogiri::VersionInfo#to_hash`                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb`  |
-|  +50.0% |    +1 | 66.7% → 75.0% |   2 → 3 | `ActionDispatch::SSL#call`                                      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb`          |
-|     new |    +1 |  0.0% → 25.0% |   0 → 1 | `ActiveSupport::ExecutionWrapper.run!`                          | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/execution_wrapper.rb`     |
-| removed |     — |             — |       — | `block in to_hash`                                              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb`  |
-|     new |     — |             — |       — | `ActionController::DefaultHeaders::ClassMethods#make_response!` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/default_headers.rb` |
-
-##### `IO#readline` (`<unknown>`)
-
-| Change | Delta |            % | Samples | Caller                                      | Location                                                                         |
-| -----: | ----: | -----------: | ------: | ------------------------------------------- | -------------------------------------------------------------------------------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `TZInfo::DataSources::ZoneinfoReader#parse` | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
+| Change | Delta |             % | Samples | Caller                                                   | Location    |
+| -----: | ----: | ------------: | ------: | -------------------------------------------------------- | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter#namespace` | `<unknown>` |
 
 ##### `ActiveSupport::TaggedLogging#pop_tags` (`<unknown>`)
 
@@ -1148,11 +1131,27 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | ----------------------------- | -------------------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `Gem::Util.glob_files_in_dir` | `/usr/local/lib/ruby/3.4.0/rubygems/util.rb` |
 
-##### `ActiveSupport::NumberHelper::NumberConverter.namespace` (`<unknown>`)
+##### `IO#readline` (`<unknown>`)
 
-| Change | Delta |             % | Samples | Caller                                                   | Location    |
-| -----: | ----: | ------------: | ------: | -------------------------------------------------------- | ----------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter#namespace` | `<unknown>` |
+| Change | Delta |            % | Samples | Caller                                      | Location                                                                         |
+| -----: | ----: | -----------: | ------: | ------------------------------------------- | -------------------------------------------------------------------------------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `TZInfo::DataSources::ZoneinfoReader#parse` | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
+
+##### `Kernel#tap` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                                                          | Location                                                                                 |
+| ------: | ----: | ------------: | ------: | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+|  +50.0% |    +1 | 66.7% → 75.0% |   2 → 3 | `ActionDispatch::SSL#call`                                      | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb`          |
+|     new |    +1 |  0.0% → 25.0% |   0 → 1 | `ActiveSupport::ExecutionWrapper.run!`                          | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/execution_wrapper.rb`     |
+| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `Nokogiri::VersionInfo#to_hash`                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb`  |
+|     new |     — |             — |       — | `ActionController::DefaultHeaders::ClassMethods#make_response!` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/default_headers.rb` |
+| removed |     — |             — |       — | `block in to_hash`                                              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb`  |
+
+##### `Time#initialize` (`<unknown>`)
+
+|  Change | Delta |      % | Samples | Caller                   | Location    |
+| ------: | ----: | -----: | ------: | ------------------------ | ----------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | `Class#new [c function]` | `<unknown>` |
 
 ##### `Array#each` (`<unknown>`)
 
@@ -1216,17 +1215,17 @@ Callers with the largest change in contribution to each function's total samples
 | -92.3% |   -12 | 61.9% → 50.0% |  13 → 1 | `ActionView::Helpers::NumberHelper#delegate_number_helper_method` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`                |
 | -87.5% |    -7 | 38.1% → 50.0% |   8 → 1 | `ActiveSupport::NumberHelper::NumberConverter#initialize`         | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
 
-##### `Hash#transform_keys [c function]` (`<unknown>`)
-
-| Change | Delta |      % | Samples | Caller                | Location                                                                              |
-| -----: | ----: | -----: | ------: | --------------------- | ------------------------------------------------------------------------------------- |
-| -90.0% |   -18 | 100.0% |  20 → 2 | `Hash#symbolize_keys` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/hash/keys.rb` |
-
 ##### `ActiveSupport::NumberHelper::NumberConverter#format_options` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`)
 
 | Change | Delta |  % | Samples | Caller                                                 | Location                                                                                          |
 | -----: | ----: | -: | ------: | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 |      — |     — |  — |       — | `ActiveSupport::NumberHelper::NumberConverter#options` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
+
+##### `Hash#transform_keys [c function]` (`<unknown>`)
+
+| Change | Delta |      % | Samples | Caller                | Location                                                                              |
+| -----: | ----: | -----: | ------: | --------------------- | ------------------------------------------------------------------------------------- |
+| -90.0% |   -18 | 100.0% |  20 → 2 | `Hash#symbolize_keys` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/hash/keys.rb` |
 
 ##### `I18n::Utils.except` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb`)
 
@@ -1241,6 +1240,12 @@ Callers with the largest change in contribution to each function's total samples
 | -65.2% |   -15 | 82.1% → 72.7% |  23 → 8 | `block in _app_views_statuses_index_html_erb___4544376073180091116_3128`                     | `<unknown>` |
 | -40.0% |    -2 | 17.9% → 27.3% |   5 → 3 | `#<Class:0xffff86726ec0>#_app_views_layouts_application_html_erb___2491431836859781413_3952` | `<unknown>` |
 
+##### `I18n::Backend::Fallbacks#translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`)
+
+| Change | Delta |  % | Samples | Caller                   | Location                                         |
+| -----: | ----: | -: | ------: | ------------------------ | ------------------------------------------------ |
+|      — |     — |  — |       — | `block in translate_key` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
+
 ##### `Kernel#dup [c function]` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Caller                                                                | Location                                                                                          |
@@ -1249,13 +1254,7 @@ Callers with the largest change in contribution to each function's total samples
 |  -75.0% |    -9 | 33.3% → 15.0% |  12 → 3 | `ActiveSupport::NumberHelper::NumberConverter#default_format_options` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
 |  -83.3% |    -5 |  16.7% → 5.0% |   6 → 1 | `ActionController::UrlFor#url_options`                                | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/url_for.rb`                  |
 | +100.0% |    +4 | 11.1% → 40.0% |   4 → 8 | `ActionDispatch::Journey::Format#evaluate`                            | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`                 |
-| +100.0% |    +2 |  5.6% → 20.0% |   2 → 4 | `Rails::HTML::PermitScrubber#tags=`                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
-
-##### `I18n::Backend::Fallbacks#translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`)
-
-| Change | Delta |  % | Samples | Caller                   | Location                                         |
-| -----: | ----: | -: | ------: | ------------------------ | ------------------------------------------------ |
-|      — |     — |  — |       — | `block in translate_key` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
+|     new |    +2 |  0.0% → 10.0% |   0 → 2 | `Rails::HTML::PermitScrubber#attributes=`                             | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                   |
 
 ##### `String#gsub! [c function]` (`<unknown>`)
 
@@ -1264,17 +1263,17 @@ Callers with the largest change in contribution to each function's total samples
 | removed |   -12 |  41.4% → 0.0% |  12 → 0 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
 |  -21.4% |    -3 | 48.3% → 78.6% | 14 → 11 | `Loofah::HTML5::Scrub.allowed_uri?`                             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                                 |
 
-##### `Hash#except [c function]` (`<unknown>`)
-
-| Change | Delta |      % | Samples | Caller               | Location                                               |
-| -----: | ----: | -----: | ------: | -------------------- | ------------------------------------------------------ |
-| -82.4% |   -14 | 100.0% |  17 → 3 | `I18n::Utils.except` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb` |
-
 ##### `ActionView::Helpers::NumberHelper#delegate_number_helper_method` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`)
 
 | Change | Delta |  % | Samples | Caller                                                    | Location                                                                           |
 | -----: | ----: | -: | ------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 |      — |     — |  — |       — | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb` |
+
+##### `Hash#except [c function]` (`<unknown>`)
+
+| Change | Delta |      % | Samples | Caller               | Location                                               |
+| -----: | ----: | -----: | ------: | -------------------- | ------------------------------------------------------ |
+| -82.4% |   -14 | 100.0% |  17 → 3 | `I18n::Utils.except` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb` |
 
 ##### `ActionView::Helpers::TagHelper#content_tag` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`)
 
@@ -1433,11 +1432,11 @@ Callers with the largest change in contribution to each function's total samples
 |      — |     — | 66.7% → — |   8 → — | `Enumerator#each [c function]`                                                                             | `<unknown>`                                                                                                    |
 |    new |     — |         — |       — | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`                                            | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
 
-##### `ActionView::ViewPaths#formats=` (`<unknown>`)
+##### `ActionController::Base::HelperMethods#protect_against_forgery?` (`<unknown>`)
 
-|  Change | Delta |             % | Samples | Caller                                       | Location                                                                             |
-| ------: | ----: | ------------: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------ |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `ActionController::Rendering#process_action` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/rendering.rb` |
+| Change | Delta |      % | Samples | Caller                                           | Location                                                                         |
+| -----: | ----: | -----: | ------: | ------------------------------------------------ | -------------------------------------------------------------------------------- |
+| -66.7% |    -2 | 100.0% |   3 → 1 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb` |
 
 ##### `ActionView::Helpers::ControllerHelper#response` (`<unknown>`)
 
@@ -1445,11 +1444,11 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | removed |    -2 | 100.0% → 0.0% |   2 → 0 | `ActionView::Helpers::AssetTagHelper#send_preload_links_header` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
 
-##### `ActionController::Base::HelperMethods#protect_against_forgery?` (`<unknown>`)
+##### `ActionView::ViewPaths#formats=` (`<unknown>`)
 
-| Change | Delta |      % | Samples | Caller                                           | Location                                                                         |
-| -----: | ----: | -----: | ------: | ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| -66.7% |    -2 | 100.0% |   3 → 1 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb` |
+|  Change | Delta |             % | Samples | Caller                                       | Location                                                                             |
+| ------: | ----: | ------------: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `ActionController::Rendering#process_action` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/rendering.rb` |
 
 ##### `<compiled>` (`<unknown>`)
 
@@ -1457,11 +1456,41 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -: | ------: | -------------------------- | ----------- |
 | removed |     — |  — |       — | `Kernel#eval [c function]` | `<unknown>` |
 
+##### `AbstractController::Base.config` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                                            | Location    |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::Base.default_static_extension` | `<unknown>` |
+
 ##### `ActionController::Base#_renderers` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Caller                                                      | Location                                                                             |
 | ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::Renderers#_render_to_body_with_renderer` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb` |
+
+##### `ActionController::Base#allow_forgery_protection` (`<unknown>`)
+
+| Change | Delta |      % | Samples | Caller                                                                | Location                                                                                            |
+| -----: | ----: | -----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| -50.0% |    -1 | 100.0% |   2 → 1 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb` |
+
+##### `ActionController::Base#default_url_options` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                                                        | Location                                                                           |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::Routing::UrlFor#optimize_routes_generation?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/url_for.rb` |
+
+##### `ActionController::Base._renderers` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                              | Location    |
+| ------: | ----: | ------------: | ------: | ----------------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::Base#_renderers` | `<unknown>` |
+
+##### `ActionController::Base.default_static_extension` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                                                | Location                                                                             |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::FileHandler#each_candidate_filepath` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
 
 ##### `ActionController::Metal#content_type=` (`<unknown>`)
 
@@ -1475,48 +1504,11 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::RequestForgeryProtection#non_xhr_javascript_response?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
 
-##### `ActionController::Base#allow_forgery_protection` (`<unknown>`)
-
-| Change | Delta |      % | Samples | Caller                                                                | Location                                                                                            |
-| -----: | ----: | -----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| -50.0% |    -1 | 100.0% |   2 → 1 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb` |
-
 ##### `ActionController::Metal#session` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Caller                                                                | Location                                                                                              |
 | ------: | ----: | ------------: | ------: | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
-
-##### `ActionController::Base.default_static_extension` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                                                | Location                                                                             |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::FileHandler#each_candidate_filepath` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
-
-##### `ActionController::Base#default_url_options` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                                                        | Location                                                                           |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::Routing::UrlFor#optimize_routes_generation?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/url_for.rb` |
-
-##### `Array#map` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                                                    | Location                                                                              |
-| ------: | ----: | ------------: | ------: | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-|  -40.0% |    -2 | 83.3% → 60.0% |   5 → 3 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb` |
-| +100.0% |    +1 | 16.7% → 40.0% |   1 → 2 | `ActiveSupport::BroadcastLogger#dispatch`                 | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/broadcast_logger.rb`   |
-
-##### `ActionView::LookupContext::Accessors#formats=` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                               | Location                                                                      |
-| ------: | ----: | ------------: | ------: | ------------------------------------ | ----------------------------------------------------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionView::LookupContext#formats=` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/lookup_context.rb` |
-
-##### `Array#select` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                                                      | Location                                                                         |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionView::FileSystemResolver#filter_and_sort_by_details` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/template/resolver.rb` |
 
 ##### `ActionDispatch::Callbacks#__callbacks` (`<unknown>`)
 
@@ -1524,23 +1516,29 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------ |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/callbacks.rb` |
 
+##### `ActionView::LookupContext::Accessors#formats=` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                               | Location                                                                      |
+| ------: | ----: | ------------: | ------: | ------------------------------------ | ----------------------------------------------------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionView::LookupContext#formats=` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/lookup_context.rb` |
+
 ##### `ActiveSupport::NumberHelper::NumberConverter#namespace` (`<unknown>`)
 
 |  Change | Delta |            % | Samples | Caller                                                             | Location                                                                                            |
 | ------: | ----: | -----------: | ------: | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
 
-##### `Hash#initialize` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter#validate_float` (`<unknown>`)
 
-|  Change | Delta |             % | Samples | Caller                                         | Location                                                                             |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActiveSupport::InheritableOptions#initialize` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/ordered_options.rb` |
+|  Change | Delta |             % | Samples | Caller                                                         | Location    |
+| ------: | ----: | ------------: | ------: | -------------------------------------------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActiveSupport::NumberHelper::NumberConverter#validate_float?` | `<unknown>` |
 
-##### `AbstractController::Base.config` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter.validate_float` (`<unknown>`)
 
-|  Change | Delta |             % | Samples | Caller                                            | Location    |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------- | ----------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::Base.default_static_extension` | `<unknown>` |
+|  Change | Delta |             % | Samples | Caller                                                        | Location    |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActiveSupport::NumberHelper::NumberConverter#validate_float` | `<unknown>` |
 
 #### Callees
 
@@ -1559,19 +1557,19 @@ Callees with the largest change in contribution to each function's total samples
 |  Change | Delta |           % | Samples | Callee                                | Location                                                                                |
 | ------: | ----: | ----------: | ------: | ------------------------------------- | --------------------------------------------------------------------------------------- |
 | removed |    -1 | 1.0% → 0.0% |   1 → 0 | `Nokogiri::VersionInfo#to_hash`       | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
-|       — |     — |           — |       — | `block (2 levels) in replace_require` | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                             |
 |     new |     — |           — |       — | `Kernel#require`                      | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb`                 |
+|       — |     — |           — |       — | `block (2 levels) in replace_require` | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                             |
 |       — |     — |           — |       — | `Kernel#require`                      | `<unknown>`                                                                             |
 
 ##### `Kernel.require [c function]` (`<unknown>`)
 
 |  Change | Delta |           % | Samples | Callee                                                     | Location                                                                                                |
 | ------: | ----: | ----------: | ------: | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+|     new |    +1 | 0.0% → 1.2% |   0 → 1 | `ActiveSupport::Autoload#autoload`                         | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/dependencies/autoload.rb`                |
+|     new |    +1 | 0.0% → 1.2% |   0 → 1 | `Concurrent::Synchronization::Object.safe_initialization!` | `/usr/local/bundle/gems/concurrent-ruby-1.3.8/lib/concurrent-ruby/concurrent/synchronization/object.rb` |
 | removed |    -1 | 2.8% → 0.0% |   1 → 0 | `Kernel#extend [c function]`                               | `<unknown>`                                                                                             |
 |     new |    +1 | 0.0% → 1.2% |   0 → 1 | `Module#include [c function]`                              | `<unknown>`                                                                                             |
 |     new |    +1 | 0.0% → 1.2% |   0 → 1 | `Module#mattr_accessor`                                    | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/module/attribute_accessors.rb`  |
-|     new |    +1 | 0.0% → 1.2% |   0 → 1 | `ActiveSupport::Autoload#autoload`                         | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/dependencies/autoload.rb`                |
-|     new |    +1 | 0.0% → 1.2% |   0 → 1 | `Concurrent::Synchronization::Object.safe_initialization!` | `/usr/local/bundle/gems/concurrent-ruby-1.3.8/lib/concurrent-ruby/concurrent/synchronization/object.rb` |
 
 ##### `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb`)
 
@@ -1579,9 +1577,9 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ---------------------------- | ----------- |
 | removed |   -12 |  50.0% → 0.0% |  12 → 0 | `String#gsub! [c function]`  | `<unknown>` |
 |     new |    +8 |  0.0% → 16.0% |   0 → 8 | `Array#join [c function]`    | `<unknown>` |
+|     new |    +3 |   0.0% → 6.0% |   0 → 3 | `Array#compact [c function]` | `<unknown>` |
 | +300.0% |    +3 |   4.2% → 8.0% |   1 → 4 | `Integer#to_s [c function]`  | `<unknown>` |
 |  +27.3% |    +3 | 45.8% → 28.0% | 11 → 14 | `String#split [c function]`  | `<unknown>` |
-|     new |    +3 |   0.0% → 6.0% |   0 → 3 | `Array#compact [c function]` | `<unknown>` |
 
 ##### `Nokogiri::HTML5::Node#write_to` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`)
 
@@ -1590,8 +1588,8 @@ Callees with the largest change in contribution to each function's total samples
 |  +26.4% |   +14 | 53.5% → 53.6% | 53 → 67 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
 | +200.0% |   +10 |  5.1% → 12.0% |  5 → 15 | `Kernel#lambda [c function]`                               | `<unknown>` |
 |  -26.3% |    -5 | 19.2% → 11.2% | 19 → 14 | `String#encode [c function]`                               | `<unknown>` |
-| removed |    -1 |   1.0% → 0.0% |   1 → 0 | `String#* [c function]`                                    | `<unknown>` |
 |     new |    +1 |   0.0% → 0.8% |   0 → 1 | `Kernel#block_given? [c function]`                         | `<unknown>` |
+| removed |    -1 |   1.0% → 0.0% |   1 → 0 | `String#* [c function]`                                    | `<unknown>` |
 
 ##### `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`<unknown>`)
 
@@ -1611,11 +1609,12 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -1 | 12.5% → 0.0% |   1 → 0 | `ActionView::Helpers::UrlHelper#url_target`                         | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb` |
 |       — |     — |    — → 86.7% |  — → 26 | `ActionView::Helpers::TagHelper#content_tag`                        | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb`   |
 
-##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
+##### `I18n::Backend::Simple::Implementation#lookup` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`)
 
-| Change | Delta |  % | Samples | Callee                                             | Location    |
-| -----: | ----: | -: | ------: | -------------------------------------------------- | ----------- |
-|      — |     — |  — |       — | `Nokogiri::XML::Node#internal_subset [c function]` | `<unknown>` |
+|  Change | Delta |             % | Samples | Callee                           | Location                                         |
+| ------: | ----: | ------------: | ------: | -------------------------------- | ------------------------------------------------ |
+| +360.0% |   +18 | 83.3% → 95.8% |  5 → 23 | `I18n::Base#normalize_keys`      | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
+|       — |     — |             — |       — | `Enumerable#inject [c function]` | `<unknown>`                                      |
 
 ##### `I18n::Base#normalize_keys` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb`)
 
@@ -1623,13 +1622,6 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ------------------------------ | ------------------------------------------------ |
 | +700.0% |    +7 | 20.0% → 34.8% |   1 → 8 | `I18n::Base#default_separator` | `<unknown>`                                      |
 | +200.0% |    +6 | 60.0% → 39.1% |   3 → 9 | `I18n::Base#normalize_key`     | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
-
-##### `I18n::Backend::Simple::Implementation#lookup` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/simple.rb`)
-
-|  Change | Delta |             % | Samples | Callee                           | Location                                         |
-| ------: | ----: | ------------: | ------: | -------------------------------- | ------------------------------------------------ |
-| +360.0% |   +18 | 83.3% → 95.8% |  5 → 23 | `I18n::Base#normalize_keys`      | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
-|       — |     — |             — |       — | `Enumerable#inject [c function]` | `<unknown>`                                      |
 
 ##### `Loofah::ScrubBehavior::Node#scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
@@ -1639,6 +1631,12 @@ Callees with the largest change in contribution to each function's total samples
 |       — |     — |             — |       — | `Loofah::Scrubber#traverse`                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
 |       — |     — |             — |       — | `Loofah::ScrubBehavior::NodeSet#scrub!`     | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
 |       — |     — |             — |       — | `Nokogiri::XML::Node#children [c function]` | `<unknown>`                                                   |
+
+##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
+
+| Change | Delta |  % | Samples | Callee                                             | Location    |
+| -----: | ----: | -: | ------: | -------------------------------------------------- | ----------- |
+|      — |     — |  — |       — | `Nokogiri::XML::Node#internal_subset [c function]` | `<unknown>` |
 
 ##### `Loofah::HtmlFragmentBehavior::ClassMethods#parse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
@@ -1670,6 +1668,12 @@ Callees with the largest change in contribution to each function's total samples
 | +33.3% |    +2 |         16.7% |   6 → 8 | `Rails::HTML::PermitScrubber#keep_node?`       | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb` |
 |      — |     — |             — |       — | `Rails::HTML::PermitScrubber#scrub_attributes` | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb` |
 
+##### `ActionDispatch::Journey::Format::Parameter#escape` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
+
+|  Change | Delta |      % | Samples | Callee                    | Location                                                                          |
+| ------: | ----: | -----: | ------: | ------------------------- | --------------------------------------------------------------------------------- |
+| +137.5% |   +11 | 100.0% |  8 → 19 | `block in <class:Format>` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb` |
+
 ##### `ActionDispatch::Journey::Router::Utils.escape_segment` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb`)
 
 |  Change | Delta |      % | Samples | Callee                                                              | Location                                                                              |
@@ -1682,12 +1686,6 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | +180.0% |    +9 | 62.5% → 73.7% |  5 → 14 | `String#gsub [c function]`                                  | `<unknown>`                                                                           |
 |  +66.7% |    +2 | 37.5% → 26.3% |   3 → 5 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router/utils.rb` |
-
-##### `ActionDispatch::Journey::Format::Parameter#escape` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
-
-|  Change | Delta |      % | Samples | Callee                    | Location                                                                          |
-| ------: | ----: | -----: | ------: | ------------------------- | --------------------------------------------------------------------------------- |
-| +137.5% |   +11 | 100.0% |  8 → 19 | `block in <class:Format>` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb` |
 
 ##### `block in <class:Format>` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/visitors.rb`)
 
@@ -1740,8 +1738,8 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Callee                                                    | Location                                                                                           |
 | -----: | ----: | ------------: | ------: | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 |    new |    +2 |   0.0% → 9.1% |   0 → 2 | `Hash#key? [c function]`                                  | `<unknown>`                                                                                        |
-| +50.0% |    +1 | 16.7% → 13.6% |   2 → 3 | `Nokogiri::HTML5.read_and_encode`                         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5.rb`                   |
 |    new |    +1 |   0.0% → 4.5% |   0 → 1 | `Hash#delete [c function]`                                | `<unknown>`                                                                                        |
+| +50.0% |    +1 | 16.7% → 13.6% |   2 → 3 | `Nokogiri::HTML5.read_and_encode`                         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5.rb`                   |
 |      — |     — |             — |       — | `Nokogiri::Gumbo.fragment [c function]`                   | `<unknown>`                                                                                        |
 |    new |     — |             — |       — | `Nokogiri::HTML5::DocumentFragment#noscript_parsing_mode` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
 
@@ -1757,8 +1755,8 @@ Callees with the largest change in contribution to each function's total samples
 
 | Change | Delta |             % | Samples | Callee                       | Location                                                                                |
 | -----: | ----: | ------------: | ------: | ---------------------------- | --------------------------------------------------------------------------------------- |
-| +83.3% |    +5 | 46.2% → 52.4% |  6 → 11 | `Nokogiri::XML::Node#cdata?` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`     |
 |    new |    +5 |  0.0% → 23.8% |   0 → 5 | `Nokogiri.jruby?`            | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
+| +83.3% |    +5 | 46.2% → 52.4% |  6 → 11 | `Nokogiri::XML::Node#cdata?` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`     |
 
 ##### `SecureRandom.gen_random_urandom` (`/usr/local/bundle/gems/securerandom-0.4.1/lib/securerandom.rb`)
 
@@ -1779,6 +1777,12 @@ Callees with the largest change in contribution to each function's total samples
 | +75.0% |    +3 | 66.7% → 53.8% |   4 → 7 | `Fiber.[] [c function]`      | `<unknown>` |
 |    new |    +2 |  0.0% → 15.4% |   0 → 2 | `Fiber.current [c function]` | `<unknown>` |
 
+##### `Loofah::HTML5::Scrub.prefixed_attribute_name` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`)
+
+|  Change | Delta |             % | Samples | Callee                                       | Location    |
+| ------: | ----: | ------------: | ------: | -------------------------------------------- | ----------- |
+| +200.0% |    +2 | 33.3% → 30.0% |   1 → 3 | `Nokogiri::XML::Node#node_name [c function]` | `<unknown>` |
+
 ##### `I18n::Base#default_separator` (`<unknown>`)
 
 |  Change | Delta |              % | Samples | Callee                           | Location                                                |
@@ -1792,11 +1796,11 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -: | ------: | ---------------------------- | ---------------------------------------------------------------------------------- |
 |      — |     — |  — |       — | `block in define_url_helper` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb` |
 
-##### `ActiveSupport::BroadcastLogger#info` (`<unknown>`)
+##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
 
-|  Change | Delta |      % | Samples | Callee                                    | Location                                                                            |
-| ------: | ----: | -----: | ------: | ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| +200.0% |    +2 | 100.0% |   1 → 3 | `ActiveSupport::BroadcastLogger#dispatch` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/broadcast_logger.rb` |
+| Change | Delta |            % | Samples | Callee                                         | Location                                                                           |
+| -----: | ----: | -----------: | ------: | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/ordered_options.rb` |
 
 ##### `ActionController::Base.logger` (`<unknown>`)
 
@@ -1804,11 +1808,11 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----------: | ------: | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/ordered_options.rb` |
 
-##### `ActionController::Base#csrf_token_storage_strategy` (`<unknown>`)
+##### `ActiveSupport::BroadcastLogger#info` (`<unknown>`)
 
-| Change | Delta |            % | Samples | Callee                                         | Location                                                                           |
-| -----: | ----: | -----------: | ------: | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/ordered_options.rb` |
+|  Change | Delta |      % | Samples | Callee                                    | Location                                                                            |
+| ------: | ----: | -----: | ------: | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| +200.0% |    +2 | 100.0% |   1 → 3 | `ActiveSupport::BroadcastLogger#dispatch` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/broadcast_logger.rb` |
 
 ##### `#<Class:0xffff86726ec0>#_app_views_layouts_application_html_erb___2491431836859781413_3952` (`<unknown>`)
 
@@ -1830,10 +1834,10 @@ Callees with the largest change in contribution to each function's total samples
 
 |  Change | Delta |             % | Samples | Callee                        | Location                                                                                |
 | ------: | ----: | ------------: | ------: | ----------------------------- | --------------------------------------------------------------------------------------- |
-|  +50.0% |    +1 | 66.7% → 75.0% |   2 → 3 | `block in call`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb`         |
 | removed |    -1 |  33.3% → 0.0% |   1 → 0 | `block (2 levels) in to_hash` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
-| removed |     — |             — |       — | `block in to_hash`            | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
+|  +50.0% |    +1 | 66.7% → 75.0% |   2 → 3 | `block in call`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb`         |
 |     new |     — |             — |       — | `block in run!`               | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/execution_wrapper.rb`    |
+| removed |     — |             — |       — | `block in to_hash`            | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
 
 ##### `Array#each` (`<unknown>`)
 
@@ -1909,12 +1913,6 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------ |
 | -62.5% |    -5 | 28.6% → 27.3% |   8 → 3 | `ActiveSupport::CoreExt::ERBUtil#html_escape` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/core_ext/erb/util.rb` |
 
-##### `Kernel#dup [c function]` (`<unknown>`)
-
-| Change | Delta |             % | Samples | Callee                               | Location    |
-| -----: | ----: | ------------: | ------: | ------------------------------------ | ----------- |
-| -30.0% |    -3 | 27.8% → 35.0% |  10 → 7 | `Kernel#initialize_dup [c function]` | `<unknown>` |
-
 ##### `I18n::Backend::Fallbacks#translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`)
 
 |  Change | Delta |             % | Samples | Callee                                                 | Location                                                           |
@@ -1924,6 +1922,12 @@ Callees with the largest change in contribution to each function's total samples
 |       — |     — |             — |       — | `Array#each`                                           | `<unknown>`                                                        |
 |       — |     — |             — |       — | `I18n::Backend::Fallbacks#extract_non_symbol_default!` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb` |
 | removed |     — |             — |       — | `Hash#fetch [c function]`                              | `<unknown>`                                                        |
+
+##### `Kernel#dup [c function]` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Callee                               | Location    |
+| -----: | ----: | ------------: | ------: | ------------------------------------ | ----------- |
+| -30.0% |    -3 | 27.8% → 35.0% |  10 → 7 | `Kernel#initialize_dup [c function]` | `<unknown>` |
 
 ##### `ActionView::Helpers::NumberHelper#delegate_number_helper_method` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`)
 
@@ -2046,17 +2050,17 @@ Callees with the largest change in contribution to each function's total samples
 | -66.7% |    -2 | 25.0% → 50.0% |   3 → 1 | `block in parameterize_args` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb` |
 |      — |     — |     66.7% → — |   8 → — | `block in parse`             | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb`   |
 
-##### `ActionView::ViewPaths#formats=` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Callee                               | Location                                                                      |
-| ------: | ----: | ------------: | ------: | ------------------------------------ | ----------------------------------------------------------------------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `ActionView::LookupContext#formats=` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/lookup_context.rb` |
-
 ##### `ActionController::Base::HelperMethods#protect_against_forgery?` (`<unknown>`)
 
 | Change | Delta |      % | Samples | Callee                                                                | Location                                                                                            |
 | -----: | ----: | -----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | -66.7% |    -2 | 100.0% |   3 → 1 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb` |
+
+##### `ActionView::ViewPaths#formats=` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Callee                               | Location                                                                      |
+| ------: | ----: | ------------: | ------: | ------------------------------------ | ----------------------------------------------------------------------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `ActionView::LookupContext#formats=` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/lookup_context.rb` |
 
 ##### `<compiled>` (`<unknown>`)
 
@@ -2070,18 +2074,6 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ----------------------------------- | ----------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionController::Base._renderers` | `<unknown>` |
 
-##### `ActionController::Metal#content_type=` (`<unknown>`)
-
-| Change | Delta |      % | Samples | Callee                                   | Location                                                                       |
-| -----: | ----: | -----: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------ |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `ActionDispatch::Response#content_type=` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/response.rb` |
-
-##### `ActionController::Metal#media_type` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Callee                                | Location                                                                         |
-| ------: | ----: | ------------: | ------: | ------------------------------------- | -------------------------------------------------------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::Response#media_type` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb` |
-
 ##### `ActionController::Base#allow_forgery_protection` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Callee                                         | Location                                                                             |
@@ -2094,14 +2086,32 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | --------------------------------- | ----------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `AbstractController::Base.config` | `<unknown>` |
 
-##### `Array#map` (`<unknown>`)
+##### `ActionController::Metal#content_type=` (`<unknown>`)
 
-| Change | Delta |             % | Samples | Callee                         | Location                                                                              |
-| -----: | ----: | ------------: | ------: | ------------------------------ | ------------------------------------------------------------------------------------- |
-| -25.0% |    -1 | 66.7% → 60.0% |   4 → 3 | `block in stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb` |
+| Change | Delta |      % | Samples | Callee                                   | Location                                                                       |
+| -----: | ----: | -----: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| -33.3% |    -1 | 100.0% |   3 → 2 | `ActionDispatch::Response#content_type=` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/response.rb` |
+
+##### `ActionController::Metal#media_type` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Callee                                | Location                                                                         |
+| ------: | ----: | ------------: | ------: | ------------------------------------- | -------------------------------------------------------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActionDispatch::Response#media_type` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb` |
 
 ##### `ActiveSupport::NumberHelper::NumberConverter#namespace` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Callee                                                   | Location    |
 | -----: | ----: | ------------: | ------: | -------------------------------------------------------- | ----------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `ActiveSupport::NumberHelper::NumberConverter.namespace` | `<unknown>` |
+
+##### `ActiveSupport::NumberHelper::NumberConverter#validate_float` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Callee                                                        | Location    |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ActiveSupport::NumberHelper::NumberConverter.validate_float` | `<unknown>` |
+
+##### `ActiveSupport::NumberHelper::NumberConverter.validate_float` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Callee              | Location                                                                             |
+| ------: | ----: | ------------: | ------: | ------------------- | ------------------------------------------------------------------------------------ |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `block in redefine` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/class_attribute.rb` |

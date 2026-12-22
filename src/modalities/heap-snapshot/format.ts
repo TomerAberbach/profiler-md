@@ -1,4 +1,5 @@
 import type { RootContent } from 'mdast'
+import { compareStrings } from '../../helpers/compare.ts'
 import { formatBytes, formatBytesDelta } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import {
@@ -15,13 +16,14 @@ import type { FileReference, SourceLocation } from '../../location.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
-import { mapDiff } from '../diff.ts'
+import { compareDiffs, mapDiff } from '../diff.ts'
 import type { Diff } from '../diff.ts'
 import { formatBaseURLNote } from '../format.ts'
 import { BYTES_METRIC } from '../metrics.ts'
 import {
   breakdownLimit,
   breakdownSentence,
+  compareNamed,
   formatBreakdown,
   formatRanking,
   FUNCTION_NOUN,
@@ -69,6 +71,7 @@ import type {
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
+  RetainerGroup,
 } from './diff.ts'
 import {
   categoryColumns,
@@ -319,6 +322,7 @@ const formatLargestConstructors = (view: HeapSnapshotView): Block => {
         ranksZeros: true,
         categories,
         selfValueNoun: `self size`,
+        compareTied: compareNamed,
         formatEntities: ranked =>
           formatRows(
             view,
@@ -413,10 +417,10 @@ const formatRetainerPaths = (
           hasSize(current!, size),
         ),
         breakdownLimit(view.options),
-        // A snapshot's groups of 0 B keep the order it records them in.
         view.type === `single`
           ? ({ current }) => size.sizeOf(current!)
           : group => groupChange(group, size),
+        compareRetainerGroups(view.shownPaths.paths),
       ).map(group =>
         mapDiff(group, (group, side) => ({
           size: size.sizeOf(group),
@@ -431,6 +435,13 @@ const formatRetainerPaths = (
       ),
     columns: constructorRetainerGroupColumns,
   })
+
+const compareRetainerGroups = (paths: RetainerPaths) =>
+  compareDiffs<RetainerGroup>(
+    (left, right) =>
+      compareNamed(left.node ?? {}, right.node ?? {}) ||
+      paths.compare(left.path, right.path),
+  )
 
 /**
  * The change in a group's size, or in its nodes where the size did not change,
@@ -477,6 +488,7 @@ const formatLargestFunctions = (view: HeapSnapshotView): Block =>
     entities: view.sides.functions.filter(fn => showsEntity(view, fn)),
     valueOf: (fn: DiffedHeapSnapshotEntity) => fn.retainedSize,
     ranksZeros: true,
+    compareTied: compareNamed,
     formatEntities: ranked =>
       formatRows(
         view,
@@ -499,20 +511,62 @@ const functionRowOf = (
   size: entity.retainedSize,
   total: snapshot.heldSize,
   selfSize: entity.selfSize,
-  ...pathCellsOf(entity, snapshot, shownPaths),
+  ...pathCellsOf(
+    entity,
+    largestInstanceOrdinals(entity, snapshot),
+    snapshot,
+    shownPaths,
+  ),
 })
 
+const largestInstanceOrdinals = (
+  { instanceOrdinals }: AggregatedHeapSnapshotRetainingEntity,
+  { retainedSizeOf }: AggregatedHeapSnapshot,
+): number[] => {
+  const largest = instanceOrdinals.reduce(
+    (size, ordinal) => Math.max(size, retainedSizeOf(ordinal)),
+    0,
+  )
+  return instanceOrdinals.filter(ordinal => retainedSizeOf(ordinal) === largest)
+}
+
 const pathCellsOf = (
-  { id, instanceOrdinals }: { id: number; instanceOrdinals: number[] },
+  { instanceOrdinals }: { instanceOrdinals: number[] },
+  exampleOrdinals: number[],
   snapshot: AggregatedHeapSnapshot,
   shownPaths: ShownRetainerPaths,
-): Pick<FunctionRow, `instanceCount` | `pathCount` | `examplePath`> => ({
-  instanceCount: instanceOrdinals.length,
-  pathCount: new Set(
-    instanceOrdinals.map(shownPaths.paths.pathOfNodeIn(snapshot)),
-  ).size,
-  examplePath: shownPaths.ofNode(snapshot, id),
-})
+): Pick<FunctionRow, `instanceCount` | `pathCount` | `examplePath`> => {
+  const { nodeOrdinal, path } = mostSharedPath(
+    exampleOrdinals,
+    snapshot,
+    shownPaths.paths,
+  )
+  return {
+    instanceCount: instanceOrdinals.length,
+    pathCount: new Set(
+      instanceOrdinals.map(shownPaths.paths.pathOfNodeIn(snapshot)),
+    ).size,
+    examplePath: shownPaths.ofPath(snapshot.retainerOf(nodeOrdinal), path),
+  }
+}
+
+/**
+ * The retainer path that the most of the nodes share, and the first of them on
+ * it.
+ */
+const mostSharedPath = (
+  nodeOrdinals: number[],
+  snapshot: AggregatedHeapSnapshot,
+  paths: RetainerPaths,
+): { nodeOrdinal: number; path: number } => {
+  const [path, ordinals] = selectTopN(
+    [...Map.groupBy(nodeOrdinals, paths.pathOfNodeIn(snapshot))],
+    1,
+    ([, ordinals]) => ordinals.length,
+    ([left], [right]) => paths.compare(left, right),
+  )[0]!
+  return { nodeOrdinal: ordinals[0]!, path }
+}
 
 /**
  * A diff groups the retained nodes by what stays the same across its sides, so
@@ -555,10 +609,15 @@ const retainedNodeRows = (
   fn: AggregatedHeapSnapshotRetainingEntity,
 ): Diff<RetainedRow>[] => {
   const functionName = formatRetainerName(fn, options)
+  const pathOf = shownPaths.paths.pathOfNodeIn(snapshot)
   return selectTopN(
     [...shownRetainedNodes(fn, snapshot, options)],
     breakdownLimit(options),
     ({ node }) => node.selfSize,
+    ({ node: left }, { node: right }) =>
+      compareNamed(left, right) ||
+      shownPaths.paths.compare(pathOf(left.id), pathOf(right.id)) ||
+      right.retainedSize - left.retainedSize,
   ).map(retainedNode => ({
     current: {
       entity: retainedNode.node,
@@ -579,6 +638,7 @@ const retainedNodeGroupRows = (
     matchFunctionRetainedNodeGroups(sides, fn, withinPaths, options),
     breakdownLimit(options),
     ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
+    compareRetainerGroups(withinPaths),
   ).map(group =>
     mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
       entity: node!,
@@ -599,6 +659,21 @@ const formatLargestStrings = (view: HeapSnapshotView): Block => {
           current,
         }))
       : matchStrings(sides, shownPaths.paths, options)
+  const stringToExamplePath = new Map<HeapSnapshotStringDiff, number>()
+  const examplePathOf = (string: HeapSnapshotStringDiff): number => {
+    let path = stringToExamplePath.get(string)
+    if (path === undefined) {
+      const side = string.current ? `current` : `base`
+      const { instanceOrdinals } = string[side]!
+      ;({ path } = mostSharedPath(
+        instanceOrdinals,
+        sides[side],
+        shownPaths.paths,
+      ))
+      stringToExamplePath.set(string, path)
+    }
+    return path
+  }
   return formatRanking(view, {
     title: `Largest strings`,
     nouns: { singular: `string`, plural: `Strings` },
@@ -613,6 +688,9 @@ const formatLargestStrings = (view: HeapSnapshotView): Block => {
       ({ selfSize }) => selfSize,
     ),
     selfValueNoun: `self size`,
+    compareTied: (left, right) =>
+      compareStringNames(left, right) ||
+      shownPaths.paths.compare(examplePathOf(left), examplePathOf(right)),
     formatEntities: (ranked, shown) =>
       formatRows(
         view,
@@ -628,6 +706,10 @@ const formatLargestStrings = (view: HeapSnapshotView): Block => {
       ),
   })
 }
+
+const compareStringNames = compareDiffs<MergedHeapSnapshotString>(
+  (left, right) => compareStrings(left.name ?? ``, right.name ?? ``),
+)
 
 /**
  * Merges the strings that share a value. Merges those without a known value only
@@ -663,7 +745,7 @@ const stringRowOf = (
   name: entity.name,
   size: entity.selfSize,
   total: snapshot.heldSize,
-  ...pathCellsOf(entity, snapshot, shownPaths),
+  ...pathCellsOf(entity, entity.instanceOrdinals, snapshot, shownPaths),
 })
 
 const formatEntityName = (

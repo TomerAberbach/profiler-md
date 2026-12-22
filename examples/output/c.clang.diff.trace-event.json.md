@@ -44,7 +44,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +63.9% |  +1.64ms |   0.3% → 0.4% |     2.6ms → 4.2ms |     4 → 6 |   0.6ms → 0.7ms |     0.8ms → 0.9ms | `SLPVectorizerPass`                                                                           |
 |  +90.6% |  +1.41ms |   0.2% → 0.3% |     1.6ms → 3.0ms |   20 → 31 |           0.1ms |     0.9ms → 1.0ms | `ParseDeclarationOrFunctionDefinition`                                                        |
 |     new |  +1.10ms |   0.0% → 0.1% |       0ms → 1.1ms |     0 → 2 |     0ms → 0.6ms |       0ms → 0.6ms | `LoopFullUnrollPass`                                                                          |
-|  +32.3% |  +0.85ms |          0.4% |     2.6ms → 3.5ms |         1 |   2.6ms → 3.5ms |     2.6ms → 3.5ms | `ExecuteCompiler`                                                                             |
+|  +32.3% |  +0.84ms |          0.4% |     2.6ms → 3.5ms |         1 |   2.6ms → 3.5ms |     2.6ms → 3.5ms | `ExecuteCompiler`                                                                             |
 |  +24.0% |  +0.75ms |          0.4% |     3.1ms → 3.9ms |         5 |   0.6ms → 0.8ms |     0.9ms → 1.1ms | `CodeGen Function`                                                                            |
 |  +51.7% |  +0.71ms |          0.2% |     1.4ms → 2.1ms |         1 |   1.4ms → 2.1ms |     1.4ms → 2.1ms | `Backend`                                                                                     |
 
@@ -67,7 +67,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +55.2% |  +1.69ms |   0.4% → 0.5% |     3.1ms → 4.7ms |     3 → 5 |   1.0ms → 0.9ms |     1.4ms → 1.6ms | `LoopVectorizePass`                                                                           |
 |  +63.9% |  +1.64ms |   0.3% → 0.4% |     2.6ms → 4.2ms |     4 → 6 |   0.6ms → 0.7ms |     0.8ms → 0.9ms | `SLPVectorizerPass`                                                                           |
 |     new |  +1.10ms |   0.0% → 0.1% |       0ms → 1.1ms |     0 → 2 |     0ms → 0.6ms |       0ms → 0.6ms | `LoopFullUnrollPass`                                                                          |
-|  +32.3% |  +0.85ms |          0.4% |     2.6ms → 3.5ms |         1 |   2.6ms → 3.5ms |     2.6ms → 3.5ms | `ExecuteCompiler`                                                                             |
+|  +32.3% |  +0.84ms |          0.4% |     2.6ms → 3.5ms |         1 |   2.6ms → 3.5ms |     2.6ms → 3.5ms | `ExecuteCompiler`                                                                             |
 |  +24.0% |  +0.75ms |          0.4% |     3.1ms → 3.9ms |         5 |   0.6ms → 0.8ms |     0.9ms → 1.1ms | `CodeGen Function`                                                                            |
 |  +51.7% |  +0.71ms |          0.2% |     1.4ms → 2.1ms |         1 |   1.4ms → 2.1ms |     1.4ms → 2.1ms | `Backend`                                                                                     |
 |     new |  +0.59ms |   0.0% → 0.1% |       0ms → 0.6ms |     0 → 1 |     0ms → 0.6ms |       0ms → 0.6ms | `RunLoopPass`                                                                                 |
@@ -89,7 +89,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 | Change |    Delta |           % |          Time | Count |          Mean |           Max | Span               |
 | -----: | -------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
 |  -4.8% |  -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
-|  -1.2% |  -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
+|  -1.2% |  -0.08ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
 | -28.7% |  -0.05ms |       <0.1% | 0.2ms → 0.1ms |     1 | 0.2ms → 0.1ms | 0.2ms → 0.1ms | `SimplifyCFGPass`  |
 |  -6.5% | -38.00µs |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
 
@@ -234,7 +234,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent      |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-|  -1.2% | -0.09ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `Optimizer` |
+|  -1.2% | -0.08ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `Optimizer` |
 
 ##### `SimplifyCFGPass`
 
@@ -319,7 +319,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 | -----: | -------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
 |  -4.8% |  -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
 | -11.7% |  -0.09ms |        0.1% | 0.8ms → 0.7ms |     1 | 0.8ms → 0.7ms | 0.8ms → 0.7ms | `SimplifyCFGPass`  |
-|  -1.2% |  -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
+|  -1.2% |  -0.08ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
 |  -6.5% | -38.00µs |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
 
 #### Attribute values
@@ -498,7 +498,7 @@ Attribute values with the largest change in contribution to each span's total ti
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Attribute | Value      |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------- | ---------- |
-|  -1.2% | -0.09ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `detail`  | `[module]` |
+|  -1.2% | -0.08ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `detail`  | `[module]` |
 
 ##### `TargetIRAnalysis`
 
@@ -658,7 +658,7 @@ Threads with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread  |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------- |
-|  -1.2% | -0.09ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `clang` |
+|  -1.2% | -0.08ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `clang` |
 
 ##### `TargetIRAnalysis`
 
@@ -813,7 +813,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent      |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------- |
-|  -1.2% | -0.09ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `Optimizer` |
+|  -1.2% | -0.08ms | 100.0% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `Optimizer` |
 
 ##### `TargetIRAnalysis`
 
@@ -972,14 +972,14 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | +100.0% |    +6 |   0.8% → 1.4% |    6 → 12 | `InlinerPass`                                                                                 |
 |  +80.0% |    +4 |   0.7% → 1.0% |     5 → 9 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  +20.0% |    +2 |          1.4% |   10 → 12 | `GVNPass`                                                                                     |
+|     new |    +2 |   0.0% → 0.2% |     0 → 2 | `LoopFullUnrollPass`                                                                          |
 |  +66.7% |    +2 |   0.4% → 0.6% |     3 → 5 | `LoopVectorizePass`                                                                           |
 |  +50.0% |    +2 |   0.6% → 0.7% |     4 → 6 | `SLPVectorizerPass`                                                                           |
-|     new |    +2 |   0.0% → 0.2% |     0 → 2 | `LoopFullUnrollPass`                                                                          |
-|   +7.7% |    +1 |   1.8% → 1.6% |   13 → 14 | `FunctionToLoopPassAdaptor`                                                                   |
-| +100.0% |    +1 |   0.1% → 0.2% |     1 → 2 | `EarlyCSEPass`                                                                                |
 |     new |    +1 |   0.0% → 0.1% |     0 → 1 | `CorrelatedValuePropagationPass`                                                              |
-|     new |    +1 |   0.0% → 0.1% |     0 → 1 | `ReversePostOrderFunctionAttrsPass`                                                           |
+| +100.0% |    +1 |   0.1% → 0.2% |     1 → 2 | `EarlyCSEPass`                                                                                |
+|   +7.7% |    +1 |   1.8% → 1.6% |   13 → 14 | `FunctionToLoopPassAdaptor`                                                                   |
 |     new |    +1 |   0.0% → 0.1% |     0 → 1 | `LoopUnrollPass`                                                                              |
+|     new |    +1 |   0.0% → 0.1% |     0 → 1 | `ReversePostOrderFunctionAttrsPass`                                                           |
 
 ##### Compilation
 
@@ -995,14 +995,14 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | +100.0% |    +6 |   0.8% → 1.4% |    6 → 12 | `InlinerPass`                                                                                 |
 |  +80.0% |    +4 |   0.7% → 1.0% |     5 → 9 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  +20.0% |    +2 |          1.4% |   10 → 12 | `GVNPass`                                                                                     |
+|     new |    +2 |   0.0% → 0.2% |     0 → 2 | `LoopFullUnrollPass`                                                                          |
 |  +66.7% |    +2 |   0.4% → 0.6% |     3 → 5 | `LoopVectorizePass`                                                                           |
 |  +50.0% |    +2 |   0.6% → 0.7% |     4 → 6 | `SLPVectorizerPass`                                                                           |
-|     new |    +2 |   0.0% → 0.2% |     0 → 2 | `LoopFullUnrollPass`                                                                          |
-|   +7.7% |    +1 |   1.8% → 1.6% |   13 → 14 | `FunctionToLoopPassAdaptor`                                                                   |
-| +100.0% |    +1 |   0.1% → 0.2% |     1 → 2 | `EarlyCSEPass`                                                                                |
 |     new |    +1 |   0.0% → 0.1% |     0 → 1 | `CorrelatedValuePropagationPass`                                                              |
-|     new |    +1 |   0.0% → 0.1% |     0 → 1 | `ReversePostOrderFunctionAttrsPass`                                                           |
+| +100.0% |    +1 |   0.1% → 0.2% |     1 → 2 | `EarlyCSEPass`                                                                                |
+|   +7.7% |    +1 |   1.8% → 1.6% |   13 → 14 | `FunctionToLoopPassAdaptor`                                                                   |
 |     new |    +1 |   0.0% → 0.1% |     0 → 1 | `LoopUnrollPass`                                                                              |
+|     new |    +1 |   0.0% → 0.1% |     0 → 1 | `ReversePostOrderFunctionAttrsPass`                                                           |
 |     new |    +1 |   0.0% → 0.1% |     0 → 1 | `RunLoopPass`                                                                                 |
 
 ##### Parsing

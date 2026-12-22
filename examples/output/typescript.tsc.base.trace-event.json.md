@@ -834,11 +834,11 @@ Thread spans with the most occurrences recorded.
 |  0.1% |     2 | `resolveLibrary`                           |
 |  0.1% |     2 | `resolveModuleNamesWorker`                 |
 |  0.1% |     1 | `createProgram`                            |
+|  0.1% |     1 | `emit`                                     |
+|  0.1% |     1 | `emitBuildInfo`                            |
 |  0.1% |     1 | `processRootFiles`                         |
 |  0.1% |     1 | `processTypeReferences`                    |
 |  0.1% |     1 | `resolveTypeReferenceDirectiveNamesWorker` |
-|  0.1% |     1 | `emit`                                     |
-|  0.1% |     1 | `emitBuildInfo`                            |
 
 #### Categories
 
@@ -860,11 +860,11 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |     2 | `resolveLibrary`                           |
 |  0.1% |     2 | `resolveModuleNamesWorker`                 |
 |  0.1% |     1 | `createProgram`                            |
+|  0.1% |     1 | `emit`                                     |
+|  0.1% |     1 | `emitBuildInfo`                            |
 |  0.1% |     1 | `processRootFiles`                         |
 |  0.1% |     1 | `processTypeReferences`                    |
 |  0.1% |     1 | `resolveTypeReferenceDirectiveNamesWorker` |
-|  0.1% |     1 | `emit`                                     |
-|  0.1% |     1 | `emitBuildInfo`                            |
 
 ##### Parsing
 

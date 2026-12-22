@@ -357,7 +357,7 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Calls | Caller                                        | Location                                       |
 | -----: | ------: | ----: | --------------------------------------------- | ---------------------------------------------- |
 | 100.0% | 389.7ms |     3 | `Symfony\Component\Console\Application->find` | `./vendor/symfony/console/Application.php:671` |
-|  <0.1% |  24.7µs |   108 | `Symfony\Component\Console\Application->has`  | `./vendor/symfony/console/Application.php:592` |
+|  <0.1% |  24.6µs |   108 | `Symfony\Component\Console\Application->has`  | `./vendor/symfony/console/Application.php:592` |
 |  <0.1% |   0.6µs |     3 | `Symfony\Component\Console\Application->get`  | `./vendor/symfony/console/Application.php:560` |
 |      — |       — |    34 | `Symfony\Component\Console\Application->add`  | `./vendor/symfony/console/Application.php:523` |
 
@@ -1162,8 +1162,8 @@ Categories accounting for at least 1.0% of self memory growth.
 | <0.1% |      5.72 KiB | `Composer\Config->setSourceOfConfigValue`                         | `./src/Composer/Config.php:487`                          |
 | <0.1% |      4.66 KiB | `Composer\Util\ProcessExecutor->runProcess`                       | `./src/Composer/Util/ProcessExecutor.php:110`            |
 | <0.1% |      4.22 KiB | `Composer\EventDispatcher\EventDispatcher->getCallbackIdentifier` | `./src/Composer/EventDispatcher/EventDispatcher.php:665` |
+| <0.1% |      3.98 KiB | `include`                                                         | `./src/Composer/Command/HomeCommand.php:1`               |
 | <0.1% |      3.98 KiB | `include`                                                         | `./src/Composer/Command/InstallCommand.php:1`            |
-| <0.1% |      3.98 KiB | `include`                                                         | `./src/Composer/Command/UpdateCommand.php:1`             |
 
 #### Total memory growth
 
@@ -1210,8 +1210,8 @@ Categories accounting for at least 1.0% of self memory growth.
 | 19.7% |      2.51 MiB | `Symfony\Component\Console\Application->init`                           | `./vendor/symfony/console/Application.php:1290`                                         |
 |  6.1% |       799 KiB | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths`               | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                   |
 |  5.0% |       654 KiB | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                                |
-|  4.9% |       639 KiB | `JsonSchema\Validator->validate`                                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
 |  4.9% |       639 KiB | `JsonSchema\Validator->check`                                           | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`                    |
+|  4.9% |       639 KiB | `JsonSchema\Validator->validate`                                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
 |  4.8% |       625 KiB | `Composer\Pcre\Preg::matchStrictGroups`                                 | `./vendor/composer/pcre/src/Preg.php:52`                                                |
 |  4.7% |       612 KiB | `JsonSchema\Constraints\Constraint->checkUndefined`                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
 |  4.7% |       612 KiB | `JsonSchema\Constraints\SchemaConstraint->check`                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
@@ -1421,17 +1421,17 @@ Callers with the largest contribution to each function's total memory growth. In
 | 93.7% |       613 KiB | 2,084 | `Composer\Pcre\Preg::matchStrictGroups` | `./vendor/composer/pcre/src/Preg.php:52`  |
 |  6.3% |        41 KiB |   238 | `Composer\Pcre\Preg::isMatch`           | `./vendor/composer/pcre/src/Preg.php:289` |
 
-###### `JsonSchema\Validator->validate` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`)
-
-|      % | Memory growth | Calls | Caller                        | Location                                                             |
-| -----: | ------------: | ----: | ----------------------------- | -------------------------------------------------------------------- |
-| 100.0% |       639 KiB |     1 | `JsonSchema\Validator->check` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76` |
-
 ###### `JsonSchema\Validator->check` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`)
 
 |     % | Memory growth | Calls | Caller                                       | Location                               |
 | ----: | ------------: | ----: | -------------------------------------------- | -------------------------------------- |
 | 99.8% |       638 KiB |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./src/Composer/Json/JsonFile.php:227` |
+
+###### `JsonSchema\Validator->validate` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`)
+
+|      % | Memory growth | Calls | Caller                        | Location                                                             |
+| -----: | ------------: | ----: | ----------------------------- | -------------------------------------------------------------------- |
+| 100.0% |       639 KiB |     1 | `JsonSchema\Validator->check` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76` |
 
 ###### `Composer\Factory->createDownloadManager` (`./src/Composer/Factory.php:506`)
 
@@ -1547,8 +1547,8 @@ Callers with the largest contribution to each function's total memory growth. In
 | 79.3% |       220 KiB |     1 | `Composer\CaBundle\CaBundle::validateCaFile`          | `./vendor/composer/ca-bundle/src/CaBundle.php:161`                                        |
 | 20.2% |        56 KiB |     1 | `JsonSchema\Uri\Retrievers\FileGetContents->retrieve` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Uri/Retrievers/FileGetContents.php:28` |
 |  0.1% |         384 B |     6 | `Composer\Util\Silencer::call`                        | `./src/Composer/Util/Silencer.php:63`                                                     |
-|  0.1% |         256 B |     1 | `Composer\Json\JsonFile->validateSchema`              | `./src/Composer/Json/JsonFile.php:201`                                                    |
-|  0.1% |         256 B |     1 | `Composer\Json\JsonFile->read`                        | `./src/Composer/Json/JsonFile.php:95`                                                     |
+|  0.1% |         256 B |     1 | `Composer\Console\Application->doRun`                 | `./src/Composer/Console/Application.php:151`                                              |
+|  0.1% |         256 B |     1 | `Composer\Factory->createComposer`                    | `./src/Composer/Factory.php:281`                                                          |
 
 ###### `json_decode` (`<unknown>`)
 
@@ -1613,13 +1613,13 @@ Callers with the largest contribution to each function's total memory growth. In
 
 ###### `sprintf` (`<unknown>`)
 
-|     % | Memory growth | Calls | Caller                                                     | Location                                                                     |
-| ----: | ------------: | ----: | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 34.7% |      11.3 KiB |    36 | `Symfony\Component\Console\Color->set`                     | `./vendor/symfony/console/Color.php:75`                                      |
-| 34.7% |      11.3 KiB |    36 | `Symfony\Component\Console\Color->unset`                   | `./vendor/symfony/console/Color.php:94`                                      |
-| 24.7% |         8 KiB |     1 | `Composer\Autoload\AutoloadGenerator->getStaticFile`       | `./src/Composer/Autoload/AutoloadGenerator.php:1120`                         |
-|  1.0% |         320 B |     1 | `Symfony\Component\Console\Input\ArgvInput->addLongOption` | `./vendor/symfony/console/Input/ArgvInput.php:216`                           |
-|  1.0% |         320 B |     1 | `JsonSchema\Uri\UriRetriever->translate`                   | `./vendor/justinrainbow/json-schema/src/JsonSchema/Uri/UriRetriever.php:338` |
+|     % | Memory growth | Calls | Caller                                               | Location                                             |
+| ----: | ------------: | ----: | ---------------------------------------------------- | ---------------------------------------------------- |
+| 34.7% |      11.3 KiB |    36 | `Symfony\Component\Console\Color->set`               | `./vendor/symfony/console/Color.php:75`              |
+| 34.7% |      11.3 KiB |    36 | `Symfony\Component\Console\Color->unset`             | `./vendor/symfony/console/Color.php:94`              |
+| 24.7% |         8 KiB |     1 | `Composer\Autoload\AutoloadGenerator->getStaticFile` | `./src/Composer/Autoload/AutoloadGenerator.php:1120` |
+|  1.0% |         320 B |     1 | `Composer\CaBundle\CaBundle::isDir`                  | `./vendor/composer/ca-bundle/src/CaBundle.php:276`   |
+|  1.0% |         320 B |     1 | `Composer\CaBundle\CaBundle::isFile`                 | `./vendor/composer/ca-bundle/src/CaBundle.php:261`   |
 
 ###### `proc_open` (`<unknown>`)
 
@@ -1673,9 +1673,9 @@ Callers with the largest contribution to each function's total memory growth. In
 | ----: | ------------: | ----: | ------------------------------------------------------- | ------------------------------------------------- |
 | 92.1% |      17.7 KiB |   218 | `Composer\Util\Filesystem->findShortestPath`            | `./src/Composer/Util/Filesystem.php:466`          |
 |  4.4% |         872 B |    14 | `Composer\CaBundle\CaBundle::getSystemCaRootBundlePath` | `./vendor/composer/ca-bundle/src/CaBundle.php:65` |
+|  0.7% |         144 B |     2 | `require`                                               | `../vendor/composer/autoload_classmap.php:1`      |
 |  0.7% |         144 B |     2 | `require`                                               | `../vendor/composer/autoload_namespaces.php:1`    |
 |  0.7% |         144 B |     2 | `require`                                               | `../vendor/composer/autoload_psr4.php:1`          |
-|  0.7% |         144 B |     2 | `require`                                               | `../vendor/composer/autoload_classmap.php:1`      |
 
 ###### `preg_split` (`<unknown>`)
 
@@ -1895,6 +1895,12 @@ Callees with the largest contribution to each function's total memory growth. In
 | ----: | ------------: | ----: | ------------------------------- | ----------------------------------------- |
 | 72.3% |       473 KiB | 2,322 | `Composer\Pcre\Preg::pregMatch` | `./vendor/composer/pcre/src/Preg.php:427` |
 
+###### `JsonSchema\Validator->check` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`)
+
+|      % | Memory growth | Calls | Callee                           | Location                                                             |
+| -----: | ------------: | ----: | -------------------------------- | -------------------------------------------------------------------- |
+| 100.0% |       639 KiB |     1 | `JsonSchema\Validator->validate` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39` |
+
 ###### `JsonSchema\Validator->validate` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`)
 
 |     % | Memory growth | Calls | Callee                                              | Location                                                                                |
@@ -1903,12 +1909,6 @@ Callees with the largest contribution to each function's total memory growth. In
 |  2.2% |      14.1 KiB |     1 | `JsonSchema\SchemaStorage->addSchema`               | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:46`                |
 |  2.0% |      12.9 KiB |     1 | `JsonSchema\Constraints\Factory->createInstanceFor` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php:188`         |
 | <0.1% |          48 B |     1 | `JsonSchema\SchemaStorage->getSchema`               | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:112`               |
-
-###### `JsonSchema\Validator->check` (`./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`)
-
-|      % | Memory growth | Calls | Callee                           | Location                                                             |
-| -----: | ------------: | ----: | -------------------------------- | -------------------------------------------------------------------- |
-| 100.0% |       639 KiB |     1 | `JsonSchema\Validator->validate` | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39` |
 
 ###### `Composer\Factory->createDownloadManager` (`./src/Composer/Factory.php:506`)
 
@@ -2041,8 +2041,8 @@ Callees with the largest contribution to each function's total memory growth. In
 |     % | Memory growth | Calls | Callee                                                                     | Location                                                                 |
 | ----: | ------------: | ----: | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 96.5% |      41.7 KiB |     4 | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current`    | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`     |
-|  0.6% |         264 B |     4 | `key`                                                                      | `FilesystemIterator`                                                     |
 |  0.6% |         264 B |     1 | `Symfony\Component\Finder\Iterator\PathFilterIterator->accept`             | `./vendor/symfony/finder/Iterator/PathFilterIterator.php:30`             |
+|  0.6% |         264 B |     4 | `key`                                                                      | `FilesystemIterator`                                                     |
 |  0.5% |         224 B |     4 | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator->accept` | `./vendor/symfony/finder/Iterator/ExcludeDirectoryFilterIterator.php:60` |
 |  0.5% |         224 B |     1 | `Symfony\Component\Finder\Iterator\FilenameFilterIterator->accept`         | `./vendor/symfony/finder/Iterator/FilenameFilterIterator.php:31`         |
 

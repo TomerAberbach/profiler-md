@@ -391,57 +391,57 @@ Attribute amounts with the largest contribution to each span's total time.
 
 |      % |    Time | Count | Attribute         |    Total |    Mean |     Max |
 | -----: | ------: | ----: | ----------------- | -------: | ------: | ------: |
-| 100.0% | 229.6ms |    45 | `user CPU time`   |  310.0ms |   6.9ms |  30.0ms |
-| 100.0% | 229.6ms |    45 | `system CPU time` |   20.0ms |   0.4ms |  10.0ms |
 | 100.0% | 229.6ms |    45 | `reclaimed`       | 6.59 GiB | 150 MiB | 187 MiB |
+| 100.0% | 229.6ms |    45 | `system CPU time` |   20.0ms |   0.4ms |  10.0ms |
+| 100.0% | 229.6ms |    45 | `user CPU time`   |  310.0ms |   6.9ms |  30.0ms |
 
 ##### `Pause Young (Concurrent Start)`
 
 |      % |   Time | Count | Attribute         |   Total |     Mean |    Max |
 | -----: | -----: | ----: | ----------------- | ------: | -------: | -----: |
-| 100.0% | 72.4ms |    11 | `user CPU time`   |  60.0ms |    5.5ms | 10.0ms |
-| 100.0% | 72.4ms |    11 | `system CPU time` |  20.0ms |    1.8ms | 10.0ms |
 | 100.0% | 72.4ms |    11 | `reclaimed`       | 379 MiB | 34.5 MiB | 53 MiB |
+| 100.0% | 72.4ms |    11 | `system CPU time` |  20.0ms |    1.8ms | 10.0ms |
+| 100.0% | 72.4ms |    11 | `user CPU time`   |  60.0ms |    5.5ms | 10.0ms |
 
 ##### `Pause Full`
 
 |      % |   Time | Count | Attribute         |   Total |    Mean |     Max |
 | -----: | -----: | ----: | ----------------- | ------: | ------: | ------: |
-| 100.0% | 40.4ms |     1 | `user CPU time`   | 140.0ms | 140.0ms | 140.0ms |
-| 100.0% | 40.4ms |     1 | `system CPU time` |  10.0ms |  10.0ms |  10.0ms |
 | 100.0% | 40.4ms |     1 | `reclaimed`       |  35 MiB |  35 MiB |  35 MiB |
+| 100.0% | 40.4ms |     1 | `system CPU time` |  10.0ms |  10.0ms |  10.0ms |
+| 100.0% | 40.4ms |     1 | `user CPU time`   | 140.0ms | 140.0ms | 140.0ms |
 
 ##### `Pause Remark`
 
 |      % |   Time | Count | Attribute         |   Total |     Mean |    Max |
 | -----: | -----: | ----: | ----------------- | ------: | -------: | -----: |
-| 100.0% | 29.4ms |     8 | `user CPU time`   |  10.0ms |    1.3ms | 10.0ms |
-| 100.0% | 29.4ms |     8 | `system CPU time` |     0ms |      0ms |    0ms |
 | 100.0% | 29.4ms |     8 | `reclaimed`       | 191 MiB | 23.9 MiB | 46 MiB |
+| 100.0% | 29.4ms |     8 | `system CPU time` |     0ms |      0ms |    0ms |
+| 100.0% | 29.4ms |     8 | `user CPU time`   |  10.0ms |    1.3ms | 10.0ms |
 
 ##### `Pause Young (Prepare Mixed)`
 
 |      % |   Time | Count | Attribute         |    Total |    Mean |     Max |
 | -----: | -----: | ----: | ----------------- | -------: | ------: | ------: |
-| 100.0% | 23.6ms |     8 | `user CPU time`   |   30.0ms |   3.8ms |  10.0ms |
-| 100.0% | 23.6ms |     8 | `system CPU time` |      0ms |     0ms |     0ms |
 | 100.0% | 23.6ms |     8 | `reclaimed`       | 1.38 GiB | 176 MiB | 186 MiB |
+| 100.0% | 23.6ms |     8 | `system CPU time` |      0ms |     0ms |     0ms |
+| 100.0% | 23.6ms |     8 | `user CPU time`   |   30.0ms |   3.8ms |  10.0ms |
 
 ##### `Pause Young (Mixed)`
 
 |      % |   Time | Count | Attribute         |    Total |    Mean |     Max |
 | -----: | -----: | ----: | ----------------- | -------: | ------: | ------: |
-| 100.0% | 22.4ms |     7 | `user CPU time`   |   30.0ms |   4.3ms |  10.0ms |
-| 100.0% | 22.4ms |     7 | `system CPU time` |      0ms |     0ms |     0ms |
 | 100.0% | 22.4ms |     7 | `reclaimed`       | 1.24 GiB | 181 MiB | 188 MiB |
+| 100.0% | 22.4ms |     7 | `system CPU time` |      0ms |     0ms |     0ms |
+| 100.0% | 22.4ms |     7 | `user CPU time`   |   30.0ms |   4.3ms |  10.0ms |
 
 ##### `Pause Cleanup`
 
 |      % |  Time | Count | Attribute         | Total | Mean | Max |
 | -----: | ----: | ----: | ----------------- | ----: | ---: | --: |
-| 100.0% | 1.8ms |     8 | `user CPU time`   |   0ms |  0ms | 0ms |
-| 100.0% | 1.8ms |     8 | `system CPU time` |   0ms |  0ms | 0ms |
 | 100.0% | 1.8ms |     8 | `reclaimed`       |   0 B |  0 B | 0 B |
+| 100.0% | 1.8ms |     8 | `system CPU time` |   0ms |  0ms | 0ms |
+| 100.0% | 1.8ms |     8 | `user CPU time`   |   0ms |  0ms | 0ms |
 
 #### Parents
 
@@ -965,26 +965,26 @@ Thread spans with the most occurrences recorded.
 
 |     % | Count | Span                                                   |
 | ----: | ----: | ------------------------------------------------------ |
-| 10.1% |    89 | `Safepoint`                                            |
-| 10.1% |    89 | `Reaching safepoint`                                   |
-| 10.1% |    89 | `Safepoint cleanup`                                    |
 | 10.1% |    89 | `At safepoint`                                         |
 | 10.1% |    89 | `Leaving safepoint`                                    |
-|  8.0% |    71 | `Pre Evacuate Collection Set`                          |
-|  8.0% |    71 | `Merge Heap Roots`                                     |
+| 10.1% |    89 | `Reaching safepoint`                                   |
+| 10.1% |    89 | `Safepoint`                                            |
+| 10.1% |    89 | `Safepoint cleanup`                                    |
 |  8.0% |    71 | `Evacuate Collection Set`                              |
+|  8.0% |    71 | `Merge Heap Roots`                                     |
 |  8.0% |    71 | `Post Evacuate Collection Set`                         |
+|  8.0% |    71 | `Pre Evacuate Collection Set`                          |
 |  5.1% |    45 | `Pause Young (Normal)`                                 |
-|  1.2% |    11 | `Concurrent Clear Claimed Marks`                       |
 |  1.2% |    11 | `Concurrent Cleanup for Next Mark`                     |
+|  1.2% |    11 | `Concurrent Clear Claimed Marks`                       |
 |  1.2% |    11 | `Pause Young (Concurrent Start)`                       |
-|  0.9% |     8 | `Concurrent Scan Root Regions`                         |
 |  0.9% |     8 | `Concurrent Mark`                                      |
 |  0.9% |     8 | `Concurrent Mark From Roots`                           |
 |  0.9% |     8 | `Concurrent Preclean`                                  |
 |  0.9% |     8 | `Concurrent Rebuild Remembered Sets and Scrub Regions` |
-|  0.9% |     8 | `Pause Remark`                                         |
+|  0.9% |     8 | `Concurrent Scan Root Regions`                         |
 |  0.9% |     8 | `Pause Cleanup`                                        |
+|  0.9% |     8 | `Pause Remark`                                         |
 
 #### Categories
 
@@ -994,26 +994,26 @@ Categories accounting for at least 1.0% of self time.
 
 |    % | Count | Span                                                   |
 | ---: | ----: | ------------------------------------------------------ |
-| 1.2% |    11 | `Concurrent Clear Claimed Marks`                       |
 | 1.2% |    11 | `Concurrent Cleanup for Next Mark`                     |
-| 0.9% |     8 | `Concurrent Scan Root Regions`                         |
+| 1.2% |    11 | `Concurrent Clear Claimed Marks`                       |
 | 0.9% |     8 | `Concurrent Mark`                                      |
 | 0.9% |     8 | `Concurrent Mark From Roots`                           |
 | 0.9% |     8 | `Concurrent Preclean`                                  |
 | 0.9% |     8 | `Concurrent Rebuild Remembered Sets and Scrub Regions` |
+| 0.9% |     8 | `Concurrent Scan Root Regions`                         |
 
 ##### Garbage collection pause
 
 |    % | Count | Span                             |
 | ---: | ----: | -------------------------------- |
-| 8.0% |    71 | `Pre Evacuate Collection Set`    |
-| 8.0% |    71 | `Merge Heap Roots`               |
 | 8.0% |    71 | `Evacuate Collection Set`        |
+| 8.0% |    71 | `Merge Heap Roots`               |
 | 8.0% |    71 | `Post Evacuate Collection Set`   |
+| 8.0% |    71 | `Pre Evacuate Collection Set`    |
 | 5.1% |    45 | `Pause Young (Normal)`           |
 | 1.2% |    11 | `Pause Young (Concurrent Start)` |
-| 0.9% |     8 | `Pause Remark`                   |
 | 0.9% |     8 | `Pause Cleanup`                  |
+| 0.9% |     8 | `Pause Remark`                   |
 | 0.9% |     8 | `Pause Young (Prepare Mixed)`    |
 | 0.8% |     7 | `Pause Young (Mixed)`            |
 | 0.1% |     1 | `Pause Full`                     |
@@ -1027,11 +1027,11 @@ Categories accounting for at least 1.0% of self time.
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 10.1% |    89 | `Safepoint`          |
-| 10.1% |    89 | `Reaching safepoint` |
-| 10.1% |    89 | `Safepoint cleanup`  |
 | 10.1% |    89 | `At safepoint`       |
 | 10.1% |    89 | `Leaving safepoint`  |
+| 10.1% |    89 | `Reaching safepoint` |
+| 10.1% |    89 | `Safepoint`          |
+| 10.1% |    89 | `Safepoint cleanup`  |
 
 ## Longest async spans
 
@@ -1104,7 +1104,7 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                             | Readings |               Min |     Mean |               Max |    First |     Last | Trend                  |
 | --------------------------------- | -------: | ----------------: | -------: | ----------------: | -------: | -------: | ---------------------- |
-| `Heap used before collection`     |       88 |   24 MiB at 1.72s |  220 MiB |  291 MiB at 8.64s |   24 MiB |  274 MiB | `···▁▃▇██████▇███████` |
-| `Heap used after collection`      |       88 |    4 MiB at 1.73s |  103 MiB |  250 MiB at 8.73s |    4 MiB |   93 MiB | `···▁▃▃▄▄▅▆▄▅▅▄▄▆▅█▆█` |
 | `Heap capacity after collection`  |       88 |  297 MiB at 2.49s |  309 MiB |  400 MiB at 1.73s |  400 MiB |  304 MiB | `···██▁▁▁▁▁▁▁▁▁▁▁▂▂▂▁` |
+| `Heap used after collection`      |       88 |    4 MiB at 1.73s |  103 MiB |  250 MiB at 8.73s |    4 MiB |   93 MiB | `···▁▃▃▄▄▅▆▄▅▅▄▄▆▅█▆█` |
+| `Heap used before collection`     |       88 |   24 MiB at 1.72s |  220 MiB |  291 MiB at 8.64s |   24 MiB |  274 MiB | `···▁▃▇██████▇███████` |
 | `Metaspace used after collection` |       72 | 8.54 MiB at 1.73s | 12.2 MiB | 12.4 MiB at 8.41s | 8.54 MiB | 12.4 MiB | `···▁████████████████` |

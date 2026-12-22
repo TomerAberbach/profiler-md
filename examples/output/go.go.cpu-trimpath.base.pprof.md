@@ -25,7 +25,7 @@ Call paths to the hottest functions.
 │   │   │       │   └── 30.0ms (0.9%) runtime.wakep at runtime/proc.go:3212 …
 │   │   │       └── 20.0ms (0.6%) runtime.(*gcWork).balance at runtime/mgcwork.go:356 …
 │   │   └── 70.0ms (2.1%) runtime.gcDrainMarkWorkerIdle at runtime/mgcmark.go:1167 …
-│   └── 30.0ms (0.9%) 3 more callees, led by (0.3%) runtime.gcMarkTermination.forEachP.func7 at runtime/proc.go:2112
+│   └── 30.0ms (0.9%) 3 more callees, led by (0.3%) runtime.(*pageAlloc).scavenge.func1 at runtime/mgcscavenge.go:682
 ├── … 810.0ms (24.5%) github.com/tomeraberbach/profiler-md-workload/internal/work.Run at github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10
 │   ├── 570.0ms (17.2%) encoding/json.Unmarshal at encoding/json/decode.go:102
 │   │   ├── … 370.0ms (11.2%) encoding/json.(*decodeState).objectInterface at encoding/json/decode.go:1078
@@ -75,21 +75,21 @@ Categories accounting for at least 1.0% of self time.
 | 11.5% | 380.0ms |      38 | `runtime.pthread_cond_wait`                   | `runtime/sys_darwin.go:487`           |
 |  6.9% | 230.0ms |      23 | `runtime.pthread_kill`                        | `runtime/sys_darwin.go:148`           |
 |  5.1% | 170.0ms |      17 | `runtime.usleep`                              | `runtime/sys_darwin.go:273`           |
-|  3.0% | 100.0ms |      10 | `runtime.pthread_cond_signal`                 | `runtime/sys_darwin.go:508`           |
 |  3.0% | 100.0ms |      10 | `encoding/json.stateBeginString`              | `encoding/json/scanner.go:268`        |
+|  3.0% | 100.0ms |      10 | `runtime.pthread_cond_signal`                 | `runtime/sys_darwin.go:508`           |
 |  2.1% |  70.0ms |       7 | `encoding/json.checkValid`                    | `encoding/json/scanner.go:33`         |
 |  2.1% |  70.0ms |       7 | `runtime.tryDeferToSpanScan`                  | `runtime/mgcmark_greenteagc.go:264`   |
 |  1.8% |  60.0ms |       6 | `encoding/json.appendString[go.shape.string]` | `encoding/json/encode.go:999`         |
+|  1.2% |  40.0ms |       4 | `encoding/json.stateBeginValue`               | `encoding/json/scanner.go:217`        |
 |  1.2% |  40.0ms |       4 | `encoding/json.stateInString`                 | `encoding/json/scanner.go:339`        |
 |  1.2% |  40.0ms |       4 | `encoding/json.unquoteBytes`                  | `encoding/json/decode.go:1193`        |
-|  1.2% |  40.0ms |       4 | `encoding/json.stateBeginValue`               | `encoding/json/scanner.go:217`        |
+|  0.9% |  30.0ms |       3 | `cmpbody`                                     | `internal/bytealg/compare_arm64.s:35` |
 |  0.9% |  30.0ms |       3 | `encoding/json.(*decodeState).rescanLiteral`  | `encoding/json/decode.go:322`         |
 |  0.9% |  30.0ms |       3 | `encoding/json.(*decodeState).scanWhile`      | `encoding/json/decode.go:298`         |
-|  0.9% |  30.0ms |       3 | `cmpbody`                                     | `internal/bytealg/compare_arm64.s:35` |
 |  0.9% |  30.0ms |       3 | `encoding/json.stateEndValue`                 | `encoding/json/scanner.go:281`        |
-|  0.6% |  20.0ms |       2 | `runtime.mallocgc`                            | `runtime/malloc.go:1067`              |
-|  0.6% |  20.0ms |       2 | `runtime.scanObjectsSmall`                    | `runtime/mgcmark_greenteagc.go:1015`  |
+|  0.6% |  20.0ms |       2 | `encoding/json.isSpace`                       | `encoding/json/scanner.go:201`        |
 |  0.6% |  20.0ms |       2 | `encoding/json.mapEncoder.encode.func1`       | `encoding/json/encode.go:794`         |
+|  0.6% |  20.0ms |       2 | `internal/strconv.readFloat`                  | `internal/strconv/atof.go:171`        |
 
 #### Lines
 
@@ -125,12 +125,6 @@ Lines with the largest contribution to each function's self time.
 | -----: | ------: | ------: | --------------------------- |
 | 100.0% | 170.0ms |      17 | `runtime/sys_darwin.go:274` |
 
-##### `runtime.pthread_cond_signal` (`runtime/sys_darwin.go:508`)
-
-|      % |    Time | Samples | Location                    |
-| -----: | ------: | ------: | --------------------------- |
-| 100.0% | 100.0ms |      10 | `runtime/sys_darwin.go:509` |
-
 ##### `encoding/json.stateBeginString` (`encoding/json/scanner.go:268`)
 
 |     % |   Time | Samples | Location                       |
@@ -139,6 +133,12 @@ Lines with the largest contribution to each function's self time.
 | 30.0% | 30.0ms |       3 | `encoding/json/scanner.go:272` |
 | 20.0% | 20.0ms |       2 | `encoding/json/scanner.go:270` |
 | 10.0% | 10.0ms |       1 | `encoding/json/scanner.go:274` |
+
+##### `runtime.pthread_cond_signal` (`runtime/sys_darwin.go:508`)
+
+|      % |    Time | Samples | Location                    |
+| -----: | ------: | ------: | --------------------------- |
+| 100.0% | 100.0ms |      10 | `runtime/sys_darwin.go:509` |
 
 ##### `encoding/json.checkValid` (`encoding/json/scanner.go:33`)
 
@@ -163,8 +163,15 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | ------------------------------ |
 | 33.3% | 20.0ms |       2 | `encoding/json/encode.go:1003` |
 | 33.3% | 20.0ms |       2 | `encoding/json/encode.go:1004` |
-| 16.7% | 10.0ms |       1 | `encoding/json/encode.go:1005` |
 | 16.7% | 10.0ms |       1 | `encoding/json/encode.go:1002` |
+| 16.7% | 10.0ms |       1 | `encoding/json/encode.go:1005` |
+
+##### `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`)
+
+|     % |   Time | Samples | Location                       |
+| ----: | -----: | ------: | ------------------------------ |
+| 75.0% | 30.0ms |       3 | `encoding/json/scanner.go:221` |
+| 25.0% | 10.0ms |       1 | `encoding/json/scanner.go:217` |
 
 ##### `encoding/json.stateInString` (`encoding/json/scanner.go:339`)
 
@@ -177,17 +184,18 @@ Lines with the largest contribution to each function's self time.
 
 |     % |   Time | Samples | Location                       |
 | ----: | -----: | ------: | ------------------------------ |
-| 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1220` |
-| 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1205` |
 | 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1203` |
+| 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1205` |
+| 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1220` |
 | 25.0% | 10.0ms |       1 | `encoding/json/decode.go:1284` |
 
-##### `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`)
+##### `cmpbody` (`internal/bytealg/compare_arm64.s:35`)
 
-|     % |   Time | Samples | Location                       |
-| ----: | -----: | ------: | ------------------------------ |
-| 75.0% | 30.0ms |       3 | `encoding/json/scanner.go:221` |
-| 25.0% | 10.0ms |       1 | `encoding/json/scanner.go:217` |
+|     % |   Time | Samples | Location                              |
+| ----: | -----: | ------: | ------------------------------------- |
+| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:36` |
+| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:44` |
+| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:53` |
 
 ##### `encoding/json.(*decodeState).rescanLiteral` (`encoding/json/decode.go:322`)
 
@@ -202,41 +210,33 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ----------------------------- |
 | 100.0% | 30.0ms |       3 | `encoding/json/decode.go:301` |
 
-##### `cmpbody` (`internal/bytealg/compare_arm64.s:35`)
-
-|     % |   Time | Samples | Location                              |
-| ----: | -----: | ------: | ------------------------------------- |
-| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:36` |
-| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:53` |
-| 33.3% | 10.0ms |       1 | `internal/bytealg/compare_arm64.s:44` |
-
 ##### `encoding/json.stateEndValue` (`encoding/json/scanner.go:281`)
 
 |     % |   Time | Samples | Location                       |
 | ----: | -----: | ------: | ------------------------------ |
-| 33.3% | 10.0ms |       1 | `encoding/json/scanner.go:306` |
 | 33.3% | 10.0ms |       1 | `encoding/json/scanner.go:283` |
 | 33.3% | 10.0ms |       1 | `encoding/json/scanner.go:299` |
+| 33.3% | 10.0ms |       1 | `encoding/json/scanner.go:306` |
 
-##### `runtime.mallocgc` (`runtime/malloc.go:1067`)
+##### `encoding/json.isSpace` (`encoding/json/scanner.go:201`)
 
-|     % |   Time | Samples | Location                 |
-| ----: | -----: | ------: | ------------------------ |
-| 50.0% | 10.0ms |       1 | `runtime/malloc.go:1112` |
-| 50.0% | 10.0ms |       1 | `runtime/malloc.go:1067` |
-
-##### `runtime.scanObjectsSmall` (`runtime/mgcmark_greenteagc.go:1015`)
-
-|      % |   Time | Samples | Location                             |
-| -----: | -----: | ------: | ------------------------------------ |
-| 100.0% | 20.0ms |       2 | `runtime/mgcmark_greenteagc.go:1050` |
+|      % |   Time | Samples | Location                       |
+| -----: | -----: | ------: | ------------------------------ |
+| 100.0% | 20.0ms |       2 | `encoding/json/scanner.go:202` |
 
 ##### `encoding/json.mapEncoder.encode.func1` (`encoding/json/encode.go:794`)
 
 |     % |   Time | Samples | Location                      |
 | ----: | -----: | ------: | ----------------------------- |
-| 50.0% | 10.0ms |       1 | `encoding/json/encode.go:795` |
 | 50.0% | 10.0ms |       1 | `encoding/json/encode.go:794` |
+| 50.0% | 10.0ms |       1 | `encoding/json/encode.go:795` |
+
+##### `internal/strconv.readFloat` (`internal/strconv/atof.go:171`)
+
+|     % |   Time | Samples | Location                       |
+| ----: | -----: | ------: | ------------------------------ |
+| 50.0% | 10.0ms |       1 | `internal/strconv/atof.go:219` |
+| 50.0% | 10.0ms |       1 | `internal/strconv/atof.go:224` |
 
 #### Callers
 
@@ -273,18 +273,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ------: | ------: | ----------------- | -------------------------- |
 | 100.0% | 170.0ms |      17 | `runtime.osyield` | `runtime/os_darwin.go:379` |
 
-##### `runtime.pthread_cond_signal` (`runtime/sys_darwin.go:508`)
-
-|      % |    Time | Samples | Caller               | Location                  |
-| -----: | ------: | ------: | -------------------- | ------------------------- |
-| 100.0% | 100.0ms |      10 | `runtime.semawakeup` | `runtime/os_darwin.go:83` |
-
 ##### `encoding/json.stateBeginString` (`encoding/json/scanner.go:268`)
 
 |     % |   Time | Samples | Caller                                   | Location                      |
 | ----: | -----: | ------: | ---------------------------------------- | ----------------------------- |
 | 60.0% | 60.0ms |       6 | `encoding/json.checkValid`               | `encoding/json/scanner.go:33` |
 | 40.0% | 40.0ms |       4 | `encoding/json.(*decodeState).scanWhile` | `encoding/json/decode.go:298` |
+
+##### `runtime.pthread_cond_signal` (`runtime/sys_darwin.go:508`)
+
+|      % |    Time | Samples | Caller               | Location                  |
+| -----: | ------: | ------: | -------------------- | ------------------------- |
+| 100.0% | 100.0ms |      10 | `runtime.semawakeup` | `runtime/os_darwin.go:83` |
 
 ##### `encoding/json.checkValid` (`encoding/json/scanner.go:33`)
 
@@ -305,6 +305,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 66.7% | 40.0ms |       4 | `encoding/json.stringEncoder`     | `encoding/json/encode.go:610` |
 | 33.3% | 20.0ms |       2 | `encoding/json.mapEncoder.encode` | `encoding/json/encode.go:765` |
 
+##### `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`)
+
+|      % |   Time | Samples | Caller                                   | Location                      |
+| -----: | -----: | ------: | ---------------------------------------- | ----------------------------- |
+| 100.0% | 40.0ms |       4 | `encoding/json.(*decodeState).scanWhile` | `encoding/json/decode.go:298` |
+
 ##### `encoding/json.stateInString` (`encoding/json/scanner.go:339`)
 
 |      % |   Time | Samples | Caller                     | Location                      |
@@ -317,11 +323,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ----------------------- | ------------------------------ |
 | 100.0% | 40.0ms |       4 | `encoding/json.unquote` | `encoding/json/decode.go:1187` |
 
-##### `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`)
+##### `cmpbody` (`internal/bytealg/compare_arm64.s:35`)
 
-|      % |   Time | Samples | Caller                                   | Location                      |
-| -----: | -----: | ------: | ---------------------------------------- | ----------------------------- |
-| 100.0% | 40.0ms |       4 | `encoding/json.(*decodeState).scanWhile` | `encoding/json/decode.go:298` |
+|      % |   Time | Samples | Caller                           | Location                                |
+| -----: | -----: | ------: | -------------------------------- | --------------------------------------- |
+| 100.0% | 30.0ms |       3 | `internal/bytealg.CompareString` | `internal/bytealg/compare_native.go:14` |
 
 ##### `encoding/json.(*decodeState).rescanLiteral` (`encoding/json/decode.go:322`)
 
@@ -336,12 +342,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ---------------------------------------------- | ------------------------------ |
 | 100.0% | 30.0ms |       3 | `encoding/json.(*decodeState).objectInterface` | `encoding/json/decode.go:1078` |
 
-##### `cmpbody` (`internal/bytealg/compare_arm64.s:35`)
-
-|      % |   Time | Samples | Caller                           | Location                                |
-| -----: | -----: | ------: | -------------------------------- | --------------------------------------- |
-| 100.0% | 30.0ms |       3 | `internal/bytealg.CompareString` | `internal/bytealg/compare_native.go:14` |
-
 ##### `encoding/json.stateEndValue` (`encoding/json/scanner.go:281`)
 
 |     % |   Time | Samples | Caller                                       | Location                      |
@@ -349,23 +349,24 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 66.7% | 20.0ms |       2 | `encoding/json.checkValid`                   | `encoding/json/scanner.go:33` |
 | 33.3% | 10.0ms |       1 | `encoding/json.(*decodeState).rescanLiteral` | `encoding/json/decode.go:322` |
 
-##### `runtime.mallocgc` (`runtime/malloc.go:1067`)
+##### `encoding/json.isSpace` (`encoding/json/scanner.go:201`)
 
-|      % |   Time | Samples | Caller                      | Location                |
-| -----: | -----: | ------: | --------------------------- | ----------------------- |
-| 100.0% | 20.0ms |       2 | `runtime.slicebytetostring` | `runtime/string.go:139` |
-
-##### `runtime.scanObjectsSmall` (`runtime/mgcmark_greenteagc.go:1015`)
-
-|      % |   Time | Samples | Caller             | Location                            |
-| -----: | -----: | ------: | ------------------ | ----------------------------------- |
-| 100.0% | 20.0ms |       2 | `runtime.scanSpan` | `runtime/mgcmark_greenteagc.go:844` |
+|     % |   Time | Samples | Caller                           | Location                       |
+| ----: | -----: | ------: | -------------------------------- | ------------------------------ |
+| 50.0% | 10.0ms |       1 | `encoding/json.stateBeginString` | `encoding/json/scanner.go:268` |
+| 50.0% | 10.0ms |       1 | `encoding/json.stateEndValue`    | `encoding/json/scanner.go:281` |
 
 ##### `encoding/json.mapEncoder.encode.func1` (`encoding/json/encode.go:794`)
 
 |      % |   Time | Samples | Caller                                                                                                    | Location                    |
 | -----: | -----: | ------: | --------------------------------------------------------------------------------------------------------- | --------------------------- |
 | 100.0% | 20.0ms |       2 | `slices.insertionSortCmpFunc[go.shape.struct { encoding/json.v reflect.Value; encoding/json.ks string }]` | `slices/zsortanyfunc.go:10` |
+
+##### `internal/strconv.readFloat` (`internal/strconv/atof.go:171`)
+
+|      % |   Time | Samples | Caller                    | Location                       |
+| -----: | -----: | ------: | ------------------------- | ------------------------------ |
+| 100.0% | 20.0ms |       2 | `internal/strconv.atof64` | `internal/strconv/atof.go:614` |
 
 ### Total time
 
@@ -374,25 +375,25 @@ Functions with the most time spent within the function and its callees. Every va
 |     % |    Time | Samples | Function                                                          | Location                                                                 |
 | ----: | ------: | ------: | ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 57.1% |   1.89s |     189 | `runtime.systemstack`                                             | `runtime/asm_arm64.s:353`                                                |
-| 26.0% | 860.0ms |      86 | `runtime.madvise`                                                 | `runtime/sys_darwin.go:224`                                              |
 | 26.0% | 860.0ms |      86 | `runtime.(*mheap).allocSpan`                                      | `runtime/mheap.go:1224`                                                  |
-| 25.7% | 850.0ms |      85 | `runtime.sysUsedOS`                                               | `runtime/mem_darwin.go:29`                                               |
+| 26.0% | 860.0ms |      86 | `runtime.madvise`                                                 | `runtime/sys_darwin.go:224`                                              |
 | 25.7% | 850.0ms |      85 | `runtime.sysUsed`                                                 | `runtime/mem.go:89`                                                      |
+| 25.7% | 850.0ms |      85 | `runtime.sysUsedOS`                                               | `runtime/mem_darwin.go:29`                                               |
 | 25.4% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1`                                    | `runtime/mheap.go:1011`                                                  |
 | 24.5% | 810.0ms |      81 | `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` | `github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10` |
 | 24.5% | 810.0ms |      81 | `main.main`                                                       | `github.com/tomeraberbach/profiler-md-workload/main.go:12`               |
 | 24.5% | 810.0ms |      81 | `runtime.main`                                                    | `runtime/proc.go:149`                                                    |
+| 17.8% | 590.0ms |      59 | `runtime.gcStart.func4`                                           | `runtime/mgc.go:947`                                                     |
 | 17.8% | 590.0ms |      59 | `runtime.kevent`                                                  | `runtime/sys_darwin.go:438`                                              |
 | 17.8% | 590.0ms |      59 | `runtime.netpoll`                                                 | `runtime/netpoll_kqueue.go:90`                                           |
 | 17.8% | 590.0ms |      59 | `runtime.startTheWorldWithSema`                                   | `runtime/proc.go:1760`                                                   |
-| 17.8% | 590.0ms |      59 | `runtime.gcStart.func4`                                           | `runtime/mgc.go:947`                                                     |
 | 17.2% | 570.0ms |      57 | `encoding/json.Unmarshal`                                         | `encoding/json/decode.go:102`                                            |
 | 16.3% | 540.0ms |      54 | `runtime.schedule`                                                | `runtime/proc.go:4135`                                                   |
-| 15.4% | 510.0ms |      51 | `runtime.park_m`                                                  | `runtime/proc.go:4253`                                                   |
 | 15.4% | 510.0ms |      51 | `runtime.mcall`                                                   | `runtime/asm_arm64.s:302`                                                |
+| 15.4% | 510.0ms |      51 | `runtime.park_m`                                                  | `runtime/proc.go:4253`                                                   |
 | 14.8% | 490.0ms |      49 | `runtime.findRunnable`                                            | `runtime/proc.go:3389`                                                   |
 | 12.7% | 420.0ms |      42 | `runtime.stopm`                                                   | `runtime/proc.go:2992`                                                   |
-| 12.4% | 410.0ms |      41 | `runtime.gcDrain`                                                 | `runtime/mgcmark.go:1239`                                                |
+| 12.4% | 410.0ms |      41 | `runtime.gcBgMarkWorker.func2`                                    | `runtime/mgc.go:1847`                                                    |
 
 #### Categories
 
@@ -400,28 +401,28 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Standard library
 
-|     % |    Time | Samples | Function                        | Location                       |
-| ----: | ------: | ------: | ------------------------------- | ------------------------------ |
-| 57.1% |   1.89s |     189 | `runtime.systemstack`           | `runtime/asm_arm64.s:353`      |
-| 26.0% | 860.0ms |      86 | `runtime.madvise`               | `runtime/sys_darwin.go:224`    |
-| 26.0% | 860.0ms |      86 | `runtime.(*mheap).allocSpan`    | `runtime/mheap.go:1224`        |
-| 25.7% | 850.0ms |      85 | `runtime.sysUsedOS`             | `runtime/mem_darwin.go:29`     |
-| 25.7% | 850.0ms |      85 | `runtime.sysUsed`               | `runtime/mem.go:89`            |
-| 25.4% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1`  | `runtime/mheap.go:1011`        |
-| 24.5% | 810.0ms |      81 | `runtime.main`                  | `runtime/proc.go:149`          |
-| 17.8% | 590.0ms |      59 | `runtime.kevent`                | `runtime/sys_darwin.go:438`    |
-| 17.8% | 590.0ms |      59 | `runtime.netpoll`               | `runtime/netpoll_kqueue.go:90` |
-| 17.8% | 590.0ms |      59 | `runtime.startTheWorldWithSema` | `runtime/proc.go:1760`         |
-| 17.2% | 570.0ms |      57 | `encoding/json.Unmarshal`       | `encoding/json/decode.go:102`  |
-| 16.3% | 540.0ms |      54 | `runtime.schedule`              | `runtime/proc.go:4135`         |
-| 15.4% | 510.0ms |      51 | `runtime.park_m`                | `runtime/proc.go:4253`         |
-| 15.4% | 510.0ms |      51 | `runtime.mcall`                 | `runtime/asm_arm64.s:302`      |
-| 14.8% | 490.0ms |      49 | `runtime.findRunnable`          | `runtime/proc.go:3389`         |
-| 12.7% | 420.0ms |      42 | `runtime.stopm`                 | `runtime/proc.go:2992`         |
-| 11.8% | 390.0ms |      39 | `runtime.semasleep`             | `runtime/os_darwin.go:45`      |
-| 11.5% | 380.0ms |      38 | `runtime.pthread_cond_wait`     | `runtime/sys_darwin.go:487`    |
-| 11.2% | 370.0ms |      37 | `runtime.notesleep`             | `runtime/lock_sema.go:46`      |
-| 11.2% | 370.0ms |      37 | `runtime.mPark`                 | `runtime/proc.go:1965`         |
+|     % |    Time | Samples | Function                                      | Location                       |
+| ----: | ------: | ------: | --------------------------------------------- | ------------------------------ |
+| 57.1% |   1.89s |     189 | `runtime.systemstack`                         | `runtime/asm_arm64.s:353`      |
+| 26.0% | 860.0ms |      86 | `runtime.(*mheap).allocSpan`                  | `runtime/mheap.go:1224`        |
+| 26.0% | 860.0ms |      86 | `runtime.madvise`                             | `runtime/sys_darwin.go:224`    |
+| 25.7% | 850.0ms |      85 | `runtime.sysUsed`                             | `runtime/mem.go:89`            |
+| 25.7% | 850.0ms |      85 | `runtime.sysUsedOS`                           | `runtime/mem_darwin.go:29`     |
+| 25.4% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1`                | `runtime/mheap.go:1011`        |
+| 24.5% | 810.0ms |      81 | `runtime.main`                                | `runtime/proc.go:149`          |
+| 17.8% | 590.0ms |      59 | `runtime.kevent`                              | `runtime/sys_darwin.go:438`    |
+| 17.8% | 590.0ms |      59 | `runtime.netpoll`                             | `runtime/netpoll_kqueue.go:90` |
+| 17.8% | 590.0ms |      59 | `runtime.startTheWorldWithSema`               | `runtime/proc.go:1760`         |
+| 17.2% | 570.0ms |      57 | `encoding/json.Unmarshal`                     | `encoding/json/decode.go:102`  |
+| 16.3% | 540.0ms |      54 | `runtime.schedule`                            | `runtime/proc.go:4135`         |
+| 15.4% | 510.0ms |      51 | `runtime.mcall`                               | `runtime/asm_arm64.s:302`      |
+| 15.4% | 510.0ms |      51 | `runtime.park_m`                              | `runtime/proc.go:4253`         |
+| 14.8% | 490.0ms |      49 | `runtime.findRunnable`                        | `runtime/proc.go:3389`         |
+| 12.7% | 420.0ms |      42 | `runtime.stopm`                               | `runtime/proc.go:2992`         |
+| 11.8% | 390.0ms |      39 | `runtime.semasleep`                           | `runtime/os_darwin.go:45`      |
+| 11.5% | 380.0ms |      38 | `runtime.pthread_cond_wait`                   | `runtime/sys_darwin.go:487`    |
+| 11.2% | 370.0ms |      37 | `encoding/json.(*decodeState).arrayInterface` | `encoding/json/decode.go:1052` |
+| 11.2% | 370.0ms |      37 | `encoding/json.(*decodeState).object`         | `encoding/json/decode.go:604`  |
 
 #### Callers
 
@@ -432,16 +433,9 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |    % |    Time | Samples | Caller                          | Location                     |
 | ---: | ------: | ------: | ------------------------------- | ---------------------------- |
 | 6.9% | 130.0ms |      13 | `runtime.gcBgMarkWorker`        | `runtime/mgc.go:1750`        |
-| 0.5% |  10.0ms |       1 | `runtime.wbBufFlush`            | `runtime/mwbbuf.go:166`      |
 | 0.5% |  10.0ms |       1 | `runtime.(*mheap).alloc`        | `runtime/mheap.go:1006`      |
 | 0.5% |  10.0ms |       1 | `runtime.(*pageAlloc).scavenge` | `runtime/mgcscavenge.go:675` |
-
-##### `runtime.madvise` (`runtime/sys_darwin.go:224`)
-
-|     % |    Time | Samples | Caller                | Location                   |
-| ----: | ------: | ------: | --------------------- | -------------------------- |
-| 98.8% | 850.0ms |      85 | `runtime.sysUsedOS`   | `runtime/mem_darwin.go:29` |
-|  1.2% |  10.0ms |       1 | `runtime.sysUnusedOS` | `runtime/mem_darwin.go:23` |
+| 0.5% |  10.0ms |       1 | `runtime.wbBufFlush`            | `runtime/mwbbuf.go:166`      |
 
 ##### `runtime.(*mheap).allocSpan` (`runtime/mheap.go:1224`)
 
@@ -450,17 +444,24 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 97.7% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1` | `runtime/mheap.go:1011` |
 |  2.3% |  20.0ms |       2 | `runtime.(*mheap).allocManual` | `runtime/mheap.go:1039` |
 
-##### `runtime.sysUsedOS` (`runtime/mem_darwin.go:29`)
+##### `runtime.madvise` (`runtime/sys_darwin.go:224`)
 
-|      % |    Time | Samples | Caller            | Location            |
-| -----: | ------: | ------: | ----------------- | ------------------- |
-| 100.0% | 850.0ms |      85 | `runtime.sysUsed` | `runtime/mem.go:89` |
+|     % |    Time | Samples | Caller                | Location                   |
+| ----: | ------: | ------: | --------------------- | -------------------------- |
+| 98.8% | 850.0ms |      85 | `runtime.sysUsedOS`   | `runtime/mem_darwin.go:29` |
+|  1.2% |  10.0ms |       1 | `runtime.sysUnusedOS` | `runtime/mem_darwin.go:23` |
 
 ##### `runtime.sysUsed` (`runtime/mem.go:89`)
 
 |      % |    Time | Samples | Caller                       | Location                |
 | -----: | ------: | ------: | ---------------------------- | ----------------------- |
 | 100.0% | 850.0ms |      85 | `runtime.(*mheap).allocSpan` | `runtime/mheap.go:1224` |
+
+##### `runtime.sysUsedOS` (`runtime/mem_darwin.go:29`)
+
+|      % |    Time | Samples | Caller            | Location            |
+| -----: | ------: | ------: | ----------------- | ------------------- |
+| 100.0% | 850.0ms |      85 | `runtime.sysUsed` | `runtime/mem.go:89` |
 
 ##### `runtime.(*mheap).alloc.func1` (`runtime/mheap.go:1011`)
 
@@ -480,6 +481,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | -------------- | --------------------- |
 | 100.0% | 810.0ms |      81 | `runtime.main` | `runtime/proc.go:149` |
 
+##### `runtime.gcStart.func4` (`runtime/mgc.go:947`)
+
+|      % |    Time | Samples | Caller                | Location                  |
+| -----: | ------: | ------: | --------------------- | ------------------------- |
+| 100.0% | 590.0ms |      59 | `runtime.systemstack` | `runtime/asm_arm64.s:353` |
+
 ##### `runtime.kevent` (`runtime/sys_darwin.go:438`)
 
 |      % |    Time | Samples | Caller            | Location                       |
@@ -497,12 +504,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Samples | Caller                  | Location             |
 | -----: | ------: | ------: | ----------------------- | -------------------- |
 | 100.0% | 590.0ms |      59 | `runtime.gcStart.func4` | `runtime/mgc.go:947` |
-
-##### `runtime.gcStart.func4` (`runtime/mgc.go:947`)
-
-|      % |    Time | Samples | Caller                | Location                  |
-| -----: | ------: | ------: | --------------------- | ------------------------- |
-| 100.0% | 590.0ms |      59 | `runtime.systemstack` | `runtime/asm_arm64.s:353` |
 
 ##### `encoding/json.Unmarshal` (`encoding/json/decode.go:102`)
 
@@ -537,20 +538,19 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 97.6% | 410.0ms |      41 | `runtime.findRunnable` | `runtime/proc.go:3389` |
 |  2.4% |  10.0ms |       1 | `runtime.gcstopm`      | `runtime/proc.go:3296` |
 
-##### `runtime.gcDrain` (`runtime/mgcmark.go:1239`)
+##### `runtime.gcBgMarkWorker.func2` (`runtime/mgc.go:1847`)
 
-|     % |    Time | Samples | Caller                               | Location                  |
-| ----: | ------: | ------: | ------------------------------------ | ------------------------- |
-| 70.7% | 290.0ms |      29 | `runtime.gcDrainMarkWorkerDedicated` | `runtime/mgcmark.go:1173` |
-| 29.3% | 120.0ms |      12 | `runtime.gcDrainMarkWorkerIdle`      | `runtime/mgcmark.go:1167` |
+|      % |    Time | Samples | Caller                | Location                  |
+| -----: | ------: | ------: | --------------------- | ------------------------- |
+| 100.0% | 410.0ms |      41 | `runtime.systemstack` | `runtime/asm_arm64.s:353` |
 
 ##### `runtime.semasleep` (`runtime/os_darwin.go:45`)
 
 |     % |    Time | Samples | Caller                        | Location                      |
 | ----: | ------: | ------: | ----------------------------- | ----------------------------- |
 | 94.9% | 370.0ms |      37 | `runtime.notesleep`           | `runtime/lock_sema.go:46`     |
-|  2.6% |  10.0ms |       1 | `runtime.notetsleep_internal` | `runtime/lock_sema.go:75`     |
 |  2.6% |  10.0ms |       1 | `runtime.lock2`               | `runtime/lock_spinbit.go:155` |
+|  2.6% |  10.0ms |       1 | `runtime.notetsleep_internal` | `runtime/lock_sema.go:75`     |
 
 ##### `runtime.pthread_cond_wait` (`runtime/sys_darwin.go:487`)
 
@@ -558,17 +558,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | ------------------- | ------------------------- |
 | 100.0% | 380.0ms |      38 | `runtime.semasleep` | `runtime/os_darwin.go:45` |
 
-##### `runtime.notesleep` (`runtime/lock_sema.go:46`)
+##### `encoding/json.(*decodeState).arrayInterface` (`encoding/json/decode.go:1052`)
 
-|      % |    Time | Samples | Caller          | Location               |
-| -----: | ------: | ------: | --------------- | ---------------------- |
-| 100.0% | 370.0ms |      37 | `runtime.mPark` | `runtime/proc.go:1965` |
+|      % |    Time | Samples | Caller                                        | Location                       |
+| -----: | ------: | ------: | --------------------------------------------- | ------------------------------ |
+| 100.0% | 370.0ms |      37 | `encoding/json.(*decodeState).valueInterface` | `encoding/json/decode.go:1035` |
 
-##### `runtime.mPark` (`runtime/proc.go:1965`)
+##### `encoding/json.(*decodeState).object` (`encoding/json/decode.go:604`)
 
-|      % |    Time | Samples | Caller          | Location               |
-| -----: | ------: | ------: | --------------- | ---------------------- |
-| 100.0% | 370.0ms |      37 | `runtime.stopm` | `runtime/proc.go:2992` |
+|      % |    Time | Samples | Caller                               | Location                      |
+| -----: | ------: | ------: | ------------------------------------ | ----------------------------- |
+| 100.0% | 370.0ms |      37 | `encoding/json.(*decodeState).value` | `encoding/json/decode.go:363` |
 
 #### Callees
 
@@ -576,13 +576,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `runtime.systemstack` (`runtime/asm_arm64.s:353`)
 
-|     % |    Time | Samples | Callee                                     | Location                     |
-| ----: | ------: | ------: | ------------------------------------------ | ---------------------------- |
-| 44.4% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1`             | `runtime/mheap.go:1011`      |
-| 31.2% | 590.0ms |      59 | `runtime.gcStart.func4`                    | `runtime/mgc.go:947`         |
-| 21.7% | 410.0ms |      41 | `runtime.gcBgMarkWorker.func2`             | `runtime/mgc.go:1847`        |
-|  1.1% |  20.0ms |       2 | `runtime.(*pageAlloc).scavenge.func1`      | `runtime/mgcscavenge.go:682` |
-|  0.5% |  10.0ms |       1 | `runtime.gcMarkTermination.forEachP.func7` | `runtime/proc.go:2112`       |
+|     % |    Time | Samples | Callee                                                 | Location                     |
+| ----: | ------: | ------: | ------------------------------------------------------ | ---------------------------- |
+| 44.4% | 840.0ms |      84 | `runtime.(*mheap).alloc.func1`                         | `runtime/mheap.go:1011`      |
+| 31.2% | 590.0ms |      59 | `runtime.gcStart.func4`                                | `runtime/mgc.go:947`         |
+| 21.7% | 410.0ms |      41 | `runtime.gcBgMarkWorker.func2`                         | `runtime/mgc.go:1847`        |
+|  1.1% |  20.0ms |       2 | `runtime.(*pageAlloc).scavenge.func1`                  | `runtime/mgcscavenge.go:682` |
+|  0.5% |  10.0ms |       1 | `runtime.(*sweepLocked).sweep.(*mheap).freeSpan.func2` | `runtime/mheap.go:1667`      |
 
 ##### `runtime.(*mheap).allocSpan` (`runtime/mheap.go:1224`)
 
@@ -591,17 +591,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 98.8% | 850.0ms |      85 | `runtime.sysUsed`           | `runtime/mem.go:89`     |
 |  1.2% |  10.0ms |       1 | `runtime.(*mheap).initSpan` | `runtime/mheap.go:1439` |
 
-##### `runtime.sysUsedOS` (`runtime/mem_darwin.go:29`)
-
-|      % |    Time | Samples | Callee            | Location                    |
-| -----: | ------: | ------: | ----------------- | --------------------------- |
-| 100.0% | 850.0ms |      85 | `runtime.madvise` | `runtime/sys_darwin.go:224` |
-
 ##### `runtime.sysUsed` (`runtime/mem.go:89`)
 
 |      % |    Time | Samples | Callee              | Location                   |
 | -----: | ------: | ------: | ------------------- | -------------------------- |
 | 100.0% | 850.0ms |      85 | `runtime.sysUsedOS` | `runtime/mem_darwin.go:29` |
+
+##### `runtime.sysUsedOS` (`runtime/mem_darwin.go:29`)
+
+|      % |    Time | Samples | Callee            | Location                    |
+| -----: | ------: | ------: | ----------------- | --------------------------- |
+| 100.0% | 850.0ms |      85 | `runtime.madvise` | `runtime/sys_darwin.go:224` |
 
 ##### `runtime.(*mheap).alloc.func1` (`runtime/mheap.go:1011`)
 
@@ -628,6 +628,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | ----------- | ---------------------------------------------------------- |
 | 100.0% | 810.0ms |      81 | `main.main` | `github.com/tomeraberbach/profiler-md-workload/main.go:12` |
 
+##### `runtime.gcStart.func4` (`runtime/mgc.go:947`)
+
+|      % |    Time | Samples | Callee                          | Location               |
+| -----: | ------: | ------: | ------------------------------- | ---------------------- |
+| 100.0% | 590.0ms |      59 | `runtime.startTheWorldWithSema` | `runtime/proc.go:1760` |
+
 ##### `runtime.netpoll` (`runtime/netpoll_kqueue.go:90`)
 
 |      % |    Time | Samples | Callee           | Location                    |
@@ -639,12 +645,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Samples | Callee            | Location                       |
 | -----: | ------: | ------: | ----------------- | ------------------------------ |
 | 100.0% | 590.0ms |      59 | `runtime.netpoll` | `runtime/netpoll_kqueue.go:90` |
-
-##### `runtime.gcStart.func4` (`runtime/mgc.go:947`)
-
-|      % |    Time | Samples | Callee                          | Location               |
-| -----: | ------: | ------: | ------------------------------- | ---------------------- |
-| 100.0% | 590.0ms |      59 | `runtime.startTheWorldWithSema` | `runtime/proc.go:1760` |
 
 ##### `encoding/json.Unmarshal` (`encoding/json/decode.go:102`)
 
@@ -660,18 +660,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 90.7% | 490.0ms |      49 | `runtime.findRunnable`  | `runtime/proc.go:3389` |
 |  9.3% |  50.0ms |       5 | `runtime.resetspinning` | `runtime/proc.go:4021` |
 
+##### `runtime.mcall` (`runtime/asm_arm64.s:302`)
+
+|      % |    Time | Samples | Callee           | Location               |
+| -----: | ------: | ------: | ---------------- | ---------------------- |
+| 100.0% | 510.0ms |      51 | `runtime.park_m` | `runtime/proc.go:4253` |
+
 ##### `runtime.park_m` (`runtime/proc.go:4253`)
 
 |     % |    Time | Samples | Callee                         | Location               |
 | ----: | ------: | ------: | ------------------------------ | ---------------------- |
 | 98.0% | 500.0ms |      50 | `runtime.schedule`             | `runtime/proc.go:4135` |
 |  2.0% |  10.0ms |       1 | `runtime.gcBgMarkWorker.func1` | `runtime/mgc.go:1791`  |
-
-##### `runtime.mcall` (`runtime/asm_arm64.s:302`)
-
-|      % |    Time | Samples | Callee           | Location               |
-| -----: | ------: | ------: | ---------------- | ---------------------- |
-| 100.0% | 510.0ms |      51 | `runtime.park_m` | `runtime/proc.go:4253` |
 
 ##### `runtime.findRunnable` (`runtime/proc.go:3389`)
 
@@ -689,15 +689,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 88.1% | 370.0ms |      37 | `runtime.mPark` | `runtime/proc.go:1965`        |
 | 11.9% |  50.0ms |       5 | `runtime.lock`  | `runtime/lock_spinbit.go:151` |
 
-##### `runtime.gcDrain` (`runtime/mgcmark.go:1239`)
+##### `runtime.gcBgMarkWorker.func2` (`runtime/mgc.go:1847`)
 
-|     % |    Time | Samples | Callee                                      | Location                             |
-| ----: | ------: | ------: | ------------------------------------------- | ------------------------------------ |
-| 63.4% | 260.0ms |      26 | `runtime.(*gcControllerState).enlistWorker` | `runtime/mgcpacer.go:697`            |
-| 19.5% |  80.0ms |       8 | `runtime.scanObject`                        | `runtime/mgcmark_greenteagc.go:1187` |
-|  4.9% |  20.0ms |       2 | `runtime.scanSpan`                          | `runtime/mgcmark_greenteagc.go:844`  |
-|  4.9% |  20.0ms |       2 | `runtime.(*gcWork).balance`                 | `runtime/mgcwork.go:356`             |
-|  2.4% |  10.0ms |       1 | `runtime.markroot`                          | `runtime/mgcmark.go:221`             |
+|     % |    Time | Samples | Callee                               | Location                  |
+| ----: | ------: | ------: | ------------------------------------ | ------------------------- |
+| 70.7% | 290.0ms |      29 | `runtime.gcDrainMarkWorkerDedicated` | `runtime/mgcmark.go:1173` |
+| 29.3% | 120.0ms |      12 | `runtime.gcDrainMarkWorkerIdle`      | `runtime/mgcmark.go:1167` |
 
 ##### `runtime.semasleep` (`runtime/os_darwin.go:45`)
 
@@ -706,17 +703,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 97.4% | 380.0ms |      38 | `runtime.pthread_cond_wait`                  | `runtime/sys_darwin.go:487` |
 |  2.6% |  10.0ms |       1 | `runtime.pthread_cond_timedwait_relative_np` | `runtime/sys_darwin.go:497` |
 
-##### `runtime.notesleep` (`runtime/lock_sema.go:46`)
+##### `encoding/json.(*decodeState).arrayInterface` (`encoding/json/decode.go:1052`)
 
-|      % |    Time | Samples | Callee              | Location                  |
-| -----: | ------: | ------: | ------------------- | ------------------------- |
-| 100.0% | 370.0ms |      37 | `runtime.semasleep` | `runtime/os_darwin.go:45` |
+|      % |    Time | Samples | Callee                                        | Location                       |
+| -----: | ------: | ------: | --------------------------------------------- | ------------------------------ |
+| 100.0% | 370.0ms |      37 | `encoding/json.(*decodeState).valueInterface` | `encoding/json/decode.go:1035` |
+|   2.7% |  10.0ms |       1 | `encoding/json.(*decodeState).scanWhile`      | `encoding/json/decode.go:298`  |
 
-##### `runtime.mPark` (`runtime/proc.go:1965`)
+##### `encoding/json.(*decodeState).object` (`encoding/json/decode.go:604`)
 
-|      % |    Time | Samples | Callee              | Location                  |
-| -----: | ------: | ------: | ------------------- | ------------------------- |
-| 100.0% | 370.0ms |      37 | `runtime.notesleep` | `runtime/lock_sema.go:46` |
+|      % |    Time | Samples | Callee                                         | Location                       |
+| -----: | ------: | ------: | ---------------------------------------------- | ------------------------------ |
+| 100.0% | 370.0ms |      37 | `encoding/json.(*decodeState).objectInterface` | `encoding/json/decode.go:1078` |
 
 ## Hottest call stacks
 
@@ -740,7 +738,7 @@ Call stacks with the most time spent in their leaf frame.
 |  0.9% |  30.0ms |       3 | `runtime.usleep` (`runtime/sys_darwin.go:273`) ← `runtime.osyield` (`runtime/os_darwin.go:379`) ← `runtime.lock2` (`runtime/lock_spinbit.go:155`) ← `runtime.lockWithRank` (`runtime/lockrank_off.go:23`) ← `runtime.lock` (`runtime/lock_spinbit.go:151`) ← `runtime.findRunnable` (`runtime/proc.go:3389`) ← `runtime.schedule` (4135) ← `runtime.park_m` (4253) ← `runtime.mcall` (`runtime/asm_arm64.s:302`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |  0.6% |  20.0ms |       2 | `encoding/json.(*decodeState).scanWhile` (`encoding/json/decode.go:298`) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`)                                                                                                                                                                                                       |
 |  0.6% |  20.0ms |       2 | `encoding/json.appendString[go.shape.string]` (`encoding/json/encode.go:999`) ← `encoding/json.stringEncoder` (610) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`) |
-|  0.6% |  20.0ms |       2 | `runtime.madvise` (`runtime/sys_darwin.go:224`) ← `runtime.sysUsedOS` (`runtime/mem_darwin.go:29`) ← `runtime.sysUsed` (`runtime/mem.go:89`) ← `runtime.(*mheap).allocSpan` (`runtime/mheap.go:1224`) ← `runtime.(*mheap).allocManual` (1039) ← `runtime.getempty.func1` (`runtime/mgcwork.go:449`) ← `runtime.getempty` (424) ← `runtime.handoff` (509) ← `runtime.(*gcWork).balance` (356) ← `runtime.gcDrain` (`runtime/mgcmark.go:1239`) ← `runtime.gcDrainMarkWorkerDedicated` (1173) ← `runtime.gcBgMarkWorker.func2` (`runtime/mgc.go:1847`) ← `runtime.systemstack` (`runtime/asm_arm64.s:353`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|  0.6% |  20.0ms |       2 | `encoding/json.stateBeginString` (`encoding/json/scanner.go:268`) ← `encoding/json.(*decodeState).scanWhile` (`encoding/json/decode.go:298`) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`)                                                                                                                                   |
 |  0.6% |  20.0ms |       2 | `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`) ← `encoding/json.(*decodeState).scanWhile` (`encoding/json/decode.go:298`) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`)                                                                                                                                    |
 |  0.6% |  20.0ms |       2 | `encoding/json.stateBeginValue` (`encoding/json/scanner.go:217`) ← `encoding/json.(*decodeState).scanWhile` (`encoding/json/decode.go:298`) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`)                     |
 |  0.6% |  20.0ms |       2 | `encoding/json.stateEndValue` (`encoding/json/scanner.go:281`) ← `encoding/json.checkValid` (33) ← `encoding/json.Unmarshal` (`encoding/json/decode.go:102`) ← `github.com/tomeraberbach/profiler-md-workload/internal/work.Run` (`github.com/tomeraberbach/profiler-md-workload/internal/work/work.go:10`) ← `main.main` (`github.com/tomeraberbach/profiler-md-workload/main.go:12`) ← `runtime.main` (`runtime/proc.go:149`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |

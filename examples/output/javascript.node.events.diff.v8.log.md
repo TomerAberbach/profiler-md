@@ -23,7 +23,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 | -----: | --------: | ------------: | ----------------: | --------------: | --------------: | --------------: | --------------------- |
 |  -9.9% | -603.41ms | 47.1% → 56.3% |     6.10s → 5.49s |   1,504 → 1,495 |   4.1ms → 3.7ms | 90.5ms → 40.9ms | `turbofan`            |
 | -48.0% |  -42.93ms |   0.7% → 0.5% |   89.4ms → 46.5ms |   4,574 → 4,604 | 19.6µs → 10.1µs |  12.3ms → 7.8ms | `interpreter`         |
-| -24.9% |  -39.47ms |          1.2% | 158.3ms → 118.8ms | 17,228 → 17,380 |   9.2µs → 6.8µs | 21.4ms → 12.7ms | `preparse-resolution` |
+| -24.9% |  -39.48ms |          1.2% | 158.3ms → 118.8ms | 17,228 → 17,380 |   9.2µs → 6.8µs | 21.4ms → 12.7ms | `preparse-resolution` |
 | -30.5% |  -33.87ms |   0.9% → 0.8% |  110.9ms → 77.0ms | 10,854 → 10,911 |  10.2µs → 7.1µs | 87.9ms → 56.1ms | `parse`               |
 | -41.5% |  -31.90ms |   0.6% → 0.5% |   76.9ms → 45.0ms |   2,465 → 2,477 | 31.2µs → 18.1µs |   5.0ms → 2.2ms | `baseline`            |
 | -39.4% |  -30.32ms |   0.6% → 0.5% |   77.0ms → 46.6ms |   4,289 → 4,318 | 17.9µs → 10.8µs |   9.9ms → 0.6ms | `parse-function`      |
@@ -45,7 +45,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 
 | Change |    Delta |           % |              Time |           Count |            Mean |             Max | Span                  |
 | -----: | -------: | ----------: | ----------------: | --------------: | --------------: | --------------: | --------------------- |
-| -24.9% | -39.47ms |        1.2% | 158.3ms → 118.8ms | 17,228 → 17,380 |   9.2µs → 6.8µs | 21.4ms → 12.7ms | `preparse-resolution` |
+| -24.9% | -39.48ms |        1.2% | 158.3ms → 118.8ms | 17,228 → 17,380 |   9.2µs → 6.8µs | 21.4ms → 12.7ms | `preparse-resolution` |
 | -30.5% | -33.87ms | 0.9% → 0.8% |  110.9ms → 77.0ms | 10,854 → 10,911 |  10.2µs → 7.1µs | 87.9ms → 56.1ms | `parse`               |
 | -39.4% | -30.32ms | 0.6% → 0.5% |   77.0ms → 46.6ms |   4,289 → 4,318 | 17.9µs → 10.8µs |   9.9ms → 0.6ms | `parse-function`      |
 | -18.4% | -12.92ms | 0.5% → 0.6% |   70.4ms → 57.4ms |   3,842 → 3,866 | 18.3µs → 14.9µs |   8.6ms → 8.3ms | `full-parse`          |
@@ -358,8 +358,8 @@ Instants with the largest increase in occurrences recorded. Categories account f
 |  +0.6% |   +12 |          1.5% |   2,160 → 2,172 | `KeyedStoreIC monomorphic` |
 |  +4.7% |    +6 |          0.1% |       127 → 133 | `LoadGlobalIC monomorphic` |
 |  +0.4% |    +3 |          0.6% |       794 → 797 | `KeyedLoadIC monomorphic`  |
-|  +1.8% |    +1 |         <0.1% |         57 → 58 | `NormalizeCached`          |
 |  +1.9% |    +1 |         <0.1% |         52 → 53 | `KeyedStoreIC megamorphic` |
+|  +1.8% |    +1 |         <0.1% |         57 → 58 | `NormalizeCached`          |
 
 ##### Other
 
@@ -374,8 +374,8 @@ Instants with the largest increase in occurrences recorded. Categories account f
 |  +0.6% |   +12 |          1.5% |   2,160 → 2,172 | `KeyedStoreIC monomorphic` |
 |  +4.7% |    +6 |          0.1% |       127 → 133 | `LoadGlobalIC monomorphic` |
 |  +0.4% |    +3 |          0.6% |       794 → 797 | `KeyedLoadIC monomorphic`  |
-|  +1.8% |    +1 |         <0.1% |         57 → 58 | `NormalizeCached`          |
 |  +1.9% |    +1 |         <0.1% |         52 → 53 | `KeyedStoreIC megamorphic` |
+|  +1.8% |    +1 |         <0.1% |         57 → 58 | `NormalizeCached`          |
 
 ##### Script
 
@@ -393,9 +393,9 @@ Instants with the largest decrease in occurrences recorded. Categories account f
 | -20.1% |    -33 |          0.1% |       164 → 131 | `deopt-lazy`                        |
 |  -6.1% |     -6 |          0.1% |         98 → 92 | `dependency-change`                 |
 |  -0.3% |     -3 |          0.6% |       875 → 872 | `StoreIC polymorphic`               |
-|  -0.2% |     -1 |          0.3% |       406 → 405 | `deopt-eager`                       |
 |  -0.2% |     -1 |          0.4% |       567 → 566 | `ReplaceDescriptors`                |
 |  -0.3% |     -1 |          0.2% |       320 → 319 | `StoreInArrayLiteralIC monomorphic` |
+|  -0.2% |     -1 |          0.3% |       406 → 405 | `deopt-eager`                       |
 
 ##### Other
 
@@ -423,51 +423,51 @@ Attribute values with the largest change in contribution to each instant's count
 
 ##### `StoreIC monomorphic`
 
-|  Change | Delta |             % |           Count | Attribute        | Value                       |
-| ------: | ----: | ------------: | --------------: | ---------------- | --------------------------- |
-|   +0.9% |  +130 | 98.9% → 99.0% | 14,665 → 14,795 | `previous state` | `uninitialized`             |
-|  -26.7% |   -12 |   0.3% → 0.2% |         45 → 33 | `previous state` | `monomorphic`               |
-|   -0.9% |    -1 |          0.8% |       116 → 115 | `previous state` | `recompute handler`         |
-|     new |    +3 |  0.0% → <0.1% |           0 → 3 | `key`            | `isNonNarrowedBindableName` |
-|   -2.1% |    -2 |          0.6% |         96 → 94 | `key`            | `get`                       |
-| removed |    -2 |  <0.1% → 0.0% |           2 → 0 | `key`            | `isParameterDeclaration`    |
-|   +3.1% |    +2 |          0.4% |         64 → 66 | `key`            | `flags`                     |
-|  -13.3% |    -2 |          0.1% |         15 → 13 | `key`            | `nameType`                  |
+| Change | Delta |             % |           Count | Attribute        | Value                                       |
+| -----: | ----: | ------------: | --------------: | ---------------- | ------------------------------------------- |
+|  +0.9% |  +130 | 98.9% → 99.0% | 14,665 → 14,795 | `previous state` | `uninitialized`                             |
+| -26.7% |   -12 |   0.3% → 0.2% |         45 → 33 | `previous state` | `monomorphic`                               |
+|  -0.9% |    -1 |          0.8% |       116 → 115 | `previous state` | `recompute handler`                         |
+|    new |    +3 |  0.0% → <0.1% |           0 → 3 | `key`            | `isNonNarrowedBindableName`                 |
+|    new |    +2 |  0.0% → <0.1% |           0 → 2 | `key`            | `RegularExpressionFlags`                    |
+|    new |    +2 |  0.0% → <0.1% |           0 → 2 | `key`            | `characterToRegularExpressionFlag`          |
+|    new |    +2 |  0.0% → <0.1% |           0 → 2 | `key`            | `configDirTemplateSubstitutionOptions`      |
+|    new |    +2 |  0.0% → <0.1% |           0 → 2 | `key`            | `configDirTemplateSubstitutionWatchOptions` |
 
 ##### `LoadIC monomorphic`
 
 | Change | Delta |           % |           Count | Attribute        | Value               |
 | -----: | ----: | ----------: | --------------: | ---------------- | ------------------- |
 |  +0.5% |   +59 |       98.1% | 12,781 → 12,840 | `previous state` | `uninitialized`     |
-|  +1.1% |    +2 |        1.4% |       180 → 182 | `previous state` | `recompute handler` |
 |  -2.9% |    -2 |        0.5% |         69 → 67 | `previous state` | `monomorphic`       |
+|  +1.1% |    +2 |        1.4% |       180 → 182 | `previous state` | `recompute handler` |
 | +27.0% |   +10 | 0.3% → 0.4% |         37 → 47 | `key`            | `charCodeAt`        |
-|  +2.0% |    +5 | 1.9% → 2.0% |       254 → 259 | `key`            | `push`              |
 | +71.4% |    +5 |        0.1% |          7 → 12 | `key`            | `assertEqual`       |
-|  +0.7% |    +4 |        4.7% |       615 → 619 | `key`            | `length`            |
+|  +2.0% |    +5 | 1.9% → 2.0% |       254 → 259 | `key`            | `push`              |
 |  +0.5% |    +4 |        6.2% |       811 → 815 | `key`            | `kind`              |
+|  +0.7% |    +4 |        4.7% |       615 → 619 | `key`            | `length`            |
 
 ##### `Transition`
 
-| Change | Delta |            % |   Count | Attribute | Value                                |
-| -----: | ----: | -----------: | ------: | --------- | ------------------------------------ |
-|    new |    +4 | 0.0% → <0.1% |   0 → 4 | `key`     | `allowConfigDirTemplateSubstitution` |
-|    new |    +3 | 0.0% → <0.1% |   0 → 3 | `key`     | `isNonNarrowedBindableName`          |
-|  +3.1% |    +2 |         0.7% | 65 → 67 | `key`     | `category`                           |
-|  +2.9% |    +2 |         0.7% | 69 → 71 | `key`     | `description`                        |
-| +16.7% |    +2 |         0.1% | 12 → 14 | `key`     | `affectsModuleResolution`            |
+| Change | Delta |            % | Count | Attribute | Value                                |
+| -----: | ----: | -----------: | ----: | --------- | ------------------------------------ |
+|    new |    +4 | 0.0% → <0.1% | 0 → 4 | `key`     | `allowConfigDirTemplateSubstitution` |
+|    new |    +3 | 0.0% → <0.1% | 0 → 3 | `key`     | `isNonNarrowedBindableName`          |
+|    new |    +2 | 0.0% → <0.1% | 0 → 2 | `key`     | `General_Category`                   |
+|    new |    +2 | 0.0% → <0.1% | 0 → 2 | `key`     | `Script`                             |
+|    new |    +2 | 0.0% → <0.1% | 0 → 2 | `key`     | `Script_Extensions`                  |
 
 ##### `LoadIC polymorphic`
 
-| Change | Delta |             % |         Count | Attribute        | Value                                |
-| -----: | ----: | ------------: | ------------: | ---------------- | ------------------------------------ |
-|  +0.6% |   +18 | 44.0% → 44.1% | 2,850 → 2,868 | `previous state` | `monomorphic`                        |
-|  +0.4% |   +16 | 55.8% → 55.7% | 3,611 → 3,627 | `previous state` | `polymorphic`                        |
-| +21.3% |   +10 |   0.7% → 0.9% |       47 → 57 | `key`            | `charCodeAt`                         |
-|  +0.6% |    +8 |         22.0% | 1,422 → 1,430 | `key`            | `kind`                               |
-|  +5.7% |    +5 |   1.3% → 1.4% |       87 → 92 | `key`            | `id`                                 |
-|    new |    +4 |   0.0% → 0.1% |         0 → 4 | `key`            | `allowConfigDirTemplateSubstitution` |
-|  +3.4% |    +3 |          1.4% |       89 → 92 | `key`            | `name`                               |
+|  Change | Delta |             % |         Count | Attribute        | Value                                |
+| ------: | ----: | ------------: | ------------: | ---------------- | ------------------------------------ |
+|   +0.6% |   +18 | 44.0% → 44.1% | 2,850 → 2,868 | `previous state` | `monomorphic`                        |
+|   +0.4% |   +16 | 55.8% → 55.7% | 3,611 → 3,627 | `previous state` | `polymorphic`                        |
+|  +21.3% |   +10 |   0.7% → 0.9% |       47 → 57 | `key`            | `charCodeAt`                         |
+|   +0.6% |    +8 |         22.0% | 1,422 → 1,430 | `key`            | `kind`                               |
+|   +5.7% |    +5 |   1.3% → 1.4% |       87 → 92 | `key`            | `id`                                 |
+|     new |    +4 |   0.0% → 0.1% |         0 → 4 | `key`            | `allowConfigDirTemplateSubstitution` |
+| +100.0% |    +3 |  <0.1% → 0.1% |         3 → 6 | `key`            | `isCommandLineOnly`                  |
 
 ##### `KeyedLoadIC megamorphic`
 
@@ -483,14 +483,14 @@ Attribute values with the largest change in contribution to each instant's count
 
 ##### `KeyedStoreIC monomorphic`
 
-| Change | Delta |     % |         Count | Attribute        | Value           |
-| -----: | ----: | ----: | ------------: | ---------------- | --------------- |
-|  +0.6% |   +12 | 99.8% | 2,156 → 2,168 | `previous state` | `uninitialized` |
-|  +0.7% |    +1 |  6.5% |     140 → 141 | `key`            | `2`             |
-|  +0.5% |    +1 |  8.7% |     188 → 189 | `key`            | `0`             |
-|  +0.6% |    +1 |  7.5% |     162 → 163 | `key`            | `1`             |
-|  +1.3% |    +1 |  3.6% |       77 → 78 | `key`            | `4`             |
-|  +1.8% |    +1 |  2.6% |       56 → 57 | `key`            | `8`             |
+| Change | Delta |           % |         Count | Attribute        | Value           |
+| -----: | ----: | ----------: | ------------: | ---------------- | --------------- |
+|  +0.6% |   +12 |       99.8% | 2,156 → 2,168 | `previous state` | `uninitialized` |
+|  +0.5% |    +1 |        8.7% |     188 → 189 | `key`            | `0`             |
+|  +0.6% |    +1 |        7.5% |     162 → 163 | `key`            | `1`             |
+|  +4.2% |    +1 | 1.1% → 1.2% |       24 → 25 | `key`            | `128`           |
+|  +2.5% |    +1 |        1.9% |       40 → 41 | `key`            | `16`            |
+|  +0.7% |    +1 |        6.5% |     140 → 141 | `key`            | `2`             |
 
 ##### `LoadGlobalIC monomorphic`
 
@@ -508,23 +508,23 @@ Attribute values with the largest change in contribution to each instant's count
 | Change | Delta |           % |     Count | Attribute        | Value                |
 | -----: | ----: | ----------: | --------: | ---------------- | -------------------- |
 |  +0.4% |    +3 |       95.2% | 756 → 759 | `previous state` | `uninitialized`      |
-| +20.0% |    +1 | 0.6% → 0.8% |     5 → 6 | `key`            | `include`            |
 |    new |    +1 | 0.0% → 0.1% |     0 → 1 | `key`            | `generateCpuProfile` |
+| +20.0% |    +1 | 0.6% → 0.8% |     5 → 6 | `key`            | `include`            |
 |    new |    +1 | 0.0% → 0.1% |     0 → 1 | `key`            | `outDir`             |
+
+##### `KeyedStoreIC megamorphic`
+
+| Change | Delta |             % |   Count | Attribute        | Value              |
+| -----: | ----: | ------------: | ------: | ---------------- | ------------------ |
+| +20.0% |    +1 |  9.6% → 11.3% |   5 → 6 | `key`            | `-2147483648`      |
+|  +3.8% |    +1 | 50.0% → 50.9% | 26 → 27 | `previous state` | `uninitialized`    |
+|  +3.8% |    +1 | 50.0% → 50.9% | 26 → 27 | `slow reason`    | `non-smi-like key` |
 
 ##### `NormalizeCached`
 
 | Change | Delta |             % |   Count | Attribute | Value                   |
 | -----: | ----: | ------------: | ------: | --------- | ----------------------- |
 |  +6.3% |    +1 | 28.1% → 29.3% | 16 → 17 | `reason`  | `TooManyFastProperties` |
-
-##### `KeyedStoreIC megamorphic`
-
-| Change | Delta |             % |   Count | Attribute        | Value              |
-| -----: | ----: | ------------: | ------: | ---------------- | ------------------ |
-|  +3.8% |    +1 | 50.0% → 50.9% | 26 → 27 | `previous state` | `uninitialized`    |
-| +20.0% |    +1 |  9.6% → 11.3% |   5 → 6 | `key`            | `-2147483648`      |
-|  +3.8% |    +1 | 50.0% → 50.9% | 26 → 27 | `slow reason`    | `non-smi-like key` |
 
 ##### `LoadIC megamorphic`
 
@@ -553,19 +553,9 @@ Attribute values with the largest change in contribution to each instant's count
 |  +0.3% |    +2 | 71.7% → 72.1% | 627 → 629 | `previous state` | `monomorphic`      |
 |  +5.4% |    +2 |   4.2% → 4.5% |   37 → 39 | `key`            | `flags`            |
 | -22.2% |    -2 |   1.0% → 0.8% |     9 → 7 | `key`            | `transformFlags`   |
-| -12.5% |    -1 |   0.9% → 0.8% |     8 → 7 | `key`            | `pos`              |
 | -12.5% |    -1 |   0.9% → 0.8% |     8 → 7 | `key`            | `end`              |
 | -50.0% |    -1 |   0.2% → 0.1% |     2 → 1 | `key`            | `hasTrailingComma` |
-
-##### `deopt-eager`
-
-| Change | Delta |             % |     Count | Attribute | Value                                             |
-| -----: | ----: | ------------: | --------: | --------- | ------------------------------------------------- |
-|  -0.9% |    -2 | 56.7% → 56.3% | 230 → 228 | `reason`  | `wrong map`                                       |
-|  +2.3% |    +2 | 21.4% → 22.0% |   87 → 89 | `reason`  | `Insufficient type feedback for call`             |
-|  +3.8% |    +1 |   6.4% → 6.7% |   26 → 27 | `reason`  | `Insufficient type feedback for binary operation` |
-| -50.0% |    -1 |   0.5% → 0.2% |     2 → 1 | `reason`  | `wrong name`                                      |
-| -33.3% |    -1 |   0.7% → 0.5% |     3 → 2 | `reason`  | `wrong feedback cell`                             |
+| -12.5% |    -1 |   0.9% → 0.8% |     8 → 7 | `key`            | `pos`              |
 
 ##### `ReplaceDescriptors`
 
@@ -573,15 +563,25 @@ Attribute values with the largest change in contribution to each instant's count
 | ------: | ----: | ------------: | --------: | --------- | --------------------- |
 |   -1.4% |    -2 | 24.9% → 24.6% | 141 → 139 | `reason`  | `CopyAddDescriptor`   |
 |   +1.0% |    +1 | 18.2% → 18.4% | 103 → 104 | `reason`  | `MapCreate`           |
-| removed |    -1 |   0.2% → 0.0% |     1 → 0 | `key`     | `originalKeywordKind` |
 | removed |    -1 |   0.2% → 0.0% |     1 → 0 | `key`     | `isInJSDocNamespace`  |
+| removed |    -1 |   0.2% → 0.0% |     1 → 0 | `key`     | `originalKeywordKind` |
 
 ##### `StoreInArrayLiteralIC monomorphic`
 
 | Change | Delta |             % |     Count | Attribute        | Value           |
 | -----: | ----: | ------------: | --------: | ---------------- | --------------- |
-|  -0.3% |    -1 | 98.8% → 98.7% | 316 → 315 | `previous state` | `uninitialized` |
 |  -0.3% |    -1 |         94.7% | 303 → 302 | `key`            | `0`             |
+|  -0.3% |    -1 | 98.8% → 98.7% | 316 → 315 | `previous state` | `uninitialized` |
+
+##### `deopt-eager`
+
+| Change | Delta |             % |     Count | Attribute | Value                                             |
+| -----: | ----: | ------------: | --------: | --------- | ------------------------------------------------- |
+|  +2.3% |    +2 | 21.4% → 22.0% |   87 → 89 | `reason`  | `Insufficient type feedback for call`             |
+|  -0.9% |    -2 | 56.7% → 56.3% | 230 → 228 | `reason`  | `wrong map`                                       |
+|  +3.8% |    +1 |   6.4% → 6.7% |   26 → 27 | `reason`  | `Insufficient type feedback for binary operation` |
+| -33.3% |    -1 |   0.7% → 0.5% |     3 → 2 | `reason`  | `wrong feedback cell`                             |
+| -50.0% |    -1 |   0.5% → 0.2% |     2 → 1 | `reason`  | `wrong name`                                      |
 
 #### Functions
 
@@ -604,8 +604,8 @@ Functions with the largest change in contribution to each instant's count.
 |   +1.2% |  +100 | 54.6% → 54.8% | 8,091 → 8,191 | `(anonymous)`                   | `./node_modules/typescript/lib/typescript.js:16:15`               |
 |     new |   +11 |   0.0% → 0.1% |        0 → 11 | `(anonymous)`                   | `./node_modules/typescript/lib/typescript.js:6267:47`             |
 |   +2.7% |    +6 |          1.5% |     221 → 227 | `createTypeChecker`             | `./node_modules/typescript/lib/typescript.js:48842:27 → 50070:27` |
-| +100.0% |    +5 |  <0.1% → 0.1% |        5 → 10 | `tryParseComponents`            | `./node_modules/typescript/lib/typescript.js:5054:28 → 5067:28`   |
 |  -55.6% |    -5 |  0.1% → <0.1% |         9 → 4 | `generateObjectLiteralElements` | `./node_modules/typescript/lib/typescript.js:65747:42 → 67007:42` |
+| +100.0% |    +5 |  <0.1% → 0.1% |        5 → 10 | `tryParseComponents`            | `./node_modules/typescript/lib/typescript.js:5054:28 → 5067:28`   |
 
 ##### `LoadIC monomorphic`
 
@@ -615,7 +615,7 @@ Functions with the largest change in contribution to each instant's count.
 |      new |    +8 |  0.0% → 0.1% |  0 → 8 | `handleOptionConfigDirTemplateSubstitution` | `./node_modules/typescript/lib/typescript.js:42435:51`            |
 |  removed |    -7 |  0.1% → 0.0% |  7 → 0 | `createDeprecation`                         | `./node_modules/typescript/lib/typescript.js:178078:27`           |
 |   +62.5% |    +5 |         0.1% | 8 → 13 | `_Version`                                  | `./node_modules/typescript/lib/typescript.js:4989:14 → 5002:14`   |
-|  removed |    -5 | <0.1% → 0.0% |  5 → 0 | `toString`                                  | `./node_modules/typescript/lib/typescript.js:5043:11`             |
+|   -45.5% |    -5 | 0.1% → <0.1% | 11 → 6 | `inferTypeForHomomorphicMappedType`         | `./node_modules/typescript/lib/typescript.js:69655:45 → 70915:45` |
 
 ##### `Transition`
 
@@ -649,13 +649,13 @@ Functions with the largest change in contribution to each instant's count.
 
 ##### `first-execution`
 
-|  Change | Delta |            % | Count | Function                    | Location                                                |
-| ------: | ----: | -----------: | ----: | --------------------------- | ------------------------------------------------------- |
-| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `(anonymous)`               | `./node_modules/typescript/lib/typescript.js:38168:2`   |
-| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `(anonymous)`               | `./node_modules/typescript/lib/typescript.js:38871:27`  |
-| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `addObjectAllocatorPatcher` | `./node_modules/typescript/lib/typescript.js:20439:35`  |
-| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `(anonymous)`               | `./node_modules/typescript/lib/typescript.js:178144:27` |
-| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `deprecate`                 | `./node_modules/typescript/lib/typescript.js:178093:19` |
+|  Change | Delta |            % | Count | Function      | Location                                               |
+| ------: | ----: | -----------: | ----: | ------------- | ------------------------------------------------------ |
+|     new |    +1 | 0.0% → <0.1% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:6267:47`  |
+|     new |    +1 | 0.0% → <0.1% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:14277:31` |
+| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:38168:2`  |
+| removed |    -1 | <0.1% → 0.0% | 1 → 0 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:38871:27` |
+|     new |    +1 | 0.0% → <0.1% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:39237:2`  |
 
 ##### `KeyedStoreIC monomorphic`
 
@@ -666,13 +666,13 @@ Functions with the largest change in contribution to each instant's count.
 
 ##### `LoadGlobalIC monomorphic`
 
-|  Change | Delta |           % | Count | Function                      | Location                                                |
-| ------: | ----: | ----------: | ----: | ----------------------------- | ------------------------------------------------------- |
-|  +12.5% |    +1 | 6.3% → 6.8% | 8 → 9 | `(anonymous)`                 | `./node_modules/typescript/lib/typescript.js:16:15`     |
-| removed |    -1 | 0.8% → 0.0% | 1 → 0 | `(anonymous)`                 | `./node_modules/typescript/lib/typescript.js:178144:27` |
-|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `reScanSlashToken`            | `./node_modules/typescript/lib/typescript.js:13421:28`  |
-|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `scanRegularExpressionWorker` | `./node_modules/typescript/lib/typescript.js:13489:41`  |
-|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `scanDisjunction`             | `./node_modules/typescript/lib/typescript.js:13498:31`  |
+|  Change | Delta |           % | Count | Function              | Location                                                |
+| ------: | ----: | ----------: | ----: | --------------------- | ------------------------------------------------------- |
+|  +12.5% |    +1 | 6.3% → 6.8% | 8 → 9 | `(anonymous)`         | `./node_modules/typescript/lib/typescript.js:16:15`     |
+| removed |    -1 | 0.8% → 0.0% | 1 → 0 | `(anonymous)`         | `./node_modules/typescript/lib/typescript.js:178144:27` |
+|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `reScanSlashToken`    | `./node_modules/typescript/lib/typescript.js:13421:28`  |
+|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `scanAlternative`     | `./node_modules/typescript/lib/typescript.js:13509:31`  |
+|     new |    +1 | 0.0% → 0.8% | 0 → 1 | `scanCharacterEscape` | `./node_modules/typescript/lib/typescript.js:13736:35`  |
 
 ##### `KeyedLoadIC monomorphic`
 
@@ -680,20 +680,20 @@ Functions with the largest change in contribution to each instant's count.
 | ------: | ----: | ----------: | ----: | ------------------------------------------- | ----------------------------------------------------------------- |
 |     new |    +2 | 0.0% → 0.3% | 0 → 2 | `handleOptionConfigDirTemplateSubstitution` | `./node_modules/typescript/lib/typescript.js:42435:51`            |
 | removed |    -1 | 0.1% → 0.0% | 1 → 0 | `(anonymous)`                               | `./node_modules/typescript/lib/typescript.js:38871:27`            |
-|  +50.0% |    +1 | 0.3% → 0.4% | 2 → 3 | `setPropertyInResultIfNotUndefined`         | `./node_modules/typescript/lib/typescript.js:41385:49 → 42575:49` |
 |     new |    +1 | 0.0% → 0.1% | 0 → 1 | `(anonymous)`                               | `./node_modules/typescript/lib/typescript.js:39940:27`            |
-
-##### `NormalizeCached`
-
-| Change | Delta |           % | Count | Function      | Location                                              |
-| -----: | ----: | ----------: | ----: | ------------- | ----------------------------------------------------- |
-|    new |    +1 | 0.0% → 1.7% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:6495:36` |
+|  +50.0% |    +1 | 0.3% → 0.4% | 2 → 3 | `setPropertyInResultIfNotUndefined`         | `./node_modules/typescript/lib/typescript.js:41385:49 → 42575:49` |
 
 ##### `KeyedStoreIC megamorphic`
 
 | Change | Delta |           % | Count | Function      | Location                                              |
 | -----: | ----: | ----------: | ----: | ------------- | ----------------------------------------------------- |
 |    new |    +1 | 0.0% → 1.9% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:6388:41` |
+
+##### `NormalizeCached`
+
+| Change | Delta |           % | Count | Function      | Location                                              |
+| -----: | ----: | ----------: | ----: | ------------- | ----------------------------------------------------- |
+|    new |    +1 | 0.0% → 1.7% | 0 → 1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:6495:36` |
 
 ##### `LoadIC megamorphic`
 
@@ -707,23 +707,23 @@ Functions with the largest change in contribution to each instant's count.
 
 ##### `deopt-lazy`
 
-|  Change | Delta |             % |   Count | Function                                       | Location                                                          |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------- | ----------------------------------------------------------------- |
-|  -47.5% |   -19 | 24.4% → 16.0% | 40 → 21 | `bindChildren`                                 | `./node_modules/typescript/lib/typescript.js:45235:24 → 46428:24` |
-|  -37.0% |   -10 | 16.5% → 13.0% | 27 → 17 | `isRelatedTo`                                  | `./node_modules/typescript/lib/typescript.js:66493:25 → 67753:25` |
-|  +71.4% |    +5 |   4.3% → 9.2% |  7 → 12 | `structuredTypeRelatedToWorker`                | `./node_modules/typescript/lib/typescript.js:67277:43 → 68537:43` |
-| removed |    -2 |   1.2% → 0.0% |   2 → 0 | `tryParseParenthesizedArrowFunctionExpression` | `./node_modules/typescript/lib/typescript.js:34309:56`            |
-| removed |    -2 |   1.2% → 0.0% |   2 → 0 | `parseAssignmentExpressionOrHigher`            | `./node_modules/typescript/lib/typescript.js:34212:45`            |
+|  Change | Delta |             % |   Count | Function                            | Location                                                          |
+| ------: | ----: | ------------: | ------: | ----------------------------------- | ----------------------------------------------------------------- |
+|  -47.5% |   -19 | 24.4% → 16.0% | 40 → 21 | `bindChildren`                      | `./node_modules/typescript/lib/typescript.js:45235:24 → 46428:24` |
+|  -37.0% |   -10 | 16.5% → 13.0% | 27 → 17 | `isRelatedTo`                       | `./node_modules/typescript/lib/typescript.js:66493:25 → 67753:25` |
+|  +71.4% |    +5 |   4.3% → 9.2% |  7 → 12 | `structuredTypeRelatedToWorker`     | `./node_modules/typescript/lib/typescript.js:67277:43 → 68537:43` |
+|  +33.3% |    +2 |   3.7% → 6.1% |   6 → 8 | `instantiateTypeWorker`             | `./node_modules/typescript/lib/typescript.js:65023:33 → 66283:33` |
+| removed |    -2 |   1.2% → 0.0% |   2 → 0 | `parseAssignmentExpressionOrHigher` | `./node_modules/typescript/lib/typescript.js:34212:45`            |
 
 ##### `dependency-change`
 
 |  Change | Delta |           % | Count | Function                   | Location                                                            |
 | ------: | ----: | ----------: | ----: | -------------------------- | ------------------------------------------------------------------- |
+| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `(anonymous)`              | `./node_modules/typescript/lib/typescript.js:68698:77`              |
 | +100.0% |    +1 | 1.0% → 2.2% | 1 → 2 | `IdentifierObject`         | `./node_modules/typescript/lib/typescript.js:146504:14 → 148548:14` |
-| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `createBaseCallExpression` | `./node_modules/typescript/lib/typescript.js:24913:36`              |
-| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `parseBindingIdentifier`   | `./node_modules/typescript/lib/typescript.js:32313:34`              |
-| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `parsePrimaryExpression`   | `./node_modules/typescript/lib/typescript.js:35282:34`              |
-| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `createTypeReferenceNode`  | `./node_modules/typescript/lib/typescript.js:24493:35`              |
+| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `applyToParameterTypes`    | `./node_modules/typescript/lib/typescript.js:69472:33`              |
+| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `checkTypeRelatedTo`       | `./node_modules/typescript/lib/typescript.js:66185:30`              |
+| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `compareSignaturesRelated` | `./node_modules/typescript/lib/typescript.js:65804:36`              |
 
 ##### `StoreIC polymorphic`
 
@@ -733,16 +733,6 @@ Functions with the largest change in contribution to each instant's count.
 | -50.0% |    -1 | 0.2% → 0.1% | 2 → 1 | `aggregateChildrenFlags`          | `./node_modules/typescript/lib/typescript.js:27454:32 → 28504:32` |
 |    new |    +1 | 0.0% → 0.1% | 0 → 1 | `expressionOrTypeToTypeNode`      | `./node_modules/typescript/lib/typescript.js:54326:40`            |
 |    new |    +1 | 0.0% → 0.1% | 0 → 1 | `serializeReturnTypeForSignature` | `./node_modules/typescript/lib/typescript.js:56298:45`            |
-
-##### `deopt-eager`
-
-|  Change | Delta |           % | Count | Function                            | Location                                                          |
-| ------: | ----: | ----------: | ----: | ----------------------------------- | ----------------------------------------------------------------- |
-|  +50.0% |    +2 | 1.0% → 1.5% | 4 → 6 | `checkContextualIdentifier`         | `./node_modules/typescript/lib/typescript.js:46464:37 → 47657:37` |
-|  -40.0% |    -2 | 1.2% → 0.7% | 5 → 3 | `getParameterCount`                 | `./node_modules/typescript/lib/typescript.js:78905:29 → 80200:29` |
-| +100.0% |    +1 | 0.2% → 0.5% | 1 → 2 | `getIdentifierToken`                | `./node_modules/typescript/lib/typescript.js:12706:30 → 12836:30` |
-|  -25.0% |    -1 | 1.0% → 0.7% | 4 → 3 | `propagatePropertyNameFlagsOfChild` | `./node_modules/typescript/lib/typescript.js:27442:43 → 28492:43` |
-| removed |    -1 | 0.2% → 0.0% | 1 → 0 | `parseCallExpressionRest`           | `./node_modules/typescript/lib/typescript.js:35207:35`            |
 
 ##### `ReplaceDescriptors`
 
@@ -758,3 +748,13 @@ Functions with the largest change in contribution to each instant's count.
 | removed |    -1 | 0.3% → 0.0% | 1 → 0 | `formatDeprecationMessage`     | `./node_modules/typescript/lib/typescript.js:178041:34` |
 | removed |    -1 | 0.3% → 0.0% | 1 → 0 | `inferReverseMappedType`       | `./node_modules/typescript/lib/typescript.js:69702:34`  |
 |     new |    +1 | 0.0% → 0.3% | 0 → 1 | `inferReverseMappedTypeWorker` | `./node_modules/typescript/lib/typescript.js:70963:40`  |
+
+##### `deopt-eager`
+
+|  Change | Delta |           % | Count | Function                    | Location                                                          |
+| ------: | ----: | ----------: | ----: | --------------------------- | ----------------------------------------------------------------- |
+|  +50.0% |    +2 | 1.0% → 1.5% | 4 → 6 | `checkContextualIdentifier` | `./node_modules/typescript/lib/typescript.js:46464:37 → 47657:37` |
+|  -40.0% |    -2 | 1.2% → 0.7% | 5 → 3 | `getParameterCount`         | `./node_modules/typescript/lib/typescript.js:78905:29 → 80200:29` |
+| +100.0% |    +1 | 0.2% → 0.5% | 1 → 2 | `asName`                    | `./node_modules/typescript/lib/typescript.js:27301:18 → 28351:18` |
+|  -20.0% |    -1 | 1.2% → 1.0% | 5 → 4 | `bindChildren`              | `./node_modules/typescript/lib/typescript.js:45235:24 → 46428:24` |
+|     new |    +1 | 0.0% → 0.2% | 0 → 1 | `bindInitializer`           | `./node_modules/typescript/lib/typescript.js:47260:27`            |

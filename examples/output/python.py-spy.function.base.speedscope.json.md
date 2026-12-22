@@ -39,7 +39,7 @@ Call paths to the hottest functions.
 │   │       │   │   │   └── … 30.0ms (1.3%, self 2.6% globally) changed at /venv/lib/python3.11/site-packages/blib2to3/pytree.py
 │   │       │   │   ├── 80.0ms (3.5%, self 0.9% globally) append at /venv/lib/python3.11/site-packages/black/lines.py
 │   │       │   │   │   ├── 60.0ms (2.6%, self 2.2%, self 3.9% globally) mark at /venv/lib/python3.11/site-packages/black/brackets.py
-│   │       │   │   │   └── 10.0ms (0.4%) whitespace at /venv/lib/python3.11/site-packages/black/nodes.py
+│   │       │   │   │   └── 10.0ms (0.4%) is_complex_subscript
 │   │       │   │   └── 20.0ms (0.9%, self 1.8% globally) visit_default at /venv/lib/python3.11/site-packages/black/nodes.py
 │   │       │   ├── … 60.0ms (2.6%) visit_stmt at /venv/lib/python3.11/site-packages/black/linegen.py
 │   │       │   │   ├── 30.0ms (1.3%) normalize_invisible_parens …
@@ -69,12 +69,12 @@ Functions with the most time spent within the function body, excluding callees.
 | 13.6% | 310.0ms |      31 | `_addtoken`         | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 |  8.8% | 200.0ms |      20 | `generate_comments` | `/venv/lib/python3.11/site-packages/black/comments.py`          |
 |  7.0% | 160.0ms |      16 | `parse`             | `/usr/lib/python3.11/ast.py`                                    |
-|  3.9% |  90.0ms |       9 | `parse_tokens`      | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`   |
-|  3.9% |  90.0ms |       9 | `generate_tokens`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py` |
 |  3.9% |  90.0ms |       9 | `__new__`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  3.9% |  90.0ms |       9 | `generate_tokens`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py` |
 |  3.9% |  90.0ms |       9 | `mark`              | `/venv/lib/python3.11/site-packages/black/brackets.py`          |
-|  3.5% |  80.0ms |       8 | `_stringify_ast`    | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
+|  3.9% |  90.0ms |       9 | `parse_tokens`      | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`   |
 |  3.5% |  80.0ms |       8 | `__init__`          | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  3.5% |  80.0ms |       8 | `_stringify_ast`    | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
 |  3.1% |  70.0ms |       7 | `(no call stack)`   | `<unknown>`                                                     |
 |  2.6% |  60.0ms |       6 | `changed`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
 |  2.6% |  60.0ms |       6 | `push`              | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
@@ -82,10 +82,10 @@ Functions with the most time spent within the function body, excluding callees.
 |  1.8% |  40.0ms |       4 | `pre_order`         | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
 |  1.8% |  40.0ms |       4 | `visit`             | `/venv/lib/python3.11/site-packages/black/nodes.py`             |
 |  1.8% |  40.0ms |       4 | `visit_default`     | `/venv/lib/python3.11/site-packages/black/nodes.py`             |
-|  1.3% |  30.0ms |       3 | `convert`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
-|  1.3% |  30.0ms |       3 | `pop`               | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
-|  1.3% |  30.0ms |       3 | `get_features_used` | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
+|  1.3% |  30.0ms |       3 | `__init__`          | `/venv/lib/python3.11/site-packages/black/trans.py`             |
 |  1.3% |  30.0ms |       3 | `__str__`           | `/venv/lib/python3.11/site-packages/black/lines.py`             |
+|  1.3% |  30.0ms |       3 | `convert`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  1.3% |  30.0ms |       3 | `get_features_used` | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
 
 #### Categories
 
@@ -97,34 +97,34 @@ Categories accounting for at least 1.0% of self time.
 | ----: | ------: | ------: | ------------------- | --------------------------------------------------------------- |
 | 13.6% | 310.0ms |      31 | `_addtoken`         | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 |  8.8% | 200.0ms |      20 | `generate_comments` | `/venv/lib/python3.11/site-packages/black/comments.py`          |
-|  3.9% |  90.0ms |       9 | `parse_tokens`      | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`   |
-|  3.9% |  90.0ms |       9 | `generate_tokens`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py` |
 |  3.9% |  90.0ms |       9 | `__new__`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  3.9% |  90.0ms |       9 | `generate_tokens`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py` |
 |  3.9% |  90.0ms |       9 | `mark`              | `/venv/lib/python3.11/site-packages/black/brackets.py`          |
-|  3.5% |  80.0ms |       8 | `_stringify_ast`    | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
+|  3.9% |  90.0ms |       9 | `parse_tokens`      | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`   |
 |  3.5% |  80.0ms |       8 | `__init__`          | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  3.5% |  80.0ms |       8 | `_stringify_ast`    | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
 |  2.6% |  60.0ms |       6 | `changed`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
 |  2.6% |  60.0ms |       6 | `push`              | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 |  1.8% |  40.0ms |       4 | `pre_order`         | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
 |  1.8% |  40.0ms |       4 | `visit`             | `/venv/lib/python3.11/site-packages/black/nodes.py`             |
 |  1.8% |  40.0ms |       4 | `visit_default`     | `/venv/lib/python3.11/site-packages/black/nodes.py`             |
-|  1.3% |  30.0ms |       3 | `convert`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
-|  1.3% |  30.0ms |       3 | `pop`               | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
-|  1.3% |  30.0ms |       3 | `get_features_used` | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
-|  1.3% |  30.0ms |       3 | `__str__`           | `/venv/lib/python3.11/site-packages/black/lines.py`             |
-|  1.3% |  30.0ms |       3 | `maybe_empty_lines` | `/venv/lib/python3.11/site-packages/black/lines.py`             |
-|  1.3% |  30.0ms |       3 | `hug_power_op`      | `/venv/lib/python3.11/site-packages/black/trans.py`             |
 |  1.3% |  30.0ms |       3 | `__init__`          | `/venv/lib/python3.11/site-packages/black/trans.py`             |
+|  1.3% |  30.0ms |       3 | `__str__`           | `/venv/lib/python3.11/site-packages/black/lines.py`             |
+|  1.3% |  30.0ms |       3 | `convert`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
+|  1.3% |  30.0ms |       3 | `get_features_used` | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
+|  1.3% |  30.0ms |       3 | `hug_power_op`      | `/venv/lib/python3.11/site-packages/black/trans.py`             |
+|  1.3% |  30.0ms |       3 | `maybe_empty_lines` | `/venv/lib/python3.11/site-packages/black/lines.py`             |
+|  1.3% |  30.0ms |       3 | `pop`               | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 
 ##### Standard library
 
 |    % |    Time | Samples | Function                    | Location                                  |
 | ---: | ------: | ------: | --------------------------- | ----------------------------------------- |
 | 7.0% | 160.0ms |      16 | `parse`                     | `/usr/lib/python3.11/ast.py`              |
-| 0.4% |  10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`           |
-| 0.4% |  10.0ms |       1 | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py` |
 | 0.4% |  10.0ms |       1 | `__eq__`                    | `/usr/lib/python3.11/typing.py`           |
+| 0.4% |  10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`           |
 | 0.4% |  10.0ms |       1 | `_subx`                     | `/usr/lib/python3.11/re/__init__.py`      |
+| 0.4% |  10.0ms |       1 | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py` |
 
 ##### Unknown
 
@@ -160,11 +160,11 @@ Lines with the largest contribution to each function's self time.
 | -----: | ------: | ------: | ------------------------------- |
 | 100.0% | 160.0ms |      16 | `/usr/lib/python3.11/ast.py:33` |
 
-##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
+##### `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
-|      % |   Time | Samples | Location                                                          |
-| -----: | -----: | ------: | ----------------------------------------------------------------- |
-| 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py:114` |
+|      % |   Time | Samples | Location                                                   |
+| -----: | -----: | ------: | ---------------------------------------------------------- |
+| 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:81` |
 
 ##### `generate_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py`)
 
@@ -172,23 +172,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------------------------------------- |
 | 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py:565` |
 
-##### `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
-
-|      % |   Time | Samples | Location                                                   |
-| -----: | -----: | ------: | ---------------------------------------------------------- |
-| 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:81` |
-
 ##### `mark` (`/venv/lib/python3.11/site-packages/black/brackets.py`)
 
 |      % |   Time | Samples | Location                                                  |
 | -----: | -----: | ------: | --------------------------------------------------------- |
 | 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/black/brackets.py:70` |
 
-##### `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
 
-|      % |   Time | Samples | Location                                                  |
-| -----: | -----: | ------: | --------------------------------------------------------- |
-| 100.0% | 80.0ms |       8 | `/venv/lib/python3.11/site-packages/black/parsing.py:174` |
+|      % |   Time | Samples | Location                                                          |
+| -----: | -----: | ------: | ----------------------------------------------------------------- |
+| 100.0% | 90.0ms |       9 | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py:114` |
 
 ##### `__init__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
@@ -196,6 +190,12 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | ----------------------------------------------------------- |
 | 75.0% | 60.0ms |       6 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:400` |
 | 25.0% | 20.0ms |       2 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:248` |
+
+##### `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+
+|      % |   Time | Samples | Location                                                  |
+| -----: | -----: | ------: | --------------------------------------------------------- |
+| 100.0% | 80.0ms |       8 | `/venv/lib/python3.11/site-packages/black/parsing.py:174` |
 
 ##### `changed` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
@@ -233,23 +233,11 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------------------------- |
 | 100.0% | 40.0ms |       4 | `/venv/lib/python3.11/site-packages/black/nodes.py:187` |
 
-##### `convert` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
+##### `__init__` (`/venv/lib/python3.11/site-packages/black/trans.py`)
 
-|      % |   Time | Samples | Location                                                    |
-| -----: | -----: | ------: | ----------------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:486` |
-
-##### `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`)
-
-|      % |   Time | Samples | Location                                                         |
-| -----: | -----: | ------: | ---------------------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py:398` |
-
-##### `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
-
-|      % |   Time | Samples | Location                                                    |
-| -----: | -----: | ------: | ----------------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/__init__.py:1307` |
+|      % |   Time | Samples | Location                                                |
+| -----: | -----: | ------: | ------------------------------------------------------- |
+| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/trans.py:282` |
 
 ##### `__str__` (`/venv/lib/python3.11/site-packages/black/lines.py`)
 
@@ -257,11 +245,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------------------------- |
 | 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/lines.py:490` |
 
-##### `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`)
+##### `convert` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
-|      % |   Time | Samples | Location                                                |
-| -----: | -----: | ------: | ------------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/lines.py:560` |
+|      % |   Time | Samples | Location                                                    |
+| -----: | -----: | ------: | ----------------------------------------------------------- |
+| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py:486` |
+
+##### `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
+
+|      % |   Time | Samples | Location                                                    |
+| -----: | -----: | ------: | ----------------------------------------------------------- |
+| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/__init__.py:1307` |
 
 ##### `hug_power_op` (`/venv/lib/python3.11/site-packages/black/trans.py`)
 
@@ -269,23 +263,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------------------------ |
 | 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/trans.py:85` |
 
-##### `__init__` (`/venv/lib/python3.11/site-packages/black/trans.py`)
+##### `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`)
 
 |      % |   Time | Samples | Location                                                |
 | -----: | -----: | ------: | ------------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/trans.py:282` |
+| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/black/lines.py:560` |
 
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+##### `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`)
 
-|      % |   Time | Samples | Location                            |
-| -----: | -----: | ------: | ----------------------------------- |
-| 100.0% | 10.0ms |       1 | `<frozen importlib._bootstrap>:233` |
-
-##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
-
-|      % |   Time | Samples | Location                                       |
-| -----: | -----: | ------: | ---------------------------------------------- |
-| 100.0% | 10.0ms |       1 | `/usr/lib/python3.11/logging/__init__.py:1734` |
+|      % |   Time | Samples | Location                                                         |
+| -----: | -----: | ------: | ---------------------------------------------------------------- |
+| 100.0% | 30.0ms |       3 | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py:398` |
 
 ##### `__eq__` (`/usr/lib/python3.11/typing.py`)
 
@@ -293,11 +281,23 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------------------------------ |
 | 100.0% | 10.0ms |       1 | `/usr/lib/python3.11/typing.py:1345` |
 
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+
+|      % |   Time | Samples | Location                            |
+| -----: | -----: | ------: | ----------------------------------- |
+| 100.0% | 10.0ms |       1 | `<frozen importlib._bootstrap>:233` |
+
 ##### `_subx` (`/usr/lib/python3.11/re/__init__.py`)
 
 |      % |   Time | Samples | Location                                 |
 | -----: | -----: | ------: | ---------------------------------------- |
 | 100.0% | 10.0ms |       1 | `/usr/lib/python3.11/re/__init__.py:315` |
+
+##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
+
+|      % |   Time | Samples | Location                                       |
+| -----: | -----: | ------: | ---------------------------------------------- |
+| 100.0% | 10.0ms |       1 | `/usr/lib/python3.11/logging/__init__.py:1734` |
 
 #### Callers
 
@@ -321,11 +321,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ------: | ------: | ----------------------- | ----------------------------------------------------- |
 | 100.0% | 160.0ms |      16 | `_parse_single_version` | `/venv/lib/python3.11/site-packages/black/parsing.py` |
 
-##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
+##### `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
-|      % |   Time | Samples | Caller         | Location                                                      |
-| -----: | -----: | ------: | -------------- | ------------------------------------------------------------- |
-| 100.0% | 90.0ms |       9 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+|      % |   Time | Samples | Caller    | Location                                                |
+| -----: | -----: | ------: | --------- | ------------------------------------------------------- |
+| 100.0% | 90.0ms |       9 | `convert` | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py` |
 
 ##### `generate_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py`)
 
@@ -333,23 +333,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ---------- | ------------------------------------------------------------- |
 | 100.0% | 90.0ms |       9 | `__next__` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 
-##### `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
-
-|      % |   Time | Samples | Caller    | Location                                                |
-| -----: | -----: | ------: | --------- | ------------------------------------------------------- |
-| 100.0% | 90.0ms |       9 | `convert` | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py` |
-
 ##### `mark` (`/venv/lib/python3.11/site-packages/black/brackets.py`)
 
 |      % |   Time | Samples | Caller   | Location                                            |
 | -----: | -----: | ------: | -------- | --------------------------------------------------- |
 | 100.0% | 90.0ms |       9 | `append` | `/venv/lib/python3.11/site-packages/black/lines.py` |
 
-##### `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
 
-|      % |   Time | Samples | Caller                           | Location                                              |
-| -----: | -----: | ------: | -------------------------------- | ----------------------------------------------------- |
-| 100.0% | 80.0ms |       8 | `_stringify_ast_with_new_parent` | `/venv/lib/python3.11/site-packages/black/parsing.py` |
+|      % |   Time | Samples | Caller         | Location                                                      |
+| -----: | -----: | ------: | -------------- | ------------------------------------------------------------- |
+| 100.0% | 90.0ms |       9 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `__init__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
@@ -357,6 +351,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | -----: | ------: | --------------------- | ------------------------------------------------------- |
 | 87.5% | 70.0ms |       7 | `convert`             | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py` |
 | 12.5% | 10.0ms |       1 | `wrap_in_parentheses` | `/venv/lib/python3.11/site-packages/black/nodes.py`     |
+
+##### `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+
+|      % |   Time | Samples | Caller                           | Location                                              |
+| -----: | -----: | ------: | -------------------------------- | ----------------------------------------------------- |
+| 100.0% | 80.0ms |       8 | `_stringify_ast_with_new_parent` | `/venv/lib/python3.11/site-packages/black/parsing.py` |
 
 ##### `changed` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
@@ -396,24 +396,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | --------------- | ----------------------------------------------------- |
 | 100.0% | 40.0ms |       4 | `visit_default` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
-##### `convert` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
+##### `__init__` (`/venv/lib/python3.11/site-packages/black/trans.py`)
 
-|     % |   Time | Samples | Caller  | Location                                                     |
-| ----: | -----: | ------: | ------- | ------------------------------------------------------------ |
-| 66.7% | 20.0ms |       2 | `pop`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
-| 33.3% | 10.0ms |       1 | `shift` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
-
-##### `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`)
-
-|      % |   Time | Samples | Caller      | Location                                                     |
-| -----: | -----: | ------: | ----------- | ------------------------------------------------------------ |
-| 100.0% | 30.0ms |       3 | `_addtoken` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
-
-##### `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
-
-|      % |   Time | Samples | Caller                   | Location                                               |
-| -----: | -----: | ------: | ------------------------ | ------------------------------------------------------ |
-| 100.0% | 30.0ms |       3 | `detect_target_versions` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+|      % |   Time | Samples | Caller           | Location                                              |
+| -----: | -----: | ------: | ---------------- | ----------------------------------------------------- |
+| 100.0% | 30.0ms |       3 | `transform_line` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
 ##### `__str__` (`/venv/lib/python3.11/site-packages/black/lines.py`)
 
@@ -422,11 +409,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 66.7% | 20.0ms |       2 | `line_to_string`   | `/venv/lib/python3.11/site-packages/black/lines.py`    |
 | 33.3% | 10.0ms |       1 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`)
+##### `convert` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`)
 
-|      % |   Time | Samples | Caller             | Location                                               |
-| -----: | -----: | ------: | ------------------ | ------------------------------------------------------ |
-| 100.0% | 30.0ms |       3 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+|     % |   Time | Samples | Caller  | Location                                                     |
+| ----: | -----: | ------: | ------- | ------------------------------------------------------------ |
+| 66.7% | 20.0ms |       2 | `pop`   | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
+| 33.3% | 10.0ms |       1 | `shift` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
+
+##### `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
+
+|      % |   Time | Samples | Caller                   | Location                                               |
+| -----: | -----: | ------: | ------------------------ | ------------------------------------------------------ |
+| 100.0% | 30.0ms |       3 | `detect_target_versions` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
 ##### `hug_power_op` (`/venv/lib/python3.11/site-packages/black/trans.py`)
 
@@ -435,23 +429,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 66.7% | 20.0ms |       2 | `_hugging_power_ops_line_to_string` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 | 33.3% | 10.0ms |       1 | `run_transformer`                   | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
-##### `__init__` (`/venv/lib/python3.11/site-packages/black/trans.py`)
+##### `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`)
 
-|      % |   Time | Samples | Caller           | Location                                              |
-| -----: | -----: | ------: | ---------------- | ----------------------------------------------------- |
-| 100.0% | 30.0ms |       3 | `transform_line` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+|      % |   Time | Samples | Caller             | Location                                               |
+| -----: | -----: | ------: | ------------------ | ------------------------------------------------------ |
+| 100.0% | 30.0ms |       3 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+##### `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`)
 
-|      % |   Time | Samples | Caller        | Location                                 |
-| -----: | -----: | ------: | ------------- | ---------------------------------------- |
-| 100.0% | 10.0ms |       1 | `exec_module` | `<frozen importlib._bootstrap_external>` |
-
-##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
-
-|      % |   Time | Samples | Caller  | Location                                  |
-| -----: | -----: | ------: | ------- | ----------------------------------------- |
-| 100.0% | 10.0ms |       1 | `debug` | `/usr/lib/python3.11/logging/__init__.py` |
+|      % |   Time | Samples | Caller      | Location                                                     |
+| -----: | -----: | ------: | ----------- | ------------------------------------------------------------ |
+| 100.0% | 30.0ms |       3 | `_addtoken` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py` |
 
 ##### `__eq__` (`/usr/lib/python3.11/typing.py`)
 
@@ -459,11 +447,23 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ------------- | ------------------------------- |
 | 100.0% | 10.0ms |       1 | `_type_check` | `/usr/lib/python3.11/typing.py` |
 
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+
+|      % |   Time | Samples | Caller        | Location                                 |
+| -----: | -----: | ------: | ------------- | ---------------------------------------- |
+| 100.0% | 10.0ms |       1 | `exec_module` | `<frozen importlib._bootstrap_external>` |
+
 ##### `_subx` (`/usr/lib/python3.11/re/__init__.py`)
 
 |      % |   Time | Samples | Caller      | Location                                              |
 | -----: | -----: | ------: | ----------- | ----------------------------------------------------- |
 | 100.0% | 10.0ms |       1 | `sub_twice` | `/venv/lib/python3.11/site-packages/black/strings.py` |
+
+##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
+
+|      % |   Time | Samples | Caller  | Location                                  |
+| -----: | -----: | ------: | ------- | ----------------------------------------- |
+| 100.0% | 10.0ms |       1 | `debug` | `/usr/lib/python3.11/logging/__init__.py` |
 
 ### Total time
 
@@ -472,25 +472,25 @@ Functions with the most time spent within the function and its callees. Every va
 |     % |    Time | Samples | Function                          | Location                                                      |
 | ----: | ------: | ------: | --------------------------------- | ------------------------------------------------------------- |
 | 96.9% |   2.21s |     221 | `_run_module_as_main`             | `<frozen runpy>`                                              |
+| 96.5% |   2.20s |     220 | `<module>`                        | `/venv/lib/python3.11/site-packages/black/__main__.py`        |
+| 96.5% |   2.20s |     220 | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py`            |
+| 96.5% |   2.20s |     220 | `_run_code`                       | `<frozen runpy>`                                              |
 | 96.5% |   2.20s |     220 | `format_file_contents`            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 96.5% |   2.20s |     220 | `format_file_in_place`            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `reformat_one`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py`      |
 | 96.5% |   2.20s |     220 | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py`            |
+| 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py`            |
-| 96.5% |   2.20s |     220 | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py`            |
+| 96.5% |   2.20s |     220 | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py`      |
 | 96.5% |   2.20s |     220 | `patched_main`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `<module>`                        | `/venv/lib/python3.11/site-packages/black/__main__.py`        |
-| 96.5% |   2.20s |     220 | `_run_code`                       | `<frozen runpy>`                                              |
+| 96.5% |   2.20s |     220 | `reformat_one`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 84.6% |   1.93s |     193 | `_format_str_once`                | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 60.1% |   1.37s |     137 | `format_str`                      | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 36.8% | 840.0ms |      84 | `parse_tokens`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
-| 36.8% | 840.0ms |      84 | `parse_string`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 | 36.8% | 840.0ms |      84 | `lib2to3_parse`                   | `/venv/lib/python3.11/site-packages/black/parsing.py`         |
+| 36.8% | 840.0ms |      84 | `parse_string`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+| 36.8% | 840.0ms |      84 | `parse_tokens`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 | 36.4% | 830.0ms |      83 | `check_stability_and_equivalence` | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 32.0% | 730.0ms |      73 | `visit_default`                   | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 | 32.0% | 730.0ms |      73 | `visit`                           | `/venv/lib/python3.11/site-packages/black/nodes.py`           |
+| 32.0% | 730.0ms |      73 | `visit_default`                   | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 
 #### Categories
 
@@ -500,24 +500,24 @@ Categories accounting for at least 1.0% of self time.
 
 |     % |    Time | Samples | Function                          | Location                                                      |
 | ----: | ------: | ------: | --------------------------------- | ------------------------------------------------------------- |
+| 96.5% |   2.20s |     220 | `<module>`                        | `/venv/lib/python3.11/site-packages/black/__main__.py`        |
+| 96.5% |   2.20s |     220 | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py`            |
 | 96.5% |   2.20s |     220 | `format_file_contents`            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 96.5% |   2.20s |     220 | `format_file_in_place`            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `reformat_one`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py`      |
 | 96.5% |   2.20s |     220 | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py`            |
+| 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 96.5% |   2.20s |     220 | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py`            |
-| 96.5% |   2.20s |     220 | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py`            |
+| 96.5% |   2.20s |     220 | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py`      |
 | 96.5% |   2.20s |     220 | `patched_main`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 96.5% |   2.20s |     220 | `<module>`                        | `/venv/lib/python3.11/site-packages/black/__main__.py`        |
+| 96.5% |   2.20s |     220 | `reformat_one`                    | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 84.6% |   1.93s |     193 | `_format_str_once`                | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
 | 60.1% |   1.37s |     137 | `format_str`                      | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 36.8% | 840.0ms |      84 | `parse_tokens`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
-| 36.8% | 840.0ms |      84 | `parse_string`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 | 36.8% | 840.0ms |      84 | `lib2to3_parse`                   | `/venv/lib/python3.11/site-packages/black/parsing.py`         |
+| 36.8% | 840.0ms |      84 | `parse_string`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+| 36.8% | 840.0ms |      84 | `parse_tokens`                    | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 | 36.4% | 830.0ms |      83 | `check_stability_and_equivalence` | `/venv/lib/python3.11/site-packages/black/__init__.py`        |
-| 32.0% | 730.0ms |      73 | `visit_default`                   | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 | 32.0% | 730.0ms |      73 | `visit`                           | `/venv/lib/python3.11/site-packages/black/nodes.py`           |
+| 32.0% | 730.0ms |      73 | `visit_default`                   | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 | 32.0% | 730.0ms |      73 | `visit_default`                   | `/venv/lib/python3.11/site-packages/black/nodes.py`           |
 | 31.6% | 720.0ms |      72 | `visit_stmt`                      | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 
@@ -528,21 +528,21 @@ Categories accounting for at least 1.0% of self time.
 | 96.9% |   2.21s |     221 | `_run_module_as_main`       | `<frozen runpy>`                          |
 | 96.5% |   2.20s |     220 | `_run_code`                 | `<frozen runpy>`                          |
 |  7.0% | 160.0ms |      16 | `parse`                     | `/usr/lib/python3.11/ast.py`              |
-|  0.4% |  10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`           |
-|  0.4% |  10.0ms |       1 | `exec_module`               | `<frozen importlib._bootstrap_external>`  |
-|  0.4% |  10.0ms |       1 | `_load_unlocked`            | `<frozen importlib._bootstrap>`           |
-|  0.4% |  10.0ms |       1 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`           |
-|  0.4% |  10.0ms |       1 | `_find_and_load`            | `<frozen importlib._bootstrap>`           |
-|  0.4% |  10.0ms |       1 | `<module>`                  | `/usr/lib/python3.11/hashlib.py`          |
-|  0.4% |  10.0ms |       1 | `_get_module_details`       | `<frozen runpy>`                          |
-|  0.4% |  10.0ms |       1 | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py` |
-|  0.4% |  10.0ms |       1 | `debug`                     | `/usr/lib/python3.11/logging/__init__.py` |
-|  0.4% |  10.0ms |       1 | `__eq__`                    | `/usr/lib/python3.11/typing.py`           |
-|  0.4% |  10.0ms |       1 | `_type_check`               | `/usr/lib/python3.11/typing.py`           |
 |  0.4% |  10.0ms |       1 | `<genexpr>`                 | `/usr/lib/python3.11/typing.py`           |
+|  0.4% |  10.0ms |       1 | `<module>`                  | `/usr/lib/python3.11/hashlib.py`          |
+|  0.4% |  10.0ms |       1 | `__eq__`                    | `/usr/lib/python3.11/typing.py`           |
 |  0.4% |  10.0ms |       1 | `__getitem__`               | `/usr/lib/python3.11/typing.py`           |
-|  0.4% |  10.0ms |       1 | `inner`                     | `/usr/lib/python3.11/typing.py`           |
+|  0.4% |  10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`           |
+|  0.4% |  10.0ms |       1 | `_find_and_load`            | `<frozen importlib._bootstrap>`           |
+|  0.4% |  10.0ms |       1 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`           |
+|  0.4% |  10.0ms |       1 | `_get_module_details`       | `<frozen runpy>`                          |
+|  0.4% |  10.0ms |       1 | `_load_unlocked`            | `<frozen importlib._bootstrap>`           |
 |  0.4% |  10.0ms |       1 | `_subx`                     | `/usr/lib/python3.11/re/__init__.py`      |
+|  0.4% |  10.0ms |       1 | `_type_check`               | `/usr/lib/python3.11/typing.py`           |
+|  0.4% |  10.0ms |       1 | `debug`                     | `/usr/lib/python3.11/logging/__init__.py` |
+|  0.4% |  10.0ms |       1 | `exec_module`               | `<frozen importlib._bootstrap_external>`  |
+|  0.4% |  10.0ms |       1 | `inner`                     | `/usr/lib/python3.11/typing.py`           |
+|  0.4% |  10.0ms |       1 | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py` |
 
 ##### Unknown
 
@@ -560,6 +560,24 @@ Categories accounting for at least 1.0% of self time.
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+
+|      % |  Time | Samples | Caller      | Location         |
+| -----: | ----: | ------: | ----------- | ---------------- |
+| 100.0% | 2.20s |     220 | `_run_code` | `<frozen runpy>` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % |  Time | Samples | Caller         | Location                                               |
+| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `patched_main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+
+##### `_run_code` (`<frozen runpy>`)
+
+|      % |  Time | Samples | Caller                | Location         |
+| -----: | ----: | ------: | --------------------- | ---------------- |
+| 100.0% | 2.20s |     220 | `_run_module_as_main` | `<frozen runpy>` |
+
 ##### `format_file_contents` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
 |      % |  Time | Samples | Caller                 | Location                                               |
@@ -572,24 +590,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
 | 100.0% | 2.20s |     220 | `reformat_one` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `reformat_one` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
-
-|      % |  Time | Samples | Caller | Location                                               |
-| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-
-##### `main` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
-
-|      % |  Time | Samples | Caller     | Location                                                 |
-| -----: | ----: | ------: | ---------- | -------------------------------------------------------- |
-| 100.0% | 2.20s |     220 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
-
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
-
-|      % |  Time | Samples | Caller   | Location                                           |
-| -----: | ----: | ------: | -------- | -------------------------------------------------- |
-| 100.0% | 2.20s |     220 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
-
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
 
 |      % |  Time | Samples | Caller   | Location                                           |
@@ -597,17 +597,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 2.20s |     220 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
 | 100.0% | 2.20s |     220 | `main`   | `/venv/lib/python3.11/site-packages/click/core.py` |
 
+##### `main` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
+
+|      % |  Time | Samples | Caller     | Location                                                 |
+| -----: | ----: | ------: | ---------- | -------------------------------------------------------- |
+| 100.0% | 2.20s |     220 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
+
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py`)
 
 |      % |  Time | Samples | Caller     | Location                                           |
 | -----: | ----: | ------: | ---------- | -------------------------------------------------- |
 | 100.0% | 2.20s |     220 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
 
-|      % |  Time | Samples | Caller         | Location                                               |
-| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `patched_main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+|      % |  Time | Samples | Caller   | Location                                           |
+| -----: | ----: | ------: | -------- | -------------------------------------------------- |
+| 100.0% | 2.20s |     220 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
 ##### `patched_main` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -615,17 +621,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------- | ------------------------------------------------------ |
 | 100.0% | 2.20s |     220 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
 
-##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+##### `reformat_one` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
-|      % |  Time | Samples | Caller      | Location         |
-| -----: | ----: | ------: | ----------- | ---------------- |
-| 100.0% | 2.20s |     220 | `_run_code` | `<frozen runpy>` |
-
-##### `_run_code` (`<frozen runpy>`)
-
-|      % |  Time | Samples | Caller                | Location         |
-| -----: | ----: | ------: | --------------------- | ---------------- |
-| 100.0% | 2.20s |     220 | `_run_module_as_main` | `<frozen runpy>` |
+|      % |  Time | Samples | Caller | Location                                               |
+| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
 ##### `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -640,11 +640,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
 | 100.0% | 1.37s |     137 | `format_file_contents` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
+##### `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
 
-|      % |    Time | Samples | Caller         | Location                                                      |
-| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
-| 100.0% | 840.0ms |      84 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+|      % |    Time | Samples | Caller             | Location                                               |
+| -----: | ------: | ------: | ------------------ | ------------------------------------------------------ |
+| 100.0% | 840.0ms |      84 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
 ##### `parse_string` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
 
@@ -652,17 +652,27 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | --------------- | ----------------------------------------------------- |
 | 100.0% | 840.0ms |      84 | `lib2to3_parse` | `/venv/lib/python3.11/site-packages/black/parsing.py` |
 
-##### `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
 
-|      % |    Time | Samples | Caller             | Location                                               |
-| -----: | ------: | ------: | ------------------ | ------------------------------------------------------ |
-| 100.0% | 840.0ms |      84 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+|      % |    Time | Samples | Caller         | Location                                                      |
+| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
+| 100.0% | 840.0ms |      84 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `check_stability_and_equivalence` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
 |      % |    Time | Samples | Caller                 | Location                                               |
 | -----: | ------: | ------: | ---------------------- | ------------------------------------------------------ |
 | 100.0% | 830.0ms |      83 | `format_file_contents` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+
+##### `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
+
+|      % |    Time | Samples | Caller             | Location                                               |
+| -----: | ------: | ------: | ------------------ | ------------------------------------------------------ |
+| 100.0% | 730.0ms |      73 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+| 100.0% | 730.0ms |      73 | `visit_default`    | `/venv/lib/python3.11/site-packages/black/nodes.py`    |
+|  98.6% | 720.0ms |      72 | `visit_stmt`       | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
+|  89.0% | 650.0ms |      65 | `visit_funcdef`    | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
+|   2.7% |  20.0ms |       2 | `visit_decorators` | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
 
 ##### `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`)
 
@@ -672,17 +682,7 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  89.0% | 650.0ms |      65 | `visit_suite`       | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 |  65.8% | 480.0ms |      48 | `visit_simple_stmt` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 |  41.1% | 300.0ms |      30 | `visit_power`       | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-|   2.7% |  20.0ms |       2 | `visit_INDENT`      | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-
-##### `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
-
-|      % |    Time | Samples | Caller             | Location                                               |
-| -----: | ------: | ------: | ------------------ | ------------------------------------------------------ |
-| 100.0% | 730.0ms |      73 | `visit_default`    | `/venv/lib/python3.11/site-packages/black/nodes.py`    |
-| 100.0% | 730.0ms |      73 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-|  98.6% | 720.0ms |      72 | `visit_stmt`       | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
-|  89.0% | 650.0ms |      65 | `visit_funcdef`    | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
-|   2.7% |  20.0ms |       2 | `visit_decorators` | `/venv/lib/python3.11/site-packages/black/linegen.py`  |
+|   2.7% |  20.0ms |       2 | `visit_DEDENT`      | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
 ##### `visit_default` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
 
@@ -706,9 +706,33 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 |     % |   Time | Samples | Caller            | Location                                              |
 | ----: | -----: | ------: | ----------------- | ----------------------------------------------------- |
-| 80.0% | 40.0ms |       4 | `line`            | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 | 80.0% | 40.0ms |       4 | `__init__`        | `<string>`                                            |
+| 80.0% | 40.0ms |       4 | `line`            | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 | 20.0% | 10.0ms |       1 | `delimiter_split` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+
+##### `<genexpr>` (`/usr/lib/python3.11/typing.py`)
+
+|      % |   Time | Samples | Caller        | Location                        |
+| -----: | -----: | ------: | ------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `__getitem__` | `/usr/lib/python3.11/typing.py` |
+
+##### `<module>` (`/usr/lib/python3.11/hashlib.py`)
+
+|      % |   Time | Samples | Caller                      | Location                        |
+| -----: | -----: | ------: | --------------------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+
+##### `__eq__` (`/usr/lib/python3.11/typing.py`)
+
+|      % |   Time | Samples | Caller        | Location                        |
+| -----: | -----: | ------: | ------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_type_check` | `/usr/lib/python3.11/typing.py` |
+
+##### `__getitem__` (`/usr/lib/python3.11/typing.py`)
+
+|      % |   Time | Samples | Caller  | Location                        |
+| -----: | -----: | ------: | ------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `inner` | `/usr/lib/python3.11/typing.py` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -716,38 +740,20 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ------------- | ---------------------------------------- |
 | 100.0% | 10.0ms |       1 | `exec_module` | `<frozen importlib._bootstrap_external>` |
 
-##### `exec_module` (`<frozen importlib._bootstrap_external>`)
+##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
-|      % |   Time | Samples | Caller           | Location                        |
-| -----: | -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % |   Time | Samples | Caller                    | Location                        |
-| -----: | -----: | ------: | ------------------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+|      % |   Time | Samples | Caller                | Location                                               |
+| -----: | -----: | ------: | --------------------- | ------------------------------------------------------ |
+| 100.0% | 10.0ms |       1 | `<module>`            | `/usr/lib/python3.11/hashlib.py`                       |
+| 100.0% | 10.0ms |       1 | `<module>`            | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+| 100.0% | 10.0ms |       1 | `<module>`            | `/venv/lib/python3.11/site-packages/black/cache.py`    |
+| 100.0% | 10.0ms |       1 | `_get_module_details` | `<frozen runpy>`                                       |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
 |      % |   Time | Samples | Caller           | Location                        |
 | -----: | -----: | ------: | ---------------- | ------------------------------- |
 | 100.0% | 10.0ms |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
-
-##### `_find_and_load` (`<frozen importlib._bootstrap>`)
-
-|      % |   Time | Samples | Caller                | Location                                               |
-| -----: | -----: | ------: | --------------------- | ------------------------------------------------------ |
-| 100.0% | 10.0ms |       1 | `<module>`            | `/usr/lib/python3.11/hashlib.py`                       |
-| 100.0% | 10.0ms |       1 | `<module>`            | `/venv/lib/python3.11/site-packages/black/cache.py`    |
-| 100.0% | 10.0ms |       1 | `<module>`            | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-| 100.0% | 10.0ms |       1 | `_get_module_details` | `<frozen runpy>`                                       |
-
-##### `<module>` (`/usr/lib/python3.11/hashlib.py`)
-
-|      % |   Time | Samples | Caller                      | Location                        |
-| -----: | -----: | ------: | --------------------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
@@ -756,23 +762,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 10.0ms |       1 | `_get_module_details` | `<frozen runpy>` |
 | 100.0% | 10.0ms |       1 | `_run_module_as_main` | `<frozen runpy>` |
 
-##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-|      % |   Time | Samples | Caller  | Location                                  |
-| -----: | -----: | ------: | ------- | ----------------------------------------- |
-| 100.0% | 10.0ms |       1 | `debug` | `/usr/lib/python3.11/logging/__init__.py` |
+|      % |   Time | Samples | Caller                    | Location                        |
+| -----: | -----: | ------: | ------------------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
-##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
+##### `_subx` (`/usr/lib/python3.11/re/__init__.py`)
 
-|      % |   Time | Samples | Caller         | Location                                                      |
-| -----: | -----: | ------: | -------------- | ------------------------------------------------------------- |
-| 100.0% | 10.0ms |       1 | `parse_tokens` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
-
-##### `__eq__` (`/usr/lib/python3.11/typing.py`)
-
-|      % |   Time | Samples | Caller        | Location                        |
-| -----: | -----: | ------: | ------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_type_check` | `/usr/lib/python3.11/typing.py` |
+|      % |   Time | Samples | Caller      | Location                                              |
+| -----: | -----: | ------: | ----------- | ----------------------------------------------------- |
+| 100.0% | 10.0ms |       1 | `sub_twice` | `/venv/lib/python3.11/site-packages/black/strings.py` |
 
 ##### `_type_check` (`/usr/lib/python3.11/typing.py`)
 
@@ -780,17 +780,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% | 10.0ms |       1 | `<genexpr>` | `/usr/lib/python3.11/typing.py` |
 
-##### `<genexpr>` (`/usr/lib/python3.11/typing.py`)
+##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
 
-|      % |   Time | Samples | Caller        | Location                        |
-| -----: | -----: | ------: | ------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `__getitem__` | `/usr/lib/python3.11/typing.py` |
+|      % |   Time | Samples | Caller         | Location                                                      |
+| -----: | -----: | ------: | -------------- | ------------------------------------------------------------- |
+| 100.0% | 10.0ms |       1 | `parse_tokens` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 
-##### `__getitem__` (`/usr/lib/python3.11/typing.py`)
+##### `exec_module` (`<frozen importlib._bootstrap_external>`)
 
-|      % |   Time | Samples | Caller  | Location                        |
-| -----: | -----: | ------: | ------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `inner` | `/usr/lib/python3.11/typing.py` |
+|      % |   Time | Samples | Caller           | Location                        |
+| -----: | -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `inner` (`/usr/lib/python3.11/typing.py`)
 
@@ -798,11 +798,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ----------------------- | --------------------------------------------------- |
 | 100.0% | 10.0ms |       1 | `enumerate_with_length` | `/venv/lib/python3.11/site-packages/black/lines.py` |
 
-##### `_subx` (`/usr/lib/python3.11/re/__init__.py`)
+##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py`)
 
-|      % |   Time | Samples | Caller      | Location                                              |
-| -----: | -----: | ------: | ----------- | ----------------------------------------------------- |
-| 100.0% | 10.0ms |       1 | `sub_twice` | `/venv/lib/python3.11/site-packages/black/strings.py` |
+|      % |   Time | Samples | Caller  | Location                                  |
+| -----: | -----: | ------: | ------- | ----------------------------------------- |
+| 100.0% | 10.0ms |       1 | `debug` | `/usr/lib/python3.11/logging/__init__.py` |
 
 #### Callees
 
@@ -814,6 +814,24 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | --------------------- | ---------------- |
 | 99.5% |  2.20s |     220 | `_run_code`           | `<frozen runpy>` |
 |  0.5% | 10.0ms |       1 | `_get_module_details` | `<frozen runpy>` |
+
+##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+
+|      % |  Time | Samples | Callee         | Location                                               |
+| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `patched_main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+
+|      % |  Time | Samples | Callee | Location                                           |
+| -----: | ----: | ------: | ------ | -------------------------------------------------- |
+| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/click/core.py` |
+
+##### `_run_code` (`<frozen runpy>`)
+
+|      % |  Time | Samples | Callee     | Location                                               |
+| -----: | ----: | ------: | ---------- | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
 
 ##### `format_file_contents` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -828,11 +846,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
 | 100.0% | 2.20s |     220 | `format_file_contents` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `reformat_one` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
+##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
 
-|      % |  Time | Samples | Callee                 | Location                                               |
-| -----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `format_file_in_place` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+|      % |  Time | Samples | Callee     | Location                                                 |
+| -----: | ----: | ------: | ---------- | -------------------------------------------------------- |
+| 100.0% | 2.20s |     220 | `invoke`   | `/venv/lib/python3.11/site-packages/click/core.py`       |
+| 100.0% | 2.20s |     220 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
 
 ##### `main` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -840,30 +859,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
 | 100.0% | 2.20s |     220 | `reformat_one` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
-
-|      % |  Time | Samples | Callee | Location                                               |
-| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-
-##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py`)
-
-|      % |  Time | Samples | Callee     | Location                                                 |
-| -----: | ----: | ------: | ---------- | -------------------------------------------------------- |
-| 100.0% | 2.20s |     220 | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py` |
-| 100.0% | 2.20s |     220 | `invoke`   | `/venv/lib/python3.11/site-packages/click/core.py`       |
-
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py`)
 
 |      % |  Time | Samples | Callee   | Location                                           |
 | -----: | ----: | ------: | -------- | -------------------------------------------------- |
 | 100.0% | 2.20s |     220 | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py`)
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py`)
 
-|      % |  Time | Samples | Callee | Location                                           |
-| -----: | ----: | ------: | ------ | -------------------------------------------------- |
-| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/click/core.py` |
+|      % |  Time | Samples | Callee | Location                                               |
+| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
 ##### `patched_main` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -871,17 +877,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------- | -------------------------------------------------- |
 | 100.0% | 2.20s |     220 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py` |
 
-##### `<module>` (`/venv/lib/python3.11/site-packages/black/__main__.py`)
+##### `reformat_one` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
-|      % |  Time | Samples | Callee         | Location                                               |
-| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `patched_main` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-
-##### `_run_code` (`<frozen runpy>`)
-
-|      % |  Time | Samples | Callee     | Location                                               |
-| -----: | ----: | ------: | ---------- | ------------------------------------------------------ |
-| 100.0% | 2.20s |     220 | `<module>` | `/venv/lib/python3.11/site-packages/black/__main__.py` |
+|      % |  Time | Samples | Callee                 | Location                                               |
+| -----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
+| 100.0% | 2.20s |     220 | `format_file_in_place` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
 ##### `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
@@ -899,6 +899,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------------ | ------------------------------------------------------ |
 | 100.0% | 1.37s |     137 | `_format_str_once` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 
+##### `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
+
+|      % |    Time | Samples | Callee         | Location                                                      |
+| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
+| 100.0% | 840.0ms |      84 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+
+##### `parse_string` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
+
+|      % |    Time | Samples | Callee         | Location                                                      |
+| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
+| 100.0% | 840.0ms |      84 | `parse_tokens` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
+
 ##### `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
 
 |     % |    Time | Samples | Callee                      | Location                                                      |
@@ -908,24 +920,22 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.4% |  20.0ms |       2 | `_partially_consume_prefix` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
 |  1.2% |  10.0ms |       1 | `debug`                     | `/usr/lib/python3.11/logging/__init__.py`                     |
 
-##### `parse_string` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`)
-
-|      % |    Time | Samples | Callee         | Location                                                      |
-| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
-| 100.0% | 840.0ms |      84 | `parse_tokens` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
-
-##### `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`)
-
-|      % |    Time | Samples | Callee         | Location                                                      |
-| -----: | ------: | ------: | -------------- | ------------------------------------------------------------- |
-| 100.0% | 840.0ms |      84 | `parse_string` | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py` |
-
 ##### `check_stability_and_equivalence` (`/venv/lib/python3.11/site-packages/black/__init__.py`)
 
 |     % |    Time | Samples | Callee              | Location                                               |
 | ----: | ------: | ------: | ------------------- | ------------------------------------------------------ |
 | 68.7% | 570.0ms |      57 | `assert_stable`     | `/venv/lib/python3.11/site-packages/black/__init__.py` |
 | 31.3% | 260.0ms |      26 | `assert_equivalent` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
+
+##### `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
+
+|      % |    Time | Samples | Callee              | Location                                              |
+| -----: | ------: | ------: | ------------------- | ----------------------------------------------------- |
+| 100.0% | 730.0ms |      73 | `visit_default`     | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+|  98.6% | 720.0ms |      72 | `visit_stmt`        | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+|  89.0% | 650.0ms |      65 | `visit_funcdef`     | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+|  89.0% | 650.0ms |      65 | `visit_suite`       | `/venv/lib/python3.11/site-packages/black/linegen.py` |
+|  72.6% | 530.0ms |      53 | `visit_simple_stmt` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
 ##### `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`)
 
@@ -936,16 +946,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  20.5% | 150.0ms |      15 | `append`            | `/venv/lib/python3.11/site-packages/black/lines.py`     |
 |   1.4% |  10.0ms |       1 | `line`              | `/venv/lib/python3.11/site-packages/black/linegen.py`   |
 |   1.4% |  10.0ms |       1 | `prefix`            | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py` |
-
-##### `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
-
-|      % |    Time | Samples | Callee              | Location                                              |
-| -----: | ------: | ------: | ------------------- | ----------------------------------------------------- |
-| 100.0% | 730.0ms |      73 | `visit_default`     | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-|  98.6% | 720.0ms |      72 | `visit_stmt`        | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-|  89.0% | 650.0ms |      65 | `visit_suite`       | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-|  89.0% | 650.0ms |      65 | `visit_funcdef`     | `/venv/lib/python3.11/site-packages/black/linegen.py` |
-|  72.6% | 530.0ms |      53 | `visit_simple_stmt` | `/venv/lib/python3.11/site-packages/black/linegen.py` |
 
 ##### `visit_default` (`/venv/lib/python3.11/site-packages/black/nodes.py`)
 
@@ -967,31 +967,31 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | ---------- | ---------- |
 | 80.0% | 40.0ms |       4 | `__init__` | `<string>` |
 
+##### `<genexpr>` (`/usr/lib/python3.11/typing.py`)
+
+|      % |   Time | Samples | Callee        | Location                        |
+| -----: | -----: | ------: | ------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_type_check` | `/usr/lib/python3.11/typing.py` |
+
+##### `<module>` (`/usr/lib/python3.11/hashlib.py`)
+
+|      % |   Time | Samples | Callee           | Location                        |
+| -----: | -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
+##### `__getitem__` (`/usr/lib/python3.11/typing.py`)
+
+|      % |   Time | Samples | Callee      | Location                        |
+| -----: | -----: | ------: | ----------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `<genexpr>` | `/usr/lib/python3.11/typing.py` |
+
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
 |      % |   Time | Samples | Callee     | Location                                               |
 | -----: | -----: | ------: | ---------- | ------------------------------------------------------ |
 | 100.0% | 10.0ms |       1 | `<module>` | `/usr/lib/python3.11/hashlib.py`                       |
-| 100.0% | 10.0ms |       1 | `<module>` | `/venv/lib/python3.11/site-packages/black/cache.py`    |
 | 100.0% | 10.0ms |       1 | `<module>` | `/venv/lib/python3.11/site-packages/black/__init__.py` |
-
-##### `exec_module` (`<frozen importlib._bootstrap_external>`)
-
-|      % |   Time | Samples | Callee                      | Location                        |
-| -----: | -----: | ------: | --------------------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % |   Time | Samples | Callee        | Location                                 |
-| -----: | -----: | ------: | ------------- | ---------------------------------------- |
-| 100.0% | 10.0ms |       1 | `exec_module` | `<frozen importlib._bootstrap_external>` |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % |   Time | Samples | Callee           | Location                        |
-| -----: | -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+| 100.0% | 10.0ms |       1 | `<module>` | `/venv/lib/python3.11/site-packages/black/cache.py`    |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
@@ -999,11 +999,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ------------------------- | ------------------------------- |
 | 100.0% | 10.0ms |       1 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
-##### `<module>` (`/usr/lib/python3.11/hashlib.py`)
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
 |      % |   Time | Samples | Callee           | Location                        |
 | -----: | -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| 100.0% | 10.0ms |       1 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
@@ -1012,11 +1012,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 10.0ms |       1 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
 | 100.0% | 10.0ms |       1 | `_get_module_details` | `<frozen runpy>`                |
 
-##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-|      % |   Time | Samples | Callee         | Location                                  |
-| -----: | -----: | ------: | -------------- | ----------------------------------------- |
-| 100.0% | 10.0ms |       1 | `isEnabledFor` | `/usr/lib/python3.11/logging/__init__.py` |
+|      % |   Time | Samples | Callee        | Location                                 |
+| -----: | -----: | ------: | ------------- | ---------------------------------------- |
+| 100.0% | 10.0ms |       1 | `exec_module` | `<frozen importlib._bootstrap_external>` |
 
 ##### `_type_check` (`/usr/lib/python3.11/typing.py`)
 
@@ -1024,17 +1024,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | -------- | ------------------------------- |
 | 100.0% | 10.0ms |       1 | `__eq__` | `/usr/lib/python3.11/typing.py` |
 
-##### `<genexpr>` (`/usr/lib/python3.11/typing.py`)
+##### `debug` (`/usr/lib/python3.11/logging/__init__.py`)
 
-|      % |   Time | Samples | Callee        | Location                        |
-| -----: | -----: | ------: | ------------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `_type_check` | `/usr/lib/python3.11/typing.py` |
+|      % |   Time | Samples | Callee         | Location                                  |
+| -----: | -----: | ------: | -------------- | ----------------------------------------- |
+| 100.0% | 10.0ms |       1 | `isEnabledFor` | `/usr/lib/python3.11/logging/__init__.py` |
 
-##### `__getitem__` (`/usr/lib/python3.11/typing.py`)
+##### `exec_module` (`<frozen importlib._bootstrap_external>`)
 
-|      % |   Time | Samples | Callee      | Location                        |
-| -----: | -----: | ------: | ----------- | ------------------------------- |
-| 100.0% | 10.0ms |       1 | `<genexpr>` | `/usr/lib/python3.11/typing.py` |
+|      % |   Time | Samples | Callee                      | Location                        |
+| -----: | -----: | ------: | --------------------------- | ------------------------------- |
+| 100.0% | 10.0ms |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `inner` (`/usr/lib/python3.11/typing.py`)
 
@@ -1054,19 +1054,19 @@ Common call stack: `format_file_contents` (`/venv/lib/python3.11/site-packages/b
 | 7.0% | 160.0ms |      16 | `parse` (`/usr/lib/python3.11/ast.py`) ← `_parse_single_version` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `parse_ast` ← `assert_equivalent` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 5.7% | 130.0ms |      13 | `generate_comments` (`/venv/lib/python3.11/site-packages/black/comments.py`) ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_power` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_power` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_simple_stmt` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_funcdef` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                      |
 | 3.9% |  90.0ms |       9 | `_addtoken` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 2.6% |  60.0ms |       6 | `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`) ← `convert` ← `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 2.6% |  60.0ms |       6 | `generate_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py`) ← `__next__` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_tokens` ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2.6% |  60.0ms |       6 | `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 2.6% |  60.0ms |       6 | `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`) ← `convert` ← `pop` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 1.8% |  40.0ms |       4 | `__init__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`) ← `convert` ← `shift` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| 1.3% |  30.0ms |       3 | `push` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 1.3% |  30.0ms |       3 | `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`) ← `convert` ← `shift` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 1.3% |  30.0ms |       3 | `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 1.3% |  30.0ms |       3 | `mark` (`/venv/lib/python3.11/site-packages/black/brackets.py`) ← `append` (`/venv/lib/python3.11/site-packages/black/lines.py`) ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_simple_stmt` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_funcdef` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 1.3% |  30.0ms |       3 | `__init__` (`/venv/lib/python3.11/site-packages/black/trans.py`) ← `transform_line` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 1.3% |  30.0ms |       3 | `__new__` (`/venv/lib/python3.11/site-packages/blib2to3/pytree.py`) ← `convert` ← `shift` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 1.3% |  30.0ms |       3 | `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `assert_equivalent` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 1.3% |  30.0ms |       3 | `_stringify_ast` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `_stringify_ast_with_new_parent` ← `_stringify_ast` ← `assert_equivalent` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 1.3% |  30.0ms |       3 | `generate_comments` (`/venv/lib/python3.11/site-packages/black/comments.py`) ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_power` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_simple_stmt` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_funcdef` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` |
 | 1.3% |  30.0ms |       3 | `generate_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py`) ← `__next__` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_tokens` ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 1.3% |  30.0ms |       3 | `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `detect_target_versions` ← `_format_str_once` ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 1.3% |  30.0ms |       3 | `mark` (`/venv/lib/python3.11/site-packages/black/brackets.py`) ← `append` (`/venv/lib/python3.11/site-packages/black/lines.py`) ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_simple_stmt` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_funcdef` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 1.3% |  30.0ms |       3 | `maybe_empty_lines` (`/venv/lib/python3.11/site-packages/black/lines.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 1.3% |  30.0ms |       3 | `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 1.3% |  30.0ms |       3 | `push` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 1.3% |  30.0ms |       3 | `get_features_used` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `detect_target_versions` ← `_format_str_once` ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 1.3% |  30.0ms |       3 | `generate_comments` (`/venv/lib/python3.11/site-packages/black/comments.py`) ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_power` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_simple_stmt` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_funcdef` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit_suite` ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_stmt` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `visit_default` ← `visit_default` (`/venv/lib/python3.11/site-packages/black/linegen.py`) ← `visit` (`/venv/lib/python3.11/site-packages/black/nodes.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` |
+| 1.3% |  30.0ms |       3 | `push` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`) ← `_addtoken` ← `addtoken` ← `parse_tokens` (`/venv/lib/python3.11/site-packages/blib2to3/pgen2/driver.py`) ← `parse_string` ← `lib2to3_parse` (`/venv/lib/python3.11/site-packages/black/parsing.py`) ← `_format_str_once` (`/venv/lib/python3.11/site-packages/black/__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |

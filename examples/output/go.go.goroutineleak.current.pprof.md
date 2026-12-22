@@ -61,10 +61,10 @@ Functions with the most leaked goroutines recorded within the function and its c
 
 |      % | Leaked goroutines | Function                 | Location                                                                                 |
 | -----: | ----------------: | ------------------------ | ---------------------------------------------------------------------------------------- |
-| 100.0% |                 3 | `runtime.gopark`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445` |
+| 100.0% |                 3 | `main.leakWorkers.func1` | `./profile.go:56`                                                                        |
 | 100.0% |                 3 | `runtime.chansend`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
 | 100.0% |                 3 | `runtime.chansend1`      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
-| 100.0% |                 3 | `main.leakWorkers.func1` | `./profile.go:56`                                                                        |
+| 100.0% |                 3 | `runtime.gopark`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445` |
 
 #### Categories
 
@@ -74,19 +74,13 @@ Categories accounting for at least 1.0% of self leaked goroutines.
 
 |      % | Leaked goroutines | Function            | Location                                                                                 |
 | -----: | ----------------: | ------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |                 3 | `runtime.gopark`    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445` |
 | 100.0% |                 3 | `runtime.chansend`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
 | 100.0% |                 3 | `runtime.chansend1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
+| 100.0% |                 3 | `runtime.gopark`    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total leaked goroutines. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `runtime.gopark` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`)
-
-|      % | Leaked goroutines | Caller             | Location                                                                                 |
-| -----: | ----------------: | ------------------ | ---------------------------------------------------------------------------------------- |
-| 100.0% |                 3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
 
 ##### `runtime.chansend` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`)
 
@@ -100,9 +94,21 @@ Callers with the largest contribution to each function's total leaked goroutines
 | -----: | ----------------: | ------------------------ | ----------------- |
 | 100.0% |                 3 | `main.leakWorkers.func1` | `./profile.go:56` |
 
+##### `runtime.gopark` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`)
+
+|      % | Leaked goroutines | Caller             | Location                                                                                 |
+| -----: | ----------------: | ------------------ | ---------------------------------------------------------------------------------------- |
+| 100.0% |                 3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total leaked goroutines. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `main.leakWorkers.func1` (`./profile.go:56`)
+
+|      % | Leaked goroutines | Callee              | Location                                                                                 |
+| -----: | ----------------: | ------------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% |                 3 | `runtime.chansend1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
 
 ##### `runtime.chansend` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`)
 
@@ -115,12 +121,6 @@ Callees with the largest contribution to each function's total leaked goroutines
 |      % | Leaked goroutines | Callee             | Location                                                                                 |
 | -----: | ----------------: | ------------------ | ---------------------------------------------------------------------------------------- |
 | 100.0% |                 3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
-
-##### `main.leakWorkers.func1` (`./profile.go:56`)
-
-|      % | Leaked goroutines | Callee              | Location                                                                                 |
-| -----: | ----------------: | ------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |                 3 | `runtime.chansend1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
 
 ## Hottest call stacks
 

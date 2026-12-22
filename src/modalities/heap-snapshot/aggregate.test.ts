@@ -161,34 +161,51 @@ test(`passes a string's retained size to the entry filter`, () => {
   ])
 })
 
-test(`categorizes a constructor whose instances all have no self size by its first instance`, () => {
-  const snapshot = makeHeapSnapshot({
-    nodes: [
-      { name: `Widget`, category: `object` },
-      { name: `Widget`, category: `native` },
-      { name: `Payload`, category: `object`, selfSize: 1000 },
-    ],
-    edges: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-    ],
-  })
+test.each([
+  { categories: [`object`, `native`] as const },
+  { categories: [`native`, `object`] as const },
+])(
+  `categorizes an entity with instances of equal size by the first category by name: $categories`,
+  ({ categories }) => {
+    const snapshot = makeHeapSnapshot({
+      nodes: categories.flatMap(category => [
+        { name: `Widget`, category, selfSize: 50 },
+        { name: `text`, type: `string`, category, selfSize: 50 },
+      ]),
+      edges: [
+        [0, 1],
+        [0, 2],
+        [0, 3],
+        [0, 4],
+      ],
+    })
 
-  const md = snapshotToMd(snapshot)
+    const md = snapshotToMd(snapshot)
 
-  expect(categorySubsectionTables(md, `Self size`)).toStrictEqual({
-    Object: [
-      {
-        '%': `100.0%`,
-        Size: `1,000 B`,
-        Instances: `1`,
-        Constructor: `Payload`,
-      },
-      { '%': `0.0%`, Size: `0 B`, Instances: `2`, Constructor: `Widget` },
-    ],
-  })
-})
+    expect(categorySubsectionTables(md, `Self size`)).toStrictEqual({
+      Native: [
+        {
+          '%': `50.0%`,
+          Size: `100 B`,
+          Instances: `2`,
+          Constructor: `Widget`,
+        },
+      ],
+    })
+    expect(categorySubsectionTables(md, `Largest strings`)).toStrictEqual({
+      Native: [
+        {
+          '%': `50.0%`,
+          Size: `100 B`,
+          Instances: `2`,
+          Paths: `1`,
+          Value: `text`,
+          'Example path': `text ← (GC root)`,
+        },
+      ],
+    })
+  },
+)
 
 test(`an unreachable node retains itself alone and has no retainer path`, () => {
   const snapshot = makeHeapSnapshot({

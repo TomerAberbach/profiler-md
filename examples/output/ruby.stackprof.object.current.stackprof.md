@@ -86,8 +86,8 @@ Categories accounting for at least 1.0% of self allocated objects.
 | 1.1% |             5,107 | `Loofah::ScrubBehavior::Node#scrub!`                               | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:32`                                                  |
 | 1.1% |             5,103 | `Rails::HTML::PermitScrubber#scrub_attributes`                     | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112`                               |
 | 1.1% |             5,102 | `Nokogiri::XML::NodeSet#to_html`                                   | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:343`                       |
-| 1.1% |             5,100 | `Nokogiri::XML::Document#decorators`                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:369`                       |
 | 1.1% |             5,100 | `Loofah::ScrubBehavior::NodeSet#scrub!`                            | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:52`                                                  |
+| 1.1% |             5,100 | `Nokogiri::XML::Document#decorators`                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:369`                       |
 | 1.1% |             5,100 | `Rails::HTML::Sanitizer#properly_encode`                           | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:32`                                |
 | 0.7% |             3,438 | `Nokogiri::XML::Node#serialize`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1417`                          |
 | 0.7% |             3,437 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:160`                               |
@@ -217,18 +217,18 @@ Lines with the largest contribution to each function's self allocated objects.
 |  0.6% |                29 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:349` |
 | <0.1% |                 1 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:344` |
 
+##### `Loofah::ScrubBehavior::NodeSet#scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:52`)
+
+|    % | Allocated objects | Location                                                         |
+| ---: | ----------------: | ---------------------------------------------------------------- |
+| 1.0% |                49 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:53` |
+
 ##### `Nokogiri::XML::Document#decorators` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:369`)
 
 |    % | Allocated objects | Location                                                                                    |
 | ---: | ----------------: | ------------------------------------------------------------------------------------------- |
 | 0.6% |                29 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:371` |
 | 0.3% |                15 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:370` |
-
-##### `Loofah::ScrubBehavior::NodeSet#scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:52`)
-
-|    % | Allocated objects | Location                                                         |
-| ---: | ----------------: | ---------------------------------------------------------------- |
-| 1.0% |                49 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:53` |
 
 ##### `Rails::HTML::Sanitizer#properly_encode` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:32`)
 
@@ -328,10 +328,10 @@ Functions with the most allocated objects recorded within the function and its c
 
 |      % | Allocated objects | Function                                 | Location                                                                                       |
 | -----: | ----------------: | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 100.0% |           478,219 | `block in <main>`                        | `./stackprof.rb:17`                                                                            |
-| 100.0% |           478,219 | `StackProf.run`                          | `<unknown>`                                                                                    |
 | 100.0% |           478,219 | `<main>`                                 | `./stackprof.rb`                                                                               |
 | 100.0% |           478,219 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`                |
+| 100.0% |           478,219 | `StackProf.run`                          | `<unknown>`                                                                                    |
+| 100.0% |           478,219 | `block in <main>`                        | `./stackprof.rb:17`                                                                            |
 | 100.0% |           478,218 | `Kernel#load`                            | `<unknown>`                                                                                    |
 | 100.0% |           478,199 | `<top (required)>`                       | `./profile.rb`                                                                                 |
 |  99.8% |           477,317 | `Rails::Engine#call`                     | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/engine.rb:532`                                |
@@ -365,8 +365,8 @@ Categories accounting for at least 1.0% of self allocated objects.
 |  10.3% |            49,464 | `Enumerable#map`                      | `<unknown>` |
 |   9.5% |            45,351 | `Hash#each`                           | `<unknown>` |
 |   7.1% |            34,006 | `Nokogiri::XML::Node#children`        | `<unknown>` |
-|   7.1% |            34,003 | `Module#extend_object`                | `<unknown>` |
 |   7.1% |            34,003 | `Kernel#extend`                       | `<unknown>` |
+|   7.1% |            34,003 | `Module#extend_object`                | `<unknown>` |
 |   3.9% |            18,702 | `Nokogiri::XML::Node#attribute_nodes` | `<unknown>` |
 |   3.6% |            17,063 | `String#split`                        | `<unknown>` |
 |   3.6% |            17,010 | `Nokogiri::HTML4::Document.new`       | `<unknown>` |
@@ -407,8 +407,8 @@ Categories accounting for at least 1.0% of self allocated objects.
 
 |      % | Allocated objects | Function                                                                                        | Location                                     |
 | -----: | ----------------: | ----------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| 100.0% |           478,219 | `block in <main>`                                                                               | `./stackprof.rb:17`                          |
 | 100.0% |           478,219 | `<main>`                                                                                        | `./stackprof.rb`                             |
+| 100.0% |           478,219 | `block in <main>`                                                                               | `./stackprof.rb:17`                          |
 | 100.0% |           478,199 | `<top (required)>`                                                                              | `./profile.rb`                               |
 |  96.5% |           461,631 | `#<Class:0x0000ffff97d450c0>#_app_views_statuses_index_html_erb__2880229808059031940_3136`      | `./app/views/statuses/index.html.erb`        |
 |   0.6% |             2,665 | `#<Class:0x0000ffff97d450c0>#_app_views_layouts_application_html_erb__3330320397140266231_3960` | `./app/views/layouts/application.html.erb`   |
@@ -418,18 +418,6 @@ Categories accounting for at least 1.0% of self allocated objects.
 
 Callers with the largest contribution to each function's total allocated objects. Inlining can make caller attribution imprecise.
 
-##### `block in <main>` (`./stackprof.rb:17`)
-
-|      % | Allocated objects | Caller          | Location    |
-| -----: | ----------------: | --------------- | ----------- |
-| 100.0% |           478,219 | `StackProf.run` | `<unknown>` |
-
-##### `StackProf.run` (`<unknown>`)
-
-|      % | Allocated objects | Caller   | Location         |
-| -----: | ----------------: | -------- | ---------------- |
-| 100.0% |           478,219 | `<main>` | `./stackprof.rb` |
-
 ##### `ActiveSupport::Callbacks#run_callbacks` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`)
 
 |     % | Allocated objects | Caller                                         | Location                                                                                 |
@@ -438,6 +426,18 @@ Callers with the largest contribution to each function's total allocated objects
 | 98.4% |           470,450 | `AbstractController::Callbacks#process_action` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/abstract_controller/callbacks.rb:265`       |
 |  0.1% |               631 | `ActiveSupport::ExecutionWrapper#complete`     | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/execution_wrapper.rb:141` |
 | <0.1% |               107 | `ActiveSupport::ExecutionWrapper#run`          | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/execution_wrapper.rb:127` |
+
+##### `StackProf.run` (`<unknown>`)
+
+|      % | Allocated objects | Caller   | Location         |
+| -----: | ----------------: | -------- | ---------------- |
+| 100.0% |           478,219 | `<main>` | `./stackprof.rb` |
+
+##### `block in <main>` (`./stackprof.rb:17`)
+
+|      % | Allocated objects | Caller          | Location    |
+| -----: | ----------------: | --------------- | ----------- |
+| 100.0% |           478,219 | `StackProf.run` | `<unknown>` |
 
 ##### `Kernel#load` (`<unknown>`)
 
@@ -627,12 +627,6 @@ Callers with the largest contribution to each function's total allocated objects
 | 35.0% |            11,904 | `Loofah::ScrubBehavior::Node#scrub!`                | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:32`                                     |
 | 15.0% |             5,100 | `Nokogiri::XML::DocumentFragment#to_html`           | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb:138` |
 
-##### `Module#extend_object` (`<unknown>`)
-
-|      % | Allocated objects | Caller          | Location    |
-| -----: | ----------------: | --------------- | ----------- |
-| 100.0% |            34,003 | `Kernel#extend` | `<unknown>` |
-
 ##### `Kernel#extend` (`<unknown>`)
 
 |      % | Allocated objects | Caller                                   | Location                                                                                    |
@@ -640,6 +634,12 @@ Callers with the largest contribution to each function's total allocated objects
 | 100.0% |            34,000 | `Nokogiri::XML::Document#decorate`       | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:410` |
 |  <0.1% |                 2 | `ActiveSupport::Concern#append_features` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/concern.rb:129`              |
 |  <0.1% |                 1 | `block in <module:Callbacks>`            | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:68`             |
+
+##### `Module#extend_object` (`<unknown>`)
+
+|      % | Allocated objects | Caller          | Location    |
+| -----: | ----------------: | --------------- | ----------- |
+| 100.0% |            34,003 | `Kernel#extend` | `<unknown>` |
 
 ##### `Nokogiri::XML::Node#attribute_nodes` (`<unknown>`)
 
@@ -656,8 +656,8 @@ Callers with the largest contribution to each function's total allocated objects
 | 59.0% |            10,064 | `Loofah::HTML5::Scrub.allowed_uri?`                             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:230`                                              |
 | 39.9% |             6,800 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb:15` |
 |  0.6% |               106 | `Gem::BUNDLED_GEMS.warning?`                                    | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb:132`                                                                   |
-|  0.2% |                34 | `Rack::Utils.clean_path_info`                                   | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/utils.rb:692`                                                         |
 |  0.2% |                34 | `ActionDispatch::QueryParser.each_pair`                         | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/query_parser.rb:29`                             |
+|  0.2% |                34 | `Rack::Utils.clean_path_info`                                   | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/utils.rb:692`                                                         |
 
 ##### `Nokogiri::HTML4::Document.new` (`<unknown>`)
 
@@ -693,17 +693,17 @@ Callers with the largest contribution to each function's total allocated objects
 | 21.4% |             3,400 | `ActiveSupport::NumberHelper::NumberConverter#default_format_options` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb:152` |
 | 21.4% |             3,400 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`    | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb:158` |
 | 11.6% |             1,836 | `ActionController::UrlFor#url_options`                                | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/url_for.rb:37`                   |
-| 10.7% |             1,700 | `Rails::HTML::PermitScrubber#tags=`                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:58`                    |
+| 10.7% |             1,700 | `Rails::HTML::PermitScrubber#attributes=`                             | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:62`                    |
 
 ##### `Nokogiri::XML::Node#node_name` (`<unknown>`)
 
-|     % | Allocated objects | Caller                                                   | Location                                                                            |
-| ----: | ----------------: | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 33.3% |             5,100 | `Loofah::HTML5::Scrub.force_correct_attribute_escaping!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:299`                |
-| 22.2% |             3,400 | `Rails::HTML::PermitScrubber#scrub_attributes`           | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112` |
-| 11.1% |             1,700 | `Rails::HTML::PermitScrubber#allowed_node?`              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:83`  |
-| 11.1% |             1,700 | `Loofah::HTML5::Scrub.prefixed_attribute_name`           | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:99`                 |
-| 11.1% |             1,700 | `Loofah::HTML5::Scrub.scrub_attribute_value`             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:110`                |
+|     % | Allocated objects | Caller                                                   | Location                                                                                |
+| ----: | ----------------: | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 33.3% |             5,100 | `Loofah::HTML5::Scrub.force_correct_attribute_escaping!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:299`                    |
+| 22.2% |             3,400 | `Rails::HTML::PermitScrubber#scrub_attributes`           | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112`     |
+| 11.1% |             1,700 | `Loofah::HTML5::Scrub.prefixed_attribute_name`           | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:99`                     |
+| 11.1% |             1,700 | `Loofah::HTML5::Scrub.scrub_attribute_value`             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:110`                    |
+| 11.1% |             1,700 | `Nokogiri::XML::Node#attributes`                         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:737` |
 
 ##### `String#gsub` (`<unknown>`)
 
@@ -747,18 +747,6 @@ Callers with the largest contribution to each function's total allocated objects
 
 Callees with the largest contribution to each function's total allocated objects. Inlining can make callee attribution imprecise.
 
-##### `block in <main>` (`./stackprof.rb:17`)
-
-|      % | Allocated objects | Callee        | Location    |
-| -----: | ----------------: | ------------- | ----------- |
-| 100.0% |           478,218 | `Kernel#load` | `<unknown>` |
-
-##### `StackProf.run` (`<unknown>`)
-
-|      % | Allocated objects | Callee            | Location            |
-| -----: | ----------------: | ----------------- | ------------------- |
-| 100.0% |           478,219 | `block in <main>` | `./stackprof.rb:17` |
-
 ##### `<main>` (`./stackprof.rb`)
 
 |      % | Allocated objects | Callee          | Location    |
@@ -774,6 +762,18 @@ Callees with the largest contribution to each function's total allocated objects
 |  0.6% |             2,887 | `ActiveSupport::Callbacks::CallbackSequence#invoke_before` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:559`         |
 | <0.1% |               112 | `ActiveSupport::Callbacks::CallbackSequence#invoke_after`  | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:563`         |
 | <0.1% |                52 | `ActiveSupport::Callbacks::Filters::Environment.new`       | `<unknown>`                                                                              |
+
+##### `StackProf.run` (`<unknown>`)
+
+|      % | Allocated objects | Callee            | Location            |
+| -----: | ----------------: | ----------------- | ------------------- |
+| 100.0% |           478,219 | `block in <main>` | `./stackprof.rb:17` |
+
+##### `block in <main>` (`./stackprof.rb:17`)
+
+|      % | Allocated objects | Callee        | Location    |
+| -----: | ----------------: | ------------- | ----------- |
+| 100.0% |           478,218 | `Kernel#load` | `<unknown>` |
 
 ##### `Kernel#load` (`<unknown>`)
 

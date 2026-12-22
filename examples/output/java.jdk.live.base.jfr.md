@@ -165,26 +165,26 @@ Functions with the most bytes retained within the function and its callees. Ever
 
 |     % |     Size | Sampled objects | Function                                                                                                               | Location                                                               |
 | ----: | -------: | --------------: | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 98.0% | 2.31 MiB |               8 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite`                             |
-| 98.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)`                                                                                         | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800`                   |
 | 98.0% | 2.31 MiB |               8 | `invoke(Object, Object, Object)`                                                                                       | `java.lang.invoke.LambdaForm$MH.0x000000880100d800`                    |
+| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                                                                                             | `java.lang.reflect.Method`                                             |
+| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                                                                                             | `jdk.internal.reflect.DirectMethodHandleAccessor`                      |
 | 98.0% | 2.31 MiB |               8 | `invokeExact_MT(Object, Object, Object, Object)`                                                                       | `java.lang.invoke.Invokers$Holder`                                     |
 | 98.0% | 2.31 MiB |               8 | `invokeImpl(Object, Object[])`                                                                                         | `jdk.internal.reflect.DirectMethodHandleAccessor`                      |
-| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                                                                                             | `jdk.internal.reflect.DirectMethodHandleAccessor`                      |
-| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                                                                                             | `java.lang.reflect.Method`                                             |
-| 98.0% | 2.31 MiB |               8 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])`                                                            | `org.renaissance.core.Launcher`                                        |
+| 98.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)`                                                                                         | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800`                   |
 | 98.0% | 2.31 MiB |               8 | `launchHarnessClass(String, String[])`                                                                                 | `org.renaissance.core.Launcher`                                        |
+| 98.0% | 2.31 MiB |               8 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])`                                                            | `org.renaissance.core.Launcher`                                        |
 | 98.0% | 2.31 MiB |               8 | `main(String[])`                                                                                                       | `org.renaissance.core.Launcher`                                        |
+| 98.0% | 2.31 MiB |               8 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite`                             |
 | 89.4% | 2.11 MiB |               2 | `copyOf(Object[], int)`                                                                                                | `java.util.Arrays`                                                     |
 | 89.4% | 2.11 MiB |               2 | `grow(int)`                                                                                                            | `java.util.ArrayList`                                                  |
 | 87.4% | 2.06 MiB |               7 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite$`                            |
-| 87.4% | 2.06 MiB |               6 | `setUpBeforeAll(BenchmarkContext)`                                                                                     | `org.renaissance.jdk.concurrent.FjKmeans`                              |
-| 87.4% | 2.06 MiB |               6 | `executeBenchmark()`                                                                                                   | `org.renaissance.harness.ExecutionDriver`                              |
-| 87.4% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$`                            |
-| 87.4% | 2.06 MiB |               6 | `applyVoid(Object)`                                                                                                    | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0` |
 | 87.4% | 2.06 MiB |               6 | `apply(Object): BoxedUnit`                                                                                             | `scala.runtime.function.JProcedure1`                                   |
 | 87.4% | 2.06 MiB |               6 | `apply(Object): Object`                                                                                                | `scala.runtime.function.JProcedure1`                                   |
+| 87.4% | 2.06 MiB |               6 | `applyVoid(Object)`                                                                                                    | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0` |
+| 87.4% | 2.06 MiB |               6 | `executeBenchmark()`                                                                                                   | `org.renaissance.harness.ExecutionDriver`                              |
 | 87.4% | 2.06 MiB |               6 | `foreach(Function1)`                                                                                                   | `scala.collection.immutable.List`                                      |
+| 87.4% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$`                            |
+| 87.4% | 2.06 MiB |               6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)`                                          | `org.renaissance.harness.RenaissanceSuite$`                            |
 
 #### Categories
 
@@ -194,48 +194,48 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Sampled objects | Function                                          | Location                                             |
 | ----: | -------: | --------------: | ------------------------------------------------- | ---------------------------------------------------- |
-| 98.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)`                    | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800` |
 | 98.0% | 2.31 MiB |               8 | `invoke(Object, Object, Object)`                  | `java.lang.invoke.LambdaForm$MH.0x000000880100d800`  |
+| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                        | `java.lang.reflect.Method`                           |
+| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                        | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
 | 98.0% | 2.31 MiB |               8 | `invokeExact_MT(Object, Object, Object, Object)`  | `java.lang.invoke.Invokers$Holder`                   |
 | 98.0% | 2.31 MiB |               8 | `invokeImpl(Object, Object[])`                    | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                        | `jdk.internal.reflect.DirectMethodHandleAccessor`    |
-| 98.0% | 2.31 MiB |               8 | `invoke(Object, Object[])`                        | `java.lang.reflect.Method`                           |
+| 98.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)`                    | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800` |
 | 89.4% | 2.11 MiB |               2 | `copyOf(Object[], int)`                           | `java.util.Arrays`                                   |
 | 89.4% | 2.11 MiB |               2 | `grow(int)`                                       | `java.util.ArrayList`                                |
 | 87.4% | 2.06 MiB |               6 | `apply(Object): BoxedUnit`                        | `scala.runtime.function.JProcedure1`                 |
 | 87.4% | 2.06 MiB |               6 | `apply(Object): Object`                           | `scala.runtime.function.JProcedure1`                 |
 | 87.4% | 2.06 MiB |               6 | `foreach(Function1)`                              | `scala.collection.immutable.List`                    |
 | 87.4% | 2.06 MiB |               5 | `accept(int)`                                     | `java.util.stream.IntPipeline$1$1`                   |
-| 87.4% | 2.06 MiB |               5 | `forEachRemaining(IntConsumer)`                   | `java.util.stream.Streams$RangeIntSpliterator`       |
-| 87.4% | 2.06 MiB |               5 | `forEachRemaining(Consumer)`                      | `java.util.Spliterator$OfInt`                        |
-| 87.4% | 2.06 MiB |               5 | `copyInto(Sink, Spliterator)`                     | `java.util.stream.AbstractPipeline`                  |
-| 87.4% | 2.06 MiB |               5 | `wrapAndCopyInto(Sink, Spliterator)`              | `java.util.stream.AbstractPipeline`                  |
-| 87.4% | 2.06 MiB |               5 | `evaluateSequential(PipelineHelper, Spliterator)` | `java.util.stream.ReduceOps$ReduceOp`                |
-| 87.4% | 2.06 MiB |               5 | `evaluate(TerminalOp)`                            | `java.util.stream.AbstractPipeline`                  |
 | 87.4% | 2.06 MiB |               5 | `collect(Collector)`                              | `java.util.stream.ReferencePipeline`                 |
-| 87.4% | 2.06 MiB |               1 | `grow()`                                          | `java.util.ArrayList`                                |
+| 87.4% | 2.06 MiB |               5 | `copyInto(Sink, Spliterator)`                     | `java.util.stream.AbstractPipeline`                  |
+| 87.4% | 2.06 MiB |               5 | `evaluate(TerminalOp)`                            | `java.util.stream.AbstractPipeline`                  |
+| 87.4% | 2.06 MiB |               5 | `evaluateSequential(PipelineHelper, Spliterator)` | `java.util.stream.ReduceOps$ReduceOp`                |
+| 87.4% | 2.06 MiB |               5 | `forEachRemaining(Consumer)`                      | `java.util.Spliterator$OfInt`                        |
+| 87.4% | 2.06 MiB |               5 | `forEachRemaining(IntConsumer)`                   | `java.util.stream.Streams$RangeIntSpliterator`       |
+| 87.4% | 2.06 MiB |               5 | `wrapAndCopyInto(Sink, Spliterator)`              | `java.util.stream.AbstractPipeline`                  |
+| 87.4% | 2.06 MiB |               1 | `accept(Object)`                                  | `java.util.stream.ReduceOps$3ReducingSink`           |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
-
-|      % |     Size | Sampled objects | Caller                         | Location                                             |
-| -----: | -------: | --------------: | ------------------------------ | ---------------------------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800` |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000008801001800`)
-
-|      % |     Size | Sampled objects | Caller                           | Location                                            |
-| -----: | -------: | --------------: | -------------------------------- | --------------------------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000880100d800` |
 
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000880100d800`)
 
 |      % |     Size | Sampled objects | Caller                                           | Location                           |
 | -----: | -------: | --------------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % |     Size | Sampled objects | Caller                                                      | Location                        |
+| -----: | -------: | --------------: | ----------------------------------------------------------- | ------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |     Size | Sampled objects | Caller                     | Location                   |
+| -----: | -------: | --------------: | -------------------------- | -------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -249,17 +249,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | -------------------------- | ------------------------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000008801001800`)
 
-|      % |     Size | Sampled objects | Caller                     | Location                   |
-| -----: | -------: | --------------: | -------------------------- | -------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+|      % |     Size | Sampled objects | Caller                           | Location                                            |
+| -----: | -------: | --------------: | -------------------------------- | --------------------------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000880100d800` |
 
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+##### `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`)
 
-|      % |     Size | Sampled objects | Caller                                                      | Location                        |
-| -----: | -------: | --------------: | ----------------------------------------------------------- | ------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher` |
+|      % |     Size | Sampled objects | Caller           | Location                        |
+| -----: | -------: | --------------: | ---------------- | ------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `main(String[])` | `org.renaissance.core.Launcher` |
 
 ##### `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`)
 
@@ -267,11 +267,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `launchHarnessClass(String, String[])` | `org.renaissance.core.Launcher` |
 
-##### `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
 
-|      % |     Size | Sampled objects | Caller           | Location                        |
-| -----: | -------: | --------------: | ---------------- | ------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `main(String[])` | `org.renaissance.core.Launcher` |
+|      % |     Size | Sampled objects | Caller                         | Location                                             |
+| -----: | -------: | --------------: | ------------------------------ | ---------------------------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800` |
 
 ##### `copyOf(Object[], int)` (`java.util.Arrays`)
 
@@ -292,30 +292,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ---------------- | ------------------------------------------ |
 | 100.0% | 2.06 MiB |               7 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
-##### `setUpBeforeAll(BenchmarkContext)` (`org.renaissance.jdk.concurrent.FjKmeans`)
-
-|      % |     Size | Sampled objects | Caller               | Location                                  |
-| -----: | -------: | --------------: | -------------------- | ----------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `executeBenchmark()` | `org.renaissance.harness.ExecutionDriver` |
-
-##### `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`)
-
-|      % |     Size | Sampled objects | Caller                                                                                                                 | Location                                    |
-| -----: | -------: | --------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
-
-##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|      % |     Size | Sampled objects | Caller              | Location                                                               |
-| -----: | -------: | --------------: | ------------------- | ---------------------------------------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `applyVoid(Object)` | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0` |
-
-##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0`)
-
-|      % |     Size | Sampled objects | Caller                     | Location                             |
-| -----: | -------: | --------------: | -------------------------- | ------------------------------------ |
-| 100.0% | 2.06 MiB |               6 | `apply(Object): BoxedUnit` | `scala.runtime.function.JProcedure1` |
-
 ##### `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`)
 
 |      % |     Size | Sampled objects | Caller                  | Location                             |
@@ -328,11 +304,35 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | -------------------- | --------------------------------- |
 | 100.0% | 2.06 MiB |               6 | `foreach(Function1)` | `scala.collection.immutable.List` |
 
+##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0`)
+
+|      % |     Size | Sampled objects | Caller                     | Location                             |
+| -----: | -------: | --------------: | -------------------------- | ------------------------------------ |
+| 100.0% | 2.06 MiB |               6 | `apply(Object): BoxedUnit` | `scala.runtime.function.JProcedure1` |
+
+##### `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`)
+
+|      % |     Size | Sampled objects | Caller                                                                                                                 | Location                                    |
+| -----: | -------: | --------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
+
 ##### `foreach(Function1)` (`scala.collection.immutable.List`)
 
 |      % |     Size | Sampled objects | Caller                                                                        | Location                                    |
 | -----: | -------: | --------------: | ----------------------------------------------------------------------------- | ------------------------------------------- |
 | 100.0% | 2.06 MiB |               6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$` |
+
+##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
+
+|      % |     Size | Sampled objects | Caller              | Location                                                               |
+| -----: | -------: | --------------: | ------------------- | ---------------------------------------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `applyVoid(Object)` | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0` |
+
+##### `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`)
+
+|      % |     Size | Sampled objects | Caller           | Location                                    |
+| -----: | -------: | --------------: | ---------------- | ------------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
 
 ##### `accept(int)` (`java.util.stream.IntPipeline$1$1`)
 
@@ -340,11 +340,29 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ------------------------------- | ---------------------------------------------- |
 | 100.0% | 2.06 MiB |               5 | `forEachRemaining(IntConsumer)` | `java.util.stream.Streams$RangeIntSpliterator` |
 
-##### `forEachRemaining(IntConsumer)` (`java.util.stream.Streams$RangeIntSpliterator`)
+##### `collect(Collector)` (`java.util.stream.ReferencePipeline`)
 
-|      % |     Size | Sampled objects | Caller                       | Location                      |
-| -----: | -------: | --------------: | ---------------------------- | ----------------------------- |
-| 100.0% | 2.06 MiB |               5 | `forEachRemaining(Consumer)` | `java.util.Spliterator$OfInt` |
+|      % |     Size | Sampled objects | Caller                        | Location                                    |
+| -----: | -------: | --------------: | ----------------------------- | ------------------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `generateData(int, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `copyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
+
+|      % |     Size | Sampled objects | Caller                               | Location                            |
+| -----: | -------: | --------------: | ------------------------------------ | ----------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `wrapAndCopyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
+
+##### `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`)
+
+|      % |     Size | Sampled objects | Caller               | Location                             |
+| -----: | -------: | --------------: | -------------------- | ------------------------------------ |
+| 100.0% | 2.06 MiB |               5 | `collect(Collector)` | `java.util.stream.ReferencePipeline` |
+
+##### `evaluateSequential(PipelineHelper, Spliterator)` (`java.util.stream.ReduceOps$ReduceOp`)
+
+|      % |     Size | Sampled objects | Caller                 | Location                            |
+| -----: | -------: | --------------: | ---------------------- | ----------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `evaluate(TerminalOp)` | `java.util.stream.AbstractPipeline` |
 
 ##### `forEachRemaining(Consumer)` (`java.util.Spliterator$OfInt`)
 
@@ -352,11 +370,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ----------------------------- | ----------------------------------- |
 | 100.0% | 2.06 MiB |               5 | `copyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
 
-##### `copyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
+##### `forEachRemaining(IntConsumer)` (`java.util.stream.Streams$RangeIntSpliterator`)
 
-|      % |     Size | Sampled objects | Caller                               | Location                            |
-| -----: | -------: | --------------: | ------------------------------------ | ----------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `wrapAndCopyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
+|      % |     Size | Sampled objects | Caller                       | Location                      |
+| -----: | -------: | --------------: | ---------------------------- | ----------------------------- |
+| 100.0% | 2.06 MiB |               5 | `forEachRemaining(Consumer)` | `java.util.Spliterator$OfInt` |
 
 ##### `wrapAndCopyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
 
@@ -365,52 +383,33 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 2.06 MiB |               5 | `evaluateSequential(PipelineHelper, Spliterator)` | `java.util.stream.ReduceOps$ReduceOp` |
 |  <0.1% |     72 B |               3 | `evaluate(Spliterator, boolean, IntFunction)`     | `java.util.stream.AbstractPipeline`   |
 
-##### `evaluateSequential(PipelineHelper, Spliterator)` (`java.util.stream.ReduceOps$ReduceOp`)
+##### `accept(Object)` (`java.util.stream.ReduceOps$3ReducingSink`)
 
-|      % |     Size | Sampled objects | Caller                 | Location                            |
-| -----: | -------: | --------------: | ---------------------- | ----------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `evaluate(TerminalOp)` | `java.util.stream.AbstractPipeline` |
-
-##### `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`)
-
-|      % |     Size | Sampled objects | Caller               | Location                             |
-| -----: | -------: | --------------: | -------------------- | ------------------------------------ |
-| 100.0% | 2.06 MiB |               5 | `collect(Collector)` | `java.util.stream.ReferencePipeline` |
-
-##### `collect(Collector)` (`java.util.stream.ReferencePipeline`)
-
-|      % |     Size | Sampled objects | Caller                        | Location                                    |
-| -----: | -------: | --------------: | ----------------------------- | ------------------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `generateData(int, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
-
-##### `grow()` (`java.util.ArrayList`)
-
-|      % |     Size | Sampled objects | Caller                       | Location              |
-| -----: | -------: | --------------: | ---------------------------- | --------------------- |
-| 100.0% | 2.06 MiB |               1 | `add(Object, Object[], int)` | `java.util.ArrayList` |
+|      % |     Size | Sampled objects | Caller        | Location                           |
+| -----: | -------: | --------------: | ------------- | ---------------------------------- |
+| 100.0% | 2.06 MiB |               1 | `accept(int)` | `java.util.stream.IntPipeline$1$1` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
-
-|     % |     Size | Sampled objects | Callee              | Location                                    |
-| ----: | -------: | --------------: | ------------------- | ------------------------------------------- |
-| 89.2% | 2.06 MiB |               7 | `main(String[])`    | `org.renaissance.harness.RenaissanceSuite$` |
-| 10.8% |  255 KiB |               1 | `loadClass(String)` | `java.lang.ClassLoader`                     |
-
-##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000008801001800`)
-
-|      % |     Size | Sampled objects | Callee           | Location                                   |
-| -----: | -------: | --------------: | ---------------- | ------------------------------------------ |
-| 100.0% | 2.31 MiB |               8 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
 ##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000880100d800`)
 
 |      % |     Size | Sampled objects | Callee                         | Location                                             |
 | -----: | -------: | --------------: | ------------------------------ | ---------------------------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000008801001800` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % |     Size | Sampled objects | Callee                     | Location                                          |
+| -----: | -------: | --------------: | -------------------------- | ------------------------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |     Size | Sampled objects | Callee                         | Location                                          |
+| -----: | -------: | --------------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
 ##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -424,23 +423,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ------------------------------------------------ | ---------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `invokeExact_MT(Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000008801001800`)
 
-|      % |     Size | Sampled objects | Callee                         | Location                                          |
-| -----: | -------: | --------------: | ------------------------------ | ------------------------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
-
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
-
-|      % |     Size | Sampled objects | Callee                     | Location                                          |
-| -----: | -------: | --------------: | -------------------------- | ------------------------------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
-
-##### `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`)
-
-|      % |     Size | Sampled objects | Callee                     | Location                   |
-| -----: | -------: | --------------: | -------------------------- | -------------------------- |
-| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+|      % |     Size | Sampled objects | Callee           | Location                                   |
+| -----: | -------: | --------------: | ---------------- | ------------------------------------------ |
+| 100.0% | 2.31 MiB |               8 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
 ##### `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`)
 
@@ -448,11 +435,24 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ----------------------------------------------------------- | ------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` | `org.renaissance.core.Launcher` |
 
+##### `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`)
+
+|      % |     Size | Sampled objects | Callee                     | Location                   |
+| -----: | -------: | --------------: | -------------------------- | -------------------------- |
+| 100.0% | 2.31 MiB |               8 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+
 ##### `main(String[])` (`org.renaissance.core.Launcher`)
 
 |      % |     Size | Sampled objects | Callee                                 | Location                        |
 | -----: | -------: | --------------: | -------------------------------------- | ------------------------------- |
 | 100.0% | 2.31 MiB |               8 | `launchHarnessClass(String, String[])` | `org.renaissance.core.Launcher` |
+
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
+
+|     % |     Size | Sampled objects | Callee              | Location                                    |
+| ----: | -------: | --------------: | ------------------- | ------------------------------------------- |
+| 89.2% | 2.06 MiB |               7 | `main(String[])`    | `org.renaissance.harness.RenaissanceSuite$` |
+| 10.8% |  255 KiB |               1 | `loadClass(String)` | `java.lang.ClassLoader`                     |
 
 ##### `grow(int)` (`java.util.ArrayList`)
 
@@ -467,31 +467,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 2.06 MiB |               6 | `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` | `org.renaissance.harness.RenaissanceSuite$` |
 |  <0.1% |     16 B |               1 | `<clinit>()`                                                                  | `scala.Predef$`                             |
 
-##### `setUpBeforeAll(BenchmarkContext)` (`org.renaissance.jdk.concurrent.FjKmeans`)
-
-|      % |     Size | Sampled objects | Callee                        | Location                                    |
-| -----: | -------: | --------------: | ----------------------------- | ------------------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `generateData(int, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
-|  <0.1% |     72 B |               1 | `<init>(int, int)`            | `org.renaissance.jdk.concurrent.JavaKMeans` |
-
-##### `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`)
-
-|      % |     Size | Sampled objects | Callee                             | Location                                  |
-| -----: | -------: | --------------: | ---------------------------------- | ----------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `setUpBeforeAll(BenchmarkContext)` | `org.renaissance.jdk.concurrent.FjKmeans` |
-
-##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|      % |     Size | Sampled objects | Callee               | Location                                  |
-| -----: | -------: | --------------: | -------------------- | ----------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `executeBenchmark()` | `org.renaissance.harness.ExecutionDriver` |
-
-##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0`)
-
-|      % |     Size | Sampled objects | Callee                                                                                                                 | Location                                    |
-| -----: | -------: | --------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| 100.0% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
-
 ##### `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`)
 
 |      % |     Size | Sampled objects | Callee              | Location                                                               |
@@ -504,11 +479,35 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | -------------------------- | ------------------------------------ |
 | 100.0% | 2.06 MiB |               6 | `apply(Object): BoxedUnit` | `scala.runtime.function.JProcedure1` |
 
+##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x00000088011545f0`)
+
+|      % |     Size | Sampled objects | Callee                                                                                                                 | Location                                    |
+| -----: | -------: | --------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
+
+##### `executeBenchmark()` (`org.renaissance.harness.ExecutionDriver`)
+
+|      % |     Size | Sampled objects | Callee                             | Location                                  |
+| -----: | -------: | --------------: | ---------------------------------- | ----------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `setUpBeforeAll(BenchmarkContext)` | `org.renaissance.jdk.concurrent.FjKmeans` |
+
 ##### `foreach(Function1)` (`scala.collection.immutable.List`)
 
 |      % |     Size | Sampled objects | Callee                  | Location                             |
 | -----: | -------: | --------------: | ----------------------- | ------------------------------------ |
 | 100.0% | 2.06 MiB |               6 | `apply(Object): Object` | `scala.runtime.function.JProcedure1` |
+
+##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
+
+|      % |     Size | Sampled objects | Callee               | Location                                  |
+| -----: | -------: | --------------: | -------------------- | ----------------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `executeBenchmark()` | `org.renaissance.harness.ExecutionDriver` |
+
+##### `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`)
+
+|      % |     Size | Sampled objects | Callee               | Location                          |
+| -----: | -------: | --------------: | -------------------- | --------------------------------- |
+| 100.0% | 2.06 MiB |               6 | `foreach(Function1)` | `scala.collection.immutable.List` |
 
 ##### `accept(int)` (`java.util.stream.IntPipeline$1$1`)
 
@@ -518,17 +517,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  <0.1% |    112 B |               4 | `apply(int)`     | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000880115d8d8` |
 |  <0.1% |     72 B |               3 | `apply(int)`     | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x000000880115db10` |
 
-##### `forEachRemaining(IntConsumer)` (`java.util.stream.Streams$RangeIntSpliterator`)
+##### `collect(Collector)` (`java.util.stream.ReferencePipeline`)
 
-|      % |     Size | Sampled objects | Callee        | Location                           |
-| -----: | -------: | --------------: | ------------- | ---------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `accept(int)` | `java.util.stream.IntPipeline$1$1` |
-
-##### `forEachRemaining(Consumer)` (`java.util.Spliterator$OfInt`)
-
-|      % |     Size | Sampled objects | Callee                          | Location                                       |
-| -----: | -------: | --------------: | ------------------------------- | ---------------------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `forEachRemaining(IntConsumer)` | `java.util.stream.Streams$RangeIntSpliterator` |
+|      % |     Size | Sampled objects | Callee                 | Location                            |
+| -----: | -------: | --------------: | ---------------------- | ----------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `evaluate(TerminalOp)` | `java.util.stream.AbstractPipeline` |
 
 ##### `copyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
 
@@ -536,11 +529,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ---------------------------- | ----------------------------- |
 | 100.0% | 2.06 MiB |               5 | `forEachRemaining(Consumer)` | `java.util.Spliterator$OfInt` |
 
-##### `wrapAndCopyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
+##### `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`)
 
-|      % |     Size | Sampled objects | Callee                        | Location                            |
-| -----: | -------: | --------------: | ----------------------------- | ----------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `copyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
+|      % |     Size | Sampled objects | Callee                                            | Location                              |
+| -----: | -------: | --------------: | ------------------------------------------------- | ------------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `evaluateSequential(PipelineHelper, Spliterator)` | `java.util.stream.ReduceOps$ReduceOp` |
 
 ##### `evaluateSequential(PipelineHelper, Spliterator)` (`java.util.stream.ReduceOps$ReduceOp`)
 
@@ -548,23 +541,29 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | --------------: | ------------------------------------ | ----------------------------------- |
 | 100.0% | 2.06 MiB |               5 | `wrapAndCopyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
 
-##### `evaluate(TerminalOp)` (`java.util.stream.AbstractPipeline`)
+##### `forEachRemaining(Consumer)` (`java.util.Spliterator$OfInt`)
 
-|      % |     Size | Sampled objects | Callee                                            | Location                              |
-| -----: | -------: | --------------: | ------------------------------------------------- | ------------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `evaluateSequential(PipelineHelper, Spliterator)` | `java.util.stream.ReduceOps$ReduceOp` |
+|      % |     Size | Sampled objects | Callee                          | Location                                       |
+| -----: | -------: | --------------: | ------------------------------- | ---------------------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `forEachRemaining(IntConsumer)` | `java.util.stream.Streams$RangeIntSpliterator` |
 
-##### `collect(Collector)` (`java.util.stream.ReferencePipeline`)
+##### `forEachRemaining(IntConsumer)` (`java.util.stream.Streams$RangeIntSpliterator`)
 
-|      % |     Size | Sampled objects | Callee                 | Location                            |
-| -----: | -------: | --------------: | ---------------------- | ----------------------------------- |
-| 100.0% | 2.06 MiB |               5 | `evaluate(TerminalOp)` | `java.util.stream.AbstractPipeline` |
+|      % |     Size | Sampled objects | Callee        | Location                           |
+| -----: | -------: | --------------: | ------------- | ---------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `accept(int)` | `java.util.stream.IntPipeline$1$1` |
 
-##### `grow()` (`java.util.ArrayList`)
+##### `wrapAndCopyInto(Sink, Spliterator)` (`java.util.stream.AbstractPipeline`)
 
-|      % |     Size | Sampled objects | Callee      | Location              |
-| -----: | -------: | --------------: | ----------- | --------------------- |
-| 100.0% | 2.06 MiB |               1 | `grow(int)` | `java.util.ArrayList` |
+|      % |     Size | Sampled objects | Callee                        | Location                            |
+| -----: | -------: | --------------: | ----------------------------- | ----------------------------------- |
+| 100.0% | 2.06 MiB |               5 | `copyInto(Sink, Spliterator)` | `java.util.stream.AbstractPipeline` |
+
+##### `accept(Object)` (`java.util.stream.ReduceOps$3ReducingSink`)
+
+|      % |     Size | Sampled objects | Callee                   | Location                                                 |
+| -----: | -------: | --------------: | ------------------------ | -------------------------------------------------------- |
+| 100.0% | 2.06 MiB |               1 | `accept(Object, Object)` | `java.util.stream.Collectors$$Lambda.0x000000880101bfb8` |
 
 ## Hottest call stacks
 

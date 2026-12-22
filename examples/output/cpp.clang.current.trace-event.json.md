@@ -1148,9 +1148,9 @@ Thread spans with the most occurrences recorded.
 |  0.7% |    59 | `GVNPass`                                                                                     |
 |  0.6% |    48 | `DSEPass`                                                                                     |
 |  0.6% |    48 | `MemorySSAAnalysis`                                                                           |
-|  0.5% |    47 | `SimplifyCFGPass`                                                                             |
 |  0.5% |    47 | `EarlyCSEPass`                                                                                |
-|  0.4% |    36 | `JumpThreadingPass`                                                                           |
+|  0.5% |    47 | `SimplifyCFGPass`                                                                             |
+|  0.4% |    36 | `FunctionToLoopPassAdaptor`                                                                   |
 
 #### Categories
 
@@ -1174,10 +1174,10 @@ Categories accounting for at least 1.0% of self time.
 |  0.7% |    59 | `GVNPass`                                                                                     |
 |  0.6% |    48 | `DSEPass`                                                                                     |
 |  0.6% |    48 | `MemorySSAAnalysis`                                                                           |
-|  0.5% |    47 | `SimplifyCFGPass`                                                                             |
 |  0.5% |    47 | `EarlyCSEPass`                                                                                |
-|  0.4% |    36 | `JumpThreadingPass`                                                                           |
+|  0.5% |    47 | `SimplifyCFGPass`                                                                             |
 |  0.4% |    36 | `FunctionToLoopPassAdaptor`                                                                   |
+|  0.4% |    36 | `JumpThreadingPass`                                                                           |
 |  0.3% |    22 | `BlockFrequencyAnalysis`                                                                      |
 |  0.3% |    22 | `DominatorTreeAnalysis`                                                                       |
 

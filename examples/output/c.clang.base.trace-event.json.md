@@ -1012,11 +1012,11 @@ Thread spans with the most occurrences recorded.
 |  0.7% |     5 | `CodeGen Function`                                                                            |
 |  0.7% |     5 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  0.6% |     4 | `SLPVectorizerPass`                                                                           |
-|  0.4% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
 |  0.4% |     3 | `LoopVectorizePass`                                                                           |
+|  0.4% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
+|  0.3% |     2 | `DSEPass`                                                                                     |
 |  0.3% |     2 | `Frontend`                                                                                    |
 |  0.3% |     2 | `GlobalOptPass`                                                                               |
-|  0.3% |     2 | `DSEPass`                                                                                     |
 
 #### Categories
 
@@ -1039,13 +1039,13 @@ Categories accounting for at least 1.0% of self time.
 |  0.7% |     5 | `CodeGen Function`                                                                            |
 |  0.7% |     5 | `PassManager<Loop, LoopAnalysisManager, LoopStandardAnalysisResults &, LPMUpdater &>`         |
 |  0.6% |     4 | `SLPVectorizerPass`                                                                           |
-|  0.4% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
 |  0.4% |     3 | `LoopVectorizePass`                                                                           |
+|  0.4% |     3 | `ModuleToFunctionPassAdaptor`                                                                 |
+|  0.3% |     2 | `DSEPass`                                                                                     |
 |  0.3% |     2 | `Frontend`                                                                                    |
 |  0.3% |     2 | `GlobalOptPass`                                                                               |
-|  0.3% |     2 | `DSEPass`                                                                                     |
 |  0.3% |     2 | `JumpThreadingPass`                                                                           |
-|  0.1% |     1 | `ExecuteCompiler`                                                                             |
+|  0.1% |     1 | `AlwaysInlinerPass`                                                                           |
 
 ##### Parsing
 

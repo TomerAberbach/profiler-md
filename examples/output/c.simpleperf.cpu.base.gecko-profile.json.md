@@ -34,14 +34,14 @@ Call paths to the hottest functions.
                 │   │   └── 4 samples (0.3%) ZSTD_optLdm_processMatchCandidate
                 │   ├── 8 samples (0.5%) ZSTD_deriveBlockSplitsHelper
                 │   │   └── 8 samples (0.5%) ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize
-                │   │       ├── 4 samples (0.3%) ZSTD_estimateBlockSize_symbolType.constprop.0
-                │   │       │   └── 1 sample (0.1%) HIST_countFast_wksp
-                │   │       │       └── 1 sample (0.1%) HIST_count_simple
-                │   │       └── 4 samples (0.3%) ZSTD_buildBlockEntropyStats
-                │   │           ├── 3 samples (0.2%) ZSTD_buildSequencesStatistics
-                │   │           │   └── 3 samples (0.2%) HIST_count_parallel_wksp
-                │   │           └── 1 sample (0.1%) HUF_optimalTableLog
-                │   │               └── 1 sample (0.1%) HUF_buildCTable_wksp
+                │   │       ├── 4 samples (0.3%) ZSTD_buildBlockEntropyStats
+                │   │       │   ├── 3 samples (0.2%) ZSTD_buildSequencesStatistics
+                │   │       │   │   └── 3 samples (0.2%) HIST_count_parallel_wksp
+                │   │       │   └── 1 sample (0.1%) HUF_optimalTableLog
+                │   │       │       └── 1 sample (0.1%) HUF_buildCTable_wksp
+                │   │       └── 4 samples (0.3%) ZSTD_estimateBlockSize_symbolType.constprop.0
+                │   │           └── 1 sample (0.1%) HIST_countFast_wksp
+                │   │               └── 1 sample (0.1%) HIST_count_simple
                 │   ├── 5 samples (0.3%) ZSTD_compressSeqStore_singleBlock
                 │   │   └── 5 samples (0.3%) ZSTD_entropyCompressSeqStore_internal.constprop.0
                 │   │       ├── 4 samples (0.3%) ZSTD_encodeSequences
@@ -54,8 +54,8 @@ Call paths to the hottest functions.
                 │       └── 285 samples (19.1%) ZSTD_buildSeqStore
                 │           └── 282 samples (18.9%, self 2.4%) ZSTD_compressBlock_opt2
                 │               └── 245 samples (16.4%, self 16.3%) ZSTD_btGetAllMatches_noDict_3
-                ├── … 1 sample (0.1%) clear_page at [kernel.kallsyms]
-                └── 1 sample (0.1%) ZSTD_XXH64_update
+                ├── 1 sample (0.1%) ZSTD_XXH64_update
+                └── … 1 sample (0.1%) clear_page at [kernel.kallsyms]
 ```
 
 ## Hottest functions
@@ -69,19 +69,19 @@ Functions with the most samples collected within the function body, excluding ca
 | 77.2% |   1,152 | `ZSTD_btGetAllMatches_noDict_3`                 | `./zstd`            |
 | 19.1% |     285 | `ZSTD_compressBlock_opt2`                       | `./zstd`            |
 |  1.4% |      21 | `ZSTD_litLengthPrice.isra.0`                    | `./zstd`            |
-|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`              | `./zstd`            |
 |  0.4% |       6 | `ZSTD_insertBt1`                                | `./zstd`            |
+|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`              | `./zstd`            |
 |  0.3% |       5 | `HIST_count_parallel_wksp`                      | `./zstd`            |
-|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`             | `./zstd`            |
 |  0.3% |       4 | `ZSTD_encodeSequences`                          | `./zstd`            |
+|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`             | `./zstd`            |
 |  0.2% |       3 | `ZSTD_insertAndFindFirstIndexHash3`             | `./zstd`            |
-|  0.1% |       1 | `clear_page`                                    | `[kernel.kallsyms]` |
-|  0.1% |       1 | `ZSTD_XXH64_update`                             | `./zstd`            |
-|  0.1% |       1 | `HIST_count_simple`                             | `./zstd`            |
-|  0.1% |       1 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd`            |
-|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd`            |
 |  0.1% |       1 | `FSE_buildCTable_wksp`                          | `./zstd`            |
+|  0.1% |       1 | `HIST_count_simple`                             | `./zstd`            |
 |  0.1% |       1 | `HUF_buildCTable_wksp`                          | `./zstd`            |
+|  0.1% |       1 | `ZSTD_XXH64_update`                             | `./zstd`            |
+|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd`            |
+|  0.1% |       1 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd`            |
+|  0.1% |       1 | `clear_page`                                    | `[kernel.kallsyms]` |
 
 #### Categories
 
@@ -94,18 +94,18 @@ Categories accounting for at least 1.0% of self samples.
 | 77.2% |   1,152 | `ZSTD_btGetAllMatches_noDict_3`                 | `./zstd` |
 | 19.1% |     285 | `ZSTD_compressBlock_opt2`                       | `./zstd` |
 |  1.4% |      21 | `ZSTD_litLengthPrice.isra.0`                    | `./zstd` |
-|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`              | `./zstd` |
 |  0.4% |       6 | `ZSTD_insertBt1`                                | `./zstd` |
+|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`              | `./zstd` |
 |  0.3% |       5 | `HIST_count_parallel_wksp`                      | `./zstd` |
-|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`             | `./zstd` |
 |  0.3% |       4 | `ZSTD_encodeSequences`                          | `./zstd` |
+|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`             | `./zstd` |
 |  0.2% |       3 | `ZSTD_insertAndFindFirstIndexHash3`             | `./zstd` |
-|  0.1% |       1 | `ZSTD_XXH64_update`                             | `./zstd` |
-|  0.1% |       1 | `HIST_count_simple`                             | `./zstd` |
-|  0.1% |       1 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
-|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd` |
 |  0.1% |       1 | `FSE_buildCTable_wksp`                          | `./zstd` |
+|  0.1% |       1 | `HIST_count_simple`                             | `./zstd` |
 |  0.1% |       1 | `HUF_buildCTable_wksp`                          | `./zstd` |
+|  0.1% |       1 | `ZSTD_XXH64_update`                             | `./zstd` |
+|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk`                      | `./zstd` |
+|  0.1% |       1 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 
 #### Callers
 
@@ -130,17 +130,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | -------- |
 | 100.0% |      21 | `ZSTD_buildSeqStore` | `./zstd` |
 
-##### `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`)
-
-|      % | Samples | Caller               | Location |
-| -----: | ------: | -------------------- | -------- |
-| 100.0% |       6 | `ZSTD_buildSeqStore` | `./zstd` |
-
 ##### `ZSTD_insertBt1` (`./zstd`)
 
 |      % | Samples | Caller                          | Location |
 | -----: | ------: | ------------------------------- | -------- |
 | 100.0% |       6 | `ZSTD_btGetAllMatches_noDict_3` | `./zstd` |
+
+##### `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`)
+
+|      % | Samples | Caller               | Location |
+| -----: | ------: | -------------------- | -------- |
+| 100.0% |       6 | `ZSTD_buildSeqStore` | `./zstd` |
 
 ##### `HIST_count_parallel_wksp` (`./zstd`)
 
@@ -149,17 +149,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 60.0% |       3 | `ZSTD_buildSequencesStatistics`                 | `./zstd` |
 | 40.0% |       2 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 
-##### `ZSTD_optLdm_processMatchCandidate` (`./zstd`)
-
-|      % | Samples | Caller               | Location |
-| -----: | ------: | -------------------- | -------- |
-| 100.0% |       4 | `ZSTD_buildSeqStore` | `./zstd` |
-
 ##### `ZSTD_encodeSequences` (`./zstd`)
 
 |      % | Samples | Caller                                              | Location |
 | -----: | ------: | --------------------------------------------------- | -------- |
 | 100.0% |       4 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
+
+##### `ZSTD_optLdm_processMatchCandidate` (`./zstd`)
+
+|      % | Samples | Caller               | Location |
+| -----: | ------: | -------------------- | -------- |
+| 100.0% |       4 | `ZSTD_buildSeqStore` | `./zstd` |
 
 ##### `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`)
 
@@ -167,17 +167,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------- | -------- |
 | 100.0% |       3 | `ZSTD_compressBlock_opt2` | `./zstd` |
 
-##### `clear_page` (`[kernel.kallsyms]`)
+##### `FSE_buildCTable_wksp` (`./zstd`)
 
-|      % | Samples | Caller                     | Location            |
-| -----: | ------: | -------------------------- | ------------------- |
-| 100.0% |       1 | `vma_alloc_anon_folio_pmd` | `[kernel.kallsyms]` |
-
-##### `ZSTD_XXH64_update` (`./zstd`)
-
-|      % | Samples | Caller                  | Location |
-| -----: | ------: | ----------------------- | -------- |
-| 100.0% |       1 | `ZSTDMT_compressionJob` | `./zstd` |
+|      % | Samples | Caller             | Location |
+| -----: | ------: | ------------------ | -------- |
+| 100.0% |       1 | `ZSTD_buildCTable` | `./zstd` |
 
 ##### `HIST_count_simple` (`./zstd`)
 
@@ -185,11 +179,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------- | -------- |
 | 100.0% |       1 | `HIST_countFast_wksp` | `./zstd` |
 
-##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
+##### `HUF_buildCTable_wksp` (`./zstd`)
 
-|      % | Samples | Caller                                               | Location |
-| -----: | ------: | ---------------------------------------------------- | -------- |
-| 100.0% |       1 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
+|      % | Samples | Caller                | Location |
+| -----: | ------: | --------------------- | -------- |
+| 100.0% |       1 | `HUF_optimalTableLog` | `./zstd` |
+
+##### `ZSTD_XXH64_update` (`./zstd`)
+
+|      % | Samples | Caller                  | Location |
+| -----: | ------: | ----------------------- | -------- |
+| 100.0% |       1 | `ZSTDMT_compressionJob` | `./zstd` |
 
 ##### `ZSTD_deriveSeqStoreChunk` (`./zstd`)
 
@@ -197,17 +197,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | -------- |
 | 100.0% |       1 | `ZSTD_compressContinue_internal` | `./zstd` |
 
-##### `FSE_buildCTable_wksp` (`./zstd`)
+##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
 
-|      % | Samples | Caller             | Location |
-| -----: | ------: | ------------------ | -------- |
-| 100.0% |       1 | `ZSTD_buildCTable` | `./zstd` |
+|      % | Samples | Caller                                               | Location |
+| -----: | ------: | ---------------------------------------------------- | -------- |
+| 100.0% |       1 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 
-##### `HUF_buildCTable_wksp` (`./zstd`)
+##### `clear_page` (`[kernel.kallsyms]`)
 
-|      % | Samples | Caller                | Location |
-| -----: | ------: | --------------------- | -------- |
-| 100.0% |       1 | `HUF_optimalTableLog` | `./zstd` |
+|      % | Samples | Caller                     | Location            |
+| -----: | ------: | -------------------------- | ------------------- |
+| 100.0% |       1 | `vma_alloc_anon_folio_pmd` | `[kernel.kallsyms]` |
 
 ### Total samples
 
@@ -215,8 +215,8 @@ Functions with the most samples collected within the function and its callees.
 
 |      % | Samples | Function                                             | Location                               |
 | -----: | ------: | ---------------------------------------------------- | -------------------------------------- |
-| 100.0% |   1,493 | `ZSTDMT_compressionJob`                              | `./zstd`                               |
 | 100.0% |   1,493 | `POOL_thread`                                        | `./zstd`                               |
+| 100.0% |   1,493 | `ZSTDMT_compressionJob`                              | `./zstd`                               |
 | 100.0% |   1,493 | `libc.so.6[+81a4e]`                                  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 100.0% |   1,493 | `libc.so.6[+eb95a]`                                  | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  99.9% |   1,491 | `ZSTD_compressContinue_internal`                     | `./zstd`                               |
@@ -228,13 +228,13 @@ Functions with the most samples collected within the function and its callees.
 |   1.1% |      17 | `ZSTD_compressBlock_btultra2`                        | `./zstd`                               |
 |   0.5% |       8 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd`                               |
 |   0.5% |       8 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd`                               |
-|   0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`                   | `./zstd`                               |
 |   0.4% |       6 | `ZSTD_insertBt1`                                     | `./zstd`                               |
-|   0.3% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd`                               |
-|   0.3% |       5 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd`                               |
+|   0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`                   | `./zstd`                               |
 |   0.3% |       5 | `HIST_count_parallel_wksp`                           | `./zstd`                               |
-|   0.3% |       4 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd`                               |
-|   0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`                  | `./zstd`                               |
+|   0.3% |       5 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd`                               |
+|   0.3% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd`                               |
+|   0.3% |       4 | `ZSTD_buildBlockEntropyStats`                        | `./zstd`                               |
+|   0.3% |       4 | `ZSTD_buildSequencesStatistics`                      | `./zstd`                               |
 
 #### Categories
 
@@ -244,8 +244,8 @@ Categories accounting for at least 1.0% of self samples.
 
 |      % | Samples | Function                                             | Location |
 | -----: | ------: | ---------------------------------------------------- | -------- |
-| 100.0% |   1,493 | `ZSTDMT_compressionJob`                              | `./zstd` |
 | 100.0% |   1,493 | `POOL_thread`                                        | `./zstd` |
+| 100.0% |   1,493 | `ZSTDMT_compressionJob`                              | `./zstd` |
 |  99.9% |   1,491 | `ZSTD_compressContinue_internal`                     | `./zstd` |
 |  98.9% |   1,477 | `ZSTD_buildSeqStore`                                 | `./zstd` |
 |  96.9% |   1,446 | `ZSTD_compressBlock_opt2`                            | `./zstd` |
@@ -255,31 +255,31 @@ Categories accounting for at least 1.0% of self samples.
 |   1.1% |      17 | `ZSTD_compressBlock_btultra2`                        | `./zstd` |
 |   0.5% |       8 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 |   0.5% |       8 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd` |
-|   0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`                   | `./zstd` |
 |   0.4% |       6 | `ZSTD_insertBt1`                                     | `./zstd` |
-|   0.3% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd` |
-|   0.3% |       5 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd` |
+|   0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0`                   | `./zstd` |
 |   0.3% |       5 | `HIST_count_parallel_wksp`                           | `./zstd` |
-|   0.3% |       4 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd` |
-|   0.3% |       4 | `ZSTD_optLdm_processMatchCandidate`                  | `./zstd` |
-|   0.3% |       4 | `ZSTD_encodeSequences`                               | `./zstd` |
+|   0.3% |       5 | `ZSTD_compressSeqStore_singleBlock`                  | `./zstd` |
+|   0.3% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0`  | `./zstd` |
+|   0.3% |       4 | `ZSTD_buildBlockEntropyStats`                        | `./zstd` |
 |   0.3% |       4 | `ZSTD_buildSequencesStatistics`                      | `./zstd` |
+|   0.3% |       4 | `ZSTD_encodeSequences`                               | `./zstd` |
+|   0.3% |       4 | `ZSTD_estimateBlockSize_symbolType.constprop.0`      | `./zstd` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `ZSTDMT_compressionJob` (`./zstd`)
-
-|      % | Samples | Caller        | Location |
-| -----: | ------: | ------------- | -------- |
-| 100.0% |   1,493 | `POOL_thread` | `./zstd` |
 
 ##### `POOL_thread` (`./zstd`)
 
 |      % | Samples | Caller              | Location                               |
 | -----: | ------: | ------------------- | -------------------------------------- |
 | 100.0% |   1,493 | `libc.so.6[+81a4e]` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `ZSTDMT_compressionJob` (`./zstd`)
+
+|      % | Samples | Caller        | Location |
+| -----: | ------: | ------------- | -------- |
+| 100.0% |   1,493 | `POOL_thread` | `./zstd` |
 
 ##### `libc.so.6[+81a4e]` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -344,29 +344,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |       8 | `ZSTD_compressContinue_internal` | `./zstd` |
 |  12.5% |       1 | `ZSTD_deriveBlockSplitsHelper`   | `./zstd` |
 
-##### `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`)
-
-|      % | Samples | Caller               | Location |
-| -----: | ------: | -------------------- | -------- |
-| 100.0% |       6 | `ZSTD_buildSeqStore` | `./zstd` |
-
 ##### `ZSTD_insertBt1` (`./zstd`)
 
 |      % | Samples | Caller                          | Location |
 | -----: | ------: | ------------------------------- | -------- |
 | 100.0% |       6 | `ZSTD_btGetAllMatches_noDict_3` | `./zstd` |
 
-##### `ZSTD_entropyCompressSeqStore_internal.constprop.0` (`./zstd`)
+##### `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`)
 
-|      % | Samples | Caller                              | Location |
-| -----: | ------: | ----------------------------------- | -------- |
-| 100.0% |       5 | `ZSTD_compressSeqStore_singleBlock` | `./zstd` |
-
-##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
-
-|      % | Samples | Caller                           | Location |
-| -----: | ------: | -------------------------------- | -------- |
-| 100.0% |       5 | `ZSTD_compressContinue_internal` | `./zstd` |
+|      % | Samples | Caller               | Location |
+| -----: | ------: | -------------------- | -------- |
+| 100.0% |       6 | `ZSTD_buildSeqStore` | `./zstd` |
 
 ##### `HIST_count_parallel_wksp` (`./zstd`)
 
@@ -375,23 +363,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 60.0% |       3 | `ZSTD_buildSequencesStatistics`                 | `./zstd` |
 | 40.0% |       2 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 
-##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
+##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
+
+|      % | Samples | Caller                           | Location |
+| -----: | ------: | -------------------------------- | -------- |
+| 100.0% |       5 | `ZSTD_compressContinue_internal` | `./zstd` |
+
+##### `ZSTD_entropyCompressSeqStore_internal.constprop.0` (`./zstd`)
+
+|      % | Samples | Caller                              | Location |
+| -----: | ------: | ----------------------------------- | -------- |
+| 100.0% |       5 | `ZSTD_compressSeqStore_singleBlock` | `./zstd` |
+
+##### `ZSTD_buildBlockEntropyStats` (`./zstd`)
 
 |      % | Samples | Caller                                               | Location |
 | -----: | ------: | ---------------------------------------------------- | -------- |
 | 100.0% |       4 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
-
-##### `ZSTD_optLdm_processMatchCandidate` (`./zstd`)
-
-|      % | Samples | Caller               | Location |
-| -----: | ------: | -------------------- | -------- |
-| 100.0% |       4 | `ZSTD_buildSeqStore` | `./zstd` |
-
-##### `ZSTD_encodeSequences` (`./zstd`)
-
-|      % | Samples | Caller                                              | Location |
-| -----: | ------: | --------------------------------------------------- | -------- |
-| 100.0% |       4 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
 
 ##### `ZSTD_buildSequencesStatistics` (`./zstd`)
 
@@ -400,9 +388,27 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 75.0% |       3 | `ZSTD_buildBlockEntropyStats`                       | `./zstd` |
 | 25.0% |       1 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
 
+##### `ZSTD_encodeSequences` (`./zstd`)
+
+|      % | Samples | Caller                                              | Location |
+| -----: | ------: | --------------------------------------------------- | -------- |
+| 100.0% |       4 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
+
+##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
+
+|      % | Samples | Caller                                               | Location |
+| -----: | ------: | ---------------------------------------------------- | -------- |
+| 100.0% |       4 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `POOL_thread` (`./zstd`)
+
+|      % | Samples | Callee                  | Location |
+| -----: | ------: | ----------------------- | -------- |
+| 100.0% |   1,493 | `ZSTDMT_compressionJob` | `./zstd` |
 
 ##### `ZSTDMT_compressionJob` (`./zstd`)
 
@@ -410,14 +416,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------------------------------------- | -------- |
 | 80.8% |   1,206 | `ZSTD_compressContinue_internal`       | `./zstd` |
 | 19.1% |     285 | `ZSTD_compressEnd_public`              | `./zstd` |
-|  0.1% |       1 | `ZSTD_compressBegin_advanced_internal` | `./zstd` |
 |  0.1% |       1 | `ZSTD_XXH64_update`                    | `./zstd` |
-
-##### `POOL_thread` (`./zstd`)
-
-|      % | Samples | Callee                  | Location |
-| -----: | ------: | ----------------------- | -------- |
-| 100.0% |   1,493 | `ZSTDMT_compressionJob` | `./zstd` |
+|  0.1% |       1 | `ZSTD_compressBegin_advanced_internal` | `./zstd` |
 
 ##### `libc.so.6[+81a4e]` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -479,8 +479,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                          | Location |
 | ----: | ------: | ----------------------------------------------- | -------- |
-| 50.0% |       4 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 | 50.0% |       4 | `ZSTD_buildBlockEntropyStats`                   | `./zstd` |
+| 50.0% |       4 | `ZSTD_estimateBlockSize_symbolType.constprop.0` | `./zstd` |
 
 ##### `ZSTD_deriveBlockSplitsHelper` (`./zstd`)
 
@@ -489,6 +489,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |       8 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./zstd` |
 |  12.5% |       1 | `ZSTD_deriveBlockSplitsHelper`                       | `./zstd` |
 
+##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
+
+|      % | Samples | Callee                                              | Location |
+| -----: | ------: | --------------------------------------------------- | -------- |
+| 100.0% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
+
 ##### `ZSTD_entropyCompressSeqStore_internal.constprop.0` (`./zstd`)
 
 |     % | Samples | Callee                          | Location |
@@ -496,18 +502,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 80.0% |       4 | `ZSTD_encodeSequences`          | `./zstd` |
 | 20.0% |       1 | `ZSTD_buildSequencesStatistics` | `./zstd` |
 
-##### `ZSTD_compressSeqStore_singleBlock` (`./zstd`)
+##### `ZSTD_buildBlockEntropyStats` (`./zstd`)
 
-|      % | Samples | Callee                                              | Location |
-| -----: | ------: | --------------------------------------------------- | -------- |
-| 100.0% |       5 | `ZSTD_entropyCompressSeqStore_internal.constprop.0` | `./zstd` |
-
-##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
-
-|     % | Samples | Callee                     | Location |
-| ----: | ------: | -------------------------- | -------- |
-| 50.0% |       2 | `HIST_count_parallel_wksp` | `./zstd` |
-| 25.0% |       1 | `HIST_countFast_wksp`      | `./zstd` |
+|     % | Samples | Callee                          | Location |
+| ----: | ------: | ------------------------------- | -------- |
+| 75.0% |       3 | `ZSTD_buildSequencesStatistics` | `./zstd` |
+| 25.0% |       1 | `HUF_optimalTableLog`           | `./zstd` |
 
 ##### `ZSTD_buildSequencesStatistics` (`./zstd`)
 
@@ -516,31 +516,38 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 75.0% |       3 | `HIST_count_parallel_wksp` | `./zstd` |
 | 25.0% |       1 | `ZSTD_buildCTable`         | `./zstd` |
 
+##### `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`)
+
+|     % | Samples | Callee                     | Location |
+| ----: | ------: | -------------------------- | -------- |
+| 50.0% |       2 | `HIST_count_parallel_wksp` | `./zstd` |
+| 25.0% |       1 | `HIST_countFast_wksp`      | `./zstd` |
+
 ## Hottest call stacks
 
 Call stacks with the most samples collected in their leaf frame.
 
 Common call stack: `ZSTDMT_compressionJob` (`./zstd`) ← `POOL_thread` ← `libc.so.6[+81a4e]` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `libc.so.6[+eb95a]`
 
-|     % | Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ----: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 60.0% |     896 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                         |
-| 16.3% |     244 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                                                           |
-| 16.3% |     244 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                                                                                                                             |
-|  2.4% |      36 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                                                                                                                                                               |
-|  1.2% |      18 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                                                        |
-|  0.8% |      12 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                         |
-|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                                                  |
-|  0.3% |       5 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                           |
-|  0.3% |       5 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                      |
-|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                                                 |
-|  0.3% |       4 | `ZSTD_encodeSequences` (`./zstd`) ← `ZSTD_entropyCompressSeqStore_internal.constprop.0` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                         |
-|  0.2% |       3 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                       |
-|  0.2% |       3 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                                                                                                                                                            |
-|  0.1% |       2 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                     |
-|  0.1% |       2 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_estimateBlockSize_symbolType.constprop.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                       |
-|  0.1% |       1 | `clear_page` (`[kernel.kallsyms]`) ← `vma_alloc_anon_folio_pmd` ← `do_huge_pmd_anonymous_page` ← `__handle_mm_fault` ← `handle_mm_fault` ← `do_page_fault` ← `do_translation_fault` ← `do_mem_abort` ← `el0_da` ← `el0t_64_sync_handler` ← `el0t_64_sync` ← `libc.so.6[+9e092]` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `ZSTD_resetCCtx_internal` (`./zstd`) ← `ZSTD_compressBegin_internal` ← `ZSTD_compressBegin_advanced_internal` |
-|  0.1% |       1 | `ZSTD_XXH64_update` (`./zstd`)                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  0.1% |       1 | `HIST_count_simple` (`./zstd`) ← `HIST_countFast_wksp` ← `ZSTD_estimateBlockSize_symbolType.constprop.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                   |
-|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk` (`./zstd`) ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                                                                                                                                 |
-|  0.1% |       1 | `ZSTD_estimateBlockSize_symbolType.constprop.0` (`./zstd`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                    |
+|     % | Samples | Call stack                                                                                                                                                                                                                                                                                                                             |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 60.0% |     896 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                       |
+| 16.3% |     244 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                           |
+| 16.3% |     244 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                         |
+|  2.4% |      36 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                                                             |
+|  1.2% |      18 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                      |
+|  0.8% |      12 | `ZSTD_btGetAllMatches_noDict_3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                       |
+|  0.4% |       6 | `ZSTD_rawLiteralsCost.constprop.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                |
+|  0.3% |       5 | `ZSTD_compressBlock_opt2` (`./zstd`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                         |
+|  0.3% |       5 | `ZSTD_insertBt1` (`./zstd`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                    |
+|  0.3% |       4 | `ZSTD_encodeSequences` (`./zstd`) ← `ZSTD_entropyCompressSeqStore_internal.constprop.0` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal`                                                                                                                                                                       |
+|  0.3% |       4 | `ZSTD_optLdm_processMatchCandidate` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                               |
+|  0.2% |       3 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_buildSequencesStatistics` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                     |
+|  0.2% |       3 | `ZSTD_litLengthPrice.isra.0` (`./zstd`) ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal` ← `ZSTD_compressEnd_public`                                                                                                                                                                                                          |
+|  0.1% |       2 | `HIST_count_parallel_wksp` (`./zstd`) ← `ZSTD_estimateBlockSize_symbolType.constprop.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                                     |
+|  0.1% |       2 | `ZSTD_insertAndFindFirstIndexHash3` (`./zstd`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                   |
+|  0.1% |       1 | `FSE_buildCTable_wksp` (`./zstd`) ← `ZSTD_buildCTable` ← `ZSTD_buildSequencesStatistics` ← `ZSTD_entropyCompressSeqStore_internal.constprop.0` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal`                                                                                                                |
+|  0.1% |       1 | `HIST_count_simple` (`./zstd`) ← `HIST_countFast_wksp` ← `ZSTD_estimateBlockSize_symbolType.constprop.0` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` |
+|  0.1% |       1 | `HUF_buildCTable_wksp` (`./zstd`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal`                                                                                                                   |
+|  0.1% |       1 | `ZSTD_XXH64_update` (`./zstd`)                                                                                                                                                                                                                                                                                                         |
+|  0.1% |       1 | `ZSTD_deriveSeqStoreChunk` (`./zstd`) ← `ZSTD_compressContinue_internal`                                                                                                                                                                                                                                                               |

@@ -1,14 +1,16 @@
+import { subtractSums } from '../../helpers/compare.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
 import { phrasing } from '../../helpers/markdown.ts'
 import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import { mapDiff } from '../diff.ts'
+import { compareDiffs, mapDiff } from '../diff.ts'
 import type { Diff, FunctionIdMatcher } from '../diff.ts'
 import type { NamedFunction } from '../format.ts'
 import {
   breakdownLimit,
   breakdownSentence,
+  compareNamed,
   formatBreakdown,
   selectLargest,
   selectLargestChanges,
@@ -116,11 +118,17 @@ export const matchShownFunctions = <
     ),
   )
 
+export const compareRowFunctions = compareDiffs<{
+  func: DeepReadonly<AggregatedProfileEntry>
+}>((left, right) => compareNamed(left.func, right.func))
+
 /**
  * A neighbor that lacks a cost on a side has none to compare, so it ranks after
  * every one that has a cost, by its call count.
  */
-const selectLargestNeighbors = <Func>(
+const selectLargestNeighbors = <
+  Func extends DeepReadonly<AggregatedProfileEntry>,
+>(
   view: View,
   rows: Diff<NeighborRow<Func>>[],
   limit: number,
@@ -130,13 +138,15 @@ const selectLargestNeighbors = <Func>(
   const costs = selectLargestChanges(
     rows.filter(row => !lacksCost(row)),
     limit,
-    ({ base, current }) => (current?.value ?? 0) - (base?.value ?? 0),
+    ({ base, current }) => subtractSums(current?.value ?? 0, base?.value ?? 0),
+    compareRowFunctions,
   )
   const uncosted = selectLargest(
     view,
     rows.filter(lacksCost),
     limit - costs.length,
     ({ base, current }) => (current?.count ?? 0) - (base?.count ?? 0),
+    compareRowFunctions,
   )
   return [...costs, ...uncosted]
 }

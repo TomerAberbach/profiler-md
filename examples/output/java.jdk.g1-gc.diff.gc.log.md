@@ -468,9 +468,9 @@ Attribute amounts of each span with the largest relative change.
 
 |      % |          Time |  Count | Attribute         | Change | Delta | Total | Mean | Max |
 | -----: | ------------: | -----: | ----------------- | -----: | ----: | ----: | ---: | --: |
-| 100.0% | 1.6ms → 1.8ms | 10 → 8 | `user CPU time`   |      — |   0ms |   0ms |  0ms | 0ms |
-| 100.0% | 1.6ms → 1.8ms | 10 → 8 | `system CPU time` |      — |   0ms |   0ms |  0ms | 0ms |
 | 100.0% | 1.6ms → 1.8ms | 10 → 8 | `reclaimed`       |      — |   0 B |   0 B |  0 B | 0 B |
+| 100.0% | 1.6ms → 1.8ms | 10 → 8 | `system CPU time` |      — |   0ms |   0ms |  0ms | 0ms |
+| 100.0% | 1.6ms → 1.8ms | 10 → 8 | `user CPU time`   |      — |   0ms |   0ms |  0ms | 0ms |
 
 ##### `Pause Full`
 
@@ -778,36 +778,36 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |             % |   Count | Span                                                   |
 | -----: | ----: | ------------: | ------: | ------------------------------------------------------ |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint`                                            |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Reaching safepoint`                                   |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint cleanup`                                    |
 |  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `At safepoint`                                         |
 |  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Leaving safepoint`                                    |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Reaching safepoint`                                   |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint`                                            |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint cleanup`                                    |
 | -26.7% |    -4 |   1.6% → 1.2% | 15 → 11 | `Pause Young (Concurrent Start)`                       |
-|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Pre Evacuate Collection Set`                          |
-|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Merge Heap Roots`                                     |
-|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Evacuate Collection Set`                              |
-|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Post Evacuate Collection Set`                         |
-| -21.4% |    -3 |   1.5% → 1.2% | 14 → 11 | `Concurrent Clear Claimed Marks`                       |
 | -21.4% |    -3 |   1.5% → 1.2% | 14 → 11 | `Concurrent Cleanup for Next Mark`                     |
-| -27.3% |    -3 |   1.1% → 0.9% |  11 → 8 | `Concurrent Scan Root Regions`                         |
+| -21.4% |    -3 |   1.5% → 1.2% | 14 → 11 | `Concurrent Clear Claimed Marks`                       |
 | -27.3% |    -3 |   1.1% → 0.9% |  11 → 8 | `Concurrent Mark`                                      |
 | -27.3% |    -3 |   1.1% → 0.9% |  11 → 8 | `Concurrent Mark From Roots`                           |
+| -27.3% |    -3 |   1.1% → 0.9% |  11 → 8 | `Concurrent Scan Root Regions`                         |
+|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Evacuate Collection Set`                              |
+|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Merge Heap Roots`                                     |
+|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Post Evacuate Collection Set`                         |
+|  -4.1% |    -3 |   7.7% → 8.0% | 74 → 71 | `Pre Evacuate Collection Set`                          |
 | -20.0% |    -2 |   1.0% → 0.9% |  10 → 8 | `Concurrent Preclean`                                  |
 | -20.0% |    -2 |   1.0% → 0.9% |  10 → 8 | `Concurrent Rebuild Remembered Sets and Scrub Regions` |
-| -20.0% |    -2 |   1.0% → 0.9% |  10 → 8 | `Pause Remark`                                         |
 | -20.0% |    -2 |   1.0% → 0.9% |  10 → 8 | `Pause Cleanup`                                        |
+| -20.0% |    -2 |   1.0% → 0.9% |  10 → 8 | `Pause Remark`                                         |
 | -12.5% |    -1 |          0.8% |   8 → 7 | `Pause Young (Mixed)`                                  |
 
 ##### Garbage collection
 
 | Change | Delta |           % |   Count | Span                                                   |
 | -----: | ----: | ----------: | ------: | ------------------------------------------------------ |
-| -21.4% |    -3 | 1.5% → 1.2% | 14 → 11 | `Concurrent Clear Claimed Marks`                       |
 | -21.4% |    -3 | 1.5% → 1.2% | 14 → 11 | `Concurrent Cleanup for Next Mark`                     |
-| -27.3% |    -3 | 1.1% → 0.9% |  11 → 8 | `Concurrent Scan Root Regions`                         |
+| -21.4% |    -3 | 1.5% → 1.2% | 14 → 11 | `Concurrent Clear Claimed Marks`                       |
 | -27.3% |    -3 | 1.1% → 0.9% |  11 → 8 | `Concurrent Mark`                                      |
 | -27.3% |    -3 | 1.1% → 0.9% |  11 → 8 | `Concurrent Mark From Roots`                           |
+| -27.3% |    -3 | 1.1% → 0.9% |  11 → 8 | `Concurrent Scan Root Regions`                         |
 | -20.0% |    -2 | 1.0% → 0.9% |  10 → 8 | `Concurrent Preclean`                                  |
 | -20.0% |    -2 | 1.0% → 0.9% |  10 → 8 | `Concurrent Rebuild Remembered Sets and Scrub Regions` |
 
@@ -816,23 +816,23 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 | Change | Delta |           % |   Count | Span                             |
 | -----: | ----: | ----------: | ------: | -------------------------------- |
 | -26.7% |    -4 | 1.6% → 1.2% | 15 → 11 | `Pause Young (Concurrent Start)` |
-|  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Pre Evacuate Collection Set`    |
-|  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Merge Heap Roots`               |
 |  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Evacuate Collection Set`        |
+|  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Merge Heap Roots`               |
 |  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Post Evacuate Collection Set`   |
-| -20.0% |    -2 | 1.0% → 0.9% |  10 → 8 | `Pause Remark`                   |
+|  -4.1% |    -3 | 7.7% → 8.0% | 74 → 71 | `Pre Evacuate Collection Set`    |
 | -20.0% |    -2 | 1.0% → 0.9% |  10 → 8 | `Pause Cleanup`                  |
+| -20.0% |    -2 | 1.0% → 0.9% |  10 → 8 | `Pause Remark`                   |
 | -12.5% |    -1 |        0.8% |   8 → 7 | `Pause Young (Mixed)`            |
 
 ##### Other
 
 | Change | Delta |             % |   Count | Span                 |
 | -----: | ----: | ------------: | ------: | -------------------- |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint`          |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Reaching safepoint` |
-|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint cleanup`  |
 |  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `At safepoint`       |
 |  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Leaving safepoint`  |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Reaching safepoint` |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint`          |
+|  -7.3% |    -7 | 10.0% → 10.1% | 96 → 89 | `Safepoint cleanup`  |
 
 ## Longest async spans
 

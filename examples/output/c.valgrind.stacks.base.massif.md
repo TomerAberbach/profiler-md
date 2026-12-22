@@ -128,15 +128,15 @@ Functions with the most bytes retained within the function and its callees.
 | 88.4% | 21.3 MiB | `ZSTD_customMalloc`              | `./lib/common/allocations.h`              |
 | 78.0% | 18.8 MiB | `FIO_compressFilename`           | `./programs/fileio.c`                     |
 | 78.0% | 18.8 MiB | `main`                           | `./programs/zstdcli.c`                    |
+| 66.6% |   16 MiB | `FIO_compressFilename_dstFile`   | `./programs/fileio.c`                     |
+| 66.6% |   16 MiB | `FIO_compressFilename_internal`  | `./programs/fileio.c`                     |
+| 66.6% |   16 MiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`                     |
+| 66.6% |   16 MiB | `FIO_compressZstdFrame`          | `./programs/fileio.c`                     |
 | 66.6% |   16 MiB | `ZSTDMT_initCStream_internal`    | `./lib/compress/zstdmt_compress.c`        |
 | 66.6% |   16 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c`          |
 | 66.6% |   16 MiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c`          |
-| 66.6% |   16 MiB | `FIO_compressZstdFrame`          | `./programs/fileio.c`                     |
-| 66.6% |   16 MiB | `FIO_compressFilename_internal`  | `./programs/fileio.c`                     |
-| 66.6% |   16 MiB | `FIO_compressFilename_dstFile`   | `./programs/fileio.c`                     |
-| 66.6% |   16 MiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`                     |
-| 21.9% | 5.25 MiB | `ZSTDMT_compressionJob`          | `./lib/compress/zstdmt_compress.c`        |
 | 21.9% | 5.25 MiB | `POOL_thread`                    | `./lib/common/pool.c`                     |
+| 21.9% | 5.25 MiB | `ZSTDMT_compressionJob`          | `./lib/compress/zstdmt_compress.c`        |
 | 21.9% | 5.25 MiB | `start_thread`                   | `nptl/nptl/pthread_create.c`              |
 | 21.9% | 5.25 MiB | `thread_start`                   | `sysdeps/unix/sysv/linux/aarch64/clone.S` |
 | 16.7% | 4.02 MiB | `ZSTDMT_getBuffer`               | `./lib/compress/zstdmt_compress.c`        |
@@ -152,28 +152,28 @@ Categories accounting for at least 1.0% of self size.
 
 ##### Ours
 
-|     % |     Size | Function                         | Location                           |
-| ----: | -------: | -------------------------------- | ---------------------------------- |
-| 88.4% | 21.3 MiB | `ZSTD_customMalloc`              | `./lib/common/allocations.h`       |
-| 78.0% | 18.8 MiB | `FIO_compressFilename`           | `./programs/fileio.c`              |
-| 78.0% | 18.8 MiB | `main`                           | `./programs/zstdcli.c`             |
-| 66.6% |   16 MiB | `ZSTDMT_initCStream_internal`    | `./lib/compress/zstdmt_compress.c` |
-| 66.6% |   16 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c`   |
-| 66.6% |   16 MiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c`   |
-| 66.6% |   16 MiB | `FIO_compressZstdFrame`          | `./programs/fileio.c`              |
-| 66.6% |   16 MiB | `FIO_compressFilename_internal`  | `./programs/fileio.c`              |
-| 66.6% |   16 MiB | `FIO_compressFilename_dstFile`   | `./programs/fileio.c`              |
-| 66.6% |   16 MiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`              |
-| 21.9% | 5.25 MiB | `ZSTDMT_compressionJob`          | `./lib/compress/zstdmt_compress.c` |
-| 21.9% | 5.25 MiB | `POOL_thread`                    | `./lib/common/pool.c`              |
-| 16.7% | 4.02 MiB | `ZSTDMT_getBuffer`               | `./lib/compress/zstdmt_compress.c` |
-| 11.5% | 2.75 MiB | `FIO_createCResources`           | `./programs/fileio.c`              |
-| 10.4% |  2.5 MiB | `AIO_IOPool_createIoJob`         | `./programs/fileio_asyncio.c`      |
-| 10.4% |  2.5 MiB | `AIO_IOPool_init`                | `./programs/fileio_asyncio.c`      |
-|  6.2% |  1.5 MiB | `AIO_ReadPool_create`            | `./programs/fileio_asyncio.c`      |
-|  5.2% | 1.25 MiB | `AIO_WritePool_create`           | `./programs/fileio_asyncio.c`      |
-|  5.2% | 1.24 MiB | `ZSTD_cwksp_create`              | `./lib/compress/zstd_cwksp.h`      |
-|  5.2% | 1.24 MiB | `ZSTD_resetCCtx_internal`        | `./lib/compress/zstd_compress.c`   |
+|     % |     Size | Function                               | Location                           |
+| ----: | -------: | -------------------------------------- | ---------------------------------- |
+| 88.4% | 21.3 MiB | `ZSTD_customMalloc`                    | `./lib/common/allocations.h`       |
+| 78.0% | 18.8 MiB | `FIO_compressFilename`                 | `./programs/fileio.c`              |
+| 78.0% | 18.8 MiB | `main`                                 | `./programs/zstdcli.c`             |
+| 66.6% |   16 MiB | `FIO_compressFilename_dstFile`         | `./programs/fileio.c`              |
+| 66.6% |   16 MiB | `FIO_compressFilename_internal`        | `./programs/fileio.c`              |
+| 66.6% |   16 MiB | `FIO_compressFilename_srcFile`         | `./programs/fileio.c`              |
+| 66.6% |   16 MiB | `FIO_compressZstdFrame`                | `./programs/fileio.c`              |
+| 66.6% |   16 MiB | `ZSTDMT_initCStream_internal`          | `./lib/compress/zstdmt_compress.c` |
+| 66.6% |   16 MiB | `ZSTD_CCtx_init_compressStream2`       | `./lib/compress/zstd_compress.c`   |
+| 66.6% |   16 MiB | `ZSTD_compressStream2`                 | `./lib/compress/zstd_compress.c`   |
+| 21.9% | 5.25 MiB | `POOL_thread`                          | `./lib/common/pool.c`              |
+| 21.9% | 5.25 MiB | `ZSTDMT_compressionJob`                | `./lib/compress/zstdmt_compress.c` |
+| 16.7% | 4.02 MiB | `ZSTDMT_getBuffer`                     | `./lib/compress/zstdmt_compress.c` |
+| 11.5% | 2.75 MiB | `FIO_createCResources`                 | `./programs/fileio.c`              |
+| 10.4% |  2.5 MiB | `AIO_IOPool_createIoJob`               | `./programs/fileio_asyncio.c`      |
+| 10.4% |  2.5 MiB | `AIO_IOPool_init`                      | `./programs/fileio_asyncio.c`      |
+|  6.2% |  1.5 MiB | `AIO_ReadPool_create`                  | `./programs/fileio_asyncio.c`      |
+|  5.2% | 1.25 MiB | `AIO_WritePool_create`                 | `./programs/fileio_asyncio.c`      |
+|  5.2% | 1.24 MiB | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c`   |
+|  5.2% | 1.24 MiB | `ZSTD_compressBegin_internal`          | `./lib/compress/zstd_compress.c`   |
 
 #### Callers
 
@@ -193,6 +193,30 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------ | ---------------------- |
 | 100.0% | 18.8 MiB | `main` | `./programs/zstdcli.c` |
 
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
+
+|      % |   Size | Caller                         | Location              |
+| -----: | -----: | ------------------------------ | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
+
+|      % |   Size | Caller                         | Location              |
+| -----: | -----: | ------------------------------ | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
+
+|      % |   Size | Caller                 | Location              |
+| -----: | -----: | ---------------------- | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
+
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+|      % |   Size | Caller                          | Location              |
+| -----: | -----: | ------------------------------- | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+
 ##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
 
 |      % |   Size | Caller                           | Location                         |
@@ -211,42 +235,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------------------- | --------------------- |
 | 100.0% | 16 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
-
-|      % |   Size | Caller                          | Location              |
-| -----: | -----: | ------------------------------- | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
-
-|      % |   Size | Caller                         | Location              |
-| -----: | -----: | ------------------------------ | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-|      % |   Size | Caller                         | Location              |
-| -----: | -----: | ------------------------------ | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
-
-|      % |   Size | Caller                 | Location              |
-| -----: | -----: | ---------------------- | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
-
-##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
-
-|      % |     Size | Caller        | Location              |
-| -----: | -------: | ------------- | --------------------- |
-| 100.0% | 5.25 MiB | `POOL_thread` | `./lib/common/pool.c` |
-
 ##### `POOL_thread` (`./lib/common/pool.c`)
 
 |      % |     Size | Caller         | Location                     |
 | -----: | -------: | -------------- | ---------------------------- |
 | 100.0% | 5.25 MiB | `POOL_thread`  | `./lib/common/pool.c`        |
 | 100.0% | 5.25 MiB | `start_thread` | `nptl/nptl/pthread_create.c` |
+
+##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
+
+|      % |     Size | Caller        | Location              |
+| -----: | -------: | ------------- | --------------------- |
+| 100.0% | 5.25 MiB | `POOL_thread` | `./lib/common/pool.c` |
 
 ##### `start_thread` (`nptl/nptl/pthread_create.c`)
 
@@ -291,17 +291,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ---------------------- | --------------------- |
 | 100.0% | 1.25 MiB | `FIO_createCResources` | `./programs/fileio.c` |
 
-##### `ZSTD_cwksp_create` (`./lib/compress/zstd_cwksp.h`)
+##### `ZSTD_compressBegin_advanced_internal` (`./lib/compress/zstd_compress.c`)
 
-|      % |     Size | Caller                    | Location                         |
-| -----: | -------: | ------------------------- | -------------------------------- |
-| 100.0% | 1.24 MiB | `ZSTD_resetCCtx_internal` | `./lib/compress/zstd_compress.c` |
+|      % |     Size | Caller                                 | Location                           |
+| -----: | -------: | -------------------------------------- | ---------------------------------- |
+| 100.0% | 1.24 MiB | `ZSTDMT_compressionJob`                | `./lib/compress/zstdmt_compress.c` |
+| 100.0% | 1.24 MiB | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c`   |
 
-##### `ZSTD_resetCCtx_internal` (`./lib/compress/zstd_compress.c`)
+##### `ZSTD_compressBegin_internal` (`./lib/compress/zstd_compress.c`)
 
-|      % |     Size | Caller                        | Location                         |
-| -----: | -------: | ----------------------------- | -------------------------------- |
-| 100.0% | 1.24 MiB | `ZSTD_compressBegin_internal` | `./lib/compress/zstd_compress.c` |
+|      % |     Size | Caller                                 | Location                         |
+| -----: | -------: | -------------------------------------- | -------------------------------- |
+| 100.0% | 1.24 MiB | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c` |
 
 #### Callees
 
@@ -319,6 +320,30 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Callee                 | Location              |
 | -----: | -------: | ---------------------- | --------------------- |
 | 100.0% | 18.8 MiB | `FIO_compressFilename` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
+
+|      % |   Size | Callee                          | Location              |
+| -----: | -----: | ------------------------------- | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
+
+|      % |   Size | Callee                  | Location              |
+| -----: | -----: | ----------------------- | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
+
+##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
+
+|      % |   Size | Callee                         | Location              |
+| -----: | -----: | ------------------------------ | --------------------- |
+| 100.0% | 16 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+|      % |   Size | Callee                 | Location                         |
+| -----: | -----: | ---------------------- | -------------------------------- |
+| 100.0% | 16 MiB | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`)
 
@@ -338,29 +363,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | -------------------------------- | -------------------------------- |
 | 100.0% | 16 MiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+##### `POOL_thread` (`./lib/common/pool.c`)
 
-|      % |   Size | Callee                 | Location                         |
-| -----: | -----: | ---------------------- | -------------------------------- |
-| 100.0% | 16 MiB | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
-
-##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
-
-|      % |   Size | Callee                  | Location              |
-| -----: | -----: | ----------------------- | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressZstdFrame` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-|      % |   Size | Callee                          | Location              |
-| -----: | -----: | ------------------------------- | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename_internal` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
-
-|      % |   Size | Callee                         | Location              |
-| -----: | -----: | ------------------------------ | --------------------- |
-| 100.0% | 16 MiB | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+|      % |     Size | Callee                  | Location                           |
+| -----: | -------: | ----------------------- | ---------------------------------- |
+| 100.0% | 5.25 MiB | `POOL_thread`           | `./lib/common/pool.c`              |
+| 100.0% | 5.25 MiB | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
 
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
@@ -368,13 +376,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ----: | -------: | -------------------------------------- | ---------------------------------- |
 | 76.4% | 4.02 MiB | `ZSTDMT_getBuffer`                     | `./lib/compress/zstdmt_compress.c` |
 | 23.6% | 1.24 MiB | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c`   |
-
-##### `POOL_thread` (`./lib/common/pool.c`)
-
-|      % |     Size | Callee                  | Location                           |
-| -----: | -------: | ----------------------- | ---------------------------------- |
-| 100.0% | 5.25 MiB | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
-| 100.0% | 5.25 MiB | `POOL_thread`           | `./lib/common/pool.c`              |
 
 ##### `start_thread` (`nptl/nptl/pthread_create.c`)
 
@@ -419,17 +420,18 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----------------- | ----------------------------- |
 | 100.0% | 1.25 MiB | `AIO_IOPool_init` | `./programs/fileio_asyncio.c` |
 
-##### `ZSTD_cwksp_create` (`./lib/compress/zstd_cwksp.h`)
+##### `ZSTD_compressBegin_advanced_internal` (`./lib/compress/zstd_compress.c`)
 
-|      % |     Size | Callee              | Location                     |
-| -----: | -------: | ------------------- | ---------------------------- |
-| 100.0% | 1.24 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
+|      % |     Size | Callee                                 | Location                         |
+| -----: | -------: | -------------------------------------- | -------------------------------- |
+| 100.0% | 1.24 MiB | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c` |
+| 100.0% | 1.24 MiB | `ZSTD_compressBegin_internal`          | `./lib/compress/zstd_compress.c` |
 
-##### `ZSTD_resetCCtx_internal` (`./lib/compress/zstd_compress.c`)
+##### `ZSTD_compressBegin_internal` (`./lib/compress/zstd_compress.c`)
 
-|      % |     Size | Callee              | Location                      |
-| -----: | -------: | ------------------- | ----------------------------- |
-| 100.0% | 1.24 MiB | `ZSTD_cwksp_create` | `./lib/compress/zstd_cwksp.h` |
+|      % |     Size | Callee                    | Location                         |
+| -----: | -------: | ------------------------- | -------------------------------- |
+| 100.0% | 1.24 MiB | `ZSTD_resetCCtx_internal` | `./lib/compress/zstd_compress.c` |
 
 ## Hottest call stacks
 
@@ -455,6 +457,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge        | Readings |        Min |     Mean |                Max | First |     Last | Trend                  |
 | ------------ | -------: | ---------: | -------: | -----------------: | ----: | -------: | ---------------------- |
-| `heap`       |       59 | 0 B at 0ms | 5.39 MiB |  24 MiB at 207.0ms |   0 B |    816 B | `▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂█████` |
 | `extra heap` |       59 | 0 B at 0ms |  1.9 KiB | 8.7 KiB at 207.0ms |   0 B |     24 B | `▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂█████` |
+| `heap`       |       59 | 0 B at 0ms | 5.39 MiB |  24 MiB at 207.0ms |   0 B |    816 B | `▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂█████` |
 | `stacks`     |       59 | 0 B at 0ms |  4.4 KiB | 7.59 KiB at 13.0ms |   0 B | 1.61 KiB | `██▅▅▅▅▅▅▅▅▅▅▅▄▅▆▇▆▆▅` |

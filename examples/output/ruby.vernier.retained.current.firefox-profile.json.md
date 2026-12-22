@@ -511,8 +511,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | -------: | ------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | 97.3% | 34.4 KiB | `TZInfo::DataSources::ZoneinfoDataSource#load_timezone_identifiers` | `gem:tzinfo-2.0.6:lib/tzinfo/data_sources/zoneinfo_data_source.rb:414` |
 |  0.3% |    120 B | `ActionDispatch::Routing::Mapper::Resources#name_for_action`        | `gem:actionpack-8.1.4:lib/action_dispatch/routing/mapper.rb:2082`      |
-|  0.2% |     80 B | `<module:VERSION>`                                                  | `gem:activesupport-8.1.4:lib/active_support/gem_version.rb:9`          |
-|  0.2% |     80 B | `<module:VERSION>`                                                  | `gem:railties-8.1.4:lib/rails/gem_version.rb:9`                        |
+|  0.2% |     80 B | `<class:Files>`                                                     | `gem:rack-3.2.9:lib/rack/files.rb:20`                                  |
+|  0.2% |     80 B | `<class:IPAddr>`                                                    | `rubylib:3.4.11:ipaddr.rb:42`                                          |
 |  0.2% |     80 B | `<module:Psych>`                                                    | `rubylib:3.4.11:psych.rb:236`                                          |
 
 ##### `<module:URI>` (`gem:uri-1.1.3:lib/uri/common.rb:15`)
@@ -580,7 +580,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 39.0% | 5.59 KiB | `Array#each`                  | `<unknown>`                                                      |
 |  2.2% |    320 B | `block in <module:Callbacks>` | `gem:activesupport-8.1.4:lib/active_support/callbacks.rb:68`     |
 |  2.2% |    320 B | `block in <module:UrlFor>`    | `gem:actionpack-8.1.4:lib/action_dispatch/routing/url_for.rb:96` |
-|  0.5% |     80 B | `<class:Codec>`               | `gem:activesupport-8.1.4:lib/active_support/messages/codec.rb:9` |
+|  0.5% |     80 B | `<class:Base>`                | `gem:actionpack-8.1.4:lib/abstract_controller/base.rb:36`        |
 
 ##### `<class:Mapper>` (`gem:actionpack-8.1.4:lib/action_dispatch/routing/mapper.rb:14`)
 
@@ -612,8 +612,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | -------: | ------------------------------------------------ | ---------------------------------------------------------- |
 | 28.4% | 3.35 KiB | `Rails::Railtie::Configuration#after_initialize` | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70` |
 |  5.8% |    704 B | `Array#each`                                     | `<unknown>`                                                |
-|  5.3% |    640 B | `block in <class:Railtie>`                       | `gem:actionpack-8.1.4:lib/action_dispatch/railtie.rb:57`   |
 |  5.3% |    640 B | `block in <class:Engine>`                        | `gem:railties-8.1.4:lib/rails/engine.rb:613`               |
+|  5.3% |    640 B | `block in <class:Railtie>`                       | `gem:actionpack-8.1.4:lib/action_dispatch/railtie.rb:57`   |
 |  3.1% |    376 B | `block in <class:Railtie>`                       | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb:62` |
 
 ##### `ActiveSupport::Delegation.generate` (`gem:activesupport-8.1.4:lib/active_support/delegation.rb:21`)
@@ -649,11 +649,11 @@ Functions with the most bytes retained within the function and its callees.
 
 |      % |     Size | Function                                       | Location                                                |
 | -----: | -------: | ---------------------------------------------- | ------------------------------------------------------- |
-| 100.0% | 28.9 MiB | `Vernier.profile`                              | `gem:vernier-1.12.0:lib/vernier.rb:24`                  |
 | 100.0% | 28.9 MiB | `<main>`                                       | `-e`                                                    |
+| 100.0% | 28.9 MiB | `Vernier.profile`                              | `gem:vernier-1.12.0:lib/vernier.rb:24`                  |
 | 100.0% | 28.9 MiB | `block in <main>`                              | `-e:2`                                                  |
-| 100.0% | 28.9 MiB | `Kernel.require`                               | `<unknown>`                                             |
 | 100.0% | 28.9 MiB | `#replace_require`                             | `rubylib:3.4.11:bundled_gems.rb:73`                     |
+| 100.0% | 28.9 MiB | `Kernel.require`                               | `<unknown>`                                             |
 | 100.0% | 28.9 MiB | `<top (required)>`                             | `config/environment.rb`                                 |
 |  73.1% | 21.1 MiB | `Kernel#require_relative`                      | `<unknown>`                                             |
 |  72.0% | 20.8 MiB | `<top (required)>`                             | `config/application.rb`                                 |
@@ -665,8 +665,8 @@ Functions with the most bytes retained within the function and its callees.
 |  27.3% | 7.88 MiB | `Rails::Initializable::Collection#each`        | `gem:railties-8.1.4:lib/rails/initializable.rb:58`      |
 |  27.3% | 7.87 MiB | `TSort#tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:205`                      |
 |  27.3% | 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226`                      |
-|  27.3% | 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345`                      |
 |  27.3% | 7.87 MiB | `Method#call`                                  | `<unknown>`                                             |
+|  27.3% | 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345`                      |
 |  27.3% | 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411`                      |
 |  27.3% | 7.87 MiB | `Rails::Initializable::Initializer#run`        | `gem:railties-8.1.4:lib/rails/initializable.rb:23`      |
 
@@ -740,12 +740,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----------------- | -------------------------------------- |
 | 100.0% | 28.9 MiB | `Vernier.profile` | `gem:vernier-1.12.0:lib/vernier.rb:24` |
 
-##### `Kernel.require` (`<unknown>`)
-
-|      % |     Size | Caller             | Location                            |
-| -----: | -------: | ------------------ | ----------------------------------- |
-| 100.0% | 28.9 MiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73` |
-
 ##### `#replace_require` (`rubylib:3.4.11:bundled_gems.rb:73`)
 
 |      % |     Size | Caller             | Location                                                |
@@ -755,6 +749,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  36.7% | 10.6 MiB | `Kernel#require`   | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23` |
 |  32.1% | 9.27 MiB | `<top (required)>` | `gem:railties-8.1.4:lib/rails.rb`                       |
 |  23.6% | 6.81 MiB | `<top (required)>` | `gem:railties-8.1.4:lib/rails/application.rb`           |
+
+##### `Kernel.require` (`<unknown>`)
+
+|      % |     Size | Caller             | Location                            |
+| -----: | -------: | ------------------ | ----------------------------------- |
+| 100.0% | 28.9 MiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73` |
 
 ##### `<top (required)>` (`config/environment.rb`)
 
@@ -837,6 +837,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 7.87 MiB | `TSort#tsort_each`                        | `gem:tsort-0.2.0:lib/tsort.rb:205` |
 | 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345` |
 
+##### `Method#call` (`<unknown>`)
+
+|      % |     Size | Caller                                         | Location                           |
+| -----: | -------: | ---------------------------------------------- | ---------------------------------- |
+| 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
+|  14.8% | 1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
+
 ##### `TSort.each_strongly_connected_component` (`gem:tsort-0.2.0:lib/tsort.rb:345`)
 
 |      % |     Size | Caller                                         | Location                           |
@@ -845,20 +852,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226` |
 | 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 
-##### `Method#call` (`<unknown>`)
-
-|      % |     Size | Caller                                         | Location                           |
-| -----: | -------: | ---------------------------------------------- | ---------------------------------- |
-| 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
-|  14.8% | 1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
-
 ##### `TSort.each_strongly_connected_component_from` (`gem:tsort-0.2.0:lib/tsort.rb:411`)
 
 |      % |     Size | Caller                                         | Location                           |
 | -----: | -------: | ---------------------------------------------- | ---------------------------------- |
 | 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
-|  14.8% | 1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 |  14.8% | 1.16 MiB | `Hash#each_key`                                | `<unknown>`                        |
+|  14.8% | 1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 
 ##### `Rails::Initializable::Initializer#run` (`gem:railties-8.1.4:lib/rails/initializable.rb:23`)
 
@@ -1024,7 +1024,7 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  3.2% |   11 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129`       |
 |  2.4% | 8.27 KiB | `<module:ActiveSupport>`                 | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:3` |
 |  1.1% |  3.8 KiB | `OpenSSL::Marshal.included`              | `rubylib:3.4.11:openssl/marshal.rb:16`                            |
-|  0.9% | 2.94 KiB | `<module:NoWrite>`                       | `rubylib:3.4.11:fileutils.rb:2654`                                |
+|  0.9% | 2.94 KiB | `<module:DryRun>`                        | `rubylib:3.4.11:fileutils.rb:2678`                                |
 
 ##### `Module#extend_object` (`<unknown>`)
 
@@ -1060,6 +1060,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `<main>` (`-e`)
+
+|      % |     Size | Callee            | Location                               |
+| -----: | -------: | ----------------- | -------------------------------------- |
+| 100.0% | 28.9 MiB | `Vernier.profile` | `gem:vernier-1.12.0:lib/vernier.rb:24` |
+
 ##### `Vernier.profile` (`gem:vernier-1.12.0:lib/vernier.rb:24`)
 
 |      % |     Size | Callee                    | Location                                          |
@@ -1067,17 +1073,19 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 28.9 MiB | `block in <main>`         | `-e:2`                                            |
 |  <0.1% |     80 B | `Vernier::Collector#stop` | `gem:vernier-1.12.0:lib/vernier/collector.rb:192` |
 
-##### `<main>` (`-e`)
-
-|      % |     Size | Callee            | Location                               |
-| -----: | -------: | ----------------- | -------------------------------------- |
-| 100.0% | 28.9 MiB | `Vernier.profile` | `gem:vernier-1.12.0:lib/vernier.rb:24` |
-
 ##### `block in <main>` (`-e:2`)
 
 |      % |     Size | Callee             | Location                            |
 | -----: | -------: | ------------------ | ----------------------------------- |
 | 100.0% | 28.9 MiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73` |
+
+##### `#replace_require` (`rubylib:3.4.11:bundled_gems.rb:73`)
+
+|      % |     Size | Callee                       | Location                                                                      |
+| -----: | -------: | ---------------------------- | ----------------------------------------------------------------------------- |
+| 100.0% | 28.9 MiB | `Kernel.require`             | `<unknown>`                                                                   |
+|   0.2% | 62.1 KiB | `Kernel#require`             | `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:36` |
+|  <0.1% |     88 B | `Gem::BUNDLED_GEMS.warning?` | `rubylib:3.4.11:bundled_gems.rb:132`                                          |
 
 ##### `Kernel.require` (`<unknown>`)
 
@@ -1088,14 +1096,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  23.7% | 6.83 MiB | `<top (required)>` | `gem:railties-8.1.4:lib/rails/application.rb`           |
 |  22.3% | 6.43 MiB | `<top (required)>` | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb` |
 |  17.6% | 5.07 MiB | `<top (required)>` | `gem:actionview-8.1.4:lib/action_view/railtie.rb`       |
-
-##### `#replace_require` (`rubylib:3.4.11:bundled_gems.rb:73`)
-
-|      % |     Size | Callee                       | Location                                                                      |
-| -----: | -------: | ---------------------------- | ----------------------------------------------------------------------------- |
-| 100.0% | 28.9 MiB | `Kernel.require`             | `<unknown>`                                                                   |
-|   0.2% | 62.1 KiB | `Kernel#require`             | `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:36` |
-|  <0.1% |     88 B | `Gem::BUNDLED_GEMS.warning?` | `rubylib:3.4.11:bundled_gems.rb:132`                                          |
 
 ##### `<top (required)>` (`config/environment.rb`)
 
@@ -1182,6 +1182,13 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345`                  |
 | 100.0% | 7.87 MiB | `Rails::Initializable#run_initializers`   | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
 
+##### `Method#call` (`<unknown>`)
+
+|      % |     Size | Callee                                              | Location                                           |
+| -----: | -------: | --------------------------------------------------- | -------------------------------------------------- |
+| 100.0% | 7.87 MiB | `Rails::Initializable::Collection#each`             | `gem:railties-8.1.4:lib/rails/initializable.rb:58` |
+|  14.8% | 1.16 MiB | `Rails::Initializable::Collection#tsort_each_child` | `gem:railties-8.1.4:lib/rails/initializable.rb:63` |
+
 ##### `TSort.each_strongly_connected_component` (`gem:tsort-0.2.0:lib/tsort.rb:345`)
 
 |      % |     Size | Callee                                         | Location                           |
@@ -1189,13 +1196,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 7.87 MiB | `Method#call`                                  | `<unknown>`                        |
 | 100.0% | 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 | 100.0% | 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226` |
-
-##### `Method#call` (`<unknown>`)
-
-|      % |     Size | Callee                                              | Location                                           |
-| -----: | -------: | --------------------------------------------------- | -------------------------------------------------- |
-| 100.0% | 7.87 MiB | `Rails::Initializable::Collection#each`             | `gem:railties-8.1.4:lib/rails/initializable.rb:58` |
-|  14.8% | 1.16 MiB | `Rails::Initializable::Collection#tsort_each_child` | `gem:railties-8.1.4:lib/rails/initializable.rb:63` |
 
 ##### `TSort.each_strongly_connected_component_from` (`gem:tsort-0.2.0:lib/tsort.rb:411`)
 

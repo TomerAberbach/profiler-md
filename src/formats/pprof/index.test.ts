@@ -578,7 +578,7 @@ describe(`convert`, () => {
         },
         {
           '%': `33.3%`,
-          Time: `50.0µs`,
+          Time: `0.1ms`,
           Samples: `1`,
           Function: `(no call stack)`,
           Location: `<unknown>`,

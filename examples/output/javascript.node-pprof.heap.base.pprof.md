@@ -135,8 +135,8 @@ Categories accounting for at least 1.0% of self size.
 | 0.1% |    1 MiB |  32,770 | `trimEnd`      | `<unknown>`                        |
 | 0.1% |  522 KiB |      52 | `add`          | `<unknown>`                        |
 | 0.1% |  512 KiB |   9,363 | `split`        | `<unknown>`                        |
-| 0.1% |  512 KiB |  21,846 | `toString`     | `<unknown>`                        |
 | 0.1% |  512 KiB |   3,641 | `charCodeAt`   | `<unknown>`                        |
+| 0.1% |  512 KiB |  21,846 | `toString`     | `<unknown>`                        |
 
 #### Lines
 
@@ -291,8 +291,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | ------: | ------: | -------------------------------------------------------- | --------------------------------------------- |
 | 87.2% |  85 MiB | 428,574 | `resolveObjectTypeMembers`                               | `./node_modules/typescript/lib/typescript.js` |
 |  9.7% | 9.5 MiB |  47,899 | `instantiateSignature`                                   | `./node_modules/typescript/lib/typescript.js` |
-|  1.5% | 1.5 MiB |   7,563 | `getSignatureInstantiationWithoutFillingInTypeArguments` | `./node_modules/typescript/lib/typescript.js` |
 |  1.5% | 1.5 MiB |   7,563 | `createErasedSignature`                                  | `./node_modules/typescript/lib/typescript.js` |
+|  1.5% | 1.5 MiB |   7,563 | `getSignatureInstantiationWithoutFillingInTypeArguments` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `set` (`<unknown>`)
 
@@ -526,17 +526,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ------: | ------: | ------------------------------- | --------------------------------------------- |
 | 100.0% | 512 KiB |   9,363 | `getLibraryNameFromLibFileName` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `toString` (`<unknown>`)
-
-|      % |    Size | Objects | Caller                | Location                                      |
-| -----: | ------: | ------: | --------------------- | --------------------------------------------- |
-| 100.0% | 512 KiB |  21,846 | `getIntersectionType` | `./node_modules/typescript/lib/typescript.js` |
-
 ##### `charCodeAt` (`<unknown>`)
 
 |      % |    Size | Objects | Caller    | Location                                      |
 | -----: | ------: | ------: | --------- | --------------------------------------------- |
 | 100.0% | 512 KiB |   3,641 | `toPath3` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `toString` (`<unknown>`)
+
+|      % |    Size | Objects | Caller                | Location                                      |
+| -----: | ------: | ------: | --------------------- | --------------------------------------------- |
+| 100.0% | 512 KiB |  21,846 | `getIntersectionType` | `./node_modules/typescript/lib/typescript.js` |
 
 ### Total size
 
@@ -544,26 +544,26 @@ Functions with the most bytes recorded within the function and its callees. Ever
 
 |     % |    Size |   Objects | Function                                   | Location                                                |
 | ----: | ------: | --------: | ------------------------------------------ | ------------------------------------------------------- |
+| 99.7% | 739 MiB | 6,116,490 | `(anonymous)`                              | `<unknown>`                                             |
 | 99.7% | 739 MiB | 6,116,490 | `(anonymous)`                              | `./datadog-pprof-heap.mjs:1:1`                          |
 | 99.7% | 739 MiB | 6,116,490 | `next`                                     | `<unknown>`                                             |
 | 99.7% | 739 MiB | 6,116,490 | `run`                                      | `node:internal/modules/esm/module_job`                  |
-| 99.7% | 739 MiB | 6,116,490 | `(anonymous)`                              | `<unknown>`                                             |
 | 99.5% | 738 MiB | 6,116,489 | `typeCheckProject`                         | `./tsc-workload.mjs`                                    |
+| 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
 | 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123385:37` |
-| 65.0% | 482 MiB | 3,884,207 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getAndCacheDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
-| 65.0% | 482 MiB | 3,884,207 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
-| 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `checkSourceFile`                          | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWithEagerDiagnostics`      | `./node_modules/typescript/lib/typescript.js`           |
-| 53.7% | 398 MiB | 3,054,268 | `getDiagnosticsWorker`                     | `./node_modules/typescript/lib/typescript.js`           |
+| 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `getDiagnostics2`                          | `./node_modules/typescript/lib/typescript.js`           |
+| 53.7% | 398 MiB | 3,054,268 | `getDiagnosticsWorker`                     | `./node_modules/typescript/lib/typescript.js`           |
 
 #### Categories
 
@@ -573,23 +573,23 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |    Size |   Objects | Function                                   | Location                                                |
 | ----: | ------: | --------: | ------------------------------------------ | ------------------------------------------------------- |
+| 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
 | 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123385:37` |
-| 65.0% | 482 MiB | 3,884,207 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getAndCacheDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
-| 65.0% | 482 MiB | 3,884,207 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
-| 65.0% | 482 MiB | 3,884,207 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js`           |
 | 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
-| 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
+| 65.0% | 482 MiB | 3,884,207 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `checkSourceFile`                          | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWithEagerDiagnostics`      | `./node_modules/typescript/lib/typescript.js`           |
-| 53.7% | 398 MiB | 3,054,268 | `getDiagnosticsWorker`                     | `./node_modules/typescript/lib/typescript.js`           |
+| 53.7% | 398 MiB | 3,054,268 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js`           |
 | 53.7% | 398 MiB | 3,054,268 | `getDiagnostics2`                          | `./node_modules/typescript/lib/typescript.js`           |
-| 51.1% | 379 MiB | 3,016,611 | `checkSourceElementWorker`                 | `./node_modules/typescript/lib/typescript.js`           |
+| 53.7% | 398 MiB | 3,054,268 | `getDiagnosticsWorker`                     | `./node_modules/typescript/lib/typescript.js`           |
 | 51.1% | 379 MiB | 3,016,611 | `checkSourceElement`                       | `./node_modules/typescript/lib/typescript.js`           |
+| 51.1% | 379 MiB | 3,016,611 | `checkSourceElementWorker`                 | `./node_modules/typescript/lib/typescript.js`           |
 | 49.5% | 366 MiB | 3,181,707 | `forEach`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 38.7% | 287 MiB | 2,027,236 | `checkExpressionWorker`                    | `./node_modules/typescript/lib/typescript.js`           |
 | 38.2% | 283 MiB | 2,223,122 | `checkBlock`                               | `./node_modules/typescript/lib/typescript.js`           |
@@ -603,15 +603,15 @@ Categories accounting for at least 1.0% of self size.
 | 31.7% |  235 MiB | 1,659,120 | `forEach`         | `<unknown>`                                |
 |  8.7% | 64.2 MiB |    32,522 | `set`             | `<unknown>`                                |
 |  6.5% | 48.5 MiB |   515,734 | `Map`             | `<unknown>`                                |
-|  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1878:37` |
-|  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1490:33` |
 |  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1193:24` |
-|  1.7% | 12.9 MiB |   106,788 | `wrapModuleLoad`  | `node:internal/modules/cjs/loader`         |
+|  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1490:33` |
 |  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1519:36` |
+|  1.7% | 12.9 MiB |   106,788 | `(anonymous)`     | `node:internal/modules/cjs/loader:1878:37` |
 |  1.7% | 12.9 MiB |   106,788 | `require`         | `node:internal/modules/helpers`            |
-|  1.1% | 8.27 MiB |         1 | `readFileSync`    | `node:fs`                                  |
+|  1.7% | 12.9 MiB |   106,788 | `wrapModuleLoad`  | `node:internal/modules/cjs/loader`         |
 |  1.1% | 8.27 MiB |         1 | `defaultLoadImpl` | `node:internal/modules/cjs/loader`         |
 |  1.1% | 8.27 MiB |         1 | `loadSource`      | `node:internal/modules/cjs/loader`         |
+|  1.1% | 8.27 MiB |         1 | `readFileSync`    | `node:fs`                                  |
 |  1.1% | 8.26 MiB |       506 | `slice`           | `node:buffer`                              |
 |  1.1% | 8.26 MiB |       506 | `toString`        | `node:buffer`                              |
 |  0.8% |    6 MiB |    31,074 | `join`            | `<unknown>`                                |
@@ -650,23 +650,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------------- | ------------------------------ |
 | 100.0% | 738 MiB | 6,116,489 | `(anonymous)` | `./datadog-pprof-heap.mjs:1:1` |
 
+##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
+
+|      % |    Size |   Objects | Caller    | Location                                      |
+| -----: | ------: | --------: | --------- | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `flatMap` | `./node_modules/typescript/lib/typescript.js` |
+
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123385:37`)
 
 |      % |    Size |   Objects | Caller                     | Location                                      |
 | -----: | ------: | --------: | -------------------------- | --------------------------------------------- |
 | 100.0% | 482 MiB | 3,884,207 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js`)
+##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |    Size |   Objects | Caller                                     | Location                                      |
-| -----: | ------: | --------: | ------------------------------------------ | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js` |
-
-##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Size |   Objects | Caller                   | Location                                      |
-| -----: | ------: | --------: | ------------------------ | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
+|      % |    Size |   Objects | Caller                 | Location                                      |
+| -----: | ------: | --------: | ---------------------- | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getAndCacheDiagnostics` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -680,23 +680,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------------------------------- | --------------------------------------------- |
 | 100.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
+##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |    Size |   Objects | Caller        | Location                                                |
-| -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
-
-##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
-
-|      % |    Size |   Objects | Caller    | Location                                      |
-| -----: | ------: | --------: | --------- | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `flatMap` | `./node_modules/typescript/lib/typescript.js` |
-
-##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Size |   Objects | Caller                 | Location                                      |
-| -----: | ------: | --------: | ---------------------- | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js` |
+|      % |    Size |   Objects | Caller                   | Location                                      |
+| -----: | ------: | --------: | ------------------------ | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getDiagnosticsHelper` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -710,11 +698,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------------------ | -------------------- |
 | 100.0% | 482 MiB | 3,884,207 | `typeCheckProject` | `./tsc-workload.mjs` |
 
-##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js`)
+##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |    Size |   Objects | Caller            | Location                                      |
-| -----: | ------: | --------: | ----------------- | --------------------------------------------- |
-| 100.0% | 398 MiB | 3,054,268 | `checkSourceFile` | `./node_modules/typescript/lib/typescript.js` |
+|      % |    Size |   Objects | Caller        | Location                                                |
+| -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
+
+##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |    Size |   Objects | Caller                                     | Location                                      |
+| -----: | ------: | --------: | ------------------------------------------ | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -728,11 +722,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ---------------------- | --------------------------------------------- |
 | 100.0% | 398 MiB | 3,054,268 | `getDiagnosticsWorker` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `getDiagnosticsWorker` (`./node_modules/typescript/lib/typescript.js`)
+##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js`)
 
 |      % |    Size |   Objects | Caller            | Location                                      |
 | -----: | ------: | --------: | ----------------- | --------------------------------------------- |
-| 100.0% | 398 MiB | 3,054,268 | `getDiagnostics2` | `./node_modules/typescript/lib/typescript.js` |
+| 100.0% | 398 MiB | 3,054,268 | `checkSourceFile` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getDiagnostics2` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -740,15 +734,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
 | 100.0% | 398 MiB | 3,054,268 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123385:37` |
 
-##### `checkSourceElementWorker` (`./node_modules/typescript/lib/typescript.js`)
+##### `getDiagnosticsWorker` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |     Size |   Objects | Caller                         | Location                                      |
-| -----: | -------: | --------: | ------------------------------ | --------------------------------------------- |
-| 100.0% |  379 MiB | 3,016,611 | `checkSourceElement`           | `./node_modules/typescript/lib/typescript.js` |
-|  54.4% |  206 MiB | 1,546,347 | `checkDeferredNode`            | `./node_modules/typescript/lib/typescript.js` |
-|   4.3% | 16.3 MiB |   161,659 | `checkIfStatement`             | `./node_modules/typescript/lib/typescript.js` |
-|   1.3% |    5 MiB |    38,254 | `checkSignatureDeclaration`    | `./node_modules/typescript/lib/typescript.js` |
-|   0.5% |    2 MiB |    17,736 | `checkVariableLikeDeclaration` | `./node_modules/typescript/lib/typescript.js` |
+|      % |    Size |   Objects | Caller            | Location                                      |
+| -----: | ------: | --------: | ----------------- | --------------------------------------------- |
+| 100.0% | 398 MiB | 3,054,268 | `getDiagnostics2` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkSourceElement` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -759,6 +749,16 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 35.8% |  136 MiB |   997,050 | `checkVariableStatement`    | `./node_modules/typescript/lib/typescript.js` |
 | 17.4% | 65.7 MiB |   642,032 | `checkTypeAliasDeclaration` | `./node_modules/typescript/lib/typescript.js` |
 | 11.5% | 43.7 MiB |   403,339 | `checkModuleDeclaration`    | `./node_modules/typescript/lib/typescript.js` |
+
+##### `checkSourceElementWorker` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |     Size |   Objects | Caller                         | Location                                      |
+| -----: | -------: | --------: | ------------------------------ | --------------------------------------------- |
+| 100.0% |  379 MiB | 3,016,611 | `checkSourceElement`           | `./node_modules/typescript/lib/typescript.js` |
+|  54.4% |  206 MiB | 1,546,347 | `checkDeferredNode`            | `./node_modules/typescript/lib/typescript.js` |
+|   4.3% | 16.3 MiB |   161,659 | `checkIfStatement`             | `./node_modules/typescript/lib/typescript.js` |
+|   1.3% |    5 MiB |    38,254 | `checkSignatureDeclaration`    | `./node_modules/typescript/lib/typescript.js` |
+|   0.5% |    2 MiB |    17,736 | `checkVariableLikeDeclaration` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `forEach` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -817,11 +817,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  4.1% |    2 MiB |  26,735 | `bindAnonymousTypeWorker`       | `./node_modules/typescript/lib/typescript.js` |
 |  4.1% |    2 MiB |  13,799 | `bindFunctionOrConstructorType` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
 
-|      % |     Size | Objects | Caller        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
+|      % |     Size | Objects | Caller           | Location                           |
+| -----: | -------: | ------: | ---------------- | ---------------------------------- |
+| 100.0% | 12.9 MiB | 106,788 | `wrapModuleLoad` | `node:internal/modules/cjs/loader` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
 
@@ -829,23 +829,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
 
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
-
-|      % |     Size | Objects | Caller           | Location                           |
-| -----: | -------: | ------: | ---------------- | ---------------------------------- |
-| 100.0% | 12.9 MiB | 106,788 | `wrapModuleLoad` | `node:internal/modules/cjs/loader` |
-
-##### `wrapModuleLoad` (`node:internal/modules/cjs/loader`)
-
-|      % |     Size | Objects | Caller        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
-
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1519:36`)
 
 |      % |     Size | Objects | Caller    | Location                        |
 | -----: | -------: | ------: | --------- | ------------------------------- |
 | 100.0% | 12.9 MiB | 106,788 | `require` | `node:internal/modules/helpers` |
+
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+
+|      % |     Size | Objects | Caller        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
 
 ##### `require` (`node:internal/modules/helpers`)
 
@@ -853,11 +847,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------ | -------------------- |
 | 100.0% | 12.9 MiB | 106,788 | `typeCheckProject` | `./tsc-workload.mjs` |
 
-##### `readFileSync` (`node:fs`)
+##### `wrapModuleLoad` (`node:internal/modules/cjs/loader`)
 
-|      % |     Size | Objects | Caller            | Location                           |
-| -----: | -------: | ------: | ----------------- | ---------------------------------- |
-| 100.0% | 8.27 MiB |       1 | `defaultLoadImpl` | `node:internal/modules/cjs/loader` |
+|      % |     Size | Objects | Caller        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
 
 ##### `defaultLoadImpl` (`node:internal/modules/cjs/loader`)
 
@@ -870,6 +864,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Caller        | Location                                   |
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 8.27 MiB |       1 | `(anonymous)` | `node:internal/modules/cjs/loader:1878:37` |
+
+##### `readFileSync` (`node:fs`)
+
+|      % |     Size | Objects | Caller            | Location                           |
+| -----: | -------: | ------: | ----------------- | ---------------------------------- |
+| 100.0% | 8.27 MiB |       1 | `defaultLoadImpl` | `node:internal/modules/cjs/loader` |
 
 ##### `slice` (`node:buffer`)
 
@@ -915,6 +915,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `(anonymous)` (`<unknown>`)
+
+|      % |    Size |   Objects | Callee | Location                               |
+| -----: | ------: | --------: | ------ | -------------------------------------- |
+| 100.0% | 739 MiB | 6,116,490 | `run`  | `node:internal/modules/esm/module_job` |
+
 ##### `(anonymous)` (`./datadog-pprof-heap.mjs:1:1`)
 
 |     % |     Size |   Objects | Callee             | Location                                                 |
@@ -935,12 +941,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------ | ----------- |
 | 100.0% | 739 MiB | 6,116,490 | `next` | `<unknown>` |
 
-##### `(anonymous)` (`<unknown>`)
-
-|      % |    Size |   Objects | Callee | Location                               |
-| -----: | ------: | --------: | ------ | -------------------------------------- |
-| 100.0% | 739 MiB | 6,116,490 | `run`  | `node:internal/modules/esm/module_job` |
-
 ##### `typeCheckProject` (`./tsc-workload.mjs`)
 
 |     % |     Size |   Objects | Callee                             | Location                                      |
@@ -950,6 +950,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  1.8% | 12.9 MiB |   106,788 | `require`                          | `node:internal/modules/helpers`               |
 |  0.1% |    1 MiB |     8,007 | `getParsedCommandLineOfConfigFile` | `./node_modules/typescript/lib/typescript.js` |
 
+##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
+
+|      % |    Size |   Objects | Callee                          | Location                                      |
+| -----: | ------: | --------: | ------------------------------- | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
+
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123385:37`)
 
 |     % |     Size |   Objects | Callee            | Location                                      |
@@ -957,17 +963,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 82.7% |  398 MiB | 3,054,268 | `getDiagnostics2` | `./node_modules/typescript/lib/typescript.js` |
 | 17.3% | 83.5 MiB |   829,939 | `getTypeChecker`  | `./node_modules/typescript/lib/typescript.js` |
 
-##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js`)
+##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
 
 |      % |    Size |   Objects | Callee        | Location                                                |
 | -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123385:37` |
-
-##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Size |   Objects | Callee                     | Location                                      |
-| -----: | ------: | --------: | -------------------------- | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js` |
+| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
 
 ##### `getAndCacheDiagnostics` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -981,23 +981,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ------------------------ | --------------------------------------------- |
 | 100.0% | 482 MiB | 3,884,207 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
+##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |    Size |   Objects | Callee                              | Location                                      |
-| -----: | ------: | --------: | ----------------------------------- | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
-
-##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
-
-|      % |    Size |   Objects | Callee                          | Location                                      |
-| -----: | ------: | --------: | ------------------------------- | --------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
-
-##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Size |   Objects | Callee        | Location                                                |
-| -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
-| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
+|      % |    Size |   Objects | Callee                     | Location                                      |
+| -----: | ------: | --------: | -------------------------- | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getDiagnosticsHelper` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1011,13 +999,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ---------------------- | --------------------------------------------- |
 | 100.0% | 482 MiB | 3,884,207 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js`)
+##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
 
-|     % |    Size |   Objects | Callee                       | Location                                      |
-| ----: | ------: | --------: | ---------------------------- | --------------------------------------------- |
-| 57.1% | 227 MiB | 1,584,376 | `checkDeferredNodes`         | `./node_modules/typescript/lib/typescript.js` |
-| 42.8% | 170 MiB | 1,469,834 | `forEach`                    | `./node_modules/typescript/lib/typescript.js` |
-|  0.1% | 513 KiB |        58 | `checkExternalModuleExports` | `./node_modules/typescript/lib/typescript.js` |
+|      % |    Size |   Objects | Callee                              | Location                                      |
+| -----: | ------: | --------: | ----------------------------------- | --------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `getBindAndCheckDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |    Size |   Objects | Callee        | Location                                                |
+| -----: | ------: | --------: | ------------- | ------------------------------------------------------- |
+| 100.0% | 482 MiB | 3,884,207 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123385:37` |
 
 ##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1031,17 +1023,31 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | --------: | ----------------- | --------------------------------------------- |
 | 100.0% | 398 MiB | 3,054,268 | `checkSourceFile` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `getDiagnosticsWorker` (`./node_modules/typescript/lib/typescript.js`)
+##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js`)
 
-|      % |    Size |   Objects | Callee                                | Location                                      |
-| -----: | ------: | --------: | ------------------------------------- | --------------------------------------------- |
-| 100.0% | 398 MiB | 3,054,268 | `checkSourceFileWithEagerDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
+|     % |    Size |   Objects | Callee                       | Location                                      |
+| ----: | ------: | --------: | ---------------------------- | --------------------------------------------- |
+| 57.1% | 227 MiB | 1,584,376 | `checkDeferredNodes`         | `./node_modules/typescript/lib/typescript.js` |
+| 42.8% | 170 MiB | 1,469,834 | `forEach`                    | `./node_modules/typescript/lib/typescript.js` |
+|  0.1% | 513 KiB |        58 | `checkExternalModuleExports` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getDiagnostics2` (`./node_modules/typescript/lib/typescript.js`)
 
 |      % |    Size |   Objects | Callee                 | Location                                      |
 | -----: | ------: | --------: | ---------------------- | --------------------------------------------- |
 | 100.0% | 398 MiB | 3,054,268 | `getDiagnosticsWorker` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `getDiagnosticsWorker` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |    Size |   Objects | Callee                                | Location                                      |
+| -----: | ------: | --------: | ------------------------------------- | --------------------------------------------- |
+| 100.0% | 398 MiB | 3,054,268 | `checkSourceFileWithEagerDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `checkSourceElement` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |    Size |   Objects | Callee                     | Location                                      |
+| -----: | ------: | --------: | -------------------------- | --------------------------------------------- |
+| 100.0% | 379 MiB | 3,016,611 | `checkSourceElementWorker` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkSourceElementWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1052,12 +1058,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 36.4% |  138 MiB | 1,006,807 | `checkVariableStatement`   | `./node_modules/typescript/lib/typescript.js` |
 | 31.2% |  118 MiB | 1,007,194 | `checkTypeReferenceNode`   | `./node_modules/typescript/lib/typescript.js` |
 | 25.9% | 98.1 MiB |   776,560 | `checkExpression`          | `./node_modules/typescript/lib/typescript.js` |
-
-##### `checkSourceElement` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Size |   Objects | Callee                     | Location                                      |
-| -----: | ------: | --------: | -------------------------- | --------------------------------------------- |
-| 100.0% | 379 MiB | 3,016,611 | `checkSourceElementWorker` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `forEach` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1095,12 +1095,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.4% | 1.03 MiB |     3,129 | `(anonymous)`       | `./node_modules/typescript/lib/typescript.js:50184:20` |
 |  0.4% |    1 MiB |       131 | `(anonymous)`       | `./node_modules/typescript/lib/typescript.js:52182:20` |
 
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
 
-|     % |     Size | Objects | Callee        | Location                                   |
-| ----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 64.0% | 8.27 MiB |       1 | `loadSource`  | `node:internal/modules/cjs/loader`         |
-| 36.0% | 4.65 MiB | 106,787 | `(anonymous)` | `node:internal/modules/cjs/loader:1731:37` |
+|      % |     Size | Objects | Callee        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
 
@@ -1108,29 +1107,30 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1878:37` |
 
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
-
-|      % |     Size | Objects | Callee        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
-
-##### `wrapModuleLoad` (`node:internal/modules/cjs/loader`)
-
-|      % |     Size | Objects | Callee        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
-
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1519:36`)
 
 |      % |     Size | Objects | Callee           | Location                           |
 | -----: | -------: | ------: | ---------------- | ---------------------------------- |
 | 100.0% | 12.9 MiB | 106,788 | `wrapModuleLoad` | `node:internal/modules/cjs/loader` |
 
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+
+|     % |     Size | Objects | Callee        | Location                                   |
+| ----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 64.0% | 8.27 MiB |       1 | `loadSource`  | `node:internal/modules/cjs/loader`         |
+| 36.0% | 4.65 MiB | 106,787 | `(anonymous)` | `node:internal/modules/cjs/loader:1731:37` |
+
 ##### `require` (`node:internal/modules/helpers`)
 
 |      % |     Size | Objects | Callee        | Location                                   |
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
+
+##### `wrapModuleLoad` (`node:internal/modules/cjs/loader`)
+
+|      % |     Size | Objects | Callee        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 12.9 MiB | 106,788 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
 
 ##### `defaultLoadImpl` (`node:internal/modules/cjs/loader`)
 

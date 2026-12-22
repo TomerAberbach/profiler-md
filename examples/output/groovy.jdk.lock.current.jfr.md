@@ -45,9 +45,9 @@ Call paths to the hottest functions.
 │                                           └── 47.0µs (6.0%) get() at org.codehaus.groovy.vmplugin.v8.IndyInterface$FallbackSupplier
 │                                               └── 47.0µs (6.0%) access$000(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[]) at org.codehaus.groovy.vmplugin.v8.IndyInterface
 │                                                   └── 47.0µs (6.0%) fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])
-│                                                       ├── … 25.2µs (3.2%) poll() at java.lang.ref.NativeReferenceQueue
+│                                                       ├── … 25.3µs (3.2%) poll() at java.lang.ref.NativeReferenceQueue
 │                                                       ├── … 17.5µs (2.3%) poll() at java.lang.ref.NativeReferenceQueue
-│                                                       └── 4.2µs (0.5%) setCallSiteTarget() at org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector
+│                                                       └── 4.3µs (0.5%) setCallSiteTarget() at org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector
 │                                                           └── 2.2µs (0.3%) setHandleForMetaMethod() at org.codehaus.groovy.vmplugin.v8.Selector$PropertySelector
 └── 0.7µs (0.1%) execute(String, String, char) at jdk.jfr.internal.dcmd.AbstractDCmd
     └── 0.7µs (0.1%) execute(ArgumentParser) at jdk.jfr.internal.dcmd.DCmdStart
@@ -121,34 +121,57 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 Functions with the most time blocked within the function and its callees. Every value includes callees.
 
+|     % |  Time | Contentions | Function                                                                                      | Location                                            |
+| ----: | ----: | ----------: | --------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 86.1% | 0.7ms |          22 | `enqueue(Reference)`                                                                          | `java.lang.ref.NativeReferenceQueue`                |
+| 86.1% | 0.7ms |          22 | `enqueueFromPending()`                                                                        | `java.lang.ref.Reference`                           |
+| 86.1% | 0.7ms |          22 | `processPendingReferences()`                                                                  | `java.lang.ref.Reference`                           |
+| 86.1% | 0.7ms |          22 | `run()`                                                                                       | `java.lang.ref.Reference$ReferenceHandler`          |
+| 13.8% | 0.1ms |          22 | `call(Object[])`                                                                              | `groovy.lang.Closure`                               |
+| 13.8% | 0.1ms |          22 | `delegate(Object, Object, Object)`                                                            | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+| 13.8% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])`                                                            | `groovy.lang.MetaMethod`                            |
+| 13.8% | 0.1ms |          22 | `execute(String[])`                                                                           | `org.codenarc.CodeNarc`                             |
+| 13.8% | 0.1ms |          22 | `fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`  | `org.codehaus.groovy.vmplugin.v8.IndyInterface`     |
+| 13.8% | 0.1ms |          22 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`     |
+| 13.8% | 0.1ms |          22 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000801110400` |
+| 13.8% | 0.1ms |          22 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000080110f800` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000008010b1c00` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000080112b000` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000080110d400` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000080112a400` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `java.lang.reflect.Method`                          |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`   |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `org.codehaus.groovy.reflection.CachedMethod`       |
+| 13.8% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                  |
+
 #### Categories
 
 Categories accounting for at least 1.0% of self time.
 
 ##### Standard library
 
-|     % |  Time | Contentions | Function                                                                                      | Location                                                 |
-| ----: | ----: | ----------: | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 86.1% | 0.7ms |          22 | `enqueue(Reference)`                                                                          | `java.lang.ref.NativeReferenceQueue`                     |
-| 86.1% | 0.7ms |          22 | `enqueueFromPending()`                                                                        | `java.lang.ref.Reference`                                |
-| 86.1% | 0.7ms |          22 | `processPendingReferences()`                                                                  | `java.lang.ref.Reference`                                |
-| 86.1% | 0.7ms |          22 | `run()`                                                                                       | `java.lang.ref.Reference$ReferenceHandler`               |
-| 13.8% | 0.1ms |          22 | `poll()`                                                                                      | `java.lang.ref.NativeReferenceQueue`                     |
-| 13.8% | 0.1ms |          22 | `removeStaleReferences()`                                                                     | `jdk.internal.util.ReferencedKeyMap`                     |
-| 13.8% | 0.1ms |          22 | `makeImpl(Class, Class[], boolean)`                                                           | `java.lang.invoke.MethodType`                            |
-| 13.8% | 0.1ms |          22 | `fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`  | `org.codehaus.groovy.vmplugin.v8.IndyInterface`          |
-| 13.8% | 0.1ms |          22 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)`   | `java.lang.invoke.LambdaForm$DMH.0x00000008010ac400`     |
-| 13.8% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                       |
-| 13.8% | 0.1ms |          22 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`          |
-| 13.8% | 0.1ms |          22 | `invokeVirtual(Object, Object, Object, Object)`                                               | `java.lang.invoke.LambdaForm$DMH.0x00000008010b2800`     |
-| 13.8% | 0.1ms |          22 | `invokeImpl(Object, Object[])`                                                                | `jdk.internal.reflect.DirectMethodHandleAccessor`        |
-| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`        |
-| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `java.lang.reflect.Method`                               |
-| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `org.codehaus.groovy.reflection.CachedMethod`            |
-| 13.8% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])`                                                            | `groovy.lang.MetaMethod`                                 |
-| 13.8% | 0.1ms |          22 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)`                             | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
-| 13.8% | 0.1ms |          22 | `invokeMethod(Object, String, Object[])`                                                      | `groovy.lang.MetaClassImpl`                              |
-| 13.8% | 0.1ms |          22 | `invokeSpecial(Object, Object, Object)`                                                       | `java.lang.invoke.DirectMethodHandle$Holder`             |
+|     % |  Time | Contentions | Function                                                                                      | Location                                            |
+| ----: | ----: | ----------: | --------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 86.1% | 0.7ms |          22 | `enqueue(Reference)`                                                                          | `java.lang.ref.NativeReferenceQueue`                |
+| 86.1% | 0.7ms |          22 | `enqueueFromPending()`                                                                        | `java.lang.ref.Reference`                           |
+| 86.1% | 0.7ms |          22 | `processPendingReferences()`                                                                  | `java.lang.ref.Reference`                           |
+| 86.1% | 0.7ms |          22 | `run()`                                                                                       | `java.lang.ref.Reference$ReferenceHandler`          |
+| 13.8% | 0.1ms |          22 | `call(Object[])`                                                                              | `groovy.lang.Closure`                               |
+| 13.8% | 0.1ms |          22 | `delegate(Object, Object, Object)`                                                            | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+| 13.8% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])`                                                            | `groovy.lang.MetaMethod`                            |
+| 13.8% | 0.1ms |          22 | `fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`  | `org.codehaus.groovy.vmplugin.v8.IndyInterface`     |
+| 13.8% | 0.1ms |          22 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`     |
+| 13.8% | 0.1ms |          22 | `guard(Object, Object, Object)`                                                               | `java.lang.invoke.LambdaForm$MH.0x0000000801110400` |
+| 13.8% | 0.1ms |          22 | `guardWithCatch(Object, Object, Object)`                                                      | `java.lang.invoke.LambdaForm$MH.0x000000080110f800` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x00000008010b1c00` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object)`                                                                      | `java.lang.invoke.LambdaForm$MH.0x000000080112b000` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000080110d400` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object, Object)`                                                              | `java.lang.invoke.LambdaForm$MH.0x000000080112a400` |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `java.lang.reflect.Method`                          |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `jdk.internal.reflect.DirectMethodHandleAccessor`   |
+| 13.8% | 0.1ms |          22 | `invoke(Object, Object[])`                                                                    | `org.codehaus.groovy.reflection.CachedMethod`       |
+| 13.8% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object)`                                                      | `java.lang.invoke.Invokers$Holder`                  |
+| 13.8% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object, Object)`                                              | `java.lang.invoke.Invokers$Holder`                  |
 
 #### Callers
 
@@ -172,25 +195,34 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | ------------------------------------------ |
 | 100.0% | 0.7ms |          22 | `run()` | `java.lang.ref.Reference$ReferenceHandler` |
 
-##### `poll()` (`java.lang.ref.NativeReferenceQueue`)
+##### `call(Object[])` (`groovy.lang.Closure`)
 
-|      % |  Time | Contentions | Caller                    | Location                             |
-| -----: | ----: | ----------: | ------------------------- | ------------------------------------ |
-| 100.0% | 0.1ms |          22 | `removeStaleReferences()` | `jdk.internal.util.ReferencedKeyMap` |
+|     % |  Time | Contentions | Caller                                    | Location                                           |
+| ----: | ----: | ----------: | ----------------------------------------- | -------------------------------------------------- |
+| 96.0% | 0.1ms |          16 | `call(Object)`                            | `groovy.lang.Closure`                              |
+|  4.0% | 4.3µs |           6 | `sum(Iterator, Object, Closure, boolean)` | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
 
-##### `removeStaleReferences()` (`jdk.internal.util.ReferencedKeyMap`)
+##### `delegate(Object, Object, Object)` (`java.lang.invoke.DelegatingMethodHandle$Holder`)
 
-|     % |  Time | Contentions | Caller                                | Location                             |
-| ----: | ----: | ----------: | ------------------------------------- | ------------------------------------ |
-| 50.2% | 0.1ms |           3 | `internKey(ReferencedKeyMap, Object)` | `jdk.internal.util.ReferencedKeyMap` |
-| 49.8% | 0.1ms |          19 | `get(Object)`                         | `jdk.internal.util.ReferencedKeyMap` |
+|      % |  Time | Contentions | Caller                          | Location                                            |
+| -----: | ----: | ----------: | ------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `guard(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801110400` |
+|  96.0% | 0.1ms |          16 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x000000080112b000` |
+|  58.7% | 0.1ms |           5 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x00000008014ab000` |
+|   4.0% | 4.3µs |           6 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000801645c00` |
+|   4.0% | 4.3µs |           6 | `invoke(Object, Object)`        | `java.lang.invoke.LambdaForm$MH.0x0000000801647c00` |
 
-##### `makeImpl(Class, Class[], boolean)` (`java.lang.invoke.MethodType`)
+##### `doMethodInvoke(Object, Object[])` (`groovy.lang.MetaMethod`)
 
-|     % |   Time | Contentions | Caller                                | Location                      |
-| ----: | -----: | ----------: | ------------------------------------- | ----------------------------- |
-| 60.5% |  0.1ms |           9 | `methodType(Class, Class[], boolean)` | `java.lang.invoke.MethodType` |
-| 39.5% | 42.5µs |          13 | `insertParameterTypes(int, Class[])`  | `java.lang.invoke.MethodType` |
+|      % |  Time | Contentions | Caller                                                            | Location                                                 |
+| -----: | ----: | ----------: | ----------------------------------------------------------------- | -------------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)` | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
+
+##### `execute(String[])` (`org.codenarc.CodeNarc`)
+
+|      % |  Time | Contentions | Caller                                  | Location                                     |
+| -----: | ----: | ----------: | --------------------------------------- | -------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
@@ -199,15 +231,67 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 56.3% |  0.1ms |          12 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 | 43.7% | 47.0µs |          10 | `access$000(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`   | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
-##### `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000008010ac400`)
+##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
-|      % |  Time | Contentions | Caller                                           | Location                                            |
-| -----: | ----: | ----------: | ------------------------------------------------ | --------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object, Object)`                 | `java.lang.invoke.LambdaForm$MH.0x000000080110d400` |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object)`                         | `java.lang.invoke.LambdaForm$MH.0x00000008010b1c00` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x000000080113a000` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012b3400` |
-|  73.4% | 0.1ms |          15 | `invoke(Object, Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x00000008013ba800` |
+|      % |  Time | Contentions | Caller                                                                                      | Location                                             |
+| -----: | ----: | ----------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010ac400` |
+
+##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000801110400`)
+
+|      % |  Time | Contentions | Caller                             | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+| 100.0% | 0.1ms |          22 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801110000` |
+
+##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080110f800`)
+
+|      % |  Time | Contentions | Caller                             | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+| 100.0% | 0.1ms |          22 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801110000` |
+
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000008010b1c00`)
+
+|      % |  Time | Contentions | Caller                           | Location                           |
+| -----: | ----: | ----------: | -------------------------------- | ---------------------------------- |
+| 100.0% | 0.1ms |          22 | `linkToCallSite(Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080112b000`)
+
+|      % |  Time | Contentions | Caller                                   | Location                           |
+| -----: | ----: | ----------: | ---------------------------------------- | ---------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080110d400`)
+
+|      % |  Time | Contentions | Caller                                   | Location                           |
+| -----: | ----: | ----------: | ---------------------------------------- | ---------------------------------- |
+| 100.0% | 0.1ms |          22 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080112a400`)
+
+|      % |  Time | Contentions | Caller                                   | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000080110f800` |
+
+##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
+
+|      % |  Time | Contentions | Caller                     | Location                                      |
+| -----: | ----: | ----------: | -------------------------- | --------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `org.codehaus.groovy.reflection.CachedMethod` |
+
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |  Time | Contentions | Caller                     | Location                   |
+| -----: | ----: | ----------: | -------------------------- | -------------------------- |
+| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
+
+##### `invoke(Object, Object[])` (`org.codehaus.groovy.reflection.CachedMethod`)
+
+|      % |  Time | Contentions | Caller                             | Location                 |
+| -----: | ----: | ----------: | ---------------------------------- | ------------------------ |
+| 100.0% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])` | `groovy.lang.MetaMethod` |
 
 ##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
@@ -216,71 +300,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 0.1ms |          22 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 |  72.7% | 0.1ms |          14 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
-##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
+##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
-|      % |  Time | Contentions | Caller                                                                                      | Location                                             |
-| -----: | ----: | ----------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010ac400` |
-
-##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000008010b2800`)
-
-|     % |  Time | Contentions | Caller                                           | Location                                            |
-| ----: | ----: | ----------: | ------------------------------------------------ | --------------------------------------------------- |
-| 96.0% | 0.1ms |          16 | `guardWithCatch(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801138400` |
-| 96.0% | 0.1ms |          16 | `invoke(Object, Object, Object)`                 | `java.lang.invoke.LambdaForm$MH.0x000000080110f000` |
-|  4.0% | 4.2µs |           6 | `invoke(Object, Object, int, Object)`            | `java.lang.invoke.LambdaForm$MH.0x00000008012c1400` |
-
-##### `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
-
-|      % |  Time | Contentions | Caller                     | Location                                          |
-| -----: | ----: | ----------: | -------------------------- | ------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
-
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
-
-|      % |  Time | Contentions | Caller                     | Location                   |
-| -----: | ----: | ----------: | -------------------------- | -------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
-
-##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
-
-|      % |  Time | Contentions | Caller                     | Location                                      |
-| -----: | ----: | ----------: | -------------------------- | --------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `org.codehaus.groovy.reflection.CachedMethod` |
-
-##### `invoke(Object, Object[])` (`org.codehaus.groovy.reflection.CachedMethod`)
-
-|      % |  Time | Contentions | Caller                             | Location                 |
-| -----: | ----: | ----------: | ---------------------------------- | ------------------------ |
-| 100.0% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])` | `groovy.lang.MetaMethod` |
-
-##### `doMethodInvoke(Object, Object[])` (`groovy.lang.MetaMethod`)
-
-|      % |  Time | Contentions | Caller                                                            | Location                                                 |
-| -----: | ----: | ----------: | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)` | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
-
-##### `invokeMethod(Class, Object, String, Object[], boolean, boolean)` (`org.codehaus.groovy.runtime.metaclass.ClosureMetaClass`)
-
-|      % |  Time | Contentions | Caller                                   | Location                    |
-| -----: | ----: | ----------: | ---------------------------------------- | --------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeMethod(Object, String, Object[])` | `groovy.lang.MetaClassImpl` |
-
-##### `invokeMethod(Object, String, Object[])` (`groovy.lang.MetaClassImpl`)
-
-|      % |  Time | Contentions | Caller                                                    | Location                                             |
-| -----: | ----: | ----------: | --------------------------------------------------------- | ---------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `call(Object[])`                                          | `groovy.lang.Closure`                                |
-|  96.0% | 0.1ms |          16 | `invokeInterface(Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010b3400` |
-
-##### `invokeSpecial(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
-
-|     % |   Time | Contentions | Caller                           | Location                                            |
-| ----: | -----: | ----------: | -------------------------------- | --------------------------------------------------- |
-| 96.0% |  0.1ms |          16 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012c6800` |
-| 17.1% | 18.4µs |           3 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008013b1800` |
-|  4.0% |  4.2µs |           6 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801644400` |
-|  4.0% |  4.2µs |           6 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801645000` |
+|      % |  Time | Contentions | Caller                         | Location                                          |
+| -----: | ----: | ----------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
 #### Callees
 
@@ -304,43 +328,39 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ---------------------------- | ------------------------- |
 | 100.0% | 0.7ms |          22 | `processPendingReferences()` | `java.lang.ref.Reference` |
 
-##### `removeStaleReferences()` (`jdk.internal.util.ReferencedKeyMap`)
+##### `call(Object[])` (`groovy.lang.Closure`)
 
-|      % |  Time | Contentions | Callee   | Location                             |
-| -----: | ----: | ----------: | -------- | ------------------------------------ |
-| 100.0% | 0.1ms |          22 | `poll()` | `java.lang.ref.NativeReferenceQueue` |
+|      % |  Time | Contentions | Callee                                   | Location                    |
+| -----: | ----: | ----------: | ---------------------------------------- | --------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeMethod(Object, String, Object[])` | `groovy.lang.MetaClassImpl` |
 
-##### `makeImpl(Class, Class[], boolean)` (`java.lang.invoke.MethodType`)
+##### `delegate(Object, Object, Object)` (`java.lang.invoke.DelegatingMethodHandle$Holder`)
 
-|     % |  Time | Contentions | Callee           | Location                             |
-| ----: | ----: | ----------: | ---------------- | ------------------------------------ |
-| 50.2% | 0.1ms |           3 | `intern(Object)` | `jdk.internal.util.ReferencedKeySet` |
-| 49.8% | 0.1ms |          19 | `get(Object)`    | `jdk.internal.util.ReferencedKeySet` |
+|      % |  Time | Contentions | Callee                                   | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `guard(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000801110400` |
+| 100.0% | 0.1ms |          22 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000080110f800` |
+
+##### `doMethodInvoke(Object, Object[])` (`groovy.lang.MetaMethod`)
+
+|      % |  Time | Contentions | Callee                     | Location                                      |
+| -----: | ----: | ----------: | -------------------------- | --------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `org.codehaus.groovy.reflection.CachedMethod` |
+
+##### `execute(String[])` (`org.codenarc.CodeNarc`)
+
+|     % |  Time | Contentions | Callee                                             | Location                                            |
+| ----: | ----: | ----------: | -------------------------------------------------- | --------------------------------------------------- |
+| 96.0% | 0.1ms |          16 | `linkToCallSite(Object, Object)`                   | `java.lang.invoke.Invokers$Holder`                  |
+|  4.0% | 4.3µs |           6 | `linkToCallSite(Object, Object, int, int, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000080164f800` |
 
 ##### `fallback(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
 |     % |   Time | Contentions | Callee                   | Location                                                  |
 | ----: | -----: | ----------: | ------------------------ | --------------------------------------------------------- |
 | 60.3% |  0.1ms |          18 | `setCallSiteTarget()`    | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
-| 23.5% | 25.2µs |           2 | `setCallSiteTarget()`    | `org.codehaus.groovy.vmplugin.v8.Selector$CastSelector`   |
+| 23.5% | 25.3µs |           2 | `setCallSiteTarget()`    | `org.codehaus.groovy.vmplugin.v8.Selector$CastSelector`   |
 | 16.3% | 17.5µs |           2 | `asSpreader(Class, int)` | `java.lang.invoke.MethodHandle`                           |
-
-##### `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000008010ac400`)
-
-|      % |  Time | Contentions | Callee                                                                                           | Location                                        |
-| -----: | ----: | ----------: | ------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
-|  73.4% | 0.1ms |          15 | `selectMethod(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
-
-##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
-
-|      % |  Time | Contentions | Callee                   | Location                                            |
-| -----: | ----: | ----------: | ------------------------ | --------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000080112b000` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012bd000` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012c9400` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012b1c00` |
-|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801139000` |
 
 ##### `fromCache(MutableCallSite, Class, String, int, Boolean, Boolean, Boolean, Object, Object[])` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
@@ -349,27 +369,47 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 100.0% |  0.1ms |          22 | `invokeExact_MT(Object, Object, Object)`                | `java.lang.invoke.Invokers$Holder`              |
 |  43.7% | 47.0µs |          10 | `doWithCallSite(MutableCallSite, Object[], BiFunction)` | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
 
-##### `invokeVirtual(Object, Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x00000008010b2800`)
+##### `guard(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000000801110400`)
 
-|     % |  Time | Contentions | Callee                                   | Location                                       |
-| ----: | ----: | ----------: | ---------------------------------------- | ---------------------------------------------- |
-| 96.0% | 0.1ms |          16 | `collectViolations(SourceCode, RuleSet)` | `org.codenarc.analyzer.AbstractSourceAnalyzer` |
-| 96.0% | 0.1ms |          16 | `doMethodInvoke(Object, Object[])`       | `org.codehaus.groovy.runtime.dgm$1076`         |
-|  4.0% | 4.2µs |           6 | `doMethodInvoke(Object, Object[])`       | `org.codehaus.groovy.runtime.dgm$751`          |
+|      % |  Time | Contentions | Callee                             | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+| 100.0% | 0.1ms |          22 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801110000` |
 
-##### `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `guardWithCatch(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080110f800`)
 
-|      % |  Time | Contentions | Callee                                                           | Location                                            |
-| -----: | ----: | ----------: | ---------------------------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeExact_MT(Object, Object, Object, Object)`                 | `java.lang.invoke.Invokers$Holder`                  |
-|  96.0% | 0.1ms |          16 | `invokeExact_MT(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801003800` |
-|  96.0% | 0.1ms |          16 | `invokeExact_MT(Object, Object, Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH.0x0000000801165000` |
+|      % |   Time | Contentions | Callee                                    | Location                                             |
+| -----: | -----: | ----------: | ----------------------------------------- | ---------------------------------------------------- |
+| 100.0% |  0.1ms |          22 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x000000080112a400`  |
+|  96.0% |  0.1ms |          16 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x000000080110f000`  |
+|  96.0% |  0.1ms |          16 | `invokeInterface(Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010b3000` |
+|  17.1% | 18.4µs |           3 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000801138c00`  |
+|   4.0% |  4.3µs |           6 | `invoke(Object, Object, Object)`          | `java.lang.invoke.LambdaForm$MH.0x0000000801450400`  |
 
-##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x00000008010b1c00`)
 
-|      % |  Time | Contentions | Callee                         | Location                                          |
-| -----: | ----: | ----------: | ------------------------------ | ------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+|      % |  Time | Contentions | Callee                                                                                      | Location                                             |
+| -----: | ----: | ----------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010ac400` |
+
+##### `invoke(Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080112b000`)
+
+|      % |  Time | Contentions | Callee                             | Location                                            |
+| -----: | ----: | ----------: | ---------------------------------- | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `reinvoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801110000` |
+|  96.0% | 0.1ms |          16 | `delegate(Object, Object, Object)` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080110d400`)
+
+|      % |  Time | Contentions | Callee                                                                                      | Location                                             |
+| -----: | ----: | ----------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000008010ac400` |
+
+##### `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x000000080112a400`)
+
+|      % |  Time | Contentions | Callee                                  | Location                                     |
+| -----: | ----: | ----------: | --------------------------------------- | -------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `invoke(Object, Object[])` (`java.lang.reflect.Method`)
 
@@ -377,38 +417,36 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | -------------------------- | ------------------------------------------------- |
 | 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
 
+##### `invoke(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`)
+
+|      % |  Time | Contentions | Callee                         | Location                                          |
+| -----: | ----: | ----------: | ------------------------------ | ------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invokeImpl(Object, Object[])` | `jdk.internal.reflect.DirectMethodHandleAccessor` |
+
 ##### `invoke(Object, Object[])` (`org.codehaus.groovy.reflection.CachedMethod`)
 
 |      % |  Time | Contentions | Callee                     | Location                   |
 | -----: | ----: | ----------: | -------------------------- | -------------------------- |
 | 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `java.lang.reflect.Method` |
 
-##### `doMethodInvoke(Object, Object[])` (`groovy.lang.MetaMethod`)
+##### `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
-|      % |  Time | Contentions | Callee                     | Location                                      |
-| -----: | ----: | ----------: | -------------------------- | --------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invoke(Object, Object[])` | `org.codehaus.groovy.reflection.CachedMethod` |
+|      % |  Time | Contentions | Callee                   | Location                                            |
+| -----: | ----: | ----------: | ------------------------ | --------------------------------------------------- |
+| 100.0% | 0.1ms |          22 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000080112b000` |
+|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008010bdc00` |
+|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801139000` |
+|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012b1c00` |
+|  96.0% | 0.1ms |          16 | `invoke(Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012bd000` |
 
-##### `invokeMethod(Class, Object, String, Object[], boolean, boolean)` (`org.codehaus.groovy.runtime.metaclass.ClosureMetaClass`)
+##### `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`)
 
-|      % |  Time | Contentions | Callee                             | Location                 |
-| -----: | ----: | ----------: | ---------------------------------- | ------------------------ |
-| 100.0% | 0.1ms |          22 | `doMethodInvoke(Object, Object[])` | `groovy.lang.MetaMethod` |
-
-##### `invokeMethod(Object, String, Object[])` (`groovy.lang.MetaClassImpl`)
-
-|      % |  Time | Contentions | Callee                                                            | Location                                                 |
-| -----: | ----: | ----------: | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| 100.0% | 0.1ms |          22 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)` | `org.codehaus.groovy.runtime.metaclass.ClosureMetaClass` |
-
-##### `invokeSpecial(Object, Object, Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
-
-|     % |   Time | Contentions | Callee           | Location                                                                            |
-| ----: | -----: | ----------: | ---------------- | ----------------------------------------------------------------------------------- |
-| 96.0% |  0.1ms |          16 | `doCall(Object)` | `org.codenarc.analyzer.FilesystemSourceAnalyzer$_processDirectory_closure1`         |
-| 17.1% | 18.4µs |           3 | `doCall(Object)` | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure3`          |
-|  4.0% |  4.2µs |           6 | `doCall(Object)` | `org.codenarc.results.FileResults$_getNumberOfViolationsWithPriority_closure1`      |
-|  4.0% |  4.2µs |           6 | `doCall(Object)` | `org.codenarc.results.DirectoryResults$_getNumberOfViolationsWithPriority_closure3` |
+|     % |   Time | Contentions | Callee                           | Location                                            |
+| ----: | -----: | ----------: | -------------------------------- | --------------------------------------------------- |
+| 96.0% |  0.1ms |          16 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008012c6800` |
+| 17.1% | 18.4µs |           3 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000008013b1800` |
+|  4.0% |  4.3µs |           6 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801644400` |
+|  4.0% |  4.3µs |           6 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000000801645000` |
 
 ## Hottest call stacks
 

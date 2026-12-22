@@ -151,19 +151,19 @@ Functions with the largest increase in bytes allocated within the function and i
 |   +3.8% | +143.296 KiB |        100.0% | 3.72 MiB → 3.86 MiB | 135 → 215 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`         |
 |  +14.6% |  +142.75 KiB | 25.7% → 28.4% |   979 KiB → 1.1 MiB |  65 → 129 | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`         |
 | +100.0% |     +128 KiB |   3.4% → 6.5% |   128 KiB → 256 KiB |   32 → 64 | `_IO_file_doallocate`           | `libio/libio/filedoalloc.c`   |
-| +100.0% |  +71.375 KiB |   1.9% → 3.6% |  71.4 KiB → 143 KiB |   32 → 64 | `FIO_openDstFile`               | `./programs/fileio.c`         |
 |   +7.9% |  +71.375 KiB | 23.8% → 24.8% |   908 KiB → 979 KiB |   33 → 65 | `FIO_compressFilename_dstFile`  | `./programs/fileio.c`         |
+| +100.0% |  +71.375 KiB |   1.9% → 3.6% |  71.4 KiB → 143 KiB |   32 → 64 | `FIO_openDstFile`               | `./programs/fileio.c`         |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_IOPool_enqueueJob`         | `./programs/fileio_asyncio.c` |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_enqueueRead`      | `./programs/fileio_asyncio.c` |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_startReading`     | `./programs/fileio_asyncio.c` |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `_IO_doallocbuf`                | `libio/libio/genops.c`        |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `_IO_file_xsgetn`               | `libio/libio/fileops.c`       |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `fread`                         | `libio/libio/iofread.c`       |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_IOPool_enqueueJob`         | `./programs/fileio_asyncio.c` |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_enqueueRead`      | `./programs/fileio_asyncio.c` |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_startReading`     | `./programs/fileio_asyncio.c` |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `setvbuf`                       | `libio/libio/iosetvbuf.c`     |
-| +100.0% |   +7.375 KiB |   0.2% → 0.4% | 7.38 KiB → 14.8 KiB |   16 → 32 | `__fopen_internal`              | `libio/libio/iofopen.c`       |
 | +100.0% |   +7.375 KiB |   0.2% → 0.4% | 7.38 KiB → 14.8 KiB |   16 → 32 | `FIO_openSrcFile`               | `./programs/fileio.c`         |
+| +100.0% |   +7.375 KiB |   0.2% → 0.4% | 7.38 KiB → 14.8 KiB |   16 → 32 | `__fopen_internal`              | `libio/libio/iofopen.c`       |
 | +100.0% |   +7.375 KiB |   0.2% → 0.4% | 7.38 KiB → 14.8 KiB |   16 → 32 | `fdopen@@GLIBC_2.17`            | `libio/libio/iofdopen.c`      |
 | +100.0% |       +400 B |         <0.1% |       400 B → 800 B |   16 → 32 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c`         |
 |  +88.1% |       +400 B |         <0.1% |       454 B → 854 B |   17 → 33 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
@@ -175,22 +175,22 @@ Functions with the largest increase in bytes allocated within the function and i
 |   +3.8% | +143.546 KiB |        100.0% | 3.72 MiB → 3.86 MiB | 141 → 221 | `main`                          | `./programs/zstdcli.c`           |
 |   +3.8% | +143.296 KiB |        100.0% | 3.72 MiB → 3.86 MiB | 135 → 215 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`            |
 |  +14.6% |  +142.75 KiB | 25.7% → 28.4% |   979 KiB → 1.1 MiB |  65 → 129 | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`            |
-| +100.0% |  +71.375 KiB |   1.9% → 3.6% |  71.4 KiB → 143 KiB |   32 → 64 | `FIO_openDstFile`               | `./programs/fileio.c`            |
 |   +7.9% |  +71.375 KiB | 23.8% → 24.8% |   908 KiB → 979 KiB |   33 → 65 | `FIO_compressFilename_dstFile`  | `./programs/fileio.c`            |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c`    |
+| +100.0% |  +71.375 KiB |   1.9% → 3.6% |  71.4 KiB → 143 KiB |   32 → 64 | `FIO_openDstFile`               | `./programs/fileio.c`            |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_IOPool_enqueueJob`         | `./programs/fileio_asyncio.c`    |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_enqueueRead`      | `./programs/fileio_asyncio.c`    |
-| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_startReading`     | `./programs/fileio_asyncio.c`    |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c`    |
 | +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c`    |
+| +100.0% |      +64 KiB |   1.7% → 3.2% |    64 KiB → 128 KiB |   16 → 32 | `AIO_ReadPool_startReading`     | `./programs/fileio_asyncio.c`    |
 | +100.0% |   +7.375 KiB |   0.2% → 0.4% | 7.38 KiB → 14.8 KiB |   16 → 32 | `FIO_openSrcFile`               | `./programs/fileio.c`            |
 | +100.0% |       +400 B |         <0.1% |       400 B → 800 B |   16 → 32 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c`            |
 |  +88.1% |       +400 B |         <0.1% |       454 B → 854 B |   17 → 33 | `FIO_determineCompressedName`   | `./programs/fileio.c`            |
 |  +59.3% |       +256 B |         <0.1% |       432 B → 688 B |         4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`              |
 | +100.0% |       +128 B |         <0.1% |       128 B → 256 B |         1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`            |
-|     ~0% |        +32 B | 22.1% → 21.3% |             841 KiB |         2 | `ZSTD_customMalloc`             | `./lib/common/allocations.h`     |
-|   +0.6% |        +32 B |          0.1% | 5.13 KiB → 5.16 KiB |         1 | `ZSTD_createCCtx_advanced`      | `./lib/compress/zstd_compress.c` |
-|   +0.6% |        +32 B |          0.1% | 5.13 KiB → 5.16 KiB |         1 | `ZSTD_createCCtx`               | `./lib/compress/zstd_compress.c` |
 |     ~0% |        +32 B | 74.3% → 71.6% |            2.76 MiB |        52 | `FIO_createCResources`          | `./programs/fileio.c`            |
+|   +0.6% |        +32 B |          0.1% | 5.13 KiB → 5.16 KiB |         1 | `ZSTD_createCCtx`               | `./lib/compress/zstd_compress.c` |
+|   +0.6% |        +32 B |          0.1% | 5.13 KiB → 5.16 KiB |         1 | `ZSTD_createCCtx_advanced`      | `./lib/compress/zstd_compress.c` |
+|     ~0% |        +32 B | 22.1% → 21.3% |             841 KiB |         2 | `ZSTD_customMalloc`             | `./lib/common/allocations.h`     |
 
 ##### Native
 
@@ -227,17 +227,47 @@ Callers with the largest change in contribution to each function's total size. I
 | +100.0% | +64 KiB | 50.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_doallocbuf` | `libio/libio/genops.c`    |
 | +100.0% | +64 KiB | 50.0% | 64 KiB → 128 KiB | 16 → 32 | `setvbuf`        | `libio/libio/iosetvbuf.c` |
 
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
+
+| Change |       Delta |      % |              Size |  Blocks | Caller                         | Location              |
+| -----: | ----------: | -----: | ----------------: | ------: | ------------------------------ | --------------------- |
+|  +7.9% | +71.375 KiB | 100.0% | 908 KiB → 979 KiB | 33 → 65 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
 ##### `FIO_openDstFile` (`./programs/fileio.c`)
 
 |  Change |       Delta |      % |               Size |  Blocks | Caller                         | Location              |
 | ------: | ----------: | -----: | -----------------: | ------: | ------------------------------ | --------------------- |
 | +100.0% | +71.375 KiB | 100.0% | 71.4 KiB → 143 KiB | 32 → 64 | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
 
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
+##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
 
-| Change |       Delta |      % |              Size |  Blocks | Caller                         | Location              |
-| -----: | ----------: | -----: | ----------------: | ------: | ------------------------------ | --------------------- |
-|  +7.9% | +71.375 KiB | 100.0% | 908 KiB → 979 KiB | 33 → 65 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+|  Change |   Delta |      % |             Size |  Blocks | Caller                     | Location                      |
+| ------: | ------: | -----: | ---------------: | ------: | -------------------------- | ----------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_enqueueRead` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_ReadPool_enqueueRead` (`./programs/fileio_asyncio.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Caller                      | Location                      |
+| ------: | ------: | -----: | ---------------: | ------: | --------------------------- | ----------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_startReading` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Caller                  | Location                      |
+| ------: | ------: | -----: | ---------------: | ------: | ----------------------- | ----------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Caller                         | Location              |
+| ------: | ------: | -----: | ---------------: | ------: | ------------------------------ | --------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+##### `AIO_ReadPool_startReading` (`./programs/fileio_asyncio.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Caller                 | Location                      |
+| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c` |
 
 ##### `_IO_doallocbuf` (`libio/libio/genops.c`)
 
@@ -258,53 +288,23 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | ------: | -----: | ---------------: | ------: | ----------------------------- | ----------------------------- |
 | +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
 
-##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Caller                  | Location                      |
-| ------: | ------: | -----: | ---------------: | ------: | ----------------------- | ----------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Caller                     | Location                      |
-| ------: | ------: | -----: | ---------------: | ------: | -------------------------- | ----------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_enqueueRead` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_ReadPool_enqueueRead` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Caller                      | Location                      |
-| ------: | ------: | -----: | ---------------: | ------: | --------------------------- | ----------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_startReading` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_ReadPool_startReading` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Caller                 | Location                      |
-| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Caller                         | Location              |
-| ------: | ------: | -----: | ---------------: | ------: | ------------------------------ | --------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
 ##### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
 |  Change |   Delta |      % |             Size |  Blocks | Caller            | Location              |
 | ------: | ------: | -----: | ---------------: | ------: | ----------------- | --------------------- |
 | +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `FIO_openDstFile` | `./programs/fileio.c` |
 
-##### `__fopen_internal` (`libio/libio/iofopen.c`)
-
-|  Change |      Delta |      % |                Size |  Blocks | Caller            | Location              |
-| ------: | ---------: | -----: | ------------------: | ------: | ----------------- | --------------------- |
-| +100.0% | +7.375 KiB | 100.0% | 7.38 KiB → 14.8 KiB | 16 → 32 | `FIO_openSrcFile` | `./programs/fileio.c` |
-
 ##### `FIO_openSrcFile` (`./programs/fileio.c`)
 
 |  Change |      Delta |      % |                Size |  Blocks | Caller                         | Location              |
 | ------: | ---------: | -----: | ------------------: | ------: | ------------------------------ | --------------------- |
 | +100.0% | +7.375 KiB | 100.0% | 7.38 KiB → 14.8 KiB | 16 → 32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+##### `__fopen_internal` (`libio/libio/iofopen.c`)
+
+|  Change |      Delta |      % |                Size |  Blocks | Caller            | Location              |
+| ------: | ---------: | -----: | ------------------: | ------: | ----------------- | --------------------- |
+| +100.0% | +7.375 KiB | 100.0% | 7.38 KiB → 14.8 KiB | 16 → 32 | `FIO_openSrcFile` | `./programs/fileio.c` |
 
 ##### `fdopen@@GLIBC_2.17` (`libio/libio/iofdopen.c`)
 
@@ -336,17 +336,11 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | -----: | -----: | ------------: | -----: | ------------------------------- | --------------------- |
 | +100.0% | +128 B | 100.0% | 128 B → 256 B |      1 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
+##### `FIO_createCResources` (`./programs/fileio.c`)
 
-| Change | Delta |    % |                Size | Blocks | Caller                     | Location                         |
-| -----: | ----: | ---: | ------------------: | -----: | -------------------------- | -------------------------------- |
-|  +0.6% | +32 B | 0.6% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % |                Size | Blocks | Caller            | Location                         |
-| -----: | ----: | -----: | ------------------: | -----: | ----------------- | -------------------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
+| Change | Delta |      % |     Size | Blocks | Caller                          | Location              |
+| -----: | ----: | -----: | -------: | -----: | ------------------------------- | --------------------- |
+|    ~0% | +32 B | 100.0% | 2.76 MiB |     52 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
 ##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
 
@@ -354,11 +348,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | ------------------: | -----: | ---------------------- | --------------------- |
 |  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `FIO_createCResources` | `./programs/fileio.c` |
 
-##### `FIO_createCResources` (`./programs/fileio.c`)
+##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |      % |     Size | Blocks | Caller                          | Location              |
-| -----: | ----: | -----: | -------: | -----: | ------------------------------- | --------------------- |
-|    ~0% | +32 B | 100.0% | 2.76 MiB |     52 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
+| Change | Delta |      % |                Size | Blocks | Caller            | Location                         |
+| -----: | ----: | -----: | ------------------: | -----: | ----------------- | -------------------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
+
+| Change | Delta |    % |                Size | Blocks | Caller                     | Location                         |
+| -----: | ----: | ---: | ------------------: | -----: | -------------------------- | -------------------------------- |
+|  +0.6% | +32 B | 0.6% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
 
 #### Callees
 
@@ -388,43 +388,18 @@ Callees with the largest change in contribution to each function's total size. I
 | +100.0% |     +64 KiB |  6.5% → 11.4% |    64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_setFile`         | `./programs/fileio_asyncio.c` |
 | +100.0% |  +7.375 KiB |   0.8% → 1.3% | 7.38 KiB → 14.8 KiB | 16 → 32 | `FIO_openSrcFile`              | `./programs/fileio.c`         |
 
-##### `FIO_openDstFile` (`./programs/fileio.c`)
-
-|  Change |      Delta |     % |                Size |  Blocks | Callee               | Location                  |
-| ------: | ---------: | ----: | ------------------: | ------: | -------------------- | ------------------------- |
-| +100.0% |    +64 KiB | 89.7% |    64 KiB → 128 KiB | 16 → 32 | `setvbuf`            | `libio/libio/iosetvbuf.c` |
-| +100.0% | +7.375 KiB | 10.3% | 7.38 KiB → 14.8 KiB | 16 → 32 | `fdopen@@GLIBC_2.17` | `libio/libio/iofdopen.c`  |
-
 ##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
 
 |  Change |       Delta |            % |               Size |  Blocks | Callee            | Location              |
 | ------: | ----------: | -----------: | -----------------: | ------: | ----------------- | --------------------- |
 | +100.0% | +71.375 KiB | 7.9% → 14.6% | 71.4 KiB → 143 KiB | 32 → 64 | `FIO_openDstFile` | `./programs/fileio.c` |
 
-##### `_IO_doallocbuf` (`libio/libio/genops.c`)
+##### `FIO_openDstFile` (`./programs/fileio.c`)
 
-|  Change |   Delta |      % |             Size |  Blocks | Callee                | Location                    |
-| ------: | ------: | -----: | ---------------: | ------: | --------------------- | --------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_doallocbuf`      | `libio/libio/genops.c`      |
-
-##### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Callee           | Location               |
-| ------: | ------: | -----: | ---------------: | ------: | ---------------- | ---------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_doallocbuf` | `libio/libio/genops.c` |
-
-##### `fread` (`libio/libio/iofread.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Callee            | Location                |
-| ------: | ------: | -----: | ---------------: | ------: | ----------------- | ----------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
-
-##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
-
-|  Change |   Delta |      % |             Size |  Blocks | Callee  | Location                |
-| ------: | ------: | -----: | ---------------: | ------: | ------- | ----------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `fread` | `libio/libio/iofread.c` |
+|  Change |      Delta |     % |                Size |  Blocks | Callee               | Location                  |
+| ------: | ---------: | ----: | ------------------: | ------: | -------------------- | ------------------------- |
+| +100.0% |    +64 KiB | 89.7% |    64 KiB → 128 KiB | 16 → 32 | `setvbuf`            | `libio/libio/iosetvbuf.c` |
+| +100.0% | +7.375 KiB | 10.3% | 7.38 KiB → 14.8 KiB | 16 → 32 | `fdopen@@GLIBC_2.17` | `libio/libio/iofdopen.c`  |
 
 ##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
 
@@ -438,17 +413,42 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ------: | -----: | ---------------: | ------: | ----------------------- | ----------------------------- |
 | +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
 
-##### `AIO_ReadPool_startReading` (`./programs/fileio_asyncio.c`)
+##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
 
-|  Change |   Delta |      % |             Size |  Blocks | Callee                     | Location                      |
-| ------: | ------: | -----: | ---------------: | ------: | -------------------------- | ----------------------------- |
-| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_enqueueRead` | `./programs/fileio_asyncio.c` |
+|  Change |   Delta |      % |             Size |  Blocks | Callee  | Location                |
+| ------: | ------: | -----: | ---------------: | ------: | ------- | ----------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `fread` | `libio/libio/iofread.c` |
 
 ##### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
 
 |  Change |   Delta |      % |             Size |  Blocks | Callee                      | Location                      |
 | ------: | ------: | -----: | ---------------: | ------: | --------------------------- | ----------------------------- |
 | +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_startReading` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_ReadPool_startReading` (`./programs/fileio_asyncio.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Callee                     | Location                      |
+| ------: | ------: | -----: | ---------------: | ------: | -------------------------- | ----------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `AIO_ReadPool_enqueueRead` | `./programs/fileio_asyncio.c` |
+
+##### `_IO_doallocbuf` (`libio/libio/genops.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Callee                | Location                    |
+| ------: | ------: | -----: | ---------------: | ------: | --------------------- | --------------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_doallocbuf`      | `libio/libio/genops.c`      |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
+
+##### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Callee           | Location               |
+| ------: | ------: | -----: | ---------------: | ------: | ---------------- | ---------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_doallocbuf` | `libio/libio/genops.c` |
+
+##### `fread` (`libio/libio/iofread.c`)
+
+|  Change |   Delta |      % |             Size |  Blocks | Callee            | Location                |
+| ------: | ------: | -----: | ---------------: | ------: | ----------------- | ----------------------- |
+| +100.0% | +64 KiB | 100.0% | 64 KiB → 128 KiB | 16 → 32 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
 ##### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
@@ -468,11 +468,11 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | -----: | ------------: | ------------: | ------: | ------------------------------- | --------------------- |
 | +100.0% | +400 B | 88.1% → 93.7% | 400 B → 800 B | 16 → 32 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c` |
 
-##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
+##### `FIO_createCResources` (`./programs/fileio.c`)
 
-| Change | Delta |      % |                Size | Blocks | Callee              | Location                     |
-| -----: | ----: | -----: | ------------------: | -----: | ------------------- | ---------------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
+| Change | Delta |    % |                Size | Blocks | Callee            | Location                         |
+| -----: | ----: | ---: | ------------------: | -----: | ----------------- | -------------------------------- |
+|  +0.6% | +32 B | 0.2% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
 
@@ -480,11 +480,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | ------------------: | -----: | -------------------------- | -------------------------------- |
 |  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_createCResources` (`./programs/fileio.c`)
+##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |    % |                Size | Blocks | Callee            | Location                         |
-| -----: | ----: | ---: | ------------------: | -----: | ----------------- | -------------------------------- |
-|  +0.6% | +32 B | 0.2% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
+| Change | Delta |      % |                Size | Blocks | Callee              | Location                     |
+| -----: | ----: | -----: | ------------------: | -----: | ------------------- | ---------------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
 
 ## Hottest call stacks
 
@@ -590,11 +590,11 @@ Functions with the largest increase in bytes held at peak memory within the func
 | -----: | -----: | -----: | ------------------: | -----: | ------------------------------- | -------------------------------- |
 |    ~0% | +288 B | 100.0% |            3.59 MiB |     64 | `main`                          | `./programs/zstdcli.c`           |
 | +59.3% | +256 B |  <0.1% |       432 B → 688 B |      4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`              |
-|    ~0% |  +32 B |  22.9% |             841 KiB |      2 | `ZSTD_customMalloc`             | `./lib/common/allocations.h`     |
-|  +0.6% |  +32 B |   0.1% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced`      | `./lib/compress/zstd_compress.c` |
-|  +0.6% |  +32 B |   0.1% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx`               | `./lib/compress/zstd_compress.c` |
-|    ~0% |  +32 B |  77.0% |            2.76 MiB |     52 | `FIO_createCResources`          | `./programs/fileio.c`            |
 |    ~0% |  +32 B | 100.0% |            3.59 MiB |     58 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`            |
+|    ~0% |  +32 B |  77.0% |            2.76 MiB |     52 | `FIO_createCResources`          | `./programs/fileio.c`            |
+|  +0.6% |  +32 B |   0.1% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx`               | `./lib/compress/zstd_compress.c` |
+|  +0.6% |  +32 B |   0.1% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced`      | `./lib/compress/zstd_compress.c` |
+|    ~0% |  +32 B |  22.9% |             841 KiB |      2 | `ZSTD_customMalloc`             | `./lib/common/allocations.h`     |
 
 #### Callers
 
@@ -606,23 +606,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----: | -----: | ------------: | -----: | ------ | ---------------------- |
 | +59.3% | +256 B | 100.0% | 432 B → 688 B |      4 | `main` | `./programs/zstdcli.c` |
 
-##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
+##### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
-| Change | Delta |    % |                Size | Blocks | Caller                     | Location                         |
-| -----: | ----: | ---: | ------------------: | -----: | -------------------------- | -------------------------------- |
-|  +0.6% | +32 B | 0.6% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % |                Size | Blocks | Caller            | Location                         |
-| -----: | ----: | -----: | ------------------: | -----: | ----------------- | -------------------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % |                Size | Blocks | Caller                 | Location              |
-| -----: | ----: | -----: | ------------------: | -----: | ---------------------- | --------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `FIO_createCResources` | `./programs/fileio.c` |
+| Change | Delta |      % |     Size | Blocks | Caller | Location               |
+| -----: | ----: | -----: | -------: | -----: | ------ | ---------------------- |
+|    ~0% | +32 B | 100.0% | 3.59 MiB |     58 | `main` | `./programs/zstdcli.c` |
 
 ##### `FIO_createCResources` (`./programs/fileio.c`)
 
@@ -630,11 +618,23 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | -------: | -----: | ------------------------------- | --------------------- |
 |    ~0% | +32 B | 100.0% | 2.76 MiB |     52 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-##### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
+##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |      % |     Size | Blocks | Caller | Location               |
-| -----: | ----: | -----: | -------: | -----: | ------ | ---------------------- |
-|    ~0% | +32 B | 100.0% | 3.59 MiB |     58 | `main` | `./programs/zstdcli.c` |
+| Change | Delta |      % |                Size | Blocks | Caller                 | Location              |
+| -----: | ----: | -----: | ------------------: | -----: | ---------------------- | --------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `FIO_createCResources` | `./programs/fileio.c` |
+
+##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % |                Size | Blocks | Caller            | Location                         |
+| -----: | ----: | -----: | ------------------: | -----: | ----------------- | -------------------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
+
+| Change | Delta |    % |                Size | Blocks | Caller                     | Location                         |
+| -----: | ----: | ---: | ------------------: | -----: | -------------------------- | -------------------------------- |
+|  +0.6% | +32 B | 0.6% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
 
 #### Callees
 
@@ -647,17 +647,11 @@ Callees with the largest change in contribution to each function's total size. I
 | +59.3% | +256 B |  <0.1% | 432 B → 688 B |      4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`   |
 |    ~0% |  +32 B | 100.0% |      3.59 MiB |     58 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
+##### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
-| Change | Delta |      % |                Size | Blocks | Callee              | Location                     |
-| -----: | ----: | -----: | ------------------: | -----: | ------------------- | ---------------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
-
-##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % |                Size | Blocks | Callee                     | Location                         |
-| -----: | ----: | -----: | ------------------: | -----: | -------------------------- | -------------------------------- |
-|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
+| Change | Delta |     % |     Size | Blocks | Callee                 | Location              |
+| -----: | ----: | ----: | -------: | -----: | ---------------------- | --------------------- |
+|    ~0% | +32 B | 77.0% | 2.76 MiB |     52 | `FIO_createCResources` | `./programs/fileio.c` |
 
 ##### `FIO_createCResources` (`./programs/fileio.c`)
 
@@ -665,11 +659,17 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----: | ---: | ------------------: | -----: | ----------------- | -------------------------------- |
 |  +0.6% | +32 B | 0.2% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx` | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
+##### `ZSTD_createCCtx` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |     % |     Size | Blocks | Callee                 | Location              |
-| -----: | ----: | ----: | -------: | -----: | ---------------------- | --------------------- |
-|    ~0% | +32 B | 77.0% | 2.76 MiB |     52 | `FIO_createCResources` | `./programs/fileio.c` |
+| Change | Delta |      % |                Size | Blocks | Callee                     | Location                         |
+| -----: | ----: | -----: | ------------------: | -----: | -------------------------- | -------------------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_createCCtx_advanced` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % |                Size | Blocks | Callee              | Location                     |
+| -----: | ----: | -----: | ------------------: | -----: | ------------------- | ---------------------------- |
+|  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
 
 ## Hottest call stacks
 

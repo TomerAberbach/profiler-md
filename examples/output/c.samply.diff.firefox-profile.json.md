@@ -243,8 +243,8 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----------: | ----------: | --------- | -------- |
 |    new | +4.00ms | 0.0% → 44.4% | 0ms → 4.0ms | `0x5a30f` | `./zstd` |
 |    new | +3.00ms | 0.0% → 33.3% | 0ms → 3.0ms | `0x5a3c7` | `./zstd` |
-|    new | +1.00ms | 0.0% → 11.1% | 0ms → 1.0ms | `0x5a4f7` | `./zstd` |
 |    new | +1.00ms | 0.0% → 11.1% | 0ms → 1.0ms | `0x5a32b` | `./zstd` |
+|    new | +1.00ms | 0.0% → 11.1% | 0ms → 1.0ms | `0x5a4f7` | `./zstd` |
 
 ###### `0x60c88` (`./zstd`)
 
@@ -841,8 +841,8 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | -------: | -----------: | -----------: | --------- | -------- |
 | removed | -11.99ms | 60.0% → 0.0% | 12.0ms → 0ms | `0x59273` | `./zstd` |
 | removed |  -1.00ms |  5.0% → 0.0% |  1.0ms → 0ms | `0x59640` | `./zstd` |
-| removed |  -1.00ms |  5.0% → 0.0% |  1.0ms → 0ms | `0x59228` | `./zstd` |
 | removed |  -1.00ms |  5.0% → 0.0% |  1.0ms → 0ms | `0x58ed3` | `./zstd` |
+| removed |  -1.00ms |  5.0% → 0.0% |  1.0ms → 0ms | `0x5914b` | `./zstd` |
 | removed |  -1.00ms |  5.0% → 0.0% |  1.0ms → 0ms | `0x591d0` | `./zstd` |
 
 ### Hottest call stacks
@@ -938,7 +938,7 @@ Functions with the largest increase in samples collected within the function bod
 |    new |   +12 |  0.0% → 0.7% |  0 → 12 | `0x5a6d8` | `./zstd` |
 |    new |    +9 |  0.0% → 0.5% |   0 → 9 | `0x58908` | `./zstd` |
 |    new |    +9 |  0.0% → 0.5% |   0 → 9 | `0x60acc` | `./zstd` |
-|    new |    +8 |  0.0% → 0.4% |   0 → 8 | `0x60c88` | `./zstd` |
+|    new |    +8 |  0.0% → 0.4% |   0 → 8 | `0x5a860` | `./zstd` |
 
 ##### Improvements
 
@@ -961,13 +961,13 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |   -32 |  1.5% → 0.0% |  32 → 0 | `0x596dc` | `./zstd` |
 | removed |   -28 |  1.3% → 0.0% |  28 → 0 | `0x5960c` | `./zstd` |
 | removed |   -19 |  0.9% → 0.0% |  19 → 0 | `0x596b8` | `./zstd` |
-| removed |   -13 |  0.6% → 0.0% |  13 → 0 | `0x5fac4` | `./zstd` |
 | removed |   -13 |  0.6% → 0.0% |  13 → 0 | `0x59628` | `./zstd` |
+| removed |   -13 |  0.6% → 0.0% |  13 → 0 | `0x5fac4` | `./zstd` |
 | removed |   -12 |  0.5% → 0.0% |  12 → 0 | `0x5f820` | `./zstd` |
 | removed |   -11 |  0.5% → 0.0% |  11 → 0 | `0x5f94c` | `./zstd` |
 | removed |   -10 |  0.5% → 0.0% |  10 → 0 | `0x5961c` | `./zstd` |
+| removed |   -10 |  0.5% → 0.0% |  10 → 0 | `0x5f83c` | `./zstd` |
 | removed |   -10 |  0.5% → 0.0% |  10 → 0 | `0x5f888` | `./zstd` |
-| removed |   -10 |  0.5% → 0.0% |  10 → 0 | `0x5f92c` | `./zstd` |
 
 ##### Callers
 
@@ -1084,8 +1084,8 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----------: | ------: | --------- | -------- |
 |    new |    +4 | 0.0% → 44.4% |   0 → 4 | `0x5a30f` | `./zstd` |
 |    new |    +3 | 0.0% → 33.3% |   0 → 3 | `0x5a3c7` | `./zstd` |
-|    new |    +1 | 0.0% → 11.1% |   0 → 1 | `0x5a4f7` | `./zstd` |
 |    new |    +1 | 0.0% → 11.1% |   0 → 1 | `0x5a32b` | `./zstd` |
+|    new |    +1 | 0.0% → 11.1% |   0 → 1 | `0x5a4f7` | `./zstd` |
 
 ###### `0x60acc` (`./zstd`)
 
@@ -1093,11 +1093,11 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | --------- | -------- |
 |    new |    +9 | 0.0% → 100.0% |   0 → 9 | `0x5a3f3` | `./zstd` |
 
-###### `0x60c88` (`./zstd`)
+###### `0x5a860` (`./zstd`)
 
 | Change | Delta |             % | Samples | Caller    | Location |
 | -----: | ----: | ------------: | ------: | --------- | -------- |
-|    new |    +8 | 0.0% → 100.0% |   0 → 8 | `0x5a3f3` | `./zstd` |
+|    new |    +8 | 0.0% → 100.0% |   0 → 8 | `0x1162f` | `./zstd` |
 
 ###### `0x5f800` (`./zstd`)
 
@@ -1179,17 +1179,17 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | --------- | -------- |
 | removed |   -19 | 100.0% → 0.0% |  19 → 0 | `0x1108f` | `./zstd` |
 
-###### `0x5fac4` (`./zstd`)
-
-|  Change | Delta |             % | Samples | Caller    | Location |
-| ------: | ----: | ------------: | ------: | --------- | -------- |
-| removed |   -13 | 100.0% → 0.0% |  13 → 0 | `0x59273` | `./zstd` |
-
 ###### `0x59628` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller    | Location |
 | ------: | ----: | ------------: | ------: | --------- | -------- |
 | removed |   -13 | 100.0% → 0.0% |  13 → 0 | `0x1108f` | `./zstd` |
+
+###### `0x5fac4` (`./zstd`)
+
+|  Change | Delta |             % | Samples | Caller    | Location |
+| ------: | ----: | ------------: | ------: | --------- | -------- |
+| removed |   -13 | 100.0% → 0.0% |  13 → 0 | `0x59273` | `./zstd` |
 
 ###### `0x5f820` (`./zstd`)
 
@@ -1209,13 +1209,13 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | --------- | -------- |
 | removed |   -10 | 100.0% → 0.0% |  10 → 0 | `0x1108f` | `./zstd` |
 
-###### `0x5f888` (`./zstd`)
+###### `0x5f83c` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller    | Location |
 | ------: | ----: | ------------: | ------: | --------- | -------- |
 | removed |   -10 | 100.0% → 0.0% |  10 → 0 | `0x59273` | `./zstd` |
 
-###### `0x5f92c` (`./zstd`)
+###### `0x5f888` (`./zstd`)
 
 |  Change | Delta |             % | Samples | Caller    | Location |
 | ------: | ----: | ------------: | ------: | --------- | -------- |
@@ -1567,8 +1567,8 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | -----: | -----------: | --------: | --------- | -------- |
 |    new | +1,512 | 0.0% → 83.4% | 0 → 1,512 | `0x62a5f` | `./zstd` |
 |    new |   +300 | 0.0% → 16.5% |   0 → 300 | `0x62d33` | `./zstd` |
-|    new |     +1 |  0.0% → 0.1% |     0 → 1 | `0xa2e5f` | `./zstd` |
 |    new |     +1 |  0.0% → 0.1% |     0 → 1 | `0x62afb` | `./zstd` |
+|    new |     +1 |  0.0% → 0.1% |     0 → 1 | `0xa2e5f` | `./zstd` |
 
 ###### `0x1162f` (`./zstd`)
 
@@ -1592,8 +1592,8 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | -----: | -----------: | --------: | --------- | -------- |
 |    new | +1,498 | 0.0% → 99.1% | 0 → 1,498 | `0x1671f` | `./zstd` |
 |    new |     +8 |  0.0% → 0.5% |     0 → 8 | `0x168b7` | `./zstd` |
-|    new |     +2 |  0.0% → 0.1% |     0 → 2 | `0x16a73` | `./zstd` |
 |    new |     +2 |  0.0% → 0.1% |     0 → 2 | `0x16897` | `./zstd` |
+|    new |     +2 |  0.0% → 0.1% |     0 → 2 | `0x16a73` | `./zstd` |
 |    new |     +1 |  0.0% → 0.1% |     0 → 1 | `0x16307` | `./zstd` |
 
 ###### `0x5a3f3` (`./zstd`)
@@ -1627,9 +1627,9 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | -----: | -----------: | --------: | --------- | -------- |
 | removed | -1,852 | 84.1% → 0.0% | 1,852 → 0 | `0x61403` | `./zstd` |
 | removed |   -346 | 15.7% → 0.0% |   346 → 0 | `0x616b7` | `./zstd` |
-| removed |     -1 | <0.1% → 0.0% |     1 → 0 | `0xa17af` | `./zstd` |
 | removed |     -1 | <0.1% → 0.0% |     1 → 0 | `0x6149f` | `./zstd` |
 | removed |     -1 | <0.1% → 0.0% |     1 → 0 | `0x6185f` | `./zstd` |
+| removed |     -1 | <0.1% → 0.0% |     1 → 0 | `0xa17af` | `./zstd` |
 
 ###### `0x1108f` (`./zstd`)
 
@@ -1691,10 +1691,10 @@ Callees with the largest change in contribution to each function's total samples
 |  Change | Delta |            % | Samples | Callee    | Location |
 | ------: | ----: | -----------: | ------: | --------- | -------- |
 | removed |   -12 | 60.0% → 0.0% |  12 → 0 | `0x59273` | `./zstd` |
-| removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x59228` | `./zstd` |
 | removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x58ed3` | `./zstd` |
-| removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x596dc` | `./zstd` |
+| removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x5914b` | `./zstd` |
 | removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x591d0` | `./zstd` |
+| removed |    -1 |  5.0% → 0.0% |   1 → 0 | `0x59228` | `./zstd` |
 
 ### Hottest call stacks
 
@@ -1716,13 +1716,13 @@ Common call stack: `0x9f1f` (`./zstd`) ← `0x81a4f` (`/usr/lib/aarch64-linux-gn
 |    new |   +51 |  0.0% → 2.8% |  0 → 51 | `0x60c90` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x62a5f`             |
 |    new |   +48 |  0.0% → 2.6% |  0 → 48 | `0x609c8` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x17e37` ← `0x62d33` |
 |    new |   +36 |  0.0% → 2.0% |  0 → 36 | `0x60c5c` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x17e37` ← `0x62d33` |
-|    new |   +31 |  0.0% → 1.7% |  0 → 31 | `0x5a85c` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +31 |  0.0% → 1.7% |  0 → 31 | `0x5a65c` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
+|    new |   +31 |  0.0% → 1.7% |  0 → 31 | `0x5a85c` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +26 |  0.0% → 1.4% |  0 → 26 | `0x5a7c0` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +24 |  0.0% → 1.3% |  0 → 24 | `0x609ec` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x62a5f`             |
+|    new |   +20 |  0.0% → 1.1% |  0 → 20 | `0x5a78c` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +20 |  0.0% → 1.1% |  0 → 20 | `0x5a838` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +20 |  0.0% → 1.1% |  0 → 20 | `0x60a08` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x62a5f`             |
-|    new |   +20 |  0.0% → 1.1% |  0 → 20 | `0x5a78c` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +17 |  0.0% → 0.9% |  0 → 17 | `0x5a7a8` (`./zstd`) ← `0x1162f` ← `0x1671f` ← `0x62a5f`                         |
 |    new |   +17 |  0.0% → 0.9% |  0 → 17 | `0x60960` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x62a5f`             |
 |    new |   +11 |  0.0% → 0.6% |  0 → 11 | `0x60978` (`./zstd`) ← `0x5a3f3` ← `0x1162f` ← `0x1671f` ← `0x62a5f`             |
@@ -1744,8 +1744,8 @@ Common call stack: `0x9cef` (`./zstd`) ← `0x81a4f` (`/usr/lib/aarch64-linux-gn
 | removed |   -72 |  3.3% → 0.0% |  72 → 0 | `0x5f800` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x17767` ← `0x616b7` |
 | removed |   -67 |  3.0% → 0.0% |  67 → 0 | `0x5fab8` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x17767` ← `0x616b7` |
 | removed |   -64 |  2.9% → 0.0% |  64 → 0 | `0x5fb10` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x61403`             |
-| removed |   -44 |  2.0% → 0.0% |  44 → 0 | `0x5f86c` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x61403`             |
 | removed |   -44 |  2.0% → 0.0% |  44 → 0 | `0x5f7e0` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x61403`             |
+| removed |   -44 |  2.0% → 0.0% |  44 → 0 | `0x5f86c` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x61403`             |
 | removed |   -44 |  2.0% → 0.0% |  44 → 0 | `0x5fadc` (`./zstd`) ← `0x59273` ← `0x1108f` ← `0x1601f` ← `0x17767` ← `0x616b7` |
 | removed |   -42 |  1.9% → 0.0% |  42 → 0 | `0x59640` (`./zstd`) ← `0x1108f` ← `0x1601f` ← `0x61403`                         |
 | removed |   -33 |  1.5% → 0.0% |  33 → 0 | `0x594d8` (`./zstd`) ← `0x1108f` ← `0x1601f` ← `0x61403`                         |

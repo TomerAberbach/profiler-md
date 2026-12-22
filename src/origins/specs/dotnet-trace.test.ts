@@ -327,13 +327,13 @@ describe(`categorizeModules`, () => {
     expect(categoryTables(md)).toStrictEqual([
       [
         { Category: `Ours`, '%': `50.0%`, Samples: `2`, Time: `2.0ms` },
-        { Category: `Third-party`, '%': `25.0%`, Samples: `1`, Time: `1.0ms` },
         {
           Category: `Standard library`,
           '%': `25.0%`,
           Samples: `1`,
           Time: `1.0ms`,
         },
+        { Category: `Third-party`, '%': `25.0%`, Samples: `1`, Time: `1.0ms` },
       ],
     ])
   })

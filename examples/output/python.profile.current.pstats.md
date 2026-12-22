@@ -427,8 +427,8 @@ Callers with the most calls to each function. Inlining can make caller attributi
 
 |   Calls | Caller                           | Location                        |
 | ------: | -------------------------------- | ------------------------------- |
-| 352,367 | `push`                           | `./blib2to3/pgen2/parse.py:374` |
 | 352,367 | `pop`                            | `./blib2to3/pgen2/parse.py:386` |
+| 352,367 | `push`                           | `./blib2to3/pgen2/parse.py:374` |
 |  95,945 | `append`                         | `./black/lines.py:52`           |
 |  78,271 | `shift`                          | `./blib2to3/pgen2/parse.py:361` |
 |  46,466 | `_stringify_ast_with_new_parent` | `./black/parsing.py:174`        |
@@ -589,7 +589,7 @@ Callers with the most calls to each function. Inlining can make caller attributi
 |   663 | `search`  | `/usr/lib/python3.11/re/__init__.py:173` |
 |   356 | `split`   | `/usr/lib/python3.11/re/__init__.py:198` |
 |    59 | `compile` | `/usr/lib/python3.11/re/__init__.py:225` |
-|     3 | `sub`     | `/usr/lib/python3.11/re/__init__.py:178` |
+|     3 | `findall` | `/usr/lib/python3.11/re/__init__.py:208` |
 
 ##### `get` (`<unknown>`)
 
@@ -683,13 +683,13 @@ Callers with the most calls to each function. Inlining can make caller attributi
 
 ##### `_handle_fromlist` (`<frozen importlib._bootstrap>:1209`)
 
-| Calls | Caller     | Location                                                                 |
-| ----: | ---------- | ------------------------------------------------------------------------ |
-|     3 | `<module>` | `/venv/lib/python3.11/site-packages/click/core.py:1`                     |
-|     2 | `<module>` | `./black/__init__.py:1`                                                  |
-|     2 | `<module>` | `/venv/lib/python3.11/site-packages/pathspec/patterns/__init__.py:1`     |
-|     2 | `<module>` | `/venv/lib/python3.11/site-packages/pathspec/patterns/gitwildmatch.py:1` |
-|     2 | `<module>` | `./black/nodes.py:1`                                                     |
+| Calls | Caller     | Location                                             |
+| ----: | ---------- | ---------------------------------------------------- |
+|     3 | `<module>` | `/venv/lib/python3.11/site-packages/click/core.py:1` |
+|     2 | `<module>` | `./black/__init__.py:1`                              |
+|     2 | `<module>` | `./black/nodes.py:1`                                 |
+|     2 | `<module>` | `./black/parsing.py:1`                               |
+|     2 | `<module>` | `./black/trans.py:1`                                 |
 
 ##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py:1734`)
 
@@ -699,13 +699,13 @@ Callers with the most calls to each function. Inlining can make caller attributi
 
 ##### `cast` (`/usr/lib/python3.11/typing.py:2214`)
 
-|  Calls | Caller                  | Location                                                     |
-| -----: | ----------------------- | ------------------------------------------------------------ |
-| 78,271 | `parse_tokens`          | `./blib2to3/pgen2/driver.py:114`                             |
-|     73 | `enumerate_with_length` | `./black/lines.py:449`                                       |
-|      5 | `get_current_context`   | `/venv/lib/python3.11/site-packages/click/globals.py:20`     |
-|      1 | `command`               | `/venv/lib/python3.11/site-packages/click/decorators.py:168` |
-|      1 | `coerce_path_result`    | `/venv/lib/python3.11/site-packages/click/types.py:1147`     |
+|  Calls | Caller                       | Location                                                     |
+| -----: | ---------------------------- | ------------------------------------------------------------ |
+| 78,271 | `parse_tokens`               | `./blib2to3/pgen2/driver.py:114`                             |
+|     73 | `enumerate_with_length`      | `./black/lines.py:449`                                       |
+|      5 | `get_current_context`        | `/venv/lib/python3.11/site-packages/click/globals.py:20`     |
+|      1 | `__init__`                   | `/venv/lib/python3.11/site-packages/pathspec/pathspec.py:61` |
+|      1 | `_force_correct_text_stream` | `/venv/lib/python3.11/site-packages/click/_compat.py:241`    |
 
 ##### `get_code` (`<frozen importlib._bootstrap_external>:1007`)
 
@@ -738,13 +738,13 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 ##### `exec` (`<unknown>`)
 
-| Calls | Callee     | Location                                 |
-| ----: | ---------- | ---------------------------------------- |
-|    87 | `<module>` | `<string>:1`                             |
-|     1 | `<module>` | `/venv/bin/black:1`                      |
-|     1 | `<module>` | `./black/__init__.py:1`                  |
-|     1 | `<module>` | `/usr/lib/python3.11/json/__init__.py:1` |
-|     1 | `<module>` | `/usr/lib/python3.11/json/decoder.py:1`  |
+| Calls | Callee     | Location                    |
+| ----: | ---------- | --------------------------- |
+|    87 | `<module>` | `<string>:1`                |
+|     1 | `<module>` | `<frozen ntpath>:1`         |
+|     1 | `<module>` | `./_black_version.py:1`     |
+|     1 | `<module>` | `./black/__init__.py:1`     |
+|     1 | `<module>` | `./black/_width_table.py:1` |
 
 ##### `<module>` (`/venv/bin/black:1`)
 
@@ -752,15 +752,15 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | ----: | ------------------ | ---------------------------------------- |
 |     1 | `_find_and_load`   | `<frozen importlib._bootstrap>:1167`     |
 |     1 | `_handle_fromlist` | `<frozen importlib._bootstrap>:1209`     |
-|     1 | `sub`              | `/usr/lib/python3.11/re/__init__.py:178` |
 |     1 | `patched_main`     | `./black/__init__.py:1580`               |
+|     1 | `sub`              | `/usr/lib/python3.11/re/__init__.py:178` |
 
 ##### `patched_main` (`./black/__init__.py:1580`)
 
 | Calls | Callee     | Location                                                |
 | ----: | ---------- | ------------------------------------------------------- |
-|     1 | `getattr`  | `<unknown>`                                             |
 |     1 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1651` |
+|     1 | `getattr`  | `<unknown>`                                             |
 
 ##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1651`)
 
@@ -772,11 +772,11 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee                   | Location                                                |
 | ----: | ------------------------ | ------------------------------------------------------- |
-|     1 | `_detect_program_name`   | `/venv/lib/python3.11/site-packages/click/utils.py:550` |
-|     1 | `_main_shell_completion` | `/venv/lib/python3.11/site-packages/click/core.py:1619` |
-|     1 | `make_context`           | `/venv/lib/python3.11/site-packages/click/core.py:1330` |
 |     1 | `__enter__`              | `/venv/lib/python3.11/site-packages/click/core.py:553`  |
 |     1 | `__exit__`               | `/venv/lib/python3.11/site-packages/click/core.py:558`  |
+|     1 | `_detect_program_name`   | `/venv/lib/python3.11/site-packages/click/utils.py:550` |
+|     1 | `_main_shell_completion` | `/venv/lib/python3.11/site-packages/click/core.py:1619` |
+|     1 | `exit`                   | `<unknown>`                                             |
 
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:1400`)
 
@@ -786,13 +786,13 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:861`)
 
-| Calls | Callee       | Location                                               |
-| ----: | ------------ | ------------------------------------------------------ |
-|     1 | `isinstance` | `<unknown>`                                            |
-|     1 | `helper`     | `/usr/lib/python3.11/contextlib.py:287`                |
-|     1 | `__enter__`  | `/usr/lib/python3.11/contextlib.py:132`                |
-|     1 | `__enter__`  | `/venv/lib/python3.11/site-packages/click/core.py:553` |
-|     1 | `__exit__`   | `/usr/lib/python3.11/contextlib.py:141`                |
+| Calls | Callee      | Location                                               |
+| ----: | ----------- | ------------------------------------------------------ |
+|     1 | `__enter__` | `/usr/lib/python3.11/contextlib.py:132`                |
+|     1 | `__enter__` | `/venv/lib/python3.11/site-packages/click/core.py:553` |
+|     1 | `__exit__`  | `/usr/lib/python3.11/contextlib.py:141`                |
+|     1 | `__exit__`  | `/venv/lib/python3.11/site-packages/click/core.py:558` |
+|     1 | `helper`    | `/usr/lib/python3.11/contextlib.py:287`                |
 
 ##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`)
 
@@ -803,40 +803,40 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 ##### `main` (`./black/__init__.py:240`)
 
-| Calls | Callee        | Location               |
-| ----: | ------------- | ---------------------- |
-|     2 | `__init__`    | `<string>:2`           |
-|     2 | `out`         | `./black/output.py:33` |
-|     2 | `return_code` | `./black/report.py:61` |
-|     1 | `len`         | `<unknown>`            |
-|     1 | `pop`         | `<unknown>`            |
+| Calls | Callee        | Location                                                |
+| ----: | ------------- | ------------------------------------------------------- |
+|     2 | `__init__`    | `<string>:2`                                            |
+|     2 | `out`         | `./black/output.py:33`                                  |
+|     2 | `return_code` | `./black/report.py:61`                                  |
+|     1 | `__str__`     | `./black/report.py:80`                                  |
+|     1 | `echo`        | `/venv/lib/python3.11/site-packages/click/utils.py:240` |
 
 ##### `reformat_one` (`./black/__init__.py:865`)
 
-| Calls | Callee       | Location                              |
-| ----: | ------------ | ------------------------------------- |
-|     2 | `__str__`    | `/usr/lib/python3.11/pathlib.py:537`  |
-|     1 | `startswith` | `<unknown>`                           |
-|     1 | `__del__`    | `/usr/lib/python3.11/tempfile.py:604` |
-|     1 | `read`       | `./black/cache.py:60`                 |
-|     1 | `is_changed` | `./black/cache.py:101`                |
+| Calls | Callee                 | Location                              |
+| ----: | ---------------------- | ------------------------------------- |
+|     2 | `__str__`              | `/usr/lib/python3.11/pathlib.py:537`  |
+|     1 | `__del__`              | `/usr/lib/python3.11/tempfile.py:604` |
+|     1 | `done`                 | `./black/report.py:36`                |
+|     1 | `format_file_in_place` | `./black/__init__.py:922`             |
+|     1 | `is_changed`           | `./black/cache.py:101`                |
 
 ##### `format_file_in_place` (`./black/__init__.py:922`)
 
-| Calls | Callee     | Location                             |
-| ----: | ---------- | ------------------------------------ |
-|     2 | `__exit__` | `<unknown>`                          |
-|     2 | `decode`   | `<unknown>`                          |
-|     2 | `open`     | `<unknown>`                          |
-|     2 | `suffix`   | `/usr/lib/python3.11/pathlib.py:631` |
-|     1 | `read`     | `<unknown>`                          |
+| Calls | Callee         | Location                             |
+| ----: | -------------- | ------------------------------------ |
+|     2 | `__exit__`     | `<unknown>`                          |
+|     2 | `decode`       | `<unknown>`                          |
+|     2 | `open`         | `<unknown>`                          |
+|     2 | `suffix`       | `/usr/lib/python3.11/pathlib.py:631` |
+|     1 | `decode_bytes` | `./black/__init__.py:1269`           |
 
 ##### `format_file_contents` (`./black/__init__.py:1059`)
 
 | Calls | Callee                            | Location                   |
 | ----: | --------------------------------- | -------------------------- |
-|     1 | `format_str`                      | `./black/__init__.py:1168` |
 |     1 | `check_stability_and_equivalence` | `./black/__init__.py:1042` |
+|     1 | `format_str`                      | `./black/__init__.py:1168` |
 
 ##### `_format_str_once` (`./black/__init__.py:1215`)
 
@@ -846,7 +846,7 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | 22,425 | `transform_line` | `./black/linegen.py:601` |
 | 11,664 | `__str__`        | `./black/lines.py:479`   |
 | 10,764 | `visit`          | `./black/nodes.py:152`   |
-| 10,761 | `extend`         | `<unknown>`              |
+| 10,761 | `all_lines`      | `./black/lines.py:527`   |
 
 ##### `format_str` (`./black/__init__.py:1168`)
 
@@ -865,11 +865,11 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee            | Location                           |
 | ----: | ----------------- | ---------------------------------- |
-|     3 | `isinstance`      | `<unknown>`                        |
+|     3 | `__init__`        | `./blib2to3/pgen2/driver.py:108`   |
 |     3 | `endswith`        | `<unknown>`                        |
 |     3 | `generate_tokens` | `./blib2to3/pgen2/tokenize.py:554` |
 |     3 | `get_grammars`    | `./black/parsing.py:24`            |
-|     3 | `__init__`        | `./blib2to3/pgen2/driver.py:108`   |
+|     3 | `isinstance`      | `<unknown>`                        |
 
 ##### `parse_string` (`./blib2to3/pgen2/driver.py:198`)
 
@@ -884,8 +884,8 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | 85,169 | `__next__` | `./blib2to3/pgen2/driver.py:80`                |
 | 85,166 | `endswith` | `<unknown>`                                    |
 | 78,274 | `debug`    | `/usr/lib/python3.11/logging/__init__.py:1467` |
-| 78,271 | `cast`     | `/usr/lib/python3.11/typing.py:2214`           |
 | 78,271 | `addtoken` | `./blib2to3/pgen2/parse.py:230`                |
+| 78,271 | `cast`     | `/usr/lib/python3.11/typing.py:2214`           |
 
 ##### `visit` (`./black/nodes.py:152`)
 
@@ -948,8 +948,8 @@ Callees with the most calls from each function. Inlining can make callee attribu
 |   Calls | Callee      | Location                        |
 | ------: | ----------- | ------------------------------- |
 | 156,542 | `len`       | `<unknown>`                     |
-|  78,271 | `classify`  | `./blib2to3/pgen2/parse.py:324` |
 |  78,271 | `_addtoken` | `./blib2to3/pgen2/parse.py:278` |
+|  78,271 | `classify`  | `./blib2to3/pgen2/parse.py:324` |
 
 ##### `join` (`<unknown>`)
 
@@ -989,10 +989,10 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | Calls | Callee                    | Location                             |
 | ----: | ------------------------- | ------------------------------------ |
 |   364 | `get`                     | `<unknown>`                          |
-|   182 | `__init__`                | `<frozen importlib._bootstrap>:165`  |
 |   182 | `__enter__`               | `<frozen importlib._bootstrap>:169`  |
-|   182 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>:1122` |
 |   182 | `__exit__`                | `<frozen importlib._bootstrap>:173`  |
+|   182 | `__init__`                | `<frozen importlib._bootstrap>:165`  |
+|   182 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>:1122` |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>:1122`)
 
@@ -1008,8 +1008,8 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee             | Location                                     |
 | ----: | ------------------ | -------------------------------------------- |
-|   159 | `hasattr`          | `<unknown>`                                  |
 |   159 | `_verbose_message` | `<frozen importlib._bootstrap>:244`          |
+|   159 | `hasattr`          | `<unknown>`                                  |
 |   159 | `module_from_spec` | `<frozen importlib._bootstrap>:566`          |
 |   159 | `pop`              | `<unknown>`                                  |
 |   137 | `exec_module`      | `<frozen importlib._bootstrap_external>:934` |
@@ -1052,8 +1052,8 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee       | Location    |
 | ----: | ------------ | ----------- |
-|     2 | `isinstance` | `<unknown>` |
 |     2 | `compile`    | `<unknown>` |
+|     2 | `isinstance` | `<unknown>` |
 
 ##### `getattr` (`<unknown>`)
 
@@ -1082,18 +1082,18 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | ----: | ------------ | ----------------------------------------- |
 | 2,538 | `isinstance` | `<unknown>`                               |
 |   128 | `__and__`    | `/usr/lib/python3.11/enum.py:1504`        |
-|    64 | `len`        | `<unknown>`                               |
-|    64 | `isstring`   | `/usr/lib/python3.11/re/_compiler.py:568` |
 |    64 | `compile`    | `/usr/lib/python3.11/re/_compiler.py:738` |
+|    64 | `isstring`   | `/usr/lib/python3.11/re/_compiler.py:568` |
+|    64 | `len`        | `<unknown>`                               |
 
 ##### `compile` (`/usr/lib/python3.11/re/_compiler.py:738`)
 
 | Calls | Callee     | Location                                  |
 | ----: | ---------- | ----------------------------------------- |
 |   128 | `groups`   | `/usr/lib/python3.11/re/_parser.py:79`    |
-|    64 | `isstring` | `/usr/lib/python3.11/re/_compiler.py:568` |
-|    64 | `parse`    | `/usr/lib/python3.11/re/_parser.py:970`   |
 |    64 | `_code`    | `/usr/lib/python3.11/re/_compiler.py:571` |
+|    64 | `compile`  | `<unknown>`                               |
+|    64 | `isstring` | `/usr/lib/python3.11/re/_compiler.py:568` |
 |    64 | `items`    | `<unknown>`                               |
 
 ##### `compile` (`/usr/lib/python3.11/re/__init__.py:225`)
@@ -1119,8 +1119,8 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee       | Location                                |
 | ----: | ------------ | --------------------------------------- |
-|    64 | `__init__`   | `/usr/lib/python3.11/re/_parser.py:222` |
 |    64 | `__init__`   | `/usr/lib/python3.11/re/_parser.py:73`  |
+|    64 | `__init__`   | `/usr/lib/python3.11/re/_parser.py:222` |
 |    64 | `_parse_sub` | `/usr/lib/python3.11/re/_parser.py:447` |
 |    64 | `fix_flags`  | `/usr/lib/python3.11/re/_parser.py:954` |
 
@@ -1148,10 +1148,10 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 | Calls | Callee                      | Location                            |
 | ----: | --------------------------- | ----------------------------------- |
-|    55 | `isinstance`                | `<unknown>`                         |
 |    55 | `hasattr`                   | `<unknown>`                         |
-|    10 | `format`                    | `<unknown>`                         |
+|    55 | `isinstance`                | `<unknown>`                         |
 |    10 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>:233` |
+|    10 | `format`                    | `<unknown>`                         |
 
 ##### `isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py:1734`)
 
@@ -1164,13 +1164,13 @@ Callees with the most calls from each function. Inlining can make callee attribu
 
 ##### `get_code` (`<frozen importlib._bootstrap_external>:1007`)
 
-| Calls | Callee                | Location                                      |
-| ----: | --------------------- | --------------------------------------------- |
-|   137 | `_verbose_message`    | `<frozen importlib._bootstrap>:244`           |
-|   137 | `cache_from_source`   | `<frozen importlib._bootstrap_external>:437`  |
-|   137 | `_check_name_wrapper` | `<frozen importlib._bootstrap_external>:599`  |
-|   137 | `path_stats`          | `<frozen importlib._bootstrap_external>:1146` |
-|   137 | `get_data`            | `<frozen importlib._bootstrap_external>:1127` |
+| Calls | Callee                    | Location                                     |
+| ----: | ------------------------- | -------------------------------------------- |
+|   137 | `_check_name_wrapper`     | `<frozen importlib._bootstrap_external>:599` |
+|   137 | `_classify_pyc`           | `<frozen importlib._bootstrap_external>:642` |
+|   137 | `_compile_bytecode`       | `<frozen importlib._bootstrap_external>:727` |
+|   137 | `_validate_timestamp_pyc` | `<frozen importlib._bootstrap_external>:675` |
+|   137 | `_verbose_message`        | `<frozen importlib._bootstrap>:244`          |
 
 ##### `_find_spec` (`<frozen importlib._bootstrap>:1056`)
 
@@ -1178,14 +1178,14 @@ Callees with the most calls from each function. Inlining can make callee attribu
 | ----: | ----------- | ------------------------------------------------------------------- |
 |   673 | `__enter__` | `<frozen importlib._bootstrap>:1028`                                |
 |   673 | `__exit__`  | `<frozen importlib._bootstrap>:1032`                                |
-|   176 | `find_spec` | `/venv/lib/python3.11/site-packages/_distutils_hack/__init__.py:89` |
 |   176 | `find_spec` | `<frozen importlib._bootstrap>:748`                                 |
+|   176 | `find_spec` | `/venv/lib/python3.11/site-packages/_distutils_hack/__init__.py:89` |
 |   161 | `find_spec` | `<frozen importlib._bootstrap>:922`                                 |
 
 ##### `_code` (`/usr/lib/python3.11/re/_compiler.py:571`)
 
 | Calls | Callee          | Location                                  |
 | ----: | --------------- | ----------------------------------------- |
-|    64 | `append`        | `<unknown>`                               |
-|    64 | `_compile_info` | `/usr/lib/python3.11/re/_compiler.py:509` |
 |    64 | `_compile`      | `/usr/lib/python3.11/re/_compiler.py:37`  |
+|    64 | `_compile_info` | `/usr/lib/python3.11/re/_compiler.py:509` |
+|    64 | `append`        | `<unknown>`                               |

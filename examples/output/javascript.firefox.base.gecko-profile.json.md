@@ -872,9 +872,9 @@ Categories accounting for at least 1.0% of self time.
 | 99.9% | 4.00s | `0x27744`              | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 | 99.9% | 4.00s | `0x27818`              | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 | 99.9% | 4.00s | `0xbe998`              | `file:///opt/firefox/firefox-bin`         |
-| 99.4% | 3.98s | `0x48b1654`            | `file:///opt/firefox/libxul.so`           |
-| 99.4% | 3.98s | `0x48ad430`            | `file:///opt/firefox/libxul.so`           |
 | 99.4% | 3.98s | `0x48ad2bc`            | `file:///opt/firefox/libxul.so`           |
+| 99.4% | 3.98s | `0x48ad430`            | `file:///opt/firefox/libxul.so`           |
+| 99.4% | 3.98s | `0x48b1654`            | `file:///opt/firefox/libxul.so`           |
 | 94.7% | 3.79s | `0x368623c`            | `file:///opt/firefox/libxul.so`           |
 | 94.4% | 3.78s | `0x3ae1854`            | `file:///opt/firefox/libxul.so`           |
 | 87.9% | 3.52s | `0x5984f1c`            | `file:///opt/firefox/libxul.so`           |
@@ -899,9 +899,9 @@ Categories accounting for at least 1.0% of self time.
 | 29.0% |   1.16s | `Fc.visit`              | `./node_modules/d3/dist/d3.min.js:2:105700` |
 | 21.7% | 869.1ms | `d`                     | `./node_modules/d3/dist/d3.min.js:2:223501` |
 | 21.2% | 848.8ms | `f`                     | `./node_modules/d3/dist/d3.min.js:2:233452` |
-| 17.9% | 715.9ms | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 17.9% | 715.9ms | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 17.9% | 715.9ms | `i`                     | `./node_modules/d3/dist/d3.min.js:2:76807`  |
+| 17.9% | 715.9ms | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 17.9% | 715.9ms | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 17.7% | 707.4ms | `iu/o/<`                | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 12.2% | 490.2ms | `a`                     | `./node_modules/d3/dist/d3.min.js:2:231005` |
 |  8.8% | 351.0ms | `each`                  | `./node_modules/d3/dist/d3.min.js:2:25558`  |
@@ -927,18 +927,18 @@ Categories accounting for at least 1.0% of self time.
 | 18.9% | 754.6ms | `map`                            | `self-hosted:125:18`                                                               |
 |  9.4% | 375.4ms | `forEach`                        | `self-hosted:107:22`                                                               |
 |  1.5% |  59.6ms | `loadMessagesFromAllProviders`   | `resource:///modules/asrouter/ASRouter.sys.mjs:1033:37`                            |
-|  0.8% |  30.7ms | `95/b.Identifier`                | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705`                       |
 |  0.8% |  30.7ms | `94/e.prototype.eval/<`          | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339`                       |
+|  0.8% |  30.7ms | `95/b.Identifier`                | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705`                       |
 |  0.7% |  29.5ms | `createContextWithTimeout/get/<` | `resource://messaging-system/targeting/Targeting.sys.mjs:118:34`                   |
 |  0.7% |  29.5ms | `get`                            | `resource://messaging-system/targeting/Targeting.sys.mjs:116:10`                   |
 |  0.7% |  26.4ms | `#execute`                       | `chrome://remote/content/marionette/driver.sys.mjs:4427:17`                        |
 |  0.6% |  24.1ms | `93/d.prototype._eval/<`         | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:3655`                       |
 |  0.5% |  20.5ms | `(anonymous)`                    | `resource://gre/modules/extensionProcessScriptLoader.js`                           |
-|  0.5% |  19.6ms | `get`                            | `resource://messaging-system/targeting/Targeting.sys.mjs:173:12`                   |
 |  0.5% |  19.6ms | `get`                            | `resource://messaging-system/targeting/Targeting.sys.mjs:69:14`                    |
+|  0.5% |  19.6ms | `get`                            | `resource://messaging-system/targeting/Targeting.sys.mjs:173:12`                   |
 |  0.5% |  18.7ms | `pprint`                         | `chrome://remote/content/shared/Format.sys.mjs:41:23`                              |
 |  0.5% |  18.7ms | `postMessage`                    | `resource://gre/modules/PromiseWorker.sys.mjs:323:38`                              |
-|  0.4% |  16.4ms | `init`                           | `resource://gre/modules/ExtensionProcessScript.sys.mjs:88:7`                       |
+|  0.4% |  16.4ms | `(anonymous)`                    | `resource://gre/modules/ExtensionProcessScript.sys.mjs`                            |
 
 ###### JIT
 
@@ -981,12 +981,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | --------- | --------------------------------- |
 | 100.0% | 4.00s | `0xbe998` | `file:///opt/firefox/firefox-bin` |
 
-###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
+###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
 
-|      % |  Time | Caller      | Location                        |
-| -----: | ----: | ----------- | ------------------------------- |
-| 100.0% | 3.98s | `0x48ad430` | `file:///opt/firefox/libxul.so` |
-|  84.9% | 3.38s | `0x4ca27c4` | `file:///opt/firefox/libxul.so` |
+|     % |    Time | Caller      | Location                        |
+| ----: | ------: | ----------- | ------------------------------- |
+| 84.9% |   3.38s | `0x4479404` | `file:///opt/firefox/libxul.so` |
+| 15.1% | 601.0ms | `0x4e126d8` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
 
@@ -994,12 +994,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------- | ------------------------------- |
 | 100.0% | 3.98s | `0x48ad2bc` | `file:///opt/firefox/libxul.so` |
 
-###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
+###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
 
-|     % |    Time | Caller      | Location                        |
-| ----: | ------: | ----------- | ------------------------------- |
-| 84.9% |   3.38s | `0x4479404` | `file:///opt/firefox/libxul.so` |
-| 15.1% | 601.0ms | `0x4e126d8` | `file:///opt/firefox/libxul.so` |
+|      % |  Time | Caller      | Location                        |
+| -----: | ----: | ----------- | ------------------------------- |
+| 100.0% | 3.98s | `0x48ad430` | `file:///opt/firefox/libxul.so` |
+|  84.9% | 3.38s | `0x4ca27c4` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x368623c` (`file:///opt/firefox/libxul.so`)
 
@@ -1175,11 +1175,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  2.1% |  15.8ms | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
 |  1.2% |   9.3ms | `chartLayouts`  | `./workload.mjs:116:24`                     |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
 
-|      % |    Time | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% | 715.9ms | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
+|     % |    Time | Caller          | Location                                    |
+| ----: | ------: | --------------- | ------------------------------------------- |
+| 96.9% | 693.8ms | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
+|  3.1% |  22.1ms | `js::RunScript` | `<unknown>`                                 |
 
 ###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
@@ -1188,12 +1189,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 97.8% | 700.2ms | `map`           | `self-hosted:125:18` |
 |  2.2% |  15.7ms | `js::RunScript` | `<unknown>`          |
 
-###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
 
-|     % |    Time | Caller          | Location                                    |
-| ----: | ------: | --------------- | ------------------------------------------- |
-| 96.9% | 693.8ms | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
-|  3.1% |  22.1ms | `js::RunScript` | `<unknown>`                                 |
+|      % |    Time | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% | 715.9ms | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -1355,17 +1355,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  8.2% |  3.6ms | `translateMessages`            | `resource:///modules/asrouter/OnboardingMessageProvider.sys.mjs:3609:26` |
 |  2.0% |  0.9ms | `_setTimeoutOrIsInterval`      | `resource://gre/modules/Timer.sys.mjs:37:33`                             |
 
-###### `95/b.Identifier` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705`)
-
-|      % |   Time | Caller                  | Location                                                     |
-| -----: | -----: | ----------------------- | ------------------------------------------------------------ |
-| 100.0% | 30.7ms | `94/e.prototype.eval/<` | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339` |
-
 ###### `94/e.prototype.eval/<` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339`)
 
 |      % |   Time | Caller      | Location                        |
 | -----: | -----: | ----------- | ------------------------------- |
 | 100.0% | 30.7ms | `0x35a2a54` | `file:///opt/firefox/libxul.so` |
+
+###### `95/b.Identifier` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705`)
+
+|      % |   Time | Caller                  | Location                                                     |
+| -----: | -----: | ----------------------- | ------------------------------------------------------------ |
+| 100.0% | 30.7ms | `94/e.prototype.eval/<` | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339` |
 
 ###### `0x20608246e4f0` (`<unknown>`)
 
@@ -1451,17 +1451,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ---------- | ------------------------------------------- |
 | 100.0% | 20.1ms | `Fc.visit` | `./node_modules/d3/dist/d3.min.js:2:105700` |
 
-###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:173:12`)
-
-|      % |   Time | Caller | Location                                                        |
-| -----: | -----: | ------ | --------------------------------------------------------------- |
-| 100.0% | 19.6ms | `get`  | `resource://messaging-system/targeting/Targeting.sys.mjs:69:14` |
-
 ###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:69:14`)
 
 |      % |   Time | Caller          | Location    |
 | -----: | -----: | --------------- | ----------- |
 | 100.0% | 19.6ms | `js::RunScript` | `<unknown>` |
+
+###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:173:12`)
+
+|      % |   Time | Caller | Location                                                        |
+| -----: | -----: | ------ | --------------------------------------------------------------- |
+| 100.0% | 19.6ms | `get`  | `resource://messaging-system/targeting/Targeting.sys.mjs:69:14` |
 
 ###### `0x2060824783b4` (`<unknown>`)
 
@@ -1509,11 +1509,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------ | ------------------------------------------ |
 | 100.0% | 17.8ms | `p`    | `./node_modules/d3/dist/d3.min.js:2:77577` |
 
-###### `init` (`resource://gre/modules/ExtensionProcessScript.sys.mjs:88:7`)
+###### `(anonymous)` (`resource://gre/modules/ExtensionProcessScript.sys.mjs`)
 
-|      % |   Time | Caller        | Location                                                |
-| -----: | -----: | ------------- | ------------------------------------------------------- |
-| 100.0% | 16.4ms | `(anonymous)` | `resource://gre/modules/ExtensionProcessScript.sys.mjs` |
+|      % |   Time | Caller          | Location    |
+| -----: | -----: | --------------- | ----------- |
+| 100.0% | 16.4ms | `js::RunScript` | `<unknown>` |
 
 ###### `0x206082648770` (`<unknown>`)
 
@@ -1544,6 +1544,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | --------- | ----------------------------------------- |
 | 100.0% | 4.00s | `0x27818` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 
+###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
+
+|      % |  Time | Callee      | Location                        |
+| -----: | ----: | ----------- | ------------------------------- |
+| 100.0% | 3.98s | `0x48ad430` | `file:///opt/firefox/libxul.so` |
+
+###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
+
+|      % |  Time | Callee      | Location                        |
+| -----: | ----: | ----------- | ------------------------------- |
+| 100.0% | 3.98s | `0x48b1654` | `file:///opt/firefox/libxul.so` |
+
 ###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
 
 |     % |    Time | Callee      | Location                        |
@@ -1552,18 +1564,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 84.9% |   3.38s | `0x4479404` | `file:///opt/firefox/libxul.so` |
 | 14.7% | 586.1ms | `0x36856a8` | `file:///opt/firefox/libxul.so` |
 | <0.1% |   0.1ms | `0x3685688` | `file:///opt/firefox/libxul.so` |
-
-###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
-
-|      % |  Time | Callee      | Location                        |
-| -----: | ----: | ----------- | ------------------------------- |
-| 100.0% | 3.98s | `0x48b1654` | `file:///opt/firefox/libxul.so` |
-
-###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
-
-|      % |  Time | Callee      | Location                        |
-| -----: | ----: | ----------- | ------------------------------- |
-| 100.0% | 3.98s | `0x48ad430` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x368623c` (`file:///opt/firefox/libxul.so`)
 
@@ -1637,8 +1637,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | --------------------------- | ---------------------------------------------------------------------------------- |
 | 92.8% | 3.12s | `receiveMessage`            | `chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:203:23` |
 | 92.7% | 3.12s | `evaluate.sandbox/promise<` | `chrome://remote/content/marionette/evaluate.sys.mjs:103:29`                       |
-| 92.6% | 3.11s | `(anonymous)`               | `./:1:10`                                                                          |
 | 92.6% | 3.11s | `(anonymous)`               | `./`                                                                               |
+| 92.6% | 3.11s | `(anonymous)`               | `./:1:10`                                                                          |
 | 91.9% | 3.09s | `(anonymous)`               | `./ line 4 > injectedScript`                                                       |
 
 ###### `0x4551000` (`file:///opt/firefox/libxul.so`)
@@ -1777,20 +1777,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.7% |   5.3ms | `globalThis.buildAndRetainDom/chartLayouts/points<` | `./workload.mjs:157:29`                     |
 |  0.4% |   3.3ms | `globalThis.buildAndRetainDom/chartLayouts/links<`  | `./workload.mjs:139:12`                     |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|     % |    Time | Callee           | Location                                   |
-| ----: | ------: | ---------------- | ------------------------------------------ |
-| 98.8% | 707.4ms | `iu/o/<`         | `./node_modules/d3/dist/d3.min.js:2:77113` |
-|  0.8% |   5.7ms | `0x2060824750bc` | `<unknown>`                                |
-|  0.4% |   2.8ms | `0x20608253c7c0` | `<unknown>`                                |
-
-###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
-
-|      % |    Time | Callee | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 715.9ms | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
-
 ###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
 
 |     % |    Time | Callee          | Location                        |
@@ -1798,6 +1784,20 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 94.3% | 675.0ms | `map`           | `self-hosted:125:18`            |
 |  3.1% |  22.3ms | `0x410d548`     | `file:///opt/firefox/libxul.so` |
 |  2.6% |  18.6ms | `js::RunScript` | `<unknown>`                     |
+
+###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
+
+|      % |    Time | Callee | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 715.9ms | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|     % |    Time | Callee           | Location                                   |
+| ----: | ------: | ---------------- | ------------------------------------------ |
+| 98.8% | 707.4ms | `iu/o/<`         | `./node_modules/d3/dist/d3.min.js:2:77113` |
+|  0.8% |   5.7ms | `0x2060824750bc` | `<unknown>`                                |
+|  0.4% |   2.8ms | `0x20608253c7c0` | `<unknown>`                                |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -1967,18 +1967,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  9.4% |  4.1ms | `0x382a994` | `file:///opt/firefox/libxul.so` |
 |  1.8% |  0.8ms | `0x382a96c` | `file:///opt/firefox/libxul.so` |
 
+###### `94/e.prototype.eval/<` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339`)
+
+|      % |   Time | Callee            | Location                                                     |
+| -----: | -----: | ----------------- | ------------------------------------------------------------ |
+| 100.0% | 30.7ms | `95/b.Identifier` | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705` |
+
 ###### `95/b.Identifier` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705`)
 
 |     % |   Time | Callee                | Location                                                     |
 | ----: | -----: | --------------------- | ------------------------------------------------------------ |
 | 96.2% | 29.5ms | `js::RunScript`       | `<unknown>`                                                  |
 |  3.8% |  1.2ms | `94/e.prototype.eval` | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4286` |
-
-###### `94/e.prototype.eval/<` (`moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:4339`)
-
-|      % |   Time | Callee            | Location                                                     |
-| -----: | -----: | ----------------- | ------------------------------------------------------------ |
-| 100.0% | 30.7ms | `95/b.Identifier` | `moz-src:///toolkit/components/utils/mozjexl.sys.mjs:1:5705` |
 
 ###### `0x20608246e4f0` (`<unknown>`)
 
@@ -2059,17 +2059,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------- | ------------------------------- |
 | 100.0% | 20.5ms | `0x410d548` | `file:///opt/firefox/libxul.so` |
 
-###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:173:12`)
-
-|      % |   Time | Callee          | Location    |
-| -----: | -----: | --------------- | ----------- |
-| 100.0% | 19.6ms | `js::RunScript` | `<unknown>` |
-
 ###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:69:14`)
 
 |      % |   Time | Callee | Location                                                         |
 | -----: | -----: | ------ | ---------------------------------------------------------------- |
 | 100.0% | 19.6ms | `get`  | `resource://messaging-system/targeting/Targeting.sys.mjs:173:12` |
+
+###### `get` (`resource://messaging-system/targeting/Targeting.sys.mjs:173:12`)
+
+|      % |   Time | Callee          | Location    |
+| -----: | -----: | --------------- | ----------- |
+| 100.0% | 19.6ms | `js::RunScript` | `<unknown>` |
 
 ###### `pprint` (`chrome://remote/content/shared/Format.sys.mjs:41:23`)
 
@@ -2108,12 +2108,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 22.5% | 4.0ms | `0x4dc6e18` | `file:///opt/firefox/libxul.so` |
 |  5.1% | 0.9ms | `0x4dc6e98` | `file:///opt/firefox/libxul.so` |
 
-###### `init` (`resource://gre/modules/ExtensionProcessScript.sys.mjs:88:7`)
+###### `(anonymous)` (`resource://gre/modules/ExtensionProcessScript.sys.mjs`)
 
-|     % |   Time | Callee          | Location                                                       |
-| ----: | -----: | --------------- | -------------------------------------------------------------- |
-| 73.1% | 12.0ms | `initExtension` | `resource://gre/modules/ExtensionProcessScript.sys.mjs:247:16` |
-| 26.9% |  4.4ms | `0x410d548`     | `file:///opt/firefox/libxul.so`                                |
+|      % |   Time | Callee | Location                                                     |
+| -----: | -----: | ------ | ------------------------------------------------------------ |
+| 100.0% | 16.4ms | `init` | `resource://gre/modules/ExtensionProcessScript.sys.mjs:88:7` |
 
 ###### `0x206082648770` (`<unknown>`)
 
@@ -2205,10 +2204,10 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |       9 | `0x9d1f0`   | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 | <0.1% |       8 | `0x331ab9c` | `file:///opt/firefox/libxul.so`           |
 | <0.1% |       7 | `0x9d200`   | `file:///lib/aarch64-linux-gnu/libc.so.6` |
-| <0.1% |       6 | `0x9e620`   | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 | <0.1% |       6 | `0x389fcb4` | `file:///opt/firefox/libxul.so`           |
-| <0.1% |       5 | `0x3327258` | `file:///opt/firefox/libxul.so`           |
+| <0.1% |       6 | `0x9e620`   | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 | <0.1% |       5 | `0x3324578` | `file:///opt/firefox/libxul.so`           |
+| <0.1% |       5 | `0x3327258` | `file:///opt/firefox/libxul.so`           |
 
 ###### Third-party
 
@@ -2223,17 +2222,17 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |      13 | `kc`            | `./node_modules/d3/dist/d3.min.js:2:101413` |
 |  0.1% |       9 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
 | <0.1% |       5 | `l`             | `./node_modules/d3/dist/d3.min.js:2:233647` |
-| <0.1% |       3 | `Ot/<`          | `./node_modules/d3/dist/d3.min.js:2:16259`  |
 | <0.1% |       3 | `Fc.addAll`     | `./node_modules/d3/dist/d3.min.js:2:103106` |
+| <0.1% |       3 | `Ot/<`          | `./node_modules/d3/dist/d3.min.js:2:16259`  |
 | <0.1% |       3 | `p`             | `./node_modules/d3/dist/d3.min.js:2:77577`  |
+| <0.1% |       2 | `J`             | `./node_modules/d3/dist/d3.min.js:2:8205`   |
+| <0.1% |       2 | `au`            | `./node_modules/d3/dist/d3.min.js:2:79111`  |
 | <0.1% |       2 | `data`          | `./node_modules/d3/dist/d3.min.js:2:23459`  |
 | <0.1% |       2 | `h`             | `./node_modules/d3/dist/d3.min.js:2:223150` |
-| <0.1% |       2 | `au`            | `./node_modules/d3/dist/d3.min.js:2:79111`  |
-| <0.1% |       2 | `J`             | `./node_modules/d3/dist/d3.min.js:2:8205`   |
-| <0.1% |       1 | `append/<`      | `./node_modules/d3/dist/d3.min.js:2:26793`  |
-| <0.1% |       1 | `cf/r<`         | `./node_modules/d3/dist/d3.min.js:2:109041` |
-| <0.1% |       1 | `each`          | `./node_modules/d3/dist/d3.min.js:2:25558`  |
-| <0.1% |       1 | `hn/<`          | `./node_modules/d3/dist/d3.min.js:2:18176`  |
+| <0.1% |       1 | `A`             | `./node_modules/d3/dist/d3.min.js:2:4192`   |
+| <0.1% |       1 | `Fg`            | `./node_modules/d3/dist/d3.min.js:2:156969` |
+| <0.1% |       1 | `Fg/u/o<`       | `./node_modules/d3/dist/d3.min.js:2:157160` |
+| <0.1% |       1 | `Gd`            | `./node_modules/d3/dist/d3.min.js:2:140014` |
 
 ##### Lines
 
@@ -2299,13 +2298,13 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       5 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `Ot/<` (`./node_modules/d3/dist/d3.min.js:2:16259`)
+###### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103106`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103106`)
+###### `Ot/<` (`./node_modules/d3/dist/d3.min.js:2:16259`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
@@ -2316,6 +2315,18 @@ Lines with the largest contribution to each function's self samples.
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       3 | `./node_modules/d3/dist/d3.min.js:2` |
+
+###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
+
+###### `au` (`./node_modules/d3/dist/d3.min.js:2:79111`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
 
 ###### `data` (`./node_modules/d3/dist/d3.min.js:2:23459`)
 
@@ -2329,37 +2340,25 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `au` (`./node_modules/d3/dist/d3.min.js:2:79111`)
-
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
-
-###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
-
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       2 | `./node_modules/d3/dist/d3.min.js:2` |
-
-###### `append/<` (`./node_modules/d3/dist/d3.min.js:2:26793`)
+###### `A` (`./node_modules/d3/dist/d3.min.js:2:4192`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `cf/r<` (`./node_modules/d3/dist/d3.min.js:2:109041`)
+###### `Fg` (`./node_modules/d3/dist/d3.min.js:2:156969`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
+###### `Fg/u/o<` (`./node_modules/d3/dist/d3.min.js:2:157160`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
 | 100.0% |       1 | `./node_modules/d3/dist/d3.min.js:2` |
 
-###### `hn/<` (`./node_modules/d3/dist/d3.min.js:2:18176`)
+###### `Gd` (`./node_modules/d3/dist/d3.min.js:2:140014`)
 
 |      % | Samples | Location                             |
 | -----: | ------: | ------------------------------------ |
@@ -2465,26 +2464,26 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller     | Location                          |
 | ----: | ------: | ---------- | --------------------------------- |
 | 68.4% |      13 | `0x10a744` | `file:///opt/firefox/firefox-bin` |
-| 15.8% |       3 | `0x3dc18`  | `file:///opt/firefox/firefox-bin` |
 | 15.8% |       3 | `0x10a574` | `file:///opt/firefox/firefox-bin` |
+| 15.8% |       3 | `0x3dc18`  | `file:///opt/firefox/firefox-bin` |
 
 ###### `0x9d208` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Caller      | Location                          |
 | ----: | ------: | ----------- | --------------------------------- |
 | 47.1% |       8 | `0x3ff5794` | `file:///opt/firefox/libxul.so`   |
-| 11.8% |       2 | `0x851c1ec` | `file:///opt/firefox/libxul.so`   |
-| 11.8% |       2 | `0x6e144`   | `file:///opt/firefox/firefox-bin` |
 | 11.8% |       2 | `0x440304c` | `file:///opt/firefox/libxul.so`   |
-|  5.9% |       1 | `0x7df30`   | `file:///opt/firefox/firefox-bin` |
+| 11.8% |       2 | `0x6e144`   | `file:///opt/firefox/firefox-bin` |
+| 11.8% |       2 | `0x851c1ec` | `file:///opt/firefox/libxul.so`   |
+|  5.9% |       1 | `0x3348f30` | `file:///opt/firefox/libxul.so`   |
 
 ###### `0x39ab9cc` (`file:///opt/firefox/libxul.so`)
 
 |     % | Samples | Caller      | Location                        |
 | ----: | ------: | ----------- | ------------------------------- |
 | 61.5% |       8 | `0x3994178` | `file:///opt/firefox/libxul.so` |
+|  7.7% |       1 | `0x39925a0` | `file:///opt/firefox/libxul.so` |
 |  7.7% |       1 | `0x399290c` | `file:///opt/firefox/libxul.so` |
-|  7.7% |       1 | `0x39aa124` | `file:///opt/firefox/libxul.so` |
 |  7.7% |       1 | `0x3993578` | `file:///opt/firefox/libxul.so` |
 |  7.7% |       1 | `0x3994504` | `file:///opt/firefox/libxul.so` |
 
@@ -2522,8 +2521,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ----------- | --------------------------------- |
 | 44.4% |       4 | `0x3554b24` | `file:///opt/firefox/libxul.so`   |
 | 33.3% |       3 | `0x6e144`   | `file:///opt/firefox/firefox-bin` |
-| 11.1% |       1 | `0x46f4448` | `file:///opt/firefox/libxul.so`   |
 | 11.1% |       1 | `0x3ff5794` | `file:///opt/firefox/libxul.so`   |
+| 11.1% |       1 | `0x46f4448` | `file:///opt/firefox/libxul.so`   |
 
 ###### `Fc.visitAfter` (`./node_modules/d3/dist/d3.min.js:2:106068`)
 
@@ -2537,28 +2536,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller      | Location                        |
 | ----: | ------: | ----------- | ------------------------------- |
 | 50.0% |       4 | `0x373d4a8` | `file:///opt/firefox/libxul.so` |
-| 25.0% |       2 | `0x373b710` | `file:///opt/firefox/libxul.so` |
 | 25.0% |       2 | `0x37366bc` | `file:///opt/firefox/libxul.so` |
+| 25.0% |       2 | `0x373b710` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x9d200` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
 |     % | Samples | Caller      | Location                        |
 | ----: | ------: | ----------- | ------------------------------- |
 | 42.9% |       3 | `0x440304c` | `file:///opt/firefox/libxul.so` |
-| 14.3% |       1 | `0x440159c` | `file:///opt/firefox/libxul.so` |
 | 14.3% |       1 | `0x4400d58` | `file:///opt/firefox/libxul.so` |
 | 14.3% |       1 | `0x440136c` | `file:///opt/firefox/libxul.so` |
+| 14.3% |       1 | `0x440159c` | `file:///opt/firefox/libxul.so` |
 | 14.3% |       1 | `0x851c1ec` | `file:///opt/firefox/libxul.so` |
-
-###### `0x9e620` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|     % | Samples | Caller      | Location                          |
-| ----: | ------: | ----------- | --------------------------------- |
-| 33.3% |       2 | `0x39bf8e8` | `file:///opt/firefox/libxul.so`   |
-| 16.7% |       1 | `0x3dd9c`   | `file:///opt/firefox/firefox-bin` |
-| 16.7% |       1 | `0x64788`   | `file:///opt/firefox/firefox-bin` |
-| 16.7% |       1 | `0x7bebc`   | `file:///opt/firefox/firefox-bin` |
-| 16.7% |       1 | `0x3551ce4` | `file:///opt/firefox/libxul.so`   |
 
 ###### `0x389fcb4` (`file:///opt/firefox/libxul.so`)
 
@@ -2566,11 +2555,15 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |       6 | `0x3f49580` | `file:///opt/firefox/libxul.so` |
 
-###### `0x3327258` (`file:///opt/firefox/libxul.so`)
+###### `0x9e620` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
 
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |       5 | `0x3326610` | `file:///opt/firefox/libxul.so` |
+|     % | Samples | Caller      | Location                          |
+| ----: | ------: | ----------- | --------------------------------- |
+| 33.3% |       2 | `0x39bf8e8` | `file:///opt/firefox/libxul.so`   |
+| 16.7% |       1 | `0x3551ce4` | `file:///opt/firefox/libxul.so`   |
+| 16.7% |       1 | `0x3dd9c`   | `file:///opt/firefox/firefox-bin` |
+| 16.7% |       1 | `0x64788`   | `file:///opt/firefox/firefox-bin` |
+| 16.7% |       1 | `0x7bebc`   | `file:///opt/firefox/firefox-bin` |
 
 ###### `0x3324578` (`file:///opt/firefox/libxul.so`)
 
@@ -2579,17 +2572,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 60.0% |       3 | `0x334dcbc` | `file:///opt/firefox/libxul.so` |
 | 40.0% |       2 | `0x3718bb8` | `file:///opt/firefox/libxul.so` |
 
+###### `0x3327258` (`file:///opt/firefox/libxul.so`)
+
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |       5 | `0x3326610` | `file:///opt/firefox/libxul.so` |
+
 ###### `l` (`./node_modules/d3/dist/d3.min.js:2:233647`)
 
 |      % | Samples | Caller          | Location                                    |
 | -----: | ------: | --------------- | ------------------------------------------- |
 | 100.0% |       5 | `Fc.visitAfter` | `./node_modules/d3/dist/d3.min.js:2:106068` |
-
-###### `Ot/<` (`./node_modules/d3/dist/d3.min.js:2:16259`)
-
-|      % | Samples | Caller          | Location    |
-| -----: | ------: | --------------- | ----------- |
-| 100.0% |       3 | `js::RunScript` | `<unknown>` |
 
 ###### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103106`)
 
@@ -2597,11 +2590,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |       3 | `$c`   | `./node_modules/d3/dist/d3.min.js:2:102069` |
 
+###### `Ot/<` (`./node_modules/d3/dist/d3.min.js:2:16259`)
+
+|      % | Samples | Caller          | Location    |
+| -----: | ------: | --------------- | ----------- |
+| 100.0% |       3 | `js::RunScript` | `<unknown>` |
+
 ###### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
 
 |      % | Samples | Caller    | Location             |
 | -----: | ------: | --------- | -------------------- |
 | 100.0% |       3 | `forEach` | `self-hosted:107:22` |
+
+###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
+
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       2 | `d`    | `./node_modules/d3/dist/d3.min.js:2:223501` |
+
+###### `au` (`./node_modules/d3/dist/d3.min.js:2:79111`)
+
+|      % | Samples | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% |       2 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
 ###### `data` (`./node_modules/d3/dist/d3.min.js:2:23459`)
 
@@ -2615,41 +2626,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |       2 | `d`    | `./node_modules/d3/dist/d3.min.js:2:223501` |
 
-###### `au` (`./node_modules/d3/dist/d3.min.js:2:79111`)
+###### `A` (`./node_modules/d3/dist/d3.min.js:2:4192`)
 
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       2 | `iu/o/<` | `./node_modules/d3/dist/d3.min.js:2:77113` |
+|      % | Samples | Caller | Location                                  |
+| -----: | ------: | ------ | ----------------------------------------- |
+| 100.0% |       1 | `get`  | `./node_modules/d3/dist/d3.min.js:2:3756` |
 
-###### `J` (`./node_modules/d3/dist/d3.min.js:2:8205`)
-
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       2 | `d`    | `./node_modules/d3/dist/d3.min.js:2:223501` |
-
-###### `append/<` (`./node_modules/d3/dist/d3.min.js:2:26793`)
-
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |       1 | `select` | `./node_modules/d3/dist/d3.min.js:2:22328` |
-
-###### `cf/r<` (`./node_modules/d3/dist/d3.min.js:2:109041`)
+###### `Fg` (`./node_modules/d3/dist/d3.min.js:2:156969`)
 
 |      % | Samples | Caller | Location                                    |
 | -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |       1 | `M`    | `./node_modules/d3/dist/d3.min.js:2:109958` |
+| 100.0% |       1 | `t`    | `./node_modules/d3/dist/d3.min.js:2:257469` |
 
-###### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
+###### `Fg/u/o<` (`./node_modules/d3/dist/d3.min.js:2:157160`)
 
-|      % | Samples | Caller | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% |       1 | `attr` | `./node_modules/d3/dist/d3.min.js:2:25709` |
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |       1 | `u`    | `./node_modules/d3/dist/d3.min.js:2:157024` |
 
-###### `hn/<` (`./node_modules/d3/dist/d3.min.js:2:18176`)
+###### `Gd` (`./node_modules/d3/dist/d3.min.js:2:140014`)
 
-|      % | Samples | Caller | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% |       1 | `each` | `./node_modules/d3/dist/d3.min.js:2:25558` |
+|      % | Samples | Caller         | Location                |
+| -----: | ------: | -------------- | ----------------------- |
+| 100.0% |       1 | `chartLayouts` | `./workload.mjs:116:24` |
 
 #### Total samples
 
@@ -2666,23 +2665,23 @@ Categories accounting for at least 1.0% of self samples.
 | 99.8% |  16,395 | `0x27744`              | `file:///lib/aarch64-linux-gnu/libc.so.6`        |
 | 99.8% |  16,395 | `0x27818`              | `file:///lib/aarch64-linux-gnu/libc.so.6`        |
 | 99.8% |  16,395 | `0xbe998`              | `file:///opt/firefox/firefox-bin`                |
-| 99.8% |  16,388 | `0x48b1654`            | `file:///opt/firefox/libxul.so`                  |
-| 99.8% |  16,388 | `0x48ad430`            | `file:///opt/firefox/libxul.so`                  |
 | 99.8% |  16,388 | `0x48ad2bc`            | `file:///opt/firefox/libxul.so`                  |
+| 99.8% |  16,388 | `0x48ad430`            | `file:///opt/firefox/libxul.so`                  |
+| 99.8% |  16,388 | `0x48b1654`            | `file:///opt/firefox/libxul.so`                  |
 | 89.0% |  14,621 | `0x368574c`            | `file:///opt/firefox/libxul.so`                  |
 | 87.1% |  14,304 | `XRE_InitChildProcess` | `<unknown>`                                      |
 | 86.9% |  14,276 | `0xb356c`              | `file:///opt/firefox/firefox-bin`                |
 | 86.9% |  14,269 | `0x4479404`            | `file:///opt/firefox/libxul.so`                  |
 | 86.9% |  14,269 | `0x4ca27c4`            | `file:///opt/firefox/libxul.so`                  |
 | 83.7% |  13,743 | `PollWrapper`          | `<unknown>`                                      |
-| 83.5% |  13,717 | `0x57004`              | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
 | 83.5% |  13,717 | `0x368479c`            | `file:///opt/firefox/libxul.so`                  |
 | 83.5% |  13,717 | `0x3687120`            | `file:///opt/firefox/libxul.so`                  |
+| 83.5% |  13,717 | `0x57004`              | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
 | 83.5% |  13,716 | `0x56ed0`              | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
-| 83.5% |  13,714 | `0xe1c40`              | `file:///lib/aarch64-linux-gnu/libc.so.6`        |
 | 83.5% |  13,714 | `0x3689b10`            | `file:///opt/firefox/libxul.so`                  |
+| 83.5% |  13,714 | `0xe1c40`              | `file:///lib/aarch64-linux-gnu/libc.so.6`        |
+| 12.9% |   2,119 | `0x4deb944`            | `file:///opt/firefox/libxul.so`                  |
 | 12.9% |   2,119 | `0x4e126d8`            | `file:///opt/firefox/libxul.so`                  |
-| 12.9% |   2,119 | `0x51fb6c4`            | `file:///opt/firefox/libxul.so`                  |
 
 ###### Third-party
 
@@ -2693,9 +2692,9 @@ Categories accounting for at least 1.0% of self samples.
 | 1.9% |     306 | `Fc.visit`              | `./node_modules/d3/dist/d3.min.js:2:105700` |
 | 1.3% |     215 | `f`                     | `./node_modules/d3/dist/d3.min.js:2:233452` |
 | 1.3% |     207 | `d`                     | `./node_modules/d3/dist/d3.min.js:2:223501` |
-| 1.0% |     165 | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 1.0% |     165 | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 1.0% |     165 | `i`                     | `./node_modules/d3/dist/d3.min.js:2:76807`  |
+| 1.0% |     165 | `iu/i/<`                | `./node_modules/d3/dist/d3.min.js:2:76982`  |
+| 1.0% |     165 | `o`                     | `./node_modules/d3/dist/d3.min.js:2:77004`  |
 | 1.0% |     163 | `iu/o/<`                | `./node_modules/d3/dist/d3.min.js:2:77113`  |
 | 0.9% |     142 | `a`                     | `./node_modules/d3/dist/d3.min.js:2:231005` |
 | 0.6% |      91 | `each`                  | `./node_modules/d3/dist/d3.min.js:2:25558`  |
@@ -2725,12 +2724,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | --------------------------------- |
 | 100.0% |  16,395 | `0xbe998` | `file:///opt/firefox/firefox-bin` |
 
-###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
+###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
 
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |  16,388 | `0x48ad430` | `file:///opt/firefox/libxul.so` |
-|  87.1% |  14,269 | `0x4ca27c4` | `file:///opt/firefox/libxul.so` |
+|     % | Samples | Caller      | Location                        |
+| ----: | ------: | ----------- | ------------------------------- |
+| 87.1% |  14,269 | `0x4479404` | `file:///opt/firefox/libxul.so` |
+| 12.9% |   2,119 | `0x4e126d8` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
 
@@ -2738,12 +2737,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |  16,388 | `0x48ad2bc` | `file:///opt/firefox/libxul.so` |
 
-###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
+###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
 
-|     % | Samples | Caller      | Location                        |
-| ----: | ------: | ----------- | ------------------------------- |
-| 87.1% |  14,269 | `0x4479404` | `file:///opt/firefox/libxul.so` |
-| 12.9% |   2,119 | `0x4e126d8` | `file:///opt/firefox/libxul.so` |
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |  16,388 | `0x48ad430` | `file:///opt/firefox/libxul.so` |
+|  87.1% |  14,269 | `0x4ca27c4` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x368574c` (`file:///opt/firefox/libxul.so`)
 
@@ -2782,12 +2781,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 99.8% |  13,715 | `0x56ed0`              | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
 |  0.2% |      28 | `XRE_InitChildProcess` | `<unknown>`                                      |
 
-###### `0x57004` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
-
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |  13,717 | `0x368479c` | `file:///opt/firefox/libxul.so` |
-
 ###### `0x368479c` (`file:///opt/firefox/libxul.so`)
 
 |      % | Samples | Caller      | Location                        |
@@ -2800,17 +2793,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |  13,717 | `0x368574c` | `file:///opt/firefox/libxul.so` |
 
+###### `0x57004` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
+
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |  13,717 | `0x368479c` | `file:///opt/firefox/libxul.so` |
+
 ###### `0x56ed0` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
 
 |      % | Samples | Caller    | Location                                         |
 | -----: | ------: | --------- | ------------------------------------------------ |
 | 100.0% |  13,716 | `0x57004` | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
-
-###### `0xe1c40` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |  13,714 | `0x3689b10` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x3689b10` (`file:///opt/firefox/libxul.so`)
 
@@ -2818,17 +2811,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | ----------- |
 | 100.0% |  13,714 | `PollWrapper` | `<unknown>` |
 
+###### `0xe1c40` (`file:///lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % | Samples | Caller      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |  13,714 | `0x3689b10` | `file:///opt/firefox/libxul.so` |
+
+###### `0x4deb944` (`file:///opt/firefox/libxul.so`)
+
+|      % | Samples | Caller              | Location    |
+| -----: | ------: | ------------------- | ----------- |
+| 100.0% |   2,119 | `XREMain::XRE_main` | `<unknown>` |
+
 ###### `0x4e126d8` (`file:///opt/firefox/libxul.so`)
 
 |      % | Samples | Caller      | Location                        |
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |   2,119 | `0x51fb6c4` | `file:///opt/firefox/libxul.so` |
-
-###### `0x51fb6c4` (`file:///opt/firefox/libxul.so`)
-
-|      % | Samples | Caller      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |   2,119 | `0x4deb944` | `file:///opt/firefox/libxul.so` |
 
 ###### `h` (`./node_modules/d3/dist/d3.min.js:2:235607`)
 
@@ -2866,11 +2865,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 95.2% |     197 | `chartLayouts`  | `./workload.mjs:116:24` |
 |  4.8% |      10 | `js::RunScript` | `<unknown>`             |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
 
-|      % | Samples | Caller   | Location                                   |
-| -----: | ------: | -------- | ------------------------------------------ |
-| 100.0% |     165 | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
+|     % | Samples | Caller          | Location                                    |
+| ----: | ------: | --------------- | ------------------------------------------- |
+| 95.8% |     158 | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
+|  4.2% |       7 | `js::RunScript` | `<unknown>`                                 |
 
 ###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
 
@@ -2879,12 +2879,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 96.4% |     159 | `map`           | `self-hosted:125:18` |
 |  3.6% |       6 | `js::RunScript` | `<unknown>`          |
 
-###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
 
-|     % | Samples | Caller          | Location                                    |
-| ----: | ------: | --------------- | ------------------------------------------- |
-| 95.8% |     158 | `d`             | `./node_modules/d3/dist/d3.min.js:2:223501` |
-|  4.2% |       7 | `js::RunScript` | `<unknown>`                                 |
+|      % | Samples | Caller   | Location                                   |
+| -----: | ------: | -------- | ------------------------------------------ |
+| 100.0% |     165 | `iu/i/<` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -3001,6 +3000,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | ----------------------------------------- |
 | 100.0% |  16,395 | `0x27818` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 
+###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
+
+|      % | Samples | Callee      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |  16,388 | `0x48ad430` | `file:///opt/firefox/libxul.so` |
+
+###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
+
+|      % | Samples | Callee      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |  16,388 | `0x48b1654` | `file:///opt/firefox/libxul.so` |
+
 ###### `0x48b1654` (`file:///opt/firefox/libxul.so`)
 
 |     % | Samples | Callee      | Location                        |
@@ -3009,18 +3020,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 87.1% |  14,269 | `0x4479404` | `file:///opt/firefox/libxul.so` |
 | 10.8% |   1,764 | `0x36856a8` | `file:///opt/firefox/libxul.so` |
 | <0.1% |       3 | `0x3685688` | `file:///opt/firefox/libxul.so` |
-
-###### `0x48ad430` (`file:///opt/firefox/libxul.so`)
-
-|      % | Samples | Callee      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |  16,388 | `0x48b1654` | `file:///opt/firefox/libxul.so` |
-
-###### `0x48ad2bc` (`file:///opt/firefox/libxul.so`)
-
-|      % | Samples | Callee      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |  16,388 | `0x48ad430` | `file:///opt/firefox/libxul.so` |
 
 ###### `0x368574c` (`file:///opt/firefox/libxul.so`)
 
@@ -3067,13 +3066,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.2% |      28 | `0x800`     | `linux-vdso.so.1`               |
 | <0.1% |       1 | `0x3689dd8` | `file:///opt/firefox/libxul.so` |
 
-###### `0x57004` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
-
-|      % | Samples | Callee    | Location                                         |
-| -----: | ------: | --------- | ------------------------------------------------ |
-| 100.0% |  13,716 | `0x56ed0` | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
-|  <0.1% |       1 | `0x56f58` | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
-
 ###### `0x368479c` (`file:///opt/firefox/libxul.so`)
 
 |      % | Samples | Callee    | Location                                         |
@@ -3085,6 +3077,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee      | Location                        |
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |  13,717 | `0x368479c` | `file:///opt/firefox/libxul.so` |
+
+###### `0x57004` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
+
+|      % | Samples | Callee    | Location                                         |
+| -----: | ------: | --------- | ------------------------------------------------ |
+| 100.0% |  13,716 | `0x56ed0` | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
+|  <0.1% |       1 | `0x56f58` | `file:///lib/aarch64-linux-gnu/libglib-2.0.so.0` |
 
 ###### `0x56ed0` (`file:///lib/aarch64-linux-gnu/libglib-2.0.so.0`)
 
@@ -3099,17 +3098,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | ----------------------------------------- |
 | 100.0% |  13,714 | `0xe1c40` | `file:///lib/aarch64-linux-gnu/libc.so.6` |
 
+###### `0x4deb944` (`file:///opt/firefox/libxul.so`)
+
+|      % | Samples | Callee      | Location                        |
+| -----: | ------: | ----------- | ------------------------------- |
+| 100.0% |   2,119 | `0x51fb6c4` | `file:///opt/firefox/libxul.so` |
+
 ###### `0x4e126d8` (`file:///opt/firefox/libxul.so`)
 
 |      % | Samples | Callee      | Location                        |
 | -----: | ------: | ----------- | ------------------------------- |
 | 100.0% |   2,119 | `0x48ad2bc` | `file:///opt/firefox/libxul.so` |
-
-###### `0x51fb6c4` (`file:///opt/firefox/libxul.so`)
-
-|      % | Samples | Callee      | Location                        |
-| -----: | ------: | ----------- | ------------------------------- |
-| 100.0% |   2,119 | `0x4e126d8` | `file:///opt/firefox/libxul.so` |
 
 ###### `h` (`./node_modules/d3/dist/d3.min.js:2:235607`)
 
@@ -3156,20 +3155,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.4% |       3 | `map`           | `self-hosted:125:18`                        |
 |  1.0% |       2 | `J`             | `./node_modules/d3/dist/d3.min.js:2:8205`   |
 
-###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
-
-|     % | Samples | Callee           | Location                                   |
-| ----: | ------: | ---------------- | ------------------------------------------ |
-| 98.8% |     163 | `iu/o/<`         | `./node_modules/d3/dist/d3.min.js:2:77113` |
-|  0.6% |       1 | `0x20608253c7c0` | `<unknown>`                                |
-|  0.6% |       1 | `0x2060824750bc` | `<unknown>`                                |
-
-###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
-
-|      % | Samples | Callee | Location                                   |
-| -----: | ------: | ------ | ------------------------------------------ |
-| 100.0% |     165 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
-
 ###### `i` (`./node_modules/d3/dist/d3.min.js:2:76807`)
 
 |     % | Samples | Callee          | Location                        |
@@ -3177,6 +3162,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 93.3% |     154 | `map`           | `self-hosted:125:18`            |
 |  4.8% |       8 | `0x410d548`     | `file:///opt/firefox/libxul.so` |
 |  1.8% |       3 | `js::RunScript` | `<unknown>`                     |
+
+###### `iu/i/<` (`./node_modules/d3/dist/d3.min.js:2:76982`)
+
+|      % | Samples | Callee | Location                                   |
+| -----: | ------: | ------ | ------------------------------------------ |
+| 100.0% |     165 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
+###### `o` (`./node_modules/d3/dist/d3.min.js:2:77004`)
+
+|     % | Samples | Callee           | Location                                   |
+| ----: | ------: | ---------------- | ------------------------------------------ |
+| 98.8% |     163 | `iu/o/<`         | `./node_modules/d3/dist/d3.min.js:2:77113` |
+|  0.6% |       1 | `0x2060824750bc` | `<unknown>`                                |
+|  0.6% |       1 | `0x20608253c7c0` | `<unknown>`                                |
 
 ###### `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
@@ -3186,7 +3185,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.2% |       2 | `au`             | `./node_modules/d3/dist/d3.min.js:2:79111` |
 |  0.6% |       1 | `0x206082473f50` | `<unknown>`                                |
 |  0.6% |       1 | `0x2060824ed4f0` | `<unknown>`                                |
-|  0.6% |       1 | `0x2060824eedc0` | `<unknown>`                                |
+|  0.6% |       1 | `0x2060824eed70` | `<unknown>`                                |
 
 ###### `a` (`./node_modules/d3/dist/d3.min.js:2:231005`)
 
@@ -3224,9 +3223,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------- | ------------------------------------------ |
 | 88.1% |      52 | `append/<`       | `./node_modules/d3/dist/d3.min.js:2:26793` |
 |  6.8% |       4 | `0x2060825cfab0` | `<unknown>`                                |
+|  1.7% |       1 | `insert/<`       | `./node_modules/d3/dist/d3.min.js:2:26975` |
 |  1.7% |       1 | `js::RunScript`  | `<unknown>`                                |
 |  1.7% |       1 | `jt/<`           | `./node_modules/d3/dist/d3.min.js:2:16602` |
-|  1.7% |       1 | `insert/<`       | `./node_modules/d3/dist/d3.min.js:2:26975` |
 
 ###### `append` (`./node_modules/d3/dist/d3.min.js:2:26726`)
 
@@ -3243,8 +3242,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 86.8% |      46 | `js::RunScript`    | `<unknown>`                                |
 |  3.8% |       2 | `Ot/<`             | `./node_modules/d3/dist/d3.min.js:2:16259` |
 |  3.8% |       2 | `appendChild`      | `./node_modules/d3/dist/d3.min.js:2:21447` |
-|  1.9% |       1 | `Node.appendChild` | `<unknown>`                                |
 |  1.9% |       1 | `0x206082478558`   | `<unknown>`                                |
+|  1.9% |       1 | `Node.appendChild` | `<unknown>`                                |
 
 ###### `hn/<` (`./node_modules/d3/dist/d3.min.js:2:18176`)
 
@@ -3253,8 +3252,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 84.6% |      44 | `Element.setAttribute`             | `<unknown>`                                 |
 |  5.8% |       3 | `a`                                | `./node_modules/d3/dist/d3.min.js:2:244444` |
 |  3.8% |       2 | `Pt/h/<`                           | `./node_modules/d3/dist/d3.min.js:2:13444`  |
-|  1.9% |       1 | `js::RunScript`                    | `<unknown>`                                 |
 |  1.9% |       1 | `globalThis.buildAndRetainDom/</<` | `./workload.mjs:199:25`                     |
+|  1.9% |       1 | `js::RunScript`                    | `<unknown>`                                 |
 
 ###### `Ot/<` (`./node_modules/d3/dist/d3.min.js:2:16259`)
 
@@ -3296,6 +3295,6 @@ Call stacks with the most samples collected in their leaf frame.
 |  0.1% |      12 | `y/<` (`./node_modules/d3/dist/d3.min.js:2:2114`) ← `p` (2:1697) ← `d/<` (2:1144) ← `h` (2:223150) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `globalThis.buildAndRetainDom` (1:32) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`)                                                                                                                                        |
 |  0.1% |      10 | `Fc.visit` (`./node_modules/d3/dist/d3.min.js:2:105700`) ← `a` (2:231005) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`)                  |
 |  0.1% |      10 | `Fc.visit` (`./node_modules/d3/dist/d3.min.js:2:105700`) ← `f` (2:233452) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`)                  |
-|  0.1% |      10 | `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`)                           |
 |  0.1% |      10 | `h` (`./node_modules/d3/dist/d3.min.js:2:233884`) ← `Fc.visit` (2:105700) ← `f` (2:233452) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`) |
+|  0.1% |      10 | `iu/o/<` (`./node_modules/d3/dist/d3.min.js:2:77113`) ← `o` (2:77004) ← `iu/i/<` (2:76982) ← `map` (`self-hosted:125:18`) ← `i` (`./node_modules/d3/dist/d3.min.js:2:76807`) ← `d` (2:223501) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`)                           |
 |  0.1% |       9 | `g` (`./node_modules/d3/dist/d3.min.js:2:231166`) ← `Fc.visit` (2:105700) ← `a` (2:231005) ← `t.forceSimulation/h/<` (2:235702) ← `forEach` (`self-hosted:2503:20`) ← `h` (`./node_modules/d3/dist/d3.min.js:2:235607`) ← `chartLayouts` (`./workload.mjs:116:24`) ← `js::RunScript` ← `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `0x35a9f6c` (`file:///opt/firefox/libxul.so`) ← `0x410d548` ← `(anonymous)` (`./ line 4 > injectedScript`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x410e0d0` ← `0x440a180` ← `JSExecutionContext` ← `EvaluateScript` ← `0x3b987e4` (`file:///opt/firefox/libxul.so`) ← `0x36bccbc` ← `0x3574d04` ← `0x35766c4` ← `0x3f30040` ← `Element.append` ← `0x3f49580` (`file:///opt/firefox/libxul.so`) ← `0x35a35d0` ← `0x3bb2b58` ← `0x3baf7a4` ← `0x35b3308` ← `0x359a690` ← `0x35af690` ← `0x35a2b9c` ← `(anonymous)` (`./:1:10`) ← `js::RunScript` ← `0x359f9bc` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x410d548` ← `(anonymous)` (`./`) ← `js::RunScript` ← `0x410e398` (`file:///opt/firefox/libxul.so`) ← `0x3d57c58` ← `0x4a04b28` ← `XPConnect sandbox evaluation` ← `0x4a0481c` (`file:///opt/firefox/libxul.so`) ← `0x38cfc50` ← `0x38d01e8` ← `nsIXPCComponents_Utils.evalInSandbox` ← `0x38cf820` (`file:///opt/firefox/libxul.so`) ← `0x359acb0` ← `0x35af690` ← `0x35a2b9c` ← `evaluate.sandbox/promise<` (`chrome://remote/content/marionette/evaluate.sys.mjs:103:29`) ← `js::RunScript` ← `0x3b7c620` (`file:///opt/firefox/libxul.so`) ← `0x3b7dd44` ← `0x42b0c9c` ← `0x35af648` ← `0x35a2b9c` ← `evaluate.sandbox` (`chrome://remote/content/marionette/evaluate.sys.mjs:77:29`) ← `executeScript` (`chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:383:22`) ← `receiveMessage` (203:23) ← `js::RunScript` ← `0x35a0cfc` (`file:///opt/firefox/libxul.so`) ← `0x39e4fec` ← `0x39e4770` ← `JSActor receive message` ← `0x3fe566c` (`file:///opt/firefox/libxul.so`) ← `JSActor message handler` ← `0x78f8de4` (`file:///opt/firefox/libxul.so`) ← `PWindowGlobal::Msg_RawMessage` ← `0x49156c0` (`file:///opt/firefox/libxul.so`) ← `0x4551000` ← `0x5984f1c` ← `0x3ae1854` ← `Task PWindowGlobal::Msg_RawMessage` ← `0x3adfe30` (`file:///opt/firefox/libxul.so`) ← `0x3adfdc4` ← `0x368623c` ← `0x368574c` ← `0x48b1654` ← `0x48ad430` ← `0x48ad2bc` ← `0x4479404` ← `0x48b1654` ← `0x4ca27c4` ← `XRE_InitChildProcess` ← `0xb356c` (`file:///opt/firefox/firefox-bin`) ← `0x27744` (`file:///lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xbe998` (`file:///opt/firefox/firefox-bin`) |

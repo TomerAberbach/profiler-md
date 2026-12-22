@@ -349,13 +349,13 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 ###### `strlen` (`<unknown>`)
 
-|     % |   Time |  Calls | Caller             | Location                                    |
-| ----: | -----: | -----: | ------------------ | ------------------------------------------- |
-| 96.4% |  2.7ms | 90,259 | `clean`            | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  1.9% |  0.1ms |  1,851 | `findShortestPath` | `Composer\Util\Filesystem`                  |
-|  1.4% | 38.0µs |    654 | `__construct`      | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  0.2% |  5.0µs |     97 | `array_filter`     | `<unknown>`                                 |
-| <0.1% |  1.0µs |      1 | `getAutoloadFile`  | `Composer\Autoload\AutoloadGenerator`       |
+|     % |   Time |  Calls | Caller                 | Location                                    |
+| ----: | -----: | -----: | ---------------------- | ------------------------------------------- |
+| 96.4% |  2.7ms | 90,259 | `clean`                | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  1.9% |  0.1ms |  1,851 | `findShortestPath`     | `Composer\Util\Filesystem`                  |
+|  1.4% | 38.0µs |    654 | `__construct`          | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  0.2% |  5.0µs |     97 | `array_filter`         | `<unknown>`                                 |
+| <0.1% |  1.0µs |     19 | `findShortestPathCode` | `Composer\Util\Filesystem`                  |
 
 ###### `stream_get_contents` (`<unknown>`)
 
@@ -627,8 +627,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ----: | ------------- | ------------------------------------------ |
 | 99.7% | 33.2ms |     1 | `tryComposer` | `Composer\Command\BaseCommand`             |
 |  0.1% | 32.0µs |     1 | `loadClass`   | `Composer\Autoload\ClassLoader`            |
-| <0.1% | 11.0µs |     4 | `getOption`   | `Symfony\Component\Console\Input\Input`    |
 | <0.1% | 11.0µs |     1 | `dispatch`    | `Composer\EventDispatcher\EventDispatcher` |
+| <0.1% | 11.0µs |     4 | `getOption`   | `Symfony\Component\Console\Input\Input`    |
 | <0.1% | 10.0µs |     9 | `hasOption`   | `Symfony\Component\Console\Input\Input`    |
 
 ###### `tryComposer` (`Composer\Command\BaseCommand`)
@@ -1043,8 +1043,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 68.0% |  455 KiB |     1 | `validateCaFile` | `Composer\CaBundle\CaBundle`                |
 | 18.1% |  121 KiB |     1 | `retrieve`       | `JsonSchema\Uri\Retrievers\FileGetContents` |
 |  2.6% | 17.3 KiB |     1 | `createComposer` | `Composer\Factory`                          |
-|  2.6% | 17.3 KiB |     1 | `read`           | `Composer\Json\JsonFile`                    |
 |  2.6% | 17.3 KiB |     1 | `doRun`          | `Composer\Console\Application`              |
+|  2.6% | 17.3 KiB |     1 | `read`           | `Composer\Json\JsonFile`                    |
 
 ###### `fread` (`<unknown>`)
 
@@ -1108,13 +1108,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 ###### `sprintf` (`<unknown>`)
 
-|     % |     Size | Calls | Caller          | Location                                    |
-| ----: | -------: | ----: | --------------- | ------------------------------------------- |
-| 95.7% |  120 KiB |     1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator`       |
-|  1.1% | 1.38 KiB |     4 | `unset`         | `Symfony\Component\Console\Color`           |
-|  1.1% | 1.38 KiB |     4 | `set`           | `Symfony\Component\Console\Color`           |
-|  0.3% |    448 B |     1 | `isFile`        | `Composer\CaBundle\CaBundle`                |
-|  0.3% |    448 B |     1 | `load`          | `Composer\Package\Loader\RootPackageLoader` |
+|     % |     Size | Calls | Caller          | Location                                     |
+| ----: | -------: | ----: | --------------- | -------------------------------------------- |
+| 95.7% |  120 KiB |     1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator`        |
+|  1.1% | 1.38 KiB |     4 | `set`           | `Symfony\Component\Console\Color`            |
+|  1.1% | 1.38 KiB |     4 | `unset`         | `Symfony\Component\Console\Color`            |
+|  0.3% |    448 B |     1 | `addLongOption` | `Symfony\Component\Console\Input\ArrayInput` |
+|  0.3% |    448 B |     1 | `doRun`         | `Composer\Console\Application`               |
 
 ###### `realpath` (`<unknown>`)
 
@@ -1168,13 +1168,13 @@ Callees with the largest contribution to each function's total size. Inlining ca
 
 ###### `doRun` (`Symfony\Component\Console\Application`)
 
-|      % |     Size | Calls | Callee               | Location                                     |
-| -----: | -------: | ----: | -------------------- | -------------------------------------------- |
-| 100.0% | 1.16 GiB |     1 | `doRunCommand`       | `Symfony\Component\Console\Application`      |
-|  <0.1% | 84.7 KiB |     1 | `bind`               | `Symfony\Component\Console\Input\Input`      |
-|  <0.1% | 15.8 KiB |     1 | `getDefinition`      | `Symfony\Component\Console\Application`      |
-|  <0.1% |    128 B |     2 | `hasParameterOption` | `Symfony\Component\Console\Input\ArrayInput` |
-|  <0.1% |    128 B |     1 | `find`               | `Symfony\Component\Console\Application`      |
+|      % |     Size | Calls | Callee           | Location                                |
+| -----: | -------: | ----: | ---------------- | --------------------------------------- |
+| 100.0% | 1.16 GiB |     1 | `doRunCommand`   | `Symfony\Component\Console\Application` |
+|  <0.1% | 84.7 KiB |     1 | `bind`           | `Symfony\Component\Console\Input\Input` |
+|  <0.1% | 15.8 KiB |     1 | `getDefinition`  | `Symfony\Component\Console\Application` |
+|  <0.1% |    128 B |     1 | `find`           | `Symfony\Component\Console\Application` |
+|  <0.1% |    128 B |     1 | `getCommandName` | `Symfony\Component\Console\Application` |
 
 ###### `doRunCommand` (`Symfony\Component\Console\Application`)
 
@@ -1242,7 +1242,7 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.1% |  824 KiB |  25,610 | `substr`      | `<unknown>`                                 |
 | <0.1% |  247 KiB |     599 | `isMatch`     | `Composer\Pcre\Preg`                        |
 | <0.1% | 25.3 KiB |      30 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-| <0.1% |    256 B |     654 | `skipToPhp`   | `Composer\ClassMapGenerator\PhpFileCleaner` |
+| <0.1% |    256 B |  23,541 | `skipString`  | `Composer\ClassMapGenerator\PhpFileCleaner` |
 
 ###### `loadClass` (`Composer\Autoload\ClassLoader`)
 
@@ -1686,13 +1686,13 @@ Callers with the largest contribution to each function's total allocations. Inli
 
 ###### `dirname` (`<unknown>`)
 
-|     % | Allocations | Calls | Caller                      | Location                                       |
-| ----: | ----------: | ----: | --------------------------- | ---------------------------------------------- |
-| 99.4% |       4,710 | 4,709 | `findShortestPath`          | `Composer\Util\Filesystem`                     |
-|  0.3% |          15 |    14 | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`                   |
-|  0.1% |           7 |     6 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator`          |
-| <0.1% |           2 |     1 | `createComposer`            | `Composer\Factory`                             |
-| <0.1% |           2 |     1 | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1718050272` |
+|     % | Allocations | Calls | Caller                      | Location                              |
+| ----: | ----------: | ----: | --------------------------- | ------------------------------------- |
+| 99.4% |       4,710 | 4,709 | `findShortestPath`          | `Composer\Util\Filesystem`            |
+|  0.3% |          15 |    14 | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`          |
+|  0.1% |           7 |     6 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator` |
+| <0.1% |           2 |     1 | `createComposer`            | `Composer\Factory`                    |
+| <0.1% |           2 |     1 | `findShortestPathCode`      | `Composer\Util\Filesystem`            |
 
 ###### `pathinfo` (`<unknown>`)
 
@@ -1717,25 +1717,25 @@ Callers with the largest contribution to each function's total allocations. Inli
 | 72.7% |       1,865 | 2,485 | `normalizePath`           | `Composer\Util\Filesystem`                     |
 | 25.5% |         655 |   654 | `normalizePath`           | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  0.7% |          19 |    19 | `getPropertyPathAsString` | `JsonSchema\Entity\JsonPointer`                |
-|  0.2% |           5 |     4 | `unset`                   | `Symfony\Component\Console\Color`              |
 |  0.2% |           5 |    89 | `__construct`             | `Symfony\Component\Console\Input\InputOption`  |
+|  0.2% |           5 |     4 | `unset`                   | `Symfony\Component\Console\Color`              |
 
 ###### `realpath` (`<unknown>`)
 
-|     % | Allocations | Calls | Caller           | Location                                       |
-| ----: | ----------: | ----: | ---------------- | ---------------------------------------------- |
-| 97.0% |       1,972 |   657 | `scanPaths`      | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  0.9% |          19 |     6 | `dump`           | `Composer\Autoload\AutoloadGenerator`          |
-|  0.8% |          16 |     5 | `createComposer` | `Composer\Factory`                             |
-|  0.6% |          13 |     4 | `getStaticFile`  | `Composer\Autoload\AutoloadGenerator`          |
-|  0.2% |           4 |     1 | `validateCaFile` | `Composer\CaBundle\CaBundle`                   |
+|     % | Allocations | Calls | Caller           | Location                                                  |
+| ----: | ----------: | ----: | ---------------- | --------------------------------------------------------- |
+| 97.0% |       1,972 |   657 | `scanPaths`      | `Composer\ClassMapGenerator\ClassMapGenerator`            |
+|  0.9% |          19 |     6 | `dump`           | `Composer\Autoload\AutoloadGenerator`                     |
+|  0.8% |          16 |     5 | `createComposer` | `Composer\Factory`                                        |
+|  0.6% |          13 |     4 | `getStaticFile`  | `Composer\Autoload\AutoloadGenerator`                     |
+|  0.2% |           4 |     1 | `configure`      | `Symfony\Component\Console\Command\DumpCompletionCommand` |
 
 ###### `getFilename` (`DirectoryIterator`)
 
 |     % | Allocations | Calls | Caller    | Location                                                           |
 | ----: | ----------: | ----: | --------- | ------------------------------------------------------------------ |
-| 50.0% |         838 |   837 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 | 50.0% |         838 |   837 | `accept`  | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| 50.0% |         838 |   837 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 
 ###### `rewind` (`FilterIterator`)
 
@@ -1770,8 +1770,8 @@ Callers with the largest contribution to each function's total allocations. Inli
 | ----: | ----------: | ----: | ---------------- | ------------------------------------------ |
 | 99.4% |         614 |   613 | `findClasses`    | `Composer\ClassMapGenerator\PhpFileParser` |
 |  0.3% |           2 |     1 | `dump`           | `Composer\Autoload\AutoloadGenerator`      |
-|  0.2% |           1 |     6 | `escapeArgument` | `Symfony\Component\Process\Process`        |
 |  0.2% |           1 |     1 | `check`          | `JsonSchema\Constraints\StringConstraint`  |
+|  0.2% |           1 |     6 | `escapeArgument` | `Symfony\Component\Process\Process`        |
 
 ###### `getChildren` (`RecursiveDirectoryIterator`)
 
@@ -1831,13 +1831,13 @@ Callees with the largest contribution to each function's total allocations. Inli
 
 ###### `doRun` (`Symfony\Component\Console\Application`)
 
-|      % | Allocations | Calls | Callee               | Location                                     |
-| -----: | ----------: | ----: | -------------------- | -------------------------------------------- |
-| 100.0% |   1,035,002 |     1 | `doRunCommand`       | `Symfony\Component\Console\Application`      |
-|  <0.1% |         134 |     1 | `bind`               | `Symfony\Component\Console\Input\Input`      |
-|  <0.1% |         112 |     1 | `getDefinition`      | `Symfony\Component\Console\Application`      |
-|  <0.1% |           1 |     2 | `hasParameterOption` | `Symfony\Component\Console\Input\ArrayInput` |
-|  <0.1% |           1 |     1 | `find`               | `Symfony\Component\Console\Application`      |
+|      % | Allocations | Calls | Callee           | Location                                |
+| -----: | ----------: | ----: | ---------------- | --------------------------------------- |
+| 100.0% |   1,035,002 |     1 | `doRunCommand`   | `Symfony\Component\Console\Application` |
+|  <0.1% |         134 |     1 | `bind`           | `Symfony\Component\Console\Input\Input` |
+|  <0.1% |         112 |     1 | `getDefinition`  | `Symfony\Component\Console\Application` |
+|  <0.1% |           1 |     1 | `find`           | `Symfony\Component\Console\Application` |
+|  <0.1% |           1 |     1 | `getCommandName` | `Symfony\Component\Console\Application` |
 
 ###### `doRunCommand` (`Symfony\Component\Console\Application`)
 
@@ -1905,7 +1905,7 @@ Callees with the largest contribution to each function's total allocations. Inli
 |  4.1% |      25,611 |  25,610 | `substr`      | `<unknown>`                                 |
 |  0.3% |       1,786 |     599 | `isMatch`     | `Composer\Pcre\Preg`                        |
 | <0.1% |         289 |      30 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-| <0.1% |           2 |     654 | `skipToPhp`   | `Composer\ClassMapGenerator\PhpFileCleaner` |
+| <0.1% |           2 |  23,541 | `skipString`  | `Composer\ClassMapGenerator\PhpFileCleaner` |
 
 ###### `isMatchStrictGroups` (`Composer\Pcre\Preg`)
 
@@ -2065,8 +2065,8 @@ Categories accounting for at least 1.0% of self deallocations.
 | <0.1% |           144 | `stream_select`         | `<unknown>`                  |
 | <0.1% |           143 | `explode`               | `<unknown>`                  |
 | <0.1% |           133 | `preg_replace_callback` | `<unknown>`                  |
-| <0.1% |           107 | `strtr`                 | `<unknown>`                  |
 | <0.1% |           107 | `restore_error_handler` | `<unknown>`                  |
+| <0.1% |           107 | `strtr`                 | `<unknown>`                  |
 | <0.1% |           105 | `file_get_contents`     | `<unknown>`                  |
 | <0.1% |            86 | `fclose`                | `<unknown>`                  |
 | <0.1% |            68 | `array_intersect`       | `<unknown>`                  |
@@ -2098,7 +2098,7 @@ Functions with the most deallocations recorded within the function and its calle
 |  12.6% |       136,504 | `loadClass`            | `Composer\Autoload\ClassLoader`                |
 |  12.4% |       135,210 | `{closure}`            | `Composer\Autoload`                            |
 |   7.0% |        75,946 | `initialize`           | `Composer\Command\BaseCommand`                 |
-|   7.0% |        75,813 | `tryComposer`          | `Composer\Command\BaseCommand`                 |
+|   7.0% |        75,813 | `getComposer`          | `Composer\Console\Application`                 |
 
 ##### Categories
 
@@ -2126,8 +2126,8 @@ Categories accounting for at least 1.0% of self deallocations.
 |  12.6% |       136,504 | `loadClass`           | `Composer\Autoload\ClassLoader`                |
 |  12.4% |       135,210 | `{closure}`           | `Composer\Autoload`                            |
 |   7.0% |        75,946 | `initialize`          | `Composer\Command\BaseCommand`                 |
-|   7.0% |        75,813 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 |   7.0% |        75,813 | `getComposer`         | `Composer\Console\Application`                 |
+|   7.0% |        75,813 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 
 ###### Standard library
 
@@ -2146,8 +2146,8 @@ Categories accounting for at least 1.0% of self deallocations.
 | <0.1% |           149 | `next`                  | `DirectoryIterator`          |
 | <0.1% |           144 | `stream_select`         | `<unknown>`                  |
 | <0.1% |           143 | `explode`               | `<unknown>`                  |
-| <0.1% |           107 | `strtr`                 | `<unknown>`                  |
 | <0.1% |           107 | `restore_error_handler` | `<unknown>`                  |
+| <0.1% |           107 | `strtr`                 | `<unknown>`                  |
 | <0.1% |           105 | `file_get_contents`     | `<unknown>`                  |
 | <0.1% |            86 | `fclose`                | `<unknown>`                  |
 | <0.1% |            68 | `array_intersect`       | `<unknown>`                  |
@@ -2274,17 +2274,17 @@ Callers with the largest contribution to each function's total deallocations. In
 | -----: | ------------: | ----: | ------ | ------------------------------------------- |
 | 100.0% |        75,946 |     1 | `run`  | `Symfony\Component\Console\Command\Command` |
 
-###### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Deallocations | Calls | Caller       | Location                       |
-| -----: | ------------: | ----: | ------------ | ------------------------------ |
-| 100.0% |        75,813 |     1 | `initialize` | `Composer\Command\BaseCommand` |
-
 ###### `getComposer` (`Composer\Console\Application`)
 
 |      % | Deallocations | Calls | Caller        | Location                       |
 | -----: | ------------: | ----: | ------------- | ------------------------------ |
 | 100.0% |        75,813 |     1 | `tryComposer` | `Composer\Command\BaseCommand` |
+
+###### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Deallocations | Calls | Caller       | Location                       |
+| -----: | ------------: | ----: | ------------ | ------------------------------ |
+| 100.0% |        75,813 |     1 | `initialize` | `Composer\Command\BaseCommand` |
 
 ###### `var_export` (`<unknown>`)
 
@@ -2299,8 +2299,8 @@ Callers with the largest contribution to each function's total deallocations. In
 
 |      % | Deallocations | Calls | Caller      | Location                                       |
 | -----: | ------------: | ----: | ----------- | ---------------------------------------------- |
-| 100.0% |         6,599 |   654 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | 100.0% |         6,599 | 2,179 | `next`      | `FilterIterator`                               |
+| 100.0% |         6,599 |   654 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
 ###### `preg_match_all` (`<unknown>`)
 
@@ -2324,18 +2324,18 @@ Callers with the largest contribution to each function's total deallocations. In
 | 98.2% |         1,823 | 114,742 | `pregMatch`  | `Composer\Pcre\Preg`                                           |
 |  1.0% |            19 |      40 | `parse`      | `JsonSchema\Uri\UriResolver`                                   |
 |  0.3% |             6 |       4 | `normalize`  | `Composer\Semver\VersionParser`                                |
-|  0.1% |             2 |   1,342 | `isAccepted` | `Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator` |
 |  0.1% |             2 |       1 | `check`      | `JsonSchema\Constraints\StringConstraint`                      |
+|  0.1% |             2 |   1,342 | `isAccepted` | `Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator` |
 
 ###### `realpath` (`<unknown>`)
 
-|     % | Deallocations | Calls | Caller           | Location                                       |
-| ----: | ------------: | ----: | ---------------- | ---------------------------------------------- |
-| 97.3% |         1,314 |   657 | `scanPaths`      | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  0.9% |            12 |     6 | `dump`           | `Composer\Autoload\AutoloadGenerator`          |
-|  0.7% |            10 |     5 | `createComposer` | `Composer\Factory`                             |
-|  0.6% |             8 |     4 | `getStaticFile`  | `Composer\Autoload\AutoloadGenerator`          |
-|  0.1% |             2 |     1 | `validateCaFile` | `Composer\CaBundle\CaBundle`                   |
+|     % | Deallocations | Calls | Caller           | Location                                                  |
+| ----: | ------------: | ----: | ---------------- | --------------------------------------------------------- |
+| 97.3% |         1,314 |   657 | `scanPaths`      | `Composer\ClassMapGenerator\ClassMapGenerator`            |
+|  0.9% |            12 |     6 | `dump`           | `Composer\Autoload\AutoloadGenerator`                     |
+|  0.7% |            10 |     5 | `createComposer` | `Composer\Factory`                                        |
+|  0.6% |             8 |     4 | `getStaticFile`  | `Composer\Autoload\AutoloadGenerator`                     |
+|  0.1% |             2 |     1 | `configure`      | `Symfony\Component\Console\Command\DumpCompletionCommand` |
 
 ###### `rewind` (`FilterIterator`)
 
@@ -2378,6 +2378,13 @@ Callers with the largest contribution to each function's total deallocations. In
 | 68.5% |            98 | 2,485 | `normalizePath` | `Composer\Util\Filesystem`                     |
 | 31.5% |            45 |   654 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
+###### `restore_error_handler` (`<unknown>`)
+
+|     % | Deallocations | Calls | Caller         | Location                                    |
+| ----: | ------------: | ----: | -------------- | ------------------------------------------- |
+| 97.2% |           104 |    52 | `readAndWrite` | `Symfony\Component\Process\Pipes\UnixPipes` |
+|  2.8% |             3 |     1 | `retrieve`     | `JsonSchema\Uri\Retrievers\FileGetContents` |
+
 ###### `strtr` (`<unknown>`)
 
 |     % | Deallocations | Calls | Caller          | Location                                              |
@@ -2387,22 +2394,15 @@ Callers with the largest contribution to each function's total deallocations. In
 | 20.6% |            22 |     1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator`                 |
 |  4.7% |             5 |     5 | `formatAndWrap` | `Symfony\Component\Console\Formatter\OutputFormatter` |
 
-###### `restore_error_handler` (`<unknown>`)
-
-|     % | Deallocations | Calls | Caller         | Location                                    |
-| ----: | ------------: | ----: | -------------- | ------------------------------------------- |
-| 97.2% |           104 |    52 | `readAndWrite` | `Symfony\Component\Process\Pipes\UnixPipes` |
-|  2.8% |             3 |     1 | `retrieve`     | `JsonSchema\Uri\Retrievers\FileGetContents` |
-
 ###### `file_get_contents` (`<unknown>`)
 
-|     % | Deallocations | Calls | Caller           | Location                       |
-| ----: | ------------: | ----: | ---------------- | ------------------------------ |
-| 40.0% |            42 |     6 | `call`           | `Composer\Util\Silencer`       |
-|  8.6% |             9 |     1 | `createComposer` | `Composer\Factory`             |
-|  8.6% |             9 |     1 | `read`           | `Composer\Json\JsonFile`       |
-|  8.6% |             9 |     1 | `doRun`          | `Composer\Console\Application` |
-|  8.6% |             9 |     1 | `validateCaFile` | `Composer\CaBundle\CaBundle`   |
+|     % | Deallocations | Calls | Caller                       | Location                       |
+| ----: | ------------: | ----: | ---------------------------- | ------------------------------ |
+| 40.0% |            42 |     6 | `call`                       | `Composer\Util\Silencer`       |
+|  8.6% |             9 |     1 | `Composer\Console\{closure}` | `Composer\Console\Application` |
+|  8.6% |             9 |     1 | `createComposer`             | `Composer\Factory`             |
+|  8.6% |             9 |     1 | `doRun`                      | `Composer\Console\Application` |
+|  8.6% |             9 |     1 | `read`                       | `Composer\Json\JsonFile`       |
 
 ###### `fclose` (`<unknown>`)
 
@@ -2586,17 +2586,17 @@ Callees with the largest contribution to each function's total deallocations. In
 |  0.1% |            92 |     1 | `loadClass`   | `Composer\Autoload\ClassLoader`            |
 | <0.1% |            36 |     1 | `dispatch`    | `Composer\EventDispatcher\EventDispatcher` |
 
-###### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Deallocations | Calls | Callee        | Location                       |
-| -----: | ------------: | ----: | ------------- | ------------------------------ |
-| 100.0% |        75,813 |     1 | `getComposer` | `Composer\Console\Application` |
-
 ###### `getComposer` (`Composer\Console\Application`)
 
 |      % | Deallocations | Calls | Callee   | Location           |
 | -----: | ------------: | ----: | -------- | ------------------ |
 | 100.0% |        75,812 |     1 | `create` | `Composer\Factory` |
+
+###### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Deallocations | Calls | Callee        | Location                       |
+| -----: | ------------: | ----: | ------------- | ------------------------------ |
+| 100.0% |        75,813 |     1 | `getComposer` | `Composer\Console\Application` |
 
 ###### `next` (`FilterIterator`)
 

@@ -63,8 +63,8 @@ Attribute values with the largest change in contribution to each span's total ti
 
 |  Change |    Delta |      % |            Time | Count |           Mean |            Max | Attribute          | Value                                          |
 | ------: | -------: | -----: | --------------: | ----: | -------------: | -------------: | ------------------ | ---------------------------------------------- |
-| +147.6% | +18.64ms | 100.0% | 12.6ms → 31.3ms |     2 | 6.3ms → 15.6ms | 7.8ms → 24.4ms | `collector reason` | `GC in old space requested`                    |
 | +147.6% | +18.64ms | 100.0% | 12.6ms → 31.3ms |     2 | 6.3ms → 15.6ms | 7.8ms → 24.4ms | `cause`            | `finalize incremental marking via stack guard` |
+| +147.6% | +18.64ms | 100.0% | 12.6ms → 31.3ms |     2 | 6.3ms → 15.6ms | 7.8ms → 24.4ms | `collector reason` | `GC in old space requested`                    |
 
 #### Attribute amounts
 
@@ -86,9 +86,9 @@ Attribute amounts of each span with the largest relative change.
 
 ##### `Mark-Compact`
 
-|      % |            Time | Count | Attribute   | Change |        Delta |             Total |              Mean |               Max |
-| -----: | --------------: | ----: | ----------- | -----: | -----------: | ----------------: | ----------------: | ----------------: |
-| 100.0% | 12.6ms → 31.3ms |     2 | `reclaimed` |  +7.8% | +819.199 KiB | 10.2 MiB → 11 MiB | 5.1 MiB → 5.5 MiB | 8.2 MiB → 8.8 MiB |
+|      % |            Time | Count | Attribute   | Change |      Delta |             Total |              Mean |               Max |
+| -----: | --------------: | ----: | ----------- | -----: | ---------: | ----------------: | ----------------: | ----------------: |
+| 100.0% | 12.6ms → 31.3ms |     2 | `reclaimed` |  +7.8% | +819.2 KiB | 10.2 MiB → 11 MiB | 5.1 MiB → 5.5 MiB | 8.2 MiB → 8.8 MiB |
 
 ##### `turbofan OSR`
 
@@ -187,8 +187,8 @@ Attribute values with the largest change in contribution to each instant's count
 
 | Change | Delta |      % |         Count | Attribute | Value            |
 | -----: | ----: | -----: | ------------: | --------- | ---------------- |
-|  +3.3% |   +53 | 100.0% | 1,598 → 1,651 | `tier`    | `turbofan`       |
 |  +3.3% |   +53 | 100.0% | 1,598 → 1,651 | `reason`  | `hot and stable` |
+|  +3.3% |   +53 | 100.0% | 1,598 → 1,651 | `tier`    | `turbofan`       |
 
 ##### `deopt-lazy`
 
@@ -211,9 +211,9 @@ Attribute values with the largest change in contribution to each instant's count
 |  -1.1% |    -5 |        100.0% | 444 → 439 | `tier`    | `turbofan`                                            |
 |  -2.1% |    -2 | 21.8% → 21.6% |   97 → 95 | `reason`  | `Insufficient type feedback for call`                 |
 |  -5.3% |    -2 |   8.6% → 8.2% |   38 → 36 | `reason`  | `Insufficient type feedback for generic named access` |
-|  -0.4% |    -1 | 57.2% → 57.6% | 254 → 253 | `reason`  | `wrong map`                                           |
-| -33.3% |    -1 |   0.7% → 0.5% |     3 → 2 | `reason`  | `wrong feedback cell`                                 |
 | +11.1% |    +1 |   2.0% → 2.3% |    9 → 10 | `reason`  | `wrong call target`                                   |
+| -33.3% |    -1 |   0.7% → 0.5% |     3 → 2 | `reason`  | `wrong feedback cell`                                 |
+|  -0.4% |    -1 | 57.2% → 57.6% | 254 → 253 | `reason`  | `wrong map`                                           |
 
 #### Functions
 
@@ -226,8 +226,8 @@ Functions with the largest change in contribution to each instant's count.
 | +125.0% |    +5 | 0.3% → 0.5% | 4 → 9 | `addDeclarationToSymbol` | `/zod/node_modules/typescript/lib/typescript.js` |
 | +200.0% |    +4 | 0.1% → 0.4% | 2 → 6 | `appendIfUnique`         | `/zod/node_modules/typescript/lib/typescript.js` |
 | +400.0% |    +4 | 0.1% → 0.3% | 1 → 5 | `isExportSpecifier`      | `/zod/node_modules/typescript/lib/typescript.js` |
-| +150.0% |    +3 | 0.1% → 0.3% | 2 → 5 | `visitNodes`             | `/zod/node_modules/typescript/lib/typescript.js` |
 | +100.0% |    +3 | 0.2% → 0.4% | 3 → 6 | `declareSymbol`          | `/zod/node_modules/typescript/lib/typescript.js` |
+|  +75.0% |    +3 | 0.3% → 0.4% | 4 → 7 | `setValueDeclaration`    | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ##### `OSR entry`
 
@@ -237,33 +237,33 @@ Functions with the largest change in contribution to each instant's count.
 
 ##### `deopt-lazy`
 
-|  Change | Delta |             % |   Count | Function                        | Location                                         |
-| ------: | ----: | ------------: | ------: | ------------------------------- | ------------------------------------------------ |
-|  +13.9% |    +5 | 24.5% → 27.0% | 36 → 41 | `bindChildren`                  | `/zod/node_modules/typescript/lib/typescript.js` |
-|  +30.0% |    +3 |   6.8% → 8.6% | 10 → 13 | `isRelatedTo`                   | `/zod/node_modules/typescript/lib/typescript.js` |
-|  -50.0% |    -2 |   2.7% → 1.3% |   4 → 2 | `parseUpdateExpression`         | `/zod/node_modules/typescript/lib/typescript.js` |
-| removed |    -1 |   0.7% → 0.0% |   1 → 0 | `parseMemberExpressionOrHigher` | `/zod/node_modules/typescript/lib/typescript.js` |
-| removed |    -1 |   0.7% → 0.0% |   1 → 0 | `parseTypeOperatorOrHigher`     | `/zod/node_modules/typescript/lib/typescript.js` |
+|  Change | Delta |             % |   Count | Function                     | Location                                         |
+| ------: | ----: | ------------: | ------: | ---------------------------- | ------------------------------------------------ |
+|  +13.9% |    +5 | 24.5% → 27.0% | 36 → 41 | `bindChildren`               | `/zod/node_modules/typescript/lib/typescript.js` |
+|  +30.0% |    +3 |   6.8% → 8.6% | 10 → 13 | `isRelatedTo`                | `/zod/node_modules/typescript/lib/typescript.js` |
+|  -50.0% |    -2 |   2.7% → 1.3% |   4 → 2 | `parseUpdateExpression`      | `/zod/node_modules/typescript/lib/typescript.js` |
+| removed |    -1 |   0.7% → 0.0% |   1 → 0 | `declareSymbol`              | `/zod/node_modules/typescript/lib/typescript.js` |
+| removed |    -1 |   0.7% → 0.0% |   1 → 0 | `getObjectTypeInstantiation` | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ##### `dependency-change`
 
-|  Change | Delta |           % | Count | Function                  | Location    |
-| ------: | ----: | ----------: | ----: | ------------------------- | ----------- |
-|  -50.0% |    -1 | 2.0% → 1.0% | 2 → 1 | `parseIdentifierName`     | `<unknown>` |
-| +100.0% |    +1 | 1.0% → 1.9% | 1 → 2 | `parseNonArrayType`       | `<unknown>` |
-| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `addDeclarationToSymbol`  | `<unknown>` |
-|     new |    +1 | 0.0% → 1.0% | 0 → 1 | `createPropertySignature` | `<unknown>` |
-|     new |    +1 | 0.0% → 1.0% | 0 → 1 | `parseIdentifier`         | `<unknown>` |
+|  Change | Delta |           % | Count | Function                       | Location    |
+| ------: | ----: | ----------: | ----: | ------------------------------ | ----------- |
+| removed |    -1 | 1.0% → 0.0% | 1 → 0 | `addDeclarationToSymbol`       | `<unknown>` |
+|     new |    +1 | 0.0% → 1.0% | 0 → 1 | `createPropertySignature`      | `<unknown>` |
+|     new |    +1 | 0.0% → 1.0% | 0 → 1 | `narrowTypeByBinaryExpression` | `<unknown>` |
+|     new |    +1 | 0.0% → 1.0% | 0 → 1 | `parseIdentifier`              | `<unknown>` |
+|  -50.0% |    -1 | 2.0% → 1.0% | 2 → 1 | `parseIdentifierName`          | `<unknown>` |
 
 ##### `deopt-eager`
 
 |  Change | Delta |           % | Count | Function                    | Location                                         |
 | ------: | ----: | ----------: | ----: | --------------------------- | ------------------------------------------------ |
 |  -66.7% |    -2 | 0.7% → 0.2% | 3 → 1 | `checkContextualIdentifier` | `/zod/node_modules/typescript/lib/typescript.js` |
-| +100.0% |    +1 | 0.2% → 0.5% | 1 → 2 | `propagateChildFlags`       | `/zod/node_modules/typescript/lib/typescript.js` |
-|  -20.0% |    -1 | 1.1% → 0.9% | 5 → 4 | `parseNonArrayType`         | `/zod/node_modules/typescript/lib/typescript.js` |
-| removed |    -1 | 0.2% → 0.0% | 1 → 0 | `parseTypeOperatorOrHigher` | `/zod/node_modules/typescript/lib/typescript.js` |
-| removed |    -1 | 0.2% → 0.0% | 1 → 0 | `parsePostfixTypeOrHigher`  | `/zod/node_modules/typescript/lib/typescript.js` |
+|  +16.7% |    +1 | 1.4% → 1.6% | 6 → 7 | `(anonymous)`               | `/zod/node_modules/typescript/lib/typescript.js` |
+| +100.0% |    +1 | 0.2% → 0.5% | 1 → 2 | `applyToParameterTypes`     | `/zod/node_modules/typescript/lib/typescript.js` |
+|  -12.5% |    -1 | 1.8% → 1.6% | 8 → 7 | `bindChildren`              | `/zod/node_modules/typescript/lib/typescript.js` |
+| removed |    -1 | 0.2% → 0.0% | 1 → 0 | `bindParentToChild`         | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ## Gauges
 
@@ -271,6 +271,6 @@ Gauges with the largest relative change in their last reading. Means are weighte
 
 | Gauge                            | Change |      Delta | Readings |                                       Min |              Mean |                                  Max |               First |              Last | Trend                                         |
 | -------------------------------- | -----: | ---------: | -------: | ----------------------------------------: | ----------------: | -----------------------------------: | ------------------: | ----------------: | --------------------------------------------- |
-| `Heap used after collection`     |  +1.1% |   +2.9 MiB |      123 | 18.5 MiB at 511.0ms → 18.7 MiB at 353.0ms | 131 MiB → 114 MiB | 264 MiB at 8.81s → 267 MiB at 17.17s | 18.5 MiB → 18.7 MiB | 264 MiB → 267 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██ → ▁▁▁▂▂▂▂▃▃▃▄▄▅▅▅▆▆▇▇█` |
-| `Heap used before collection`    |  +1.0% |   +2.9 MiB |      123 |   18.8 MiB at 507.0ms → 19 MiB at 351.5ms | 140 MiB → 122 MiB | 279 MiB at 8.80s → 282 MiB at 17.17s |   18.8 MiB → 19 MiB | 279 MiB → 282 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██ → ▁▁▁▂▂▂▃▃▃▃▄▄▅▅▅▆▆▇▇█` |
+| `Heap used after collection`     |  +1.1% | +2.899 MiB |      123 | 18.5 MiB at 511.0ms → 18.7 MiB at 353.0ms | 131 MiB → 114 MiB | 264 MiB at 8.81s → 267 MiB at 17.17s | 18.5 MiB → 18.7 MiB | 264 MiB → 267 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██ → ▁▁▁▂▂▂▂▃▃▃▄▄▅▅▅▆▆▇▇█` |
+| `Heap used before collection`    |  +1.0% | +2.899 MiB |      123 |   18.8 MiB at 507.0ms → 19 MiB at 351.5ms | 140 MiB → 122 MiB | 279 MiB at 8.80s → 282 MiB at 17.17s |   18.8 MiB → 19 MiB | 279 MiB → 282 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██ → ▁▁▁▂▂▂▃▃▃▃▄▄▅▅▅▆▆▇▇█` |
 | `Heap capacity after collection` |  +0.8% | +2.399 MiB |      123 | 20.6 MiB at 511.0ms → 20.7 MiB at 353.0ms | 162 MiB → 144 MiB | 303 MiB at 8.81s → 305 MiB at 17.17s | 20.6 MiB → 20.7 MiB | 303 MiB → 305 MiB | `·▁▂▂▂▃▃▃▃▄▅▅▆▆▆▇▇▇██ → ▂▂▂▂▂▃▃▃▃▄▄▅▅▅▆▆▆▇▇█` |

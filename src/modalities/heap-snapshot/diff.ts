@@ -1,3 +1,4 @@
+import { compareStrings } from '../../helpers/compare.ts'
 import {
   absoluteFileReference,
   sourceReferenceId,
@@ -40,6 +41,7 @@ import {
   nodeKey,
   shownRetainedNodes,
 } from './aggregate.ts'
+import { largestCategoryOf } from './categorize.ts'
 import type { HeapSnapshotNodeCategory, RetainerNode } from './type.ts'
 
 export type AggregatedHeapSnapshotDiff = {
@@ -260,7 +262,8 @@ const mergeLinelessEntities = (
 /**
  * Merges entities that share a match key into one with the entry match's name
  * and location, because each one's own contain the per-run part they differ in.
- * They can be categorized differently, so it takes the category of the largest.
+ * They can be categorized differently, so it takes the category holding the most
+ * of their self size.
  */
 const mergeEntities = (
   entities: readonly AggregatedHeapSnapshotRetainingEntity[],
@@ -274,9 +277,11 @@ const mergeEntities = (
   merged.name = name
   merged.nameLocation &&= absoluteFileReference(name)
   merged.location = withSourceReferenceId(merged.location, location)
-  merged.category = entities.reduce((largest, entity) =>
-    entity.selfSize > largest.selfSize ? entity : largest,
-  ).category
+  merged.category = largestCategoryOf(
+    entities,
+    ({ category }) => category,
+    ({ selfSize }) => selfSize,
+  )
   merged.selfSize = entities.reduce((sum, { selfSize }) => sum + selfSize, 0)
   merged.instanceOrdinals = entities.flatMap(
     ({ instanceOrdinals }) => instanceOrdinals,
@@ -444,37 +449,28 @@ export const stringValueKey = ({
 
 export type MergedHeapSnapshotString = Omit<
   AggregatedHeapSnapshotEntity,
-  `retainedSize`
+  `id` | `retainedSize`
 > & {
   instanceOrdinals: number[]
 }
 
-/**
- * A merged string takes the `id` and category of the first string merged into
- * it, because same-valued strings differ only in the representation the engine
- * gave each one.
- */
 export const mergeStrings = <Key>(
   strings: AggregatedHeapSnapshotString[],
   keyOf: (string: AggregatedHeapSnapshotString) => Key,
 ): Map<Key, MergedHeapSnapshotString> => {
   const keyToMerged = new Map<Key, MergedHeapSnapshotString>()
-  for (const string of strings) {
-    const key = keyOf(string)
-    const merged = keyToMerged.get(key)
-    if (merged) {
-      merged.selfSize += string.selfSize
-      merged.instanceOrdinals.push(string.id)
-    } else {
-      keyToMerged.set(key, {
-        type: `node`,
-        id: string.id,
-        name: string.name,
-        category: string.category,
-        selfSize: string.selfSize,
-        instanceOrdinals: [string.id],
-      })
-    }
+  for (const [key, group] of Map.groupBy(strings, keyOf)) {
+    keyToMerged.set(key, {
+      type: `node`,
+      name: group[0]!.name,
+      category: largestCategoryOf(
+        group,
+        ({ category }) => category,
+        ({ selfSize }) => selfSize,
+      ),
+      selfSize: group.reduce((sum, { selfSize }) => sum + selfSize, 0),
+      instanceOrdinals: group.map(string => string.id),
+    })
   }
   return keyToMerged
 }
@@ -506,6 +502,17 @@ export class RetainerPaths {
   /** By path ID, each path's first step and the ID of the rest. */
   readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
   readonly #rests: number[] = [-1, -1]
+
+  /** By path ID, its first retainer's label and its number of steps. */
+  readonly #retainerLabels: string[] = [``, ``]
+  readonly #lengths: number[] = [0, 0]
+
+  /**
+   * By path ID, the ID of a path that following the rests reaches, chosen so
+   * jumps and rests reach any of them in logarithmically many steps, see
+   * https://doi.org/10.1016/0020-0190(83)90106-0.
+   */
+  readonly #jumps: number[] = [RetainerPaths.ROOT, RetainerPaths.UNREACHABLE]
   readonly #stepKeyToPath = new Map<string, number>()
 
   /** By path ID, the ID of the path from its first step with a line. */
@@ -784,6 +791,45 @@ export class RetainerPaths {
   }
 
   /**
+   * Compares two paths by their number of steps, then by the outermost of their
+   * formatted steps that differs.
+   */
+  public compare(left: number, right: number): number {
+    const order = this.#lengths[left]! - this.#lengths[right]!
+    if (order !== 0 || left === right) {
+      return order
+    }
+    // Paths of one length jump to paths of one length. Following the rests
+    // alone would walk whole linked lists to compare a node of each.
+    while (this.#rests[left] !== this.#rests[right]) {
+      const paths =
+        this.#jumps[left] === this.#jumps[right] ? this.#rests : this.#jumps
+      left = paths[left]!
+      right = paths[right]!
+    }
+    const leftStep = this.#steps[left]
+    const rightStep = this.#steps[right]
+    return leftStep && rightStep
+      ? this.#compareEdges(leftStep.edge, rightStep.edge) ||
+          compareStrings(
+            this.#retainerLabels[left]!,
+            this.#retainerLabels[right]!,
+          )
+      : // One is the root path and the other an unreachable node's.
+        left - right
+  }
+
+  #compareEdges(left: RetainerPathEdge, right: RetainerPathEdge): number {
+    return left.type === `element` && right.type === `element`
+      ? (left.index ?? -1) - (right.index ?? -1)
+      : compareStrings(left.type, right.type) ||
+          compareStrings(
+            formatRetainerEdgeLabel(left, this.options),
+            formatRetainerEdgeLabel(right, this.options),
+          )
+  }
+
+  /**
    * The keys a path matches by: each step's edge and its retainer's match
    * keys, which ignore positions.
    */
@@ -873,6 +919,9 @@ export class RetainerPaths {
       path = this.#steps.length
       this.#steps.push({ edge: pathEdge, retainer })
       this.#rests.push(rest)
+      this.#retainerLabels.push(retainerLabel)
+      this.#lengths.push(this.#lengths[rest]! + 1)
+      this.#jumps.push(this.#jumpFrom(rest))
       this.#pathToLocated.push(
         retainer.location?.line === undefined
           ? this.#pathToLocated[rest]!
@@ -881,6 +930,15 @@ export class RetainerPaths {
       this.#stepKeyToPath.set(key, path)
     }
     return path
+  }
+
+  #jumpFrom(rest: number): number {
+    const jump = this.#jumps[rest]!
+    const nextJump = this.#jumps[jump]!
+    const length = this.#lengths[jump]!
+    return this.#lengths[rest]! - length === length - this.#lengths[nextJump]!
+      ? nextJump
+      : rest
   }
 
   #stepKeysOf(

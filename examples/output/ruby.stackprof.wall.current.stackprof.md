@@ -654,11 +654,11 @@ Functions with the most wall time spent within the function and its callees. Eve
 
 |     % |  Time | Wall clock samples | Function                                 | Location                                                                                       |
 | ----: | ----: | -----------------: | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 81.3% | 2.12s |              2,313 | `<main>`                                 | `./stackprof.rb`                                                                               |
 | 81.3% | 2.12s |              2,313 | `<top (required)>`                       | `./profile.rb`                                                                                 |
 | 81.3% | 2.12s |              2,313 | `Kernel#load`                            | `<unknown>`                                                                                    |
-| 81.3% | 2.12s |              2,313 | `block in <main>`                        | `./stackprof.rb:17`                                                                            |
 | 81.3% | 2.12s |              2,313 | `StackProf.run`                          | `<unknown>`                                                                                    |
-| 81.3% | 2.12s |              2,313 | `<main>`                                 | `./stackprof.rb`                                                                               |
+| 81.3% | 2.12s |              2,313 | `block in <main>`                        | `./stackprof.rb:17`                                                                            |
 | 80.9% | 2.11s |              2,302 | `Rails::Engine#call`                     | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/engine.rb:532`                                |
 | 80.7% | 2.10s |              2,295 | `ActionDispatch::AssumeSSL#call`         | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/assume_ssl.rb:18`      |
 | 80.6% | 2.10s |              2,294 | `ActionDispatch::SSL#call`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/ssl.rb:88`             |
@@ -723,11 +723,11 @@ Categories accounting for at least 1.0% of self time.
 | 79.3% | 2.07s |              2,253 | `Rails::Rack::Logger#call_app`               | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb:33`                             |
 | 79.2% | 2.06s |              2,250 | `ActiveSupport::Callbacks#run_callbacks`     | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`                 |
 | 78.9% | 2.06s |              2,242 | `ActionDispatch::ShowExceptions#call`        | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/show_exceptions.rb:31`  |
-| 78.9% | 2.06s |              2,241 | `ActionDispatch::Cookies#call`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706`         |
 | 78.9% | 2.06s |              2,241 | `ActionDispatch::Callbacks#call`             | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28`        |
+| 78.9% | 2.06s |              2,241 | `ActionDispatch::Cookies#call`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706`         |
 | 78.9% | 2.06s |              2,241 | `ActionDispatch::DebugExceptions#call`       | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30` |
-| 78.4% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#context` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271`                 |
 | 78.4% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#call`    | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267`                 |
+| 78.4% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#context` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271`                 |
 
 ##### Garbage collector
 
@@ -757,8 +757,8 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |  1.6ms |                  2 | `Gem::Version#<=>`                          | `/usr/local/lib/ruby/3.4.0/rubygems/version.rb:360` |
 |  0.1% |  1.6ms |                  2 | `OpenSSL::PKCS5.pbkdf2_hmac`                | `/usr/local/lib/ruby/3.4.0/openssl/pkcs5.rb:13`     |
 | <0.1% |  1.0ms |                  1 | `block (3 levels) in <class:Digest>`        | `/usr/local/lib/ruby/3.4.0/openssl/digest.rb:31`    |
-| <0.1% |  1.0ms |                  1 | `MonitorMixin#mon_initialize`               | `/usr/local/lib/ruby/3.4.0/monitor.rb:229`          |
 | <0.1% |  1.0ms |                  1 | `MonitorMixin#initialize`                   | `/usr/local/lib/ruby/3.4.0/monitor.rb:222`          |
+| <0.1% |  1.0ms |                  1 | `MonitorMixin#mon_initialize`               | `/usr/local/lib/ruby/3.4.0/monitor.rb:229`          |
 | <0.1% |  1.0ms |                  1 | `MonitorMixin::ConditionVariable#broadcast` | `/usr/local/lib/ruby/3.4.0/monitor.rb:139`          |
 | <0.1% |  1.0ms |                  1 | `Random::Formatter#random_bytes`            | `/usr/local/lib/ruby/3.4.0/random/formatter.rb:72`  |
 
@@ -766,9 +766,9 @@ Categories accounting for at least 1.0% of self time.
 
 |     % |   Time | Wall clock samples | Function                                                                                         | Location                                     |
 | ----: | -----: | -----------------: | ------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| 81.3% |  2.12s |              2,313 | `<main>`                                                                                         | `./stackprof.rb`                             |
 | 81.3% |  2.12s |              2,313 | `<top (required)>`                                                                               | `./profile.rb`                               |
 | 81.3% |  2.12s |              2,313 | `block in <main>`                                                                                | `./stackprof.rb:17`                          |
-| 81.3% |  2.12s |              2,313 | `<main>`                                                                                         | `./stackprof.rb`                             |
 | 63.4% |  1.65s |              1,793 | `#<Class:0x0000ffff99075320>#_app_views_statuses_index_html_erb___484611854772200686_3136`       | `./app/views/statuses/index.html.erb`        |
 |  3.1% | 81.1ms |                 87 | `#<Class:0x0000ffff99075320>#_app_views_layouts_application_html_erb___3679875224215552440_3960` | `./app/views/layouts/application.html.erb`   |
 |  0.1% |  1.7ms |                  2 | `StatusesController#index`                                                                       | `./app/controllers/statuses_controller.rb:4` |
@@ -789,17 +789,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ----------------- | ------------------- |
 | 100.0% | 2.12s |              2,313 | `block in <main>` | `./stackprof.rb:17` |
 
-##### `block in <main>` (`./stackprof.rb:17`)
-
-|      % |  Time | Wall clock samples | Caller          | Location    |
-| -----: | ----: | -----------------: | --------------- | ----------- |
-| 100.0% | 2.12s |              2,313 | `StackProf.run` | `<unknown>` |
-
 ##### `StackProf.run` (`<unknown>`)
 
 |      % |  Time | Wall clock samples | Caller   | Location         |
 | -----: | ----: | -----------------: | -------- | ---------------- |
 | 100.0% | 2.12s |              2,313 | `<main>` | `./stackprof.rb` |
+
+##### `block in <main>` (`./stackprof.rb:17`)
+
+|      % |  Time | Wall clock samples | Caller          | Location    |
+| -----: | ----: | -----------------: | --------------- | ----------- |
+| 100.0% | 2.12s |              2,313 | `StackProf.run` | `<unknown>` |
 
 ##### `Rails::Engine#call` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/engine.rb:532`)
 
@@ -897,18 +897,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ------------------------------ | ------------------------------------------------------------------- |
 | 100.0% | 2.06s |              2,242 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb:33` |
 
+##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28`)
+
+|      % |  Time | Wall clock samples | Caller                                   | Location                                                                                        |
+| -----: | ----: | -----------------: | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 100.0% | 2.06s |              2,241 | `ActionDispatch::DebugExceptions#call`   | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30` |
+| 100.0% | 2.06s |              2,241 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`                 |
+
 ##### `ActionDispatch::Cookies#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706`)
 
 |      % |  Time | Wall clock samples | Caller                           | Location                                                                                 |
 | -----: | ----: | -----------------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
 | 100.0% | 2.06s |              2,241 | `ActionDispatch::Callbacks#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28` |
-
-##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28`)
-
-|      % |  Time | Wall clock samples | Caller                                   | Location                                                                                        |
-| -----: | ----: | -----------------: | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 100.0% | 2.06s |              2,241 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`                 |
-| 100.0% | 2.06s |              2,241 | `ActionDispatch::DebugExceptions#call`   | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30` |
 
 ##### `ActionDispatch::DebugExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30`)
 
@@ -916,17 +916,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | 100.0% | 2.06s |              2,241 | `ActionDispatch::ShowExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/show_exceptions.rb:31` |
 
-##### `Rack::Session::Abstract::Persisted#context` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271`)
-
-|      % |  Time | Wall clock samples | Caller                                    | Location                                                                        |
-| -----: | ----: | -----------------: | ----------------------------------------- | ------------------------------------------------------------------------------- |
-| 100.0% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#call` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267` |
-
 ##### `Rack::Session::Abstract::Persisted#call` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267`)
 
 |      % |  Time | Wall clock samples | Caller                         | Location                                                                                |
 | -----: | ----: | -----------------: | ------------------------------ | --------------------------------------------------------------------------------------- |
 | 100.0% | 2.04s |              2,227 | `ActionDispatch::Cookies#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706` |
+
+##### `Rack::Session::Abstract::Persisted#context` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271`)
+
+|      % |  Time | Wall clock samples | Caller                                    | Location                                                                        |
+| -----: | ----: | -----------------: | ----------------------------------------- | ------------------------------------------------------------------------------- |
+| 100.0% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#call` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267` |
 
 ##### `Array#each` (`<internal:array>:219`)
 
@@ -1203,17 +1203,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ----------- | ----------- |
 | 100.0% | 1.0ms |                  1 | `Class#new` | `<unknown>` |
 
-##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
-
-|      % |  Time | Wall clock samples | Caller                    | Location                                   |
-| -----: | ----: | -----------------: | ------------------------- | ------------------------------------------ |
-| 100.0% | 1.0ms |                  1 | `MonitorMixin#initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:222` |
-
 ##### `MonitorMixin#initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:222`)
 
 |      % |  Time | Wall clock samples | Caller                                | Location                                                                           |
 | -----: | ----: | -----------------: | ------------------------------------- | ---------------------------------------------------------------------------------- |
 | 100.0% | 1.0ms |                  1 | `ActionDispatch::Response#initialize` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/response.rb:198` |
+
+##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
+
+|      % |  Time | Wall clock samples | Caller                    | Location                                   |
+| -----: | ----: | -----------------: | ------------------------- | ------------------------------------------ |
+| 100.0% | 1.0ms |                  1 | `MonitorMixin#initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:222` |
 
 ##### `MonitorMixin::ConditionVariable#broadcast` (`/usr/local/lib/ruby/3.4.0/monitor.rb:139`)
 
@@ -1231,6 +1231,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `<main>` (`./stackprof.rb`)
+
+|      % |  Time | Wall clock samples | Callee          | Location    |
+| -----: | ----: | -----------------: | --------------- | ----------- |
+| 100.0% | 2.12s |              2,313 | `StackProf.run` | `<unknown>` |
+
 ##### `<top (required)>` (`./profile.rb`)
 
 |     % |  Time | Wall clock samples | Callee                  | Location                                                        |
@@ -1245,23 +1251,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ------------------ | -------------- |
 | 100.0% | 2.12s |              2,313 | `<top (required)>` | `./profile.rb` |
 
-##### `block in <main>` (`./stackprof.rb:17`)
-
-|      % |  Time | Wall clock samples | Callee        | Location    |
-| -----: | ----: | -----------------: | ------------- | ----------- |
-| 100.0% | 2.12s |              2,313 | `Kernel#load` | `<unknown>` |
-
 ##### `StackProf.run` (`<unknown>`)
 
 |      % |  Time | Wall clock samples | Callee            | Location            |
 | -----: | ----: | -----------------: | ----------------- | ------------------- |
 | 100.0% | 2.12s |              2,313 | `block in <main>` | `./stackprof.rb:17` |
 
-##### `<main>` (`./stackprof.rb`)
+##### `block in <main>` (`./stackprof.rb:17`)
 
-|      % |  Time | Wall clock samples | Callee          | Location    |
-| -----: | ----: | -----------------: | --------------- | ----------- |
-| 100.0% | 2.12s |              2,313 | `StackProf.run` | `<unknown>` |
+|      % |  Time | Wall clock samples | Callee        | Location    |
+| -----: | ----: | -----------------: | ------------- | ----------- |
+| 100.0% | 2.12s |              2,313 | `Kernel#load` | `<unknown>` |
 
 ##### `Rails::Engine#call` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/engine.rb:532`)
 
@@ -1373,6 +1373,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 100.0% | 2.06s |              2,241 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30` |
 
+##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28`)
+
+|      % |  Time | Wall clock samples | Callee                                   | Location                                                                                |
+| -----: | ----: | -----------------: | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% | 2.06s |              2,241 | `ActionDispatch::Cookies#call`           | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706` |
+| 100.0% | 2.06s |              2,241 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`         |
+
 ##### `ActionDispatch::Cookies#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706`)
 
 |     % |  Time | Wall clock samples | Callee                                     | Location                                                                                |
@@ -1381,18 +1388,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.4% | 8.8ms |                 10 | `ActionDispatch::Cookies::CookieJar#write` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:429` |
 | <0.1% | 0.6ms |                  1 | `Rack::Response#finish`                    | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/response.rb:107`                            |
 
-##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28`)
-
-|      % |  Time | Wall clock samples | Callee                                   | Location                                                                                |
-| -----: | ----: | -----------------: | ---------------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% | 2.06s |              2,241 | `ActionDispatch::Cookies#call`           | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/cookies.rb:706` |
-| 100.0% | 2.06s |              2,241 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb:97`         |
-
 ##### `ActionDispatch::DebugExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/debug_exceptions.rb:30`)
 
 |      % |  Time | Wall clock samples | Callee                           | Location                                                                                 |
 | -----: | ----: | -----------------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
 | 100.0% | 2.06s |              2,241 | `ActionDispatch::Callbacks#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/callbacks.rb:28` |
+
+##### `Rack::Session::Abstract::Persisted#call` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267`)
+
+|      % |  Time | Wall clock samples | Callee                                       | Location                                                                        |
+| -----: | ----: | -----------------: | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| 100.0% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#context` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271` |
 
 ##### `Rack::Session::Abstract::Persisted#context` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271`)
 
@@ -1401,12 +1407,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 97.7% |  2.00s |              2,175 | `ActionDispatch::ContentSecurityPolicy::Middleware#call` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/content_security_policy.rb:37`      |
 |  2.0% | 41.6ms |                 46 | `ActionDispatch::Session::SessionObject#commit_session`  | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/session/abstract_store.rb:72` |
 |  0.1% |  1.9ms |                  2 | `ActionDispatch::Session::SessionObject#prepare_session` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/session/abstract_store.rb:77` |
-
-##### `Rack::Session::Abstract::Persisted#call` (`/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:267`)
-
-|      % |  Time | Wall clock samples | Callee                                       | Location                                                                        |
-| -----: | ----: | -----------------: | -------------------------------------------- | ------------------------------------------------------------------------------- |
-| 100.0% | 2.04s |              2,227 | `Rack::Session::Abstract::Persisted#context` | `/usr/local/bundle/gems/rack-session-2.1.2/lib/rack/session/abstract/id.rb:271` |
 
 ##### `Array#each` (`<internal:array>:219`)
 
@@ -1531,8 +1531,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |   Time | Wall clock samples | Callee                                                       | Location                                                                                                |
 | ----: | -----: | -----------------: | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | 60.2% | 23.9ms |                 26 | `ActionController::RequestForgeryProtection#real_csrf_token` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_controller/metal/request_forgery_protection.rb:575` |
-| 52.9% | 21.0ms |                 23 | `ActionDispatch::Session::CookieStore#unpacked_cookie_data`  | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/session/cookie_store.rb:93`     |
 | 52.9% | 21.0ms |                 23 | `ActionDispatch::Request::Session::Options#id`               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/request/session.rb:65`                     |
+| 52.9% | 21.0ms |                 23 | `ActionDispatch::Session::CookieStore#unpacked_cookie_data`  | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/middleware/session/cookie_store.rb:93`     |
 | 16.4% |  6.5ms |                  7 | `ActionDispatch::Request#POST`                               | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/request.rb:413`                       |
 |  7.1% |  2.8ms |                  3 | `ActionDispatch::Http::MimeNegotiation#formats`              | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/mime_negotiation.rb:72`               |
 
@@ -1634,17 +1634,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -----------------: | ---------------------------- | ----------- |
 | 100.0% | 1.0ms |                  1 | `OpenSSL::Digest#initialize` | `<unknown>` |
 
-##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
-
-|      % |  Time | Wall clock samples | Callee      | Location    |
-| -----: | ----: | -----------------: | ----------- | ----------- |
-| 100.0% | 1.0ms |                  1 | `Class#new` | `<unknown>` |
-
 ##### `MonitorMixin#initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:222`)
 
 |      % |  Time | Wall clock samples | Callee                        | Location                                   |
 | -----: | ----: | -----------------: | ----------------------------- | ------------------------------------------ |
 | 100.0% | 1.0ms |                  1 | `MonitorMixin#mon_initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:229` |
+
+##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
+
+|      % |  Time | Wall clock samples | Callee      | Location    |
+| -----: | ----: | -----------------: | ----------- | ----------- |
+| 100.0% | 1.0ms |                  1 | `Class#new` | `<unknown>` |
 
 ##### `Random::Formatter#random_bytes` (`/usr/local/lib/ruby/3.4.0/random/formatter.rb:72`)
 

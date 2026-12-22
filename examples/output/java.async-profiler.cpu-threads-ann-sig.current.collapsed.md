@@ -84,10 +84,10 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.8% |      42 | `zero_blocks`                                             | `<unknown>`                                                |
 |  0.5% |      25 | `hash(Object)`                                            | `java.util.HashMap`                                        |
 |  0.5% |      24 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                        |
-|  0.4% |      22 | `checkIndex(int, int)`                                    | `java.util.Objects`                                        |
 |  0.4% |      22 | `_platform_bzero`                                         | `<unknown>`                                                |
-|  0.4% |      20 | `arrayof_jint_disjoint_arraycopy`                         | `<unknown>`                                                |
+|  0.4% |      22 | `checkIndex(int, int)`                                    | `java.util.Objects`                                        |
 |  0.4% |      20 | `__psynch_mutexwait`                                      | `<unknown>`                                                |
+|  0.4% |      20 | `arrayof_jint_disjoint_arraycopy`                         | `<unknown>`                                                |
 |  0.3% |      18 | `grow(int)`                                               | `java.util.ArrayList`                                      |
 
 #### Categories
@@ -106,15 +106,15 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |       4 | `createSubtask(int, int)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 |  0.1% |       3 | `combineResults(Object, Object)`           | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | <0.1% |       2 | `<init>(JavaKMeans, int, int)`             | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
-| <0.1% |       1 | `compute()`                                | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
-| <0.1% |       1 | `computeClusterAverages()`                 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| <0.1% |       1 | `lambda$run$0(int, List, int)`             | `org.renaissance.jdk.concurrent.JavaKMeans`                |
-| <0.1% |       1 | `forkThreshold()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| <0.1% |       1 | `createSubtask(int, int)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| <0.1% |       1 | `forkThreshold()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-| <0.1% |       1 | `add(double[], double[])`                  | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | <0.1% |       1 | `<init>(JavaKMeans, List, List, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | <0.1% |       1 | `<init>(JavaKMeans, Map)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |       1 | `add(double[], double[])`                  | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
+| <0.1% |       1 | `compute()`                                | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
+| <0.1% |       1 | `computeClusterAverages()`                 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |       1 | `createSubtask(int, int)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |       1 | `forkThreshold()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+| <0.1% |       1 | `forkThreshold()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |       1 | `lambda$run$0(int, List, int)`             | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 
 ##### Native
 
@@ -124,8 +124,8 @@ Categories accounting for at least 1.0% of self samples.
 |  3.8% |     200 | `forward_copy_longs`                                                                                                                                                  | `<unknown>` |
 |  0.9% |      46 | `__psynch_cvsignal`                                                                                                                                                   | `<unknown>` |
 |  0.4% |      22 | `_platform_bzero`                                                                                                                                                     | `<unknown>` |
-|  0.4% |      20 | `arrayof_jint_disjoint_arraycopy`                                                                                                                                     | `<unknown>` |
 |  0.4% |      20 | `__psynch_mutexwait`                                                                                                                                                  | `<unknown>` |
+|  0.4% |      20 | `arrayof_jint_disjoint_arraycopy`                                                                                                                                     | `<unknown>` |
 |  0.3% |      18 | `semaphore_wait_trap`                                                                                                                                                 | `<unknown>` |
 |  0.2% |      11 | `pthread_jit_write_protect_np`                                                                                                                                        | `<unknown>` |
 |  0.1% |       7 | `_platform_memset`                                                                                                                                                    | `<unknown>` |
@@ -133,13 +133,13 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |       4 | `inflate_fast`                                                                                                                                                        | `<unknown>` |
 |  0.1% |       3 | `InstanceKlass::find_method_index(Array<Method*> const*, Symbol const*, Symbol const*, Klass::OverpassLookupMode, Klass::StaticLookupMode, Klass::PrivateLookupMode)` | `<unknown>` |
 |  0.1% |       3 | `ObjArrayAllocator::initialize(HeapWordImpl**) const`                                                                                                                 | `<unknown>` |
-|  0.1% |       3 | `tlv_get_addr`                                                                                                                                                        | `<unknown>` |
-|  0.1% |       3 | `pthread_testcancel`                                                                                                                                                  | `<unknown>` |
 |  0.1% |       3 | `pthread_dependency_wait_np.cold.3`                                                                                                                                   | `<unknown>` |
-| <0.1% |       2 | `Parker::park(bool, long)`                                                                                                                                            | `<unknown>` |
-| <0.1% |       2 | `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)`                                                                                                               | `<unknown>` |
-| <0.1% |       2 | `semaphore_signal_trap`                                                                                                                                               | `<unknown>` |
+|  0.1% |       3 | `pthread_testcancel`                                                                                                                                                  | `<unknown>` |
+|  0.1% |       3 | `tlv_get_addr`                                                                                                                                                        | `<unknown>` |
+| <0.1% |       2 | `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)`                                                                                        | `<unknown>` |
+| <0.1% |       2 | `CollectedHeap::fill_with_object(HeapWordImpl**, unsigned long, bool)`                                                                                                | `<unknown>` |
 | <0.1% |       2 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2(unsigned int, ObjArrayTask&)`                               | `<unknown>` |
+| <0.1% |       2 | `ObjAllocator::initialize(HeapWordImpl**) const`                                                                                                                      | `<unknown>` |
 
 ##### Standard library
 
@@ -156,15 +156,15 @@ Categories accounting for at least 1.0% of self samples.
 | 0.2% |       8 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                           |
 | 0.1% |       6 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`           |
 | 0.1% |       5 | `putVal(int, Object, Object, boolean, boolean)`           | `java.util.HashMap`                           |
-| 0.1% |       4 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 | 0.1% |       4 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`           |
-| 0.1% |       4 | `get(int)`                                                | `java.util.ArrayList`                         |
 | 0.1% |       4 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                            |
+| 0.1% |       4 | `get(int)`                                                | `java.util.ArrayList`                         |
 | 0.1% |       4 | `grow()`                                                  | `java.util.ArrayList`                         |
-| 0.1% |       3 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`           |
-| 0.1% |       3 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                           |
+| 0.1% |       4 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 | 0.1% |       3 | `addAll(Collection)`                                      | `java.util.ArrayList`                         |
-| 0.1% |       3 | `newLength(int, int, int)`                                | `jdk.internal.util.ArraysSupport`             |
+| 0.1% |       3 | `compareAndSet(long, long)`                               | `java.util.concurrent.atomic.AtomicLong`      |
+| 0.1% |       3 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                           |
+| 0.1% |       3 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`           |
 
 ##### Garbage collector
 
@@ -175,46 +175,46 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)`                                                         | `<unknown>` |
 |  0.1% |       6 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>(G1MarkAndPushClosure*, int, int)`                                                             | `<unknown>` |
 |  0.1% |       5 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                                                                                               | `<unknown>` |
-|  0.1% |       4 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)`                                                                                         | `<unknown>` |
 |  0.1% |       4 | `G1FullGCMarker::follow_object(oopDesc*)`                                                                                                                    | `<unknown>` |
+|  0.1% |       4 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)`                                                                                         | `<unknown>` |
 |  0.1% |       3 | `G1BarrierSet::write_ref_array_work(MemRegion)`                                                                                                              | `<unknown>` |
-|  0.1% |       3 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)`                | `<unknown>` |
-|  0.1% |       3 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>(G1CMBitMap*, G1FullGCPrepareTask::G1PrepareCompactLiveClosure*)` | `<unknown>` |
 |  0.1% |       3 | `G1FullGCCompactTask::copy_object_to_new_location(oopDesc*)`                                                                                                 | `<unknown>` |
-| <0.1% |       2 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                 | `<unknown>` |
+|  0.1% |       3 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>(G1CMBitMap*, G1FullGCPrepareTask::G1PrepareCompactLiveClosure*)` | `<unknown>` |
+|  0.1% |       3 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)`                | `<unknown>` |
+| <0.1% |       2 | `G1BarrierSet::invalidate(MemRegion)`                                                                                                                        | `<unknown>` |
+| <0.1% |       2 | `G1FullGCCompactTask::compact_region(HeapRegion*)`                                                                                                           | `<unknown>` |
 | <0.1% |       2 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                    | `<unknown>` |
 | <0.1% |       2 | `G1FullGCMarker::publish_and_drain_oop_tasks()`                                                                                                              | `<unknown>` |
-| <0.1% |       2 | `G1FullGCCompactTask::compact_region(HeapRegion*)`                                                                                                           | `<unknown>` |
-| <0.1% |       2 | `G1BarrierSet::invalidate(MemRegion)`                                                                                                                        | `<unknown>` |
+| <0.1% |       2 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                 | `<unknown>` |
 | <0.1% |       2 | `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>(G1HeapRegionAttr, narrowOop*, oopDesc*)`                                                      | `<unknown>` |
-| <0.1% |       1 | `void OopOopIterateDispatch<G1AdjustClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1AdjustClosure*, oopDesc*, Klass*)`                          | `<unknown>` |
-| <0.1% |       1 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>(G1CMBitMap*, G1AdjustLiveClosure*)`                                                           | `<unknown>` |
+| <0.1% |       1 | `G1Allocator::unsafe_max_tlab_alloc()`                                                                                                                       | `<unknown>` |
+| <0.1% |       1 | `G1BarrierSetRuntime::write_ref_array_post_entry(HeapWordImpl**, unsigned long)`                                                                             | `<unknown>` |
 | <0.1% |       1 | `G1CardTable::g1_mark_as_young(MemRegion const&)`                                                                                                            | `<unknown>` |
 
 ##### Compiler
 
-|     % | Samples | Function                                                                          | Location    |
-| ----: | ------: | --------------------------------------------------------------------------------- | ----------- |
-|  0.1% |       3 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`           | `<unknown>` |
-|  0.1% |       3 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                 | `<unknown>` |
-|  0.1% |       3 | `IndexSetIterator::advance_and_next()`                                            | `<unknown>` |
-| <0.1% |       2 | `Node::set_req_X(unsigned int, Node*, PhaseIterGVN*)`                             | `<unknown>` |
-| <0.1% |       2 | `ValueStack::values_do(ValueVisitor*)`                                            | `<unknown>` |
-| <0.1% |       1 | `ValueStack::ValueStack(ValueStack*, ValueStack::Kind, int)`                      | `<unknown>` |
-| <0.1% |       1 | `GraphBuilder::try_inline(ciMethod*, bool, bool, Bytecodes::Code, Instruction*)`  | `<unknown>` |
-| <0.1% |       1 | `IfTrueNode::Opcode() const`                                                      | `<unknown>` |
-| <0.1% |       1 | `PhaseIdealLoop::match_fill_loop(IdealLoopTree*, Node*&, Node*&, Node*&, Node*&)` | `<unknown>` |
-| <0.1% |       1 | `ciObjectFactory::get_metadata(Metadata*)`                                        | `<unknown>` |
-| <0.1% |       1 | `TypeOopPtr::cleanup_speculative() const`                                         | `<unknown>` |
-| <0.1% |       1 | `Unique_Node_List::remove(Node*)`                                                 | `<unknown>` |
-| <0.1% |       1 | `PhaseIterGVN::transform_old(Node*)`                                              | `<unknown>` |
-| <0.1% |       1 | `PhaseCFG::implicit_null_check(Block*, Node*, Node*, int)`                        | `<unknown>` |
-| <0.1% |       1 | `Node::rematerialize() const`                                                     | `<unknown>` |
-| <0.1% |       1 | `PhiNode::Opcode() const`                                                         | `<unknown>` |
-| <0.1% |       1 | `LIR_OpVisitState::visit(LIR_Op*)`                                                | `<unknown>` |
-| <0.1% |       1 | `LinearScan::build_intervals()`                                                   | `<unknown>` |
-| <0.1% |       1 | `LinearScanWalker::alloc_free_reg(Interval*)`                                     | `<unknown>` |
-| <0.1% |       1 | `LoadINode::Opcode() const`                                                       | `<unknown>` |
+|     % | Samples | Function                                                                         | Location    |
+| ----: | ------: | -------------------------------------------------------------------------------- | ----------- |
+|  0.1% |       3 | `IndexSetIterator::advance_and_next()`                                           | `<unknown>` |
+|  0.1% |       3 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                | `<unknown>` |
+|  0.1% |       3 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`          | `<unknown>` |
+| <0.1% |       2 | `Node::set_req_X(unsigned int, Node*, PhaseIterGVN*)`                            | `<unknown>` |
+| <0.1% |       2 | `ValueStack::values_do(ValueVisitor*)`                                           | `<unknown>` |
+| <0.1% |       1 | `AddINode::bottom_type() const`                                                  | `<unknown>` |
+| <0.1% |       1 | `AddPNode::bottom_type() const`                                                  | `<unknown>` |
+| <0.1% |       1 | `Compile::copy_node_notes_to(Node*, Node*)`                                      | `<unknown>` |
+| <0.1% |       1 | `CompileTask::select_for_compilation()`                                          | `<unknown>` |
+| <0.1% |       1 | `ConnectionGraph::compute_escape()`                                              | `<unknown>` |
+| <0.1% |       1 | `GraphBuilder::try_inline(ciMethod*, bool, bool, Bytecodes::Code, Instruction*)` | `<unknown>` |
+| <0.1% |       1 | `IfTrueNode::Opcode() const`                                                     | `<unknown>` |
+| <0.1% |       1 | `IndexSet::alloc_block_containing(unsigned int)`                                 | `<unknown>` |
+| <0.1% |       1 | `IntervalWalker::walk_to(IntervalState, int)`                                    | `<unknown>` |
+| <0.1% |       1 | `LIR_OpVisitState::visit(LIR_Op*)`                                               | `<unknown>` |
+| <0.1% |       1 | `LinearScan::build_intervals()`                                                  | `<unknown>` |
+| <0.1% |       1 | `LinearScanWalker::alloc_free_reg(Interval*)`                                    | `<unknown>` |
+| <0.1% |       1 | `LoadINode::Opcode() const`                                                      | `<unknown>` |
+| <0.1% |       1 | `MachCallJavaNode::in_RegMask(unsigned int) const`                               | `<unknown>` |
+| <0.1% |       1 | `MacroAssembler::spill_address(int, int, Register)`                              | `<unknown>` |
 
 #### Callers
 
@@ -315,12 +315,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------- | ----------------------------------- |
 | 100.0% |      24 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `checkIndex(int, int)` (`java.util.Objects`)
-
-|      % | Samples | Caller     | Location              |
-| -----: | ------: | ---------- | --------------------- |
-| 100.0% |      22 | `get(int)` | `java.util.ArrayList` |
-
 ##### `_platform_bzero` (`<unknown>`)
 
 |     % | Samples | Caller                                                 | Location    |
@@ -328,19 +322,25 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 95.5% |      21 | `MemAllocator::allocate() const`                       | `<unknown>` |
 |  4.5% |       1 | `PhaseOutput::fill_buffer(CodeBuffer*, unsigned int*)` | `<unknown>` |
 
-##### `arrayof_jint_disjoint_arraycopy` (`<unknown>`)
+##### `checkIndex(int, int)` (`java.util.Objects`)
 
-|     % | Samples | Caller                              | Location              |
-| ----: | ------: | ----------------------------------- | --------------------- |
-| 50.0% |      10 | `copyOf(Object[], int)`             | `java.util.Arrays`    |
-| 25.0% |       5 | `merge(Object, Object, BiFunction)` | `java.util.HashMap`   |
-| 25.0% |       5 | `grow(int)`                         | `java.util.ArrayList` |
+|      % | Samples | Caller     | Location              |
+| -----: | ------: | ---------- | --------------------- |
+| 100.0% |      22 | `get(int)` | `java.util.ArrayList` |
 
 ##### `__psynch_mutexwait` (`<unknown>`)
 
 |      % | Samples | Caller                              | Location    |
 | -----: | ------: | ----------------------------------- | ----------- |
 | 100.0% |      20 | `_pthread_mutex_firstfit_lock_slow` | `<unknown>` |
+
+##### `arrayof_jint_disjoint_arraycopy` (`<unknown>`)
+
+|     % | Samples | Caller                              | Location              |
+| ----: | ------: | ----------------------------------- | --------------------- |
+| 50.0% |      10 | `copyOf(Object[], int)`             | `java.util.Arrays`    |
+| 25.0% |       5 | `grow(int)`                         | `java.util.ArrayList` |
+| 25.0% |       5 | `merge(Object, Object, BiFunction)` | `java.util.HashMap`   |
 
 ##### `grow(int)` (`java.util.ArrayList`)
 
@@ -365,13 +365,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `pthread_jit_write_protect_np` (`<unknown>`)
 
-|     % | Samples | Caller                                                  | Location    |
-| ----: | ------: | ------------------------------------------------------- | ----------- |
-| 36.4% |       4 | `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)` | `<unknown>` |
-| 18.2% |       2 | `JVM_IHashCode`                                         | `<unknown>` |
-| 18.2% |       2 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)`         | `<unknown>` |
-|  9.1% |       1 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)`    | `<unknown>` |
-|  9.1% |       1 | `_new_array_Java`                                       | `<unknown>` |
+|     % | Samples | Caller                                                   | Location    |
+| ----: | ------: | -------------------------------------------------------- | ----------- |
+| 36.4% |       4 | `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)`  | `<unknown>` |
+| 18.2% |       2 | `JVM_IHashCode`                                          | `<unknown>` |
+| 18.2% |       2 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)`          | `<unknown>` |
+|  9.1% |       1 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)`     | `<unknown>` |
+|  9.1% |       1 | `Unsafe_AllocateInstance(JNIEnv_*, _jobject*, _jclass*)` | `<unknown>` |
 
 ##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
 
@@ -390,9 +390,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                                                         | Location    |
 | ----: | ------: | ------------------------------------------------------------------------------ | ----------- |
 | 57.1% |       4 | `MemAllocator::allocate() const`                                               | `<unknown>` |
-| 14.3% |       1 | `Unique_Node_List::push(Node*)`                                                | `<unknown>` |
-| 14.3% |       1 | `MemAllocator::mem_allocate_inside_tlab_slow(MemAllocator::Allocation&) const` | `<unknown>` |
 | 14.3% |       1 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`             | `<unknown>` |
+| 14.3% |       1 | `MemAllocator::mem_allocate_inside_tlab_slow(MemAllocator::Allocation&) const` | `<unknown>` |
+| 14.3% |       1 | `Unique_Node_List::push(Node*)`                                                | `<unknown>` |
 
 ##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)` (`<unknown>`)
 
@@ -443,23 +443,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------- | ----------- |
 | 100.0% |       4 | `Java_java_util_zip_Inflater_inflateBytesBytes` | `<unknown>` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % | Samples | Caller                 | Location                            |
-| -----: | ------: | ---------------------- | ----------------------------------- |
-| 100.0% |       4 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
 |      % | Samples | Caller   | Location                            |
 | -----: | ------: | -------- | ----------------------------------- |
 | 100.0% |       4 | `join()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `get(int)` (`java.util.ArrayList`)
-
-|      % | Samples | Caller                  | Location                                                   |
-| -----: | ------: | ----------------------- | ---------------------------------------------------------- |
-| 100.0% |       4 | `findNearestCentroid()` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `copyOf(Object[], int)` (`java.util.Arrays`)
 
@@ -468,17 +456,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 75.0% |       3 | `toArray()` | `java.util.ArrayList` |
 | 25.0% |       1 | `grow(int)` | `java.util.ArrayList` |
 
+##### `get(int)` (`java.util.ArrayList`)
+
+|      % | Samples | Caller                  | Location                                                   |
+| -----: | ------: | ----------------------- | ---------------------------------------------------------- |
+| 100.0% |       4 | `findNearestCentroid()` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
 ##### `grow()` (`java.util.ArrayList`)
 
 |      % | Samples | Caller                       | Location              |
 | -----: | ------: | ---------------------------- | --------------------- |
 | 100.0% |       4 | `add(Object, Object[], int)` | `java.util.ArrayList` |
 
-##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)` (`<unknown>`)
+##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % | Samples | Caller                                                         | Location    |
-| -----: | ------: | -------------------------------------------------------------- | ----------- |
-| 100.0% |       4 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` | `<unknown>` |
+|      % | Samples | Caller                 | Location                            |
+| -----: | ------: | ---------------------- | ----------------------------------- |
+| 100.0% |       4 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `G1FullGCMarker::follow_object(oopDesc*)` (`<unknown>`)
 
@@ -486,6 +480,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ----------------------------------------------- | ----------- |
 | 75.0% |       3 | `G1FullGCMarker::publish_and_drain_oop_tasks()` | `<unknown>` |
 | 25.0% |       1 | `G1FullGCMarker::follow_marking_stacks()`       | `<unknown>` |
+
+##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                         | Location    |
+| -----: | ------: | -------------------------------------------------------------- | ----------- |
+| 100.0% |       4 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` | `<unknown>` |
 
 ##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -505,13 +505,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       3 | `MemAllocator::allocate() const` | `<unknown>` |
 
-##### `tlv_get_addr` (`<unknown>`)
+##### `pthread_dependency_wait_np.cold.3` (`<unknown>`)
 
-|     % | Samples | Caller                                        | Location    |
-| ----: | ------: | --------------------------------------------- | ----------- |
-| 33.3% |       1 | `ciInstanceKlass::compute_nonstatic_fields()` | `<unknown>` |
-| 33.3% |       1 | `arrayof_oop_disjoint_arraycopy`              | `<unknown>` |
-| 33.3% |       1 | `GraphBuilder::invoke(Bytecodes::Code)`       | `<unknown>` |
+|      % | Samples | Caller                                          | Location    |
+| -----: | ------: | ----------------------------------------------- | ----------- |
+| 100.0% |       3 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` | `<unknown>` |
 
 ##### `pthread_testcancel` (`<unknown>`)
 
@@ -519,23 +517,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | ----------- |
 | 100.0% |       3 | `_pthread_cond_wait` | `<unknown>` |
 
-##### `pthread_dependency_wait_np.cold.3` (`<unknown>`)
+##### `tlv_get_addr` (`<unknown>`)
 
-|      % | Samples | Caller                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |       3 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` | `<unknown>` |
-
-##### `join()` (`java.util.concurrent.ForkJoinTask`)
-
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       3 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
-##### `forEach(BiConsumer)` (`java.util.HashMap`)
-
-|      % | Samples | Caller            | Location                                    |
-| -----: | ------: | ----------------- | ------------------------------------------- |
-| 100.0% |       3 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+|     % | Samples | Caller                                        | Location    |
+| ----: | ------: | --------------------------------------------- | ----------- |
+| 33.3% |       1 | `GraphBuilder::invoke(Bytecodes::Code)`       | `<unknown>` |
+| 33.3% |       1 | `arrayof_oop_disjoint_arraycopy`              | `<unknown>` |
+| 33.3% |       1 | `ciInstanceKlass::compute_nonstatic_fields()` | `<unknown>` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
@@ -543,11 +531,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------- | ------------------------------------------- |
 | 100.0% |       3 | `lambda$merge$6(List, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `newLength(int, int, int)` (`jdk.internal.util.ArraysSupport`)
+##### `compareAndSet(long, long)` (`java.util.concurrent.atomic.AtomicLong`)
 
-|      % | Samples | Caller      | Location              |
-| -----: | ------: | ----------- | --------------------- |
-| 100.0% |       3 | `grow(int)` | `java.util.ArrayList` |
+|      % | Samples | Caller      | Location           |
+| -----: | ------: | ----------- | ------------------ |
+| 100.0% |       3 | `next(int)` | `java.util.Random` |
+
+##### `forEach(BiConsumer)` (`java.util.HashMap`)
+
+|      % | Samples | Caller            | Location                                    |
+| -----: | ------: | ----------------- | ------------------------------------------- |
+| 100.0% |       3 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `join()` (`java.util.concurrent.ForkJoinTask`)
+
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       3 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `G1BarrierSet::write_ref_array_work(MemRegion)` (`<unknown>`)
 
@@ -556,12 +556,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `addAll(Collection)`             | `java.util.ArrayList` |
 | 33.3% |       1 | `arrayof_oop_disjoint_arraycopy` | `<unknown>`           |
 
-##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)` (`<unknown>`)
+##### `G1FullGCCompactTask::copy_object_to_new_location(oopDesc*)` (`<unknown>`)
 
-|     % | Samples | Caller                                          | Location    |
-| ----: | ------: | ----------------------------------------------- | ----------- |
-| 66.7% |       2 | `G1FullGCMarker::follow_marking_stacks()`       | `<unknown>` |
-| 33.3% |       1 | `G1FullGCMarker::publish_and_drain_oop_tasks()` | `<unknown>` |
+|      % | Samples | Caller                                                         | Location    |
+| -----: | ------: | -------------------------------------------------------------- | ----------- |
+| 100.0% |       3 | `G1FullGCCompactTask::G1CompactRegionClosure::apply(oopDesc*)` | `<unknown>` |
 
 ##### `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>(G1CMBitMap*, G1FullGCPrepareTask::G1PrepareCompactLiveClosure*)` (`<unknown>`)
 
@@ -569,17 +568,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------- | ----------- |
 | 100.0% |       3 | `G1FullGCPrepareTask::work(unsigned int)` | `<unknown>` |
 
-##### `G1FullGCCompactTask::copy_object_to_new_location(oopDesc*)` (`<unknown>`)
+##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)` (`<unknown>`)
 
-|      % | Samples | Caller                                                         | Location    |
-| -----: | ------: | -------------------------------------------------------------- | ----------- |
-| 100.0% |       3 | `G1FullGCCompactTask::G1CompactRegionClosure::apply(oopDesc*)` | `<unknown>` |
+|     % | Samples | Caller                                          | Location    |
+| ----: | ------: | ----------------------------------------------- | ----------- |
+| 66.7% |       2 | `G1FullGCMarker::follow_marking_stacks()`       | `<unknown>` |
+| 33.3% |       1 | `G1FullGCMarker::publish_and_drain_oop_tasks()` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` (`<unknown>`)
+##### `IndexSetIterator::advance_and_next()` (`<unknown>`)
 
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |       3 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
+|     % | Samples | Caller                                                               | Location    |
+| ----: | ------: | -------------------------------------------------------------------- | ----------- |
+| 33.3% |       1 | `PhaseChaitin::Select()`                                             | `<unknown>` |
+| 33.3% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                    | `<unknown>` |
+| 33.3% |       1 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` | `<unknown>` |
 
 ##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
 
@@ -587,13 +589,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------- | ----------- |
 | 100.0% |       3 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
 
-##### `IndexSetIterator::advance_and_next()` (`<unknown>`)
+##### `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` (`<unknown>`)
 
-|     % | Samples | Caller                                                               | Location    |
-| ----: | ------: | -------------------------------------------------------------------- | ----------- |
-| 33.3% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                    | `<unknown>` |
-| 33.3% |       1 | `PhaseChaitin::Select()`                                             | `<unknown>` |
-| 33.3% |       1 | `PhaseLive::add_liveout(Block_List&, Block*, IndexSet*, VectorSet&)` | `<unknown>` |
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |       3 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
 ##### `<init>(JavaKMeans, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
@@ -602,24 +602,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `<init>(JavaKMeans, List, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`    |
 | 50.0% |       1 | `<init>(JavaKMeans, List, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `Parker::park(bool, long)` (`<unknown>`)
+##### `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` (`<unknown>`)
 
-|      % | Samples | Caller                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       2 | `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)` | `<unknown>` |
+|     % | Samples | Caller                                               | Location    |
+| ----: | ------: | ---------------------------------------------------- | ----------- |
+| 50.0% |       1 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)` | `<unknown>` |
+| 50.0% |       1 | `_new_array_Java`                                    | `<unknown>` |
 
-##### `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)` (`<unknown>`)
+##### `CollectedHeap::fill_with_object(HeapWordImpl**, unsigned long, bool)` (`<unknown>`)
 
-|      % | Samples | Caller                | Location                   |
-| -----: | ------: | --------------------- | -------------------------- |
-| 100.0% |       2 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
-
-##### `semaphore_signal_trap` (`<unknown>`)
-
-|     % | Samples | Caller                                 | Location    |
-| ----: | ------: | -------------------------------------- | ----------- |
-| 50.0% |       1 | `WorkerThread::run()`                  | `<unknown>` |
-| 50.0% |       1 | `WorkerThreads::run_task(WorkerTask*)` | `<unknown>` |
+|      % | Samples | Caller                                               | Location    |
+| -----: | ------: | ---------------------------------------------------- | ----------- |
+| 100.0% |       2 | `ThreadLocalAllocBuffer::retire_before_allocation()` | `<unknown>` |
 
 ##### `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2(unsigned int, ObjArrayTask&)` (`<unknown>`)
 
@@ -627,11 +621,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 
-##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
+##### `ObjAllocator::initialize(HeapWordImpl**) const` (`<unknown>`)
 
-|      % | Samples | Caller                                        | Location    |
-| -----: | ------: | --------------------------------------------- | ----------- |
-| 100.0% |       2 | `G1PrepareEvacuationTask::work(unsigned int)` | `<unknown>` |
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       2 | `MemAllocator::allocate() const` | `<unknown>` |
+
+##### `G1BarrierSet::invalidate(MemRegion)` (`<unknown>`)
+
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       2 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
+
+##### `G1FullGCCompactTask::compact_region(HeapRegion*)` (`<unknown>`)
+
+|      % | Samples | Caller                                    | Location    |
+| -----: | ------: | ----------------------------------------- | ----------- |
+| 100.0% |       2 | `G1FullGCCompactTask::work(unsigned int)` | `<unknown>` |
 
 ##### `G1FullGCMarker::follow_marking_stacks()` (`<unknown>`)
 
@@ -643,20 +649,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                                                                                                                                                                                                                              | Location    |
 | ----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 50.0% |       1 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                                                                                           | `<unknown>` |
 | 50.0% |       1 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
+| 50.0% |       1 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                                                                                           | `<unknown>` |
 
-##### `G1FullGCCompactTask::compact_region(HeapRegion*)` (`<unknown>`)
+##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
-|      % | Samples | Caller                                    | Location    |
-| -----: | ------: | ----------------------------------------- | ----------- |
-| 100.0% |       2 | `G1FullGCCompactTask::work(unsigned int)` | `<unknown>` |
-
-##### `G1BarrierSet::invalidate(MemRegion)` (`<unknown>`)
-
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       2 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
+|      % | Samples | Caller                                        | Location    |
+| -----: | ------: | --------------------------------------------- | ----------- |
+| 100.0% |       2 | `G1PrepareEvacuationTask::work(unsigned int)` | `<unknown>` |
 
 ##### `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>(G1HeapRegionAttr, narrowOop*, oopDesc*)` (`<unknown>`)
 
@@ -677,6 +677,24 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------------------------- | ----------- |
 | 100.0% |       2 | `UseCountComputer::block_do(BlockBegin*)` | `<unknown>` |
 
+##### `<init>(JavaKMeans, List, List, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+
+|      % | Samples | Caller                    | Location                                                   |
+| -----: | ------: | ------------------------- | ---------------------------------------------------------- |
+| 100.0% |       1 | `createSubtask(int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+
+##### `<init>(JavaKMeans, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
+
+|      % | Samples | Caller                         | Location                                    |
+| -----: | ------: | ------------------------------ | ------------------------------------------- |
+| 100.0% |       1 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `add(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+
+|      % | Samples | Caller                               | Location                                                  |
+| -----: | ------: | ------------------------------------ | --------------------------------------------------------- |
+| 100.0% |       1 | `combineResults(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+
 ##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
 |      % | Samples | Caller   | Location                             |
@@ -688,18 +706,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                   | Location                                               |
 | -----: | ------: | ------------------------ | ------------------------------------------------------ |
 | 100.0% |       1 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |       1 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
-
-##### `forkThreshold()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -713,35 +719,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `add(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `forkThreshold()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Samples | Caller                               | Location                                                  |
-| -----: | ------: | ------------------------------------ | --------------------------------------------------------- |
-| 100.0% |       1 | `combineResults(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |       1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `<init>(JavaKMeans, List, List, int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % | Samples | Caller                    | Location                                                   |
-| -----: | ------: | ------------------------- | ---------------------------------------------------------- |
-| 100.0% |       1 | `createSubtask(int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |       1 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
 
-##### `<init>(JavaKMeans, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
+##### `G1Allocator::unsafe_max_tlab_alloc()` (`<unknown>`)
 
-|      % | Samples | Caller                         | Location                                    |
-| -----: | ------: | ------------------------------ | ------------------------------------------- |
-| 100.0% |       1 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+|      % | Samples | Caller                                                                         | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------ | ----------- |
+| 100.0% |       1 | `MemAllocator::mem_allocate_inside_tlab_slow(MemAllocator::Allocation&) const` | `<unknown>` |
 
-##### `void OopOopIterateDispatch<G1AdjustClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1AdjustClosure*, oopDesc*, Klass*)` (`<unknown>`)
+##### `G1BarrierSetRuntime::write_ref_array_post_entry(HeapWordImpl**, unsigned long)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                             | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>(G1CMBitMap*, G1AdjustLiveClosure*)` | `<unknown>` |
-
-##### `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>(G1CMBitMap*, G1AdjustLiveClosure*)` (`<unknown>`)
-
-|      % | Samples | Caller                                               | Location    |
-| -----: | ------: | ---------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1AdjustRegionClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       1 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
 
 ##### `G1CardTable::g1_mark_as_young(MemRegion const&)` (`<unknown>`)
 
@@ -749,11 +749,35 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       1 | `MemAllocator::allocate() const` | `<unknown>` |
 
-##### `ValueStack::ValueStack(ValueStack*, ValueStack::Kind, int)` (`<unknown>`)
+##### `AddINode::bottom_type() const` (`<unknown>`)
+
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |       1 | `PhaseCCP::analyze()` | `<unknown>` |
+
+##### `AddPNode::bottom_type() const` (`<unknown>`)
+
+|      % | Samples | Caller                                                                 | Location    |
+| -----: | ------: | ---------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `PhaseIdealLoop::get_late_ctrl_with_anti_dep(LoadNode*, Node*, Node*)` | `<unknown>` |
+
+##### `Compile::copy_node_notes_to(Node*, Node*)` (`<unknown>`)
 
 |      % | Samples | Caller                                     | Location    |
 | -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       1 | `BlockBegin::try_merge(ValueStack*, bool)` | `<unknown>` |
+| 100.0% |       1 | `PhaseIterGVN::subsume_node(Node*, Node*)` | `<unknown>` |
+
+##### `CompileTask::select_for_compilation()` (`<unknown>`)
+
+|      % | Samples | Caller                                  | Location    |
+| -----: | ------: | --------------------------------------- | ----------- |
+| 100.0% |       1 | `CompileBroker::compiler_thread_loop()` | `<unknown>` |
+
+##### `ConnectionGraph::compute_escape()` (`<unknown>`)
+
+|      % | Samples | Caller                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `ConnectionGraph::do_analysis(Compile*, PhaseIterGVN*)` | `<unknown>` |
 
 ##### `GraphBuilder::try_inline(ciMethod*, bool, bool, Bytecodes::Code, Instruction*)` (`<unknown>`)
 
@@ -767,53 +791,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------- | ----------- |
 | 100.0% |       1 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
 
-##### `PhaseIdealLoop::match_fill_loop(IdealLoopTree*, Node*&, Node*&, Node*&, Node*&)` (`<unknown>`)
-
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseIdealLoop::do_intrinsify_fill()` | `<unknown>` |
-
-##### `ciObjectFactory::get_metadata(Metadata*)` (`<unknown>`)
-
-|      % | Samples | Caller                                              | Location    |
-| -----: | ------: | --------------------------------------------------- | ----------- |
-| 100.0% |       1 | `ciMethod::ensure_method_data(methodHandle const&)` | `<unknown>` |
-
-##### `TypeOopPtr::cleanup_speculative() const` (`<unknown>`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |       1 | `PhaseCCP::analyze()` | `<unknown>` |
-
-##### `Unique_Node_List::remove(Node*)` (`<unknown>`)
-
-|      % | Samples | Caller                                           | Location    |
-| -----: | ------: | ------------------------------------------------ | ----------- |
-| 100.0% |       1 | `PhaseIterGVN::remove_globally_dead_node(Node*)` | `<unknown>` |
-
-##### `PhaseIterGVN::transform_old(Node*)` (`<unknown>`)
-
-|      % | Samples | Caller                     | Location    |
-| -----: | ------: | -------------------------- | ----------- |
-| 100.0% |       1 | `PhaseIterGVN::optimize()` | `<unknown>` |
-
-##### `PhaseCFG::implicit_null_check(Block*, Node*, Node*, int)` (`<unknown>`)
-
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseCFG::global_code_motion()` | `<unknown>` |
-
-##### `Node::rematerialize() const` (`<unknown>`)
+##### `IndexSet::alloc_block_containing(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                                            | Location    |
 | -----: | ------: | ------------------------------------------------- | ----------- |
 | 100.0% |       1 | `PhaseChaitin::build_ifg_physical(ResourceArea*)` | `<unknown>` |
 
-##### `PhiNode::Opcode() const` (`<unknown>`)
+##### `IntervalWalker::walk_to(IntervalState, int)` (`<unknown>`)
 
-|      % | Samples | Caller                                  | Location    |
-| -----: | ------: | --------------------------------------- | ----------- |
-| 100.0% |       1 | `PhaseGVN::transform_no_reclaim(Node*)` | `<unknown>` |
+|      % | Samples | Caller                         | Location    |
+| -----: | ------: | ------------------------------ | ----------- |
+| 100.0% |       1 | `IntervalWalker::walk_to(int)` | `<unknown>` |
 
 ##### `LIR_OpVisitState::visit(LIR_Op*)` (`<unknown>`)
 
@@ -839,14 +827,26 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       1 | `Compile::Optimize()` | `<unknown>` |
 
+##### `MachCallJavaNode::in_RegMask(unsigned int) const` (`<unknown>`)
+
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       1 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+
+##### `MacroAssembler::spill_address(int, int, Register)` (`<unknown>`)
+
+|      % | Samples | Caller                                       | Location    |
+| -----: | ------: | -------------------------------------------- | ----------- |
+| 100.0% |       1 | `MacroAssembler::spill(Register, bool, int)` | `<unknown>` |
+
 ### Total samples
 
 Functions with the most samples collected within the function and its callees.
 
 |     % | Samples | Function                                                  | Location                                                   |
 | ----: | ------: | --------------------------------------------------------- | ---------------------------------------------------------- |
-| 94.7% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                        |
 | 94.7% |   5,020 | `run()`                                                   | `java.util.concurrent.ForkJoinWorkerThread`                |
+| 94.7% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                        |
 | 83.4% |   4,417 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`                        |
 | 83.2% |   4,407 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue`              |
 | 83.1% |   4,405 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`                        |
@@ -855,9 +855,9 @@ Functions with the most samples collected within the function and its callees.
 | 80.0% |   4,237 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`                        |
 | 79.9% |   4,236 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`                        |
 | 75.5% |   3,999 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue`              |
-| 33.0% |   1,747 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
-| 33.0% |   1,747 | `computeDirectly(): double[]`                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | 33.0% |   1,747 | `computeDirectly(): Object`                               | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
+| 33.0% |   1,747 | `computeDirectly(): double[]`                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
+| 33.0% |   1,747 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 | 31.9% |   1,688 | `computeDirectly(): Map`                                  | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 31.9% |   1,688 | `computeDirectly(): Object`                               | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 23.9% |   1,264 | `findNearestCentroid()`                                   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
@@ -872,28 +872,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Ours
 
-|     % | Samples | Function                            | Location                                                               |
-| ----: | ------: | ----------------------------------- | ---------------------------------------------------------------------- |
-| 82.7% |   4,383 | `compute()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
-| 33.0% |   1,747 | `vectorSum()`                       | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 33.0% |   1,747 | `computeDirectly(): double[]`       | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 33.0% |   1,747 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 31.9% |   1,688 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 31.9% |   1,688 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 23.9% |   1,264 | `findNearestCentroid()`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 20.0% |   1,059 | `accumulate(Double[], double[])`    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-| 16.0% |     847 | `computeClusterAverages()`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 16.0% |     847 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 16.0% |     847 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 15.9% |     842 | `average(List)`                     | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-| 15.8% |     836 | `distance(Double[], Double[])`      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  9.8% |     517 | `lambda$run$0(int, List, int)`      | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-|  9.8% |     517 | `call()`                            | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
-|  8.0% |     424 | `collectClusters(int[])`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  6.1% |     325 | `merge(Map, Map)`                   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-|  6.1% |     323 | `combineResults(Map, Map)`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  6.1% |     323 | `combineResults(Object, Object)`    | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  5.8% |     309 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|     % | Samples | Function                         | Location                                                               |
+| ----: | ------: | -------------------------------- | ---------------------------------------------------------------------- |
+| 82.7% |   4,383 | `compute()`                      | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
+| 33.0% |   1,747 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 33.0% |   1,747 | `computeDirectly(): double[]`    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 33.0% |   1,747 | `vectorSum()`                    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 31.9% |   1,688 | `computeDirectly(): Map`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 31.9% |   1,688 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 23.9% |   1,264 | `findNearestCentroid()`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 20.0% |   1,059 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+| 16.0% |     847 | `computeClusterAverages()`       | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 16.0% |     847 | `computeDirectly(): Map`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 16.0% |     847 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 15.9% |     842 | `average(List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+| 15.8% |     836 | `distance(Double[], Double[])`   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  9.8% |     517 | `call()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
+|  9.8% |     517 | `lambda$run$0(int, List, int)`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|  8.0% |     424 | `collectClusters(int[])`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  6.1% |     325 | `merge(Map, Map)`                | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+|  6.1% |     323 | `combineResults(Map, Map)`       | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  6.1% |     323 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  5.8% |     309 | `accept(Object, Object)`         | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a7000` |
 
 ##### Native
 
@@ -915,8 +915,8 @@ Categories accounting for at least 1.0% of self samples.
 |  1.0% |      51 | `_new_array_Java`                                                              | `<unknown>` |
 |  0.9% |      48 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)`                           | `<unknown>` |
 |  0.9% |      47 | `MemAllocator::allocate() const`                                               | `<unknown>` |
-|  0.9% |      46 | `__psynch_cvsignal`                                                            | `<unknown>` |
 |  0.9% |      46 | `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` | `<unknown>` |
+|  0.9% |      46 | `__psynch_cvsignal`                                                            | `<unknown>` |
 |  0.8% |      43 | `InstanceKlass::allocate_objArray(int, int, JavaThread*)`                      | `<unknown>` |
 |  0.6% |      30 | `PlatformMonitor::wait(unsigned long long)`                                    | `<unknown>` |
 
@@ -924,8 +924,8 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                                                  | Location                                            |
 | ----: | ------: | --------------------------------------------------------- | --------------------------------------------------- |
-| 94.7% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                 |
 | 94.7% |   5,020 | `run()`                                                   | `java.util.concurrent.ForkJoinWorkerThread`         |
+| 94.7% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                 |
 | 83.4% |   4,417 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`                 |
 | 83.2% |   4,407 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
 | 83.1% |   4,405 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`                 |
@@ -949,51 +949,51 @@ Categories accounting for at least 1.0% of self samples.
 
 |    % | Samples | Function                                                                                                                                                                                                                            | Location    |
 | ---: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 0.9% |      48 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 | 0.9% |      48 | `G1FullGCMarkTask::work(unsigned int)`                                                                                                                                                                                              | `<unknown>` |
+| 0.9% |      48 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 | 0.5% |      28 | `G1EvacuateRegionsBaseTask::work(unsigned int)`                                                                                                                                                                                     | `<unknown>` |
 | 0.5% |      28 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>(G1MarkAndPushClosure*, int, int)`                                                                                                                                    | `<unknown>` |
-| 0.5% |      25 | `G1ParEvacuateFollowersClosure::do_void()`                                                                                                                                                                                          | `<unknown>` |
 | 0.5% |      25 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)`                                                                                                                                                 | `<unknown>` |
+| 0.5% |      25 | `G1ParEvacuateFollowersClosure::do_void()`                                                                                                                                                                                          | `<unknown>` |
 | 0.5% |      24 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                                                                                           | `<unknown>` |
 | 0.4% |      23 | `G1FullGCMarker::mark_object(oopDesc*)`                                                                                                                                                                                             | `<unknown>` |
 | 0.2% |      13 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                                                                                                                       | `<unknown>` |
-| 0.2% |      11 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                                                                                        | `<unknown>` |
-| 0.2% |      11 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                                                                                                                                                                      | `<unknown>` |
 | 0.2% |      11 | `G1ParEvacuateFollowersClosure::offer_termination()`                                                                                                                                                                                | `<unknown>` |
+| 0.2% |      11 | `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)`                                                                                                                                                                      | `<unknown>` |
+| 0.2% |      11 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const`                                                                                                                                        | `<unknown>` |
 | 0.2% |      10 | `G1ParScanThreadState::steal_and_trim_queue(GenericTaskQueueSet<OverflowTaskQueue<ScannerTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*)`                                                                                               | `<unknown>` |
 | 0.2% |       9 | `G1CollectedHeap::attempt_allocation_slow(unsigned int, unsigned long, bool)`                                                                                                                                                       | `<unknown>` |
-| 0.2% |       8 | `G1RegionMarkStatsCache::add_live_words(oopDesc*)`                                                                                                                                                                                  | `<unknown>` |
 | 0.2% |       8 | `G1CollectedHeap::attempt_allocation(unsigned long, unsigned long, unsigned long*, bool)`                                                                                                                                           | `<unknown>` |
-| 0.1% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)`                                                                                                                                | `<unknown>` |
-| 0.1% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)`                                                                                                                                                    | `<unknown>` |
-| 0.1% |       7 | `G1FullGCResetMetadataTask::work(unsigned int)`                                                                                                                                                                                     | `<unknown>` |
+| 0.2% |       8 | `G1RegionMarkStatsCache::add_live_words(oopDesc*)`                                                                                                                                                                                  | `<unknown>` |
 | 0.1% |       7 | `G1FullGCMarker::publish_and_drain_oop_tasks()`                                                                                                                                                                                     | `<unknown>` |
+| 0.1% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)`                                                                                                                                                    | `<unknown>` |
+| 0.1% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)`                                                                                                                                | `<unknown>` |
+| 0.1% |       7 | `G1FullGCResetMetadataTask::work(unsigned int)`                                                                                                                                                                                     | `<unknown>` |
 
 ##### Compiler
 
-|    % | Samples | Function                                                                                                | Location    |
-| ---: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
-| 1.8% |      95 | `CompileBroker::compiler_thread_loop()`                                                                 | `<unknown>` |
-| 1.6% |      85 | `CompileBroker::invoke_compiler_on_method(CompileTask*)`                                                | `<unknown>` |
-| 1.3% |      69 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`                                      | `<unknown>` |
-| 1.3% |      69 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                               | `<unknown>` |
-| 0.6% |      30 | `Compile::Optimize()`                                                                                   | `<unknown>` |
-| 0.5% |      29 | `Compile::Code_Gen()`                                                                                   | `<unknown>` |
-| 0.3% |      17 | `PhaseIdealLoop::build_and_optimize()`                                                                  | `<unknown>` |
-| 0.3% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)`                                           | `<unknown>` |
-| 0.3% |      17 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)`                                                 | `<unknown>` |
-| 0.3% |      17 | `PhaseChaitin::Register_Allocate()`                                                                     | `<unknown>` |
-| 0.3% |      14 | `Compilation::compile_method()`                                                                         | `<unknown>` |
-| 0.3% |      14 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
-| 0.2% |      13 | `Compilation::compile_java_method()`                                                                    | `<unknown>` |
-| 0.2% |       9 | `CompileQueue::get(CompilerThread*)`                                                                    | `<unknown>` |
-| 0.2% |       8 | `Compilation::build_hir()`                                                                              | `<unknown>` |
-| 0.1% |       6 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)`                                                    | `<unknown>` |
-| 0.1% |       6 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)`                                                  | `<unknown>` |
-| 0.1% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                       | `<unknown>` |
-| 0.1% |       5 | `GraphBuilder::iterate_bytecodes_for_block(int)`                                                        | `<unknown>` |
-| 0.1% |       5 | `GraphBuilder::iterate_all_blocks(bool)`                                                                | `<unknown>` |
+|    % | Samples | Function                                                                                                                | Location    |
+| ---: | ------: | ----------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1.8% |      95 | `CompileBroker::compiler_thread_loop()`                                                                                 | `<unknown>` |
+| 1.6% |      85 | `CompileBroker::invoke_compiler_on_method(CompileTask*)`                                                                | `<unknown>` |
+| 1.3% |      69 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`                                               | `<unknown>` |
+| 1.3% |      69 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)`                                                      | `<unknown>` |
+| 0.6% |      30 | `Compile::Optimize()`                                                                                                   | `<unknown>` |
+| 0.5% |      29 | `Compile::Code_Gen()`                                                                                                   | `<unknown>` |
+| 0.3% |      17 | `PhaseChaitin::Register_Allocate()`                                                                                     | `<unknown>` |
+| 0.3% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)`                                                           | `<unknown>` |
+| 0.3% |      17 | `PhaseIdealLoop::build_and_optimize()`                                                                                  | `<unknown>` |
+| 0.3% |      17 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)`                                                                 | `<unknown>` |
+| 0.3% |      14 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)`                 | `<unknown>` |
+| 0.3% |      14 | `Compilation::compile_method()`                                                                                         | `<unknown>` |
+| 0.2% |      13 | `Compilation::compile_java_method()`                                                                                    | `<unknown>` |
+| 0.2% |       9 | `CompileQueue::get(CompilerThread*)`                                                                                    | `<unknown>` |
+| 0.2% |       8 | `Compilation::build_hir()`                                                                                              | `<unknown>` |
+| 0.1% |       6 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)`                                                                  | `<unknown>` |
+| 0.1% |       6 | `GraphBuilder::GraphBuilder(Compilation*, IRScope*)`                                                                    | `<unknown>` |
+| 0.1% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`                                                                       | `<unknown>` |
+| 0.1% |       5 | `CompilationPolicy::event(methodHandle const&, methodHandle const&, int, int, CompLevel, CompiledMethod*, JavaThread*)` | `<unknown>` |
+| 0.1% |       5 | `GraphBuilder::iterate_all_blocks(bool)`                                                                                | `<unknown>` |
 
 #### Callers
 
@@ -1056,11 +1056,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------- | ----------------------------------- |
 | 100.0% |   3,999 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller                        | Location                                                  |
-| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |   1,747 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Samples | Caller      | Location                                               |
+| -----: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% |   1,747 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -1068,11 +1068,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | --------------------------------------------------------- |
 | 100.0% |   1,747 | `computeDirectly(): Object` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Caller      | Location                                               |
-| -----: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% |   1,747 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|      % | Samples | Caller                        | Location                                                  |
+| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |   1,747 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `computeDirectly(): Map` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1180,17 +1180,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------------------------- | ----------------------------------- |
 | 100.0% |     601 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |     517 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
-
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`)
 
 |      % | Samples | Caller   | Location                                            |
 | -----: | ------: | -------- | --------------------------------------------------- |
 | 100.0% |     517 | `exec()` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |     517 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0` |
 
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -1229,11 +1229,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------- | ------------------------------------------- |
 | 100.0% |     312 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a7000`)
 
-|      % | Samples | Caller                   | Location                                                               |
-| -----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
-| 100.0% |     309 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a7000` |
+|      % | Samples | Caller                | Location            |
+| -----: | ------: | --------------------- | ------------------- |
+| 100.0% |     309 | `forEach(BiConsumer)` | `java.util.HashMap` |
 
 ##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
 
@@ -1319,17 +1319,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------- | ----------- |
 | 100.0% |      85 | `CompileBroker::compiler_thread_loop()` | `<unknown>` |
 
-##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                    | Location    |
-| -----: | ------: | ------------------------------------------------------------------------- | ----------- |
-| 100.0% |      69 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
-
 ##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
 
 |      % | Samples | Caller                                                   | Location    |
 | -----: | ------: | -------------------------------------------------------- | ----------- |
 | 100.0% |      69 | `CompileBroker::invoke_compiler_on_method(CompileTask*)` | `<unknown>` |
+
+##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                    | Location    |
+| -----: | ------: | ------------------------------------------------------------------------- | ----------- |
+| 100.0% |      69 | `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` (`<unknown>`)
 
@@ -1357,17 +1357,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------------- | ----------- |
 | 100.0% |      48 | `_new_array_Java` | `<unknown>` |
 
-##### `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` (`<unknown>`)
-
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |      48 | `G1FullGCMarkTask::work(unsigned int)` | `<unknown>` |
-
 ##### `G1FullGCMarkTask::work(unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                | Location    |
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |      48 | `WorkerThread::run()` | `<unknown>` |
+
+##### `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` (`<unknown>`)
+
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |      48 | `G1FullGCMarkTask::work(unsigned int)` | `<unknown>` |
 
 ##### `MemAllocator::allocate() const` (`<unknown>`)
 
@@ -1376,12 +1376,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 93.6% |      44 | `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` | `<unknown>` |
 |  6.4% |       3 | `InstanceKlass::allocate_instance(JavaThread*)`                                | `<unknown>` |
 
-##### `__psynch_cvsignal` (`<unknown>`)
-
-|      % | Samples | Caller                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |      46 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` | `<unknown>` |
-
 ##### `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` (`<unknown>`)
 
 |     % | Samples | Caller                                                    | Location    |
@@ -1389,6 +1383,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 91.3% |      42 | `InstanceKlass::allocate_objArray(int, int, JavaThread*)` | `<unknown>` |
 |  6.5% |       3 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)`      | `<unknown>` |
 |  2.2% |       1 | `_new_array_Java`                                         | `<unknown>` |
+
+##### `__psynch_cvsignal` (`<unknown>`)
+
+|      % | Samples | Caller                                          | Location    |
+| -----: | ------: | ----------------------------------------------- | ----------- |
+| 100.0% |      46 | `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` | `<unknown>` |
 
 ##### `InstanceKlass::allocate_objArray(int, int, JavaThread*)` (`<unknown>`)
 
@@ -1428,17 +1428,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 53.6% |      15 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 | 46.4% |      13 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                                                                                           | `<unknown>` |
 
-##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
-
-|      % | Samples | Caller                                                                              | Location    |
-| -----: | ------: | ----------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      25 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
-
 ##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
 
 |      % | Samples | Caller                                          | Location    |
 | -----: | ------: | ----------------------------------------------- | ----------- |
 | 100.0% |      25 | `G1EvacuateRegionsBaseTask::work(unsigned int)` | `<unknown>` |
+
+##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
+
+|      % | Samples | Caller                                                                              | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      25 | `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` | `<unknown>` |
 
 ##### `G1FullGCMarker::follow_marking_stacks()` (`<unknown>`)
 
@@ -1453,17 +1453,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 95.7% |      22 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>(G1MarkAndPushClosure*, int, int)`                                                                                                                                    | `<unknown>` |
 |  4.3% |       1 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 
-##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
+##### `PhaseChaitin::Register_Allocate()` (`<unknown>`)
 
-|      % | Samples | Caller                                                        | Location    |
-| -----: | ------: | ------------------------------------------------------------- | ----------- |
-| 100.0% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |      17 | `Compile::Code_Gen()` | `<unknown>` |
 
 ##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
 |      % | Samples | Caller                                                  | Location    |
 | -----: | ------: | ------------------------------------------------------- | ----------- |
 | 100.0% |      17 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
+
+|      % | Samples | Caller                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
 ##### `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
@@ -1472,23 +1478,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 64.7% |      11 | `Compile::Optimize()`                                  | `<unknown>` |
 | 35.3% |       6 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
-##### `PhaseChaitin::Register_Allocate()` (`<unknown>`)
+##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
 
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |      17 | `Compile::Code_Gen()` | `<unknown>` |
+|      % | Samples | Caller                                                                  | Location    |
+| -----: | ------: | ----------------------------------------------------------------------- | ----------- |
+| 100.0% |      14 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `Compilation::compile_method()` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                  | Location    |
 | -----: | ------: | ------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      14 | `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` | `<unknown>` |
-
-##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                  | Location    |
-| -----: | ------: | ----------------------------------------------------------------------- | ----------- |
-| 100.0% |      14 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` | `<unknown>` |
 
 ##### `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` (`<unknown>`)
 
@@ -1503,13 +1503,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------- | ----------- |
 | 100.0% |      13 | `Compilation::compile_method()` | `<unknown>` |
 
-##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
+##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
 
-|     % | Samples | Caller                                          | Location    |
-| ----: | ------: | ----------------------------------------------- | ----------- |
-| 63.6% |       7 | `G1FullGCResetMetadataTask::work(unsigned int)` | `<unknown>` |
-| 18.2% |       2 | `G1FullGCAdjustTask::work(unsigned int)`        | `<unknown>` |
-| 18.2% |       2 | `G1PrepareEvacuationTask::work(unsigned int)`   | `<unknown>` |
+|      % | Samples | Caller                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |      11 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` (`<unknown>`)
 
@@ -1517,11 +1515,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------- | ----------- |
 | 100.0% |      11 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` | `<unknown>` |
 
-##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
+##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |      11 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
+|     % | Samples | Caller                                          | Location    |
+| ----: | ------: | ----------------------------------------------- | ----------- |
+| 63.6% |       7 | `G1FullGCResetMetadataTask::work(unsigned int)` | `<unknown>` |
+| 18.2% |       2 | `G1FullGCAdjustTask::work(unsigned int)`        | `<unknown>` |
+| 18.2% |       2 | `G1PrepareEvacuationTask::work(unsigned int)`   | `<unknown>` |
 
 ##### `G1ParScanThreadState::steal_and_trim_queue(GenericTaskQueueSet<OverflowTaskQueue<ScannerTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*)` (`<unknown>`)
 
@@ -1542,41 +1542,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------- | ----------- |
 | 100.0% |       9 | `CompileBroker::compiler_thread_loop()` | `<unknown>` |
 
-##### `G1RegionMarkStatsCache::add_live_words(oopDesc*)` (`<unknown>`)
-
-|      % | Samples | Caller                                  | Location    |
-| -----: | ------: | --------------------------------------- | ----------- |
-| 100.0% |       8 | `G1FullGCMarker::mark_object(oopDesc*)` | `<unknown>` |
-
 ##### `G1CollectedHeap::attempt_allocation(unsigned long, unsigned long, unsigned long*, bool)` (`<unknown>`)
 
 |      % | Samples | Caller                                                                         | Location    |
 | -----: | ------: | ------------------------------------------------------------------------------ | ----------- |
 | 100.0% |       8 | `MemAllocator::mem_allocate_inside_tlab_slow(MemAllocator::Allocation&) const` | `<unknown>` |
 
+##### `G1RegionMarkStatsCache::add_live_words(oopDesc*)` (`<unknown>`)
+
+|      % | Samples | Caller                                  | Location    |
+| -----: | ------: | --------------------------------------- | ----------- |
+| 100.0% |       8 | `G1FullGCMarker::mark_object(oopDesc*)` | `<unknown>` |
+
 ##### `Compilation::build_hir()` (`<unknown>`)
 
 |      % | Samples | Caller                               | Location    |
 | -----: | ------: | ------------------------------------ | ----------- |
 | 100.0% |       8 | `Compilation::compile_java_method()` | `<unknown>` |
-
-##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                           | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
-
-##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                       | Location    |
-| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       7 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
-
-##### `G1FullGCResetMetadataTask::work(unsigned int)` (`<unknown>`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |       7 | `WorkerThread::run()` | `<unknown>` |
 
 ##### `G1FullGCMarker::publish_and_drain_oop_tasks()` (`<unknown>`)
 
@@ -1585,11 +1567,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 85.7% |       6 | `G1FullGCMarker::follow_marking_stacks()`                                                                                                                                                                                           | `<unknown>` |
 | 14.3% |       1 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 
-##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
+##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
 
-|      % | Samples | Caller                                                                | Location    |
-| -----: | ------: | --------------------------------------------------------------------- | ----------- |
-| 100.0% |       6 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
+|      % | Samples | Caller                                                                                       | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       7 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
+
+##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region(HeapRegion*, bool)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                           | Location    |
+| -----: | ------: | -------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+
+##### `G1FullGCResetMetadataTask::work(unsigned int)` (`<unknown>`)
+
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |       7 | `WorkerThread::run()` | `<unknown>` |
 
 ##### `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
@@ -1597,17 +1591,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       6 | `Compile::Optimize()` | `<unknown>` |
 
+##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location    |
+| -----: | ------: | --------------------------------------------------------------------- | ----------- |
+| 100.0% |       6 | `IRScope::IRScope(Compilation*, IRScope*, int, ciMethod*, int, bool)` | `<unknown>` |
+
 ##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
 
 |      % | Samples | Caller                              | Location    |
 | -----: | ------: | ----------------------------------- | ----------- |
 | 100.0% |       6 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
 
-##### `GraphBuilder::iterate_bytecodes_for_block(int)` (`<unknown>`)
+##### `CompilationPolicy::event(methodHandle const&, methodHandle const&, int, int, CompLevel, CompiledMethod*, JavaThread*)` (`<unknown>`)
 
-|      % | Samples | Caller                                   | Location    |
-| -----: | ------: | ---------------------------------------- | ----------- |
-| 100.0% |       5 | `GraphBuilder::iterate_all_blocks(bool)` | `<unknown>` |
+|      % | Samples | Caller                                                                              | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       5 | `InterpreterRuntime::frequency_counter_overflow_inner(JavaThread*, unsigned char*)` | `<unknown>` |
 
 ##### `GraphBuilder::iterate_all_blocks(bool)` (`<unknown>`)
 
@@ -1620,18 +1620,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
+
+|      % | Samples | Callee                              | Location                            |
+| -----: | ------: | ----------------------------------- | ----------------------------------- |
+| 100.0% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
 |     % | Samples | Callee                                   | Location                            |
 | ----: | ------: | ---------------------------------------- | ----------------------------------- |
 | 88.0% |   4,417 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
 | 12.0% |     601 | `awaitWork(ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool` |
-
-##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
-
-|      % | Samples | Callee                              | Location                            |
-| -----: | ------: | ----------------------------------- | ----------------------------------- |
-| 100.0% |   5,020 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1694,13 +1694,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  <0.1% |       1 | `getAndClearSlot(ForkJoinTask[], int)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 |  <0.1% |       1 | `resolve_opt_virtual_call`             | `<unknown>`                                   |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|     % | Samples | Callee                                                                        | Location                                                  |
-| ----: | ------: | ----------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 60.6% |   1,059 | `accumulate(Double[], double[])`                                              | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
-|  4.6% |      80 | `get(int)`                                                                    | `java.util.ArrayList`                                     |
-|  0.2% |       3 | `InterpreterRuntime::frequency_counter_overflow(JavaThread*, unsigned char*)` | `<unknown>`                                               |
+|      % | Samples | Callee                        | Location                                                  |
+| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |   1,747 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -1708,11 +1706,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | --------------------------------------------------------- |
 | 100.0% |   1,747 | `vectorSum()` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Samples | Callee                        | Location                                                  |
-| -----: | ------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |   1,747 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|     % | Samples | Callee                                                                        | Location                                                  |
+| ----: | ------: | ----------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 60.6% |   1,059 | `accumulate(Double[], double[])`                                              | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|  4.6% |      80 | `get(int)`                                                                    | `java.util.ArrayList`                                     |
+|  0.2% |       3 | `InterpreterRuntime::frequency_counter_overflow(JavaThread*, unsigned char*)` | `<unknown>`                                               |
 
 ##### `computeDirectly(): Map` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1762,8 +1762,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.2% |   1,110 | `Parker::park(bool, long)`                                        | `<unknown>` |
 |  0.4% |       4 | `pthread_jit_write_protect_np`                                    | `<unknown>` |
 |  0.1% |       1 | `JavaThread::threadObj() const`                                   | `<unknown>` |
-|  0.1% |       1 | `pthread_cond_wait`                                               | `<unknown>` |
 |  0.1% |       1 | `JavaThreadParkedState::JavaThreadParkedState(JavaThread*, bool)` | `<unknown>` |
+|  0.1% |       1 | `pthread_cond_wait`                                               | `<unknown>` |
 
 ##### `Parker::park(bool, long)` (`<unknown>`)
 
@@ -1824,18 +1824,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 95.2% |     572 | `park()`          | `java.util.concurrent.locks.LockSupport` |
 |  4.5% |      27 | `parkUntil(long)` | `java.util.concurrent.locks.LockSupport` |
 
+##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`)
+
+|      % | Samples | Callee                         | Location                                    |
+| -----: | ------: | ------------------------------ | ------------------------------------------- |
+| 100.0% |     517 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
 ##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
 |     % | Samples | Callee                    | Location                                               |
 | ----: | ------: | ------------------------- | ------------------------------------------------------ |
 | 99.6% |     515 | `invoke()`                | `java.util.concurrent.ForkJoinTask`                    |
 |  0.2% |       1 | `<init>(JavaKMeans, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
-##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a2bd0`)
-
-|      % | Samples | Callee                         | Location                                    |
-| -----: | ------: | ------------------------------ | ------------------------------------------- |
-| 100.0% |     517 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`)
 
@@ -1878,11 +1878,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------ | ---------------------------------------------------------------------- |
 | 99.0% |     309 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a7000` |
 
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011a7000`)
 
-|      % | Samples | Callee                              | Location            |
-| -----: | ------: | ----------------------------------- | ------------------- |
-| 100.0% |     309 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
+|      % | Samples | Callee                              | Location                                    |
+| -----: | ------: | ----------------------------------- | ------------------------------------------- |
+| 100.0% |     309 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
 
@@ -1956,7 +1956,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 24.6% |      28 | `G1EvacuateRegionsBaseTask::work(unsigned int)` | `<unknown>` |
 | 11.4% |      13 | `semaphore_wait_trap`                           | `<unknown>` |
 |  6.1% |       7 | `G1FullGCResetMetadataTask::work(unsigned int)` | `<unknown>` |
-|  4.4% |       5 | `G1FullGCPrepareTask::work(unsigned int)`       | `<unknown>` |
+|  4.4% |       5 | `G1FullGCCompactTask::work(unsigned int)`       | `<unknown>` |
 
 ##### `JavaThread::thread_main_inner()` (`<unknown>`)
 
@@ -1981,6 +1981,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 16.5% |      14 | `Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)`   | `<unknown>` |
 |  2.4% |       2 | `ciEnv::get_method_from_handle(Method*)`                                  | `<unknown>` |
 
+##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Callee                                                             | Location    |
+| -----: | ------: | ------------------------------------------------------------------ | ----------- |
+| 100.0% |      69 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
+
 ##### `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` (`<unknown>`)
 
 |     % | Samples | Callee                                | Location    |
@@ -1990,12 +1996,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 13.0% |       9 | `ParseGenerator::generate(JVMState*)` | `<unknown>` |
 |  1.4% |       1 | `_platform_memset`                    | `<unknown>` |
 
-##### `C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Callee                                                             | Location    |
-| -----: | ------: | ------------------------------------------------------------------ | ----------- |
-| 100.0% |      69 | `Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)` | `<unknown>` |
-
 ##### `Unsafe_Unpark(JNIEnv_*, _jobject*, _jobject*)` (`<unknown>`)
 
 |     % | Samples | Callee                                    | Location    |
@@ -2004,7 +2004,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  5.3% |       3 | `pthread_dependency_wait_np.cold.3`       | `<unknown>` |
 |  3.5% |       2 | `pthread_jit_write_protect_np`            | `<unknown>` |
 |  1.8% |       1 | `ThreadsListHandle::~ThreadsListHandle()` | `<unknown>` |
-|  1.8% |       1 | `pthread_mutex_lock`                      | `<unknown>` |
+|  1.8% |       1 | `_pthread_cond_updateval`                 | `<unknown>` |
 
 ##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
 
@@ -2022,8 +2022,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------------ | ----------- |
 | 94.1% |      48 | `OptoRuntime::new_array_C(Klass*, int, JavaThread*)`                           | `<unknown>` |
 |  2.0% |       1 | `CardTableBarrierSet::on_slowpath_allocation_exit(JavaThread*, oopDesc*)`      | `<unknown>` |
-|  2.0% |       1 | `pthread_jit_write_protect_np`                                                 | `<unknown>` |
 |  2.0% |       1 | `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` | `<unknown>` |
+|  2.0% |       1 | `pthread_jit_write_protect_np`                                                 | `<unknown>` |
 
 ##### `OptoRuntime::new_array_C(Klass*, int, JavaThread*)` (`<unknown>`)
 
@@ -2031,8 +2031,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------------ | ----------- |
 | 89.6% |      43 | `InstanceKlass::allocate_objArray(int, int, JavaThread*)`                      | `<unknown>` |
 |  6.3% |       3 | `CollectedHeap::array_allocate(Klass*, unsigned long, int, bool, JavaThread*)` | `<unknown>` |
-|  2.1% |       1 | `pthread_jit_write_protect_np`                                                 | `<unknown>` |
 |  2.1% |       1 | `ObjArrayKlass::array_klass(int, JavaThread*)`                                 | `<unknown>` |
+|  2.1% |       1 | `pthread_jit_write_protect_np`                                                 | `<unknown>` |
+
+##### `G1FullGCMarkTask::work(unsigned int)` (`<unknown>`)
+
+|      % | Samples | Callee                                                                                                                                                                                                                              | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      48 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 
 ##### `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` (`<unknown>`)
 
@@ -2043,12 +2049,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 10.4% |       5 | `TaskTerminator::offer_termination(TerminatorTerminator*)`                                                                              | `<unknown>` |
 |  4.2% |       2 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2(unsigned int, ObjArrayTask&)` | `<unknown>` |
 |  2.1% |       1 | `G1FullGCMarker::mark_object(oopDesc*)`                                                                                                 | `<unknown>` |
-
-##### `G1FullGCMarkTask::work(unsigned int)` (`<unknown>`)
-
-|      % | Samples | Callee                                                                                                                                                                                                                              | Location    |
-| -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      48 | `G1FullGCMarker::complete_marking(GenericTaskQueueSet<OverflowTaskQueue<oopDesc*, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*, TaskTerminator*)` | `<unknown>` |
 
 ##### `MemAllocator::allocate() const` (`<unknown>`)
 
@@ -2088,17 +2088,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 20.0% |       6 | `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)`  | `<unknown>` |
 | 16.7% |       5 | `PhaseCCP::PhaseCCP(PhaseIterGVN*)`                     | `<unknown>` |
 | 16.7% |       5 | `PhaseIterGVN::optimize()`                              | `<unknown>` |
-|  3.3% |       1 | `LoadINode::Opcode() const`                             | `<unknown>` |
+|  3.3% |       1 | `Compile::final_graph_reshaping()`                      | `<unknown>` |
 
 ##### `Compile::Code_Gen()` (`<unknown>`)
 
-|     % | Samples | Callee                                            | Location    |
-| ----: | ------: | ------------------------------------------------- | ----------- |
-| 58.6% |      17 | `PhaseChaitin::Register_Allocate()`               | `<unknown>` |
-| 13.8% |       4 | `Matcher::match()`                                | `<unknown>` |
-| 10.3% |       3 | `PhaseOutput::Output()`                           | `<unknown>` |
-|  6.9% |       2 | `PhaseCFG::do_global_code_motion()`               | `<unknown>` |
-|  3.4% |       1 | `PhaseCFG::PhaseCFG(Arena*, RootNode*, Matcher&)` | `<unknown>` |
+|     % | Samples | Callee                              | Location    |
+| ----: | ------: | ----------------------------------- | ----------- |
+| 58.6% |      17 | `PhaseChaitin::Register_Allocate()` | `<unknown>` |
+| 13.8% |       4 | `Matcher::match()`                  | `<unknown>` |
+| 10.3% |       3 | `PhaseOutput::Output()`             | `<unknown>` |
+|  6.9% |       2 | `PhaseCFG::do_global_code_motion()` | `<unknown>` |
+|  3.4% |       1 | `Matcher::Matcher()`                | `<unknown>` |
 
 ##### `G1EvacuateRegionsBaseTask::work(unsigned int)` (`<unknown>`)
 
@@ -2114,6 +2114,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------------------- | ----------- |
 | 78.6% |      22 | `G1FullGCMarker::mark_object(oopDesc*)` | `<unknown>` |
 
+##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
+
+|      % | Samples | Callee                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |      25 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
+
 ##### `G1ParEvacuateFollowersClosure::do_void()` (`<unknown>`)
 
 |     % | Samples | Callee                                                                                                                                | Location    |
@@ -2121,12 +2127,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 44.0% |      11 | `G1ParEvacuateFollowersClosure::offer_termination()`                                                                                  | `<unknown>` |
 | 40.0% |      10 | `G1ParScanThreadState::steal_and_trim_queue(GenericTaskQueueSet<OverflowTaskQueue<ScannerTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*)` | `<unknown>` |
 | 16.0% |       4 | `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)`                                                                         | `<unknown>` |
-
-##### `G1EvacuateRegionsTask::evacuate_live_objects(G1ParScanThreadState*, unsigned int)` (`<unknown>`)
-
-|      % | Samples | Callee                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |      25 | `G1ParEvacuateFollowersClosure::do_void()` | `<unknown>` |
 
 ##### `G1FullGCMarker::follow_marking_stacks()` (`<unknown>`)
 
@@ -2144,28 +2144,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 34.8% |       8 | `G1RegionMarkStatsCache::add_live_words(oopDesc*)` | `<unknown>` |
 |  4.3% |       1 | `MarkBitMap::check_mark(HeapWordImpl**)`           | `<unknown>` |
 
-##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
-
-|     % | Samples | Callee                                                                  | Location    |
-| ----: | ------: | ----------------------------------------------------------------------- | ----------- |
-| 23.5% |       4 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)` | `<unknown>` |
-| 17.6% |       3 | `PhaseIdealLoop::split_if_with_blocks(VectorSet&, Node_Stack&)`         | `<unknown>` |
-|  5.9% |       1 | `IfTrueNode::Opcode() const`                                            | `<unknown>` |
-|  5.9% |       1 | `PhaseIdealLoop::do_intrinsify_fill()`                                  | `<unknown>` |
-|  5.9% |       1 | `PhaseIdealLoop::eliminate_useless_predicates()`                        | `<unknown>` |
-
-##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
-
-|      % | Samples | Callee                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |      17 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
-
-##### `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
-
-|      % | Samples | Callee                                                        | Location    |
-| -----: | ------: | ------------------------------------------------------------- | ----------- |
-| 100.0% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
-
 ##### `PhaseChaitin::Register_Allocate()` (`<unknown>`)
 
 |     % | Samples | Callee                                             | Location    |
@@ -2173,8 +2151,36 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 35.3% |       6 | `PhaseChaitin::build_ifg_physical(ResourceArea*)`  | `<unknown>` |
 | 17.6% |       3 | `PhaseChaitin::Split(unsigned int, ResourceArea*)` | `<unknown>` |
 | 11.8% |       2 | `PhaseChaitin::gather_lrg_masks(bool)`             | `<unknown>` |
-|  5.9% |       1 | `PhaseChaitin::Simplify()`                         | `<unknown>` |
 |  5.9% |       1 | `MachCallJavaNode::in_RegMask(unsigned int) const` | `<unknown>` |
+|  5.9% |       1 | `PhaseChaitin::Select()`                           | `<unknown>` |
+
+##### `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
+
+|      % | Samples | Callee                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |      17 | `PhaseIdealLoop::build_and_optimize()` | `<unknown>` |
+
+##### `PhaseIdealLoop::build_and_optimize()` (`<unknown>`)
+
+|     % | Samples | Callee                                                                      | Location    |
+| ----: | ------: | --------------------------------------------------------------------------- | ----------- |
+| 23.5% |       4 | `PhaseIdealLoop::build_loop_early(VectorSet&, Node_List&, Node_Stack&)`     | `<unknown>` |
+| 17.6% |       3 | `PhaseIdealLoop::split_if_with_blocks(VectorSet&, Node_Stack&)`             | `<unknown>` |
+|  5.9% |       1 | `IdealLoopTree::beautify_loops(PhaseIdealLoop*)`                            | `<unknown>` |
+|  5.9% |       1 | `IdealLoopTree::counted_loop(PhaseIdealLoop*)`                              | `<unknown>` |
+|  5.9% |       1 | `IdealLoopTree::policy_range_check(PhaseIdealLoop*, bool, BasicType) const` | `<unknown>` |
+
+##### `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
+
+|      % | Samples | Callee                                                        | Location    |
+| -----: | ------: | ------------------------------------------------------------- | ----------- |
+| 100.0% |      17 | `PhaseIdealLoop::PhaseIdealLoop(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
+
+##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
+
+|      % | Samples | Callee                          | Location    |
+| -----: | ------: | ------------------------------- | ----------- |
+| 100.0% |      14 | `Compilation::compile_method()` | `<unknown>` |
 
 ##### `Compilation::compile_method()` (`<unknown>`)
 
@@ -2182,12 +2188,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | --------------------------------------------------------------------- | ----------- |
 | 92.9% |      13 | `Compilation::compile_java_method()`                                  | `<unknown>` |
 |  7.1% |       1 | `Dependencies::assert_common_1(Dependencies::DepType, ciBaseObject*)` | `<unknown>` |
-
-##### `Compilation::Compilation(AbstractCompiler*, ciEnv*, ciMethod*, int, BufferBlob*, bool, DirectiveSet*)` (`<unknown>`)
-
-|      % | Samples | Callee                          | Location    |
-| -----: | ------: | ------------------------------- | ----------- |
-| 100.0% |      14 | `Compilation::compile_method()` | `<unknown>` |
 
 ##### `G1ParScanThreadState::trim_queue_to_threshold(unsigned int)` (`<unknown>`)
 
@@ -2205,12 +2205,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 30.8% |       4 | `Compilation::emit_lir()`       | `<unknown>` |
 |  7.7% |       1 | `Compilation::emit_code_body()` | `<unknown>` |
 
-##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
+##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
 
-|     % | Samples | Callee                                                                           | Location    |
-| ----: | ------: | -------------------------------------------------------------------------------- | ----------- |
-| 63.6% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
-| 18.2% |       2 | `G1AdjustRegionClosure::do_heap_region(HeapRegion*)`                             | `<unknown>` |
+|      % | Samples | Callee                                                     | Location    |
+| -----: | ------: | ---------------------------------------------------------- | ----------- |
+| 100.0% |      11 | `TaskTerminator::offer_termination(TerminatorTerminator*)` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_partial_array(PartialArrayScanTask)` (`<unknown>`)
 
@@ -2219,11 +2218,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 45.5% |       5 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>(narrowOop*)`                                    | `<unknown>` |
 |  9.1% |       1 | `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>(G1HeapRegionAttr, narrowOop*, oopDesc*)` | `<unknown>` |
 
-##### `G1ParEvacuateFollowersClosure::offer_termination()` (`<unknown>`)
+##### `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` (`<unknown>`)
 
-|      % | Samples | Callee                                                     | Location    |
-| -----: | ------: | ---------------------------------------------------------- | ----------- |
-| 100.0% |      11 | `TaskTerminator::offer_termination(TerminatorTerminator*)` | `<unknown>` |
+|     % | Samples | Callee                                                                           | Location    |
+| ----: | ------: | -------------------------------------------------------------------------------- | ----------- |
+| 63.6% |       7 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` | `<unknown>` |
+| 18.2% |       2 | `G1AdjustRegionClosure::do_heap_region(HeapRegion*)`                             | `<unknown>` |
 
 ##### `G1ParScanThreadState::steal_and_trim_queue(GenericTaskQueueSet<OverflowTaskQueue<ScannerTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>*)` (`<unknown>`)
 
@@ -2257,6 +2257,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 75.0% |       6 | `IR::IR(Compilation*, ciMethod*, int)` | `<unknown>` |
 | 25.0% |       2 | `IR::compute_use_counts()`             | `<unknown>` |
 
+##### `G1FullGCMarker::publish_and_drain_oop_tasks()` (`<unknown>`)
+
+|     % | Samples | Callee                                                                                                                                        | Location    |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 42.9% |       3 | `G1FullGCMarker::follow_object(oopDesc*)`                                                                                                     | `<unknown>` |
+| 14.3% |       1 | `ClassLoaderData::oops_do(OopClosure*, int, bool)`                                                                                            | `<unknown>` |
+| 14.3% |       1 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)` | `<unknown>` |
+
 ##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region(HeapRegion*)` (`<unknown>`)
 
 |      % | Samples | Callee                                                                                               | Location    |
@@ -2269,13 +2277,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       7 | `HeapRegionManager::par_iterate(HeapRegionClosure*, HeapRegionClaimer*, unsigned int) const` | `<unknown>` |
 
-##### `G1FullGCMarker::publish_and_drain_oop_tasks()` (`<unknown>`)
+##### `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
 
-|     % | Samples | Callee                                                                                                                                        | Location    |
-| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 42.9% |       3 | `G1FullGCMarker::follow_object(oopDesc*)`                                                                                                     | `<unknown>` |
-| 14.3% |       1 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>(G1MarkAndPushClosure*, oopDesc*, Klass*)` | `<unknown>` |
-| 14.3% |       1 | `ClassLoaderData::oops_do(OopClosure*, int, bool)`                                                                                            | `<unknown>` |
+|      % | Samples | Callee                                                  | Location    |
+| -----: | ------: | ------------------------------------------------------- | ----------- |
+| 100.0% |       6 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder(Compilation*, IRScope*)` (`<unknown>`)
 
@@ -2284,27 +2290,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 83.3% |       5 | `GraphBuilder::iterate_all_blocks(bool)`                          | `<unknown>` |
 | 16.7% |       1 | `BlockListBuilder::BlockListBuilder(Compilation*, IRScope*, int)` | `<unknown>` |
 
-##### `Compile::optimize_loops(PhaseIterGVN&, LoopOptsMode)` (`<unknown>`)
-
-|      % | Samples | Callee                                                  | Location    |
-| -----: | ------: | ------------------------------------------------------- | ----------- |
-| 100.0% |       6 | `PhaseIdealLoop::optimize(PhaseIterGVN&, LoopOptsMode)` | `<unknown>` |
-
 ##### `PhaseChaitin::build_ifg_physical(ResourceArea*)` (`<unknown>`)
 
 |     % | Samples | Callee                                           | Location    |
 | ----: | ------: | ------------------------------------------------ | ----------- |
-| 16.7% |       1 | `Node::rematerialize() const`                    | `<unknown>` |
-| 16.7% |       1 | `IndexSetIterator::advance_and_next()`           | `<unknown>` |
 | 16.7% |       1 | `IndexSet::alloc_block_containing(unsigned int)` | `<unknown>` |
+| 16.7% |       1 | `IndexSetIterator::advance_and_next()`           | `<unknown>` |
+| 16.7% |       1 | `Node::rematerialize() const`                    | `<unknown>` |
 
-##### `GraphBuilder::iterate_bytecodes_for_block(int)` (`<unknown>`)
+##### `CompilationPolicy::event(methodHandle const&, methodHandle const&, int, int, CompLevel, CompiledMethod*, JavaThread*)` (`<unknown>`)
 
-|     % | Samples | Callee                                                                           | Location    |
-| ----: | ------: | -------------------------------------------------------------------------------- | ----------- |
-| 80.0% |       4 | `GraphBuilder::invoke(Bytecodes::Code)`                                          | `<unknown>` |
-| 20.0% |       1 | `BlockBegin::try_merge(ValueStack*, bool)`                                       | `<unknown>` |
-| 20.0% |       1 | `GraphBuilder::try_inline(ciMethod*, bool, bool, Bytecodes::Code, Instruction*)` | `<unknown>` |
+|     % | Samples | Callee                                                                                                                            | Location    |
+| ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 80.0% |       4 | `CompileBroker::compile_method(methodHandle const&, int, int, methodHandle const&, int, CompileTask::CompileReason, JavaThread*)` | `<unknown>` |
+| 20.0% |       1 | `InvocationCounter::set_carry_on_overflow()`                                                                                      | `<unknown>` |
 
 ##### `GraphBuilder::iterate_all_blocks(bool)` (`<unknown>`)
 
@@ -2332,8 +2331,8 @@ Common call stack: `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.Fo
 |  1.5% |      80 | `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |  1.5% |      78 | `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.2% |      66 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  1.2% |      61 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |  1.2% |      61 | `__psynch_cvwait` ← `Parker::park(bool, long)` ← `Unsafe_Park(JNIEnv_*, _jobject*, unsigned char, long)` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  1.2% |      61 | `distance(Double[], Double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `findNearestCentroid()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |  1.0% |      54 | `accumulate(Double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`) ← `vectorSum()` ← `computeDirectly(): double[]` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  0.9% |      50 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |  0.9% |      47 | `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`) ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |

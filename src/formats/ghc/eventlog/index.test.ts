@@ -193,17 +193,17 @@ describe(`convert`, () => {
           '%': `20.0%`,
           Time: `1.0ms`,
           Samples: `1`,
-          Function: `Main.main`,
-          Location: `app/Main.hs:12:1`,
+          Function: `GC.GC`,
+          // The parser drops the `<built-in>` placeholder GHC locates the
+          // runtime's own cost centres by.
+          Location: `<unknown>`,
         },
         {
           '%': `20.0%`,
           Time: `1.0ms`,
           Samples: `1`,
-          Function: `GC.GC`,
-          // The parser drops the `<built-in>` placeholder GHC locates the
-          // runtime's own cost centres by.
-          Location: `<unknown>`,
+          Function: `Main.main`,
+          Location: `app/Main.hs:12:1`,
         },
       ],
     ])
@@ -222,14 +222,14 @@ describe(`convert`, () => {
         {
           '%': `50.0%`,
           Samples: `1`,
-          Function: `Parse.parse`,
-          Location: `src/Parse.hs:20:1`,
+          Function: `Main.main`,
+          Location: `app/Main.hs:12:1`,
         },
         {
           '%': `50.0%`,
           Samples: `1`,
-          Function: `Main.main`,
-          Location: `app/Main.hs:12:1`,
+          Function: `Parse.parse`,
+          Location: `src/Parse.hs:20:1`,
         },
       ],
     ])

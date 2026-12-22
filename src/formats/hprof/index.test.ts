@@ -257,8 +257,8 @@ describe(`convert`, () => {
 
     expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
       [
-        `com.example.Held ←.own– com.example.Derived`,
         `com.example.Held ←.inherited– com.example.Derived`,
+        `com.example.Held ←.own– com.example.Derived`,
       ],
     ])
   })
@@ -350,13 +350,13 @@ describe(`convert`, () => {
           '%': `0.0%`,
           Size: `0 B`,
           Instances: `1`,
-          Constructor: `java.lang.Class`,
+          Constructor: `com.example.Entry`,
         },
         {
           '%': `0.0%`,
           Size: `0 B`,
           Instances: `1`,
-          Constructor: `com.example.Entry`,
+          Constructor: `java.lang.Class`,
         },
       ],
     ])
@@ -422,14 +422,14 @@ describe(`convert`, () => {
         {
           '%': `0.0%`,
           Size: `0 B`,
-          Instances: `2`,
-          Constructor: `java.lang.Class`,
+          Instances: `1`,
+          Constructor: `com.example.Entry`,
         },
         {
           '%': `0.0%`,
           Size: `0 B`,
-          Instances: `1`,
-          Constructor: `com.example.Entry`,
+          Instances: `2`,
+          Constructor: `java.lang.Class`,
         },
       ],
     ])
@@ -582,14 +582,14 @@ describe(`malformed dumps`, () => {
         {
           '%': `0.0%`,
           Size: `0 B`,
-          Instances: `2`,
-          Constructor: `java.lang.Class`,
+          Instances: `1`,
+          Constructor: `com.example.Held`,
         },
         {
           '%': `0.0%`,
           Size: `0 B`,
-          Instances: `1`,
-          Constructor: `com.example.Held`,
+          Instances: `2`,
+          Constructor: `java.lang.Class`,
         },
       ],
     ])

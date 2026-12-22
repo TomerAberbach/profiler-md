@@ -127,36 +127,36 @@ Functions with the largest increase in bytes allocated within the function and i
 
 |  Change |       Delta |             % |                Size | Objects | Function                               | Location                               |
 | ------: | ----------: | ------------: | ------------------: | ------: | -------------------------------------- | -------------------------------------- |
-|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
-|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `main`                                 | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `0x27743`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `__libc_start_main`                    | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `_start`                               | `<unknown>`                            |
+|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `main`                                 | `<unknown>`                            |
+| +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      17 | `FIO_compressFilename_srcFile`         | `fileio.c`                             |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      14 | `ZSTD_CCtx_init_compressStream2`       | `zstd_compress.c`                      |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      14 | `ZSTD_compressStream2`                 | `<unknown>`                            |
-| +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      17 | `FIO_compressFilename_srcFile`         | `fileio.c`                             |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |       1 | `ZSTDMT_initCStream_internal`          | `<unknown>`                            |
-|  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `POOL_thread`                          | `pool.c`                               |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `0x8202f`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `0xebf5b`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `POOL_thread`                          | `pool.c`                               |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       2 | `ZSTDMT_compressionJob`                | `zstdmt_compress.c`                    |
-|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal`              | `zstd_compress.c`                      |
-|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal`          | `zstd_compress.c`                      |
 |  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_advanced_internal` | `<unknown>`                            |
+|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal`          | `zstd_compress.c`                      |
+|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal`              | `zstd_compress.c`                      |
 | +100.0% | +16.062 MiB | 12.2% → 13.2% | 16.1 MiB → 32.1 MiB |       1 | `ZSTDMT_getBuffer`                     | `zstdmt_compress.c`                    |
 |   +0.7% |       +80 B |         <0.1% |   10.9 KiB → 11 KiB |      13 | `ZSTDMT_createCCtx_advanced`           | `<unknown>`                            |
 |     ~0% |       +32 B |   2.1% → 1.1% |            2.76 MiB |      52 | `FIO_createCResources`                 | `fileio.c`                             |
-|   +1.8% |       +32 B |         <0.1% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createJobsTable`               | `zstdmt_compress.c`                    |
+|   +0.6% |       +32 B |         <0.1% | 5.23 KiB → 5.26 KiB |       3 | `ZSTDMT_createCCtxPool`                | `zstdmt_compress.c`                    |
 
 ##### Native
 
 |  Change |       Delta |             % |                Size | Objects | Function                               | Location                               |
 | ------: | ----------: | ------------: | ------------------: | ------: | -------------------------------------- | -------------------------------------- |
-|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
-|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `main`                                 | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `0x27743`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `__libc_start_main`                    | `<unknown>`                            |
 |  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `_start`                               | `<unknown>`                            |
+|  +95.8% |     +64 MiB | 50.6% → 53.6% |  66.8 MiB → 131 MiB |      75 | `main`                                 | `<unknown>`                            |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      14 | `ZSTD_compressStream2`                 | `<unknown>`                            |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |       1 | `ZSTDMT_initCStream_internal`          | `<unknown>`                            |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `0x8202f`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
@@ -170,32 +170,20 @@ Functions with the largest increase in bytes allocated within the function and i
 
 |  Change |       Delta |             % |                Size | Objects | Function                         | Location            |
 | ------: | ----------: | ------------: | ------------------: | ------: | -------------------------------- | ------------------- |
-| +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      14 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c`   |
 | +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      17 | `FIO_compressFilename_srcFile`   | `fileio.c`          |
+| +100.0% |     +64 MiB | 48.5% → 52.4% |    64 MiB → 128 MiB |      14 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c`   |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       3 | `POOL_thread`                    | `pool.c`            |
 |  +73.6% | +48.062 MiB | 49.4% → 46.4% |  65.3 MiB → 113 MiB |       2 | `ZSTDMT_compressionJob`          | `zstdmt_compress.c` |
-|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal`        | `zstd_compress.c`   |
 |  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal`    | `zstd_compress.c`   |
+|  +65.0% |     +32 MiB | 37.3% → 33.3% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal`        | `zstd_compress.c`   |
 | +100.0% | +16.062 MiB | 12.2% → 13.2% | 16.1 MiB → 32.1 MiB |       1 | `ZSTDMT_getBuffer`               | `zstdmt_compress.c` |
 |     ~0% |       +32 B |   2.1% → 1.1% |            2.76 MiB |      52 | `FIO_createCResources`           | `fileio.c`          |
-|   +1.8% |       +32 B |         <0.1% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createJobsTable`         | `zstdmt_compress.c` |
 |   +0.6% |       +32 B |         <0.1% | 5.23 KiB → 5.26 KiB |       3 | `ZSTDMT_createCCtxPool`          | `zstdmt_compress.c` |
+|   +1.8% |       +32 B |         <0.1% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createJobsTable`         | `zstdmt_compress.c` |
 
 #### Callers
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `FIO_compressFilename` (`<unknown>`)
-
-| Change |   Delta |      % |               Size | Objects | Caller | Location    |
-| -----: | ------: | -----: | -----------------: | ------: | ------ | ----------- |
-| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      69 | `main` | `<unknown>` |
-
-##### `main` (`<unknown>`)
-
-| Change |   Delta |      % |               Size | Objects | Caller    | Location                               |
-| -----: | ------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
-| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -203,11 +191,29 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | -----------------: | ------: | ------------------- | ----------- |
 | +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `__libc_start_main` | `<unknown>` |
 
+##### `FIO_compressFilename` (`<unknown>`)
+
+| Change |   Delta |      % |               Size | Objects | Caller | Location    |
+| -----: | ------: | -----: | -----------------: | ------: | ------ | ----------- |
+| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      69 | `main` | `<unknown>` |
+
 ##### `__libc_start_main` (`<unknown>`)
 
 | Change |   Delta |      % |               Size | Objects | Caller   | Location    |
 | -----: | ------: | -----: | -----------------: | ------: | -------- | ----------- |
 | +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `_start` | `<unknown>` |
+
+##### `main` (`<unknown>`)
+
+| Change |   Delta |      % |               Size | Objects | Caller    | Location                               |
+| -----: | ------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
+| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
+
+|  Change |   Delta |      % |             Size | Objects | Caller                 | Location    |
+| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------- |
+| +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      17 | `FIO_compressFilename` | `<unknown>` |
 
 ##### `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`)
 
@@ -221,23 +227,11 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | ------: | -----: | ---------------: | ------: | ------------------------------ | ---------- |
 | +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      14 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-|  Change |   Delta |      % |             Size | Objects | Caller                 | Location    |
-| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------- |
-| +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      17 | `FIO_compressFilename` | `<unknown>` |
-
 ##### `ZSTDMT_initCStream_internal` (`<unknown>`)
 
 |  Change |   Delta |      % |             Size | Objects | Caller                           | Location          |
 | ------: | ------: | -----: | ---------------: | ------: | -------------------------------- | ----------------- |
 | +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |       1 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c` |
-
-##### `POOL_thread` (`pool.c`)
-
-| Change |       Delta |      % |               Size | Objects | Caller    | Location                               |
-| -----: | ----------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
-| +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x8202f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -245,17 +239,23 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
 | +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       3 | `0xebf5b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `POOL_thread` (`pool.c`)
+
+| Change |       Delta |      % |               Size | Objects | Caller    | Location                               |
+| -----: | ----------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
+| +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
 | Change |       Delta |      % |               Size | Objects | Caller        | Location |
 | -----: | ----------: | -----: | -----------------: | ------: | ------------- | -------- |
 | +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       2 | `POOL_thread` | `pool.c` |
 
-##### `ZSTD_resetCCtx_internal` (`zstd_compress.c`)
+##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
 
-| Change |   Delta |      % |                Size | Objects | Caller                        | Location          |
-| -----: | ------: | -----: | ------------------: | ------: | ----------------------------- | ----------------- |
-| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
+| Change |   Delta |      % |                Size | Objects | Caller                  | Location            |
+| -----: | ------: | -----: | ------------------: | ------: | ----------------------- | ------------------- |
+| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
 
 ##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
 
@@ -263,11 +263,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ------: | -----: | ------------------: | ------: | -------------------------------------- | ----------- |
 | +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_advanced_internal` | `<unknown>` |
 
-##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
+##### `ZSTD_resetCCtx_internal` (`zstd_compress.c`)
 
-| Change |   Delta |      % |                Size | Objects | Caller                  | Location            |
-| -----: | ------: | -----: | ------------------: | ------: | ----------------------- | ------------------- |
-| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
+| Change |   Delta |      % |                Size | Objects | Caller                        | Location          |
+| -----: | ------: | -----: | ------------------: | ------: | ----------------------------- | ----------------- |
+| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
 
 ##### `ZSTDMT_getBuffer` (`zstdmt_compress.c`)
 
@@ -287,11 +287,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | -------: | ------: | ---------------------- | ----------- |
 |    ~0% | +32 B | 100.0% | 2.76 MiB |      52 | `FIO_compressFilename` | `<unknown>` |
 
-##### `ZSTDMT_createJobsTable` (`zstdmt_compress.c`)
+##### `ZSTDMT_createCCtxPool` (`zstdmt_compress.c`)
 
 | Change | Delta |      % |                Size | Objects | Caller                       | Location    |
 | -----: | ----: | -----: | ------------------: | ------: | ---------------------------- | ----------- |
-|  +1.8% | +32 B | 100.0% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createCCtx_advanced` | `<unknown>` |
+|  +0.6% | +32 B | 100.0% | 5.23 KiB → 5.26 KiB |       3 | `ZSTDMT_createCCtx_advanced` | `<unknown>` |
 
 ##### `ZSTD_createCCtx` (`<unknown>`)
 
@@ -305,15 +305,21 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | ------------------: | ------: | ----------------------- | ------------------- |
 |  +0.6% | +32 B | 100.0% | 5.13 KiB → 5.16 KiB |       1 | `ZSTDMT_createCCtxPool` | `zstdmt_compress.c` |
 
-##### `ZSTDMT_createCCtxPool` (`zstdmt_compress.c`)
+##### `ZSTDMT_createJobsTable` (`zstdmt_compress.c`)
 
 | Change | Delta |      % |                Size | Objects | Caller                       | Location    |
 | -----: | ----: | -----: | ------------------: | ------: | ---------------------------- | ----------- |
-|  +0.6% | +32 B | 100.0% | 5.23 KiB → 5.26 KiB |       3 | `ZSTDMT_createCCtx_advanced` | `<unknown>` |
+|  +1.8% | +32 B | 100.0% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createCCtx_advanced` | `<unknown>` |
 
 #### Callees
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |      % |               Size | Objects | Callee | Location    |
+| -----: | ------: | -----: | -----------------: | ------: | ------ | ----------- |
+| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `main` | `<unknown>` |
 
 ##### `FIO_compressFilename` (`<unknown>`)
 
@@ -321,18 +327,6 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ------: | ------------: | ---------------: | ------: | ------------------------------ | ---------- |
 | +100.0% | +64 MiB | 95.9% → 97.9% | 64 MiB → 128 MiB |      17 | `FIO_compressFilename_srcFile` | `fileio.c` |
 |     ~0% |   +32 B |   4.1% → 2.1% |         2.76 MiB |      52 | `FIO_createCResources`         | `fileio.c` |
-
-##### `main` (`<unknown>`)
-
-| Change |   Delta |      % |               Size | Objects | Callee                 | Location    |
-| -----: | ------: | -----: | -----------------: | ------: | ---------------------- | ----------- |
-| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      69 | `FIO_compressFilename` | `<unknown>` |
-
-##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |      % |               Size | Objects | Callee | Location    |
-| -----: | ------: | -----: | -----------------: | ------: | ------ | ----------- |
-| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `main` | `<unknown>` |
 
 ##### `__libc_start_main` (`<unknown>`)
 
@@ -345,6 +339,18 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |   Delta |      % |               Size | Objects | Callee              | Location    |
 | -----: | ------: | -----: | -----------------: | ------: | ------------------- | ----------- |
 | +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      75 | `__libc_start_main` | `<unknown>` |
+
+##### `main` (`<unknown>`)
+
+| Change |   Delta |      % |               Size | Objects | Callee                 | Location    |
+| -----: | ------: | -----: | -----------------: | ------: | ---------------------- | ----------- |
+| +95.8% | +64 MiB | 100.0% | 66.8 MiB → 131 MiB |      69 | `FIO_compressFilename` | `<unknown>` |
+
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
+
+|  Change |   Delta |      % |             Size | Objects | Callee                 | Location    |
+| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------- |
+| +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      14 | `ZSTD_compressStream2` | `<unknown>` |
 
 ##### `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`)
 
@@ -359,18 +365,6 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ------: | -----: | ---------------: | ------: | -------------------------------- | ----------------- |
 | +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      14 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c` |
 
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-|  Change |   Delta |      % |             Size | Objects | Callee                 | Location    |
-| ------: | ------: | -----: | ---------------: | ------: | ---------------------- | ----------- |
-| +100.0% | +64 MiB | 100.0% | 64 MiB → 128 MiB |      14 | `ZSTD_compressStream2` | `<unknown>` |
-
-##### `POOL_thread` (`pool.c`)
-
-| Change |       Delta |      % |               Size | Objects | Callee                  | Location            |
-| -----: | ----------: | -----: | -----------------: | ------: | ----------------------- | ------------------- |
-| +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       2 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
-
 ##### `0x8202f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |       Delta |      % |               Size | Objects | Callee        | Location |
@@ -383,6 +377,12 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ------: | --------- | -------------------------------------- |
 | +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `POOL_thread` (`pool.c`)
+
+| Change |       Delta |      % |               Size | Objects | Callee                  | Location            |
+| -----: | ----------: | -----: | -----------------: | ------: | ----------------------- | ------------------- |
+| +73.6% | +48.062 MiB | 100.0% | 65.3 MiB → 113 MiB |       2 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
+
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
 |  Change |       Delta |             % |                Size | Objects | Callee                                 | Location            |
@@ -390,24 +390,24 @@ Callees with the largest change in contribution to each function's total size. I
 |  +65.0% |     +32 MiB | 75.4% → 71.7% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_advanced_internal` | `<unknown>`         |
 | +100.0% | +16.062 MiB | 24.6% → 28.3% | 16.1 MiB → 32.1 MiB |       1 | `ZSTDMT_getBuffer`                     | `zstdmt_compress.c` |
 
-##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
-
-| Change |   Delta |      % |                Size | Objects | Callee                    | Location          |
-| -----: | ------: | -----: | ------------------: | ------: | ------------------------- | ----------------- |
-| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal` | `zstd_compress.c` |
-
 ##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
 
 | Change |   Delta |      % |                Size | Objects | Callee                        | Location          |
 | -----: | ------: | -----: | ------------------: | ------: | ----------------------------- | ----------------- |
 | +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
 
+##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
+
+| Change |   Delta |      % |                Size | Objects | Callee                    | Location          |
+| -----: | ------: | -----: | ------------------: | ------: | ------------------------- | ----------------- |
+| +65.0% | +32 MiB | 100.0% | 49.2 MiB → 81.2 MiB |       1 | `ZSTD_resetCCtx_internal` | `zstd_compress.c` |
+
 ##### `ZSTDMT_createCCtx_advanced` (`<unknown>`)
 
 | Change | Delta |             % |                Size | Objects | Callee                   | Location            |
 | -----: | ----: | ------------: | ------------------: | ------: | ------------------------ | ------------------- |
-|  +1.8% | +32 B | 16.3% → 16.5% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createJobsTable` | `zstdmt_compress.c` |
 |  +0.6% | +32 B | 48.0% → 47.9% | 5.23 KiB → 5.26 KiB |       3 | `ZSTDMT_createCCtxPool`  | `zstdmt_compress.c` |
+|  +1.8% | +32 B | 16.3% → 16.5% | 1.78 KiB → 1.81 KiB |       1 | `ZSTDMT_createJobsTable` | `zstdmt_compress.c` |
 
 ##### `FIO_createCResources` (`fileio.c`)
 

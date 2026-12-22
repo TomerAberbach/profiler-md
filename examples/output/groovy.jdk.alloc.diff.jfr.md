@@ -153,8 +153,8 @@ Functions with the largest decrease in bytes allocated within the function body,
 |  Change |        Delta |            % |          Size | Samples | Function                                      | Location                                                                           |
 | ------: | -----------: | -----------: | ------------: | ------: | --------------------------------------------- | ---------------------------------------------------------------------------------- |
 | removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `applyTo(SourceCode, List)`                   | `org.codenarc.rule.AbstractAstVisitorRule`                                         |
-| removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `visitVariableExpression(VariableExpression)` | `org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`              |
 | removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `visitMethod(MethodNode)`                     | `org.codenarc.rule.naming.MethodNameAstVisitor`                                    |
+| removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `visitVariableExpression(VariableExpression)` | `org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`              |
 | removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `visitMethodEx(MethodNode)`                   | `org.codenarc.rule.basic.RandomDoubleCoercedToZeroAstVisitor`                      |
 | removed |   -1.999 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `<init>()`                                    | `org.codenarc.rule.AbstractMethodCallExpressionVisitor`                            |
 | removed |   -1.998 MiB |  0.1% → 0.0% |   2 MiB → 0 B |   1 → 0 | `processParameters(Parameter[], String)`      | `org.codenarc.rule.naming.ParameterNameAstVisitor`                                 |
@@ -403,17 +403,17 @@ Lines with the largest change in contribution to each function's self size.
 | ------: | ---------: | ------------: | ----------: | ------: | ---------------------------------------------- |
 | removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `org.codenarc.rule.AbstractAstVisitorRule:102` |
 
-##### `visitVariableExpression(VariableExpression)` (`org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`)
-
-|  Change |      Delta |             % |        Size | Samples | Location                                                                 |
-| ------: | ---------: | ------------: | ----------: | ------: | ------------------------------------------------------------------------ |
-| removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor:87` |
-
 ##### `visitMethod(MethodNode)` (`org.codenarc.rule.naming.MethodNameAstVisitor`)
 
 |  Change |      Delta |             % |        Size | Samples | Location                                           |
 | ------: | ---------: | ------------: | ----------: | ------: | -------------------------------------------------- |
 | removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `org.codenarc.rule.naming.MethodNameAstVisitor:50` |
+
+##### `visitVariableExpression(VariableExpression)` (`org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`)
+
+|  Change |      Delta |             % |        Size | Samples | Location                                                                 |
+| ------: | ---------: | ------------: | ----------: | ------: | ------------------------------------------------------------------------ |
+| removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor:87` |
 
 ##### `visitMethodEx(MethodNode)` (`org.codenarc.rule.basic.RandomDoubleCoercedToZeroAstVisitor`)
 
@@ -551,8 +551,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 |  Change |        Delta |             % |             Size | Samples | Caller                     | Location                                                  |
 | ------: | -----------: | ------------: | ---------------: | ------: | -------------------------- | --------------------------------------------------------- |
-|     new |   +3.998 MiB |  0.0% → 25.0% |      0 B → 4 MiB |   0 → 2 | `correctParameterLength()` | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 |     new |   +3.998 MiB |  0.0% → 25.0% |      0 B → 4 MiB |   0 → 2 | `correctCoerce()`          | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
+|     new |   +3.998 MiB |  0.0% → 25.0% |      0 B → 4 MiB |   0 → 2 | `correctParameterLength()` | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 | +100.0% |   +1.998 MiB | 29.1% → 25.0% |    2 MiB → 4 MiB |   1 → 2 | `correctWrapping()`        | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 |  -17.8% | -885.289 KiB | 70.9% → 25.0% | 4.86 MiB → 4 MiB |   3 → 2 | `setGuards(Object)`        | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 
@@ -667,8 +667,8 @@ Callers with the largest change in contribution to each function's self size. In
 | Change |       Delta |              % |               Size | Samples | Caller                                             | Location                                                  |
 | -----: | ----------: | -------------: | -----------------: | ------: | -------------------------------------------------- | --------------------------------------------------------- |
 | -97.6% | -21.802 MiB | 100.0% → 11.8% | 22.3 MiB → 550 KiB |       1 | `getGenericParameterTypes()`                       | `java.lang.reflect.Executable`                            |
-|    new |  +1.999 MiB |   0.0% → 44.1% |        0 B → 2 MiB |   0 → 1 | `correctClassForNameAndUnReflectOtherwise(Method)` | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 |    new |  +1.999 MiB |   0.0% → 44.1% |        0 B → 2 MiB |   0 → 1 | `<init>(Method, boolean)`                          | `java.lang.invoke.MemberName`                             |
+|    new |  +1.999 MiB |   0.0% → 44.1% |        0 B → 2 MiB |   0 → 1 | `correctClassForNameAndUnReflectOtherwise(Method)` | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 
 ##### `getCachedContext(PredictionContext)` (`groovyjarjarantlr4.v4.runtime.atn.ATN`)
 
@@ -720,17 +720,17 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | ---------: | ------------: | ----------: | ------: | --------------------- | -------------------------------- |
 | removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `applyTo(SourceCode)` | `org.codenarc.rule.AbstractRule` |
 
-##### `visitVariableExpression(VariableExpression)` (`org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`)
-
-|  Change |      Delta |             % |        Size | Samples | Caller                     | Location                                          |
-| ------: | ---------: | ------------: | ----------: | ------: | -------------------------- | ------------------------------------------------- |
-| removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `visit(GroovyCodeVisitor)` | `org.codehaus.groovy.ast.expr.VariableExpression` |
-
 ##### `visitMethod(MethodNode)` (`org.codenarc.rule.naming.MethodNameAstVisitor`)
 
 |  Change |      Delta |             % |        Size | Samples | Caller                  | Location                                  |
 | ------: | ---------: | ------------: | ----------: | ------: | ----------------------- | ----------------------------------------- |
 | removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `visitClass(ClassNode)` | `org.codenarc.rule.AbstractMethodVisitor` |
+
+##### `visitVariableExpression(VariableExpression)` (`org.codenarc.rule.unnecessary.UnnecessaryPackageReferenceAstVisitor`)
+
+|  Change |      Delta |             % |        Size | Samples | Caller                     | Location                                          |
+| ------: | ---------: | ------------: | ----------: | ------: | -------------------------- | ------------------------------------------------- |
+| removed | -1.999 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   1 → 0 | `visit(GroovyCodeVisitor)` | `org.codehaus.groovy.ast.expr.VariableExpression` |
 
 ##### `visitMethodEx(MethodNode)` (`org.codenarc.rule.basic.RandomDoubleCoercedToZeroAstVisitor`)
 
@@ -784,11 +784,11 @@ Functions with the largest increase in bytes allocated within the function and i
 |  +942.7% |  +88.176 MiB |   0.5% → 5.7% | 9.35 MiB → 97.5 MiB |         8 | `addArgumentForm(int, LambdaForm$BasicType)`                                                                  | `java.lang.invoke.LambdaFormEditor`                       |
 |   +87.3% |  +82.783 MiB |  5.5% → 10.4% |  94.8 MiB → 178 MiB |   35 → 31 | `dropArgumentsToMatch(MethodHandle, int, Class[], int, boolean)`                                              | `java.lang.invoke.MethodHandles`                          |
 |  +957.2% |  +81.948 MiB |   0.5% → 5.3% | 8.56 MiB → 90.5 MiB |    8 → 12 | `add(ATNConfig, PredictionContextCache)`                                                                      | `groovyjarjarantlr4.v4.runtime.atn.ATNConfigSet`          |
-|  +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace(int)`                                                                                       | `java.lang.Throwable`                                     |
 |  +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace()`                                                                                          | `java.lang.Throwable`                                     |
+|  +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace(int)`                                                                                       | `java.lang.Throwable`                                     |
 |   +73.9% |  +79.328 MiB |  6.3% → 10.9% |   107 MiB → 187 MiB |   67 → 81 | `invokeVirtual(Object, Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$DMH`                         |
-|  +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `putVal(int, Object, Object, boolean, boolean)`                                                               | `java.util.HashMap`                                       |
 |  +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `put(Object, Object)`                                                                                         | `java.util.HashMap`                                       |
+|  +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `putVal(int, Object, Object, boolean, boolean)`                                                               | `java.util.HashMap`                                       |
 |  +138.8% |  +73.014 MiB |   3.1% → 7.3% |  52.6 MiB → 126 MiB |   29 → 24 | `dropArgumentsTrusted(MethodHandle, int, Class[])`                                                            | `java.lang.invoke.MethodHandles`                          |
 |   +16.7% |  +72.897 MiB | 25.4% → 29.7% |   436 MiB → 509 MiB | 142 → 127 | `setGuards(Object)`                                                                                           | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 |   +65.7% |  +72.468 MiB |  6.4% → 10.7% |   110 MiB → 183 MiB |   65 → 59 | `invoke(Object, Object, Object, long)`                                                                        | `java.lang.invoke.LambdaForm$MH`                          |
@@ -809,11 +809,11 @@ Functions with the largest increase in bytes allocated within the function and i
 | +942.7% |  +88.176 MiB |   0.5% → 5.7% | 9.35 MiB → 97.5 MiB |         8 | `addArgumentForm(int, LambdaForm$BasicType)`                                                                  | `java.lang.invoke.LambdaFormEditor`                       |
 |  +87.3% |  +82.783 MiB |  5.5% → 10.4% |  94.8 MiB → 178 MiB |   35 → 31 | `dropArgumentsToMatch(MethodHandle, int, Class[], int, boolean)`                                              | `java.lang.invoke.MethodHandles`                          |
 | +957.2% |  +81.948 MiB |   0.5% → 5.3% | 8.56 MiB → 90.5 MiB |    8 → 12 | `add(ATNConfig, PredictionContextCache)`                                                                      | `groovyjarjarantlr4.v4.runtime.atn.ATNConfigSet`          |
-| +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace(int)`                                                                                       | `java.lang.Throwable`                                     |
 | +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace()`                                                                                          | `java.lang.Throwable`                                     |
+| +111.1% |  +81.582 MiB |   4.3% → 9.1% |  73.4 MiB → 155 MiB |   55 → 49 | `fillInStackTrace(int)`                                                                                       | `java.lang.Throwable`                                     |
 |  +73.9% |  +79.328 MiB |  6.3% → 10.9% |   107 MiB → 187 MiB |   67 → 81 | `invokeVirtual(Object, Object, Object)`                                                                       | `java.lang.invoke.LambdaForm$DMH`                         |
-| +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `putVal(int, Object, Object, boolean, boolean)`                                                               | `java.util.HashMap`                                       |
 | +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `put(Object, Object)`                                                                                         | `java.util.HashMap`                                       |
+| +367.7% |  +75.446 MiB |   1.2% → 5.6% |   20.5 MiB → 96 MiB |   22 → 21 | `putVal(int, Object, Object, boolean, boolean)`                                                               | `java.util.HashMap`                                       |
 | +138.8% |  +73.014 MiB |   3.1% → 7.3% |  52.6 MiB → 126 MiB |   29 → 24 | `dropArgumentsTrusted(MethodHandle, int, Class[])`                                                            | `java.lang.invoke.MethodHandles`                          |
 |  +16.7% |  +72.897 MiB | 25.4% → 29.7% |   436 MiB → 509 MiB | 142 → 127 | `setGuards(Object)`                                                                                           | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 |  +65.7% |  +72.468 MiB |  6.4% → 10.7% |   110 MiB → 183 MiB |   65 → 59 | `invoke(Object, Object, Object, long)`                                                                        | `java.lang.invoke.LambdaForm$MH`                          |
@@ -829,13 +829,13 @@ Functions with the largest increase in bytes allocated within the function and i
 |    Change |       Delta |            % |                Size | Samples | Function                                       | Location                                                                   |
 | --------: | ----------: | -----------: | ------------------: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------- |
 |  +3500.0% | +69.965 MiB |  0.1% → 4.2% |      2 MiB → 72 MiB |   1 → 7 | `visitBinaryExpression(BinaryExpression)`      | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`                         |
-|  +1459.8% | +69.221 MiB |  0.3% → 4.3% |   4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression, boolean)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`                         |
 |  +1459.8% | +69.221 MiB |  0.3% → 4.3% |   4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression)`          | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`                         |
+|  +1459.8% | +69.221 MiB |  0.3% → 4.3% |   4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression, boolean)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor`                         |
 |   +235.2% | +64.028 MiB |  1.6% → 5.3% | 27.2 MiB → 91.3 MiB | 30 → 43 | `getAstVisitor()`                              | `org.codenarc.rule.AbstractAstVisitorRule`                                 |
 |    +67.6% | +63.829 MiB |  5.5% → 9.2% |  94.4 MiB → 158 MiB | 51 → 54 | `isRuleSuppressed(Rule)`                       | `org.codenarc.analyzer.SuppressionAnalyzer`                                |
-|    +64.7% | +59.831 MiB |  5.4% → 8.9% |  92.4 MiB → 152 MiB | 50 → 51 | `init()`                                       | `org.codenarc.source.AbstractSourceCode`                                   |
 |    +64.7% | +59.831 MiB |  5.4% → 8.9% |  92.4 MiB → 152 MiB | 50 → 51 | `getAst()`                                     | `org.codenarc.source.AbstractSourceCode`                                   |
 |    +64.7% | +59.831 MiB |  5.4% → 8.9% |  92.4 MiB → 152 MiB | 50 → 51 | `init()`                                       | `org.codenarc.analyzer.SuppressionAnalyzer`                                |
+|    +64.7% | +59.831 MiB |  5.4% → 8.9% |  92.4 MiB → 152 MiB | 50 → 51 | `init()`                                       | `org.codenarc.source.AbstractSourceCode`                                   |
 |    +43.9% | +55.367 MiB | 7.4% → 10.6% |   126 MiB → 181 MiB | 70 → 68 | `doCall(Object)`                               | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1` |
 |       new |  +37.57 MiB |  0.0% → 2.2% |      0 B → 37.6 MiB |   0 → 1 | `$getStaticMetaClass()`                        | `org.codenarc.rule.unnecessary.UnnecessarySelfAssignmentAstVisitor`        |
 |       new |  +37.57 MiB |  0.0% → 2.2% |      0 B → 37.6 MiB |   0 → 1 | `<init>()`                                     | `org.codenarc.rule.unnecessary.UnnecessarySelfAssignmentAstVisitor`        |
@@ -860,21 +860,21 @@ Functions with the largest decrease in bytes allocated within the function and i
 | -60.0% | -126.513 MiB |  12.3% → 4.9% |  211 MiB → 84.5 MiB |   71 → 78 | `doInvokeMethod(Class, Object, String, Object[], boolean, boolean)` | `groovy.lang.MetaClassImpl`                         |
 | -60.0% | -126.513 MiB |  12.3% → 4.9% |  211 MiB → 84.5 MiB |   71 → 78 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)`   | `groovy.lang.MetaClassImpl`                         |
 |  -9.5% | -116.797 MiB | 71.9% → 65.2% |  1.2 GiB → 1.09 GiB | 395 → 401 | `measureRuleProcessingTime(Rule, Closure)`                          | `org.codenarc.analyzer.AbstractSourceAnalyzer`      |
-| -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `compile()`                                                         | `java.util.regex.Pattern`                           |
 | -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `<init>(String, int)`                                               | `java.util.regex.Pattern`                           |
+| -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `compile()`                                                         | `java.util.regex.Pattern`                           |
 | -73.5% | -106.931 MiB |   8.5% → 2.3% |  146 MiB → 38.6 MiB |   28 → 29 | `compile(String)`                                                   | `java.util.regex.Pattern`                           |
 | -28.1% |  -80.298 MiB | 16.7% → 12.0% |   286 MiB → 206 MiB |   66 → 65 | `visitContents(GroovyClassVisitor)`                                 | `org.codehaus.groovy.ast.ClassNode`                 |
-| -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterator, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterable, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
+| -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterator, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(List, Closure)`                                               | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -33.9% |   -78.18 MiB |  13.4% → 8.9% |   230 MiB → 152 MiB |       103 | `doMethodInvoke(Object, Object[])`                                  | `org.codehaus.groovy.runtime.dgm$207`               |
 | -25.7% |  -74.205 MiB | 16.9% → 12.6% |   289 MiB → 215 MiB |        69 | `visitClass(ClassNode)`                                             | `org.codehaus.groovy.ast.ClassCodeVisitorSupport`   |
 | -28.5% |  -73.919 MiB | 15.1% → 10.8% |   259 MiB → 185 MiB |  101 → 93 | `invokeSpecial(Object, Object, Object)`                             | `java.lang.invoke.LambdaForm$DMH`                   |
-| -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int, int)`                              | `java.util.Spliterators`                            |
 | -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int)`                                   | `java.util.Arrays`                                  |
+| -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int, int)`                              | `java.util.Spliterators`                            |
 | -15.1% |  -71.022 MiB | 27.4% → 23.3% |   470 MiB → 399 MiB | 164 → 175 | `applyTo(SourceCode)`                                               | `org.codenarc.rule.AbstractRule`                    |
-| -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `dropParameterTypes(int, int)`                                      | `java.lang.invoke.MethodType`                       |
 | -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)`    | `java.lang.invoke.LambdaFormEditor`                 |
+| -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `dropParameterTypes(int, int)`                                      | `java.lang.invoke.MethodType`                       |
 
 ##### Standard library
 
@@ -883,20 +883,20 @@ Functions with the largest decrease in bytes allocated within the function and i
 | -76.8% | -129.126 MiB |   9.8% → 2.3% |    168 MiB → 39 MiB |   14 → 21 | `invokeMethodOnSuperN(Class, GroovyObject, String, Object[])`       | `org.codehaus.groovy.runtime.ScriptBytecodeAdapter` |
 | -60.0% | -126.513 MiB |  12.3% → 4.9% |  211 MiB → 84.5 MiB |   71 → 78 | `doInvokeMethod(Class, Object, String, Object[], boolean, boolean)` | `groovy.lang.MetaClassImpl`                         |
 | -60.0% | -126.513 MiB |  12.3% → 4.9% |  211 MiB → 84.5 MiB |   71 → 78 | `invokeMethod(Class, Object, String, Object[], boolean, boolean)`   | `groovy.lang.MetaClassImpl`                         |
-| -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `compile()`                                                         | `java.util.regex.Pattern`                           |
 | -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `<init>(String, int)`                                               | `java.util.regex.Pattern`                           |
+| -74.9% | -107.468 MiB |   8.4% → 2.1% |    144 MiB → 36 MiB |        27 | `compile()`                                                         | `java.util.regex.Pattern`                           |
 | -73.5% | -106.931 MiB |   8.5% → 2.3% |  146 MiB → 38.6 MiB |   28 → 29 | `compile(String)`                                                   | `java.util.regex.Pattern`                           |
 | -28.1% |  -80.298 MiB | 16.7% → 12.0% |   286 MiB → 206 MiB |   66 → 65 | `visitContents(GroovyClassVisitor)`                                 | `org.codehaus.groovy.ast.ClassNode`                 |
-| -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterator, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterable, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
+| -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(Iterator, Closure)`                                           | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -34.5% |  -80.179 MiB |  13.6% → 8.9% |   232 MiB → 152 MiB | 104 → 103 | `each(List, Closure)`                                               | `org.codehaus.groovy.runtime.DefaultGroovyMethods`  |
 | -33.9% |   -78.18 MiB |  13.4% → 8.9% |   230 MiB → 152 MiB |       103 | `doMethodInvoke(Object, Object[])`                                  | `org.codehaus.groovy.runtime.dgm$207`               |
 | -25.7% |  -74.205 MiB | 16.9% → 12.6% |   289 MiB → 215 MiB |        69 | `visitClass(ClassNode)`                                             | `org.codehaus.groovy.ast.ClassCodeVisitorSupport`   |
 | -28.5% |  -73.919 MiB | 15.1% → 10.8% |   259 MiB → 185 MiB |  101 → 93 | `invokeSpecial(Object, Object, Object)`                             | `java.lang.invoke.LambdaForm$DMH`                   |
-| -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int, int)`                              | `java.util.Spliterators`                            |
 | -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int)`                                   | `java.util.Arrays`                                  |
-| -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `dropParameterTypes(int, int)`                                      | `java.lang.invoke.MethodType`                       |
+| -78.0% |  -73.319 MiB |   5.5% → 1.2% | 94.1 MiB → 20.7 MiB |   13 → 12 | `spliterator(Object[], int, int, int)`                              | `java.util.Spliterators`                            |
 | -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)`    | `java.lang.invoke.LambdaFormEditor`                 |
+| -79.9% |  -70.626 MiB |   5.2% → 1.0% | 88.4 MiB → 17.8 MiB |   15 → 11 | `dropParameterTypes(int, int)`                                      | `java.lang.invoke.MethodType`                       |
 | -74.0% |  -70.407 MiB |   5.6% → 1.4% | 95.2 MiB → 24.8 MiB |    8 → 13 | `visitBinaryExpression(BinaryExpression)`                           | `org.codehaus.groovy.ast.CodeVisitorSupport`        |
 | -42.6% |  -67.564 MiB |   9.3% → 5.3% |  159 MiB → 91.2 MiB |   79 → 75 | `newInvokeSpecial(Object, Object)`                                  | `java.lang.invoke.DirectMethodHandle$Holder`        |
 | -56.0% |  -65.771 MiB |   6.9% → 3.0% |  118 MiB → 51.8 MiB |        33 | `bindArgumentL(BoundMethodHandle, int, Object)`                     | `java.lang.invoke.LambdaFormEditor`                 |
@@ -916,15 +916,15 @@ Functions with the largest decrease in bytes allocated within the function and i
 |  -95.8% |  -63.597 MiB |   3.9% → 0.2% |  66.4 MiB → 2.8 MiB |     4 → 2 | `checkNode(ASTNode)`                              | `org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`                               |
 | removed |  -60.397 MiB |   3.5% → 0.0% |      60.4 MiB → 0 B |     1 → 0 | `endsWithSemicolon(String, int)`                  | `org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`                                     |
 |  -87.1% |  -59.599 MiB |   4.0% → 0.5% | 68.4 MiB → 8.79 MiB |         5 | `applyTo(SourceCode, List)`                       | `org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`                                     |
-|  -89.8% |  -59.599 MiB |   3.9% → 0.4% |  66.4 MiB → 6.8 MiB |         4 | `visitStatement(Statement)`                       | `org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`                               |
 |  -89.8% |  -59.599 MiB |   3.9% → 0.4% |  66.4 MiB → 6.8 MiB |         4 | `super$3$applyTo(SourceCode, List)`               | `org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`                                     |
+|  -89.8% |  -59.599 MiB |   3.9% → 0.4% |  66.4 MiB → 6.8 MiB |         4 | `visitStatement(Statement)`                       | `org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`                               |
 |  -12.0% |  -47.402 MiB | 23.1% → 20.3% |   396 MiB → 348 MiB | 131 → 141 | `applyTo(SourceCode, List)`                       | `org.codenarc.rule.AbstractAstVisitorRule`                                                   |
-| removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `isMethodNamed(MethodCallExpression, String)`     | `org.codenarc.util.AstUtil`                                                                  |
 | removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `isMethodCall(Expression, String, int)`           | `org.codenarc.util.AstUtil`                                                                  |
-| removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `visitMethodCallExpression(MethodCallExpression)` | `org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`                                       |
+| removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `isMethodNamed(MethodCallExpression, String)`     | `org.codenarc.util.AstUtil`                                                                  |
 | removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `super$2$visitBinaryExpression(BinaryExpression)` | `org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`                                       |
 | removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `visitBinaryExpression(BinaryExpression)`         | `org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`                                       |
-|  -91.8% |  -44.764 MiB |   2.8% → 0.2% |    48.8 MiB → 4 MiB |     3 → 2 | `super$3$applyTo(SourceCode, List)`               | `org.codenarc.rule.formatting.IndentationRule`                                               |
+| removed |  -45.963 MiB |   2.7% → 0.0% |        46 MiB → 0 B |     1 → 0 | `visitMethodCallExpression(MethodCallExpression)` | `org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`                                       |
+|  -91.8% |  -44.764 MiB |   2.8% → 0.2% |    48.8 MiB → 4 MiB |     3 → 2 | `applyTo(SourceCode, List)`                       | `org.codenarc.rule.formatting.IndentationRule`                                               |
 
 #### Callers
 
@@ -972,12 +972,6 @@ Callers with the largest change in contribution to each function's total size. I
 | +1248.8% | +81.948 MiB | 76.7% → 97.8% | 6.56 MiB → 88.5 MiB |  7 → 11 | `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 |      ~0% |       +24 B |  23.3% → 2.2% |               2 MiB |       1 | `add(ATNConfig)`                                                                                              | `groovyjarjarantlr4.v4.runtime.atn.ATNConfigSet`       |
 
-##### `fillInStackTrace(int)` (`java.lang.Throwable`)
-
-|  Change |       Delta |      % |               Size | Samples | Caller               | Location              |
-| ------: | ----------: | -----: | -----------------: | ------: | -------------------- | --------------------- |
-| +111.1% | +81.582 MiB | 100.0% | 73.4 MiB → 155 MiB | 55 → 49 | `fillInStackTrace()` | `java.lang.Throwable` |
-
 ##### `fillInStackTrace()` (`java.lang.Throwable`)
 
 |  Change |       Delta |             % |                Size | Samples | Caller                      | Location              |
@@ -985,18 +979,18 @@ Callers with the largest change in contribution to each function's total size. I
 |  +74.1% |  +44.07 MiB | 81.0% → 66.8% |  59.5 MiB → 104 MiB | 36 → 32 | `<init>(String)`            | `java.lang.Throwable` |
 | +269.3% | +37.512 MiB | 19.0% → 33.2% | 13.9 MiB → 51.4 MiB | 19 → 17 | `<init>(String, Throwable)` | `java.lang.Throwable` |
 
+##### `fillInStackTrace(int)` (`java.lang.Throwable`)
+
+|  Change |       Delta |      % |               Size | Samples | Caller               | Location              |
+| ------: | ----------: | -----: | -----------------: | ------: | -------------------- | --------------------- |
+| +111.1% | +81.582 MiB | 100.0% | 73.4 MiB → 155 MiB | 55 → 49 | `fillInStackTrace()` | `java.lang.Throwable` |
+
 ##### `invokeVirtual(Object, Object, Object)` (`java.lang.invoke.LambdaForm$DMH`)
 
 | Change |      Delta |              % |              Size | Samples | Caller                                   | Location                                            |
 | -----: | ---------: | -------------: | ----------------: | ------: | ---------------------------------------- | --------------------------------------------------- |
 | +70.1% | +75.33 MiB | 100.0% → 97.9% | 107 MiB → 183 MiB | 67 → 79 | `invoke(Object, Object, Object)`         | `java.lang.invoke.LambdaForm$MH`                    |
 |    new | +3.997 MiB |    0.0% → 2.1% |       0 B → 4 MiB |   0 → 2 | `guardWithCatch(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x000000030110f800` |
-
-##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
-
-|  Change |       Delta |      % |              Size | Samples | Caller                | Location            |
-| ------: | ----------: | -----: | ----------------: | ------: | --------------------- | ------------------- |
-| +367.7% | +75.446 MiB | 100.0% | 20.5 MiB → 96 MiB | 22 → 21 | `put(Object, Object)` | `java.util.HashMap` |
 
 ##### `put(Object, Object)` (`java.util.HashMap`)
 
@@ -1007,6 +1001,12 @@ Callers with the largest change in contribution to each function's total size. I
 |  removed |  -3.997 MiB |  19.5% → 0.0% |         4 MiB → 0 B |   2 → 0 | `getAndPut(String, MemoizeCache$ValueProvider)`                           | `org.codehaus.groovy.vmplugin.v8.CacheableCallSite` |
 |   -81.6% |  -3.282 MiB |  19.6% → 0.8% |  4.03 MiB → 760 KiB |   6 → 2 | `add(Object)`                                                             | `java.util.HashSet`                                 |
 |   +33.4% |  +1.702 MiB |  24.8% → 7.1% |  5.09 MiB → 6.8 MiB |       4 | `makePairwiseConvertByEditor(MethodHandle, MethodType, boolean, boolean)` | `java.lang.invoke.MethodHandleImpl`                 |
+
+##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
+
+|  Change |       Delta |      % |              Size | Samples | Caller                | Location            |
+| ------: | ----------: | -----: | ----------------: | ------: | --------------------- | ------------------- |
+| +367.7% | +75.446 MiB | 100.0% | 20.5 MiB → 96 MiB | 22 → 21 | `put(Object, Object)` | `java.util.HashMap` |
 
 ##### `dropArgumentsTrusted(MethodHandle, int, Class[])` (`java.lang.invoke.MethodHandles`)
 
@@ -1073,17 +1073,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | --------: | -----: | -----------------: | ------: | ------------------------------------ | --------------------------------- |
 | +88.5% | +67.8 MiB | 100.0% | 76.6 MiB → 144 MiB | 39 → 45 | `invokeVirtual(Object, Object, int)` | `java.lang.invoke.LambdaForm$DMH` |
 
-##### `addViolationIfDuplicate(Expression, boolean)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
-
-|   Change |       Delta |      % |              Size | Samples | Caller                                | Location                                           |
-| -------: | ----------: | -----: | ----------------: | ------: | ------------------------------------- | -------------------------------------------------- |
-| +1459.8% | +69.221 MiB | 100.0% | 4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor` |
-
 ##### `addViolationIfDuplicate(Expression)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
 
 |   Change |       Delta |      % |              Size | Samples | Caller                                  | Location                          |
 | -------: | ----------: | -----: | ----------------: | ------: | --------------------------------------- | --------------------------------- |
 | +1459.8% | +69.221 MiB | 100.0% | 4.74 MiB → 74 MiB |   3 → 8 | `invokeSpecial(Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
+
+##### `addViolationIfDuplicate(Expression, boolean)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
+
+|   Change |       Delta |      % |              Size | Samples | Caller                                | Location                                           |
+| -------: | ----------: | -----: | ----------------: | ------: | ------------------------------------- | -------------------------------------------------- |
+| +1459.8% | +69.221 MiB | 100.0% | 4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor` |
 
 ##### `getAstVisitor()` (`org.codenarc.rule.AbstractAstVisitorRule`)
 
@@ -1097,12 +1097,6 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ------: | --------------------------------------- | --------------------------------- |
 | +67.6% | +63.829 MiB | 100.0% | 94.4 MiB → 158 MiB | 51 → 54 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
 
-##### `init()` (`org.codenarc.source.AbstractSourceCode`)
-
-| Change |       Delta |      % |               Size | Samples | Caller                                | Location                                     |
-| -----: | ----------: | -----: | -----------------: | ------: | ------------------------------------- | -------------------------------------------- |
-| +64.7% | +59.831 MiB | 100.0% | 92.4 MiB → 152 MiB | 50 → 51 | `invokeSpecial(Object, Object): void` | `java.lang.invoke.DirectMethodHandle$Holder` |
-
 ##### `getAst()` (`org.codenarc.source.AbstractSourceCode`)
 
 | Change |       Delta |      % |               Size | Samples | Caller   | Location                                    |
@@ -1114,6 +1108,12 @@ Callers with the largest change in contribution to each function's total size. I
 | Change |       Delta |      % |               Size | Samples | Caller                   | Location                                    |
 | -----: | ----------: | -----: | -----------------: | ------: | ------------------------ | ------------------------------------------- |
 | +64.7% | +59.831 MiB | 100.0% | 92.4 MiB → 152 MiB | 50 → 51 | `isRuleSuppressed(Rule)` | `org.codenarc.analyzer.SuppressionAnalyzer` |
+
+##### `init()` (`org.codenarc.source.AbstractSourceCode`)
+
+| Change |       Delta |      % |               Size | Samples | Caller                                | Location                                     |
+| -----: | ----------: | -----: | -----------------: | ------: | ------------------------------------- | -------------------------------------------- |
+| +64.7% | +59.831 MiB | 100.0% | 92.4 MiB → 152 MiB | 50 → 51 | `invokeSpecial(Object, Object): void` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
 ##### `doCall(Object)` (`org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1`)
 
@@ -1230,17 +1230,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | -----------------: | --------: | ----------------------------------------------- | --------------------------------- |
 |  -9.5% | -116.797 MiB | 100.0% | 1.2 GiB → 1.09 GiB | 395 → 401 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
 
-##### `compile()` (`java.util.regex.Pattern`)
-
-| Change |        Delta |      % |             Size | Samples | Caller                | Location                  |
-| -----: | -----------: | -----: | ---------------: | ------: | --------------------- | ------------------------- |
-| -74.9% | -107.468 MiB | 100.0% | 144 MiB → 36 MiB |      27 | `<init>(String, int)` | `java.util.regex.Pattern` |
-
 ##### `<init>(String, int)` (`java.util.regex.Pattern`)
 
 | Change |        Delta |      % |             Size | Samples | Caller            | Location                  |
 | -----: | -----------: | -----: | ---------------: | ------: | ----------------- | ------------------------- |
 | -74.9% | -107.468 MiB | 100.0% | 144 MiB → 36 MiB |      27 | `compile(String)` | `java.util.regex.Pattern` |
+
+##### `compile()` (`java.util.regex.Pattern`)
+
+| Change |        Delta |      % |             Size | Samples | Caller                | Location                  |
+| -----: | -----------: | -----: | ---------------: | ------: | --------------------- | ------------------------- |
+| -74.9% | -107.468 MiB | 100.0% | 144 MiB → 36 MiB |      27 | `<init>(String, int)` | `java.util.regex.Pattern` |
 
 ##### `compile(String)` (`java.util.regex.Pattern`)
 
@@ -1259,18 +1259,18 @@ Callers with the largest change in contribution to each function's total size. I
 | -28.0% | -79.098 MiB | 98.6% | 282 MiB → 203 MiB | 64 → 63 | `visitClass(ClassNode)`                 | `org.codehaus.groovy.ast.ClassCodeVisitorSupport` |
 | -30.0% |  -1.199 MiB |  1.4% |   4 MiB → 2.8 MiB |       2 | `invokeVirtual(Object, Object, Object)` | `java.lang.invoke.DirectMethodHandle$Holder`      |
 
+##### `each(Iterable, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
+
+| Change |       Delta |      % |              Size |   Samples | Caller                | Location                                           |
+| -----: | ----------: | -----: | ----------------: | --------: | --------------------- | -------------------------------------------------- |
+| -34.5% | -80.179 MiB | 100.0% | 232 MiB → 152 MiB | 104 → 103 | `each(List, Closure)` | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
+
 ##### `each(Iterator, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
 
 | Change |        Delta |           % |              Size |   Samples | Caller                    | Location                                           |
 | -----: | -----------: | ----------: | ----------------: | --------: | ------------------------- | -------------------------------------------------- |
 | -34.5% |  -80.179 MiB |      100.0% | 232 MiB → 152 MiB | 104 → 103 | `each(Iterable, Closure)` | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
 |    new | +550.289 KiB | 0.0% → 0.4% |     0 B → 550 KiB |     0 → 1 | `each(Object, Closure)`   | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
-
-##### `each(Iterable, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
-
-| Change |       Delta |      % |              Size |   Samples | Caller                | Location                                           |
-| -----: | ----------: | -----: | ----------------: | --------: | --------------------- | -------------------------------------------------- |
-| -34.5% | -80.179 MiB | 100.0% | 232 MiB → 152 MiB | 104 → 103 | `each(List, Closure)` | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
 
 ##### `each(List, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
 
@@ -1298,17 +1298,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ----------------: | -------: | -------------------------------- | -------------------------------- |
 | -28.5% | -73.919 MiB | 100.0% | 259 MiB → 185 MiB | 101 → 93 | `invoke(Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH` |
 
-##### `spliterator(Object[], int, int, int)` (`java.util.Spliterators`)
-
-| Change |       Delta |      % |                Size | Samples | Caller                            | Location           |
-| -----: | ----------: | -----: | ------------------: | ------: | --------------------------------- | ------------------ |
-| -78.0% | -73.319 MiB | 100.0% | 94.1 MiB → 20.7 MiB | 13 → 12 | `spliterator(Object[], int, int)` | `java.util.Arrays` |
-
 ##### `spliterator(Object[], int, int)` (`java.util.Arrays`)
 
 | Change |       Delta |      % |                Size | Samples | Caller                       | Location           |
 | -----: | ----------: | -----: | ------------------: | ------: | ---------------------------- | ------------------ |
 | -78.0% | -73.319 MiB | 100.0% | 94.1 MiB → 20.7 MiB | 13 → 12 | `stream(Object[], int, int)` | `java.util.Arrays` |
+
+##### `spliterator(Object[], int, int, int)` (`java.util.Spliterators`)
+
+| Change |       Delta |      % |                Size | Samples | Caller                            | Location           |
+| -----: | ----------: | -----: | ------------------: | ------: | --------------------------------- | ------------------ |
+| -78.0% | -73.319 MiB | 100.0% | 94.1 MiB → 20.7 MiB | 13 → 12 | `spliterator(Object[], int, int)` | `java.util.Arrays` |
 
 ##### `applyTo(SourceCode)` (`org.codenarc.rule.AbstractRule`)
 
@@ -1316,18 +1316,18 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ----------------: | --------: | ----------------------------------------- | --------------------------------- |
 | -15.1% | -71.022 MiB | 100.0% | 470 MiB → 399 MiB | 164 → 175 | `invokeInterface(Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
 
-##### `dropParameterTypes(int, int)` (`java.lang.invoke.MethodType`)
-
-| Change |       Delta |      % |                Size | Samples | Caller                                                           | Location                            |
-| -----: | ----------: | -----: | ------------------: | ------: | ---------------------------------------------------------------- | ----------------------------------- |
-| -79.9% | -70.626 MiB | 100.0% | 88.4 MiB → 17.8 MiB | 15 → 11 | `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)` | `java.lang.invoke.LambdaFormEditor` |
-
 ##### `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)` (`java.lang.invoke.LambdaFormEditor`)
 
 |  Change |       Delta |              % |                Size | Samples | Caller                                          | Location                            |
 | ------: | ----------: | -------------: | ------------------: | ------: | ----------------------------------------------- | ----------------------------------- |
 | removed | -38.601 MiB |   43.7% → 0.0% |      38.6 MiB → 0 B |   2 → 0 | `bindArgumentI(BoundMethodHandle, int, int)`    | `java.lang.invoke.LambdaFormEditor` |
 |  -64.3% | -32.025 MiB | 56.3% → 100.0% | 49.8 MiB → 17.8 MiB | 13 → 11 | `bindArgumentL(BoundMethodHandle, int, Object)` | `java.lang.invoke.LambdaFormEditor` |
+
+##### `dropParameterTypes(int, int)` (`java.lang.invoke.MethodType`)
+
+| Change |       Delta |      % |                Size | Samples | Caller                                                           | Location                            |
+| -----: | ----------: | -----: | ------------------: | ------: | ---------------------------------------------------------------- | ----------------------------------- |
+| -79.9% | -70.626 MiB | 100.0% | 88.4 MiB → 17.8 MiB | 15 → 11 | `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)` | `java.lang.invoke.LambdaFormEditor` |
 
 ##### `visitBinaryExpression(BinaryExpression)` (`org.codehaus.groovy.ast.CodeVisitorSupport`)
 
@@ -1400,6 +1400,12 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | ------: | --------------------- | -------------------------------- |
 | -87.1% | -59.599 MiB | 100.0% | 68.4 MiB → 8.79 MiB |       5 | `applyTo(SourceCode)` | `org.codenarc.rule.AbstractRule` |
 
+##### `super$3$applyTo(SourceCode, List)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`)
+
+| Change |       Delta |      % |               Size | Samples | Caller                                          | Location                          |
+| -----: | ----------: | -----: | -----------------: | ------: | ----------------------------------------------- | --------------------------------- |
+| -89.8% | -59.599 MiB | 100.0% | 66.4 MiB → 6.8 MiB |       4 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
+
 ##### `visitStatement(Statement)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`)
 
 |  Change |      Delta |             % |               Size | Samples | Caller                                          | Location                                          |
@@ -1409,12 +1415,6 @@ Callers with the largest change in contribution to each function's total size. I
 | removed | -1.999 MiB |   3.0% → 0.0% |        2 MiB → 0 B |   1 → 0 | `visitReturnStatement(ReturnStatement)`         | `org.codehaus.groovy.ast.ClassCodeVisitorSupport` |
 |  -50.0% | -1.998 MiB |  6.0% → 29.4% |      4 MiB → 2 MiB |   2 → 1 | `visitBlockStatement(BlockStatement)`           | `org.codehaus.groovy.ast.ClassCodeVisitorSupport` |
 
-##### `super$3$applyTo(SourceCode, List)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`)
-
-| Change |       Delta |      % |               Size | Samples | Caller                                          | Location                          |
-| -----: | ----------: | -----: | -----------------: | ------: | ----------------------------------------------- | --------------------------------- |
-| -89.8% | -59.599 MiB | 100.0% | 66.4 MiB → 6.8 MiB |       4 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
-
 ##### `applyTo(SourceCode, List)` (`org.codenarc.rule.AbstractAstVisitorRule`)
 
 | Change |       Delta |             % |               Size |   Samples | Caller                              | Location                                                 |
@@ -1423,23 +1423,17 @@ Callers with the largest change in contribution to each function's total size. I
 | +20.3% |  +56.96 MiB | 70.9% → 96.9% |  280 MiB → 337 MiB | 124 → 135 | `applyTo(SourceCode)`               | `org.codenarc.rule.AbstractRule`                         |
 | -91.8% | -44.764 MiB |  12.3% → 1.1% |   48.8 MiB → 4 MiB |     3 → 2 | `super$3$applyTo(SourceCode, List)` | `org.codenarc.rule.formatting.IndentationRule`           |
 
-##### `isMethodNamed(MethodCallExpression, String)` (`org.codenarc.util.AstUtil`)
-
-|  Change |       Delta |             % |         Size | Samples | Caller                                  | Location                    |
-| ------: | ----------: | ------------: | -----------: | ------: | --------------------------------------- | --------------------------- |
-| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `isMethodCall(Expression, String, int)` | `org.codenarc.util.AstUtil` |
-
 ##### `isMethodCall(Expression, String, int)` (`org.codenarc.util.AstUtil`)
 
 |  Change |       Delta |             % |         Size | Samples | Caller                                      | Location                                     |
 | ------: | ----------: | ------------: | -----------: | ------: | ------------------------------------------- | -------------------------------------------- |
 | removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `invokeStatic(Object, Object, Object, int)` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
-##### `visitMethodCallExpression(MethodCallExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
+##### `isMethodNamed(MethodCallExpression, String)` (`org.codenarc.util.AstUtil`)
 
-|  Change |       Delta |             % |         Size | Samples | Caller                     | Location                                            |
-| ------: | ----------: | ------------: | -----------: | ------: | -------------------------- | --------------------------------------------------- |
-| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `visit(GroovyCodeVisitor)` | `org.codehaus.groovy.ast.expr.MethodCallExpression` |
+|  Change |       Delta |             % |         Size | Samples | Caller                                  | Location                    |
+| ------: | ----------: | ------------: | -----------: | ------: | --------------------------------------- | --------------------------- |
+| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `isMethodCall(Expression, String, int)` | `org.codenarc.util.AstUtil` |
 
 ##### `super$2$visitBinaryExpression(BinaryExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
 
@@ -1453,11 +1447,17 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | ----------: | ------------: | -----------: | ------: | -------------------------- | ----------------------------------------------- |
 | removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `visit(GroovyCodeVisitor)` | `org.codehaus.groovy.ast.expr.BinaryExpression` |
 
-##### `super$3$applyTo(SourceCode, List)` (`org.codenarc.rule.formatting.IndentationRule`)
+##### `visitMethodCallExpression(MethodCallExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
 
-| Change |       Delta |      % |             Size | Samples | Caller                                          | Location                          |
-| -----: | ----------: | -----: | ---------------: | ------: | ----------------------------------------------- | --------------------------------- |
-| -91.8% | -44.764 MiB | 100.0% | 48.8 MiB → 4 MiB |   3 → 2 | `invokeVirtual(Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH` |
+|  Change |       Delta |             % |         Size | Samples | Caller                     | Location                                            |
+| ------: | ----------: | ------------: | -----------: | ------: | -------------------------- | --------------------------------------------------- |
+| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `visit(GroovyCodeVisitor)` | `org.codehaus.groovy.ast.expr.MethodCallExpression` |
+
+##### `applyTo(SourceCode, List)` (`org.codenarc.rule.formatting.IndentationRule`)
+
+| Change |       Delta |      % |             Size | Samples | Caller                | Location                         |
+| -----: | ----------: | -----: | ---------------: | ------: | --------------------- | -------------------------------- |
+| -91.8% | -44.764 MiB | 100.0% | 48.8 MiB → 4 MiB |   3 → 2 | `applyTo(SourceCode)` | `org.codenarc.rule.AbstractRule` |
 
 #### Callees
 
@@ -1520,6 +1520,12 @@ Callees with the largest change in contribution to each function's total size. I
 |     new |  +3.997 MiB |   0.0% → 2.1% |         0 B → 4 MiB |   0 → 2 | `sourceLineOrEmpty(ASTNode)`                             | `org.codenarc.rule.formatting.AbstractSpaceAroundBraceAstVisitor` |
 | removed |  -1.999 MiB |   1.9% → 0.0% |         2 MiB → 0 B |   1 → 0 | `isConstructorCallAViolation(ConstructorCallExpression)` | `org.codenarc.rule.basic.BigDecimalInstantiationAstVisitor`       |
 
+##### `put(Object, Object)` (`java.util.HashMap`)
+
+|  Change |       Delta |      % |              Size | Samples | Callee                                          | Location            |
+| ------: | ----------: | -----: | ----------------: | ------: | ----------------------------------------------- | ------------------- |
+| +367.7% | +75.446 MiB | 100.0% | 20.5 MiB → 96 MiB | 22 → 21 | `putVal(int, Object, Object, boolean, boolean)` | `java.util.HashMap` |
+
 ##### `putVal(int, Object, Object, boolean, boolean)` (`java.util.HashMap`)
 
 |   Change |       Delta |             % |                Size | Samples | Callee                                       | Location                  |
@@ -1527,12 +1533,6 @@ Callees with the largest change in contribution to each function's total size. I
 | +1287.3% |  +62.95 MiB | 23.8% → 70.7% | 4.89 MiB → 67.8 MiB |   6 → 8 | `newNode(int, Object, Object, HashMap$Node)` | `java.util.HashMap`       |
 |  +161.6% | +11.306 MiB | 34.1% → 19.1% |    7 MiB → 18.3 MiB |   6 → 2 | `newNode(int, Object, Object, HashMap$Node)` | `java.util.LinkedHashMap` |
 |   +13.8% |  +1.189 MiB | 42.1% → 10.2% | 8.63 MiB → 9.82 MiB | 10 → 11 | `resize()`                                   | `java.util.HashMap`       |
-
-##### `put(Object, Object)` (`java.util.HashMap`)
-
-|  Change |       Delta |      % |              Size | Samples | Callee                                          | Location            |
-| ------: | ----------: | -----: | ----------------: | ------: | ----------------------------------------------- | ------------------- |
-| +367.7% | +75.446 MiB | 100.0% | 20.5 MiB → 96 MiB | 22 → 21 | `putVal(int, Object, Object, boolean, boolean)` | `java.util.HashMap` |
 
 ##### `dropArgumentsTrusted(MethodHandle, int, Class[])` (`java.lang.invoke.MethodHandles`)
 
@@ -1600,8 +1600,8 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |      Delta |             % |               Size | Samples | Callee                                   | Location                                      |
 | -----: | ---------: | ------------: | -----------------: | ------: | ---------------------------------------- | --------------------------------------------- |
 | +88.5% |  +67.8 MiB | 74.7% → 83.8% | 76.6 MiB → 144 MiB | 39 → 45 | `compile(int)`                           | `org.codehaus.groovy.control.CompilationUnit` |
-|  +7.7% | +1.998 MiB | 25.3% → 16.2% |    26 MiB → 28 MiB | 13 → 14 | `getNumberOfViolationsWithPriority(int)` | `org.codenarc.results.FileResults`            |
 |  +7.7% | +1.998 MiB | 25.3% → 16.2% |    26 MiB → 28 MiB | 13 → 14 | `getNumberOfViolationsWithPriority(int)` | `org.codenarc.results.DirectoryResults`       |
+|  +7.7% | +1.998 MiB | 25.3% → 16.2% |    26 MiB → 28 MiB | 13 → 14 | `getNumberOfViolationsWithPriority(int)` | `org.codenarc.results.FileResults`            |
 
 ##### `compile(int)` (`org.codehaus.groovy.control.CompilationUnit`)
 
@@ -1610,6 +1610,12 @@ Callees with the largest change in contribution to each function's total size. I
 | +85.9% | +65.801 MiB | 100.0% → 98.6% | 76.6 MiB → 142 MiB | 39 → 44 | `forEach(Consumer)`           | `java.util.stream.ReferencePipeline$Head`     |
 |    new |  +1.999 MiB |    0.0% → 1.4% |        0 B → 2 MiB |   0 → 1 | `processPhaseOperations(int)` | `org.codehaus.groovy.control.CompilationUnit` |
 
+##### `addViolationIfDuplicate(Expression)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
+
+|   Change |       Delta |      % |              Size | Samples | Callee                                         | Location                                           |
+| -------: | ----------: | -----: | ----------------: | ------: | ---------------------------------------------- | -------------------------------------------------- |
+| +1459.8% | +69.221 MiB | 100.0% | 4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression, boolean)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor` |
+
 ##### `addViolationIfDuplicate(Expression, boolean)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
 
 |   Change |       Delta |             % |              Size | Samples | Callee                                                           | Location                               |
@@ -1617,12 +1623,6 @@ Callees with the largest change in contribution to each function's total size. I
 | +5147.2% | +70.592 MiB | 28.9% → 97.3% | 1.37 MiB → 72 MiB |   1 → 7 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder`     |
 |  removed |   -3.37 MiB |  71.1% → 0.0% |    3.37 MiB → 0 B |   2 → 0 | `linkToCallSite(Object, Object)`                                 | `java.lang.invoke.Invokers$Holder`     |
 |      new |  +1.999 MiB |   0.0% → 2.7% |       0 B → 2 MiB |   0 → 1 | `linkCallSite(Object, Object, Object, Object, Object, Object[])` | `java.lang.invoke.MethodHandleNatives` |
-
-##### `addViolationIfDuplicate(Expression)` (`org.codenarc.rule.dry.DuplicateLiteralAstVisitor`)
-
-|   Change |       Delta |      % |              Size | Samples | Callee                                         | Location                                           |
-| -------: | ----------: | -----: | ----------------: | ------: | ---------------------------------------------- | -------------------------------------------------- |
-| +1459.8% | +69.221 MiB | 100.0% | 4.74 MiB → 74 MiB |   3 → 8 | `addViolationIfDuplicate(Expression, boolean)` | `org.codenarc.rule.dry.DuplicateLiteralAstVisitor` |
 
 ##### `getAstVisitor()` (`org.codenarc.rule.AbstractAstVisitorRule`)
 
@@ -1639,15 +1639,6 @@ Callees with the largest change in contribution to each function's total size. I
 |     new |  +1.999 MiB |   0.0% → 1.3% |        0 B → 2 MiB |   0 → 1 | `<init>()`       | `java.lang.StringBuilder`                   |
 | removed |  -1.999 MiB |   2.1% → 0.0% |        2 MiB → 0 B |   1 → 0 | `append(String)` | `java.lang.StringBuilder`                   |
 
-##### `init()` (`org.codenarc.source.AbstractSourceCode`)
-
-| Change |        Delta |             % |               Size | Samples | Callee                                                           | Location                           |
-| -----: | -----------: | ------------: | -----------------: | ------: | ---------------------------------------------------------------- | ---------------------------------- |
-| +62.2% |  +56.343 MiB | 98.0% → 96.5% | 90.6 MiB → 147 MiB | 46 → 47 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder` |
-|    new |   +3.991 MiB |   0.0% → 2.6% |     0 B → 3.99 MiB |   0 → 2 | `linkToCallSite(Object, Object)`                                 | `java.lang.invoke.Invokers$Holder` |
-| -38.7% | -515.328 KiB |   1.4% → 0.5% |  1.3 MiB → 815 KiB |   3 → 1 | `linkToCallSite(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
-|  +0.1% |       +344 B |   0.6% → 0.4% |            550 KiB |       1 | `linkToCallSite(Object, Object, Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
-
 ##### `getAst()` (`org.codenarc.source.AbstractSourceCode`)
 
 | Change |       Delta |      % |               Size | Samples | Callee                           | Location                           |
@@ -1659,6 +1650,15 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |       Delta |      % |               Size | Samples | Callee     | Location                                 |
 | -----: | ----------: | -----: | -----------------: | ------: | ---------- | ---------------------------------------- |
 | +64.7% | +59.831 MiB | 100.0% | 92.4 MiB → 152 MiB | 50 → 51 | `getAst()` | `org.codenarc.source.AbstractSourceCode` |
+
+##### `init()` (`org.codenarc.source.AbstractSourceCode`)
+
+| Change |        Delta |             % |               Size | Samples | Callee                                                           | Location                           |
+| -----: | -----------: | ------------: | -----------------: | ------: | ---------------------------------------------------------------- | ---------------------------------- |
+| +62.2% |  +56.343 MiB | 98.0% → 96.5% | 90.6 MiB → 147 MiB | 46 → 47 | `linkToCallSite(Object, Object, Object)`                         | `java.lang.invoke.Invokers$Holder` |
+|    new |   +3.991 MiB |   0.0% → 2.6% |     0 B → 3.99 MiB |   0 → 2 | `linkToCallSite(Object, Object)`                                 | `java.lang.invoke.Invokers$Holder` |
+| -38.7% | -515.328 KiB |   1.4% → 0.5% |  1.3 MiB → 815 KiB |   3 → 1 | `linkToCallSite(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
+|  +0.1% |       +344 B |   0.6% → 0.4% |            550 KiB |       1 | `linkToCallSite(Object, Object, Object, Object)`                 | `java.lang.invoke.Invokers$Holder` |
 
 ##### `doCall(Object)` (`org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1`)
 
@@ -1780,6 +1780,12 @@ Callees with the largest change in contribution to each function's total size. I
 |  -5.9% |  -6.504 MiB |   9.0% → 9.3% |  111 MiB → 104 MiB |   37 → 35 | `linkToCallSite(Object, long, Object)`           | `java.lang.invoke.LambdaForm$MH.0x0000000301362400` |
 | -50.0% |  -1.998 MiB |   0.3% → 0.2% |      4 MiB → 2 MiB |     2 → 1 | `linkToCallSite(Object, Object)`                 | `java.lang.invoke.Invokers$Holder`                  |
 
+##### `<init>(String, int)` (`java.util.regex.Pattern`)
+
+| Change |        Delta |      % |             Size | Samples | Callee      | Location                  |
+| -----: | -----------: | -----: | ---------------: | ------: | ----------- | ------------------------- |
+| -74.9% | -107.468 MiB | 100.0% | 144 MiB → 36 MiB |      27 | `compile()` | `java.util.regex.Pattern` |
+
 ##### `compile()` (`java.util.regex.Pattern`)
 
 |  Change |       Delta |             % |                Size | Samples | Callee                   | Location                      |
@@ -1789,12 +1795,6 @@ Callees with the largest change in contribution to each function's total size. I
 | removed |  -3.998 MiB |   2.8% → 0.0% |         4 MiB → 0 B |   2 → 0 | `iterator()`             | `java.util.ArrayList`         |
 |  -51.2% |  -2.488 MiB |   3.4% → 6.6% | 4.86 MiB → 2.37 MiB |   3 → 2 | `RemoveQEQuoting()`      | `java.util.regex.Pattern`     |
 |  -81.2% |  -1.623 MiB |   1.4% → 1.0% |     2 MiB → 384 KiB |       1 | `<init>(int)`            | `java.util.ArrayList`         |
-
-##### `<init>(String, int)` (`java.util.regex.Pattern`)
-
-| Change |        Delta |      % |             Size | Samples | Callee      | Location                  |
-| -----: | -----------: | -----: | ---------------: | ------: | ----------- | ------------------------- |
-| -74.9% | -107.468 MiB | 100.0% | 144 MiB → 36 MiB |      27 | `compile()` | `java.util.regex.Pattern` |
 
 ##### `compile(String)` (`java.util.regex.Pattern`)
 
@@ -1812,17 +1812,17 @@ Callees with the largest change in contribution to each function's total size. I
 |     new |  +1.999 MiB |   0.0% → 1.0% |        0 B → 2 MiB |   0 → 1 | `visitProperty(PropertyNode)`       | `org.codenarc.rule.naming.PropertyNameAstVisitor`             |
 |     new |  +1.998 MiB |   0.0% → 1.0% |        0 B → 2 MiB |   0 → 1 | `visitProperty(PropertyNode)`       | `org.codehaus.groovy.ast.ClassCodeVisitorSupport`             |
 
-##### `each(Iterator, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
-
-| Change |       Delta |      % |              Size |   Samples | Callee         | Location              |
-| -----: | ----------: | -----: | ----------------: | --------: | -------------- | --------------------- |
-| -34.5% | -80.179 MiB | 100.0% | 232 MiB → 152 MiB | 104 → 103 | `call(Object)` | `groovy.lang.Closure` |
-
 ##### `each(Iterable, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
 
 | Change |       Delta |      % |              Size |   Samples | Callee                    | Location                                           |
 | -----: | ----------: | -----: | ----------------: | --------: | ------------------------- | -------------------------------------------------- |
 | -34.5% | -80.179 MiB | 100.0% | 232 MiB → 152 MiB | 104 → 103 | `each(Iterator, Closure)` | `org.codehaus.groovy.runtime.DefaultGroovyMethods` |
+
+##### `each(Iterator, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
+
+| Change |       Delta |      % |              Size |   Samples | Callee         | Location              |
+| -----: | ----------: | -----: | ----------------: | --------: | -------------- | --------------------- |
+| -34.5% | -80.179 MiB | 100.0% | 232 MiB → 152 MiB | 104 → 103 | `call(Object)` | `groovy.lang.Closure` |
 
 ##### `each(List, Closure)` (`org.codehaus.groovy.runtime.DefaultGroovyMethods`)
 
@@ -1872,18 +1872,18 @@ Callees with the largest change in contribution to each function's total size. I
 |  -83.2% | -37.628 MiB |   9.6% → 1.9% | 45.2 MiB → 7.59 MiB |         5 | `applyTo(SourceCode, List)` | `org.codenarc.rule.AbstractSharedAstVisitorRule`         |
 | +592.1% |  +9.234 MiB |   0.3% → 2.7% | 1.56 MiB → 10.8 MiB |     4 → 6 | `applyTo(SourceCode, List)` | `org.codenarc.rule.imports.DuplicateImportRule`          |
 
+##### `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)` (`java.lang.invoke.LambdaFormEditor`)
+
+| Change |       Delta |      % |                Size | Samples | Callee                         | Location                      |
+| -----: | ----------: | -----: | ------------------: | ------: | ------------------------------ | ----------------------------- |
+| -79.9% | -70.626 MiB | 100.0% | 88.4 MiB → 17.8 MiB | 15 → 11 | `dropParameterTypes(int, int)` | `java.lang.invoke.MethodType` |
+
 ##### `dropParameterTypes(int, int)` (`java.lang.invoke.MethodType`)
 
 | Change |       Delta |             % |                Size | Samples | Callee                                | Location                      |
 | -----: | ----------: | ------------: | ------------------: | ------: | ------------------------------------- | ----------------------------- |
 | -87.1% | -68.592 MiB | 89.1% → 57.3% | 78.8 MiB → 10.2 MiB |   8 → 6 | `copyOfRange(Object[], int, int)`     | `java.util.Arrays`            |
 | -21.1% |  -2.034 MiB | 10.9% → 42.7% | 9.63 MiB → 7.59 MiB |   7 → 5 | `methodType(Class, Class[], boolean)` | `java.lang.invoke.MethodType` |
-
-##### `bindArgumentType(BoundMethodHandle, int, LambdaForm$BasicType)` (`java.lang.invoke.LambdaFormEditor`)
-
-| Change |       Delta |      % |                Size | Samples | Callee                         | Location                      |
-| -----: | ----------: | -----: | ------------------: | ------: | ------------------------------ | ----------------------------- |
-| -79.9% | -70.626 MiB | 100.0% | 88.4 MiB → 17.8 MiB | 15 → 11 | `dropParameterTypes(int, int)` | `java.lang.invoke.MethodType` |
 
 ##### `visitBinaryExpression(BinaryExpression)` (`org.codehaus.groovy.ast.CodeVisitorSupport`)
 
@@ -1967,17 +1967,17 @@ Callees with the largest change in contribution to each function's total size. I
 | -89.8% | -59.599 MiB | 97.1% → 77.3% | 66.4 MiB → 6.8 MiB |       4 | `invokeMethodOnSuperN(Class, GroovyObject, String, Object[])` | `org.codehaus.groovy.runtime.ScriptBytecodeAdapter` |
 |    ~0% |       -48 B |  2.9% → 22.7% |              2 MiB |       1 | `linkToCallSite(Object, Object, Object, Object)`              | `java.lang.invoke.Invokers$Holder`                  |
 
-##### `visitStatement(Statement)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`)
-
-| Change |       Delta |      % |               Size | Samples | Callee                                   | Location                           |
-| -----: | ----------: | -----: | -----------------: | ------: | ---------------------------------------- | ---------------------------------- |
-| -89.8% | -59.599 MiB | 100.0% | 66.4 MiB → 6.8 MiB |       4 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
-
 ##### `super$3$applyTo(SourceCode, List)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonRule`)
 
 | Change |       Delta |      % |               Size | Samples | Callee                      | Location                                   |
 | -----: | ----------: | -----: | -----------------: | ------: | --------------------------- | ------------------------------------------ |
 | -89.8% | -59.599 MiB | 100.0% | 66.4 MiB → 6.8 MiB |       4 | `applyTo(SourceCode, List)` | `org.codenarc.rule.AbstractAstVisitorRule` |
+
+##### `visitStatement(Statement)` (`org.codenarc.rule.unnecessary.UnnecessarySemicolonAstVisitor`)
+
+| Change |       Delta |      % |               Size | Samples | Callee                                   | Location                           |
+| -----: | ----------: | -----: | -----------------: | ------: | ---------------------------------------- | ---------------------------------- |
+| -89.8% | -59.599 MiB | 100.0% | 66.4 MiB → 6.8 MiB |       4 | `linkToCallSite(Object, Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
 ##### `applyTo(SourceCode, List)` (`org.codenarc.rule.AbstractAstVisitorRule`)
 
@@ -1989,23 +1989,17 @@ Callees with the largest change in contribution to each function's total size. I
 |  -75.0% |   -5.983 MiB |   2.0% → 0.6% |    7.98 MiB → 2 MiB |   3 → 1 | `visitClass(ClassNode)` | `org.codenarc.rule.AbstractMethodVisitor`               |
 | removed |   -3.998 MiB |   1.0% → 0.0% |         4 MiB → 0 B |   2 → 0 | `visitClass(ClassNode)` | `org.codenarc.rule.AbstractFieldVisitor`                |
 
-##### `isMethodNamed(MethodCallExpression, String)` (`org.codenarc.util.AstUtil`)
-
-|  Change |       Delta |             % |         Size | Samples | Callee                                                 | Location                    |
-| ------: | ----------: | ------------: | -----------: | ------: | ------------------------------------------------------ | --------------------------- |
-| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `isMethodNamed(MethodCallExpression, String, Integer)` | `org.codenarc.util.AstUtil` |
-
 ##### `isMethodCall(Expression, String, int)` (`org.codenarc.util.AstUtil`)
 
 |  Change |       Delta |             % |         Size | Samples | Callee                                        | Location                    |
 | ------: | ----------: | ------------: | -----------: | ------: | --------------------------------------------- | --------------------------- |
 | removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `isMethodNamed(MethodCallExpression, String)` | `org.codenarc.util.AstUtil` |
 
-##### `visitMethodCallExpression(MethodCallExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
+##### `isMethodNamed(MethodCallExpression, String)` (`org.codenarc.util.AstUtil`)
 
-|  Change |       Delta |             % |         Size | Samples | Callee                                                | Location                                            |
-| ------: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------- | --------------------------------------------------- |
-| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `linkToCallSite(Object, Object, Object, int, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001373400` |
+|  Change |       Delta |             % |         Size | Samples | Callee                                                 | Location                    |
+| ------: | ----------: | ------------: | -----------: | ------: | ------------------------------------------------------ | --------------------------- |
+| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `isMethodNamed(MethodCallExpression, String, Integer)` | `org.codenarc.util.AstUtil` |
 
 ##### `super$2$visitBinaryExpression(BinaryExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
 
@@ -2019,11 +2013,17 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ----------: | ------------: | -----------: | ------: | ------------------------------------------------------------- | --------------------------------------------------- |
 | removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `invokeMethodOnSuperN(Class, GroovyObject, String, Object[])` | `org.codehaus.groovy.runtime.ScriptBytecodeAdapter` |
 
-##### `super$3$applyTo(SourceCode, List)` (`org.codenarc.rule.formatting.IndentationRule`)
+##### `visitMethodCallExpression(MethodCallExpression)` (`org.codenarc.rule.basic.ComparisonWithSelfAstVisitor`)
 
-| Change |       Delta |      % |             Size | Samples | Callee                      | Location                                   |
-| -----: | ----------: | -----: | ---------------: | ------: | --------------------------- | ------------------------------------------ |
-| -91.8% | -44.764 MiB | 100.0% | 48.8 MiB → 4 MiB |   3 → 2 | `applyTo(SourceCode, List)` | `org.codenarc.rule.AbstractAstVisitorRule` |
+|  Change |       Delta |             % |         Size | Samples | Callee                                                | Location                                            |
+| ------: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------- | --------------------------------------------------- |
+| removed | -45.963 MiB | 100.0% → 0.0% | 46 MiB → 0 B |   1 → 0 | `linkToCallSite(Object, Object, Object, int, Object)` | `java.lang.invoke.LambdaForm$MH.0x0000007001373400` |
+
+##### `applyTo(SourceCode, List)` (`org.codenarc.rule.formatting.IndentationRule`)
+
+| Change |       Delta |      % |             Size | Samples | Callee                                                        | Location                                            |
+| -----: | ----------: | -----: | ---------------: | ------: | ------------------------------------------------------------- | --------------------------------------------------- |
+| -91.8% | -44.764 MiB | 100.0% | 48.8 MiB → 4 MiB |   3 → 2 | `invokeMethodOnSuperN(Class, GroovyObject, String, Object[])` | `org.codehaus.groovy.runtime.ScriptBytecodeAdapter` |
 
 ## Hottest call stacks
 

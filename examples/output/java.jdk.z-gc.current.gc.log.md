@@ -485,7 +485,7 @@ Instances of each span with the most time.
 
 |    % |  Time |   Start |
 | ---: | ----: | ------: |
-| 6.2% | 2.0µs |   1.12s |
+| 6.3% | 2.0µs |   1.12s |
 | 3.1% | 1.0µs | 582.0ms |
 | 3.1% | 1.0µs |   1.02s |
 | 3.1% | 1.0µs |   1.20s |
@@ -498,18 +498,18 @@ Thread spans with the most occurrences recorded.
 |     % | Count | Span                                       |
 | ----: | ----: | ------------------------------------------ |
 | 16.5% |   413 | `Allocation Stall`                         |
-| 10.5% |   264 | `Safepoint`                                |
-| 10.5% |   264 | `Reaching safepoint`                       |
-| 10.5% |   264 | `Safepoint cleanup`                        |
 | 10.5% |   264 | `At safepoint`                             |
 | 10.5% |   264 | `Leaving safepoint`                        |
+| 10.5% |   264 | `Reaching safepoint`                       |
+| 10.5% |   264 | `Safepoint`                                |
+| 10.5% |   264 | `Safepoint cleanup`                        |
 |  3.5% |    87 | `Pause Mark Start`                         |
 |  3.4% |    86 | `Concurrent Mark`                          |
 |  3.4% |    86 | `Concurrent Mark Free`                     |
 |  3.4% |    86 | `Concurrent Process Non-Strong References` |
+|  3.4% |    86 | `Concurrent Relocate`                      |
 |  3.4% |    86 | `Concurrent Reset Relocation Set`          |
 |  3.4% |    86 | `Concurrent Select Relocation Set`         |
-|  3.4% |    86 | `Concurrent Relocate`                      |
 |  3.4% |    86 | `Pause Mark End`                           |
 |  3.4% |    86 | `Pause Relocate Start`                     |
 
@@ -533,9 +533,9 @@ Categories accounting for at least 1.0% of self time.
 | 3.4% |    86 | `Concurrent Mark`                          |
 | 3.4% |    86 | `Concurrent Mark Free`                     |
 | 3.4% |    86 | `Concurrent Process Non-Strong References` |
+| 3.4% |    86 | `Concurrent Relocate`                      |
 | 3.4% |    86 | `Concurrent Reset Relocation Set`          |
 | 3.4% |    86 | `Concurrent Select Relocation Set`         |
-| 3.4% |    86 | `Concurrent Relocate`                      |
 
 ## Longest async spans
 
@@ -615,6 +615,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                             | Readings |                Min |    Mean |                Max |   First |    Last | Trend                  |
 | --------------------------------- | -------: | -----------------: | ------: | -----------------: | ------: | ------: | ---------------------- |
-| `Metaspace used after collection` |       86 |  12 MiB at 635.0ms |  12 MiB |  12 MiB at 635.0ms |  12 MiB |  12 MiB | `·▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄` |
-| `Heap used before collection`     |       86 | 106 MiB at 636.0ms | 329 MiB | 400 MiB at 892.0ms | 272 MiB | 342 MiB | `·▅████████████▇▆███▇` |
 | `Heap used after collection`      |       86 | 100 MiB at 696.0ms | 191 MiB |   392 MiB at 2.78s | 106 MiB | 174 MiB | `·▁▃█▇▇▆████▅▆█▆▆▅▄▂▄` |
+| `Heap used before collection`     |       86 | 106 MiB at 636.0ms | 329 MiB | 400 MiB at 892.0ms | 272 MiB | 342 MiB | `·▅████████████▇▆███▇` |
+| `Metaspace used after collection` |       86 |  12 MiB at 635.0ms |  12 MiB |  12 MiB at 635.0ms |  12 MiB |  12 MiB | `·▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄` |

@@ -86,8 +86,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.8% |      35 | `Call_ReceiverIsNullOrUndefined_Baseline_Compact` | `<unknown>`                                            |
 |  0.8% |      33 | `StoreIC_Megamorphic`                             | `<unknown>`                                            |
 |  0.6% |      28 | `CallFunction_ReceiverIsNullOrUndefined`          | `<unknown>`                                            |
-|  0.5% |      24 | `scan`                                            | `./node_modules/typescript/lib/typescript.js:12765:16` |
 |  0.5% |      24 | `CompileLazy`                                     | `<unknown>`                                            |
+|  0.5% |      24 | `scan`                                            | `./node_modules/typescript/lib/typescript.js:12765:16` |
 |  0.5% |      22 | `MapPrototypeSet`                                 | `<unknown>`                                            |
 |  0.5% |      20 | `BaselineOutOfLinePrologue`                       | `<unknown>`                                            |
 |  0.5% |      20 | `isRelatedTo`                                     | `./node_modules/typescript/lib/typescript.js:66493:25` |
@@ -136,16 +136,16 @@ Categories accounting for at least 1.0% of self samples.
 | 0.3% |      12 | `declareSymbol`                   | `./node_modules/typescript/lib/typescript.js:44997:25` |
 | 0.3% |      11 | `resolveNameHelper`               | `./node_modules/typescript/lib/typescript.js:22185:29` |
 | 0.2% |      10 | `getConditionalTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64979:43` |
-| 0.2% |      10 | `instantiateSymbol`               | `./node_modules/typescript/lib/typescript.js:64758:29` |
 | 0.2% |      10 | `getUnmatchedProperties`          | `./node_modules/typescript/lib/typescript.js:69709:35` |
-| 0.2% |       9 | `inferFromTypes`                  | `./node_modules/typescript/lib/typescript.js:69901:28` |
+| 0.2% |      10 | `instantiateSymbol`               | `./node_modules/typescript/lib/typescript.js:64758:29` |
 | 0.2% |       9 | `getTypeFactsWorker`              | `./node_modules/typescript/lib/typescript.js:70941:30` |
+| 0.2% |       9 | `inferFromTypes`                  | `./node_modules/typescript/lib/typescript.js:69901:28` |
 | 0.2% |       8 | `bind`                            | `./node_modules/typescript/lib/typescript.js:46600:16` |
 | 0.2% |       8 | `bindWorker`                      | `./node_modules/typescript/lib/typescript.js:46663:22` |
 | 0.2% |       8 | `canHaveJSDoc`                    | `./node_modules/typescript/lib/typescript.js:17852:22` |
-| 0.2% |       7 | `doJSDocScan`                     | `./node_modules/typescript/lib/typescript.js:37253:27` |
-| 0.2% |       7 | `instantiateTypeWorker`           | `./node_modules/typescript/lib/typescript.js:65023:33` |
 | 0.2% |       7 | `compareSignaturesRelated`        | `./node_modules/typescript/lib/typescript.js:65804:36` |
+| 0.2% |       7 | `createTypeMapper`                | `./node_modules/typescript/lib/typescript.js:64649:28` |
+| 0.2% |       7 | `doJSDocScan`                     | `./node_modules/typescript/lib/typescript.js:37253:27` |
 | 0.2% |       7 | `getObjectFlags`                  | `./node_modules/typescript/lib/typescript.js:20242:24` |
 
 ##### Garbage collector
@@ -182,7 +182,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 2.1% |       9 | `isRelatedTo`                  | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 1.4% |       6 | `MapPrototypeSet`              | `<unknown>`                                            |
 | 1.4% |       6 | `resolveStructuredTypeMembers` | `./node_modules/typescript/lib/typescript.js:60090:40` |
-| 1.1% |       5 | `assert`                       | `./node_modules/typescript/lib/typescript.js:4033:18`  |
+| 1.1% |       5 | `ArrayIteratorPrototypeNext`   | `<unknown>`                                            |
 
 ##### `LoadIC_Megamorphic` (`<unknown>`)
 
@@ -196,13 +196,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `node` (`<unknown>`)
 
-|     % | Samples | Caller                    | Location                                               |
-| ----: | ------: | ------------------------- | ------------------------------------------------------ |
-| 21.4% |      45 | `MapPrototypeSet`         | `<unknown>`                                            |
-|  4.8% |      10 | `(unknown)`               | `<unknown>`                                            |
-|  2.9% |       6 | `slice`                   | `node:buffer:640:12`                                   |
-|  2.9% |       6 | `MapPrototypeGet`         | `<unknown>`                                            |
-|  1.9% |       4 | `parseJSDocCommentWorker` | `./node_modules/typescript/lib/typescript.js:37231:37` |
+|     % | Samples | Caller               | Location                                               |
+| ----: | ------: | -------------------- | ------------------------------------------------------ |
+| 21.4% |      45 | `MapPrototypeSet`    | `<unknown>`                                            |
+|  4.8% |      10 | `(unknown)`          | `<unknown>`                                            |
+|  2.9% |       6 | `MapPrototypeGet`    | `<unknown>`                                            |
+|  2.9% |       6 | `slice`              | `node:buffer:640:12`                                   |
+|  1.9% |       4 | `checkTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:66185:30` |
 
 ##### `LoadICTrampoline_Megamorphic` (`<unknown>`)
 
@@ -212,7 +212,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |  8.0% |      11 | `instantiateTypeWorker`             | `./node_modules/typescript/lib/typescript.js:65023:33` |
 |  5.1% |       7 | `createUnionOrIntersectionProperty` | `./node_modules/typescript/lib/typescript.js:60498:45` |
 |  3.6% |       5 | `isRelatedTo`                       | `./node_modules/typescript/lib/typescript.js:66493:25` |
-|  2.2% |       3 | `inferFromTypes`                    | `./node_modules/typescript/lib/typescript.js:69901:28` |
+|  2.2% |       3 | `applyToReturnTypes`                | `./node_modules/typescript/lib/typescript.js:69498:30` |
 
 ##### `FindOrderedHashMapEntry` (`<unknown>`)
 
@@ -226,13 +226,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `LoadIC` (`<unknown>`)
 
-|    % | Samples | Caller                              | Location                                                |
-| ---: | ------: | ----------------------------------- | ------------------------------------------------------- |
-| 3.6% |       3 | `structuredTypeRelatedToWorker`     | `./node_modules/typescript/lib/typescript.js:67277:43`  |
-| 2.4% |       2 | `(anonymous)`                       | `./node_modules/typescript/lib/typescript.js:33416:157` |
-| 2.4% |       2 | `isThisPropertyAccessInConstructor` | `./node_modules/typescript/lib/typescript.js:75909:45`  |
-| 2.4% |       2 | `checkPropertyAccessExpression`     | `./node_modules/typescript/lib/typescript.js:75786:41`  |
-| 2.4% |       2 | `checkObjectLiteral`                | `./node_modules/typescript/lib/typescript.js:74814:30`  |
+|    % | Samples | Caller                          | Location                                                |
+| ---: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 3.6% |       3 | `structuredTypeRelatedToWorker` | `./node_modules/typescript/lib/typescript.js:67277:43`  |
+| 2.4% |       2 | `(anonymous)`                   | `./node_modules/typescript/lib/typescript.js:33416:157` |
+| 2.4% |       2 | `checkObjectLiteral`            | `./node_modules/typescript/lib/typescript.js:74814:30`  |
+| 2.4% |       2 | `checkPropertyAccessExpression` | `./node_modules/typescript/lib/typescript.js:75786:41`  |
+| 2.4% |       2 | `checkTypeReferenceNode`        | `./node_modules/typescript/lib/typescript.js:82223:34`  |
 
 ##### `ToBooleanForBaselineJump` (`<unknown>`)
 
@@ -240,39 +240,39 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ---: | ------: | -------------------------------------- | ------------------------------------------------------ |
 | 5.8% |       3 | `isRelatedTo`                          | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 5.8% |       3 | `structuredTypeRelatedTo`              | `./node_modules/typescript/lib/typescript.js:67207:37` |
-| 3.8% |       2 | `setParentRecursive`                   | `./node_modules/typescript/lib/typescript.js:21708:28` |
-| 3.8% |       2 | `getPropertyOfUnionOrIntersectionType` | `./node_modules/typescript/lib/typescript.js:60674:48` |
 | 3.8% |       2 | `checkExpressionWorker`                | `./node_modules/typescript/lib/typescript.js:81516:33` |
+| 3.8% |       2 | `getPropertyOfUnionOrIntersectionType` | `./node_modules/typescript/lib/typescript.js:60674:48` |
+| 3.8% |       2 | `setParentRecursive`                   | `./node_modules/typescript/lib/typescript.js:21708:28` |
 
 ##### `StrictEqual_Baseline` (`<unknown>`)
 
-|     % | Samples | Caller                  | Location                                               |
-| ----: | ------: | ----------------------- | ------------------------------------------------------ |
-| 28.2% |      11 | `bind`                  | `./node_modules/typescript/lib/typescript.js:46600:16` |
-|  5.1% |       2 | `nextToken`             | `./node_modules/typescript/lib/typescript.js:31960:21` |
-|  5.1% |       2 | `propertyRelatedTo`     | `./node_modules/typescript/lib/typescript.js:67970:31` |
-|  2.6% |       1 | `nextTokenWithoutCheck` | `./node_modules/typescript/lib/typescript.js:31953:33` |
-|  2.6% |       1 | `isStartOfParameter`    | `./node_modules/typescript/lib/typescript.js:33313:30` |
+|     % | Samples | Caller                              | Location                                               |
+| ----: | ------: | ----------------------------------- | ------------------------------------------------------ |
+| 28.2% |      11 | `bind`                              | `./node_modules/typescript/lib/typescript.js:46600:16` |
+|  5.1% |       2 | `nextToken`                         | `./node_modules/typescript/lib/typescript.js:31960:21` |
+|  5.1% |       2 | `propertyRelatedTo`                 | `./node_modules/typescript/lib/typescript.js:67970:31` |
+|  2.6% |       1 | `checkArrayLiteral`                 | `./node_modules/typescript/lib/typescript.js:74651:29` |
+|  2.6% |       1 | `checkExpressionForMutableLocation` | `./node_modules/typescript/lib/typescript.js:81239:45` |
 
 ##### `Call_ReceiverIsNullOrUndefined_Baseline_Compact` (`<unknown>`)
 
-|    % | Samples | Caller                           | Location                                               |
-| ---: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 5.7% |       2 | `getSignatureApplicabilityError` | `./node_modules/typescript/lib/typescript.js:76912:42` |
-| 2.9% |       1 | `parsePropertyName`              | `./node_modules/typescript/lib/typescript.js:32353:29` |
-| 2.9% |       1 | `parseBinaryExpressionOrHigher`  | `./node_modules/typescript/lib/typescript.js:34549:41` |
-| 2.9% |       1 | `parseListElement`               | `./node_modules/typescript/lib/typescript.js:32639:28` |
-| 2.9% |       1 | `parseIdentifier`                | `./node_modules/typescript/lib/typescript.js:32321:27` |
+|    % | Samples | Caller                              | Location                                                |
+| ---: | ------: | ----------------------------------- | ------------------------------------------------------- |
+| 5.7% |       2 | `getSignatureApplicabilityError`    | `./node_modules/typescript/lib/typescript.js:76912:42`  |
+| 2.9% |       1 | `(anonymous)`                       | `./node_modules/typescript/lib/typescript.js:64989:177` |
+| 2.9% |       1 | `bind`                              | `./node_modules/typescript/lib/typescript.js:46600:16`  |
+| 2.9% |       1 | `bindBlockScopedDeclaration`        | `./node_modules/typescript/lib/typescript.js:46333:38`  |
+| 2.9% |       1 | `checkExpressionForMutableLocation` | `./node_modules/typescript/lib/typescript.js:81239:45`  |
 
 ##### `StoreIC_Megamorphic` (`<unknown>`)
 
-|     % | Samples | Caller                            | Location                                               |
-| ----: | ------: | --------------------------------- | ------------------------------------------------------ |
-| 12.1% |       4 | `resolveAnonymousTypeMembers`     | `./node_modules/typescript/lib/typescript.js:59723:39` |
-|  9.1% |       3 | `parseIntersectionTypeOrHigher`   | `./node_modules/typescript/lib/typescript.js:34014:41` |
-|  9.1% |       3 | `forEachChildInTypeReference`     | `./node_modules/typescript/lib/typescript.js:30826:66` |
-|  9.1% |       3 | `bindEach`                        | `./node_modules/typescript/lib/typescript.js:45226:20` |
-|  6.1% |       2 | `forEachChildInPropertySignature` | `./node_modules/typescript/lib/typescript.js:30776:74` |
+|     % | Samples | Caller                          | Location                                               |
+| ----: | ------: | ------------------------------- | ------------------------------------------------------ |
+| 12.1% |       4 | `resolveAnonymousTypeMembers`   | `./node_modules/typescript/lib/typescript.js:59723:39` |
+|  9.1% |       3 | `bindEach`                      | `./node_modules/typescript/lib/typescript.js:45226:20` |
+|  9.1% |       3 | `forEachChildInTypeReference`   | `./node_modules/typescript/lib/typescript.js:30826:66` |
+|  9.1% |       3 | `parseIntersectionTypeOrHigher` | `./node_modules/typescript/lib/typescript.js:34014:41` |
+|  6.1% |       2 | `checkIdentifier`               | `./node_modules/typescript/lib/typescript.js:72959:27` |
 
 ##### `CallFunction_ReceiverIsNullOrUndefined` (`<unknown>`)
 
@@ -281,18 +281,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 10.7% |       3 | `inferFromTypes`           | `./node_modules/typescript/lib/typescript.js:69901:28` |
 |  7.1% |       2 | `getReturnTypeOfSignature` | `./node_modules/typescript/lib/typescript.js:61207:36` |
 |  7.1% |       2 | `parseDeclaration`         | `./node_modules/typescript/lib/typescript.js:36040:28` |
-|  3.6% |       1 | `parseParameters`          | `./node_modules/typescript/lib/typescript.js:33421:27` |
-|  3.6% |       1 | `resolveCall`              | `./node_modules/typescript/lib/typescript.js:77299:23` |
-
-##### `scan` (`./node_modules/typescript/lib/typescript.js:12765:16`)
-
-|     % | Samples | Caller                           | Location                                               |
-| ----: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 29.2% |       7 | `nextToken`                      | `./node_modules/typescript/lib/typescript.js:31960:21` |
-| 20.8% |       5 | `parseExpected`                  | `./node_modules/typescript/lib/typescript.js:32036:25` |
-| 16.7% |       4 | `parsePropertyOrMethodSignature` | `./node_modules/typescript/lib/typescript.js:33493:42` |
-|  4.2% |       1 | `nextTokenWithoutCheck`          | `./node_modules/typescript/lib/typescript.js:31953:33` |
-|  4.2% |       1 | `parseParameters`                | `./node_modules/typescript/lib/typescript.js:33421:27` |
+|  3.6% |       1 | `binarySearch`             | `./node_modules/typescript/lib/typescript.js:3085:22`  |
+|  3.6% |       1 | `bindChildren`             | `./node_modules/typescript/lib/typescript.js:45235:24` |
 
 ##### `CompileLazy` (`<unknown>`)
 
@@ -304,25 +294,35 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |  8.3% |       2 | `invokeOnce`              | `./node_modules/typescript/lib/typescript.js:70091:24` |
 |  8.3% |       2 | `structuredTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:67207:37` |
 
+##### `scan` (`./node_modules/typescript/lib/typescript.js:12765:16`)
+
+|     % | Samples | Caller                           | Location                                               |
+| ----: | ------: | -------------------------------- | ------------------------------------------------------ |
+| 29.2% |       7 | `nextToken`                      | `./node_modules/typescript/lib/typescript.js:31960:21` |
+| 20.8% |       5 | `parseExpected`                  | `./node_modules/typescript/lib/typescript.js:32036:25` |
+| 16.7% |       4 | `parsePropertyOrMethodSignature` | `./node_modules/typescript/lib/typescript.js:33493:42` |
+|  4.2% |       1 | `createIdentifier`               | `./node_modules/typescript/lib/typescript.js:32283:28` |
+|  4.2% |       1 | `isDeclaration2`                 | `./node_modules/typescript/lib/typescript.js:35780:26` |
+
 ##### `MapPrototypeSet` (`<unknown>`)
 
-|     % | Samples | Caller                          | Location                                                |
-| ----: | ------: | ------------------------------- | ------------------------------------------------------- |
-| 45.5% |      10 | `resolveObjectTypeMembers`      | `./node_modules/typescript/lib/typescript.js:59210:36`  |
-|  9.1% |       2 | `resetMaybeStack`               | `./node_modules/typescript/lib/typescript.js:67196:31`  |
-|  9.1% |       2 | `inferFromTypes`                | `./node_modules/typescript/lib/typescript.js:69901:28`  |
-|  4.5% |       1 | `processImportedModules`        | `./node_modules/typescript/lib/typescript.js:124378:34` |
-|  4.5% |       1 | `createInstantiatedSymbolTable` | `./node_modules/typescript/lib/typescript.js:59020:41`  |
+|     % | Samples | Caller                          | Location                                               |
+| ----: | ------: | ------------------------------- | ------------------------------------------------------ |
+| 45.5% |      10 | `resolveObjectTypeMembers`      | `./node_modules/typescript/lib/typescript.js:59210:36` |
+|  9.1% |       2 | `inferFromTypes`                | `./node_modules/typescript/lib/typescript.js:69901:28` |
+|  9.1% |       2 | `resetMaybeStack`               | `./node_modules/typescript/lib/typescript.js:67196:31` |
+|  4.5% |       1 | `addInheritedMembers`           | `./node_modules/typescript/lib/typescript.js:59027:31` |
+|  4.5% |       1 | `createInstantiatedSymbolTable` | `./node_modules/typescript/lib/typescript.js:59020:41` |
 
 ##### `BaselineOutOfLinePrologue` (`<unknown>`)
 
-|    % | Samples | Caller                       | Location                                               |
-| ---: | ------: | ---------------------------- | ------------------------------------------------------ |
-| 5.0% |       1 | `(anonymous)`                | `./node_modules/typescript/lib/typescript.js:31696:71` |
-| 5.0% |       1 | `bind`                       | `./node_modules/typescript/lib/typescript.js:46600:16` |
-| 5.0% |       1 | `instantiateSignatures`      | `./node_modules/typescript/lib/typescript.js:64643:33` |
-| 5.0% |       1 | `narrowTypeByCallExpression` | `./node_modules/typescript/lib/typescript.js:72583:40` |
-| 5.0% |       1 | `resolveExternalModule`      | `./node_modules/typescript/lib/typescript.js:51807:33` |
+|    % | Samples | Caller                  | Location                                               |
+| ---: | ------: | ----------------------- | ------------------------------------------------------ |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:31696:71` |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:50503:23` |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:74052:7`  |
+| 5.0% |       1 | `applyToParameterTypes` | `./node_modules/typescript/lib/typescript.js:69472:33` |
+| 5.0% |       1 | `bind`                  | `./node_modules/typescript/lib/typescript.js:46600:16` |
 
 ##### `isRelatedTo` (`./node_modules/typescript/lib/typescript.js:66493:25`)
 
@@ -332,7 +332,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 20.0% |       4 | `isTypeOrBaseIdenticalTo` | `./node_modules/typescript/lib/typescript.js:70496:35` |
 | 10.0% |       2 | `isRelatedToWorker2`      | `./node_modules/typescript/lib/typescript.js:68378:34` |
 | 10.0% |       2 | `propertyRelatedTo`       | `./node_modules/typescript/lib/typescript.js:67970:31` |
-|  5.0% |       1 | `typeRelatedToSomeType`   | `./node_modules/typescript/lib/typescript.js:66827:35` |
+|  5.0% |       1 | `relateVariances`         | `./node_modules/typescript/lib/typescript.js:67794:31` |
 
 ##### `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`)
 
@@ -350,8 +350,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 27.8% |       5 | `isRelatedTo`           | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 16.7% |       3 | `instantiateTypeWorker` | `./node_modules/typescript/lib/typescript.js:65023:33` |
 | 11.1% |       2 | `invokeOnce`            | `./node_modules/typescript/lib/typescript.js:70091:24` |
-|  5.6% |       1 | `parseTag`              | `./node_modules/typescript/lib/typescript.js:37411:24` |
-|  5.6% |       1 | `getUnionType`          | `./node_modules/typescript/lib/typescript.js:62840:24` |
+|  5.6% |       1 | `filterType`            | `./node_modules/typescript/lib/typescript.js:71231:22` |
+|  5.6% |       1 | `getIndexInfosOfType`   | `./node_modules/typescript/lib/typescript.js:60855:31` |
 
 ##### `getObjectTypeInstantiation` (`./node_modules/typescript/lib/typescript.js:64785:38`)
 
@@ -362,23 +362,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `BaselineLeaveFrame` (`<unknown>`)
 
-|    % | Samples | Caller                       | Location                                               |
-| ---: | ------: | ---------------------------- | ------------------------------------------------------ |
-| 5.9% |       1 | `parsePrefixUnaryExpression` | `./node_modules/typescript/lib/typescript.js:34597:38` |
-| 5.9% |       1 | `bindPropertyWorker`         | `./node_modules/typescript/lib/typescript.js:46892:30` |
-| 5.9% |       1 | `bindChildren`               | `./node_modules/typescript/lib/typescript.js:45235:24` |
-| 5.9% |       1 | `setParentRecursive`         | `./node_modules/typescript/lib/typescript.js:21708:28` |
-| 5.9% |       1 | `bindWorker`                 | `./node_modules/typescript/lib/typescript.js:46663:22` |
+|    % | Samples | Caller                                   | Location                                               |
+| ---: | ------: | ---------------------------------------- | ------------------------------------------------------ |
+| 5.9% |       1 | `bindChildren`                           | `./node_modules/typescript/lib/typescript.js:45235:24` |
+| 5.9% |       1 | `bindPropertyWorker`                     | `./node_modules/typescript/lib/typescript.js:46892:30` |
+| 5.9% |       1 | `bindWorker`                             | `./node_modules/typescript/lib/typescript.js:46663:22` |
+| 5.9% |       1 | `checkCollisionsForDeclarationName`      | `./node_modules/typescript/lib/typescript.js:83858:45` |
+| 5.9% |       1 | `checkExistingMemberForOverrideModifier` | `./node_modules/typescript/lib/typescript.js:85586:50` |
 
 ##### `KeyedLoadIC_Megamorphic` (`<unknown>`)
 
 |     % | Samples | Caller                                 | Location                                               |
 | ----: | ------: | -------------------------------------- | ------------------------------------------------------ |
 | 17.6% |       3 | `getNormalizedUnionOrIntersectionType` | `./node_modules/typescript/lib/typescript.js:66156:48` |
+|  5.9% |       1 | `bindInStrictMode`                     | `./node_modules/typescript/lib/typescript.js:44901:28` |
+|  5.9% |       1 | `checkThisExpression`                  | `./node_modules/typescript/lib/typescript.js:73219:31` |
+|  5.9% |       1 | `compareSignaturesRelated`             | `./node_modules/typescript/lib/typescript.js:65804:36` |
 |  5.9% |       1 | `getExportsOfSymbol`                   | `./node_modules/typescript/lib/typescript.js:52167:30` |
-|  5.9% |       1 | `getMembersOfSymbol`                   | `./node_modules/typescript/lib/typescript.js:59181:30` |
-|  5.9% |       1 | `getObjectTypeInstantiation`           | `./node_modules/typescript/lib/typescript.js:64785:38` |
-|  5.9% |       1 | `instantiateSymbol`                    | `./node_modules/typescript/lib/typescript.js:64758:29` |
 
 ##### `recursiveTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:67063:36`)
 
@@ -389,33 +389,33 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `Call_ReceiverIsNullOrUndefined` (`<unknown>`)
 
-|    % | Samples | Caller                            | Location                                               |
-| ---: | ------: | --------------------------------- | ------------------------------------------------------ |
-| 6.3% |       1 | `parseUnionTypeOrHigher`          | `./node_modules/typescript/lib/typescript.js:34017:34` |
-| 6.3% |       1 | `parseReturnType`                 | `./node_modules/typescript/lib/typescript.js:33393:27` |
-| 6.3% |       1 | `forEachChildInPropertySignature` | `./node_modules/typescript/lib/typescript.js:30776:74` |
-| 6.3% |       1 | `bindEachFunctionsFirst`          | `./node_modules/typescript/lib/typescript.js:45222:34` |
-| 6.3% |       1 | `removeType`                      | `./node_modules/typescript/lib/typescript.js:71262:22` |
+|    % | Samples | Caller                   | Location                                               |
+| ---: | ------: | ------------------------ | ------------------------------------------------------ |
+| 6.3% |       1 | `(anonymous)`            | `./node_modules/typescript/lib/typescript.js:68698:77` |
+| 6.3% |       1 | `ArraySome`              | `<unknown>`                                            |
+| 6.3% |       1 | `bindEachFunctionsFirst` | `./node_modules/typescript/lib/typescript.js:45222:34` |
+| 6.3% |       1 | `checkBlock`             | `./node_modules/typescript/lib/typescript.js:83716:22` |
+| 6.3% |       1 | `checkClassDeclaration`  | `./node_modules/typescript/lib/typescript.js:85417:33` |
 
 ##### `LoadICBaseline` (`<unknown>`)
 
-|    % | Samples | Caller                           | Location                                               |
-| ---: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 6.7% |       1 | `combinePaths`                   | `./node_modules/typescript/lib/typescript.js:9111:22`  |
-| 6.7% |       1 | `bindBlockScopedDeclaration`     | `./node_modules/typescript/lib/typescript.js:46333:38` |
-| 6.7% |       1 | `bindPropertyOrMethodOrAccessor` | `./node_modules/typescript/lib/typescript.js:47428:42` |
-| 6.7% |       1 | `pushIfUnique`                   | `./node_modules/typescript/lib/typescript.js:2993:22`  |
-| 6.7% |       1 | `some`                           | `./node_modules/typescript/lib/typescript.js:2781:14`  |
+|    % | Samples | Caller                                | Location                                               |
+| ---: | ------: | ------------------------------------- | ------------------------------------------------------ |
+| 6.7% |       1 | `bind`                                | `./node_modules/typescript/lib/typescript.js:46600:16` |
+| 6.7% |       1 | `bindBlockScopedDeclaration`          | `./node_modules/typescript/lib/typescript.js:46333:38` |
+| 6.7% |       1 | `bindPropertyOrMethodOrAccessor`      | `./node_modules/typescript/lib/typescript.js:47428:42` |
+| 6.7% |       1 | `checkGrammarFunctionLikeDeclaration` | `./node_modules/typescript/lib/typescript.js:89509:47` |
+| 6.7% |       1 | `checkPropertyAccessExpression`       | `./node_modules/typescript/lib/typescript.js:75786:41` |
 
 ##### `ToBoolean` (`<unknown>`)
 
-|     % | Samples | Caller                                         | Location                                               |
-| ----: | ------: | ---------------------------------------------- | ------------------------------------------------------ |
-| 26.7% |       4 | `isRelatedTo`                                  | `./node_modules/typescript/lib/typescript.js:66493:25` |
-| 13.3% |       2 | `instantiateTypeWorker`                        | `./node_modules/typescript/lib/typescript.js:65023:33` |
-| 13.3% |       2 | `isTypeOrBaseIdenticalTo`                      | `./node_modules/typescript/lib/typescript.js:70496:35` |
-|  6.7% |       1 | `getTypeOfParameter`                           | `./node_modules/typescript/lib/typescript.js:78772:30` |
-|  6.7% |       1 | `checkPropertyAccessExpressionOrQualifiedName` | `./node_modules/typescript/lib/typescript.js:75918:56` |
+|     % | Samples | Caller                                         | Location                                                |
+| ----: | ------: | ---------------------------------------------- | ------------------------------------------------------- |
+| 26.7% |       4 | `isRelatedTo`                                  | `./node_modules/typescript/lib/typescript.js:66493:25`  |
+| 13.3% |       2 | `instantiateTypeWorker`                        | `./node_modules/typescript/lib/typescript.js:65023:33`  |
+| 13.3% |       2 | `isTypeOrBaseIdenticalTo`                      | `./node_modules/typescript/lib/typescript.js:70496:35`  |
+|  6.7% |       1 | `(anonymous)`                                  | `./node_modules/typescript/lib/typescript.js:60208:260` |
+|  6.7% |       1 | `checkPropertyAccessExpressionOrQualifiedName` | `./node_modules/typescript/lib/typescript.js:75918:56`  |
 
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:52487:21`)
 
@@ -423,16 +423,16 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | -------------------------- | ------------------------------------------------------ |
 | 69.2% |       9 | `MapPrototypeForEach`      | `<unknown>`                                            |
 | 15.4% |       2 | `setStructuredTypeMembers` | `./node_modules/typescript/lib/typescript.js:52502:36` |
-|  7.7% |       1 | `resolveObjectTypeMembers` | `./node_modules/typescript/lib/typescript.js:59210:36` |
 |  7.7% |       1 | `getNamedMembers`          | `./node_modules/typescript/lib/typescript.js:52485:27` |
+|  7.7% |       1 | `resolveObjectTypeMembers` | `./node_modules/typescript/lib/typescript.js:59210:36` |
 
 ##### `declareSymbol` (`./node_modules/typescript/lib/typescript.js:44997:25`)
 
 |     % | Samples | Caller                             | Location                                               |
 | ----: | ------: | ---------------------------------- | ------------------------------------------------------ |
 | 75.0% |       9 | `declareSymbolAndAddToSymbolTable` | `./node_modules/typescript/lib/typescript.js:46199:44` |
-|  8.3% |       1 | `declareModuleMember`              | `./node_modules/typescript/lib/typescript.js:45071:31` |
 |  8.3% |       1 | `declareClassMember`               | `./node_modules/typescript/lib/typescript.js:46246:30` |
+|  8.3% |       1 | `declareModuleMember`              | `./node_modules/typescript/lib/typescript.js:45071:31` |
 |  8.3% |       1 | `declareSourceFileMember`          | `./node_modules/typescript/lib/typescript.js:46249:35` |
 
 ##### `resolveNameHelper` (`./node_modules/typescript/lib/typescript.js:22185:29`)
@@ -448,45 +448,45 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------- | ------------------------------------------------------ |
 | 100.0% |      10 | `instantiateTypeWorker` | `./node_modules/typescript/lib/typescript.js:65023:33` |
 
-##### `instantiateSymbol` (`./node_modules/typescript/lib/typescript.js:64758:29`)
-
-|     % | Samples | Caller                                                     | Location                                               |
-| ----: | ------: | ---------------------------------------------------------- | ------------------------------------------------------ |
-| 50.0% |       5 | `resolveObjectTypeMembers`                                 | `./node_modules/typescript/lib/typescript.js:59210:36` |
-| 20.0% |       2 | `instantiateSignature`                                     | `./node_modules/typescript/lib/typescript.js:64733:32` |
-| 10.0% |       1 | `instantiateSignatures`                                    | `./node_modules/typescript/lib/typescript.js:64643:33` |
-| 10.0% |       1 | `createSignatureInstantiation`                             | `./node_modules/typescript/lib/typescript.js:61306:40` |
-| 10.0% |       1 | `contextuallyCheckFunctionExpressionOrObjectLiteralMethod` | `./node_modules/typescript/lib/typescript.js:79798:68` |
-
 ##### `getUnmatchedProperties` (`./node_modules/typescript/lib/typescript.js:69709:35`)
 
 |     % | Samples | Caller                     | Location                                               |
 | ----: | ------: | -------------------------- | ------------------------------------------------------ |
 | 60.0% |       6 | `GeneratorPrototypeNext`   | `<unknown>`                                            |
 | 10.0% |       1 | `getUnmatchedProperty`     | `./node_modules/typescript/lib/typescript.js:69731:32` |
-| 10.0% |       1 | `typesDefinitelyUnrelated` | `./node_modules/typescript/lib/typescript.js:69737:36` |
-| 10.0% |       1 | `invokeOnce`               | `./node_modules/typescript/lib/typescript.js:70091:24` |
 | 10.0% |       1 | `inferFromObjectTypes`     | `./node_modules/typescript/lib/typescript.js:70332:34` |
+| 10.0% |       1 | `invokeOnce`               | `./node_modules/typescript/lib/typescript.js:70091:24` |
+| 10.0% |       1 | `typesDefinitelyUnrelated` | `./node_modules/typescript/lib/typescript.js:69737:36` |
 
-##### `inferFromTypes` (`./node_modules/typescript/lib/typescript.js:69901:28`)
+##### `instantiateSymbol` (`./node_modules/typescript/lib/typescript.js:64758:29`)
 
-|     % | Samples | Caller                        | Location                                               |
-| ----: | ------: | ----------------------------- | ------------------------------------------------------ |
-| 22.2% |       2 | `inferFromProperties`         | `./node_modules/typescript/lib/typescript.js:70432:33` |
-| 22.2% |       2 | `inferFromTypeArguments`      | `./node_modules/typescript/lib/typescript.js:70136:36` |
-| 11.1% |       1 | `inferFromContravariantTypes` | `./node_modules/typescript/lib/typescript.js:70146:41` |
-| 11.1% |       1 | `applyToReturnTypes`          | `./node_modules/typescript/lib/typescript.js:69498:30` |
-| 11.1% |       1 | `inferFromObjectTypes`        | `./node_modules/typescript/lib/typescript.js:70332:34` |
+|     % | Samples | Caller                                                     | Location                                               |
+| ----: | ------: | ---------------------------------------------------------- | ------------------------------------------------------ |
+| 50.0% |       5 | `resolveObjectTypeMembers`                                 | `./node_modules/typescript/lib/typescript.js:59210:36` |
+| 20.0% |       2 | `instantiateSignature`                                     | `./node_modules/typescript/lib/typescript.js:64733:32` |
+| 10.0% |       1 | `contextuallyCheckFunctionExpressionOrObjectLiteralMethod` | `./node_modules/typescript/lib/typescript.js:79798:68` |
+| 10.0% |       1 | `createSignatureInstantiation`                             | `./node_modules/typescript/lib/typescript.js:61306:40` |
+| 10.0% |       1 | `instantiateSignatures`                                    | `./node_modules/typescript/lib/typescript.js:64643:33` |
 
 ##### `getTypeFactsWorker` (`./node_modules/typescript/lib/typescript.js:70941:30`)
 
 |     % | Samples | Caller                         | Location                                               |
 | ----: | ------: | ------------------------------ | ------------------------------------------------------ |
-| 22.2% |       2 | `getTypeFactsWorker`           | `./node_modules/typescript/lib/typescript.js:70941:30` |
 | 22.2% |       2 | `(anonymous)`                  | `./node_modules/typescript/lib/typescript.js:71020:29` |
 | 22.2% |       2 | `(anonymous)`                  | `./node_modules/typescript/lib/typescript.js:71032:35` |
-| 11.1% |       1 | `checkNonNullTypeWithReporter` | `./node_modules/typescript/lib/typescript.js:75745:40` |
+| 22.2% |       2 | `getTypeFactsWorker`           | `./node_modules/typescript/lib/typescript.js:70941:30` |
 | 11.1% |       1 | `checkExpressionWorker`        | `./node_modules/typescript/lib/typescript.js:81516:33` |
+| 11.1% |       1 | `checkNonNullTypeWithReporter` | `./node_modules/typescript/lib/typescript.js:75745:40` |
+
+##### `inferFromTypes` (`./node_modules/typescript/lib/typescript.js:69901:28`)
+
+|     % | Samples | Caller                                             | Location                                               |
+| ----: | ------: | -------------------------------------------------- | ------------------------------------------------------ |
+| 22.2% |       2 | `inferFromProperties`                              | `./node_modules/typescript/lib/typescript.js:70432:33` |
+| 22.2% |       2 | `inferFromTypeArguments`                           | `./node_modules/typescript/lib/typescript.js:70136:36` |
+| 11.1% |       1 | `applyToReturnTypes`                               | `./node_modules/typescript/lib/typescript.js:69498:30` |
+| 11.1% |       1 | `inferFromContravariantTypes`                      | `./node_modules/typescript/lib/typescript.js:70146:41` |
+| 11.1% |       1 | `inferFromContravariantTypesIfStrictFunctionTypes` | `./node_modules/typescript/lib/typescript.js:70151:62` |
 
 ##### `bind` (`./node_modules/typescript/lib/typescript.js:46600:16`)
 
@@ -494,9 +494,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ----------------------------------- | ------------------------------------------------------ |
 | 50.0% |       4 | `bindEach`                          | `./node_modules/typescript/lib/typescript.js:45226:20` |
 | 12.5% |       1 | `bindExpressionStatement`           | `./node_modules/typescript/lib/typescript.js:45797:35` |
-| 12.5% |       1 | `forEachChildInVariableDeclaration` | `./node_modules/typescript/lib/typescript.js:30782:78` |
 | 12.5% |       1 | `forEachChildInFunctionDeclaration` | `./node_modules/typescript/lib/typescript.js:30814:78` |
 | 12.5% |       1 | `forEachChildInQualifiedName`       | `./node_modules/typescript/lib/typescript.js:30758:66` |
+| 12.5% |       1 | `forEachChildInVariableDeclaration` | `./node_modules/typescript/lib/typescript.js:30782:78` |
 
 ##### `bindWorker` (`./node_modules/typescript/lib/typescript.js:46663:22`)
 
@@ -506,28 +506,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `canHaveJSDoc` (`./node_modules/typescript/lib/typescript.js:17852:22`)
 
-|     % | Samples | Caller                        | Location                                               |
-| ----: | ------: | ----------------------------- | ------------------------------------------------------ |
-| 37.5% |       3 | `bindChildren`                | `./node_modules/typescript/lib/typescript.js:45235:24` |
-| 12.5% |       1 | `bindJSDoc`                   | `./node_modules/typescript/lib/typescript.js:46628:21` |
-| 12.5% |       1 | `bind`                        | `./node_modules/typescript/lib/typescript.js:46600:16` |
-| 12.5% |       1 | `checkSourceElement`          | `./node_modules/typescript/lib/typescript.js:86886:30` |
-| 12.5% |       1 | `forEachChildInTypeReference` | `./node_modules/typescript/lib/typescript.js:30826:66` |
-
-##### `doJSDocScan` (`./node_modules/typescript/lib/typescript.js:37253:27`)
-
-|      % | Samples | Caller                    | Location                                               |
-| -----: | ------: | ------------------------- | ------------------------------------------------------ |
-| 100.0% |       7 | `parseJSDocCommentWorker` | `./node_modules/typescript/lib/typescript.js:37231:37` |
-
-##### `instantiateTypeWorker` (`./node_modules/typescript/lib/typescript.js:65023:33`)
-
 |     % | Samples | Caller                     | Location                                               |
 | ----: | ------: | -------------------------- | ------------------------------------------------------ |
-| 42.9% |       3 | `instantiateType`          | `./node_modules/typescript/lib/typescript.js:64996:27` |
-| 28.6% |       2 | `instantiateTypes`         | `./node_modules/typescript/lib/typescript.js:64640:28` |
-| 14.3% |       1 | `resolveObjectTypeMembers` | `./node_modules/typescript/lib/typescript.js:59210:36` |
-| 14.3% |       1 | `instantiateTypeWorker`    | `./node_modules/typescript/lib/typescript.js:65023:33` |
+| 37.5% |       3 | `bindChildren`             | `./node_modules/typescript/lib/typescript.js:45235:24` |
+| 12.5% |       1 | `bind`                     | `./node_modules/typescript/lib/typescript.js:46600:16` |
+| 12.5% |       1 | `bindJSDoc`                | `./node_modules/typescript/lib/typescript.js:46628:21` |
+| 12.5% |       1 | `checkSourceElement`       | `./node_modules/typescript/lib/typescript.js:86886:30` |
+| 12.5% |       1 | `checkSourceElementWorker` | `./node_modules/typescript/lib/typescript.js:86895:36` |
 
 ##### `compareSignaturesRelated` (`./node_modules/typescript/lib/typescript.js:65804:36`)
 
@@ -537,15 +522,31 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 28.6% |       2 | `signaturesRelatedTo`      | `./node_modules/typescript/lib/typescript.js:68245:33` |
 | 14.3% |       1 | `compareSignaturesRelated` | `./node_modules/typescript/lib/typescript.js:65804:36` |
 
+##### `createTypeMapper` (`./node_modules/typescript/lib/typescript.js:64649:28`)
+
+|     % | Samples | Caller                          | Location                                               |
+| ----: | ------: | ------------------------------- | ------------------------------------------------------ |
+| 42.9% |       3 | `getObjectTypeInstantiation`    | `./node_modules/typescript/lib/typescript.js:64785:38` |
+| 14.3% |       1 | `checkTypeArgumentConstraints`  | `./node_modules/typescript/lib/typescript.js:82186:40` |
+| 14.3% |       1 | `getTypeFromTypeAliasReference` | `./node_modules/typescript/lib/typescript.js:61648:41` |
+| 14.3% |       1 | `instantiateTypeWorker`         | `./node_modules/typescript/lib/typescript.js:65023:33` |
+| 14.3% |       1 | `resolveObjectTypeMembers`      | `./node_modules/typescript/lib/typescript.js:59210:36` |
+
+##### `doJSDocScan` (`./node_modules/typescript/lib/typescript.js:37253:27`)
+
+|      % | Samples | Caller                    | Location                                               |
+| -----: | ------: | ------------------------- | ------------------------------------------------------ |
+| 100.0% |       7 | `parseJSDocCommentWorker` | `./node_modules/typescript/lib/typescript.js:37231:37` |
+
 ##### `getObjectFlags` (`./node_modules/typescript/lib/typescript.js:20242:24`)
 
 |     % | Samples | Caller                  | Location                                               |
 | ----: | ------: | ----------------------- | ------------------------------------------------------ |
-| 14.3% |       1 | `checkIdentifier`       | `./node_modules/typescript/lib/typescript.js:72959:27` |
-| 14.3% |       1 | `isRelatedTo`           | `./node_modules/typescript/lib/typescript.js:66493:25` |
-| 14.3% |       1 | `checkExpression`       | `./node_modules/typescript/lib/typescript.js:81476:27` |
 | 14.3% |       1 | `addTypeToIntersection` | `./node_modules/typescript/lib/typescript.js:62985:33` |
+| 14.3% |       1 | `checkExpression`       | `./node_modules/typescript/lib/typescript.js:81476:27` |
+| 14.3% |       1 | `checkIdentifier`       | `./node_modules/typescript/lib/typescript.js:72959:27` |
 | 14.3% |       1 | `inferFromSignatures`   | `./node_modules/typescript/lib/typescript.js:70444:33` |
+| 14.3% |       1 | `inferFromTypes`        | `./node_modules/typescript/lib/typescript.js:69901:28` |
 
 ### Total samples
 
@@ -555,23 +556,23 @@ Functions with the most samples collected within the function and its callees.
 | ----: | ------: | ------------------------------------------ | ------------------------------------------------------- |
 | 86.0% |   3,754 | `AsyncFunctionAwaitResolveClosure`         | `<unknown>`                                             |
 | 85.9% |   3,750 | `CallApiCallbackGeneric`                   | `<unknown>`                                             |
-| 85.8% |   3,748 | `typeCheckProject`                         | `./tsc-workload.mjs:3:33`                               |
 | 85.8% |   3,748 | `GeneratorPrototypeNext`                   | `<unknown>`                                             |
+| 85.8% |   3,748 | `typeCheckProject`                         | `./tsc-workload.mjs:3:33`                               |
 | 85.8% |   3,747 | `(anonymous)`                              | `./tsc-run.mjs:1:1`                                     |
 | 85.8% |   3,746 | `run`                                      | `node:internal/modules/esm/module_job:332:12`           |
 | 68.8% |   3,004 | `forEach`                                  | `./node_modules/typescript/lib/typescript.js:2365:17`   |
-| 53.9% |   2,352 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js:123375:41` |
 | 53.9% |   2,352 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
+| 53.9% |   2,352 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js:123375:41` |
 | 53.8% |   2,351 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123385:37` |
-| 53.8% |   2,351 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js:123365:36` |
-| 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
+| 53.8% |   2,351 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js:2612:17`   |
 | 53.8% |   2,351 | `getAndCacheDiagnostics`                   | `./node_modules/typescript/lib/typescript.js:123670:34` |
 | 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js:123381:45` |
-| 53.8% |   2,351 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js:2612:17`   |
+| 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
+| 53.8% |   2,351 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js:123365:36` |
 | 53.8% |   2,350 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js:123313:32` |
 | 53.8% |   2,349 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js:123327:34` |
-| 49.5% |   2,159 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js:87270:33`  |
 | 49.5% |   2,159 | `checkSourceFile`                          | `./node_modules/typescript/lib/typescript.js:87239:27`  |
+| 49.5% |   2,159 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js:87270:33`  |
 | 49.4% |   2,158 | `checkSourceFileWithEagerDiagnostics`      | `./node_modules/typescript/lib/typescript.js:87336:47`  |
 
 #### Categories
@@ -608,18 +609,18 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Samples | Function                                   | Location                                                |
 | ----: | ------: | ------------------------------------------ | ------------------------------------------------------- |
 | 68.8% |   3,004 | `forEach`                                  | `./node_modules/typescript/lib/typescript.js:2365:17`   |
-| 53.9% |   2,352 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js:123375:41` |
 | 53.9% |   2,352 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123317:76` |
+| 53.9% |   2,352 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js:123375:41` |
 | 53.8% |   2,351 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:123385:37` |
-| 53.8% |   2,351 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js:123365:36` |
-| 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
+| 53.8% |   2,351 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js:2612:17`   |
 | 53.8% |   2,351 | `getAndCacheDiagnostics`                   | `./node_modules/typescript/lib/typescript.js:123670:34` |
 | 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js:123381:45` |
-| 53.8% |   2,351 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js:2612:17`   |
+| 53.8% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
+| 53.8% |   2,351 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js:123365:36` |
 | 53.8% |   2,350 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js:123313:32` |
 | 53.8% |   2,349 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js:123327:34` |
-| 49.5% |   2,159 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js:87270:33`  |
 | 49.5% |   2,159 | `checkSourceFile`                          | `./node_modules/typescript/lib/typescript.js:87239:27`  |
+| 49.5% |   2,159 | `checkSourceFileWorker`                    | `./node_modules/typescript/lib/typescript.js:87270:33`  |
 | 49.4% |   2,158 | `checkSourceFileWithEagerDiagnostics`      | `./node_modules/typescript/lib/typescript.js:87336:47`  |
 | 49.4% |   2,158 | `getDiagnosticsWorker`                     | `./node_modules/typescript/lib/typescript.js:87343:32`  |
 | 49.4% |   2,156 | `getDiagnostics2`                          | `./node_modules/typescript/lib/typescript.js:87322:27`  |
@@ -652,12 +653,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  0.1% |       4 | `(unknown)` | `<unknown>`                                   |
 | <0.1% |       1 | `readSync`  | `node:fs:695:18`                              |
 
-##### `typeCheckProject` (`./tsc-workload.mjs:3:33`)
-
-|      % | Samples | Caller        | Location            |
-| -----: | ------: | ------------- | ------------------- |
-| 100.0% |   3,747 | `(anonymous)` | `./tsc-run.mjs:1:1` |
-
 ##### `GeneratorPrototypeNext` (`<unknown>`)
 
 |     % | Samples | Caller                     | Location                                               |
@@ -667,6 +662,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  0.2% |       8 | `firstOrUndefinedIterator` | `./node_modules/typescript/lib/typescript.js:3046:34`  |
 |  0.2% |       6 | `inferFromObjectTypes`     | `./node_modules/typescript/lib/typescript.js:70332:34` |
 | <0.1% |       1 | `typesDefinitelyUnrelated` | `./node_modules/typescript/lib/typescript.js:69737:36` |
+
+##### `typeCheckProject` (`./tsc-workload.mjs:3:33`)
+
+|      % | Samples | Caller        | Location            |
+| -----: | ------: | ------------- | ------------------- |
+| 100.0% |   3,747 | `(anonymous)` | `./tsc-run.mjs:1:1` |
 
 ##### `(anonymous)` (`./tsc-run.mjs:1:1`)
 
@@ -690,17 +691,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 23.3% |     701 | `checkVariableDeclarationList` | `./node_modules/typescript/lib/typescript.js:84112:40`  |
 | 11.0% |     329 | `checkClassDeclaration`        | `./node_modules/typescript/lib/typescript.js:85417:33`  |
 
-##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js:123375:41`)
-
-|      % | Samples | Caller        | Location                                                |
-| -----: | ------: | ------------- | ------------------------------------------------------- |
-| 100.0% |   2,352 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
-
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
 
 |      % | Samples | Caller    | Location                                              |
 | -----: | ------: | --------- | ----------------------------------------------------- |
 | 100.0% |   2,351 | `flatMap` | `./node_modules/typescript/lib/typescript.js:2612:17` |
+
+##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js:123375:41`)
+
+|      % | Samples | Caller        | Location                                                |
+| -----: | ------: | ------------- | ------------------------------------------------------- |
+| 100.0% |   2,352 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
 
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123385:37`)
 
@@ -708,17 +709,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------- | ------------------------------------------------------- |
 | 100.0% |   2,351 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js:123365:36` |
 
-##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js:123365:36`)
+##### `flatMap` (`./node_modules/typescript/lib/typescript.js:2612:17`)
 
-|      % | Samples | Caller                                     | Location                                                |
-| -----: | ------: | ------------------------------------------ | ------------------------------------------------------- |
-| 100.0% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
-
-##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js:123384:52`)
-
-|      % | Samples | Caller                   | Location                                                |
-| -----: | ------: | ------------------------ | ------------------------------------------------------- |
-| 100.0% |   2,351 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js:123670:34` |
+|      % | Samples | Caller                 | Location                                                |
+| -----: | ------: | ---------------------- | ------------------------------------------------------- |
+| 100.0% |   2,350 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js:123313:32` |
 
 ##### `getAndCacheDiagnostics` (`./node_modules/typescript/lib/typescript.js:123670:34`)
 
@@ -732,11 +727,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------- | ------------------------------------------------------- |
 | 100.0% |   2,350 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js:123375:41` |
 
-##### `flatMap` (`./node_modules/typescript/lib/typescript.js:2612:17`)
+##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js:123384:52`)
 
-|      % | Samples | Caller                 | Location                                                |
-| -----: | ------: | ---------------------- | ------------------------------------------------------- |
-| 100.0% |   2,350 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js:123313:32` |
+|      % | Samples | Caller                   | Location                                                |
+| -----: | ------: | ------------------------ | ------------------------------------------------------- |
+| 100.0% |   2,351 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js:123670:34` |
+
+##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js:123365:36`)
+
+|      % | Samples | Caller                                     | Location                                                |
+| -----: | ------: | ------------------------------------------ | ------------------------------------------------------- |
+| 100.0% |   2,351 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js:123384:52` |
 
 ##### `getDiagnosticsHelper` (`./node_modules/typescript/lib/typescript.js:123313:32`)
 
@@ -750,17 +751,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | ------------------------- |
 | 100.0% |   2,348 | `typeCheckProject` | `./tsc-workload.mjs:3:33` |
 
-##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js:87270:33`)
-
-|      % | Samples | Caller            | Location                                               |
-| -----: | ------: | ----------------- | ------------------------------------------------------ |
-| 100.0% |   2,159 | `checkSourceFile` | `./node_modules/typescript/lib/typescript.js:87239:27` |
-
 ##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js:87239:27`)
 
 |      % | Samples | Caller                                | Location                                               |
 | -----: | ------: | ------------------------------------- | ------------------------------------------------------ |
 | 100.0% |   2,158 | `checkSourceFileWithEagerDiagnostics` | `./node_modules/typescript/lib/typescript.js:87336:47` |
+
+##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js:87270:33`)
+
+|      % | Samples | Caller            | Location                                               |
+| -----: | ------: | ----------------- | ------------------------------------------------------ |
+| 100.0% |   2,159 | `checkSourceFile` | `./node_modules/typescript/lib/typescript.js:87239:27` |
 
 ##### `checkSourceFileWithEagerDiagnostics` (`./node_modules/typescript/lib/typescript.js:87336:47`)
 
@@ -840,7 +841,7 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 2.1% |       9 | `isRelatedTo`                  | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 1.4% |       6 | `MapPrototypeSet`              | `<unknown>`                                            |
 | 1.4% |       6 | `resolveStructuredTypeMembers` | `./node_modules/typescript/lib/typescript.js:60090:40` |
-| 1.1% |       5 | `assert`                       | `./node_modules/typescript/lib/typescript.js:4033:18`  |
+| 1.1% |       5 | `ArrayIteratorPrototypeNext`   | `<unknown>`                                            |
 
 ##### `LoadIC_Megamorphic` (`<unknown>`)
 
@@ -854,13 +855,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `node` (`<unknown>`)
 
-|     % | Samples | Caller                    | Location                                               |
-| ----: | ------: | ------------------------- | ------------------------------------------------------ |
-| 21.4% |      45 | `MapPrototypeSet`         | `<unknown>`                                            |
-|  4.8% |      10 | `(unknown)`               | `<unknown>`                                            |
-|  2.9% |       6 | `slice`                   | `node:buffer:640:12`                                   |
-|  2.9% |       6 | `MapPrototypeGet`         | `<unknown>`                                            |
-|  1.9% |       4 | `parseJSDocCommentWorker` | `./node_modules/typescript/lib/typescript.js:37231:37` |
+|     % | Samples | Caller               | Location                                               |
+| ----: | ------: | -------------------- | ------------------------------------------------------ |
+| 21.4% |      45 | `MapPrototypeSet`    | `<unknown>`                                            |
+|  4.8% |      10 | `(unknown)`          | `<unknown>`                                            |
+|  2.9% |       6 | `MapPrototypeGet`    | `<unknown>`                                            |
+|  2.9% |       6 | `slice`              | `node:buffer:640:12`                                   |
+|  1.9% |       4 | `checkTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:66185:30` |
 
 ##### `LoadICTrampoline_Megamorphic` (`<unknown>`)
 
@@ -870,7 +871,7 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  8.0% |      11 | `instantiateTypeWorker`             | `./node_modules/typescript/lib/typescript.js:65023:33` |
 |  5.1% |       7 | `createUnionOrIntersectionProperty` | `./node_modules/typescript/lib/typescript.js:60498:45` |
 |  3.6% |       5 | `isRelatedTo`                       | `./node_modules/typescript/lib/typescript.js:66493:25` |
-|  2.2% |       3 | `inferFromTypes`                    | `./node_modules/typescript/lib/typescript.js:69901:28` |
+|  2.2% |       3 | `applyToReturnTypes`                | `./node_modules/typescript/lib/typescript.js:69498:30` |
 
 ##### `FindOrderedHashMapEntry` (`<unknown>`)
 
@@ -884,20 +885,20 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `LoadIC` (`<unknown>`)
 
-|    % | Samples | Caller                              | Location                                                |
-| ---: | ------: | ----------------------------------- | ------------------------------------------------------- |
-| 3.6% |       3 | `structuredTypeRelatedToWorker`     | `./node_modules/typescript/lib/typescript.js:67277:43`  |
-| 2.4% |       2 | `(anonymous)`                       | `./node_modules/typescript/lib/typescript.js:33416:157` |
-| 2.4% |       2 | `isThisPropertyAccessInConstructor` | `./node_modules/typescript/lib/typescript.js:75909:45`  |
-| 2.4% |       2 | `checkPropertyAccessExpression`     | `./node_modules/typescript/lib/typescript.js:75786:41`  |
-| 2.4% |       2 | `checkObjectLiteral`                | `./node_modules/typescript/lib/typescript.js:74814:30`  |
+|    % | Samples | Caller                          | Location                                                |
+| ---: | ------: | ------------------------------- | ------------------------------------------------------- |
+| 3.6% |       3 | `structuredTypeRelatedToWorker` | `./node_modules/typescript/lib/typescript.js:67277:43`  |
+| 2.4% |       2 | `(anonymous)`                   | `./node_modules/typescript/lib/typescript.js:33416:157` |
+| 2.4% |       2 | `checkObjectLiteral`            | `./node_modules/typescript/lib/typescript.js:74814:30`  |
+| 2.4% |       2 | `checkPropertyAccessExpression` | `./node_modules/typescript/lib/typescript.js:75786:41`  |
+| 2.4% |       2 | `checkTypeReferenceNode`        | `./node_modules/typescript/lib/typescript.js:82223:34`  |
 
 ##### `MapPrototypeSet` (`<unknown>`)
 
 |     % | Samples | Caller                            | Location                                               |
 | ----: | ------: | --------------------------------- | ------------------------------------------------------ |
-| 15.6% |      12 | `resolveObjectTypeMembers`        | `./node_modules/typescript/lib/typescript.js:59210:36` |
 | 15.6% |      12 | `resetMaybeStack`                 | `./node_modules/typescript/lib/typescript.js:67196:31` |
+| 15.6% |      12 | `resolveObjectTypeMembers`        | `./node_modules/typescript/lib/typescript.js:59210:36` |
 | 14.3% |      11 | `getObjectTypeInstantiation`      | `./node_modules/typescript/lib/typescript.js:64785:38` |
 | 13.0% |      10 | `createNormalizedTypeReference`   | `./node_modules/typescript/lib/typescript.js:62541:41` |
 |  7.8% |       6 | `getConditionalTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64979:43` |
@@ -908,39 +909,39 @@ Callers with the largest contribution to each function's total samples. Inlining
 | ---: | ------: | -------------------------------------- | ------------------------------------------------------ |
 | 5.8% |       3 | `isRelatedTo`                          | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 5.8% |       3 | `structuredTypeRelatedTo`              | `./node_modules/typescript/lib/typescript.js:67207:37` |
-| 3.8% |       2 | `setParentRecursive`                   | `./node_modules/typescript/lib/typescript.js:21708:28` |
-| 3.8% |       2 | `getPropertyOfUnionOrIntersectionType` | `./node_modules/typescript/lib/typescript.js:60674:48` |
 | 3.8% |       2 | `checkExpressionWorker`                | `./node_modules/typescript/lib/typescript.js:81516:33` |
+| 3.8% |       2 | `getPropertyOfUnionOrIntersectionType` | `./node_modules/typescript/lib/typescript.js:60674:48` |
+| 3.8% |       2 | `setParentRecursive`                   | `./node_modules/typescript/lib/typescript.js:21708:28` |
 
 ##### `StrictEqual_Baseline` (`<unknown>`)
 
-|     % | Samples | Caller                  | Location                                               |
-| ----: | ------: | ----------------------- | ------------------------------------------------------ |
-| 28.2% |      11 | `bind`                  | `./node_modules/typescript/lib/typescript.js:46600:16` |
-|  5.1% |       2 | `nextToken`             | `./node_modules/typescript/lib/typescript.js:31960:21` |
-|  5.1% |       2 | `propertyRelatedTo`     | `./node_modules/typescript/lib/typescript.js:67970:31` |
-|  2.6% |       1 | `nextTokenWithoutCheck` | `./node_modules/typescript/lib/typescript.js:31953:33` |
-|  2.6% |       1 | `isStartOfParameter`    | `./node_modules/typescript/lib/typescript.js:33313:30` |
+|     % | Samples | Caller                              | Location                                               |
+| ----: | ------: | ----------------------------------- | ------------------------------------------------------ |
+| 28.2% |      11 | `bind`                              | `./node_modules/typescript/lib/typescript.js:46600:16` |
+|  5.1% |       2 | `nextToken`                         | `./node_modules/typescript/lib/typescript.js:31960:21` |
+|  5.1% |       2 | `propertyRelatedTo`                 | `./node_modules/typescript/lib/typescript.js:67970:31` |
+|  2.6% |       1 | `checkArrayLiteral`                 | `./node_modules/typescript/lib/typescript.js:74651:29` |
+|  2.6% |       1 | `checkExpressionForMutableLocation` | `./node_modules/typescript/lib/typescript.js:81239:45` |
 
 ##### `Call_ReceiverIsNullOrUndefined_Baseline_Compact` (`<unknown>`)
 
-|    % | Samples | Caller                           | Location                                               |
-| ---: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 5.7% |       2 | `getSignatureApplicabilityError` | `./node_modules/typescript/lib/typescript.js:76912:42` |
-| 2.9% |       1 | `parsePropertyName`              | `./node_modules/typescript/lib/typescript.js:32353:29` |
-| 2.9% |       1 | `parseBinaryExpressionOrHigher`  | `./node_modules/typescript/lib/typescript.js:34549:41` |
-| 2.9% |       1 | `parseListElement`               | `./node_modules/typescript/lib/typescript.js:32639:28` |
-| 2.9% |       1 | `parseIdentifier`                | `./node_modules/typescript/lib/typescript.js:32321:27` |
+|    % | Samples | Caller                              | Location                                                |
+| ---: | ------: | ----------------------------------- | ------------------------------------------------------- |
+| 5.7% |       2 | `getSignatureApplicabilityError`    | `./node_modules/typescript/lib/typescript.js:76912:42`  |
+| 2.9% |       1 | `(anonymous)`                       | `./node_modules/typescript/lib/typescript.js:64989:177` |
+| 2.9% |       1 | `bind`                              | `./node_modules/typescript/lib/typescript.js:46600:16`  |
+| 2.9% |       1 | `bindBlockScopedDeclaration`        | `./node_modules/typescript/lib/typescript.js:46333:38`  |
+| 2.9% |       1 | `checkExpressionForMutableLocation` | `./node_modules/typescript/lib/typescript.js:81239:45`  |
 
 ##### `StoreIC_Megamorphic` (`<unknown>`)
 
-|     % | Samples | Caller                            | Location                                               |
-| ----: | ------: | --------------------------------- | ------------------------------------------------------ |
-| 11.8% |       4 | `resolveAnonymousTypeMembers`     | `./node_modules/typescript/lib/typescript.js:59723:39` |
-|  8.8% |       3 | `parseIntersectionTypeOrHigher`   | `./node_modules/typescript/lib/typescript.js:34014:41` |
-|  8.8% |       3 | `forEachChildInTypeReference`     | `./node_modules/typescript/lib/typescript.js:30826:66` |
-|  8.8% |       3 | `bindEach`                        | `./node_modules/typescript/lib/typescript.js:45226:20` |
-|  5.9% |       2 | `forEachChildInPropertySignature` | `./node_modules/typescript/lib/typescript.js:30776:74` |
+|     % | Samples | Caller                          | Location                                               |
+| ----: | ------: | ------------------------------- | ------------------------------------------------------ |
+| 11.8% |       4 | `resolveAnonymousTypeMembers`   | `./node_modules/typescript/lib/typescript.js:59723:39` |
+|  8.8% |       3 | `bindEach`                      | `./node_modules/typescript/lib/typescript.js:45226:20` |
+|  8.8% |       3 | `forEachChildInTypeReference`   | `./node_modules/typescript/lib/typescript.js:30826:66` |
+|  8.8% |       3 | `parseIntersectionTypeOrHigher` | `./node_modules/typescript/lib/typescript.js:34014:41` |
+|  5.9% |       2 | `checkIdentifier`               | `./node_modules/typescript/lib/typescript.js:72959:27` |
 
 ##### `MapPrototypeForEach` (`<unknown>`)
 
@@ -949,8 +950,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 33.3% |      10 | `resolveObjectTypeMembers` | `./node_modules/typescript/lib/typescript.js:59210:36` |
 | 30.0% |       9 | `setStructuredTypeMembers` | `./node_modules/typescript/lib/typescript.js:52502:36` |
 |  6.7% |       2 | `extendExportSymbols`      | `./node_modules/typescript/lib/typescript.js:52179:31` |
-|  6.7% |       2 | `mergeSymbolTable`         | `./node_modules/typescript/lib/typescript.js:50183:28` |
 |  6.7% |       2 | `getNamedMembers`          | `./node_modules/typescript/lib/typescript.js:52485:27` |
+|  6.7% |       2 | `mergeSymbolTable`         | `./node_modules/typescript/lib/typescript.js:50183:28` |
 
 ##### `CallFunction_ReceiverIsNullOrUndefined` (`<unknown>`)
 
@@ -959,8 +960,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 10.7% |       3 | `inferFromTypes`           | `./node_modules/typescript/lib/typescript.js:69901:28` |
 |  7.1% |       2 | `getReturnTypeOfSignature` | `./node_modules/typescript/lib/typescript.js:61207:36` |
 |  7.1% |       2 | `parseDeclaration`         | `./node_modules/typescript/lib/typescript.js:36040:28` |
-|  3.6% |       1 | `parseParameters`          | `./node_modules/typescript/lib/typescript.js:33421:27` |
-|  3.6% |       1 | `resolveCall`              | `./node_modules/typescript/lib/typescript.js:77299:23` |
+|  3.6% |       1 | `binarySearch`             | `./node_modules/typescript/lib/typescript.js:3085:22`  |
+|  3.6% |       1 | `bindChildren`             | `./node_modules/typescript/lib/typescript.js:45235:24` |
 
 ##### `CompileLazy` (`<unknown>`)
 
@@ -974,13 +975,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `BaselineOutOfLinePrologue` (`<unknown>`)
 
-|    % | Samples | Caller                       | Location                                               |
-| ---: | ------: | ---------------------------- | ------------------------------------------------------ |
-| 5.0% |       1 | `(anonymous)`                | `./node_modules/typescript/lib/typescript.js:31696:71` |
-| 5.0% |       1 | `bind`                       | `./node_modules/typescript/lib/typescript.js:46600:16` |
-| 5.0% |       1 | `instantiateSignatures`      | `./node_modules/typescript/lib/typescript.js:64643:33` |
-| 5.0% |       1 | `narrowTypeByCallExpression` | `./node_modules/typescript/lib/typescript.js:72583:40` |
-| 5.0% |       1 | `resolveExternalModule`      | `./node_modules/typescript/lib/typescript.js:51807:33` |
+|    % | Samples | Caller                  | Location                                               |
+| ---: | ------: | ----------------------- | ------------------------------------------------------ |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:31696:71` |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:50503:23` |
+| 5.0% |       1 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:74052:7`  |
+| 5.0% |       1 | `applyToParameterTypes` | `./node_modules/typescript/lib/typescript.js:69472:33` |
+| 5.0% |       1 | `bind`                  | `./node_modules/typescript/lib/typescript.js:46600:16` |
 
 ##### `StringAdd_CheckNone` (`<unknown>`)
 
@@ -989,8 +990,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 27.8% |       5 | `isRelatedTo`           | `./node_modules/typescript/lib/typescript.js:66493:25` |
 | 16.7% |       3 | `instantiateTypeWorker` | `./node_modules/typescript/lib/typescript.js:65023:33` |
 | 11.1% |       2 | `invokeOnce`            | `./node_modules/typescript/lib/typescript.js:70091:24` |
-|  5.6% |       1 | `parseTag`              | `./node_modules/typescript/lib/typescript.js:37411:24` |
-|  5.6% |       1 | `getUnionType`          | `./node_modules/typescript/lib/typescript.js:62840:24` |
+|  5.6% |       1 | `filterType`            | `./node_modules/typescript/lib/typescript.js:71231:22` |
+|  5.6% |       1 | `getIndexInfosOfType`   | `./node_modules/typescript/lib/typescript.js:60855:31` |
 
 #### Callees
 
@@ -1012,6 +1013,16 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   3,746 | `GeneratorPrototypeNext` | `<unknown>` |
 |  0.1% |       4 | `(unknown)`              | `<unknown>` |
 
+##### `GeneratorPrototypeNext` (`<unknown>`)
+
+|     % | Samples | Callee                              | Location                                               |
+| ----: | ------: | ----------------------------------- | ------------------------------------------------------ |
+| 99.9% |   3,746 | `(anonymous)`                       | `./tsc-run.mjs:1:1`                                    |
+|  1.1% |      41 | `getUnmatchedProperties`            | `./node_modules/typescript/lib/typescript.js:69709:35` |
+|  0.1% |       2 | `LoadIC_Megamorphic`                | `<unknown>`                                            |
+| <0.1% |       1 | `Call_ReceiverIsNotNullOrUndefined` | `<unknown>`                                            |
+| <0.1% |       1 | `FindOrderedHashMapEntry`           | `<unknown>`                                            |
+
 ##### `typeCheckProject` (`./tsc-workload.mjs:3:33`)
 
 |     % | Samples | Callee                             | Location                                                |
@@ -1021,16 +1032,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.2% |      45 | `(unknown)`                        | `<unknown>`                                             |
 |  0.5% |      19 | `getParsedCommandLineOfConfigFile` | `./node_modules/typescript/lib/typescript.js:40536:42`  |
 |  0.1% |       2 | `findConfigFile`                   | `./node_modules/typescript/lib/typescript.js:121447:24` |
-
-##### `GeneratorPrototypeNext` (`<unknown>`)
-
-|     % | Samples | Callee                        | Location                                               |
-| ----: | ------: | ----------------------------- | ------------------------------------------------------ |
-| 99.9% |   3,746 | `(anonymous)`                 | `./tsc-run.mjs:1:1`                                    |
-|  1.1% |      41 | `getUnmatchedProperties`      | `./node_modules/typescript/lib/typescript.js:69709:35` |
-|  0.1% |       2 | `LoadIC_Megamorphic`          | `<unknown>`                                            |
-| <0.1% |       1 | `ToBooleanForBaselineJump`    | `<unknown>`                                            |
-| <0.1% |       1 | `getTypeOfInstantiatedSymbol` | `./node_modules/typescript/lib/typescript.js:58351:39` |
 
 ##### `(anonymous)` (`./tsc-run.mjs:1:1`)
 
@@ -1054,19 +1055,19 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  8.3% |     249 | `(anonymous)`        | `./node_modules/typescript/lib/typescript.js:124200:35` |
 |  7.5% |     225 | `(anonymous)`        | `./node_modules/typescript/lib/typescript.js:122498:30` |
 
-##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js:123375:41`)
-
-|     % | Samples | Callee                              | Location                                                |
-| ----: | ------: | ----------------------------------- | ------------------------------------------------------- |
-| 99.9% |   2,350 | `getBindAndCheckDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js:123381:45` |
-| <0.1% |       1 | `getProgramDiagnostics`             | `./node_modules/typescript/lib/typescript.js:123337:33` |
-| <0.1% |       1 | `getDiagnostics2`                   | `./node_modules/typescript/lib/typescript.js:18843:27`  |
-
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123317:76`)
 
 |      % | Samples | Callee                          | Location                                                |
 | -----: | ------: | ------------------------------- | ------------------------------------------------------- |
 | 100.0% |   2,352 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js:123375:41` |
+
+##### `getSemanticDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js:123375:41`)
+
+|     % | Samples | Callee                              | Location                                                |
+| ----: | ------: | ----------------------------------- | ------------------------------------------------------- |
+| 99.9% |   2,350 | `getBindAndCheckDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js:123381:45` |
+| <0.1% |       1 | `getDiagnostics2`                   | `./node_modules/typescript/lib/typescript.js:18843:27`  |
+| <0.1% |       1 | `getProgramDiagnostics`             | `./node_modules/typescript/lib/typescript.js:123337:33` |
 
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:123385:37`)
 
@@ -1076,17 +1077,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  8.3% |     194 | `getTypeChecker`                   | `./node_modules/typescript/lib/typescript.js:123266:26` |
 | <0.1% |       1 | `getMergedBindAndCheckDiagnostics` | `./node_modules/typescript/lib/typescript.js:123405:44` |
 
-##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js:123365:36`)
+##### `flatMap` (`./node_modules/typescript/lib/typescript.js:2612:17`)
 
 |      % | Samples | Callee        | Location                                                |
 | -----: | ------: | ------------- | ------------------------------------------------------- |
-| 100.0% |   2,351 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123385:37` |
-
-##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js:123384:52`)
-
-|      % | Samples | Callee                     | Location                                                |
-| -----: | ------: | -------------------------- | ------------------------------------------------------- |
-| 100.0% |   2,351 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js:123365:36` |
+| 100.0% |   2,351 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
 
 ##### `getAndCacheDiagnostics` (`./node_modules/typescript/lib/typescript.js:123670:34`)
 
@@ -1100,11 +1095,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------ | ------------------------------------------------------- |
 | 100.0% |   2,351 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js:123670:34` |
 
-##### `flatMap` (`./node_modules/typescript/lib/typescript.js:2612:17`)
+##### `getBindAndCheckDiagnosticsForFileNoCache` (`./node_modules/typescript/lib/typescript.js:123384:52`)
+
+|      % | Samples | Callee                     | Location                                                |
+| -----: | ------: | -------------------------- | ------------------------------------------------------- |
+| 100.0% |   2,351 | `runWithCancellationToken` | `./node_modules/typescript/lib/typescript.js:123365:36` |
+
+##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js:123365:36`)
 
 |      % | Samples | Callee        | Location                                                |
 | -----: | ------: | ------------- | ------------------------------------------------------- |
-| 100.0% |   2,351 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123317:76` |
+| 100.0% |   2,351 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:123385:37` |
 
 ##### `getDiagnosticsHelper` (`./node_modules/typescript/lib/typescript.js:123313:32`)
 
@@ -1118,6 +1119,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------- | ------------------------------------------------------- |
 | 100.0% |   2,349 | `getDiagnosticsHelper` | `./node_modules/typescript/lib/typescript.js:123313:32` |
 
+##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js:87239:27`)
+
+|      % | Samples | Callee                  | Location                                               |
+| -----: | ------: | ----------------------- | ------------------------------------------------------ |
+| 100.0% |   2,159 | `checkSourceFileWorker` | `./node_modules/typescript/lib/typescript.js:87270:33` |
+
 ##### `checkSourceFileWorker` (`./node_modules/typescript/lib/typescript.js:87270:33`)
 
 |     % | Samples | Callee                       | Location                                               |
@@ -1125,12 +1132,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 55.3% |   1,194 | `checkDeferredNodes`         | `./node_modules/typescript/lib/typescript.js:87179:30` |
 | 44.7% |     964 | `forEach`                    | `./node_modules/typescript/lib/typescript.js:2365:17`  |
 | <0.1% |       1 | `checkExternalModuleExports` | `./node_modules/typescript/lib/typescript.js:86845:38` |
-
-##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js:87239:27`)
-
-|      % | Samples | Callee                  | Location                                               |
-| -----: | ------: | ----------------------- | ------------------------------------------------------ |
-| 100.0% |   2,159 | `checkSourceFileWorker` | `./node_modules/typescript/lib/typescript.js:87270:33` |
 
 ##### `checkSourceFileWithEagerDiagnostics` (`./node_modules/typescript/lib/typescript.js:87336:47`)
 
@@ -1165,10 +1166,10 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee                                            | Location                                               |
 | -----: | ------: | ------------------------------------------------- | ------------------------------------------------------ |
 | 100.0% |   2,137 | `checkSourceElementWorker`                        | `./node_modules/typescript/lib/typescript.js:86895:36` |
-|  <0.1% |       1 | `canHaveJSDoc`                                    | `./node_modules/typescript/lib/typescript.js:17852:22` |
 |  <0.1% |       1 | `(compiler)`                                      | `<unknown>`                                            |
-|  <0.1% |       1 | `checkTypeLiteral`                                | `./node_modules/typescript/lib/typescript.js:82270:28` |
 |  <0.1% |       1 | `Call_ReceiverIsNullOrUndefined_Baseline_Compact` | `<unknown>`                                            |
+|  <0.1% |       1 | `canHaveJSDoc`                                    | `./node_modules/typescript/lib/typescript.js:17852:22` |
+|  <0.1% |       1 | `checkTypeLiteral`                                | `./node_modules/typescript/lib/typescript.js:82270:28` |
 
 ##### `checkExpressionWorker` (`./node_modules/typescript/lib/typescript.js:81516:33`)
 
@@ -1217,7 +1218,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 16.7% |       5 | `LoadIC_Megamorphic` | `<unknown>`                                            |
 | 10.0% |       3 | `(compiler)`         | `<unknown>`                                            |
 |  6.7% |       2 | `(anonymous)`        | `./node_modules/typescript/lib/typescript.js:50184:20` |
-|  3.3% |       1 | `LoadIC`             | `<unknown>`                                            |
+|  3.3% |       1 | `(anonymous)`        | `./node_modules/typescript/lib/typescript.js:52218:32` |
 
 ## Hottest call stacks
 
@@ -1238,15 +1239,15 @@ Common call stack: `typeCheckProject` (`./tsc-workload.mjs:3:33`) ← `(anonymou
 | 0.3% |      13 | `libc.so.6` ← `openSync` (`node:fs:559:18`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 0.3% |      12 | `libc.so.6` ← `closeSync` (`node:fs:516:19`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 0.3% |      12 | `libc.so.6` ← `tryStatSync` (`node:fs:389:21`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| 0.3% |      11 | `libc.so.6` ← `statSync` (`node:fs:1745:18`) ← `statSync` (`./node_modules/typescript/lib/typescript.js:8602:22`) ← `fileSystemEntryExists` (8818:35) ← `fileExists` (8840:24) ← `fileExists` (121561:17) ← `tryFileLookup` (43475:23) ← `tryFile` (43466:17) ← `tryExtension` (43461:24) ← `tryAddingExtensions` (43432:29) ← `loadModuleFromFile` (43394:28) ← `nodeLoadModuleByRelativeName` (43330:38) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.3% |      11 | `libc.so.6` ← `fileSystemEntryExists` (`./node_modules/typescript/lib/typescript.js:8818:35`) ← `directoryExists` (8843:29) ← `directoryExists` (121564:22) ← `directoryProbablyExists` (19966:33) ← `loadModuleFromImmediateNodeModulesDirectory` (44319:53) ← `(anonymous)` (44308:66) ← `forEachAncestorDirectory` (9318:34) ← `lookup` (44307:18) ← `loadModuleFromNearestNodeModulesDirectoryWorker` (44293:57) ← `loadModuleFromNearestNodeModulesDirectory` (44267:51) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| 0.2% |      10 | `libc.so.6` ← `tryStatSync` (`node:fs:389:21`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 0.3% |      11 | `libc.so.6` ← `statSync` (`node:fs:1745:18`) ← `statSync` (`./node_modules/typescript/lib/typescript.js:8602:22`) ← `fileSystemEntryExists` (8818:35) ← `fileExists` (8840:24) ← `fileExists` (121561:17) ← `tryFileLookup` (43475:23) ← `tryFile` (43466:17) ← `tryExtension` (43461:24) ← `tryAddingExtensions` (43432:29) ← `loadModuleFromFile` (43394:28) ← `nodeLoadModuleByRelativeName` (43330:38) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.2% |      10 | `libc.so.6` ← `openSync` (`node:fs:559:18`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 0.2% |      10 | `libc.so.6` ← `tryStatSync` (`node:fs:389:21`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 0.2% |       9 | `libc.so.6` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)` ← `(unknown)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| 0.2% |       9 | `libc.so.6` ← `statSync` (`node:fs:1745:18`) ← `statSync` (`./node_modules/typescript/lib/typescript.js:8602:22`) ← `fileSystemEntryExists` (8818:35) ← `directoryExists` (8843:29) ← `directoryExists` (121564:22) ← `directoryProbablyExists` (19966:33) ← `loadNodeModuleFromDirectoryWorker` (43730:43) ← `loader` (44365:18) ← `loadModuleFromSpecificNodeModulesDirectory` (44343:52) ← `loadModuleFromImmediateNodeModulesDirectory` (44319:53) ← `(anonymous)` (44308:66) ← `forEachAncestorDirectory` (9318:34) ← `lookup` (44307:18) ← `loadModuleFromNearestNodeModulesDirectoryWorker` (44293:57) ← `loadModuleFromNearestNodeModulesDirectory` (44267:51) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                      |
-| 0.2% |       9 | `libc.so.6` ← `fileSystemEntryExists` (`./node_modules/typescript/lib/typescript.js:8818:35`) ← `tryExtension` (43461:24) ← `tryAddingExtensions` (43432:29) ← `loadModuleFromFile` (43394:28) ← `nodeLoadModuleByRelativeName` (43330:38) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.2% |       9 | `libc.so.6` ← `fileSystemEntryExists` (`./node_modules/typescript/lib/typescript.js:8818:35`) ← `directoryProbablyExists` (19966:33) ← `loadNodeModuleFromDirectoryWorker` (43730:43) ← `loader` (44365:18) ← `loadModuleFromSpecificNodeModulesDirectory` (44343:52) ← `loadModuleFromImmediateNodeModulesDirectory` (44319:53) ← `(anonymous)` (44308:66) ← `forEachAncestorDirectory` (9318:34) ← `lookup` (44307:18) ← `loadModuleFromNearestNodeModulesDirectoryWorker` (44293:57) ← `loadModuleFromNearestNodeModulesDirectory` (44267:51) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolveLibrary` (42855:24) ← `actualResolveLibrary` (122384:28) ← `pathForLibFileWorker` (124310:32) ← `pathForLibFile` (124302:26) ← `(anonymous)` (124350:42) ← `forEach` (2365:17) ← `processLibReferenceDirectives` (124349:41) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (124350:42) ← `forEach` (2365:17) ← `processLibReferenceDirectives` (124349:41) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (124350:42) ← `forEach` (2365:17) ← `processLibReferenceDirectives` (124349:41) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (124350:42) ← `forEach` (2365:17) ← `processLibReferenceDirectives` (124349:41) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (124350:42) ← `forEach` (2365:17) ← `processLibReferenceDirectives` (124349:41) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122498:30) ← `forEach` (2365:17) ← `createProgram` (122262:23) |
-| 0.2% |       8 | `libc.so.6` ← `statSync` (`node:fs:1745:18`) ← `statSync` (`./node_modules/typescript/lib/typescript.js:8602:22`) ← `fileSystemEntryExists` (8818:35) ← `directoryExists` (8843:29) ← `directoryExists` (121564:22) ← `directoryProbablyExists` (19966:33) ← `getPackageJsonInfo` (43688:28) ← `loadModuleFromSpecificNodeModulesDirectory` (44343:52) ← `loadModuleFromImmediateNodeModulesDirectory` (44319:53) ← `(anonymous)` (44308:66) ← `forEachAncestorDirectory` (9318:34) ← `lookup` (44307:18) ← `loadModuleFromNearestNodeModulesDirectoryWorker` (44293:57) ← `loadModuleFromNearestNodeModulesDirectory` (44267:51) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                           |
+| 0.2% |       9 | `libc.so.6` ← `fileSystemEntryExists` (`./node_modules/typescript/lib/typescript.js:8818:35`) ← `tryExtension` (43461:24) ← `tryAddingExtensions` (43432:29) ← `loadModuleFromFile` (43394:28) ← `nodeLoadModuleByRelativeName` (43330:38) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 0.2% |       9 | `libc.so.6` ← `statSync` (`node:fs:1745:18`) ← `statSync` (`./node_modules/typescript/lib/typescript.js:8602:22`) ← `fileSystemEntryExists` (8818:35) ← `directoryExists` (8843:29) ← `directoryExists` (121564:22) ← `directoryProbablyExists` (19966:33) ← `loadNodeModuleFromDirectoryWorker` (43730:43) ← `loader` (44365:18) ← `loadModuleFromSpecificNodeModulesDirectory` (44343:52) ← `loadModuleFromImmediateNodeModulesDirectory` (44319:53) ← `(anonymous)` (44308:66) ← `forEachAncestorDirectory` (9318:34) ← `lookup` (44307:18) ← `loadModuleFromNearestNodeModulesDirectoryWorker` (44293:57) ← `loadModuleFromNearestNodeModulesDirectory` (44267:51) ← `tryResolve` (43261:22) ← `nodeModuleNameResolverWorker` (43183:38) ← `nodeModuleNameResolver` (43152:32) ← `resolveModuleName` (42868:27) ← `resolve` (121935:14) ← `loadWithModeAwareCache` (121967:32) ← `actualResolveModuleNamesWorker` (122336:38) ← `resolveModuleNamesWorker` (122716:36) ← `resolveModuleNamesReusingOldState` (122817:45) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `(anonymous)` (124200:35) ← `forEach` (2365:17) ← `processReferencedFiles` (124199:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `processTypeReferenceDirectives` (124212:42) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `processImportedModules` (124378:34) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processRootFile` (123708:27) ← `(anonymous)` (122449:24) ← `forEach` (2365:17) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                      |
+| 0.2% |       8 | `libc.so.6` ← `openSync` (`node:fs:559:18`) ← `readFileSync` (433:22) ← `readFileWorker` (`./node_modules/typescript/lib/typescript.js:8722:28`) ← `readFile` (8747:22) ← `readFile` (121562:15) ← `(anonymous)` (121549:40) ← `(anonymous)` (121493:10) ← `findSourceFileWorker` (123984:32) ← `findSourceFile` (123967:26) ← `(anonymous)` (123923:7) ← `getSourceFileFromReferenceWorker` (123879:44) ← `processSourceFile` (123920:29) ← `processTypeReferenceDirectiveWorker` (124238:47) ← `processTypeReferenceDirective` (124232:41) ← `createProgram` (122262:23)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 # Trace
 
@@ -1804,12 +1805,12 @@ Thread spans with the most occurrences recorded.
 |  0.1% |    10 | `V8.Execute`                                                          |
 |  0.1% |    10 | `V8.ExecuteMicroSeconds`                                              |
 | <0.1% |     2 | `V8.CompileMicroSeconds`                                              |
-| <0.1% |     2 | `V8.GCIncrementalMarkingStart`                                        |
 | <0.1% |     2 | `V8.GC.Event.MainThread.Full.Finalize.Incremental.Regular`            |
 | <0.1% |     2 | `V8.GC.Event.MainThread.Full.Finalize.Incremental.Regular.Foreground` |
-| <0.1% |     1 | `V8.SnapshotDeserializeRoSpaceMicroSeconds`                           |
-| <0.1% |     1 | `V8.SnapshotDeserializeIsolateMicroSeconds`                           |
+| <0.1% |     2 | `V8.GCIncrementalMarkingStart`                                        |
 | <0.1% |     1 | `V8.SnapshotDeserializeContextMicroSeconds`                           |
+| <0.1% |     1 | `V8.SnapshotDeserializeIsolateMicroSeconds`                           |
+| <0.1% |     1 | `V8.SnapshotDeserializeRoSpaceMicroSeconds`                           |
 
 #### Categories
 

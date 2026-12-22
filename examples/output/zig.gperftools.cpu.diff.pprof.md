@@ -79,15 +79,15 @@ Functions with the largest increase in time spent within the function body, excl
 |      new |  +31.00ms |   0.0% → 0.5% |      0ms → 31.0ms |        0 → 31 | `compiler_rt.memcpy.copyLessThan16`                                     | `/opt/zig/lib/compiler_rt/memcpy.zig:67`          |
 |   +19.5% |  +30.00ms |   2.9% → 3.1% | 154.0ms → 184.0ms |     154 → 184 | `zig.tokenizer.Token.Tag.lexeme`                                        | `/opt/zig/lib/std/zig/tokenizer.zig:186`          |
 |    +2.2% |  +28.00ms | 23.8% → 21.8% |     1.26s → 1.29s | 1,258 → 1,286 | `zig.tokenizer.Tokenizer.next`                                          | `/opt/zig/lib/std/zig/tokenizer.zig:395 → 396`    |
-|  +216.7% |  +26.00ms |   0.2% → 0.6% |   12.0ms → 38.0ms |       12 → 38 | `zig.Parse.addNode`                                                     | `/opt/zig/lib/std/zig/Parse.zig:63`               |
 |      new |  +26.00ms |   0.0% → 0.4% |      0ms → 26.0ms |        0 → 26 | `mem.findPosLinear__anon_31435`                                         | `/opt/zig/lib/std/mem.zig:1443`                   |
+|  +216.7% |  +26.00ms |   0.2% → 0.6% |   12.0ms → 38.0ms |       12 → 38 | `zig.Parse.addNode`                                                     | `/opt/zig/lib/std/zig/Parse.zig:63`               |
 |   +15.2% |  +25.00ms |   3.1% → 3.2% | 164.0ms → 189.0ms |     164 → 189 | `zig.Ast.Render.renderSpace`                                            | `/opt/zig/lib/std/zig/Ast/Render.zig:2862 → 2738` |
 |   +10.8% |  +21.00ms |          3.7% | 194.0ms → 215.0ms |     194 → 215 | `zig.Ast.Render.tokenSliceForRender`                                    | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
 |  +111.1% |  +20.00ms |   0.3% → 0.6% |   18.0ms → 38.0ms |       18 → 38 | `zig.Ast.Render.AutoIndentingStream.applyIndent`                        | `/opt/zig/lib/std/zig/Ast/Render.zig:3671 → 3516` |
+|      new |  +19.00ms |   0.0% → 0.3% |      0ms → 19.0ms |        0 → 19 | `preadv`                                                                | `<unknown>`                                       |
 |  +172.7% |  +19.00ms |   0.2% → 0.5% |   11.0ms → 30.0ms |       11 → 30 | `zig.Parse.parseTypeExpr`                                               | `/opt/zig/lib/std/zig/Parse.zig:1693 → 1722`      |
 |   +57.6% |  +19.00ms |   0.6% → 0.9% |   33.0ms → 52.0ms |       33 → 52 | `zig.Parse.tokenTag`                                                    | `/opt/zig/lib/std/zig/Parse.zig:14`               |
-|      new |  +19.00ms |   0.0% → 0.3% |      0ms → 19.0ms |        0 → 19 | `preadv`                                                                | `<unknown>`                                       |
-|   +73.9% |  +17.00ms |   0.4% → 0.7% |   23.0ms → 40.0ms |       23 → 40 | `zig.Ast.parse`                                                         | `/opt/zig/lib/std/zig/Ast.zig:145`                |
+|      new |  +17.00ms |   0.0% → 0.3% |      0ms → 17.0ms |        0 → 17 | `compiler_rt.memcpy.copyFixedLength`                                    | `/opt/zig/lib/compiler_rt/memcpy.zig:149`         |
 | +1700.0% |  +17.00ms |  <0.1% → 0.3% |    1.0ms → 18.0ms |        1 → 18 | `zig.Ast.Render.renderExpressionComma`                                  | `/opt/zig/lib/std/zig/Ast/Render.zig:2786 → 2655` |
 
 ##### Standard library
@@ -104,16 +104,16 @@ Functions with the largest increase in time spent within the function body, excl
 |      new |  +31.00ms |   0.0% → 0.5% |      0ms → 31.0ms |        0 → 31 | `compiler_rt.memcpy.copyLessThan16`                                     | `/opt/zig/lib/compiler_rt/memcpy.zig:67`          |
 |   +19.5% |  +30.00ms |   2.9% → 3.1% | 154.0ms → 184.0ms |     154 → 184 | `zig.tokenizer.Token.Tag.lexeme`                                        | `/opt/zig/lib/std/zig/tokenizer.zig:186`          |
 |    +2.2% |  +28.00ms | 23.8% → 21.8% |     1.26s → 1.29s | 1,258 → 1,286 | `zig.tokenizer.Tokenizer.next`                                          | `/opt/zig/lib/std/zig/tokenizer.zig:395 → 396`    |
-|  +216.7% |  +26.00ms |   0.2% → 0.6% |   12.0ms → 38.0ms |       12 → 38 | `zig.Parse.addNode`                                                     | `/opt/zig/lib/std/zig/Parse.zig:63`               |
 |      new |  +26.00ms |   0.0% → 0.4% |      0ms → 26.0ms |        0 → 26 | `mem.findPosLinear__anon_31435`                                         | `/opt/zig/lib/std/mem.zig:1443`                   |
+|  +216.7% |  +26.00ms |   0.2% → 0.6% |   12.0ms → 38.0ms |       12 → 38 | `zig.Parse.addNode`                                                     | `/opt/zig/lib/std/zig/Parse.zig:63`               |
 |   +15.2% |  +25.00ms |   3.1% → 3.2% | 164.0ms → 189.0ms |     164 → 189 | `zig.Ast.Render.renderSpace`                                            | `/opt/zig/lib/std/zig/Ast/Render.zig:2862 → 2738` |
 |   +10.8% |  +21.00ms |          3.7% | 194.0ms → 215.0ms |     194 → 215 | `zig.Ast.Render.tokenSliceForRender`                                    | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
 |  +111.1% |  +20.00ms |   0.3% → 0.6% |   18.0ms → 38.0ms |       18 → 38 | `zig.Ast.Render.AutoIndentingStream.applyIndent`                        | `/opt/zig/lib/std/zig/Ast/Render.zig:3671 → 3516` |
 |  +172.7% |  +19.00ms |   0.2% → 0.5% |   11.0ms → 30.0ms |       11 → 30 | `zig.Parse.parseTypeExpr`                                               | `/opt/zig/lib/std/zig/Parse.zig:1693 → 1722`      |
 |   +57.6% |  +19.00ms |   0.6% → 0.9% |   33.0ms → 52.0ms |       33 → 52 | `zig.Parse.tokenTag`                                                    | `/opt/zig/lib/std/zig/Parse.zig:14`               |
-|   +73.9% |  +17.00ms |   0.4% → 0.7% |   23.0ms → 40.0ms |       23 → 40 | `zig.Ast.parse`                                                         | `/opt/zig/lib/std/zig/Ast.zig:145`                |
-| +1700.0% |  +17.00ms |  <0.1% → 0.3% |    1.0ms → 18.0ms |        1 → 18 | `zig.Ast.Render.renderExpressionComma`                                  | `/opt/zig/lib/std/zig/Ast/Render.zig:2786 → 2655` |
 |      new |  +17.00ms |   0.0% → 0.3% |      0ms → 17.0ms |        0 → 17 | `compiler_rt.memcpy.copyFixedLength`                                    | `/opt/zig/lib/compiler_rt/memcpy.zig:149`         |
+| +1700.0% |  +17.00ms |  <0.1% → 0.3% |    1.0ms → 18.0ms |        1 → 18 | `zig.Ast.Render.renderExpressionComma`                                  | `/opt/zig/lib/std/zig/Ast/Render.zig:2786 → 2655` |
+|   +73.9% |  +17.00ms |   0.4% → 0.7% |   23.0ms → 40.0ms |       23 → 40 | `zig.Ast.parse`                                                         | `/opt/zig/lib/std/zig/Ast.zig:145`                |
 
 ##### Native
 
@@ -123,19 +123,19 @@ Functions with the largest increase in time spent within the function body, excl
 |     new |  +7.00ms |  0.0% → 0.1% |     0ms → 7.0ms |   0 → 7 | `statx`          | `<unknown>`                            |
 | +125.0% |  +5.00ms |  0.1% → 0.2% |   4.0ms → 9.0ms |   4 → 9 | `close`          | `<unknown>`                            |
 |  +17.4% |  +4.00ms |  0.4% → 0.5% | 23.0ms → 27.0ms | 23 → 27 | `openat`         | `<unknown>`                            |
-|     new |  +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |   0 → 2 | `__libc_malloc`  | `<unknown>`                            |
 |     new |  +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |   0 → 2 | `0x91d0c`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  +50.0% |  +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |   2 → 3 | `cfree`          | `<unknown>`                            |
-|  +50.0% |  +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |   2 → 3 | `0x8ffd0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>`                            |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `mmap`           | `<unknown>`                            |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x910a0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x90da8`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |  +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |   0 → 2 | `__libc_malloc`  | `<unknown>`                            |
 |     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x8fac4`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `__sbrk`         | `<unknown>`                            |
-|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x91278`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x8fbf4`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  +50.0% |  +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |   2 → 3 | `0x8ffd0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x90da8`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x910a0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x91278`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `0x9d208`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>`                            |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `__sbrk`         | `<unknown>`                            |
+|  +50.0% |  +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |   2 → 3 | `cfree`          | `<unknown>`                            |
+|     new |  +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |   0 → 1 | `mmap`           | `<unknown>`                            |
 
 #### Improvements
 
@@ -157,12 +157,12 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -19.00ms |  0.4% → 0.0% |      19.0ms → 0ms |    19 → 0 | `zig.Parse.parseTypeExpr`                                                                            | `/opt/zig/lib/std/multi_array_list.zig:1693`      |
 | removed |  -16.00ms |  0.3% → 0.0% |      16.0ms → 0ms |    16 → 0 | `0x9e674`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |  -18.5% |  -15.00ms |  1.5% → 1.1% |   81.0ms → 66.0ms |   81 → 66 | `zig.Ast.tokenTag`                                                                                   | `/opt/zig/lib/std/zig/Ast.zig:88`                 |
-|  -16.2% |  -12.00ms |  1.4% → 1.1% |   74.0ms → 62.0ms |   74 → 62 | `zig.Ast.Render.renderExtraNewlineToken`                                                             | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
-|  -75.0% |  -12.00ms |  0.3% → 0.1% |    16.0ms → 4.0ms |    16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity`               | `/opt/zig/lib/std/multi_array_list.zig:482 → 533` |
+| removed |  -12.00ms |  0.2% → 0.0% |      12.0ms → 0ms |    12 → 0 | `0x9d100`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -12.00ms |  0.2% → 0.0% |      12.0ms → 0ms |    12 → 0 | `0x9d11c`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -12.00ms |  0.2% → 0.0% |      12.0ms → 0ms |    12 → 0 | `0x9d138`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -12.00ms |  0.2% → 0.0% |      12.0ms → 0ms |    12 → 0 | `0x9d184`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
-| removed |  -12.00ms |  0.2% → 0.0% |      12.0ms → 0ms |    12 → 0 | `0x9d100`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
+|  -75.0% |  -12.00ms |  0.3% → 0.1% |    16.0ms → 4.0ms |    16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity`               | `/opt/zig/lib/std/multi_array_list.zig:482 → 533` |
+|  -16.2% |  -12.00ms |  1.4% → 1.1% |   74.0ms → 62.0ms |   74 → 62 | `zig.Ast.Render.renderExtraNewlineToken`                                                             | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
 
 ##### Standard library
 
@@ -178,15 +178,15 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -21.00ms |  0.4% → 0.0% |      21.0ms → 0ms |    21 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureTotalCapacity`                | `/opt/zig/lib/std/math.zig:458`                   |
 | removed |  -19.00ms |  0.4% → 0.0% |      19.0ms → 0ms |    19 → 0 | `zig.Parse.parseTypeExpr`                                                                            | `/opt/zig/lib/std/multi_array_list.zig:1693`      |
 |  -18.5% |  -15.00ms |  1.5% → 1.1% |   81.0ms → 66.0ms |   81 → 66 | `zig.Ast.tokenTag`                                                                                   | `/opt/zig/lib/std/zig/Ast.zig:88`                 |
-|  -16.2% |  -12.00ms |  1.4% → 1.1% |   74.0ms → 62.0ms |   74 → 62 | `zig.Ast.Render.renderExtraNewlineToken`                                                             | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
 |  -75.0% |  -12.00ms |  0.3% → 0.1% |    16.0ms → 4.0ms |    16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity`               | `/opt/zig/lib/std/multi_array_list.zig:482 → 533` |
+|  -16.2% |  -12.00ms |  1.4% → 1.1% |   74.0ms → 62.0ms |   74 → 62 | `zig.Ast.Render.renderExtraNewlineToken`                                                             | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
 |  -18.3% |  -11.00ms |  1.1% → 0.8% |   60.0ms → 49.0ms |   60 → 49 | `zig.Ast.Render.renderToken`                                                                         | `/opt/zig/lib/std/zig/Ast/Render.zig:2844 → 2720` |
 |  -28.6% |  -10.00ms |  0.7% → 0.4% |   35.0ms → 25.0ms |   35 → 25 | `zig.Parse.parsePrimaryTypeExpr`                                                                     | `/opt/zig/lib/std/zig/Parse.zig:2445 → 2460`      |
 | removed |   -8.00ms |  0.2% → 0.0% |       8.0ms → 0ms |     8 → 0 | `os.linux.errnoFromSyscall`                                                                          | `/opt/zig/lib/std/os/linux.zig:577`               |
-|  -46.7% |   -7.00ms |  0.3% → 0.1% |    15.0ms → 8.0ms |    15 → 8 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set`                          | `/opt/zig/lib/std/multi_array_list.zig:96 → 113`  |
 | removed |   -7.00ms |  0.1% → 0.0% |       7.0ms → 0ms |     7 → 0 | `mem.indexOfPos__anon_23640`                                                                         | `/opt/zig/lib/std/mem.zig:1513`                   |
-|  -46.7% |   -7.00ms |  0.3% → 0.1% |    15.0ms → 8.0ms |    15 → 8 | `zig.Ast.tokensOnSameLine`                                                                           | `/opt/zig/lib/std/zig/Ast.zig:1313 → 1318`        |
+|  -46.7% |   -7.00ms |  0.3% → 0.1% |    15.0ms → 8.0ms |    15 → 8 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set`                          | `/opt/zig/lib/std/multi_array_list.zig:96 → 113`  |
 |  -87.5% |   -7.00ms | 0.2% → <0.1% |     8.0ms → 1.0ms |     8 → 1 | `zig.Ast.Render.renderExpression`                                                                    | `/opt/zig/lib/std/zig/Ast.zig:314`                |
+|  -46.7% |   -7.00ms |  0.3% → 0.1% |    15.0ms → 8.0ms |    15 → 8 | `zig.Ast.tokensOnSameLine`                                                                           | `/opt/zig/lib/std/zig/Ast.zig:1313 → 1318`        |
 | removed |   -6.00ms |  0.1% → 0.0% |       6.0ms → 0ms |     6 → 0 | `array_hash_map.ArrayHashMapUnmanaged.getIndexAdapted__anon_27752`                                   | `/opt/zig/lib/std/array_hash_map.zig:1053`        |
 
 ##### Native
@@ -197,22 +197,22 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -74.00ms |  1.4% → 0.0% |     74.0ms → 0ms |   74 → 0 | `0x9e670`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -26.00ms |  0.5% → 0.0% |     26.0ms → 0ms |   26 → 0 | `__read`         | `<unknown>`                            |
 | removed |  -16.00ms |  0.3% → 0.0% |     16.0ms → 0ms |   16 → 0 | `0x9e674`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d100`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d11c`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d138`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d184`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d100`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -7.00ms |  0.1% → 0.0% |      7.0ms → 0ms |    7 → 0 | `0x9d168`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d150`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d114`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d150`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -5.00ms |  0.1% → 0.0% |      5.0ms → 0ms |    5 → 0 | `0x9d210`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -4.00ms |  0.1% → 0.0% |      4.0ms → 0ms |    4 → 0 | `posix_memalign` | `<unknown>`                            |
 | removed |   -4.00ms |  0.1% → 0.0% |      4.0ms → 0ms |    4 → 0 | `0x9e580`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e678`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e5c0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -4.00ms |  0.1% → 0.0% |      4.0ms → 0ms |    4 → 0 | `posix_memalign` | `<unknown>`                            |
 | removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x90574`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d160`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d1b0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d220`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d160`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e5c0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e678`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 #### Lines
 
@@ -303,6 +303,13 @@ Lines with the largest change in contribution to each function's self time.
 | +27.2% | +28.00ms |  8.2% → 10.2% | 103.0ms → 131.0ms | 103 → 131 | `/opt/zig/lib/std/zig/tokenizer.zig:404 → 405`   |
 | +48.1% | +13.00ms |   2.1% → 3.1% |   27.0ms → 40.0ms |   27 → 40 | `/opt/zig/lib/std/zig/tokenizer.zig:419 → 420`   |
 
+##### `mem.findPosLinear__anon_31435` (`/opt/zig/lib/std/mem.zig:1443`)
+
+| Change |    Delta |            % |         Time | Samples | Location                        |
+| -----: | -------: | -----------: | -----------: | ------: | ------------------------------- |
+|    new | +25.00ms | 0.0% → 96.2% | 0ms → 25.0ms |  0 → 25 | `/opt/zig/lib/std/mem.zig:1447` |
+|    new |  +1.00ms |  0.0% → 3.8% |  0ms → 1.0ms |   0 → 1 | `/opt/zig/lib/std/mem.zig:1448` |
+
 ##### `zig.Parse.addNode` (`/opt/zig/lib/std/zig/Parse.zig:63`)
 
 |  Change |    Delta |             % |          Time | Samples | Location                            |
@@ -310,13 +317,6 @@ Lines with the largest change in contribution to each function's self time.
 |     new | +10.00ms |  0.0% → 26.3% |  0ms → 10.0ms |  0 → 10 | `/opt/zig/lib/std/zig/Parse.zig:65` |
 | +300.0% |  +6.00ms | 16.7% → 21.1% | 2.0ms → 8.0ms |   2 → 8 | `/opt/zig/lib/std/zig/Parse.zig:64` |
 |     new |  +2.00ms |   0.0% → 5.3% |   0ms → 2.0ms |   0 → 2 | `/opt/zig/lib/std/zig/Parse.zig:63` |
-
-##### `mem.findPosLinear__anon_31435` (`/opt/zig/lib/std/mem.zig:1443`)
-
-| Change |    Delta |            % |         Time | Samples | Location                        |
-| -----: | -------: | -----------: | -----------: | ------: | ------------------------------- |
-|    new | +25.00ms | 0.0% → 96.2% | 0ms → 25.0ms |  0 → 25 | `/opt/zig/lib/std/mem.zig:1447` |
-|    new |  +1.00ms |  0.0% → 3.8% |  0ms → 1.0ms |   0 → 1 | `/opt/zig/lib/std/mem.zig:1448` |
 
 ##### `zig.Ast.Render.renderSpace` (`/opt/zig/lib/std/zig/Ast/Render.zig:2738`)
 
@@ -362,12 +362,11 @@ Lines with the largest change in contribution to each function's self time.
 | -----: | -------: | -----: | --------------: | ------: | ----------------------------------- |
 | +57.6% | +19.00ms | 100.0% | 33.0ms → 52.0ms | 33 → 52 | `/opt/zig/lib/std/zig/Parse.zig:15` |
 
-##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
+##### `compiler_rt.memcpy.copyFixedLength` (`/opt/zig/lib/compiler_rt/memcpy.zig:149`)
 
-|  Change |    Delta |             % |            Time | Samples | Location                           |
-| ------: | -------: | ------------: | --------------: | ------: | ---------------------------------- |
-| +200.0% | +12.00ms | 26.1% → 45.0% |  6.0ms → 18.0ms |  6 → 18 | `/opt/zig/lib/std/zig/Ast.zig:155` |
-|  -11.8% |  -2.00ms | 73.9% → 37.5% | 17.0ms → 15.0ms | 17 → 15 | `/opt/zig/lib/std/zig/Ast.zig:158` |
+| Change |    Delta |             % |         Time | Samples | Location                                  |
+| -----: | -------: | ------------: | -----------: | ------: | ----------------------------------------- |
+|    new | +17.00ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `/opt/zig/lib/compiler_rt/memcpy.zig:170` |
 
 ##### `zig.Ast.Render.renderExpressionComma` (`/opt/zig/lib/std/zig/Ast/Render.zig:2655`)
 
@@ -376,11 +375,12 @@ Lines with the largest change in contribution to each function's self time.
 |     new | +16.00ms |  0.0% → 88.9% | 0ms → 16.0ms |  0 → 16 | `/opt/zig/lib/std/zig/Ast/Render.zig:2662` |
 | removed |  -1.00ms | 100.0% → 0.0% |  1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/zig/Ast/Render.zig:2788` |
 
-##### `compiler_rt.memcpy.copyFixedLength` (`/opt/zig/lib/compiler_rt/memcpy.zig:149`)
+##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
 
-| Change |    Delta |             % |         Time | Samples | Location                                  |
-| -----: | -------: | ------------: | -----------: | ------: | ----------------------------------------- |
-|    new | +17.00ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `/opt/zig/lib/compiler_rt/memcpy.zig:170` |
+|  Change |    Delta |             % |            Time | Samples | Location                           |
+| ------: | -------: | ------------: | --------------: | ------: | ---------------------------------- |
+| +200.0% | +12.00ms | 26.1% → 45.0% |  6.0ms → 18.0ms |  6 → 18 | `/opt/zig/lib/std/zig/Ast.zig:155` |
+|  -11.8% |  -2.00ms | 73.9% → 37.5% | 17.0ms → 15.0ms | 17 → 15 | `/opt/zig/lib/std/zig/Ast.zig:158` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -407,8 +407,8 @@ Lines with the largest change in contribution to each function's self time.
 | ------: | -------: | ------------: | ----------------: | --------: | -------------------------------------------- |
 |  -30.1% | -41.00ms | 47.4% → 41.3% |  136.0ms → 95.0ms |  136 → 95 | `/opt/zig/lib/std/static_string_map.zig:213` |
 |  -12.3% | -16.00ms | 45.3% → 49.6% | 130.0ms → 114.0ms | 130 → 114 | `/opt/zig/lib/std/static_string_map.zig:208` |
-| +100.0% |  +1.00ms |   0.3% → 0.9% |     1.0ms → 2.0ms |     1 → 2 | `/opt/zig/lib/std/static_string_map.zig:209` |
 |     new |  +1.00ms |   0.0% → 0.4% |       0ms → 1.0ms |     0 → 1 | `/opt/zig/lib/std/static_string_map.zig:206` |
+| +100.0% |  +1.00ms |   0.3% → 0.9% |     1.0ms → 2.0ms |     1 → 2 | `/opt/zig/lib/std/static_string_map.zig:209` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -447,6 +447,12 @@ Lines with the largest change in contribution to each function's self time.
 | -----: | ------: | ------------: | --------------: | ------: | --------------------------------- |
 | -16.3% | -8.00ms | 60.5% → 62.1% | 49.0ms → 41.0ms | 49 → 41 | `/opt/zig/lib/std/zig/Ast.zig:89` |
 
+##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:533`)
+
+| Change |    Delta |      % |           Time | Samples | Location                                          |
+| -----: | -------: | -----: | -------------: | ------: | ------------------------------------------------- |
+| -75.0% | -12.00ms | 100.0% | 16.0ms → 4.0ms |  16 → 4 | `/opt/zig/lib/std/multi_array_list.zig:483 → 534` |
+
 ##### `zig.Ast.Render.renderExtraNewlineToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:3080`)
 
 |  Change |    Delta |             % |            Time | Samples | Location                                          |
@@ -456,12 +462,6 @@ Lines with the largest change in contribution to each function's self time.
 | +250.0% | +10.00ms |  5.4% → 22.6% |  4.0ms → 14.0ms |  4 → 14 | `/opt/zig/lib/std/zig/Ast/Render.zig:3202 → 3102` |
 | removed |  -6.00ms |   8.1% → 0.0% |     6.0ms → 0ms |   6 → 0 | `/opt/zig/lib/std/zig/Ast/Render.zig:3180`        |
 |  -50.0% |  -2.00ms |   5.4% → 3.2% |   4.0ms → 2.0ms |   4 → 2 | `/opt/zig/lib/std/zig/Ast/Render.zig:3181 → 3081` |
-
-##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:533`)
-
-| Change |    Delta |      % |           Time | Samples | Location                                          |
-| -----: | -------: | -----: | -------------: | ------: | ------------------------------------------------- |
-| -75.0% | -12.00ms | 100.0% | 16.0ms → 4.0ms |  16 → 4 | `/opt/zig/lib/std/multi_array_list.zig:483 → 534` |
 
 ##### `zig.Ast.Render.renderToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:2720`)
 
@@ -478,10 +478,10 @@ Lines with the largest change in contribution to each function's self time.
 |  Change |   Delta |             % |            Time | Samples | Location                                     |
 | ------: | ------: | ------------: | --------------: | ------: | -------------------------------------------- |
 | removed | -3.00ms |   8.6% → 0.0% |     3.0ms → 0ms |   3 → 0 | `/opt/zig/lib/std/zig/Parse.zig:2445`        |
-|  +20.0% | +2.00ms | 28.6% → 48.0% | 10.0ms → 12.0ms | 10 → 12 | `/opt/zig/lib/std/zig/Parse.zig:2446 → 2461` |
 | removed | -2.00ms |   5.7% → 0.0% |     2.0ms → 0ms |   2 → 0 | `/opt/zig/lib/std/zig/Parse.zig:2545`        |
-|  +50.0% | +1.00ms |  5.7% → 12.0% |   2.0ms → 3.0ms |   2 → 3 | `/opt/zig/lib/std/zig/Parse.zig:2564 → 2579` |
+|  +20.0% | +2.00ms | 28.6% → 48.0% | 10.0ms → 12.0ms | 10 → 12 | `/opt/zig/lib/std/zig/Parse.zig:2446 → 2461` |
 | removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/zig/Parse.zig:2613`        |
+| removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/zig/Parse.zig:2656`        |
 
 ##### `os.linux.errnoFromSyscall` (`/opt/zig/lib/std/os/linux.zig:577`)
 
@@ -489,17 +489,17 @@ Lines with the largest change in contribution to each function's self time.
 | ------: | ------: | ------------: | ----------: | ------: | ----------------------------------- |
 | removed | -8.00ms | 100.0% → 0.0% | 8.0ms → 0ms |   8 → 0 | `/opt/zig/lib/std/os/linux.zig:579` |
 
-##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set` (`/opt/zig/lib/std/multi_array_list.zig:113`)
-
-| Change |   Delta |      % |           Time | Samples | Location                                          |
-| -----: | ------: | -----: | -------------: | ------: | ------------------------------------------------- |
-| -46.7% | -7.00ms | 100.0% | 15.0ms → 8.0ms |  15 → 8 | `/opt/zig/lib/std/multi_array_list.zig:103 → 120` |
-
 ##### `mem.indexOfPos__anon_23640` (`/opt/zig/lib/std/mem.zig:1513`)
 
 |  Change |   Delta |            % |        Time | Samples | Location                        |
 | ------: | ------: | -----------: | ----------: | ------: | ------------------------------- |
 | removed | -4.00ms | 57.1% → 0.0% | 4.0ms → 0ms |   4 → 0 | `/opt/zig/lib/std/mem.zig:1514` |
+
+##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set` (`/opt/zig/lib/std/multi_array_list.zig:113`)
+
+| Change |   Delta |      % |           Time | Samples | Location                                          |
+| -----: | ------: | -----: | -------------: | ------: | ------------------------------------------------- |
+| -46.7% | -7.00ms | 100.0% | 15.0ms → 8.0ms |  15 → 8 | `/opt/zig/lib/std/multi_array_list.zig:103 → 120` |
 
 ##### `zig.Ast.tokensOnSameLine` (`/opt/zig/lib/std/zig/Ast.zig:1318`)
 
@@ -534,9 +534,9 @@ Callers with the largest change in contribution to each function's self time. In
 | Change |     Delta |            % |          Time | Samples | Caller                                  | Location                                   |
 | -----: | --------: | -----------: | ------------: | ------: | --------------------------------------- | ------------------------------------------ |
 |    new | +133.00ms | 0.0% → 97.8% | 0ms → 133.0ms | 0 → 133 | `mem.findScalar__anon_6379`             | `/opt/zig/lib/std/mem.zig:1219`            |
-|    new |   +1.00ms |  0.0% → 0.7% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.renderToken`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2720` |
-|    new |   +1.00ms |  0.0% → 0.7% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.renderArrayInit`        | `/opt/zig/lib/std/zig/Ast/Render.zig:2110` |
 |    new |   +1.00ms |  0.0% → 0.7% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.isOneLineContainerDecl` | `/opt/zig/lib/std/zig/Ast/Render.zig:2316` |
+|    new |   +1.00ms |  0.0% → 0.7% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.renderArrayInit`        | `/opt/zig/lib/std/zig/Ast/Render.zig:2110` |
+|    new |   +1.00ms |  0.0% → 0.7% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.renderToken`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2720` |
 
 ##### `zig.Ast.Render.renderExpression` (`/opt/zig/lib/std/zig/Ast/Render.zig:314`)
 
@@ -545,8 +545,8 @@ Callers with the largest change in contribution to each function's self time. In
 |  +90.3% | +28.00ms | 23.7% → 28.0% | 31.0ms → 59.0ms | 31 → 59 | `zig.Ast.Render.renderExpression`           | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 |  +70.4% | +19.00ms | 20.6% → 21.8% | 27.0ms → 46.0ms | 27 → 46 | `zig.Ast.Render.renderParamList`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
 |     new | +10.00ms |   0.0% → 4.7% |    0ms → 10.0ms |  0 → 10 | `zig.Ast.Render.rendersMultiline`           | `/opt/zig/lib/std/zig/Ast/Render.zig:979`         |
-| +100.0% |  +8.00ms |   6.1% → 7.6% |  8.0ms → 16.0ms |  8 → 16 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
 |  +88.9% |  +8.00ms |   6.9% → 8.1% |  9.0ms → 17.0ms |  9 → 17 | `zig.Ast.Render.finishRenderBlock`          | `/opt/zig/lib/std/zig/Ast/Render.zig:1967 → 2023` |
+| +100.0% |  +8.00ms |   6.1% → 7.6% |  8.0ms → 16.0ms |  8 → 16 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_28815` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -560,8 +560,8 @@ Callers with the largest change in contribution to each function's self time. In
 |  Change |    Delta |             % |           Time | Samples | Caller                            | Location                                          |
 | ------: | -------: | ------------: | -------------: | ------: | --------------------------------- | ------------------------------------------------- |
 | +525.0% | +21.00ms | 10.5% → 28.7% | 4.0ms → 25.0ms |  4 → 25 | `zig.Ast.Render.renderExpression` | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
-| +128.6% |  +9.00ms |         18.4% | 7.0ms → 16.0ms |  7 → 16 | `zig.Ast.Render.renderParamList`  | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
 | +225.0% |  +9.00ms | 10.5% → 14.9% | 4.0ms → 13.0ms |  4 → 13 | `zig.Ast.Render.renderArrayInit`  | `/opt/zig/lib/std/zig/Ast/Render.zig:2067 → 2110` |
+| +128.6% |  +9.00ms |         18.4% | 7.0ms → 16.0ms |  7 → 16 | `zig.Ast.Render.renderParamList`  | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
 |     new |  +7.00ms |   0.0% → 8.0% |    0ms → 7.0ms |   0 → 7 | `zig.Ast.Render.renderStructInit` | `/opt/zig/lib/std/zig/Ast/Render.zig:1995 → 2051` |
 | removed |  -4.00ms |  10.5% → 0.0% |    4.0ms → 0ms |   4 → 0 | `zig.Ast.Render.rowSize`          | `/opt/zig/lib/std/zig/Ast/Render.zig:3402`        |
 
@@ -583,7 +583,7 @@ Callers with the largest change in contribution to each function's self time. In
 |  +600.0% |  +6.00ms |  8.3% → 14.9% |  1.0ms → 7.0ms |   1 → 7 | `zig.Ast.lastToken`               | `/opt/zig/lib/std/zig/Ast.zig:874 → 881`  |
 |   -60.0% |  -3.00ms |  41.7% → 4.3% |  5.0ms → 2.0ms |   5 → 2 | `zig.Ast.firstToken`              | `/opt/zig/lib/std/zig/Ast.zig:596 → 604`  |
 |  removed |  -1.00ms |   8.3% → 0.0% |    1.0ms → 0ms |   1 → 0 | `zig.Ast.callFull`                | `/opt/zig/lib/std/zig/Ast.zig:1993`       |
-|  removed |  -1.00ms |   8.3% → 0.0% |    1.0ms → 0ms |   1 → 0 | `zig.Ast.slice`                   | `/opt/zig/lib/std/zig/Ast.zig:1728`       |
+|      new |  +1.00ms |   0.0% → 2.1% |    0ms → 1.0ms |   0 → 1 | `zig.Ast.containerDeclTwo`        | `/opt/zig/lib/std/zig/Ast.zig:1763`       |
 
 ##### `compiler_rt.memcpy.copyLessThan16` (`/opt/zig/lib/compiler_rt/memcpy.zig:67`)
 
@@ -609,6 +609,12 @@ Callers with the largest change in contribution to each function's self time. In
 |    new |  +1.00ms |   0.0% → 0.1% |       0ms → 1.0ms |     0 → 1 | `start.callMain`                     | `/opt/zig/lib/std/start.zig:696`           |
 |    new |  +1.00ms |   0.0% → 0.1% |       0ms → 1.0ms |     0 → 1 | `zig.Ast.Render.tokenSliceForRender` | `/opt/zig/lib/std/zig/Ast/Render.zig:3168` |
 
+##### `mem.findPosLinear__anon_31435` (`/opt/zig/lib/std/mem.zig:1443`)
+
+| Change |    Delta |             % |         Time | Samples | Caller                    | Location                        |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ------------------------------- |
+|    new | +26.00ms | 0.0% → 100.0% | 0ms → 26.0ms |  0 → 26 | `mem.findPos__anon_31424` | `/opt/zig/lib/std/mem.zig:1536` |
+
 ##### `zig.Parse.addNode` (`/opt/zig/lib/std/zig/Parse.zig:63`)
 
 |  Change |   Delta |             % |            Time | Samples | Caller                           | Location                                     |
@@ -616,14 +622,8 @@ Callers with the largest change in contribution to each function's self time. In
 | +600.0% | +6.00ms |  8.3% → 18.4% |   1.0ms → 7.0ms |   1 → 7 | `zig.Parse.parseSuffixOp`        | `/opt/zig/lib/std/zig/Parse.zig:3219 → 3201` |
 |     new | +5.00ms |  0.0% → 13.2% |     0ms → 5.0ms |   0 → 5 | `zig.Parse.parsePrefixExpr`      | `/opt/zig/lib/std/zig/Parse.zig:1655 → 1682` |
 |  +40.0% | +4.00ms | 83.3% → 36.8% | 10.0ms → 14.0ms | 10 → 14 | `zig.Parse.parsePrimaryTypeExpr` | `/opt/zig/lib/std/zig/Parse.zig:2445 → 2460` |
-|     new | +3.00ms |   0.0% → 7.9% |     0ms → 3.0ms |   0 → 3 | `zig.Parse.parseVarDeclProto`    | `/opt/zig/lib/std/zig/Parse.zig:763 → 774`   |
 |     new | +3.00ms |   0.0% → 7.9% |     0ms → 3.0ms |   0 → 3 | `zig.Parse.parseTypeExpr`        | `/opt/zig/lib/std/zig/Parse.zig:1722`        |
-
-##### `mem.findPosLinear__anon_31435` (`/opt/zig/lib/std/mem.zig:1443`)
-
-| Change |    Delta |             % |         Time | Samples | Caller                    | Location                        |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ------------------------------- |
-|    new | +26.00ms | 0.0% → 100.0% | 0ms → 26.0ms |  0 → 26 | `mem.findPos__anon_31424` | `/opt/zig/lib/std/mem.zig:1536` |
+|     new | +3.00ms |   0.0% → 7.9% |     0ms → 3.0ms |   0 → 3 | `zig.Parse.parseVarDeclProto`    | `/opt/zig/lib/std/zig/Parse.zig:763 → 774`   |
 
 ##### `zig.Ast.Render.renderSpace` (`/opt/zig/lib/std/zig/Ast/Render.zig:2738`)
 
@@ -631,9 +631,9 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | -------: | ------------: | ----------------: | --------: | ------------------------------------- | ------------------------------------------------- |
 |  +11.6% | +16.00ms | 84.1% → 81.5% | 138.0ms → 154.0ms | 138 → 154 | `zig.Ast.Render.renderToken`          | `/opt/zig/lib/std/zig/Ast/Render.zig:2844 → 2720` |
 | +100.0% | +15.00ms |  9.1% → 15.9% |   15.0ms → 30.0ms |   15 → 30 | `zig.Ast.Render.renderExpression`     | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
-|  -66.7% |  -2.00ms |   1.8% → 0.5% |     3.0ms → 1.0ms |     3 → 1 | `zig.Ast.Render.renderContainerField` | `/opt/zig/lib/std/zig/Ast/Render.zig:1473 → 1577` |
 |  -50.0% |  -2.00ms |   2.4% → 1.1% |     4.0ms → 2.0ms |     4 → 2 | `zig.Ast.Render.renderArrayInit`      | `/opt/zig/lib/std/zig/Ast/Render.zig:2067 → 2110` |
-| removed |  -1.00ms |   0.6% → 0.0% |       1.0ms → 0ms |     1 → 0 | `zig.Ast.Render.renderIdentifier`     | `/opt/zig/lib/std/zig/Ast/Render.zig:2926`        |
+|  -66.7% |  -2.00ms |   1.8% → 0.5% |     3.0ms → 1.0ms |     3 → 1 | `zig.Ast.Render.renderContainerField` | `/opt/zig/lib/std/zig/Ast/Render.zig:1473 → 1577` |
+|     new |  +1.00ms |   0.0% → 0.5% |       0ms → 1.0ms |     0 → 1 | `zig.Ast.Render.finishRenderBlock`    | `/opt/zig/lib/std/zig/Ast/Render.zig:2023`        |
 
 ##### `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3168`)
 
@@ -653,6 +653,12 @@ Callers with the largest change in contribution to each function's self time. In
 | +200.0% |  +4.00ms | 11.1% → 15.8% |   2.0ms → 6.0ms |   2 → 6 | `zig.Ast.Render.AutoIndentingStream.writeByte`         | `/opt/zig/lib/std/zig/Ast/Render.zig:3511 → 3368` |
 |     new |  +1.00ms |   0.0% → 2.6% |     0ms → 1.0ms |   0 → 1 | `zig.Ast.Render.AutoIndentingStream.print__anon_31688` | `/opt/zig/lib/std/zig/Ast/Render.zig:3362`        |
 
+##### `preadv` (`<unknown>`)
+
+| Change |    Delta |             % |         Time | Samples | Caller                                | Location                                |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------------------- | --------------------------------------- |
+|    new | +19.00ms | 0.0% → 100.0% | 0ms → 19.0ms |  0 → 19 | `Io.Threaded.fileReadPositionalPosix` | `/opt/zig/lib/std/Io/Threaded.zig:9766` |
+
 ##### `zig.Parse.parseTypeExpr` (`/opt/zig/lib/std/zig/Parse.zig:1722`)
 
 |  Change |    Delta |             % |           Time | Samples | Caller                           | Location                                     |
@@ -668,20 +674,14 @@ Callers with the largest change in contribution to each function's self time. In
 |  +76.5% | +13.00ms | 51.5% → 57.7% | 17.0ms → 30.0ms | 17 → 30 | `zig.Parse.eatToken`         | `/opt/zig/lib/std/zig/Parse.zig:3692 → 3676` |
 |     new |  +4.00ms |   0.0% → 7.7% |     0ms → 4.0ms |   0 → 4 | `zig.Parse.parsePrefixExpr`  | `/opt/zig/lib/std/zig/Parse.zig:1655 → 1682` |
 |     new |  +4.00ms |   0.0% → 7.7% |     0ms → 4.0ms |   0 → 4 | `zig.Parse.parseTypeExpr`    | `/opt/zig/lib/std/zig/Parse.zig:1693 → 1722` |
-| removed |  -2.00ms |   6.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `zig.Parse.parsePrimaryExpr` | `/opt/zig/lib/std/zig/Parse.zig:1977`        |
 | +200.0% |  +2.00ms |   3.0% → 5.8% |   1.0ms → 3.0ms |   1 → 3 | `zig.Parse.parseBlock`       | `/opt/zig/lib/std/zig/Parse.zig:2079 → 2094` |
+| removed |  -2.00ms |   6.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `zig.Parse.parsePrimaryExpr` | `/opt/zig/lib/std/zig/Parse.zig:1977`        |
 
-##### `preadv` (`<unknown>`)
+##### `compiler_rt.memcpy.copyFixedLength` (`/opt/zig/lib/compiler_rt/memcpy.zig:149`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                                | Location                                |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------------------- | --------------------------------------- |
-|    new | +19.00ms | 0.0% → 100.0% | 0ms → 19.0ms |  0 → 19 | `Io.Threaded.fileReadPositionalPosix` | `/opt/zig/lib/std/Io/Threaded.zig:9766` |
-
-##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
-
-| Change |    Delta |      % |            Time | Samples | Caller         | Location                |
-| -----: | -------: | -----: | --------------: | ------: | -------------- | ----------------------- |
-| +73.9% | +17.00ms | 100.0% | 23.0ms → 40.0ms | 23 → 40 | `profile.main` | `./profile.zig:12 → 11` |
+| Change |    Delta |             % |         Time | Samples | Caller                          | Location                                  |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
+|    new | +17.00ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `compiler_rt.memcpy.copyRange4` | `/opt/zig/lib/compiler_rt/memcpy.zig:176` |
 
 ##### `zig.Ast.Render.renderExpressionComma` (`/opt/zig/lib/std/zig/Ast/Render.zig:2655`)
 
@@ -689,11 +689,11 @@ Callers with the largest change in contribution to each function's self time. In
 | -------: | -------: | -----: | -------------: | ------: | ------------------------------------- | ------------------------------------------------- |
 | +1700.0% | +17.00ms | 100.0% | 1.0ms → 18.0ms |  1 → 18 | `zig.Ast.Render.renderContainerField` | `/opt/zig/lib/std/zig/Ast/Render.zig:1473 → 1577` |
 
-##### `compiler_rt.memcpy.copyFixedLength` (`/opt/zig/lib/compiler_rt/memcpy.zig:149`)
+##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                          | Location                                  |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
-|    new | +17.00ms | 0.0% → 100.0% | 0ms → 17.0ms |  0 → 17 | `compiler_rt.memcpy.copyRange4` | `/opt/zig/lib/compiler_rt/memcpy.zig:176` |
+| Change |    Delta |      % |            Time | Samples | Caller         | Location                |
+| -----: | -------: | -----: | --------------: | ------: | -------------- | ----------------------- |
+| +73.9% | +17.00ms | 100.0% | 23.0ms → 40.0ms | 23 → 40 | `profile.main` | `./profile.zig:12 → 11` |
 
 ##### `statx` (`<unknown>`)
 
@@ -712,16 +712,10 @@ Callers with the largest change in contribution to each function's self time. In
 
 |  Change |    Delta |            % |         Time | Samples | Caller                         | Location                                |
 | ------: | -------: | -----------: | -----------: | ------: | ------------------------------ | --------------------------------------- |
-| removed | -21.00ms | 91.3% → 0.0% | 21.0ms → 0ms |  21 → 0 | `posix.openatZ`                | `/opt/zig/lib/std/posix.zig:1835`       |
 |     new | +21.00ms | 0.0% → 77.8% | 0ms → 21.0ms |  0 → 21 | `Io.Threaded.dirOpenFilePosix` | `/opt/zig/lib/std/Io/Threaded.zig:4789` |
+| removed | -21.00ms | 91.3% → 0.0% | 21.0ms → 0ms |  21 → 0 | `posix.openatZ`                | `/opt/zig/lib/std/posix.zig:1835`       |
 |     new |  +6.00ms | 0.0% → 22.2% |  0ms → 6.0ms |   0 → 6 | `Io.Threaded.dirOpenDirPosix`  | `/opt/zig/lib/std/Io/Threaded.zig:5237` |
 | removed |  -2.00ms |  8.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `fs.Dir.openFileZ`             | `/opt/zig/lib/std/fs/Dir.zig:855`       |
-
-##### `__libc_malloc` (`<unknown>`)
-
-| Change |   Delta |             % |        Time | Samples | Caller                        | Location                        |
-| -----: | ------: | ------------: | ----------: | ------: | ----------------------------- | ------------------------------- |
-|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `heap.c_allocator_impl.alloc` | `/opt/zig/lib/std/heap.zig:208` |
 
 ##### `0x91d0c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -729,11 +723,23 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
 |    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `__libc_realloc` | `<unknown>` |
 
-##### `cfree` (`<unknown>`)
+##### `__libc_malloc` (`<unknown>`)
 
-| Change |   Delta |      % |          Time | Samples | Caller                  | Location                                       |
-| -----: | ------: | -----: | ------------: | ------: | ----------------------- | ---------------------------------------------- |
-| +50.0% | +1.00ms | 100.0% | 2.0ms → 3.0ms |   2 → 3 | `mem.Allocator.rawFree` | `/opt/zig/lib/std/mem/Allocator.zig:146 → 159` |
+| Change |   Delta |             % |        Time | Samples | Caller                        | Location                        |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------------- | ------------------------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `heap.c_allocator_impl.alloc` | `/opt/zig/lib/std/heap.zig:208` |
+
+##### `0x8fac4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x8fbf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller  | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `cfree` | `<unknown>` |
 
 ##### `0x8ffd0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -742,17 +748,11 @@ Callers with the largest change in contribution to each function's self time. In
 |     new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `cfree`   | `<unknown>`                            |
 
-##### `__libc_realloc` (`<unknown>`)
+##### `0x90da8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                   | Location                                 |
-| -----: | ------: | ------------: | ----------: | ------: | ------------------------ | ---------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `mem.Allocator.rawRemap` | `/opt/zig/lib/std/mem/Allocator.zig:153` |
-
-##### `mmap` (`<unknown>`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x905db` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| Change |   Delta |             % |        Time | Samples | Caller          | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
 
 ##### `0x910a0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -760,17 +760,23 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
 
-##### `0x90da8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller          | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
-
-##### `0x8fac4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x91278` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b93` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9d208` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>` |
+
+##### `__libc_realloc` (`<unknown>`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                   | Location                                 |
+| -----: | ------: | ------------: | ----------: | ------: | ------------------------ | ---------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `mem.Allocator.rawRemap` | `/opt/zig/lib/std/mem/Allocator.zig:153` |
 
 ##### `__sbrk` (`<unknown>`)
 
@@ -778,23 +784,17 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | -------------------- | ----------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__default_morecore` | `<unknown>` |
 
-##### `0x91278` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `cfree` (`<unknown>`)
+
+| Change |   Delta |      % |          Time | Samples | Caller                  | Location                                       |
+| -----: | ------: | -----: | ------------: | ------: | ----------------------- | ---------------------------------------------- |
+| +50.0% | +1.00ms | 100.0% | 2.0ms → 3.0ms |   2 → 3 | `mem.Allocator.rawFree` | `/opt/zig/lib/std/mem/Allocator.zig:146 → 159` |
+
+##### `mmap` (`<unknown>`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b93` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x8fbf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller  | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `cfree` | `<unknown>` |
-
-##### `0x9d208` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x905db` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -821,7 +821,7 @@ Callers with the largest change in contribution to each function's self time. In
 | removed |  -8.00ms | 10.8% → 0.0% |  8.0ms → 0ms |   8 → 0 | `zig.Ast.parse`                                                                        | `/opt/zig/lib/std/zig/Ast.zig:145`          |
 | removed |  -4.00ms |  5.4% → 0.0% |  4.0ms → 0ms |   4 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482` |
 | removed |  -3.00ms |  4.1% → 0.0% |  3.0ms → 0ms |   3 → 0 | `multi_array_list.MultiArrayList(zig.Ast.Node).ensureUnusedCapacity`                   | `/opt/zig/lib/std/multi_array_list.zig:482` |
-| removed |  -2.00ms |  2.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.AlignedManaged(u8,null).initCapacity`                                      | `/opt/zig/lib/std/array_list.zig:55`        |
+| removed |  -2.00ms |  2.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u32,null).appendSlice`                                             | `/opt/zig/lib/std/array_list.zig:974`       |
 
 ##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
 
@@ -886,9 +886,9 @@ Callers with the largest change in contribution to each function's self time. In
 |  Change |    Delta |            % |         Time | Samples | Caller                           | Location                              |
 | ------: | -------: | -----------: | -----------: | ------: | -------------------------------- | ------------------------------------- |
 | removed | -16.00ms | 84.2% → 0.0% | 16.0ms → 0ms |  16 → 0 | `zig.Parse.parseCurlySuffixExpr` | `/opt/zig/lib/std/zig/Parse.zig:2239` |
-| removed |  -1.00ms |  5.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Parse.parsePrimaryExpr`     | `/opt/zig/lib/std/zig/Parse.zig:1977` |
 | removed |  -1.00ms |  5.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Parse.expectTypeExpr`       | `/opt/zig/lib/std/zig/Parse.zig:1961` |
 | removed |  -1.00ms |  5.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Parse.parseFnProto`         | `/opt/zig/lib/std/zig/Parse.zig:669`  |
+| removed |  -1.00ms |  5.3% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Parse.parsePrimaryExpr`     | `/opt/zig/lib/std/zig/Parse.zig:1977` |
 
 ##### `0x9e674` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -905,24 +905,15 @@ Callers with the largest change in contribution to each function's self time. In
 |  -22.9% | -8.00ms | 43.2% → 40.9% | 35.0ms → 27.0ms | 35 → 27 | `zig.Ast.tokenSlice`                 | `/opt/zig/lib/std/zig/Ast.zig:265 → 276`          |
 |  -50.0% | -4.00ms |   9.9% → 6.1% |   8.0ms → 4.0ms |   8 → 4 | `zig.Ast.Render.renderIdentifier`    | `/opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812` |
 | removed | -4.00ms |   4.9% → 0.0% |     4.0ms → 0ms |   4 → 0 | `zig.Ast.fullPtrTypeComponents`      | `/opt/zig/lib/std/zig/Ast.zig:2121`               |
-|  -11.8% | -2.00ms | 21.0% → 22.7% | 17.0ms → 15.0ms | 17 → 15 | `zig.Ast.Render.tokenSliceForRender` | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
 |     new | +2.00ms |   0.0% → 3.0% |     0ms → 2.0ms |   0 → 2 | `zig.Ast.Render.renderArrayInit`     | `/opt/zig/lib/std/zig/Ast/Render.zig:2110`        |
+|  -11.8% | -2.00ms | 21.0% → 22.7% | 17.0ms → 15.0ms | 17 → 15 | `zig.Ast.Render.tokenSliceForRender` | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
 
-##### `zig.Ast.Render.renderExtraNewlineToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:3080`)
+##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|  Change |    Delta |             % |            Time | Samples | Caller                              | Location                                          |
-| ------: | -------: | ------------: | --------------: | ------: | ----------------------------------- | ------------------------------------------------- |
-|  -20.3% | -12.00ms | 79.7% → 75.8% | 59.0ms → 47.0ms | 59 → 47 | `zig.Ast.Render.renderExtraNewline` | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
-| +300.0% |  +3.00ms |   1.4% → 6.5% |   1.0ms → 4.0ms |   1 → 4 | `zig.Ast.Render.renderDocComments`  | `/opt/zig/lib/std/zig/Ast/Render.zig:3208 → 3108` |
-| removed |  -3.00ms |   4.1% → 0.0% |     3.0ms → 0ms |   3 → 0 | `zig.Ast.Render.renderExpression`   | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
-|  +22.2% |  +2.00ms | 12.2% → 17.7% |  9.0ms → 11.0ms |  9 → 11 | `zig.Ast.Render.renderStructInit`   | `/opt/zig/lib/std/zig/Ast/Render.zig:1995 → 2051` |
-| removed |  -2.00ms |   2.7% → 0.0% |     2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.renderAsm`          | `/opt/zig/lib/std/zig/Ast/Render.zig:2594`        |
-
-##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:533`)
-
-| Change |    Delta |      % |           Time | Samples | Caller                                                                   | Location                                          |
-| -----: | -------: | -----: | -------------: | ------: | ------------------------------------------------------------------------ | ------------------------------------------------- |
-| -75.0% | -12.00ms | 100.0% | 16.0ms → 4.0ms |  16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).append` | `/opt/zig/lib/std/multi_array_list.zig:252 → 273` |
+|  Change |    Delta |            % |         Time | Samples | Caller                                             | Location                                   |
+| ------: | -------: | -----------: | -----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
+| removed | -10.00ms | 83.3% → 0.0% | 10.0ms → 0ms |  10 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+| removed |  -2.00ms | 16.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
 
 ##### `0x9d11c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -943,12 +934,21 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | -------: | ------------: | -----------: | ------: | --------------------------------------------- | ------------------------------------------ |
 | removed | -12.00ms | 100.0% → 0.0% | 12.0ms → 0ms |  12 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
-##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:533`)
 
-|  Change |    Delta |            % |         Time | Samples | Caller                                             | Location                                   |
-| ------: | -------: | -----------: | -----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
-| removed | -10.00ms | 83.3% → 0.0% | 10.0ms → 0ms |  10 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
-| removed |  -2.00ms | 16.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+| Change |    Delta |      % |           Time | Samples | Caller                                                                   | Location                                          |
+| -----: | -------: | -----: | -------------: | ------: | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| -75.0% | -12.00ms | 100.0% | 16.0ms → 4.0ms |  16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).append` | `/opt/zig/lib/std/multi_array_list.zig:252 → 273` |
+
+##### `zig.Ast.Render.renderExtraNewlineToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:3080`)
+
+|  Change |    Delta |             % |            Time | Samples | Caller                              | Location                                          |
+| ------: | -------: | ------------: | --------------: | ------: | ----------------------------------- | ------------------------------------------------- |
+|  -20.3% | -12.00ms | 79.7% → 75.8% | 59.0ms → 47.0ms | 59 → 47 | `zig.Ast.Render.renderExtraNewline` | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
+| +300.0% |  +3.00ms |   1.4% → 6.5% |   1.0ms → 4.0ms |   1 → 4 | `zig.Ast.Render.renderDocComments`  | `/opt/zig/lib/std/zig/Ast/Render.zig:3208 → 3108` |
+| removed |  -3.00ms |   4.1% → 0.0% |     3.0ms → 0ms |   3 → 0 | `zig.Ast.Render.renderExpression`   | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
+| removed |  -2.00ms |   2.7% → 0.0% |     2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.renderAsm`          | `/opt/zig/lib/std/zig/Ast/Render.zig:2594`        |
+|  +22.2% |  +2.00ms | 12.2% → 17.7% |  9.0ms → 11.0ms |  9 → 11 | `zig.Ast.Render.renderStructInit`   | `/opt/zig/lib/std/zig/Ast/Render.zig:1995 → 2051` |
 
 ##### `zig.Ast.Render.renderToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:2720`)
 
@@ -958,7 +958,7 @@ Callers with the largest change in contribution to each function's self time. In
 |  -75.0% | -6.00ms | 13.3% → 4.1% | 8.0ms → 2.0ms |   8 → 2 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
 | removed | -5.00ms |  8.3% → 0.0% |   5.0ms → 0ms |   5 → 0 | `zig.Ast.Render.renderFnProto`              | `/opt/zig/lib/std/zig/Ast/Render.zig:1660 → 1766` |
 |  -50.0% | -4.00ms | 13.3% → 8.2% | 8.0ms → 4.0ms |   8 → 4 | `zig.Ast.Render.renderParamList`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
-| removed | -3.00ms |  5.0% → 0.0% |   3.0ms → 0ms |   3 → 0 | `zig.Ast.Render.renderSlice`                | `/opt/zig/lib/std/zig/Ast/Render.zig:1043 → 1155` |
+|     new | +3.00ms |  0.0% → 6.1% |   0ms → 3.0ms |   0 → 3 | `zig.Ast.Render.renderPtrType`              | `/opt/zig/lib/std/zig/Ast/Render.zig:954 → 1037`  |
 
 ##### `zig.Parse.parsePrimaryTypeExpr` (`/opt/zig/lib/std/zig/Parse.zig:2460`)
 
@@ -970,8 +970,14 @@ Callers with the largest change in contribution to each function's self time. In
 
 |  Change |   Delta |            % |        Time | Samples | Caller                                   | Location                           |
 | ------: | ------: | -----------: | ----------: | ------: | ---------------------------------------- | ---------------------------------- |
-| removed | -4.00ms | 50.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `fs.File.stat`                           | `/opt/zig/lib/std/fs/File.zig:512` |
 | removed | -4.00ms | 50.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `fs.Dir.Iterator__struct_2193.nextLinux` | `/opt/zig/lib/std/fs/Dir.zig:373`  |
+| removed | -4.00ms | 50.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `fs.File.stat`                           | `/opt/zig/lib/std/fs/File.zig:512` |
+
+##### `mem.indexOfPos__anon_23640` (`/opt/zig/lib/std/mem.zig:1513`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                    | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ------------------------------- |
+| removed | -7.00ms | 100.0% → 0.0% | 7.0ms → 0ms |   7 → 0 | `mem.indexOf__anon_18425` | `/opt/zig/lib/std/mem.zig:1407` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set` (`/opt/zig/lib/std/multi_array_list.zig:113`)
 
@@ -979,11 +985,15 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | -------------: | ------: | --------------------------------------------------------------------- | ------------------------------------------------- |
 | -46.7% | -7.00ms | 100.0% | 15.0ms → 8.0ms |  15 → 8 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).set` | `/opt/zig/lib/std/multi_array_list.zig:241 → 260` |
 
-##### `mem.indexOfPos__anon_23640` (`/opt/zig/lib/std/mem.zig:1513`)
+##### `zig.Ast.Render.renderExpression` (`/opt/zig/lib/std/zig/Ast.zig:314`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller                    | Location                        |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ------------------------------- |
-| removed | -7.00ms | 100.0% → 0.0% | 7.0ms → 0ms |   7 → 0 | `mem.indexOf__anon_18425` | `/opt/zig/lib/std/mem.zig:1407` |
+|  Change |   Delta |              % |          Time | Samples | Caller                                      | Location                                          |
+| ------: | ------: | -------------: | ------------: | ------: | ------------------------------------------- | ------------------------------------------------- |
+| removed | -2.00ms |   25.0% → 0.0% |   2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.finishRenderBlock`          | `/opt/zig/lib/std/zig/Ast/Render.zig:1967`        |
+|  -66.7% | -2.00ms | 37.5% → 100.0% | 3.0ms → 1.0ms |   3 → 1 | `zig.Ast.Render.renderParamList`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
+| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`           | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
+| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpressionFixup`      | `/opt/zig/lib/std/zig/Ast/Render.zig:924`         |
+| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140`        |
 
 ##### `zig.Ast.tokensOnSameLine` (`/opt/zig/lib/std/zig/Ast.zig:1318`)
 
@@ -993,16 +1003,6 @@ Callers with the largest change in contribution to each function's self time. In
 |  +66.7% | +2.00ms | 20.0% → 62.5% | 3.0ms → 5.0ms |   3 → 5 | `zig.Ast.Render.renderExpression`           | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 |  -33.3% | -1.00ms | 20.0% → 25.0% | 3.0ms → 2.0ms |   3 → 2 | `zig.Ast.Render.renderArrayInit`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2067 → 2110` |
 |  -50.0% | -1.00ms | 13.3% → 12.5% | 2.0ms → 1.0ms |   2 → 1 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
-
-##### `zig.Ast.Render.renderExpression` (`/opt/zig/lib/std/zig/Ast.zig:314`)
-
-|  Change |   Delta |              % |          Time | Samples | Caller                                      | Location                                          |
-| ------: | ------: | -------------: | ------------: | ------: | ------------------------------------------- | ------------------------------------------------- |
-|  -66.7% | -2.00ms | 37.5% → 100.0% | 3.0ms → 1.0ms |   3 → 1 | `zig.Ast.Render.renderParamList`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
-| removed | -2.00ms |   25.0% → 0.0% |   2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.finishRenderBlock`          | `/opt/zig/lib/std/zig/Ast/Render.zig:1967`        |
-| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpressionFixup`      | `/opt/zig/lib/std/zig/Ast/Render.zig:924`         |
-| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140`        |
-| removed | -1.00ms |   12.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`           | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 
 ##### `array_hash_map.ArrayHashMapUnmanaged.getIndexAdapted__anon_27752` (`/opt/zig/lib/std/array_hash_map.zig:1053`)
 
@@ -1016,12 +1016,6 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
 | removed | -7.00ms | 100.0% → 0.0% | 7.0ms → 0ms |   7 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
-##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
-| removed | -6.00ms | 100.0% → 0.0% | 6.0ms → 0ms |   6 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
-
 ##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |            % |        Time | Samples | Caller                                        | Location                                   |
@@ -1029,11 +1023,26 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -5.00ms | 83.3% → 0.0% | 5.0ms → 0ms |   5 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 | removed | -1.00ms | 16.7% → 0.0% | 1.0ms → 0ms |   1 → 0 | `Io.Writer.print__anon_4254`                  | `/opt/zig/lib/std/Io/Writer.zig:593`       |
 
+##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
+| removed | -6.00ms | 100.0% → 0.0% | 6.0ms → 0ms |   6 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+
 ##### `0x9d210` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                                             | Location                               |
 | ------: | ------: | ------------: | ----------: | ------: | -------------------------------------------------- | -------------------------------------- |
 | removed | -5.00ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241` |
+
+##### `0x9e580` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
+| ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `start.callMain`                                   | `/opt/zig/lib/std/start.zig:613`           |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent`   | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`                  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
 
 ##### `posix_memalign` (`<unknown>`)
 
@@ -1041,32 +1050,17 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | ------------------------ | ---------------------------------------- |
 | removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `mem.Allocator.rawAlloc` | `/opt/zig/lib/std/mem/Allocator.zig:128` |
 
-##### `0x9e580` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
-| ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `start.callMain`                                   | `/opt/zig/lib/std/start.zig:613`           |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`                  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent`   | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
-
-##### `0x9e678` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                                                                 | Location                                    |
-| ------: | ------: | ------------: | ----------: | ------: | -------------------------------------------------------------------------------------- | ------------------------------------------- |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482` |
-
-##### `0x9e5c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                           | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------------------------------ | ------------------------------------------ |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent` | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
-
 ##### `0x90574` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9d160` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
 ##### `0x9d1b0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1079,14 +1073,20 @@ Callers with the largest change in contribution to each function's self time. In
 
 |  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
 | ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
-##### `0x9d160` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x9e5c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+|  Change |   Delta |             % |        Time | Samples | Caller                                           | Location                                   |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------------------------------ | ------------------------------------------ |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent` | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
+
+##### `0x9e678` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                                                                                 | Location                                    |
+| ------: | ------: | ------------: | ----------: | ------: | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482` |
 
 ### Total time
 
@@ -1101,17 +1101,17 @@ Functions with the largest increase in time spent within the function and its ca
 | +9019.4% |   +2.796s |   0.6% → 48.0% |   31.0ms → 2.83s |    31 → 2,827 | `zig.Ast.Render.renderBlock`                         | `/opt/zig/lib/std/zig/Ast/Render.zig:1942 → 1998` |
 |      new | +768.00ms |   0.0% → 13.0% |    0ms → 768.0ms |       0 → 768 | `zig.Ast.parseTokens`                                | `/opt/zig/lib/std/zig/Ast.zig:168`                |
 |   +11.6% | +611.00ms | 99.8% → 100.0% |    5.28s → 5.89s | 5,276 → 5,887 | `profile.main`                                       | `./profile.zig:12 → 11`                           |
-|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMain`                                     | `/opt/zig/lib/std/start.zig:613 → 696`            |
-|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs`                             | `/opt/zig/lib/std/start.zig:580 → 629`            |
-|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `main`                                               | `/opt/zig/lib/std/start.zig:590 → 641`            |
 |   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `0x27743`                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `__libc_start_main`                                  | `<unknown>`                                       |
 |   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `_start`                                             | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
+|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `main`                                               | `/opt/zig/lib/std/start.zig:590 → 641`            |
+|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMain`                                     | `/opt/zig/lib/std/start.zig:613 → 696`            |
+|   +11.4% | +601.00ms |         100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs`                             | `/opt/zig/lib/std/start.zig:580 → 629`            |
 |   +34.0% | +393.00ms |  21.8% → 26.3% |    1.16s → 1.55s | 1,155 → 1,548 | `zig.Ast.parse`                                      | `/opt/zig/lib/std/zig/Ast.zig:145`                |
 |      new | +365.00ms |    0.0% → 6.2% |    0ms → 365.0ms |       0 → 365 | `memset`                                             | `/opt/zig/lib/compiler_rt.zig:677`                |
 |      new | +295.00ms |    0.0% → 5.0% |    0ms → 295.0ms |       0 → 295 | `mem.Allocator.allocBytesWithAlignment__anon_10001`  | `/opt/zig/lib/std/mem/Allocator.zig:289`          |
-|      new | +291.00ms |    0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.allocWithSizeAndAlignment__anon_9851` | `/opt/zig/lib/std/mem/Allocator.zig:278`          |
 |      new | +291.00ms |    0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.alignedAlloc__anon_9848`              | `/opt/zig/lib/std/mem/Allocator.zig:255`          |
+|      new | +291.00ms |    0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.allocWithSizeAndAlignment__anon_9851` | `/opt/zig/lib/std/mem/Allocator.zig:278`          |
 | +1806.3% | +289.00ms |    0.3% → 5.2% | 16.0ms → 305.0ms |      16 → 305 | `mem.Allocator.allocAdvancedWithRetAddr`             | `/opt/zig/lib/std/mem/Allocator.zig:248 → 265`    |
 |    +6.3% | +244.00ms |  73.2% → 69.9% |    3.87s → 4.11s | 3,870 → 4,114 | `zig.Ast.Render.renderExpression`                    | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 | +1013.6% | +223.00ms |    0.4% → 4.2% | 22.0ms → 245.0ms |      22 → 245 | `zig.Ast.Render.renderFor`                           | `/opt/zig/lib/std/zig/Ast/Render.zig:1403 → 1522` |
@@ -1125,15 +1125,15 @@ Functions with the largest increase in time spent within the function and its ca
 | -------: | --------: | ------------: | ---------------: | ------------: | ------------------------------------------------------------------- | ------------------------------------------------- |
 | +9019.4% |   +2.796s |  0.6% → 48.0% |   31.0ms → 2.83s |    31 → 2,827 | `zig.Ast.Render.renderBlock`                                        | `/opt/zig/lib/std/zig/Ast/Render.zig:1942 → 1998` |
 |      new | +768.00ms |  0.0% → 13.0% |    0ms → 768.0ms |       0 → 768 | `zig.Ast.parseTokens`                                               | `/opt/zig/lib/std/zig/Ast.zig:168`                |
+|   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `_start`                                                            | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
+|   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `main`                                                              | `/opt/zig/lib/std/start.zig:590 → 641`            |
 |   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMain`                                                    | `/opt/zig/lib/std/start.zig:613 → 696`            |
 |   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs`                                            | `/opt/zig/lib/std/start.zig:580 → 629`            |
-|   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `main`                                                              | `/opt/zig/lib/std/start.zig:590 → 641`            |
-|   +11.4% | +601.00ms |        100.0% |    5.29s → 5.89s | 5,287 → 5,888 | `_start`                                                            | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
 |   +34.0% | +393.00ms | 21.8% → 26.3% |    1.16s → 1.55s | 1,155 → 1,548 | `zig.Ast.parse`                                                     | `/opt/zig/lib/std/zig/Ast.zig:145`                |
 |      new | +365.00ms |   0.0% → 6.2% |    0ms → 365.0ms |       0 → 365 | `memset`                                                            | `/opt/zig/lib/compiler_rt.zig:677`                |
 |      new | +295.00ms |   0.0% → 5.0% |    0ms → 295.0ms |       0 → 295 | `mem.Allocator.allocBytesWithAlignment__anon_10001`                 | `/opt/zig/lib/std/mem/Allocator.zig:289`          |
-|      new | +291.00ms |   0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.allocWithSizeAndAlignment__anon_9851`                | `/opt/zig/lib/std/mem/Allocator.zig:278`          |
 |      new | +291.00ms |   0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.alignedAlloc__anon_9848`                             | `/opt/zig/lib/std/mem/Allocator.zig:255`          |
+|      new | +291.00ms |   0.0% → 4.9% |    0ms → 291.0ms |       0 → 291 | `mem.Allocator.allocWithSizeAndAlignment__anon_9851`                | `/opt/zig/lib/std/mem/Allocator.zig:278`          |
 | +1806.3% | +289.00ms |   0.3% → 5.2% | 16.0ms → 305.0ms |      16 → 305 | `mem.Allocator.allocAdvancedWithRetAddr`                            | `/opt/zig/lib/std/mem/Allocator.zig:248 → 265`    |
 |    +6.3% | +244.00ms | 73.2% → 69.9% |    3.87s → 4.11s | 3,870 → 4,114 | `zig.Ast.Render.renderExpression`                                   | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 | +1013.6% | +223.00ms |   0.4% → 4.2% | 22.0ms → 245.0ms |      22 → 245 | `zig.Ast.Render.renderFor`                                          | `/opt/zig/lib/std/zig/Ast/Render.zig:1403 → 1522` |
@@ -1153,21 +1153,21 @@ Functions with the largest increase in time spent within the function and its ca
 |     new |  +26.00ms |  0.0% → 0.4% |    0ms → 26.0ms |        0 → 26 | `__libc_realloc`    | `<unknown>`                            |
 |     new |  +19.00ms |  0.0% → 0.3% |    0ms → 19.0ms |        0 → 19 | `preadv`            | `<unknown>`                            |
 |     new |   +7.00ms |  0.0% → 0.1% |     0ms → 7.0ms |         0 → 7 | `statx`             | `<unknown>`                            |
-| +125.0% |   +5.00ms |  0.1% → 0.2% |   4.0ms → 9.0ms |         4 → 9 | `close`             | `<unknown>`                            |
 |     new |   +5.00ms |  0.0% → 0.1% |     0ms → 5.0ms |         0 → 5 | `0x91bfb`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| +125.0% |   +5.00ms |  0.1% → 0.2% |   4.0ms → 9.0ms |         4 → 9 | `close`             | `<unknown>`                            |
 |  +17.4% |   +4.00ms |  0.4% → 0.5% | 23.0ms → 27.0ms |       23 → 27 | `openat`            | `<unknown>`                            |
-|     new |   +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |         0 → 2 | `0x91d0c`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |         0 → 2 | `0x91b93`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  +50.0% |   +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |         2 → 3 | `0x8ffd0`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x91c5f`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `mmap`              | `<unknown>`                            |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x905db`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x910a0`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x90da8`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +2.00ms | 0.0% → <0.1% |     0ms → 2.0ms |         0 → 2 | `0x91d0c`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x8fac4`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `__sbrk`            | `<unknown>`                            |
-|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x91278`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x8fbf4`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  +50.0% |   +1.00ms | <0.1% → 0.1% |   2.0ms → 3.0ms |         2 → 3 | `0x8ffd0`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x905db`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x90da8`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x910a0`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x91278`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x91c5f`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `0x9d208`           | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |         0 → 1 | `__sbrk`            | `<unknown>`                            |
 
 #### Improvements
 
@@ -1190,8 +1190,8 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed |  -88.00ms |   1.7% → 0.0% |      88.0ms → 0ms |        88 → 0 | `mem.indexOfPosLinear__anon_26200`                                      | `/opt/zig/lib/std/mem.zig:1426`                   |
 | removed |  -74.00ms |   1.4% → 0.0% |      74.0ms → 0ms |        74 → 0 | `0x9e670`                                                               | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |   -4.6% |  -70.00ms | 28.7% → 24.6% |     1.52s → 1.45s | 1,516 → 1,446 | `zig.Ast.Render.tokenSliceForRender`                                    | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
-|  -26.6% |  -64.00ms |   4.6% → 3.0% | 241.0ms → 177.0ms |     241 → 177 | `zig.Ast.Render.renderExtraNewline`                                     | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
 | removed |  -64.00ms |   1.2% → 0.0% |      64.0ms → 0ms |        64 → 0 | `mem.indexOfScalarPos__anon_8996`                                       | `/opt/zig/lib/std/mem.zig:1258`                   |
+|  -26.6% |  -64.00ms |   4.6% → 3.0% | 241.0ms → 177.0ms |     241 → 177 | `zig.Ast.Render.renderExtraNewline`                                     | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
 | removed |  -62.00ms |   1.2% → 0.0% |      62.0ms → 0ms |        62 → 0 | `mem.eql__anon_3429`                                                    | `/opt/zig/lib/std/mem.zig:693`                    |
 | removed |  -62.00ms |   1.2% → 0.0% |      62.0ms → 0ms |        62 → 0 | `mem.indexOfScalar__anon_5905`                                          | `/opt/zig/lib/std/mem.zig:1244`                   |
 |   -4.1% |  -60.00ms | 27.7% → 23.8% |     1.46s → 1.40s | 1,462 → 1,402 | `zig.Ast.Render.renderIdentifier`                                       | `/opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812` |
@@ -1213,8 +1213,8 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -43.4% |  -89.00ms |   3.9% → 2.0% | 205.0ms → 116.0ms |     205 → 116 | `zig.Ast.firstToken`                                                    | `/opt/zig/lib/std/zig/Ast.zig:596 → 604`          |
 | removed |  -88.00ms |   1.7% → 0.0% |      88.0ms → 0ms |        88 → 0 | `mem.indexOfPosLinear__anon_26200`                                      | `/opt/zig/lib/std/mem.zig:1426`                   |
 |   -4.6% |  -70.00ms | 28.7% → 24.6% |     1.52s → 1.45s | 1,516 → 1,446 | `zig.Ast.Render.tokenSliceForRender`                                    | `/opt/zig/lib/std/zig/Ast/Render.zig:3268 → 3168` |
-|  -26.6% |  -64.00ms |   4.6% → 3.0% | 241.0ms → 177.0ms |     241 → 177 | `zig.Ast.Render.renderExtraNewline`                                     | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
 | removed |  -64.00ms |   1.2% → 0.0% |      64.0ms → 0ms |        64 → 0 | `mem.indexOfScalarPos__anon_8996`                                       | `/opt/zig/lib/std/mem.zig:1258`                   |
+|  -26.6% |  -64.00ms |   4.6% → 3.0% | 241.0ms → 177.0ms |     241 → 177 | `zig.Ast.Render.renderExtraNewline`                                     | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
 | removed |  -62.00ms |   1.2% → 0.0% |      62.0ms → 0ms |        62 → 0 | `mem.eql__anon_3429`                                                    | `/opt/zig/lib/std/mem.zig:693`                    |
 | removed |  -62.00ms |   1.2% → 0.0% |      62.0ms → 0ms |        62 → 0 | `mem.indexOfScalar__anon_5905`                                          | `/opt/zig/lib/std/mem.zig:1244`                   |
 |   -4.1% |  -60.00ms | 27.7% → 23.8% |     1.46s → 1.40s | 1,462 → 1,402 | `zig.Ast.Render.renderIdentifier`                                       | `/opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812` |
@@ -1230,21 +1230,21 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed |  -26.00ms |  0.5% → 0.0% |     26.0ms → 0ms |   26 → 0 | `__read`         | `<unknown>`                            |
 | removed |  -16.00ms |  0.3% → 0.0% |     16.0ms → 0ms |   16 → 0 | `0x9e674`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -14.00ms |  0.3% → 0.0% |     14.0ms → 0ms |   14 → 0 | `posix_memalign` | `<unknown>`                            |
+| removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d100`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d11c`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d138`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d184`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |  -12.00ms |  0.2% → 0.0% |     12.0ms → 0ms |   12 → 0 | `0x9d100`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -7.00ms |  0.1% → 0.0% |      7.0ms → 0ms |    7 → 0 | `0x9d168`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d150`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d114`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -6.00ms |  0.1% → 0.0% |      6.0ms → 0ms |    6 → 0 | `0x9d150`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -5.00ms |  0.1% → 0.0% |      5.0ms → 0ms |    5 → 0 | `0x9d210`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  -40.0% |   -4.00ms |  0.2% → 0.1% |   10.0ms → 6.0ms |   10 → 6 | `__libc_malloc`  | `<unknown>`                            |
 | removed |   -4.00ms |  0.1% → 0.0% |      4.0ms → 0ms |    4 → 0 | `0x9e580`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  -40.0% |   -4.00ms |  0.2% → 0.1% |   10.0ms → 6.0ms |   10 → 6 | `__libc_malloc`  | `<unknown>`                            |
 |  -15.0% |   -3.00ms |  0.4% → 0.3% |  20.0ms → 17.0ms |  20 → 17 | `cfree`          | `<unknown>`                            |
-| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e678`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9e5c0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x90574`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d160`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d1b0`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |      2.0ms → 0ms |    2 → 0 | `0x9d220`        | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 #### Callers
 
@@ -1268,24 +1268,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | --------: | -----: | ------------: | ------------: | ---------------- | -------------------------------------- |
 | +11.6% | +611.00ms | 100.0% | 5.28s → 5.89s | 5,276 → 5,887 | `start.callMain` | `/opt/zig/lib/std/start.zig:613 → 696` |
 
-##### `start.callMain` (`/opt/zig/lib/std/start.zig:696`)
-
-| Change |     Delta |      % |          Time |       Samples | Caller                   | Location                               |
-| -----: | --------: | -----: | ------------: | ------------: | ------------------------ | -------------------------------------- |
-| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580 → 629` |
-
-##### `start.callMainWithArgs` (`/opt/zig/lib/std/start.zig:629`)
-
-| Change |     Delta |      % |          Time |       Samples | Caller | Location                               |
-| -----: | --------: | -----: | ------------: | ------------: | ------ | -------------------------------------- |
-| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `main` | `/opt/zig/lib/std/start.zig:590 → 641` |
-
-##### `main` (`/opt/zig/lib/std/start.zig:641`)
-
-| Change |     Delta |      % |          Time |       Samples | Caller    | Location                               |
-| -----: | --------: | -----: | ------------: | ------------: | --------- | -------------------------------------- |
-| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |     Delta |      % |          Time |       Samples | Caller              | Location    |
@@ -1297,6 +1279,24 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |     Delta |      % |          Time |       Samples | Caller   | Location                                          |
 | -----: | --------: | -----: | ------------: | ------------: | -------- | ------------------------------------------------- |
 | +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `_start` | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
+
+##### `main` (`/opt/zig/lib/std/start.zig:641`)
+
+| Change |     Delta |      % |          Time |       Samples | Caller    | Location                               |
+| -----: | --------: | -----: | ------------: | ------------: | --------- | -------------------------------------- |
+| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `start.callMain` (`/opt/zig/lib/std/start.zig:696`)
+
+| Change |     Delta |      % |          Time |       Samples | Caller                   | Location                               |
+| -----: | --------: | -----: | ------------: | ------------: | ------------------------ | -------------------------------------- |
+| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580 → 629` |
+
+##### `start.callMainWithArgs` (`/opt/zig/lib/std/start.zig:629`)
+
+| Change |     Delta |      % |          Time |       Samples | Caller | Location                               |
+| -----: | --------: | -----: | ------------: | ------------: | ------ | -------------------------------------- |
+| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `main` | `/opt/zig/lib/std/start.zig:590 → 641` |
 
 ##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
 
@@ -1321,18 +1321,18 @@ Callers with the largest change in contribution to each function's total time. I
 |    new | +291.00ms | 0.0% → 98.6% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocWithSizeAndAlignment__anon_9851`  | `/opt/zig/lib/std/mem/Allocator.zig:278` |
 |    new |   +4.00ms |  0.0% → 1.4% |   0ms → 4.0ms |   0 → 4 | `mem.Allocator.allocWithSizeAndAlignment__anon_32916` | `/opt/zig/lib/std/mem/Allocator.zig:278` |
 
-##### `mem.Allocator.allocWithSizeAndAlignment__anon_9851` (`/opt/zig/lib/std/mem/Allocator.zig:278`)
-
-| Change |     Delta |             % |          Time | Samples | Caller                                   | Location                                 |
-| -----: | --------: | ------------: | ------------: | ------: | ---------------------------------------- | ---------------------------------------- |
-|    new | +291.00ms | 0.0% → 100.0% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocAdvancedWithRetAddr` | `/opt/zig/lib/std/mem/Allocator.zig:265` |
-
 ##### `mem.Allocator.alignedAlloc__anon_9848` (`/opt/zig/lib/std/mem/Allocator.zig:255`)
 
 | Change |     Delta |            % |          Time | Samples | Caller                                                                        | Location                                    |
 | -----: | --------: | -----------: | ------------: | ------: | ----------------------------------------------------------------------------- | ------------------------------------------- |
 |    new | +185.00ms | 0.0% → 63.6% | 0ms → 185.0ms | 0 → 185 | `multi_array_list.MultiArrayList(zig.Ast.Node).setCapacity`                   | `/opt/zig/lib/std/multi_array_list.zig:540` |
 |    new | +106.00ms | 0.0% → 36.4% | 0ms → 106.0ms | 0 → 106 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).setCapacity` | `/opt/zig/lib/std/multi_array_list.zig:540` |
+
+##### `mem.Allocator.allocWithSizeAndAlignment__anon_9851` (`/opt/zig/lib/std/mem/Allocator.zig:278`)
+
+| Change |     Delta |             % |          Time | Samples | Caller                                   | Location                                 |
+| -----: | --------: | ------------: | ------------: | ------: | ---------------------------------------- | ---------------------------------------- |
+|    new | +291.00ms | 0.0% → 100.0% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocAdvancedWithRetAddr` | `/opt/zig/lib/std/mem/Allocator.zig:265` |
 
 ##### `mem.Allocator.allocAdvancedWithRetAddr` (`/opt/zig/lib/std/mem/Allocator.zig:265`)
 
@@ -1341,8 +1341,8 @@ Callers with the largest change in contribution to each function's total time. I
 |     new | +291.00ms | 0.0% → 95.4% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.alignedAlloc__anon_9848`  | `/opt/zig/lib/std/mem/Allocator.zig:255` |
 | removed |  -12.00ms | 75.0% → 0.0% |  12.0ms → 0ms |  12 → 0 | `mem.Allocator.alignedAlloc__anon_6559`  | `/opt/zig/lib/std/mem/Allocator.zig:238` |
 |     new |   +5.00ms |  0.0% → 1.6% |   0ms → 5.0ms |   0 → 5 | `mem.Allocator.alignedAlloc__anon_31630` | `/opt/zig/lib/std/mem/Allocator.zig:255` |
-|     new |   +3.00ms |  0.0% → 1.0% |   0ms → 3.0ms |   0 → 3 | `mem.Allocator.alloc__anon_31120`        | `/opt/zig/lib/std/mem/Allocator.zig:197` |
 |     new |   +3.00ms |  0.0% → 1.0% |   0ms → 3.0ms |   0 → 3 | `mem.Allocator.alignedAlloc__anon_35525` | `/opt/zig/lib/std/mem/Allocator.zig:255` |
+|     new |   +3.00ms |  0.0% → 1.0% |   0ms → 3.0ms |   0 → 3 | `mem.Allocator.alloc__anon_31120`        | `/opt/zig/lib/std/mem/Allocator.zig:197` |
 
 ##### `zig.Ast.Render.renderExpression` (`/opt/zig/lib/std/zig/Ast/Render.zig:314`)
 
@@ -1398,7 +1398,7 @@ Callers with the largest change in contribution to each function's total time. I
 |     new | +185.00ms | 0.0% → 89.4% |   0ms → 185.0ms | 0 → 185 | `zig.Ast.parseTokens`                                                | `/opt/zig/lib/std/zig/Ast.zig:168`                |
 |  +50.0% |   +6.00ms | 85.7% → 8.7% | 12.0ms → 18.0ms | 12 → 18 | `multi_array_list.MultiArrayList(zig.Ast.Node).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482 → 533` |
 |     new |   +2.00ms |  0.0% → 1.0% |     0ms → 2.0ms |   0 → 2 | `zig.Parse.parseSuffixOp`                                            | `/opt/zig/lib/std/zig/Parse.zig:3201`             |
-| removed |   -1.00ms |  7.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `zig.Parse.parseSuffixExpr`                                          | `/opt/zig/lib/std/zig/Parse.zig:2355`             |
+|     new |   +1.00ms |  0.0% → 0.5% |     0ms → 1.0ms |   0 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).resize`               | `/opt/zig/lib/std/multi_array_list.zig:447`       |
 | removed |   -1.00ms |  7.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `zig.Parse.expectTopLevelDeclRecoverable`                            | `/opt/zig/lib/std/zig/Parse.zig:658`              |
 
 ##### `__libc_realloc` (`<unknown>`)
@@ -1420,6 +1420,12 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------: | -------------- | ---------------------------------- |
 |    new | +7.00ms | 0.0% → 100.0% | 0ms → 7.0ms |   0 → 7 | `Io.File.stat` | `/opt/zig/lib/std/Io/File.zig:141` |
 
+##### `0x91bfb` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
+|    new | +5.00ms | 0.0% → 100.0% | 0ms → 5.0ms |   0 → 5 | `__libc_realloc` | `<unknown>` |
+
 ##### `close` (`<unknown>`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                | Location                                 |
@@ -1427,20 +1433,20 @@ Callers with the largest change in contribution to each function's total time. I
 |     new | +9.00ms | 0.0% → 100.0% | 0ms → 9.0ms |   0 → 9 | `Io.Threaded.closeFd` | `/opt/zig/lib/std/Io/Threaded.zig:18890` |
 | removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `posix.close`         | `/opt/zig/lib/std/posix.zig:285`         |
 
-##### `0x91bfb` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
-|    new | +5.00ms | 0.0% → 100.0% | 0ms → 5.0ms |   0 → 5 | `__libc_realloc` | `<unknown>` |
-
 ##### `openat` (`<unknown>`)
 
 |  Change |    Delta |            % |         Time | Samples | Caller                         | Location                                |
 | ------: | -------: | -----------: | -----------: | ------: | ------------------------------ | --------------------------------------- |
-| removed | -21.00ms | 91.3% → 0.0% | 21.0ms → 0ms |  21 → 0 | `posix.openatZ`                | `/opt/zig/lib/std/posix.zig:1835`       |
 |     new | +21.00ms | 0.0% → 77.8% | 0ms → 21.0ms |  0 → 21 | `Io.Threaded.dirOpenFilePosix` | `/opt/zig/lib/std/Io/Threaded.zig:4789` |
+| removed | -21.00ms | 91.3% → 0.0% | 21.0ms → 0ms |  21 → 0 | `posix.openatZ`                | `/opt/zig/lib/std/posix.zig:1835`       |
 |     new |  +6.00ms | 0.0% → 22.2% |  0ms → 6.0ms |   0 → 6 | `Io.Threaded.dirOpenDirPosix`  | `/opt/zig/lib/std/Io/Threaded.zig:5237` |
 | removed |  -2.00ms |  8.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `fs.Dir.openFileZ`             | `/opt/zig/lib/std/fs/Dir.zig:855`       |
+
+##### `0x91b93` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `__libc_realloc` | `<unknown>` |
 
 ##### `0x91d0c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1448,11 +1454,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
 |    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `__libc_realloc` | `<unknown>` |
 
-##### `0x91b93` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x8fac4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
-|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `__libc_realloc` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x8fbf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller  | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `cfree` | `<unknown>` |
 
 ##### `0x8ffd0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1461,29 +1473,11 @@ Callers with the largest change in contribution to each function's total time. I
 |     new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `cfree`   | `<unknown>`                            |
 
-##### `0x91c5f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>` |
-
-##### `mmap` (`<unknown>`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x905db` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x905db` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x910a0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller          | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
 
 ##### `0x90da8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1491,17 +1485,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
 
-##### `0x8fac4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x910a0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `__sbrk` (`<unknown>`)
-
-| Change |   Delta |             % |        Time | Samples | Caller               | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | -------------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__default_morecore` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller          | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | --------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_malloc` | `<unknown>` |
 
 ##### `0x91278` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1509,11 +1497,23 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b93` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x8fbf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x91c5f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-| Change |   Delta |             % |        Time | Samples | Caller  | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `cfree` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>` |
+
+##### `0x9d208` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller           | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__libc_realloc` | `<unknown>` |
+
+##### `__sbrk` (`<unknown>`)
+
+| Change |   Delta |             % |        Time | Samples | Caller               | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | -------------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__default_morecore` | `<unknown>` |
 
 ##### `zig.Ast.Render.renderToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:2720`)
 
@@ -1522,8 +1522,8 @@ Callers with the largest change in contribution to each function's total time. I
 |  -68.8% | -44.00ms |   3.6% → 1.2% |   64.0ms → 20.0ms |   64 → 20 | `zig.Ast.Render.renderArrayInit`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2067 → 2110` |
 |   -4.5% | -33.00ms | 41.5% → 43.9% | 741.0ms → 708.0ms | 741 → 708 | `zig.Ast.Render.renderIdentifier`           | `/opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812` |
 | removed | -30.00ms |   1.7% → 0.0% |      30.0ms → 0ms |    30 → 0 | `zig.Ast.Render.renderExpressionFixup`      | `/opt/zig/lib/std/zig/Ast/Render.zig:924`         |
-|  -24.3% | -27.00ms |   6.2% → 5.2% |  111.0ms → 84.0ms |  111 → 84 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
 |  -43.5% | -27.00ms |   3.5% → 2.2% |   62.0ms → 35.0ms |   62 → 35 | `zig.Ast.Render.renderBuiltinCall`          | `/opt/zig/lib/std/zig/Ast/Render.zig:1582 → 1669` |
+|  -24.3% | -27.00ms |   6.2% → 5.2% |  111.0ms → 84.0ms |  111 → 84 | `zig.Ast.Render.renderVarDeclWithoutFixups` | `/opt/zig/lib/std/zig/Ast/Render.zig:1140 → 1253` |
 
 ##### `array_list.Aligned(u8,null).ensureUnusedCapacity` (`/opt/zig/lib/std/array_list.zig:1241`)
 
@@ -1555,13 +1555,13 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `zig.Ast.Render.AutoIndentingStream.writeAll` (`/opt/zig/lib/std/zig/Ast/Render.zig:3353`)
 
-|  Change |    Delta |             % |              Time |   Samples | Caller                                | Location                                          |
-| ------: | -------: | ------------: | ----------------: | --------: | ------------------------------------- | ------------------------------------------------- |
-|  -21.7% | -90.00ms | 90.6% → 93.4% | 415.0ms → 325.0ms | 415 → 325 | `zig.Ast.Render.renderToken`          | `/opt/zig/lib/std/zig/Ast/Render.zig:2844 → 2720` |
-| removed | -31.00ms |   6.8% → 0.0% |      31.0ms → 0ms |    31 → 0 | `zig.Ast.Render.renderArrayInit`      | `/opt/zig/lib/std/zig/Ast/Render.zig:2067`        |
-| +125.0% | +10.00ms |   1.7% → 5.2% |    8.0ms → 18.0ms |    8 → 18 | `zig.Ast.Render.renderExpression`     | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
-| removed |  -1.00ms |   0.2% → 0.0% |       1.0ms → 0ms |     1 → 0 | `zig.Ast.Render.renderContainerField` | `/opt/zig/lib/std/zig/Ast/Render.zig:1473`        |
-| removed |  -1.00ms |   0.2% → 0.0% |       1.0ms → 0ms |     1 → 0 | `zig.Ast.Render.renderCall`           | `/opt/zig/lib/std/zig/Ast/Render.zig:2719`        |
+|  Change |    Delta |             % |              Time |   Samples | Caller                             | Location                                          |
+| ------: | -------: | ------------: | ----------------: | --------: | ---------------------------------- | ------------------------------------------------- |
+|  -21.7% | -90.00ms | 90.6% → 93.4% | 415.0ms → 325.0ms | 415 → 325 | `zig.Ast.Render.renderToken`       | `/opt/zig/lib/std/zig/Ast/Render.zig:2844 → 2720` |
+| removed | -31.00ms |   6.8% → 0.0% |      31.0ms → 0ms |    31 → 0 | `zig.Ast.Render.renderArrayInit`   | `/opt/zig/lib/std/zig/Ast/Render.zig:2067`        |
+| +125.0% | +10.00ms |   1.7% → 5.2% |    8.0ms → 18.0ms |    8 → 18 | `zig.Ast.Render.renderExpression`  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
+|     new |  +1.00ms |   0.0% → 0.3% |       0ms → 1.0ms |     0 → 1 | `zig.Ast.Render.finishRenderBlock` | `/opt/zig/lib/std/zig/Ast/Render.zig:2023`        |
+|     new |  +1.00ms |   0.0% → 0.3% |       0ms → 1.0ms |     0 → 1 | `zig.Ast.Render.renderBlock`       | `/opt/zig/lib/std/zig/Ast/Render.zig:1998`        |
 
 ##### `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1626,7 +1626,7 @@ Callers with the largest change in contribution to each function's total time. I
 | removed |  -8.00ms | 10.8% → 0.0% |  8.0ms → 0ms |   8 → 0 | `zig.Ast.parse`                                                                        | `/opt/zig/lib/std/zig/Ast.zig:145`          |
 | removed |  -4.00ms |  5.4% → 0.0% |  4.0ms → 0ms |   4 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482` |
 | removed |  -3.00ms |  4.1% → 0.0% |  3.0ms → 0ms |   3 → 0 | `multi_array_list.MultiArrayList(zig.Ast.Node).ensureUnusedCapacity`                   | `/opt/zig/lib/std/multi_array_list.zig:482` |
-| removed |  -2.00ms |  2.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.AlignedManaged(u8,null).initCapacity`                                      | `/opt/zig/lib/std/array_list.zig:55`        |
+| removed |  -2.00ms |  2.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u32,null).appendSlice`                                             | `/opt/zig/lib/std/array_list.zig:974`       |
 
 ##### `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3168`)
 
@@ -1635,8 +1635,17 @@ Callers with the largest change in contribution to each function's total time. I
 |  -18.3% | -148.00ms | 53.4% → 45.7% | 809.0ms → 661.0ms | 809 → 661 | `zig.Ast.Render.renderToken`             | `/opt/zig/lib/std/zig/Ast/Render.zig:2844 → 2720` |
 | +609.1% | +134.00ms |  1.5% → 10.8% |  22.0ms → 156.0ms |  22 → 156 | `zig.Ast.Render.renderExpression`        | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 |   -6.9% |  -42.00ms | 39.9% → 38.9% | 605.0ms → 563.0ms | 605 → 563 | `zig.Ast.Render.renderIdentifier`        | `/opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812` |
-|  -10.2% |   -6.00ms |   3.9% → 3.7% |   59.0ms → 53.0ms |   59 → 53 | `zig.Ast.Render.renderExtraNewlineToken` | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
 |     new |   +6.00ms |   0.0% → 0.4% |       0ms → 6.0ms |     0 → 6 | `zig.Ast.Render.renderArrayInit`         | `/opt/zig/lib/std/zig/Ast/Render.zig:2110`        |
+|  -10.2% |   -6.00ms |   3.9% → 3.7% |   59.0ms → 53.0ms |   59 → 53 | `zig.Ast.Render.renderExtraNewlineToken` | `/opt/zig/lib/std/zig/Ast/Render.zig:3180 → 3080` |
+
+##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
+
+|  Change |    Delta |            % |         Time | Samples | Caller                            | Location                                   |
+| ------: | -------: | -----------: | -----------: | ------: | --------------------------------- | ------------------------------------------ |
+| removed | -60.00ms | 93.8% → 0.0% | 60.0ms → 0ms |  60 → 0 | `mem.indexOfScalar__anon_5905`    | `/opt/zig/lib/std/mem.zig:1244`            |
+| removed |  -2.00ms |  3.1% → 0.0% |  2.0ms → 0ms |   2 → 0 | `mem.indexOfPos__anon_23640`      | `/opt/zig/lib/std/mem.zig:1513`            |
+| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression` | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
+| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderSpace`      | `/opt/zig/lib/std/zig/Ast/Render.zig:2862` |
 
 ##### `zig.Ast.Render.renderExtraNewline` (`/opt/zig/lib/std/zig/Ast/Render.zig:3075`)
 
@@ -1647,15 +1656,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -37.5% |  -9.00ms |  10.0% → 8.5% | 24.0ms → 15.0ms | 24 → 15 | `zig.Ast.Render.renderArrayInit`     | `/opt/zig/lib/std/zig/Ast/Render.zig:2067 → 2110` |
 | -80.0% |  -4.00ms |   2.1% → 0.6% |   5.0ms → 1.0ms |   5 → 1 | `zig.Ast.Render.renderParamList`     | `/opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600` |
 | -14.3% |  -3.00ms |  8.7% → 10.2% | 21.0ms → 18.0ms | 21 → 18 | `zig.Ast.Render.renderMembers`       | `/opt/zig/lib/std/zig/Ast/Render.zig:122`         |
-
-##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
-
-|  Change |    Delta |            % |         Time | Samples | Caller                            | Location                                   |
-| ------: | -------: | -----------: | -----------: | ------: | --------------------------------- | ------------------------------------------ |
-| removed | -60.00ms | 93.8% → 0.0% | 60.0ms → 0ms |  60 → 0 | `mem.indexOfScalar__anon_5905`    | `/opt/zig/lib/std/mem.zig:1244`            |
-| removed |  -2.00ms |  3.1% → 0.0% |  2.0ms → 0ms |   2 → 0 | `mem.indexOfPos__anon_23640`      | `/opt/zig/lib/std/mem.zig:1513`            |
-| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression` | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
-| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderSpace`      | `/opt/zig/lib/std/zig/Ast/Render.zig:2862` |
 
 ##### `mem.eql__anon_3429` (`/opt/zig/lib/std/mem.zig:693`)
 
@@ -1670,8 +1670,8 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | -----------: | -----------: | ------: | -------------------------------- | ------------------------------------------ |
 | removed | -58.00ms | 93.5% → 0.0% | 58.0ms → 0ms |  58 → 0 | `zig.Ast.tokensOnSameLine`       | `/opt/zig/lib/std/zig/Ast.zig:1313`        |
 | removed |  -2.00ms |  3.2% → 0.0% |  2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.renderArrayInit` | `/opt/zig/lib/std/zig/Ast/Render.zig:2067` |
-| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderComments`  | `/opt/zig/lib/std/zig/Ast/Render.zig:3112` |
 | removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `mem.trimEnd__anon_15431`        | `/opt/zig/lib/std/mem.zig:1216`            |
+| removed |  -1.00ms |  1.6% → 0.0% |  1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderComments`  | `/opt/zig/lib/std/zig/Ast/Render.zig:3112` |
 
 ##### `zig.Ast.Render.renderIdentifier` (`/opt/zig/lib/std/zig/Ast/Render.zig:2812`)
 
@@ -1679,8 +1679,8 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | ----------------: | --------: | -------------------------------------- | ------------------------------------------------- |
 |   +7.4% | +44.00ms | 40.8% → 45.7% | 597.0ms → 641.0ms | 597 → 641 | `zig.Ast.Render.renderExpression`      | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
 | removed | -22.00ms |   1.5% → 0.0% |      22.0ms → 0ms |    22 → 0 | `zig.Ast.Render.renderBuiltinCall`     | `/opt/zig/lib/std/zig/Ast/Render.zig:1582`        |
-|  -21.4% | -21.00ms |   6.7% → 5.5% |   98.0ms → 77.0ms |   98 → 77 | `zig.Ast.Render.renderFnProto`         | `/opt/zig/lib/std/zig/Ast/Render.zig:1660 → 1766` |
 |     new | +21.00ms |   0.0% → 1.5% |      0ms → 21.0ms |    0 → 21 | `zig.Ast.Render.renderExpressionComma` | `/opt/zig/lib/std/zig/Ast/Render.zig:2655`        |
+|  -21.4% | -21.00ms |   6.7% → 5.5% |   98.0ms → 77.0ms |   98 → 77 | `zig.Ast.Render.renderFnProto`         | `/opt/zig/lib/std/zig/Ast/Render.zig:1660 → 1766` |
 |  -33.3% | -19.00ms |   3.9% → 2.7% |   57.0ms → 38.0ms |   57 → 38 | `zig.Ast.Render.renderCall`            | `/opt/zig/lib/std/zig/Ast/Render.zig:2719 → 2591` |
 
 ##### `zig.Ast.Render.rowSize` (`/opt/zig/lib/std/zig/Ast/Render.zig:3402`)
@@ -1716,6 +1716,13 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -10.00ms | 71.4% → 0.0% | 10.0ms → 0ms |  10 → 0 | `heap.CAllocator.alignedAlloc` | `/opt/zig/lib/std/heap.zig:157`          |
 | removed |  -4.00ms | 28.6% → 0.0% |  4.0ms → 0ms |   4 → 0 | `mem.Allocator.rawAlloc`       | `/opt/zig/lib/std/mem/Allocator.zig:128` |
 
+##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |    Delta |            % |         Time | Samples | Caller                                             | Location                                   |
+| ------: | -------: | -----------: | -----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
+| removed | -10.00ms | 83.3% → 0.0% | 10.0ms → 0ms |  10 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+| removed |  -2.00ms | 16.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+
 ##### `0x9d11c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |    Delta |             % |         Time | Samples | Caller                                        | Location                                   |
@@ -1735,24 +1742,11 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | --------------------------------------------- | ------------------------------------------ |
 | removed | -12.00ms | 100.0% → 0.0% | 12.0ms → 0ms |  12 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
-##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |    Delta |            % |         Time | Samples | Caller                                             | Location                                   |
-| ------: | -------: | -----------: | -----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
-| removed | -10.00ms | 83.3% → 0.0% | 10.0ms → 0ms |  10 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
-| removed |  -2.00ms | 16.7% → 0.0% |  2.0ms → 0ms |   2 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
-
 ##### `0x9d168` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
 | ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
 | removed | -7.00ms | 100.0% → 0.0% | 7.0ms → 0ms |   7 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
-
-##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
-| removed | -6.00ms | 100.0% → 0.0% | 6.0ms → 0ms |   6 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
 ##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1761,11 +1755,26 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -5.00ms | 83.3% → 0.0% | 5.0ms → 0ms |   5 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 | removed | -1.00ms | 16.7% → 0.0% | 1.0ms → 0ms |   1 → 0 | `Io.Writer.print__anon_4254`                  | `/opt/zig/lib/std/Io/Writer.zig:593`       |
 
+##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
+| removed | -6.00ms | 100.0% → 0.0% | 6.0ms → 0ms |   6 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+
 ##### `0x9d210` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                                             | Location                               |
 | ------: | ------: | ------------: | ----------: | ------: | -------------------------------------------------- | -------------------------------------- |
 | removed | -5.00ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241` |
+
+##### `0x9e580` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
+| ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `start.callMain`                                   | `/opt/zig/lib/std/start.zig:613`           |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent`   | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
+| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`                  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
 
 ##### `__libc_malloc` (`<unknown>`)
 
@@ -1774,15 +1783,6 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -10.00ms | 100.0% → 0.0% | 10.0ms → 0ms |  10 → 0 | `posix_memalign`              | `<unknown>`                     |
 |     new |  +6.00ms | 0.0% → 100.0% |  0ms → 6.0ms |   0 → 6 | `heap.c_allocator_impl.alloc` | `/opt/zig/lib/std/heap.zig:208` |
 
-##### `0x9e580` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
-| ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `start.callMain`                                   | `/opt/zig/lib/std/start.zig:613`           |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.renderExpression`                  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`  |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent`   | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
-
 ##### `cfree` (`<unknown>`)
 
 |  Change |    Delta |            % |         Time | Samples | Caller                        | Location                        |
@@ -1790,23 +1790,17 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -17.00ms | 85.0% → 0.0% | 17.0ms → 0ms |  17 → 0 | `heap.CAllocator.alignedFree` | `/opt/zig/lib/std/heap.zig:183` |
 |     new | +14.00ms | 0.0% → 82.4% | 0ms → 14.0ms |  0 → 14 | `heap.c_allocator_impl.free`  | `/opt/zig/lib/std/heap.zig:321` |
 
-##### `0x9e678` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                                                                 | Location                                    |
-| ------: | ------: | ------------: | ----------: | ------: | -------------------------------------------------------------------------------------- | ------------------------------------------- |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` | `/opt/zig/lib/std/multi_array_list.zig:482` |
-
-##### `0x9e5c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                           | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------------------------------ | ------------------------------------------ |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.applyIndent` | `/opt/zig/lib/std/zig/Ast/Render.zig:3671` |
-
 ##### `0x90574` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9d160` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                                        | Location                                   |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
 ##### `0x9d1b0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1814,6 +1808,13 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -----------: | ----------: | ------: | --------------------------------------------- | ------------------------------------------ |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `Io.Writer.alignBufferOptions`                | `/opt/zig/lib/std/Io/Writer.zig:1006`      |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll` | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
+
+##### `0x9d220` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |            % |        Time | Samples | Caller                                             | Location                                   |
+| ------: | ------: | -----------: | ----------: | ------: | -------------------------------------------------- | ------------------------------------------ |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241`     |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zig.Ast.Render.AutoIndentingStream.writeAll`      | `/opt/zig/lib/std/zig/Ast/Render.zig:3496` |
 
 #### Callees
 
@@ -1846,28 +1847,6 @@ Callees with the largest change in contribution to each function's total time. I
 | removed |  -54.00ms |   1.0% → 0.0% |  54.0ms → 0ms |        54 → 0 | `fs.Dir.readFileAllocOptions__anon_2384` | `/opt/zig/lib/std/fs/Dir.zig:1997`       |
 |     new |  +15.00ms |   0.0% → 0.3% |  0ms → 15.0ms |        0 → 15 | `Io.Dir.Walker.next`                     | `/opt/zig/lib/std/Io/Dir.zig:365`        |
 
-##### `start.callMain` (`/opt/zig/lib/std/start.zig:696`)
-
-|  Change |     Delta |              % |          Time |       Samples | Callee                         | Location                                 |
-| ------: | --------: | -------------: | ------------: | ------------: | ------------------------------ | ---------------------------------------- |
-|  +11.6% | +611.00ms | 99.8% → 100.0% | 5.28s → 5.89s | 5,276 → 5,887 | `profile.main`                 | `./profile.zig:12 → 11`                  |
-| removed |   -9.00ms |    0.2% → 0.0% |   9.0ms → 0ms |         9 → 0 | `0x9d200`                      | `/usr/lib/aarch64-linux-gnu/libc.so.6`   |
-| removed |   -1.00ms |   <0.1% → 0.0% |   1.0ms → 0ms |         1 → 0 | `0x9e580`                      | `/usr/lib/aarch64-linux-gnu/libc.so.6`   |
-| removed |   -1.00ms |   <0.1% → 0.0% |   1.0ms → 0ms |         1 → 0 | `zig.Ast.firstToken`           | `/opt/zig/lib/std/zig/Ast.zig:596`       |
-|     new |   +1.00ms |   0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `zig.tokenizer.Tokenizer.next` | `/opt/zig/lib/std/zig/tokenizer.zig:396` |
-
-##### `start.callMainWithArgs` (`/opt/zig/lib/std/start.zig:629`)
-
-| Change |     Delta |      % |          Time |       Samples | Callee           | Location                               |
-| -----: | --------: | -----: | ------------: | ------------: | ---------------- | -------------------------------------- |
-| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMain` | `/opt/zig/lib/std/start.zig:613 → 696` |
-
-##### `main` (`/opt/zig/lib/std/start.zig:641`)
-
-| Change |     Delta |      % |          Time |       Samples | Callee                   | Location                               |
-| -----: | --------: | -----: | ------------: | ------------: | ------------------------ | -------------------------------------- |
-| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580 → 629` |
-
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |     Delta |      % |          Time |       Samples | Callee | Location                               |
@@ -1886,6 +1865,28 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | --------: | -----: | ------------: | ------------: | ------------------- | ----------- |
 | +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `__libc_start_main` | `<unknown>` |
 
+##### `main` (`/opt/zig/lib/std/start.zig:641`)
+
+| Change |     Delta |      % |          Time |       Samples | Callee                   | Location                               |
+| -----: | --------: | -----: | ------------: | ------------: | ------------------------ | -------------------------------------- |
+| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580 → 629` |
+
+##### `start.callMain` (`/opt/zig/lib/std/start.zig:696`)
+
+|  Change |     Delta |              % |          Time |       Samples | Callee                         | Location                                 |
+| ------: | --------: | -------------: | ------------: | ------------: | ------------------------------ | ---------------------------------------- |
+|  +11.6% | +611.00ms | 99.8% → 100.0% | 5.28s → 5.89s | 5,276 → 5,887 | `profile.main`                 | `./profile.zig:12 → 11`                  |
+| removed |   -9.00ms |    0.2% → 0.0% |   9.0ms → 0ms |         9 → 0 | `0x9d200`                      | `/usr/lib/aarch64-linux-gnu/libc.so.6`   |
+| removed |   -1.00ms |   <0.1% → 0.0% |   1.0ms → 0ms |         1 → 0 | `0x9e580`                      | `/usr/lib/aarch64-linux-gnu/libc.so.6`   |
+| removed |   -1.00ms |   <0.1% → 0.0% |   1.0ms → 0ms |         1 → 0 | `zig.Ast.firstToken`           | `/opt/zig/lib/std/zig/Ast.zig:596`       |
+|     new |   +1.00ms |   0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `zig.tokenizer.Tokenizer.next` | `/opt/zig/lib/std/zig/tokenizer.zig:396` |
+
+##### `start.callMainWithArgs` (`/opt/zig/lib/std/start.zig:629`)
+
+| Change |     Delta |      % |          Time |       Samples | Callee           | Location                               |
+| -----: | --------: | -----: | ------------: | ------------: | ---------------- | -------------------------------------- |
+| +11.4% | +601.00ms | 100.0% | 5.29s → 5.89s | 5,287 → 5,888 | `start.callMain` | `/opt/zig/lib/std/start.zig:613 → 696` |
+
 ##### `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)
 
 |  Change |     Delta |             % |              Time |   Samples | Callee                                                                                | Location                                          |
@@ -1903,17 +1904,17 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +292.00ms | 0.0% → 99.0% | 0ms → 292.0ms | 0 → 292 | `memset`                 | `/opt/zig/lib/compiler_rt.zig:677`       |
 |    new |   +3.00ms |  0.0% → 1.0% |   0ms → 3.0ms |   0 → 3 | `mem.Allocator.rawAlloc` | `/opt/zig/lib/std/mem/Allocator.zig:141` |
 
-##### `mem.Allocator.allocWithSizeAndAlignment__anon_9851` (`/opt/zig/lib/std/mem/Allocator.zig:278`)
-
-| Change |     Delta |             % |          Time | Samples | Callee                                              | Location                                 |
-| -----: | --------: | ------------: | ------------: | ------: | --------------------------------------------------- | ---------------------------------------- |
-|    new | +291.00ms | 0.0% → 100.0% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocBytesWithAlignment__anon_10001` | `/opt/zig/lib/std/mem/Allocator.zig:289` |
-
 ##### `mem.Allocator.alignedAlloc__anon_9848` (`/opt/zig/lib/std/mem/Allocator.zig:255`)
 
 | Change |     Delta |             % |          Time | Samples | Callee                                   | Location                                 |
 | -----: | --------: | ------------: | ------------: | ------: | ---------------------------------------- | ---------------------------------------- |
 |    new | +291.00ms | 0.0% → 100.0% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocAdvancedWithRetAddr` | `/opt/zig/lib/std/mem/Allocator.zig:265` |
+
+##### `mem.Allocator.allocWithSizeAndAlignment__anon_9851` (`/opt/zig/lib/std/mem/Allocator.zig:278`)
+
+| Change |     Delta |             % |          Time | Samples | Callee                                              | Location                                 |
+| -----: | --------: | ------------: | ------------: | ------: | --------------------------------------------------- | ---------------------------------------- |
+|    new | +291.00ms | 0.0% → 100.0% | 0ms → 291.0ms | 0 → 291 | `mem.Allocator.allocBytesWithAlignment__anon_10001` | `/opt/zig/lib/std/mem/Allocator.zig:289` |
 
 ##### `mem.Allocator.allocAdvancedWithRetAddr` (`/opt/zig/lib/std/mem/Allocator.zig:265`)
 
@@ -1957,8 +1958,8 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |     Delta |            % |          Time |       Samples | Callee                                   | Location                                   |
 | -----: | --------: | -----------: | ------------: | ------------: | ---------------------------------------- | ------------------------------------------ |
 |  +4.8% | +195.00ms |        99.9% | 4.04s → 4.24s | 4,040 → 4,235 | `zig.Ast.Render.renderMembers`           | `/opt/zig/lib/std/zig/Ast/Render.zig:122`  |
-|    new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `zig.Ast.Render.renderExtraNewlineToken` | `/opt/zig/lib/std/zig/Ast/Render.zig:3080` |
 |    new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `zig.Ast.Render.renderComments`          | `/opt/zig/lib/std/zig/Ast/Render.zig:3011` |
+|    new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `zig.Ast.Render.renderExtraNewlineToken` | `/opt/zig/lib/std/zig/Ast/Render.zig:3080` |
 
 ##### `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`)
 
@@ -1974,13 +1975,13 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `zig.Ast.Render.renderMembers` (`/opt/zig/lib/std/zig/Ast/Render.zig:122`)
 
-|  Change |     Delta |             % |              Time |       Samples | Callee                               | Location                                          |
-| ------: | --------: | ------------: | ----------------: | ------------: | ------------------------------------ | ------------------------------------------------- |
-|   +5.5% | +191.00ms | 86.2% → 86.7% |     3.48s → 3.67s | 3,482 → 3,673 | `zig.Ast.Render.renderMember`        | `/opt/zig/lib/std/zig/Ast/Render.zig:141`         |
-|   +0.9% |   +5.00ms | 13.2% → 12.7% | 534.0ms → 539.0ms |     534 → 539 | `zig.Ast.Render.renderExpression`    | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
-|  -14.3% |   -3.00ms |   0.5% → 0.4% |   21.0ms → 18.0ms |       21 → 18 | `zig.Ast.Render.renderExtraNewline`  | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
-|     new |   +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |         0 → 2 | `zig.Ast.firstToken`                 | `/opt/zig/lib/std/zig/Ast.zig:604`                |
-| removed |   -1.00ms |  <0.1% → 0.0% |       1.0ms → 0ms |         1 → 0 | `zig.Ast.Render.tokenSliceForRender` | `/opt/zig/lib/std/zig/Ast/Render.zig:3268`        |
+| Change |     Delta |             % |              Time |       Samples | Callee                                             | Location                                          |
+| -----: | --------: | ------------: | ----------------: | ------------: | -------------------------------------------------- | ------------------------------------------------- |
+|  +5.5% | +191.00ms | 86.2% → 86.7% |     3.48s → 3.67s | 3,482 → 3,673 | `zig.Ast.Render.renderMember`                      | `/opt/zig/lib/std/zig/Ast/Render.zig:141`         |
+|  +0.9% |   +5.00ms | 13.2% → 12.7% | 534.0ms → 539.0ms |     534 → 539 | `zig.Ast.Render.renderExpression`                  | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
+| -14.3% |   -3.00ms |   0.5% → 0.4% |   21.0ms → 18.0ms |       21 → 18 | `zig.Ast.Render.renderExtraNewline`                | `/opt/zig/lib/std/zig/Ast/Render.zig:3175 → 3075` |
+|    new |   +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |         0 → 2 | `zig.Ast.firstToken`                               | `/opt/zig/lib/std/zig/Ast.zig:604`                |
+|    new |   +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |         0 → 1 | `zig.Ast.Render.AutoIndentingStream.insertNewline` | `/opt/zig/lib/std/zig/Ast/Render.zig:3395`        |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).ensureTotalCapacity` (`/opt/zig/lib/std/multi_array_list.zig:514`)
 
@@ -1994,8 +1995,8 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----------: | -----------: | ------: | --------- | -------------------------------------- |
 |    new | +14.00ms | 0.0% → 53.8% | 0ms → 14.0ms |  0 → 14 | `0x9d200` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new |  +5.00ms | 0.0% → 19.2% |  0ms → 5.0ms |   0 → 5 | `0x91bfb` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|    new |  +2.00ms |  0.0% → 7.7% |  0ms → 2.0ms |   0 → 2 | `0x91d0c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new |  +2.00ms |  0.0% → 7.7% |  0ms → 2.0ms |   0 → 2 | `0x91b93` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new |  +2.00ms |  0.0% → 7.7% |  0ms → 2.0ms |   0 → 2 | `0x91d0c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new |  +1.00ms |  0.0% → 3.8% |  0ms → 1.0ms |   0 → 1 | `0x91c5f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x91bfb` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
@@ -2003,27 +2004,27 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |   Delta |            % |        Time | Samples | Callee    | Location                               |
 | -----: | ------: | -----------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +3.00ms | 0.0% → 60.0% | 0ms → 3.0ms |   0 → 3 | `0x8ffd0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|    new | +1.00ms | 0.0% → 20.0% | 0ms → 1.0ms |   0 → 1 | `0x8fb38` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +1.00ms | 0.0% → 20.0% | 0ms → 1.0ms |   0 → 1 | `0x8fac4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 20.0% | 0ms → 1.0ms |   0 → 1 | `0x8fb38` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x91b93` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |            % |        Time | Samples | Callee    | Location                               |
 | -----: | ------: | -----------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x91278` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x91c5f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Callee    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x905db` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Callee | Location    |
 | -----: | ------: | ------------: | ----------: | ------: | ------ | ----------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `mmap` | `<unknown>` |
+
+##### `0x91c5f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Callee    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `zig.Ast.Render.renderToken` (`/opt/zig/lib/std/zig/Ast/Render.zig:2720`)
 
@@ -2125,6 +2126,12 @@ Callees with the largest change in contribution to each function's total time. I
 | +200.0% |   +2.00ms |   0.1% → 0.2% |     1.0ms → 3.0ms |         1 → 3 | `mem.trimEnd__anon_28242`        | `/opt/zig/lib/std/mem.zig:1216 → 1191`   |
 |     new |   +1.00ms |   0.0% → 0.1% |       0ms → 1.0ms |         0 → 1 | `zig.tokenizer.Tokenizer.next`   | `/opt/zig/lib/std/zig/tokenizer.zig:396` |
 
+##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
+
+|  Change |   Delta |           % |        Time | Samples | Callee                       | Location                        |
+| ------: | ------: | ----------: | ----------: | ------: | ---------------------------- | ------------------------------- |
+| removed | -4.00ms | 6.3% → 0.0% | 4.0ms → 0ms |   4 → 0 | `simd.firstTrue__anon_14559` | `/opt/zig/lib/std/simd.zig:305` |
+
 ##### `zig.Ast.Render.renderExtraNewline` (`/opt/zig/lib/std/zig/Ast/Render.zig:3075`)
 
 |  Change |    Delta |             % |              Time |   Samples | Callee                                   | Location                                          |
@@ -2134,12 +2141,6 @@ Callees with the largest change in contribution to each function's total time. I
 |  -33.3% |  -1.00ms |   1.2% → 1.1% |     3.0ms → 2.0ms |     3 → 2 | `zig.Ast.Render.renderExtraNewlineToken` | `/opt/zig/lib/std/mem.zig:3180 → 3080`            |
 | removed |  -1.00ms |   0.4% → 0.0% |       1.0ms → 0ms |     1 → 0 | `zig.Ast.Render.tokenSliceForRender`     | `/opt/zig/lib/std/zig/Ast/Render.zig:3268`        |
 | removed |  -1.00ms |   0.4% → 0.0% |       1.0ms → 0ms |     1 → 0 | `zig.Ast.firstToken`                     | `/opt/zig/lib/std/multi_array_list.zig:596`       |
-
-##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
-
-|  Change |   Delta |           % |        Time | Samples | Callee                       | Location                        |
-| ------: | ------: | ----------: | ----------: | ------: | ---------------------------- | ------------------------------- |
-| removed | -4.00ms | 6.3% → 0.0% | 4.0ms → 0ms |   4 → 0 | `simd.firstTrue__anon_14559` | `/opt/zig/lib/std/simd.zig:305` |
 
 ##### `mem.eql__anon_3429` (`/opt/zig/lib/std/mem.zig:693`)
 
@@ -2191,10 +2192,10 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |   Delta |             % |          Time | Samples | Callee    | Location                               |
 | ------: | ------: | ------------: | ------------: | ------: | --------- | -------------------------------------- |
 |  -50.0% | -2.00ms | 40.0% → 33.3% | 4.0ms → 2.0ms |   4 → 2 | `0x9189b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |  10.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x911b4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |  10.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x9123c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |  10.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x91228` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms |  10.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x8e950` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms |  0.0% → 16.7% |   0ms → 1.0ms |   0 → 1 | `0x90da8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms |  10.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x90dac` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms |  0.0% → 16.7% |   0ms → 1.0ms |   0 → 1 | `0x910a0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `cfree` (`<unknown>`)
 
@@ -2203,8 +2204,8 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -2.00ms | 10.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x8ffd0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms |  5.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms |  5.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x8fb38` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |  5.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x900bf` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +1.00ms |  0.0% → 5.9% | 0ms → 1.0ms |   0 → 1 | `0x8fbf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms |  5.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x900bf` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ## Hottest call stacks
 
@@ -2231,11 +2232,11 @@ Common call stack: `profile.main` (`./profile.zig:11`) ← `start.callMain` (`/o
 |     new |  +12.00ms |  0.0% → 0.2% |      0ms → 12.0ms |    0 → 12 | `mem.findScalarPos__anon_6382` (`/opt/zig/lib/std/mem.zig:1241`) ← `mem.findScalar__anon_6379` (1219) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.isOneLineContainerDecl` (2316) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                                                                                                                                                                         |
 |     new |  +12.00ms |  0.0% → 0.2% |      0ms → 12.0ms |    0 → 12 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3168`) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderExpressionFixup` (948) ← `zig.Ast.Render.renderStructInit` (2051) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2110) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.finishRenderBlock` (2023) ← `zig.Ast.Render.renderBlock` (1998) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                 |
 | +220.0% |  +11.00ms |  0.1% → 0.3% |    5.0ms → 16.0ms |    5 → 16 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).appendAssumeCapacity` (`/opt/zig/lib/std/multi_array_list.zig:281`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).append` (273) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| +900.0% |   +9.00ms | <0.1% → 0.2% |    1.0ms → 10.0ms |    1 → 10 | `zig.Ast.Render.renderExpressionComma` (`/opt/zig/lib/std/zig/Ast/Render.zig:2655`) ← `zig.Ast.Render.renderContainerField` (1577) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                                                                                                                                                                                                                                  |
-|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.renderStructInit` (2051) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderExpressionComma` (2655) ← `zig.Ast.Render.renderArrayInit` (2110) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.finishRenderBlock` (2023) ← `zig.Ast.Render.renderBlock` (1998) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                   |
-|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.renderStructInit` (2051) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2110) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.finishRenderBlock` (2023) ← `zig.Ast.Render.renderBlock` (1998) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                   |
-|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.isOneLineContainerDecl` (2316) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `brk` ← `__default_morecore` ← `0x8fa47` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0x9023f` ← `cfree` ← `heap.c_allocator_impl.free` (`/opt/zig/lib/std/heap.zig:321`) ← `mem.Allocator.rawFree` (`/opt/zig/lib/std/mem/Allocator.zig:159`) ← `mem.Allocator.free__anon_2981` (443)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.isOneLineContainerDecl` (2316) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| +900.0% |   +9.00ms | <0.1% → 0.2% |    1.0ms → 10.0ms |    1 → 10 | `zig.Ast.Render.renderExpressionComma` (`/opt/zig/lib/std/zig/Ast/Render.zig:2655`) ← `zig.Ast.Render.renderContainerField` (1577) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                                                                                                                                                                                                                                  |
+|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.renderStructInit` (2051) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2110) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.finishRenderBlock` (2023) ← `zig.Ast.Render.renderBlock` (1998) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                                                                   |
+|     new |   +9.00ms |  0.0% → 0.2% |       0ms → 9.0ms |     0 → 9 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:2978`) ← `zig.Ast.Render.renderStructInit` (2051) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderExpressionComma` (2655) ← `zig.Ast.Render.renderArrayInit` (2110) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.finishRenderBlock` (2023) ← `zig.Ast.Render.renderBlock` (1998) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217)                                                                                                   |
 
 ### Improvements
 
@@ -2246,22 +2247,22 @@ Common call stack: `start.callMain` (`/opt/zig/lib/std/start.zig:696`) ← `star
 |  Change |    Delta |           % |            Time | Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ------: | -------: | ----------: | --------------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | removed | -26.00ms | 0.5% → 0.0% |    26.0ms → 0ms |  26 → 0 | `__read` ← `posix.read` (`/opt/zig/lib/std/posix.zig:844`) ← `fs.File.read` (`/opt/zig/lib/std/fs/File.zig:847`) ← `Io.GenericReader(fs.File,error{AccessDenied,BrokenPipe,Canceled,ConnectionResetByPeer,ConnectionTimedOut,InputOutput,IsDir,LockViolation,NotOpenForReading,OperationAborted,ProcessNotFound,SocketNotConnected,SystemResources,Unexpected,WouldBlock},(function 'read')).typeErasedReadFn` (`/opt/zig/lib/std/Io.zig:291`) ← `Io.DeprecatedReader.read` (`/opt/zig/lib/std/Io/DeprecatedReader.zig:9`) ← `Io.DeprecatedReader.readAtLeast` (25) ← `Io.DeprecatedReader.readAll` (16) ← `Io.DeprecatedReader.readAllArrayListAligned__anon_2535` (55) ← `Io.GenericReader(fs.File,error{AccessDenied,BrokenPipe,Canceled,ConnectionResetByPeer,ConnectionTimedOut,InputOutput,IsDir,LockViolation,NotOpenForReading,OperationAborted,ProcessNotFound,SocketNotConnected,SystemResources,Unexpected,WouldBlock},(function 'read')).readAllArrayListAligned` (`/opt/zig/lib/std/Io.zig:126`) ← `fs.File.readToEndAllocOptions__anon_2451` (`/opt/zig/lib/std/fs/File.zig:814`) ← `fs.Dir.readFileAllocOptions__anon_2384` (`/opt/zig/lib/std/fs/Dir.zig:1997`) ← `profile.main` (`./profile.zig:12`) |
-| removed | -21.00ms | 0.4% → 0.0% |    21.0ms → 0ms |  21 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureTotalCapacity` (`/opt/zig/lib/std/math.zig:458`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:482`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).append` (252) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | removed | -21.00ms | 0.4% → 0.0% |    21.0ms → 0ms |  21 → 0 | `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:482`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).append` (252) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| removed | -21.00ms | 0.4% → 0.0% |    21.0ms → 0ms |  21 → 0 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureTotalCapacity` (`/opt/zig/lib/std/math.zig:458`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:482`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2572).append` (252) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | removed | -17.00ms | 0.3% → 0.0% |    17.0ms → 0ms |  17 → 0 | `openat` ← `posix.openatZ` (`/opt/zig/lib/std/posix.zig:1835`) ← `fs.Dir.openFileZ` (`/opt/zig/lib/std/fs/Dir.zig:855`) ← `fs.Dir.openFile` (818) ← `fs.Dir.readFileAllocOptions__anon_2384` (1997) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | removed | -15.00ms | 0.3% → 0.0% |    15.0ms → 0ms |  15 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | removed | -13.00ms | 0.2% → 0.0% |    13.0ms → 0ms |  13 → 0 | `zig.tokenizer.Token.Tag.lexeme` (`/opt/zig/lib/std/zig/tokenizer.zig:186`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | removed | -13.00ms | 0.2% → 0.0% |    13.0ms → 0ms |  13 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderStructInit` (1995) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2067) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| removed | -12.00ms | 0.2% → 0.0% |    12.0ms → 0ms |  12 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderIdentifier` (2926) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  -75.0% | -12.00ms | 0.3% → 0.1% |  16.0ms → 4.0ms |  16 → 4 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).ensureUnusedCapacity` (`/opt/zig/lib/std/multi_array_list.zig:533`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).append` (273) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:11`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| removed | -12.00ms | 0.2% → 0.0% |    12.0ms → 0ms |  12 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderIdentifier` (2926) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  -30.3% | -10.00ms | 0.6% → 0.4% | 33.0ms → 23.0ms | 33 → 23 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:396`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:276`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3168`) ← `zig.Ast.Render.renderIdentifier` (2812) ← `zig.Ast.Render.renderContainerField` (1577) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderContainerDecl` (2344) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1253) ← `zig.Ast.Render.renderVarDecl` (1235) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:228`) ← `zig.Ast.renderAlloc` (217) ← `profile.main` (`./profile.zig:11`)                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| removed |  -9.00ms | 0.2% → 0.0% |     9.0ms → 0ms |   9 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | removed |  -9.00ms | 0.2% → 0.0% |     9.0ms → 0ms |   9 → 0 | `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderContainerField` (1473) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderExpressionFixup` (924) ← `zig.Ast.Render.renderStructInit` (1995) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2067) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                      |
-| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderArrayInit` (2067) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| removed |  -9.00ms | 0.2% → 0.0% |     9.0ms → 0ms |   9 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `0x9e670` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `0x9e674` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `brk` ← `__default_morecore` ← `0x8fa47` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0x9023f` ← `cfree` ← `heap.CAllocator.alignedFree` (`/opt/zig/lib/std/heap.zig:183`) ← `heap.CAllocator.free` (246) ← `mem.Allocator.rawFree` (`/opt/zig/lib/std/mem/Allocator.zig:146`) ← `mem.Allocator.free__anon_2930` (424) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.hasComment` (`/opt/zig/lib/std/zig/Ast/Render.zig:3089`) ← `zig.Ast.Render.renderArrayInit` (2067) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderContainerField` (1473) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderContainerDecl` (2295) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| removed |  -8.00ms | 0.2% → 0.0% |     8.0ms → 0ms |   8 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderExpressionFixup` (924) ← `zig.Ast.Render.renderStructInit` (1995) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderArrayInit` (2067) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderVarDeclWithoutFixups` (1140) ← `zig.Ast.Render.renderVarDecl` (1122) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                      |
+| removed |  -7.00ms | 0.1% → 0.0% |     7.0ms → 0ms |   7 → 0 | `0x9e670` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `array_list.Aligned(u8,null).ensureUnusedCapacity` (`/opt/zig/lib/std/array_list.zig:1241`) ← `Io.Writer.Allocating.drain` (`/opt/zig/lib/std/Io/Writer.zig:2625`) ← `Io.Writer.write` (518) ← `Io.Writer.writeAll` (530) ← `zig.Ast.Render.AutoIndentingStream.writeAll` (`/opt/zig/lib/std/zig/Ast/Render.zig:3496`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderDocComments` (3208) ← `zig.Ast.Render.renderMember` (141) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  -46.7% |  -7.00ms | 0.3% → 0.1% |  15.0ms → 8.0ms |  15 → 8 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.set` (`/opt/zig/lib/std/multi_array_list.zig:113`) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).set` (260) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).appendAssumeCapacity` (281) ← `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).append` (273) ← `zig.Ast.parse` (`/opt/zig/lib/std/zig/Ast.zig:145`) ← `profile.main` (`./profile.zig:11`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| removed |  -7.00ms | 0.1% → 0.0% |     7.0ms → 0ms |   7 → 0 | `zig.tokenizer.Tokenizer.next` (`/opt/zig/lib/std/zig/tokenizer.zig:395`) ← `zig.Ast.tokenSlice` (`/opt/zig/lib/std/zig/Ast.zig:265`) ← `zig.Ast.Render.tokenSliceForRender` (`/opt/zig/lib/std/zig/Ast/Render.zig:3268`) ← `zig.Ast.Render.renderToken` (2844) ← `zig.Ast.Render.renderParamList` (2728) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.finishRenderBlock` (1967) ← `zig.Ast.Render.renderExpression` (314) ← `zig.Ast.Render.renderMembers` (122) ← `zig.Ast.Render.renderTree` (86) ← `zig.Ast.render` (`/opt/zig/lib/std/zig/Ast.zig:217`) ← `zig.Ast.renderAlloc` (206) ← `profile.main` (`./profile.zig:12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

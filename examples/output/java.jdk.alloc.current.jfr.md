@@ -503,22 +503,22 @@ Functions with the most bytes allocated within the function and its callees. Eve
 |     % |     Size | Samples | Function                                             | Location                                                               |
 | ----: | -------: | ------: | ---------------------------------------------------- | ---------------------------------------------------------------------- |
 | 99.8% | 37.1 GiB |     961 | `compute()`                                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
-| 99.8% | 37.1 GiB |     961 | `exec()`                                             | `java.util.concurrent.RecursiveTask`                                   |
 | 99.8% | 37.1 GiB |     961 | `doExec()`                                           | `java.util.concurrent.ForkJoinTask`                                    |
-| 99.8% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue`                          |
-| 99.8% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`                                    |
-| 99.8% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                                    |
+| 99.8% | 37.1 GiB |     961 | `exec()`                                             | `java.util.concurrent.RecursiveTask`                                   |
 | 99.8% | 37.1 GiB |     961 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`                            |
+| 99.8% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                                    |
+| 99.8% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`                                    |
+| 99.8% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue`                          |
 | 93.3% | 34.7 GiB |     891 | `copyOf(Object[], int)`                              | `java.util.Arrays`                                                     |
-| 86.3% | 32.1 GiB |     803 | `merge(Map, Map)`                                    | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 86.3% | 32.1 GiB |     803 | `combineResults(Map, Map)`                           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | 86.3% | 32.1 GiB |     803 | `combineResults(Object, Object)`                     | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 85.6% | 31.8 GiB |     797 | `lambda$merge$6(List, List)`                         | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| 85.6% | 31.8 GiB |     797 | `apply(Object, Object)`                              | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
-| 85.6% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)`                  | `java.util.HashMap`                                                    |
-| 85.6% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 86.3% | 32.1 GiB |     803 | `merge(Map, Map)`                                    | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 85.6% | 31.8 GiB |     797 | `accept(Object, Object)`                             | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+| 85.6% | 31.8 GiB |     797 | `apply(Object, Object)`                              | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
 | 85.6% | 31.8 GiB |     797 | `forEach(BiConsumer)`                                | `java.util.HashMap`                                                    |
+| 85.6% | 31.8 GiB |     797 | `lambda$merge$6(List, List)`                         | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 85.6% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 85.6% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)`                  | `java.util.HashMap`                                                    |
 | 65.5% | 24.4 GiB |     605 | `addAll(Collection)`                                 | `java.util.ArrayList`                                                  |
 | 61.9% |   23 GiB |     628 | `awaitDone(int, long)`                               | `java.util.concurrent.ForkJoinTask`                                    |
 | 61.9% |   23 GiB |     628 | `join()`                                             | `java.util.concurrent.ForkJoinTask`                                    |
@@ -531,15 +531,15 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Samples | Function                                                  | Location                                            |
 | ----: | -------: | ------: | --------------------------------------------------------- | --------------------------------------------------- |
-| 99.8% | 37.1 GiB |     961 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`                |
 | 99.8% | 37.1 GiB |     961 | `doExec()`                                                | `java.util.concurrent.ForkJoinTask`                 |
-| 99.8% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
-| 99.8% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`                 |
-| 99.8% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                 |
+| 99.8% | 37.1 GiB |     961 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`                |
 | 99.8% | 37.1 GiB |     961 | `run()`                                                   | `java.util.concurrent.ForkJoinWorkerThread`         |
+| 99.8% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                 |
+| 99.8% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`                 |
+| 99.8% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
 | 93.3% | 34.7 GiB |     891 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                                  |
-| 85.6% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                                 |
 | 85.6% | 31.8 GiB |     797 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                                 |
+| 85.6% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                                 |
 | 65.5% | 24.4 GiB |     605 | `addAll(Collection)`                                      | `java.util.ArrayList`                               |
 | 61.9% |   23 GiB |     628 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`                 |
 | 61.9% |   23 GiB |     628 | `join()`                                                  | `java.util.concurrent.ForkJoinTask`                 |
@@ -550,32 +550,32 @@ Categories accounting for at least 1.0% of self size.
 | 22.9% | 8.51 GiB |     112 | `exec()`                                                  | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 | 19.9% | 7.39 GiB |     188 | `<init>(Collection)`                                      | `java.util.ArrayList`                               |
 |  9.1% | 3.39 GiB |      97 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                 |
-|  8.6% | 3.21 GiB |     104 | `grow()`                                                  | `java.util.ArrayList`                               |
+|  8.6% | 3.21 GiB |     104 | `add(Object)`                                             | `java.util.ArrayList`                               |
 
 ##### Ours
 
-|     % |     Size | Samples | Function                             | Location                                                               |
-| ----: | -------: | ------: | ------------------------------------ | ---------------------------------------------------------------------- |
-| 99.8% | 37.1 GiB |     961 | `compute()`                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
-| 86.3% | 32.1 GiB |     803 | `merge(Map, Map)`                    | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| 86.3% | 32.1 GiB |     803 | `combineResults(Map, Map)`           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 86.3% | 32.1 GiB |     803 | `combineResults(Object, Object)`     | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 85.6% | 31.8 GiB |     797 | `lambda$merge$6(List, List)`         | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| 85.6% | 31.8 GiB |     797 | `apply(Object, Object)`              | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
-| 85.6% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)`  | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| 85.6% | 31.8 GiB |     797 | `accept(Object, Object)`             | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
-| 22.9% | 8.51 GiB |     112 | `lambda$run$0(int, List, int)`       | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
-| 22.9% | 8.51 GiB |     112 | `call()`                             | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
-| 12.4% |  4.6 GiB |     144 | `computeDirectly(): Map`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 12.4% |  4.6 GiB |     144 | `computeDirectly(): Object`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  9.4% | 3.49 GiB |     114 | `collectClusters(int[])`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  3.0% | 1.12 GiB |      30 | `findNearestCentroid()`              | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  0.5% |  193 MiB |       5 | `average(List)`                      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-|  0.5% |  193 MiB |       5 | `computeClusterAverages()`           | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-|  0.5% |  193 MiB |       5 | `computeDirectly(): Map`             | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-|  0.5% |  193 MiB |       5 | `computeDirectly(): Object`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-|  0.5% |  192 MiB |       3 | `add(double[], double[])`            | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-|  0.5% |  192 MiB |       3 | `combineResults(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+|     % |     Size | Samples | Function                            | Location                                                               |
+| ----: | -------: | ------: | ----------------------------------- | ---------------------------------------------------------------------- |
+| 99.8% | 37.1 GiB |     961 | `compute()`                         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
+| 86.3% | 32.1 GiB |     803 | `combineResults(Map, Map)`          | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 86.3% | 32.1 GiB |     803 | `combineResults(Object, Object)`    | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 86.3% | 32.1 GiB |     803 | `merge(Map, Map)`                   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 85.6% | 31.8 GiB |     797 | `accept(Object, Object)`            | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+| 85.6% | 31.8 GiB |     797 | `apply(Object, Object)`             | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
+| 85.6% | 31.8 GiB |     797 | `lambda$merge$6(List, List)`        | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 85.6% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 22.9% | 8.51 GiB |     112 | `call()`                            | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
+| 22.9% | 8.51 GiB |     112 | `lambda$run$0(int, List, int)`      | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 12.4% |  4.6 GiB |     144 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+| 12.4% |  4.6 GiB |     144 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  9.4% | 3.49 GiB |     114 | `collectClusters(int[])`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  3.0% | 1.12 GiB |      30 | `findNearestCentroid()`             | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
+|  0.5% |  193 MiB |       5 | `average(List)`                     | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+|  0.5% |  193 MiB |       5 | `computeClusterAverages()`          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+|  0.5% |  193 MiB |       5 | `computeDirectly(): Map`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+|  0.5% |  193 MiB |       5 | `computeDirectly(): Object`         | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
+|  0.5% |  192 MiB |       3 | `add(double[], double[])`           | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+|  0.5% |  192 MiB |       3 | `combineResults(Object, Object)`    | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 
 #### Callers
 
@@ -587,12 +587,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------- | ------------------------------------ |
 | 100.0% | 37.1 GiB |     961 | `exec()` | `java.util.concurrent.RecursiveTask` |
 
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
-
-|      % |     Size | Samples | Caller     | Location                            |
-| -----: | -------: | ------: | ---------- | ----------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
 |      % |     Size | Samples | Caller                                                    | Location                                      |
@@ -602,17 +596,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  23.4% |  8.7 GiB |     117 | `invoke()`                                                | `java.util.concurrent.ForkJoinTask`           |
 |   9.1% | 3.39 GiB |      97 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`           |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
 
-|      % |     Size | Samples | Caller                                   | Location                            |
-| -----: | -------: | ------: | ---------------------------------------- | ----------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
-
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % |     Size | Samples | Caller                              | Location                            |
-| -----: | -------: | ------: | ----------------------------------- | ----------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+|      % |     Size | Samples | Caller     | Location                            |
+| -----: | -------: | ------: | ---------- | ----------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -620,18 +608,24 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------- | ------------------------------------------- |
 | 100.0% | 37.1 GiB |     961 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
+##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % |     Size | Samples | Caller                              | Location                            |
+| -----: | -------: | ------: | ----------------------------------- | ----------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % |     Size | Samples | Caller                                   | Location                            |
+| -----: | -------: | ------: | ---------------------------------------- | ----------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+
 ##### `copyOf(Object[], int)` (`java.util.Arrays`)
 
 |     % |     Size | Samples | Caller      | Location              |
 | ----: | -------: | ------: | ----------- | --------------------- |
 | 54.2% | 18.8 GiB |     454 | `toArray()` | `java.util.ArrayList` |
 | 45.8% | 15.9 GiB |     437 | `grow(int)` | `java.util.ArrayList` |
-
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % |     Size | Samples | Caller                     | Location                                                   |
-| -----: | -------: | ------: | -------------------------- | ---------------------------------------------------------- |
-| 100.0% | 32.1 GiB |     803 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -645,29 +639,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ----------- | ------------------------------------------------------ |
 | 100.0% | 32.1 GiB |     803 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `lambda$merge$6(List, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|      % |     Size | Samples | Caller                  | Location                                                               |
-| -----: | -------: | ------: | ----------------------- | ---------------------------------------------------------------------- |
-| 100.0% | 31.8 GiB |     797 | `apply(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
-
-##### `apply(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148`)
-
-|      % |     Size | Samples | Caller                              | Location            |
-| -----: | -------: | ------: | ----------------------------------- | ------------------- |
-| 100.0% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
-
-##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
-
-|      % |     Size | Samples | Caller                              | Location                                    |
-| -----: | -------: | ------: | ----------------------------------- | ------------------------------------------- |
-| 100.0% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
-
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % |     Size | Samples | Caller                   | Location                                                               |
-| -----: | -------: | ------: | ------------------------ | ---------------------------------------------------------------------- |
-| 100.0% | 31.8 GiB |     797 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+|      % |     Size | Samples | Caller                     | Location                                                   |
+| -----: | -------: | ------: | -------------------------- | ---------------------------------------------------------- |
+| 100.0% | 32.1 GiB |     803 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00`)
 
@@ -675,11 +651,35 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | --------------------- | ------------------- |
 | 100.0% | 31.8 GiB |     797 | `forEach(BiConsumer)` | `java.util.HashMap` |
 
+##### `apply(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148`)
+
+|      % |     Size | Samples | Caller                              | Location            |
+| -----: | -------: | ------: | ----------------------------------- | ------------------- |
+| 100.0% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
+
 ##### `forEach(BiConsumer)` (`java.util.HashMap`)
 
 |      % |     Size | Samples | Caller            | Location                                    |
 | -----: | -------: | ------: | ----------------- | ------------------------------------------- |
 | 100.0% | 31.8 GiB |     797 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `lambda$merge$6(List, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % |     Size | Samples | Caller                  | Location                                                               |
+| -----: | -------: | ------: | ----------------------- | ---------------------------------------------------------------------- |
+| 100.0% | 31.8 GiB |     797 | `apply(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
+
+##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % |     Size | Samples | Caller                   | Location                                                               |
+| -----: | -------: | ------: | ------------------------ | ---------------------------------------------------------------------- |
+| 100.0% | 31.8 GiB |     797 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+
+##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
+
+|      % |     Size | Samples | Caller                              | Location                                    |
+| -----: | -------: | ------: | ----------------------------------- | ------------------------------------------- |
+| 100.0% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
@@ -732,17 +732,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------- | ----------------------------------- |
 | 100.0% | 8.51 GiB |     112 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % |     Size | Samples | Caller   | Location                                                               |
-| -----: | -------: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% | 8.51 GiB |     112 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
-
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`)
 
 |      % |     Size | Samples | Caller   | Location                                            |
 | -----: | -------: | ------: | -------- | --------------------------------------------------- |
 | 100.0% | 8.51 GiB |     112 | `exec()` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % |     Size | Samples | Caller   | Location                                                               |
+| -----: | -------: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% | 8.51 GiB |     112 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
 
 ##### `<init>(Collection)` (`java.util.ArrayList`)
 
@@ -774,11 +774,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------------------- | ----------------------------------- |
 | 100.0% | 3.39 GiB |      97 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `grow()` (`java.util.ArrayList`)
+##### `add(Object)` (`java.util.ArrayList`)
 
-|      % |     Size | Samples | Caller                       | Location              |
-| -----: | -------: | ------: | ---------------------------- | --------------------- |
-| 100.0% | 3.21 GiB |     104 | `add(Object, Object[], int)` | `java.util.ArrayList` |
+|      % |     Size | Samples | Caller                   | Location                                                   |
+| -----: | -------: | ------: | ------------------------ | ---------------------------------------------------------- |
+| 100.0% | 3.21 GiB |     104 | `collectClusters(int[])` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -816,11 +816,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------------------------ | --------------------------------------------------------- |
 | 100.0% | 192 MiB |       3 | `combineResults(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `combineResults(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % |    Size | Samples | Caller                           | Location                                                  |
-| -----: | ------: | ------: | -------------------------------- | --------------------------------------------------------- |
-| 100.0% | 192 MiB |       3 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % |    Size | Samples | Caller      | Location                                               |
+| -----: | ------: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% | 192 MiB |       3 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 #### Callees
 
@@ -836,12 +836,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.5% |  193 MiB |       5 | `computeDirectly(): Object`      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 |  0.5% |  192 MiB |       3 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
-
-|      % |     Size | Samples | Callee      | Location                                               |
-| -----: | -------: | ------: | ----------- | ------------------------------------------------------ |
-| 100.0% | 37.1 GiB |     961 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
 ##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
 |      % |     Size | Samples | Callee   | Location                                            |
@@ -849,23 +843,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 37.1 GiB |     961 | `exec()` | `java.util.concurrent.RecursiveTask`                |
 |  22.9% | 8.51 GiB |     112 | `exec()` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
 
-|      % |     Size | Samples | Callee     | Location                            |
-| -----: | -------: | ------: | ---------- | ----------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % |     Size | Samples | Callee                                               | Location                                      |
-| -----: | -------: | ------: | ---------------------------------------------------- | --------------------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % |     Size | Samples | Callee                                   | Location                            |
-| -----: | -------: | ------: | ---------------------------------------- | ----------------------------------- |
-| 100.0% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+|      % |     Size | Samples | Callee      | Location                                               |
+| -----: | -------: | ------: | ----------- | ------------------------------------------------------ |
+| 100.0% | 37.1 GiB |     961 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
 
@@ -873,12 +855,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ----------------------------------- | ----------------------------------- |
 | 100.0% | 37.1 GiB |     961 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
-##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
-|     % |     Size | Samples | Callee                | Location            |
-| ----: | -------: | ------: | --------------------- | ------------------- |
-| 99.2% | 31.8 GiB |     797 | `forEach(BiConsumer)` | `java.util.HashMap` |
-|  0.7% |  220 MiB |       4 | `<init>(Map)`         | `java.util.HashMap` |
+|      % |     Size | Samples | Callee                                   | Location                            |
+| -----: | -------: | ------: | ---------------------------------------- | ----------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % |     Size | Samples | Callee                                               | Location                                      |
+| -----: | -------: | ------: | ---------------------------------------------------- | --------------------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % |     Size | Samples | Callee     | Location                            |
+| -----: | -------: | ------: | ---------- | ----------------------------------- |
+| 100.0% | 37.1 GiB |     961 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `combineResults(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -892,30 +885,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------------------------- | ---------------------------------------------------------- |
 | 100.0% | 32.1 GiB |     803 | `combineResults(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
-##### `lambda$merge$6(List, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `merge(Map, Map)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
-|     % |     Size | Samples | Callee               | Location              |
-| ----: | -------: | ------: | -------------------- | --------------------- |
-| 76.5% | 24.4 GiB |     605 | `addAll(Collection)` | `java.util.ArrayList` |
-| 23.2% | 7.39 GiB |     188 | `<init>(Collection)` | `java.util.ArrayList` |
-
-##### `apply(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148`)
-
-|      % |     Size | Samples | Callee                       | Location                                    |
-| -----: | -------: | ------: | ---------------------------- | ------------------------------------------- |
-| 100.0% | 31.8 GiB |     797 | `lambda$merge$6(List, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
-
-##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
-
-|      % |     Size | Samples | Callee                  | Location                                                               |
-| -----: | -------: | ------: | ----------------------- | ---------------------------------------------------------------------- |
-| 100.0% | 31.8 GiB |     797 | `apply(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
-
-##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % |     Size | Samples | Callee                              | Location            |
-| -----: | -------: | ------: | ----------------------------------- | ------------------- |
-| 100.0% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
+|     % |     Size | Samples | Callee                | Location            |
+| ----: | -------: | ------: | --------------------- | ------------------- |
+| 99.2% | 31.8 GiB |     797 | `forEach(BiConsumer)` | `java.util.HashMap` |
+|  0.7% |  220 MiB |       4 | `<init>(Map)`         | `java.util.HashMap` |
 
 ##### `accept(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00`)
 
@@ -923,11 +898,36 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ----------------------------------- | ------------------------------------------- |
 | 100.0% | 31.8 GiB |     797 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
+##### `apply(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148`)
+
+|      % |     Size | Samples | Callee                       | Location                                    |
+| -----: | -------: | ------: | ---------------------------- | ------------------------------------------- |
+| 100.0% | 31.8 GiB |     797 | `lambda$merge$6(List, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
 ##### `forEach(BiConsumer)` (`java.util.HashMap`)
 
 |      % |     Size | Samples | Callee                   | Location                                                               |
 | -----: | -------: | ------: | ------------------------ | ---------------------------------------------------------------------- |
 | 100.0% | 31.8 GiB |     797 | `accept(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011faf00` |
+
+##### `lambda$merge$6(List, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|     % |     Size | Samples | Callee               | Location              |
+| ----: | -------: | ------: | -------------------- | --------------------- |
+| 76.5% | 24.4 GiB |     605 | `addAll(Collection)` | `java.util.ArrayList` |
+| 23.2% | 7.39 GiB |     188 | `<init>(Collection)` | `java.util.ArrayList` |
+
+##### `lambda$merge$7(Map, Object, List)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % |     Size | Samples | Callee                              | Location            |
+| -----: | -------: | ------: | ----------------------------------- | ------------------- |
+| 100.0% | 31.8 GiB |     797 | `merge(Object, Object, BiFunction)` | `java.util.HashMap` |
+
+##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
+
+|      % |     Size | Samples | Callee                  | Location                                                               |
+| -----: | -------: | ------: | ----------------------- | ---------------------------------------------------------------------- |
+| 100.0% | 31.8 GiB |     797 | `apply(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011fb148` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
@@ -979,17 +979,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------- | ---------------------------------------------------------------------- |
 | 100.0% | 8.51 GiB |     112 | `call()` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0` |
 
-##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % |     Size | Samples | Callee     | Location                            |
-| -----: | -------: | ------: | ---------- | ----------------------------------- |
-| 100.0% | 8.51 GiB |     112 | `invoke()` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x00000070011f9cf0`)
 
 |      % |     Size | Samples | Callee                         | Location                                    |
 | -----: | -------: | ------: | ------------------------------ | ------------------------------------------- |
 | 100.0% | 8.51 GiB |     112 | `lambda$run$0(int, List, int)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
+##### `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % |     Size | Samples | Callee     | Location                            |
+| -----: | -------: | ------: | ---------- | ----------------------------------- |
+| 100.0% | 8.51 GiB |     112 | `invoke()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `<init>(Collection)` (`java.util.ArrayList`)
 
@@ -1023,11 +1023,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------- | ----------------------------------- |
 | 100.0% | 3.39 GiB |      97 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
-##### `grow()` (`java.util.ArrayList`)
+##### `add(Object)` (`java.util.ArrayList`)
 
-|      % |     Size | Samples | Callee      | Location              |
-| -----: | -------: | ------: | ----------- | --------------------- |
-| 100.0% | 3.21 GiB |     104 | `grow(int)` | `java.util.ArrayList` |
+|      % |     Size | Samples | Callee                       | Location              |
+| -----: | -------: | ------: | ---------------------------- | --------------------- |
+| 100.0% | 3.21 GiB |     104 | `add(Object, Object[], int)` | `java.util.ArrayList` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -1053,11 +1053,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------------ | ------------------------------------------------------ |
 | 100.0% | 193 MiB |       5 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `combineResults(double[], double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % |    Size | Samples | Callee                    | Location                                                  |
-| -----: | ------: | ------: | ------------------------- | --------------------------------------------------------- |
-| 100.0% | 192 MiB |       3 | `add(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % |    Size | Samples | Callee                               | Location                                                  |
+| -----: | ------: | ------: | ------------------------------------ | --------------------------------------------------------- |
+| 100.0% | 192 MiB |       3 | `combineResults(double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ## Hottest call stacks
 

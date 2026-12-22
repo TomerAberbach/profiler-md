@@ -33,12 +33,12 @@ Functions with the most time spent within the function body, excluding callees.
 |  1.1% |  17.0ms | `Parser.addtoken`               | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`    |
 |  1.0% |  16.0ms | `Line.append`                   | `/venv/lib/python3.15/site-packages/black/lines.py`             |
 |  0.8% |  13.0ms | `convert`                       | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py`         |
+|  0.8% |  12.0ms | `LinesBlock.all_lines`          | `/venv/lib/python3.15/site-packages/black/lines.py`             |
 |  0.8% |  12.0ms | `_FuncBuilder.add_fns_to_class` | `/usr/local/lib/python3.15/dataclasses.py`                      |
 |  0.8% |  12.0ms | `_compile_bytecode`             | `<frozen importlib._bootstrap_external>`                        |
-|  0.8% |  12.0ms | `LinesBlock.all_lines`          | `/venv/lib/python3.15/site-packages/black/lines.py`             |
-|  0.7% |  11.0ms | `convert_one_fmt_off_pair`      | `/venv/lib/python3.15/site-packages/black/comments.py`          |
 |  0.7% |  11.0ms | `assert_equivalent`             | `/venv/lib/python3.15/site-packages/black/__init__.py`          |
-|  0.6% |  10.0ms | `Visitor.visit_default`         | `/venv/lib/python3.15/site-packages/black/nodes.py`             |
+|  0.7% |  11.0ms | `convert_one_fmt_off_pair`      | `/venv/lib/python3.15/site-packages/black/comments.py`          |
+|  0.6% |  10.0ms | `LineGenerator.visit_default`   | `/venv/lib/python3.15/site-packages/black/linegen.py`           |
 
 #### Categories
 
@@ -61,13 +61,13 @@ Categories accounting for at least 1.0% of self time.
 |  1.0% |  16.0ms | `Line.append`                 | `/venv/lib/python3.15/site-packages/black/lines.py`             |
 |  0.8% |  13.0ms | `convert`                     | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py`         |
 |  0.8% |  12.0ms | `LinesBlock.all_lines`        | `/venv/lib/python3.15/site-packages/black/lines.py`             |
-|  0.7% |  11.0ms | `convert_one_fmt_off_pair`    | `/venv/lib/python3.15/site-packages/black/comments.py`          |
 |  0.7% |  11.0ms | `assert_equivalent`           | `/venv/lib/python3.15/site-packages/black/__init__.py`          |
-|  0.6% |  10.0ms | `Visitor.visit_default`       | `/venv/lib/python3.15/site-packages/black/nodes.py`             |
-|  0.6% |  10.0ms | `normalize_invisible_parens`  | `/venv/lib/python3.15/site-packages/black/linegen.py`           |
-|  0.6% |  10.0ms | `Parser.push`                 | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`    |
-|  0.6% |  10.0ms | `format_str`                  | `/venv/lib/python3.15/site-packages/black/__init__.py`          |
+|  0.7% |  11.0ms | `convert_one_fmt_off_pair`    | `/venv/lib/python3.15/site-packages/black/comments.py`          |
 |  0.6% |  10.0ms | `LineGenerator.visit_default` | `/venv/lib/python3.15/site-packages/black/linegen.py`           |
+|  0.6% |  10.0ms | `Parser.push`                 | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`    |
+|  0.6% |  10.0ms | `Visitor.visit_default`       | `/venv/lib/python3.15/site-packages/black/nodes.py`             |
+|  0.6% |  10.0ms | `format_str`                  | `/venv/lib/python3.15/site-packages/black/__init__.py`          |
+|  0.6% |  10.0ms | `normalize_invisible_parens`  | `/venv/lib/python3.15/site-packages/black/linegen.py`           |
 
 ##### Garbage collector
 
@@ -86,19 +86,19 @@ Categories accounting for at least 1.0% of self time.
 | 0.4% |  7.0ms | `FileLoader.get_data`               | `<frozen importlib._bootstrap_external>`    |
 | 0.4% |  6.0ms | `_call_with_frames_removed`         | `<frozen importlib._bootstrap>`             |
 | 0.3% |  4.0ms | `_path_stat`                        | `<frozen importlib._bootstrap_external>`    |
+| 0.1% |  2.0ms | `Enum.__hash__`                     | `/usr/local/lib/python3.15/enum.py`         |
 | 0.1% |  2.0ms | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>`    |
 | 0.1% |  2.0ms | `_compile`                          | `/usr/local/lib/python3.15/re/_compiler.py` |
-| 0.1% |  2.0ms | `Enum.__hash__`                     | `/usr/local/lib/python3.15/enum.py`         |
-| 0.1% |  1.0ms | `_load_unlocked`                    | `<frozen importlib._bootstrap>`             |
-| 0.1% |  1.0ms | `EnumType.__new__`                  | `/usr/local/lib/python3.15/enum.py`         |
-| 0.1% |  1.0ms | `_get_type_from_annotation`         | `/usr/local/lib/python3.15/dataclasses.py`  |
-| 0.1% |  1.0ms | `FileFinder.find_spec`              | `<frozen importlib._bootstrap_external>`    |
-| 0.1% |  1.0ms | `_generic_init_subclass`            | `/usr/local/lib/python3.15/typing.py`       |
-| 0.1% |  1.0ms | `_ModuleLockManager.__enter__`      | `<frozen importlib._bootstrap>`             |
-| 0.1% |  1.0ms | `_unpack_uint32`                    | `<frozen importlib._bootstrap_external>`    |
-| 0.1% |  1.0ms | `_parse_sub`                        | `/usr/local/lib/python3.15/re/_parser.py`   |
-| 0.1% |  1.0ms | `_parse`                            | `/usr/local/lib/python3.15/re/_parser.py`   |
 | 0.1% |  1.0ms | `BufferedIncrementalDecoder.decode` | `<frozen codecs>`                           |
+| 0.1% |  1.0ms | `EnumType.__new__`                  | `/usr/local/lib/python3.15/enum.py`         |
+| 0.1% |  1.0ms | `FileFinder.find_spec`              | `<frozen importlib._bootstrap_external>`    |
+| 0.1% |  1.0ms | `_ModuleLockManager.__enter__`      | `<frozen importlib._bootstrap>`             |
+| 0.1% |  1.0ms | `_generic_init_subclass`            | `/usr/local/lib/python3.15/typing.py`       |
+| 0.1% |  1.0ms | `_get_type_from_annotation`         | `/usr/local/lib/python3.15/dataclasses.py`  |
+| 0.1% |  1.0ms | `_load_unlocked`                    | `<frozen importlib._bootstrap>`             |
+| 0.1% |  1.0ms | `_parse`                            | `/usr/local/lib/python3.15/re/_parser.py`   |
+| 0.1% |  1.0ms | `_parse_sub`                        | `/usr/local/lib/python3.15/re/_parser.py`   |
+| 0.1% |  1.0ms | `_unpack_uint32`                    | `<frozen importlib._bootstrap_external>`    |
 
 #### Lines
 
@@ -121,8 +121,8 @@ Lines with the largest contribution to each function's self time.
 | 26.5% | 30.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1314` |
 | 15.0% | 17.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1346` |
 | 13.3% | 15.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1403` |
-|  9.7% | 11.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1419` |
 |  9.7% | 11.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1365` |
+|  9.7% | 11.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1419` |
 
 ##### `Driver.parse_tokens` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
 
@@ -166,8 +166,8 @@ Lines with the largest contribution to each function's self time.
 | 66.7% | 22.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:112` |
 | 12.1% |  4.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:114` |
 |  9.1% |  3.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:92`  |
+|  3.0% |  1.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:99`  |
 |  3.0% |  1.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:100` |
-|  3.0% |  1.0ms | `/venv/lib/python3.15/site-packages/black/brackets.py:115` |
 
 ##### `_stringify_ast` (`/venv/lib/python3.15/site-packages/black/parsing.py`)
 
@@ -194,10 +194,10 @@ Lines with the largest contribution to each function's self time.
 |     % |   Time | Location                                                         |
 | ----: | -----: | ---------------------------------------------------------------- |
 | 77.8% | 14.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:369` |
-|  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:371` |
-|  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:372` |
 |  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:361` |
 |  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:367` |
+|  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:371` |
+|  5.6% |  1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:372` |
 
 ##### `Parser.addtoken` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
 
@@ -213,8 +213,8 @@ Lines with the largest contribution to each function's self time.
 | 37.5% | 6.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:78` |
 | 25.0% | 4.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:84` |
 | 18.8% | 3.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:67` |
-|  6.3% | 1.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:91` |
 |  6.3% | 1.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:80` |
+|  6.3% | 1.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:86` |
 
 ##### `convert` (`/venv/lib/python3.15/site-packages/blib2to3/pytree.py`)
 
@@ -223,6 +223,14 @@ Lines with the largest contribution to each function's self time.
 | 53.8% | 7.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py:492` |
 | 30.8% | 4.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py:490` |
 | 15.4% | 2.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py:489` |
+
+##### `LinesBlock.all_lines` (`/venv/lib/python3.15/site-packages/black/lines.py`)
+
+|     % |  Time | Location                                                |
+| ----: | ----: | ------------------------------------------------------- |
+| 50.0% | 6.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:528` |
+| 25.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:529` |
+| 25.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:530` |
 
 ##### `_FuncBuilder.add_fns_to_class` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -237,13 +245,12 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | -------------------------------------------- |
 | 100.0% | 12.0ms | `<frozen importlib._bootstrap_external>:500` |
 
-##### `LinesBlock.all_lines` (`/venv/lib/python3.15/site-packages/black/lines.py`)
+##### `assert_equivalent` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
-|     % |  Time | Location                                                |
-| ----: | ----: | ------------------------------------------------------- |
-| 50.0% | 6.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:528` |
-| 25.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:529` |
-| 25.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/lines.py:530` |
+|     % |  Time | Location                                                    |
+| ----: | ----: | ----------------------------------------------------------- |
+| 54.5% | 6.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1533` |
+| 45.5% | 5.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1532` |
 
 ##### `convert_one_fmt_off_pair` (`/venv/lib/python3.15/site-packages/black/comments.py`)
 
@@ -252,12 +259,23 @@ Lines with the largest contribution to each function's self time.
 | 63.6% | 7.0ms | `/venv/lib/python3.15/site-packages/black/comments.py:184` |
 | 36.4% | 4.0ms | `/venv/lib/python3.15/site-packages/black/comments.py:186` |
 
-##### `assert_equivalent` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+##### `LineGenerator.visit_default` (`/venv/lib/python3.15/site-packages/black/linegen.py`)
 
-|     % |  Time | Location                                                    |
-| ----: | ----: | ----------------------------------------------------------- |
-| 54.5% | 6.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1533` |
-| 45.5% | 5.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1532` |
+|     % |  Time | Location                                                  |
+| ----: | ----: | --------------------------------------------------------- |
+| 60.0% | 6.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:158` |
+| 20.0% | 2.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:137` |
+| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:138` |
+| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:157` |
+
+##### `Parser.push` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
+
+|     % |  Time | Location                                                         |
+| ----: | ----: | ---------------------------------------------------------------- |
+| 50.0% | 5.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:383` |
+| 30.0% | 3.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:382` |
+| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:381` |
+| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:384` |
 
 ##### `Visitor.visit_default` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
@@ -266,6 +284,13 @@ Lines with the largest contribution to each function's self time.
 | 60.0% | 6.0ms | `/venv/lib/python3.15/site-packages/black/nodes.py:180` |
 | 20.0% | 2.0ms | `/venv/lib/python3.15/site-packages/black/nodes.py:176` |
 | 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/nodes.py:178` |
+
+##### `format_str` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+
+|     % |  Time | Location                                                    |
+| ----: | ----: | ----------------------------------------------------------- |
+| 70.0% | 7.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1211` |
+| 30.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1204` |
 
 ##### `normalize_invisible_parens` (`/venv/lib/python3.15/site-packages/black/linegen.py`)
 
@@ -277,40 +302,15 @@ Lines with the largest contribution to each function's self time.
 | 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:1422` |
 | 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:1439` |
 
-##### `Parser.push` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
-
-|     % |  Time | Location                                                         |
-| ----: | ----: | ---------------------------------------------------------------- |
-| 50.0% | 5.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:383` |
-| 30.0% | 3.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:382` |
-| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:381` |
-| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py:384` |
-
-##### `format_str` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
-
-|     % |  Time | Location                                                    |
-| ----: | ----: | ----------------------------------------------------------- |
-| 70.0% | 7.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1211` |
-| 30.0% | 3.0ms | `/venv/lib/python3.15/site-packages/black/__init__.py:1204` |
-
-##### `LineGenerator.visit_default` (`/venv/lib/python3.15/site-packages/black/linegen.py`)
-
-|     % |  Time | Location                                                  |
-| ----: | ----: | --------------------------------------------------------- |
-| 60.0% | 6.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:158` |
-| 20.0% | 2.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:137` |
-| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:138` |
-| 10.0% | 1.0ms | `/venv/lib/python3.15/site-packages/black/linegen.py:157` |
-
 ##### `_process_class` (`/usr/local/lib/python3.15/dataclasses.py`)
 
 |     % |  Time | Location                                        |
 | ----: | ----: | ----------------------------------------------- |
 | 55.6% | 5.0ms | `/usr/local/lib/python3.15/dataclasses.py:1175` |
+| 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1082` |
+| 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1126` |
 | 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1223` |
 | 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1226` |
-| 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1126` |
-| 11.1% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:1082` |
 
 ##### `FileLoader.get_data` (`<frozen importlib._bootstrap_external>`)
 
@@ -331,6 +331,12 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | -------------------------------------------- |
 | 100.0% | 4.0ms | `<frozen importlib._bootstrap_external>:152` |
 
+##### `Enum.__hash__` (`/usr/local/lib/python3.15/enum.py`)
+
+|      % |  Time | Location                                 |
+| -----: | ----: | ---------------------------------------- |
+| 100.0% | 2.0ms | `/usr/local/lib/python3.15/enum.py:1329` |
+
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
 |      % |  Time | Location                                     |
@@ -341,20 +347,14 @@ Lines with the largest contribution to each function's self time.
 
 |     % |  Time | Location                                        |
 | ----: | ----: | ----------------------------------------------- |
-| 50.0% | 1.0ms | `/usr/local/lib/python3.15/re/_compiler.py:181` |
 | 50.0% | 1.0ms | `/usr/local/lib/python3.15/re/_compiler.py:133` |
+| 50.0% | 1.0ms | `/usr/local/lib/python3.15/re/_compiler.py:181` |
 
-##### `Enum.__hash__` (`/usr/local/lib/python3.15/enum.py`)
+##### `BufferedIncrementalDecoder.decode` (`<frozen codecs>`)
 
-|      % |  Time | Location                                 |
-| -----: | ----: | ---------------------------------------- |
-| 100.0% | 2.0ms | `/usr/local/lib/python3.15/enum.py:1329` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % |  Time | Location                            |
-| -----: | ----: | ----------------------------------- |
-| 100.0% | 1.0ms | `<frozen importlib._bootstrap>:915` |
+|      % |  Time | Location              |
+| -----: | ----: | --------------------- |
+| 100.0% | 1.0ms | `<frozen codecs>:325` |
 
 ##### `EnumType.__new__` (`/usr/local/lib/python3.15/enum.py`)
 
@@ -362,23 +362,11 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | --------------------------------------- |
 | 100.0% | 1.0ms | `/usr/local/lib/python3.15/enum.py:541` |
 
-##### `_get_type_from_annotation` (`/usr/local/lib/python3.15/dataclasses.py`)
-
-|      % |  Time | Location                                       |
-| -----: | ----: | ---------------------------------------------- |
-| 100.0% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:799` |
-
 ##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
 
 |      % |  Time | Location                                      |
 | -----: | ----: | --------------------------------------------- |
 | 100.0% | 1.0ms | `<frozen importlib._bootstrap_external>:1386` |
-
-##### `_generic_init_subclass` (`/usr/local/lib/python3.15/typing.py`)
-
-|      % |  Time | Location                                   |
-| -----: | ----: | ------------------------------------------ |
-| 100.0% | 1.0ms | `/usr/local/lib/python3.15/typing.py:1222` |
 
 ##### `_ModuleLockManager.__enter__` (`<frozen importlib._bootstrap>`)
 
@@ -386,17 +374,23 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ----------------------------------- |
 | 100.0% | 1.0ms | `<frozen importlib._bootstrap>:419` |
 
-##### `_unpack_uint32` (`<frozen importlib._bootstrap_external>`)
+##### `_generic_init_subclass` (`/usr/local/lib/python3.15/typing.py`)
 
-|      % |  Time | Location                                    |
-| -----: | ----: | ------------------------------------------- |
-| 100.0% | 1.0ms | `<frozen importlib._bootstrap_external>:92` |
+|      % |  Time | Location                                   |
+| -----: | ----: | ------------------------------------------ |
+| 100.0% | 1.0ms | `/usr/local/lib/python3.15/typing.py:1222` |
 
-##### `_parse_sub` (`/usr/local/lib/python3.15/re/_parser.py`)
+##### `_get_type_from_annotation` (`/usr/local/lib/python3.15/dataclasses.py`)
 
-|      % |  Time | Location                                      |
-| -----: | ----: | --------------------------------------------- |
-| 100.0% | 1.0ms | `/usr/local/lib/python3.15/re/_parser.py:459` |
+|      % |  Time | Location                                       |
+| -----: | ----: | ---------------------------------------------- |
+| 100.0% | 1.0ms | `/usr/local/lib/python3.15/dataclasses.py:799` |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % |  Time | Location                            |
+| -----: | ----: | ----------------------------------- |
+| 100.0% | 1.0ms | `<frozen importlib._bootstrap>:915` |
 
 ##### `_parse` (`/usr/local/lib/python3.15/re/_parser.py`)
 
@@ -404,11 +398,17 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | --------------------------------------------- |
 | 100.0% | 1.0ms | `/usr/local/lib/python3.15/re/_parser.py:619` |
 
-##### `BufferedIncrementalDecoder.decode` (`<frozen codecs>`)
+##### `_parse_sub` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|      % |  Time | Location              |
-| -----: | ----: | --------------------- |
-| 100.0% | 1.0ms | `<frozen codecs>:325` |
+|      % |  Time | Location                                      |
+| -----: | ----: | --------------------------------------------- |
+| 100.0% | 1.0ms | `/usr/local/lib/python3.15/re/_parser.py:459` |
+
+##### `_unpack_uint32` (`<frozen importlib._bootstrap_external>`)
+
+|      % |  Time | Location                                    |
+| -----: | ----: | ------------------------------------------- |
+| 100.0% | 1.0ms | `<frozen importlib._bootstrap_external>:92` |
 
 ### Total time
 
@@ -417,25 +417,25 @@ Functions with the most time spent within the function and its callees.
 |      % |    Time | Function                         | Location                                                      |
 | -----: | ------: | -------------------------------- | ------------------------------------------------------------- |
 | 100.0% |   1.58s | `(native)`                       | `<unknown>`                                                   |
-| 100.0% |   1.58s | `run_module`                     | `<frozen runpy>`                                              |
 | 100.0% |   1.58s | `_run_code`                      | `<frozen runpy>`                                              |
 | 100.0% |   1.58s | `_run_module_as_main`            | `<frozen runpy>`                                              |
-|  95.2% |   1.51s | `reformat_one`                   | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-|  95.2% |   1.51s | `main`                           | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-|  95.2% |   1.51s | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py`      |
-|  95.2% |   1.51s | `Context.invoke`                 | `/venv/lib/python3.15/site-packages/click/core.py`            |
+| 100.0% |   1.58s | `run_module`                     | `<frozen runpy>`                                              |
+|  95.2% |   1.51s | `<module>`                       | `/venv/lib/python3.15/site-packages/black/__main__.py`        |
+|  95.2% |   1.51s | `Command.__call__`               | `/venv/lib/python3.15/site-packages/click/core.py`            |
 |  95.2% |   1.51s | `Command.invoke`                 | `/venv/lib/python3.15/site-packages/click/core.py`            |
 |  95.2% |   1.51s | `Command.main`                   | `/venv/lib/python3.15/site-packages/click/core.py`            |
-|  95.2% |   1.51s | `Command.__call__`               | `/venv/lib/python3.15/site-packages/click/core.py`            |
-|  95.2% |   1.51s | `patched_main`                   | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-|  95.2% |   1.51s | `<module>`                       | `/venv/lib/python3.15/site-packages/black/__main__.py`        |
+|  95.2% |   1.51s | `Context.invoke`                 | `/venv/lib/python3.15/site-packages/click/core.py`            |
 |  95.2% |   1.51s | `_run_module_code`               | `<frozen runpy>`                                              |
+|  95.2% |   1.51s | `main`                           | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
+|  95.2% |   1.51s | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py`      |
+|  95.2% |   1.51s | `patched_main`                   | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
+|  95.2% |   1.51s | `reformat_one`                   | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 |  95.1% |   1.51s | `format_file_in_place`           | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 |  95.1% |   1.51s | `format_file_contents`           | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 |  85.8% |   1.36s | `_format_str_once`               | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 |  49.3% | 781.0ms | `lib2to3_parse`                  | `/venv/lib/python3.15/site-packages/black/parsing.py`         |
-|  49.2% | 780.0ms | `Driver.parse_tokens`            | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 |  49.2% | 780.0ms | `Driver.parse_string`            | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
+|  49.2% | 780.0ms | `Driver.parse_tokens`            | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
 #### Categories
 
@@ -445,21 +445,21 @@ Categories accounting for at least 1.0% of self time.
 
 |     % |    Time | Function                          | Location                                                      |
 | ----: | ------: | --------------------------------- | ------------------------------------------------------------- |
-| 95.2% |   1.51s | `reformat_one`                    | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-| 95.2% |   1.51s | `main`                            | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-| 95.2% |   1.51s | `pass_context.<locals>.new_func`  | `/venv/lib/python3.15/site-packages/click/decorators.py`      |
-| 95.2% |   1.51s | `Context.invoke`                  | `/venv/lib/python3.15/site-packages/click/core.py`            |
+| 95.2% |   1.51s | `<module>`                        | `/venv/lib/python3.15/site-packages/black/__main__.py`        |
+| 95.2% |   1.51s | `Command.__call__`                | `/venv/lib/python3.15/site-packages/click/core.py`            |
 | 95.2% |   1.51s | `Command.invoke`                  | `/venv/lib/python3.15/site-packages/click/core.py`            |
 | 95.2% |   1.51s | `Command.main`                    | `/venv/lib/python3.15/site-packages/click/core.py`            |
-| 95.2% |   1.51s | `Command.__call__`                | `/venv/lib/python3.15/site-packages/click/core.py`            |
+| 95.2% |   1.51s | `Context.invoke`                  | `/venv/lib/python3.15/site-packages/click/core.py`            |
+| 95.2% |   1.51s | `main`                            | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
+| 95.2% |   1.51s | `pass_context.<locals>.new_func`  | `/venv/lib/python3.15/site-packages/click/decorators.py`      |
 | 95.2% |   1.51s | `patched_main`                    | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
-| 95.2% |   1.51s | `<module>`                        | `/venv/lib/python3.15/site-packages/black/__main__.py`        |
+| 95.2% |   1.51s | `reformat_one`                    | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 95.1% |   1.51s | `format_file_in_place`            | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 95.1% |   1.51s | `format_file_contents`            | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 85.8% |   1.36s | `_format_str_once`                | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 49.3% | 781.0ms | `lib2to3_parse`                   | `/venv/lib/python3.15/site-packages/black/parsing.py`         |
-| 49.2% | 780.0ms | `Driver.parse_tokens`             | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 | 49.2% | 780.0ms | `Driver.parse_string`             | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
+| 49.2% | 780.0ms | `Driver.parse_tokens`             | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 | 48.9% | 774.0ms | `format_str`                      | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 46.2% | 732.0ms | `check_stability_and_equivalence` | `/venv/lib/python3.15/site-packages/black/__init__.py`        |
 | 45.2% | 716.0ms | `Visitor.visit`                   | `/venv/lib/python3.15/site-packages/black/nodes.py`           |
@@ -476,9 +476,9 @@ Categories accounting for at least 1.0% of self time.
 
 |      % |    Time | Function                        | Location                                   |
 | -----: | ------: | ------------------------------- | ------------------------------------------ |
-| 100.0% |   1.58s | `run_module`                    | `<frozen runpy>`                           |
 | 100.0% |   1.58s | `_run_code`                     | `<frozen runpy>`                           |
 | 100.0% |   1.58s | `_run_module_as_main`           | `<frozen runpy>`                           |
+| 100.0% |   1.58s | `run_module`                    | `<frozen runpy>`                           |
 |  95.2% |   1.51s | `_run_module_code`              | `<frozen runpy>`                           |
 |   9.6% | 152.0ms | `_get_module_details`           | `<frozen runpy>`                           |
 |   6.0% |  95.0ms | `_LoaderBasics.exec_module`     | `<frozen importlib._bootstrap_external>`   |
@@ -495,7 +495,7 @@ Categories accounting for at least 1.0% of self time.
 |   0.5% |   8.0ms | `_handle_fromlist`              | `<frozen importlib._bootstrap>`            |
 |   0.5% |   8.0ms | `dataclass`                     | `/usr/local/lib/python3.15/dataclasses.py` |
 |   0.4% |   7.0ms | `FileLoader.get_data`           | `<frozen importlib._bootstrap_external>`   |
-|   0.3% |   5.0ms | `FileFinder.find_spec`          | `<frozen importlib._bootstrap_external>`   |
+|   0.3% |   5.0ms | `<module>`                      | `/usr/local/lib/python3.15/hashlib.py`     |
 
 #### Callers
 
@@ -506,16 +506,10 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Samples | Caller                      | Location                                               |
 | -----: | ------: | ------: | --------------------------- | ------------------------------------------------------ |
 | 195.2% |   3.09s |   3,092 | `_run_code`                 | `<frozen runpy>`                                       |
-|  95.2% |   1.51s |   1,508 | `Command.invoke`            | `/venv/lib/python3.15/site-packages/click/core.py`     |
 |  95.2% |   1.51s |   1,508 | `Command.__call__`          | `/venv/lib/python3.15/site-packages/click/core.py`     |
+|  95.2% |   1.51s |   1,508 | `Command.invoke`            | `/venv/lib/python3.15/site-packages/click/core.py`     |
 |  95.2% |   1.51s |   1,508 | `patched_main`              | `/venv/lib/python3.15/site-packages/black/__init__.py` |
 |  19.4% | 307.0ms |     307 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`                        |
-
-##### `run_module` (`<frozen runpy>`)
-
-|      % |  Time | Samples | Caller     | Location    |
-| -----: | ----: | ------: | ---------- | ----------- |
-| 100.0% | 1.58s |   1,584 | `(native)` | `<unknown>` |
 
 ##### `_run_code` (`<frozen runpy>`)
 
@@ -530,25 +524,19 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------- | ----------- |
 | 100.0% | 1.58s |   1,584 | `(native)` | `<unknown>` |
 
-##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+##### `run_module` (`<frozen runpy>`)
 
-|      % |  Time | Samples | Caller | Location                                               |
-| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
-| 100.0% | 1.51s |   1,508 | `main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+|      % |  Time | Samples | Caller     | Location    |
+| -----: | ----: | ------: | ---------- | ----------- |
+| 100.0% | 1.58s |   1,584 | `(native)` | `<unknown>` |
 
-##### `main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+##### `<module>` (`/venv/lib/python3.15/site-packages/black/__main__.py`)
 
-|      % |  Time | Samples | Caller                           | Location                                                 |
-| -----: | ----: | ------: | -------------------------------- | -------------------------------------------------------- |
-| 100.0% | 1.51s |   1,508 | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py` |
+|      % |  Time | Samples | Caller     | Location    |
+| -----: | ----: | ------: | ---------- | ----------- |
+| 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
 
-##### `pass_context.<locals>.new_func` (`/venv/lib/python3.15/site-packages/click/decorators.py`)
-
-|      % |  Time | Samples | Caller           | Location                                           |
-| -----: | ----: | ------: | ---------------- | -------------------------------------------------- |
-| 100.0% | 1.51s |   1,508 | `Context.invoke` | `/venv/lib/python3.15/site-packages/click/core.py` |
-
-##### `Context.invoke` (`/venv/lib/python3.15/site-packages/click/core.py`)
+##### `Command.__call__` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
 |      % |  Time | Samples | Caller     | Location    |
 | -----: | ----: | ------: | ---------- | ----------- |
@@ -566,19 +554,7 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------- | ----------- |
 | 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
 
-##### `Command.__call__` (`/venv/lib/python3.15/site-packages/click/core.py`)
-
-|      % |  Time | Samples | Caller     | Location    |
-| -----: | ----: | ------: | ---------- | ----------- |
-| 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
-
-##### `patched_main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
-
-|      % |  Time | Samples | Caller     | Location                                               |
-| -----: | ----: | ------: | ---------- | ------------------------------------------------------ |
-| 100.0% | 1.51s |   1,508 | `<module>` | `/venv/lib/python3.15/site-packages/black/__main__.py` |
-
-##### `<module>` (`/venv/lib/python3.15/site-packages/black/__main__.py`)
+##### `Context.invoke` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
 |      % |  Time | Samples | Caller     | Location    |
 | -----: | ----: | ------: | ---------- | ----------- |
@@ -589,6 +565,30 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Samples | Caller       | Location         |
 | -----: | ----: | ------: | ------------ | ---------------- |
 | 100.0% | 1.51s |   1,508 | `run_module` | `<frozen runpy>` |
+
+##### `main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+
+|      % |  Time | Samples | Caller                           | Location                                                 |
+| -----: | ----: | ------: | -------------------------------- | -------------------------------------------------------- |
+| 100.0% | 1.51s |   1,508 | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py` |
+
+##### `pass_context.<locals>.new_func` (`/venv/lib/python3.15/site-packages/click/decorators.py`)
+
+|      % |  Time | Samples | Caller           | Location                                           |
+| -----: | ----: | ------: | ---------------- | -------------------------------------------------- |
+| 100.0% | 1.51s |   1,508 | `Context.invoke` | `/venv/lib/python3.15/site-packages/click/core.py` |
+
+##### `patched_main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+
+|      % |  Time | Samples | Caller     | Location                                               |
+| -----: | ----: | ------: | ---------- | ------------------------------------------------------ |
+| 100.0% | 1.51s |   1,508 | `<module>` | `/venv/lib/python3.15/site-packages/black/__main__.py` |
+
+##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+
+|      % |  Time | Samples | Caller | Location                                               |
+| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
+| 100.0% | 1.51s |   1,508 | `main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
 
 ##### `format_file_in_place` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -615,17 +615,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | ------------------ | ------------------------------------------------------ |
 | 100.0% | 781.0ms |     781 | `_format_str_once` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
 
-##### `Driver.parse_tokens` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
-
-|      % |    Time | Samples | Caller                | Location                                                      |
-| -----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
-| 100.0% | 780.0ms |     780 | `Driver.parse_string` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
-
 ##### `Driver.parse_string` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
 
 |      % |    Time | Samples | Caller          | Location                                              |
 | -----: | ------: | ------: | --------------- | ----------------------------------------------------- |
 | 100.0% | 780.0ms |     780 | `lib2to3_parse` | `/venv/lib/python3.15/site-packages/black/parsing.py` |
+
+##### `Driver.parse_tokens` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
+
+|      % |    Time | Samples | Caller                | Location                                                      |
+| -----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
+| 100.0% | 780.0ms |     780 | `Driver.parse_string` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `format_str` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -736,8 +736,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 48.0% | 12.0ms |      12 | `<module>`  | `/venv/lib/python3.15/site-packages/pathspec/_backends/hyperscan/_base.py` |
 | 32.0% |  8.0ms |       8 | `dataclass` | `/usr/local/lib/python3.15/dataclasses.py`                                 |
 | 12.0% |  3.0ms |       3 | `<module>`  | `/venv/lib/python3.15/site-packages/pathspec/_backends/re2/_base.py`       |
-|  4.0% |  1.0ms |       1 | `<module>`  | `/venv/lib/python3.15/site-packages/pathspec/pattern.py`                   |
 |  4.0% |  1.0ms |       1 | `<module>`  | `/venv/lib/python3.15/site-packages/black/handle_ipynb_magics.py`          |
+|  4.0% |  1.0ms |       1 | `<module>`  | `/venv/lib/python3.15/site-packages/pathspec/pattern.py`                   |
 
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
@@ -778,11 +778,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ----------------------- | ---------------------------------------- |
 | 100.0% | 7.0ms |       7 | `SourceLoader.get_code` | `<frozen importlib._bootstrap_external>` |
 
-##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+##### `<module>` (`/usr/local/lib/python3.15/hashlib.py`)
 
-|      % |  Time | Samples | Caller                 | Location                                 |
-| -----: | ----: | ------: | ---------------------- | ---------------------------------------- |
-| 100.0% | 5.0ms |       5 | `PathFinder._get_spec` | `<frozen importlib._bootstrap_external>` |
+|      % |  Time | Samples | Caller     | Location    |
+| -----: | ----: | ------: | ---------- | ----------- |
+| 100.0% | 5.0ms |       5 | `(native)` | `<unknown>` |
 
 #### Callees
 
@@ -790,20 +790,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `(native)` (`<unknown>`)
 
-|      % |  Time | Samples | Callee                | Location                                           |
-| -----: | ----: | ------: | --------------------- | -------------------------------------------------- |
-| 100.0% | 1.58s |   1,584 | `run_module`          | `<frozen runpy>`                                   |
-| 100.0% | 1.58s |   1,584 | `_run_module_as_main` | `<frozen runpy>`                                   |
-|  95.2% | 1.51s |   1,508 | `Context.invoke`      | `/venv/lib/python3.15/site-packages/click/core.py` |
-|  95.2% | 1.51s |   1,508 | `Command.main`        | `/venv/lib/python3.15/site-packages/click/core.py` |
-|  95.2% | 1.51s |   1,508 | `Command.__call__`    | `/venv/lib/python3.15/site-packages/click/core.py` |
-
-##### `run_module` (`<frozen runpy>`)
-
-|     % |   Time | Samples | Callee                | Location         |
-| ----: | -----: | ------: | --------------------- | ---------------- |
-| 95.2% |  1.51s |   1,508 | `_run_module_code`    | `<frozen runpy>` |
-|  4.8% | 76.0ms |      76 | `_get_module_details` | `<frozen runpy>` |
+|      % |  Time | Samples | Callee                | Location                                               |
+| -----: | ----: | ------: | --------------------- | ------------------------------------------------------ |
+| 100.0% | 1.58s |   1,584 | `_run_module_as_main` | `<frozen runpy>`                                       |
+| 100.0% | 1.58s |   1,584 | `run_module`          | `<frozen runpy>`                                       |
+|  95.2% | 1.51s |   1,508 | `<module>`            | `/venv/lib/python3.15/site-packages/black/__main__.py` |
+|  95.2% | 1.51s |   1,508 | `Command.__call__`    | `/venv/lib/python3.15/site-packages/click/core.py`     |
+|  95.2% | 1.51s |   1,508 | `Command.main`        | `/venv/lib/python3.15/site-packages/click/core.py`     |
 
 ##### `_run_code` (`<frozen runpy>`)
 
@@ -817,30 +810,24 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ----------- | ---------------- |
 | 100.0% | 1.58s |   1,584 | `_run_code` | `<frozen runpy>` |
 
-##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+##### `run_module` (`<frozen runpy>`)
 
-|     % |  Time | Samples | Callee                 | Location                                               |
-| ----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
-| 99.9% | 1.51s |   1,507 | `format_file_in_place` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-|  0.1% | 1.0ms |       1 | `Cache.write`          | `/venv/lib/python3.15/site-packages/black/cache.py`    |
+|     % |   Time | Samples | Callee                | Location         |
+| ----: | -----: | ------: | --------------------- | ---------------- |
+| 95.2% |  1.51s |   1,508 | `_run_module_code`    | `<frozen runpy>` |
+|  4.8% | 76.0ms |      76 | `_get_module_details` | `<frozen runpy>` |
 
-##### `main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+##### `<module>` (`/venv/lib/python3.15/site-packages/black/__main__.py`)
 
 |      % |  Time | Samples | Callee         | Location                                               |
 | -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
-| 100.0% | 1.51s |   1,508 | `reformat_one` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+| 100.0% | 1.51s |   1,508 | `patched_main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
 
-##### `pass_context.<locals>.new_func` (`/venv/lib/python3.15/site-packages/click/decorators.py`)
+##### `Command.__call__` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
-|      % |  Time | Samples | Callee | Location                                               |
-| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
-| 100.0% | 1.51s |   1,508 | `main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-
-##### `Context.invoke` (`/venv/lib/python3.15/site-packages/click/core.py`)
-
-|      % |  Time | Samples | Callee                           | Location                                                 |
-| -----: | ----: | ------: | -------------------------------- | -------------------------------------------------------- |
-| 100.0% | 1.51s |   1,508 | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py` |
+|      % |  Time | Samples | Callee     | Location    |
+| -----: | ----: | ------: | ---------- | ----------- |
+| 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
 
 ##### `Command.invoke` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
@@ -854,11 +841,29 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------------- | -------------------------------------------------- |
 | 100.0% | 1.51s |   1,508 | `Command.invoke` | `/venv/lib/python3.15/site-packages/click/core.py` |
 
-##### `Command.__call__` (`/venv/lib/python3.15/site-packages/click/core.py`)
+##### `Context.invoke` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
-|      % |  Time | Samples | Callee     | Location    |
-| -----: | ----: | ------: | ---------- | ----------- |
-| 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
+|      % |  Time | Samples | Callee                           | Location                                                 |
+| -----: | ----: | ------: | -------------------------------- | -------------------------------------------------------- |
+| 100.0% | 1.51s |   1,508 | `pass_context.<locals>.new_func` | `/venv/lib/python3.15/site-packages/click/decorators.py` |
+
+##### `_run_module_code` (`<frozen runpy>`)
+
+|      % |  Time | Samples | Callee      | Location         |
+| -----: | ----: | ------: | ----------- | ---------------- |
+| 100.0% | 1.51s |   1,508 | `_run_code` | `<frozen runpy>` |
+
+##### `main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
+
+|      % |  Time | Samples | Callee         | Location                                               |
+| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
+| 100.0% | 1.51s |   1,508 | `reformat_one` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+
+##### `pass_context.<locals>.new_func` (`/venv/lib/python3.15/site-packages/click/decorators.py`)
+
+|      % |  Time | Samples | Callee | Location                                               |
+| -----: | ----: | ------: | ------ | ------------------------------------------------------ |
+| 100.0% | 1.51s |   1,508 | `main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
 
 ##### `patched_main` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -866,17 +871,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ---------- | ----------- |
 | 100.0% | 1.51s |   1,508 | `(native)` | `<unknown>` |
 
-##### `<module>` (`/venv/lib/python3.15/site-packages/black/__main__.py`)
+##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
-|      % |  Time | Samples | Callee         | Location                                               |
-| -----: | ----: | ------: | -------------- | ------------------------------------------------------ |
-| 100.0% | 1.51s |   1,508 | `patched_main` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-
-##### `_run_module_code` (`<frozen runpy>`)
-
-|      % |  Time | Samples | Callee      | Location         |
-| -----: | ----: | ------: | ----------- | ---------------- |
-| 100.0% | 1.51s |   1,508 | `_run_code` | `<frozen runpy>` |
+|     % |  Time | Samples | Callee                 | Location                                               |
+| ----: | ----: | ------: | ---------------------- | ------------------------------------------------------ |
+| 99.9% | 1.51s |   1,507 | `format_file_in_place` | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+|  0.1% | 1.0ms |       1 | `Cache.write`          | `/venv/lib/python3.15/site-packages/black/cache.py`    |
 
 ##### `format_file_in_place` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -908,6 +908,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
 | 99.9% | 780.0ms |     780 | `Driver.parse_string` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
+##### `Driver.parse_string` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
+
+|      % |    Time | Samples | Callee                | Location                                                      |
+| -----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
+| 100.0% | 780.0ms |     780 | `Driver.parse_tokens` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
+
 ##### `Driver.parse_tokens` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
 
 |     % |    Time | Samples | Callee                             | Location                                                      |
@@ -917,12 +923,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.4% |  19.0ms |      19 | `(garbage collector)`              | `<unknown>`                                                   |
 |  1.4% |  11.0ms |      11 | `Driver._partially_consume_prefix` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 |  0.1% |   1.0ms |       1 | `cast`                             | `/usr/local/lib/python3.15/typing.py`                         |
-
-##### `Driver.parse_string` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
-
-|      % |    Time | Samples | Callee                | Location                                                      |
-| -----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
-| 100.0% | 780.0ms |     780 | `Driver.parse_tokens` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `format_str` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -1000,8 +1000,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Samples | Callee                               | Location                        |
 | -----: | ------: | ------: | ------------------------------------ | ------------------------------- |
 | 423.4% | 326.0ms |     326 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>` |
-|   1.3% |   1.0ms |       1 | `_ModuleLockManager.__enter__`       | `<frozen importlib._bootstrap>` |
 |   1.3% |   1.0ms |       1 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
+|   1.3% |   1.0ms |       1 | `_ModuleLockManager.__enter__`       | `<frozen importlib._bootstrap>` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -1048,9 +1048,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------: | ------------------------- | ------------------------------------------ |
 | 100.0% | 8.0ms |       8 | `dataclass.<locals>.wrap` | `/usr/local/lib/python3.15/dataclasses.py` |
 
-##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+##### `<module>` (`/usr/local/lib/python3.15/hashlib.py`)
 
-|     % |  Time | Samples | Callee         | Location                                 |
-| ----: | ----: | ------: | -------------- | ---------------------------------------- |
-| 60.0% | 3.0ms |       3 | `_path_isfile` | `<frozen importlib._bootstrap_external>` |
-| 20.0% | 1.0ms |       1 | `_path_stat`   | `<frozen importlib._bootstrap_external>` |
+|      % |  Time | Samples | Callee     | Location    |
+| -----: | ----: | ------: | ---------- | ----------- |
+| 100.0% | 5.0ms |       5 | `(native)` | `<unknown>` |

@@ -78,8 +78,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.2% |     146 | `add`                      | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 |  0.2% |     134 | `merge`                    | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 |  0.2% |     119 | `valueOf`                  | `java.lang.Double`                                         |
-|  0.1% |      44 | `mapToObj`                 | `java.util.stream.IntPipeline`                             |
 |  0.1% |      44 | `intStream`                | `java.util.stream.StreamSupport`                           |
+|  0.1% |      44 | `mapToObj`                 | `java.util.stream.IntPipeline`                             |
 |  0.1% |      38 | `lambda$generateData$4`    | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 | <0.1% |      28 | `entrySet`                 | `java.util.HashMap`                                        |
 | <0.1% |      25 | `opWrapSink`               | `java.util.stream.IntPipeline$1`                           |
@@ -98,21 +98,21 @@ Categories accounting for at least 1.0% of self samples.
 |  0.6% |     443 | `grow`             | `java.util.ArrayList`                        |
 |  0.3% |     228 | `resize`           | `java.util.HashMap`                          |
 |  0.2% |     119 | `valueOf`          | `java.lang.Double`                           |
-|  0.1% |      44 | `mapToObj`         | `java.util.stream.IntPipeline`               |
 |  0.1% |      44 | `intStream`        | `java.util.stream.StreamSupport`             |
+|  0.1% |      44 | `mapToObj`         | `java.util.stream.IntPipeline`               |
 | <0.1% |      28 | `entrySet`         | `java.util.HashMap`                          |
 | <0.1% |      25 | `opWrapSink`       | `java.util.stream.IntPipeline$1`             |
 | <0.1% |      25 | `range`            | `java.util.stream.IntStream`                 |
 | <0.1% |      17 | `builder`          | `java.util.stream.Nodes`                     |
 | <0.1% |      12 | `<init>`           | `java.util.zip.InflaterInputStream`          |
-| <0.1% |      11 | `allocateInstance` | `jdk.internal.misc.Unsafe`                   |
 | <0.1% |      11 | `allocateInstance` | `java.lang.invoke.DirectMethodHandle`        |
+| <0.1% |      11 | `allocateInstance` | `jdk.internal.misc.Unsafe`                   |
 | <0.1% |       6 | `awaitDone`        | `java.util.concurrent.ForkJoinTask`          |
-| <0.1% |       3 | `newLinkedHashMap` | `java.util.LinkedHashMap`                    |
 | <0.1% |       3 | `mapToObj`         | `java.util.stream.DoublePipeline`            |
-| <0.1% |       2 | `doubleStream`     | `java.util.stream.StreamSupport`             |
+| <0.1% |       3 | `newLinkedHashMap` | `java.util.LinkedHashMap`                    |
 | <0.1% |       2 | `<init>`           | `jdk.internal.org.objectweb.asm.SymbolTable` |
 | <0.1% |       2 | `copyOfRangeByte`  | `java.util.Arrays`                           |
+| <0.1% |       2 | `doubleStream`     | `java.util.stream.StreamSupport`             |
 
 ##### Ours
 
@@ -130,8 +130,8 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |      38 | `lambda$generateData$4`    | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 | <0.1% |      14 | `computeClusterAverages`   | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 | <0.1% |      13 | `createSubtask`            | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| <0.1% |       2 | `lambda$run$0`             | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 | <0.1% |       2 | `lambda$boxed$0`           | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |       2 | `lambda$run$0`             | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 | <0.1% |       1 | `<init>`                   | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 | <0.1% |       1 | `div`                      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 
@@ -233,17 +233,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 97.5% |     116 | `lambda$generateData$3` | `org.renaissance.jdk.concurrent.JavaKMeans`                  |
 |  2.5% |       3 | `apply`                 | `java.util.stream.DoublePipeline$$Lambda.0x00000008011c0c08` |
 
-##### `mapToObj` (`java.util.stream.IntPipeline`)
-
-|      % | Samples | Caller     | Location                       |
-| -----: | ------: | ---------- | ------------------------------ |
-| 100.0% |      44 | `mapToObj` | `java.util.stream.IntPipeline` |
-
 ##### `intStream` (`java.util.stream.StreamSupport`)
 
 |      % | Samples | Caller  | Location                     |
 | -----: | ------: | ------- | ---------------------------- |
 | 100.0% |      44 | `range` | `java.util.stream.IntStream` |
+
+##### `mapToObj` (`java.util.stream.IntPipeline`)
+
+|      % | Samples | Caller     | Location                       |
+| -----: | ------: | ---------- | ------------------------------ |
+| 100.0% |      44 | `mapToObj` | `java.util.stream.IntPipeline` |
 
 ##### `lambda$generateData$4` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
@@ -293,17 +293,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------- | -------------------------------------------------- |
 | 100.0% |      12 | `<init>` | `java.util.zip.ZipFile$ZipFileInflaterInputStream` |
 
-##### `allocateInstance` (`jdk.internal.misc.Unsafe`)
-
-|      % | Samples | Caller             | Location                              |
-| -----: | ------: | ------------------ | ------------------------------------- |
-| 100.0% |      11 | `allocateInstance` | `java.lang.invoke.DirectMethodHandle` |
-
 ##### `allocateInstance` (`java.lang.invoke.DirectMethodHandle`)
 
 |      % | Samples | Caller             | Location                                             |
 | -----: | ------: | ------------------ | ---------------------------------------------------- |
 | 100.0% |      11 | `newInvokeSpecial` | `java.lang.invoke.LambdaForm$DMH.0x0000000801126400` |
+
+##### `allocateInstance` (`jdk.internal.misc.Unsafe`)
+
+|      % | Samples | Caller             | Location                              |
+| -----: | ------: | ------------------ | ------------------------------------- |
+| 100.0% |      11 | `allocateInstance` | `java.lang.invoke.DirectMethodHandle` |
 
 ##### `awaitDone` (`java.util.concurrent.ForkJoinTask`)
 
@@ -311,23 +311,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ----------------------------------- |
 | 100.0% |       6 | `join` | `java.util.concurrent.ForkJoinTask` |
 
-##### `newLinkedHashMap` (`java.util.LinkedHashMap`)
-
-|      % | Samples | Caller   | Location                   |
-| -----: | ------: | -------- | -------------------------- |
-| 100.0% |       3 | `<init>` | `java.util.jar.Attributes` |
-
 ##### `mapToObj` (`java.util.stream.DoublePipeline`)
 
 |      % | Samples | Caller  | Location                          |
 | -----: | ------: | ------- | --------------------------------- |
 | 100.0% |       3 | `boxed` | `java.util.stream.DoublePipeline` |
 
-##### `doubleStream` (`java.util.stream.StreamSupport`)
+##### `newLinkedHashMap` (`java.util.LinkedHashMap`)
 
-|      % | Samples | Caller   | Location           |
-| -----: | ------: | -------- | ------------------ |
-| 100.0% |       2 | `stream` | `java.util.Arrays` |
+|      % | Samples | Caller   | Location                   |
+| -----: | ------: | -------- | -------------------------- |
+| 100.0% |       3 | `<init>` | `java.util.jar.Attributes` |
 
 ##### `<init>` (`jdk.internal.org.objectweb.asm.SymbolTable`)
 
@@ -341,17 +335,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ------------------ |
 | 100.0% |       2 | `copyOfRange` | `java.util.Arrays` |
 
-##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+##### `doubleStream` (`java.util.stream.StreamSupport`)
 
-|      % | Samples | Caller | Location                                                               |
-| -----: | ------: | ------ | ---------------------------------------------------------------------- |
-| 100.0% |       2 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |       2 | `stream` | `java.util.Arrays` |
 
 ##### `lambda$boxed$0` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
 |      % | Samples | Caller  | Location                                                                          |
 | -----: | ------: | ------- | --------------------------------------------------------------------------------- |
 | 100.0% |       2 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask$$Lambda.0x0000000801185800` |
+
+##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller | Location                                                               |
+| -----: | ------: | ------ | ---------------------------------------------------------------------- |
+| 100.0% |       2 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
 
 ##### `<init>` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -372,10 +372,10 @@ Functions with the most samples collected within the function and its callees.
 |     % | Samples | Function           | Location                                                               |
 | ----: | ------: | ------------------ | ---------------------------------------------------------------------- |
 | 99.5% |  75,003 | `doExec`           | `java.util.concurrent.ForkJoinTask`                                    |
-| 99.5% |  75,003 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`                          |
-| 99.5% |  75,003 | `scan`             | `java.util.concurrent.ForkJoinPool`                                    |
-| 99.5% |  75,003 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                                    |
 | 99.5% |  75,003 | `run`              | `java.util.concurrent.ForkJoinWorkerThread`                            |
+| 99.5% |  75,003 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                                    |
+| 99.5% |  75,003 | `scan`             | `java.util.concurrent.ForkJoinPool`                                    |
+| 99.5% |  75,003 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`                          |
 | 99.5% |  75,000 | `compute`          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 | 99.5% |  75,000 | `exec`             | `java.util.concurrent.RecursiveTask`                                   |
 | 91.1% |  68,644 | `copyOf`           | `java.util.Arrays`                                                     |
@@ -384,12 +384,12 @@ Functions with the most samples collected within the function and its callees.
 | 79.0% |  59,526 | `tryRemoveAndExec` | `java.util.concurrent.ForkJoinPool$WorkQueue`                          |
 | 76.5% |  57,642 | `merge`            | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 76.5% |  57,634 | `combineResults`   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 75.8% |  57,123 | `lambda$merge$7`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 75.8% |  57,123 | `accept`           | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88` |
 | 75.8% |  57,123 | `forEach`          | `java.util.HashMap`                                                    |
+| 75.8% |  57,123 | `lambda$merge$7`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 75.8% |  57,122 | `merge`            | `java.util.HashMap`                                                    |
-| 75.8% |  57,120 | `lambda$merge$6`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 75.8% |  57,120 | `apply`            | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218` |
+| 75.8% |  57,120 | `lambda$merge$6`   | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 56.5% |  42,623 | `addAll`           | `java.util.ArrayList`                                                  |
 
 #### Categories
@@ -401,10 +401,10 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Samples | Function           | Location                                            |
 | ----: | ------: | ------------------ | --------------------------------------------------- |
 | 99.5% |  75,003 | `doExec`           | `java.util.concurrent.ForkJoinTask`                 |
-| 99.5% |  75,003 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
-| 99.5% |  75,003 | `scan`             | `java.util.concurrent.ForkJoinPool`                 |
-| 99.5% |  75,003 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                 |
 | 99.5% |  75,003 | `run`              | `java.util.concurrent.ForkJoinWorkerThread`         |
+| 99.5% |  75,003 | `runWorker`        | `java.util.concurrent.ForkJoinPool`                 |
+| 99.5% |  75,003 | `scan`             | `java.util.concurrent.ForkJoinPool`                 |
+| 99.5% |  75,003 | `topLevelExec`     | `java.util.concurrent.ForkJoinPool$WorkQueue`       |
 | 99.5% |  75,000 | `exec`             | `java.util.concurrent.RecursiveTask`                |
 | 91.1% |  68,644 | `copyOf`           | `java.util.Arrays`                                  |
 | 79.8% |  60,125 | `awaitDone`        | `java.util.concurrent.ForkJoinTask`                 |
@@ -428,21 +428,21 @@ Categories accounting for at least 1.0% of self samples.
 | 99.5% |  75,000 | `compute`                   | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 | 76.5% |  57,642 | `merge`                     | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 76.5% |  57,634 | `combineResults`            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 75.8% |  57,123 | `lambda$merge$7`            | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 75.8% |  57,123 | `accept`                    | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88` |
-| 75.8% |  57,120 | `lambda$merge$6`            | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
+| 75.8% |  57,123 | `lambda$merge$7`            | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 75.8% |  57,120 | `apply`                     | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218` |
+| 75.8% |  57,120 | `lambda$merge$6`            | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 21.8% |  16,425 | `computeDirectly`           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-| 20.3% |  15,311 | `lambda$run$0`              | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 20.3% |  15,311 | `call`                      | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
+| 20.3% |  15,311 | `lambda$run$0`              | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | 17.2% |  13,001 | `collectClusters`           | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  4.5% |   3,424 | `findNearestCentroid`       | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  0.5% |     382 | `launchHarnessClass`        | `org.renaissance.core.Launcher`                                        |
 |  0.5% |     382 | `main`                      | `org.renaissance.core.Launcher`                                        |
 |  0.5% |     380 | `computeClusterAverages`    | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 |  0.5% |     380 | `computeDirectly`           | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
-|  0.5% |     380 | `main`                      | `org.renaissance.harness.RenaissanceSuite`                             |
 |  0.5% |     380 | `loadAndInvokeHarnessClass` | `org.renaissance.core.Launcher`                                        |
+|  0.5% |     380 | `main`                      | `org.renaissance.harness.RenaissanceSuite`                             |
 |  0.5% |     373 | `main`                      | `org.renaissance.harness.RenaissanceSuite$`                            |
 |  0.5% |     349 | `average`                   | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 
@@ -459,11 +459,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  20.8% |  15,622 | `invoke`           | `java.util.concurrent.ForkJoinTask`           |
 |  14.6% |  10,929 | `helpJoin`         | `java.util.concurrent.ForkJoinPool`           |
 
-##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
 
-|      % | Samples | Caller | Location                            |
-| -----: | ------: | ------ | ----------------------------------- |
-| 100.0% |  75,003 | `scan` | `java.util.concurrent.ForkJoinPool` |
+|      % | Samples | Caller | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |  75,003 | `run`  | `java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `scan` (`java.util.concurrent.ForkJoinPool`)
 
@@ -471,11 +471,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ----------------------------------- |
 | 100.0% |  75,003 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
 
-##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
+##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % | Samples | Caller | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |  75,003 | `run`  | `java.util.concurrent.ForkJoinWorkerThread` |
+|      % | Samples | Caller | Location                            |
+| -----: | ------: | ------ | ----------------------------------- |
+| 100.0% |  75,003 | `scan` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
@@ -531,12 +531,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |  57,634 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 100.0% |  57,634 | `compute`        | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
 
-##### `lambda$merge$7` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller   | Location                                                               |
-| -----: | ------: | -------- | ---------------------------------------------------------------------- |
-| 100.0% |  57,123 | `accept` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88` |
-
 ##### `accept` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88`)
 
 |      % | Samples | Caller    | Location            |
@@ -549,23 +543,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------- | ------------------------------------------- |
 | 100.0% |  57,123 | `merge` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
+##### `lambda$merge$7` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller   | Location                                                               |
+| -----: | ------: | -------- | ---------------------------------------------------------------------- |
+| 100.0% |  57,123 | `accept` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88` |
+
 ##### `merge` (`java.util.HashMap`)
 
 |      % | Samples | Caller           | Location                                    |
 | -----: | ------: | ---------------- | ------------------------------------------- |
 | 100.0% |  57,122 | `lambda$merge$7` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `lambda$merge$6` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller  | Location                                                               |
-| -----: | ------: | ------- | ---------------------------------------------------------------------- |
-| 100.0% |  57,120 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218` |
-
 ##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218`)
 
 |      % | Samples | Caller  | Location            |
 | -----: | ------: | ------- | ------------------- |
 | 100.0% |  57,120 | `merge` | `java.util.HashMap` |
+
+##### `lambda$merge$6` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller  | Location                                                               |
+| -----: | ------: | ------- | ---------------------------------------------------------------------- |
+| 100.0% |  57,120 | `apply` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218` |
 
 ##### `addAll` (`java.util.ArrayList`)
 
@@ -578,8 +578,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller   | Location              |
 | ----: | ------: | -------- | --------------------- |
 | 69.4% |  27,622 | `addAll` | `java.util.ArrayList` |
-| 30.6% |  12,191 | `grow`   | `java.util.ArrayList` |
 | 30.6% |  12,191 | `add`    | `java.util.ArrayList` |
+| 30.6% |  12,191 | `grow`   | `java.util.ArrayList` |
 
 ##### `toArray` (`java.util.ArrayList`)
 
@@ -592,8 +592,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Caller            | Location                                                   |
 | -----: | ------: | ----------------- | ---------------------------------------------------------- |
-| 100.0% |  16,425 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | 100.0% |  16,425 | `compute`         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
+| 100.0% |  16,425 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `invoke` (`java.util.concurrent.ForkJoinTask`)
 
@@ -608,17 +608,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | ----------------------------------- |
 | 100.0% |  15,311 | `doExec` | `java.util.concurrent.ForkJoinTask` |
 
-##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Caller | Location                                                               |
-| -----: | ------: | ------ | ---------------------------------------------------------------------- |
-| 100.0% |  15,311 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
-
 ##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68`)
 
 |      % | Samples | Caller | Location                                            |
 | -----: | ------: | ------ | --------------------------------------------------- |
 | 100.0% |  15,311 | `exec` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
+
+##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Caller | Location                                                               |
+| -----: | ------: | ------ | ---------------------------------------------------------------------- |
+| 100.0% |  15,311 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
 
 ##### `<init>` (`java.util.ArrayList`)
 
@@ -668,20 +668,20 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Caller            | Location                                               |
 | -----: | ------: | ----------------- | ------------------------------------------------------ |
-| 100.0% |     380 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 | 100.0% |     380 | `compute`         | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
-##### `main` (`org.renaissance.harness.RenaissanceSuite`)
-
-|      % | Samples | Caller         | Location                                             |
-| -----: | ------: | -------------- | ---------------------------------------------------- |
-| 100.0% |     380 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x0000000801004800` |
+| 100.0% |     380 | `computeDirectly` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
 ##### `loadAndInvokeHarnessClass` (`org.renaissance.core.Launcher`)
 
 |      % | Samples | Caller               | Location                        |
 | -----: | ------: | -------------------- | ------------------------------- |
 | 100.0% |     380 | `launchHarnessClass` | `org.renaissance.core.Launcher` |
+
+##### `main` (`org.renaissance.harness.RenaissanceSuite`)
+
+|      % | Samples | Caller         | Location                                             |
+| -----: | ------: | -------------- | ---------------------------------------------------- |
+| 100.0% |     380 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x0000000801004800` |
 
 ##### `main` (`org.renaissance.harness.RenaissanceSuite$`)
 
@@ -706,17 +706,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |  75,000 | `exec` | `java.util.concurrent.RecursiveTask`                |
 |  20.4% |  15,311 | `exec` | `java.util.concurrent.ForkJoinTask$AdaptedCallable` |
 
-##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `run` (`java.util.concurrent.ForkJoinWorkerThread`)
 
-|      % | Samples | Callee   | Location                            |
-| -----: | ------: | -------- | ----------------------------------- |
-| 100.0% |  75,003 | `doExec` | `java.util.concurrent.ForkJoinTask` |
-
-##### `scan` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Samples | Callee         | Location                                      |
-| -----: | ------: | -------------- | --------------------------------------------- |
-| 100.0% |  75,003 | `topLevelExec` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|      % | Samples | Callee      | Location                            |
+| -----: | ------: | ----------- | ----------------------------------- |
+| 100.0% |  75,003 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `runWorker` (`java.util.concurrent.ForkJoinPool`)
 
@@ -724,11 +718,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------ | ----------------------------------- |
 | 100.0% |  75,003 | `scan` | `java.util.concurrent.ForkJoinPool` |
 
-##### `run` (`java.util.concurrent.ForkJoinWorkerThread`)
+##### `scan` (`java.util.concurrent.ForkJoinPool`)
 
-|      % | Samples | Callee      | Location                            |
-| -----: | ------: | ----------- | ----------------------------------- |
-| 100.0% |  75,003 | `runWorker` | `java.util.concurrent.ForkJoinPool` |
+|      % | Samples | Callee         | Location                                      |
+| -----: | ------: | -------------- | --------------------------------------------- |
+| 100.0% |  75,003 | `topLevelExec` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+
+##### `topLevelExec` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % | Samples | Callee   | Location                            |
+| -----: | ------: | -------- | ----------------------------------- |
+| 100.0% |  75,003 | `doExec` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `compute` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
@@ -783,15 +783,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Callee           | Location                                                   |
 | -----: | ------: | ---------------- | ---------------------------------------------------------- |
-| 100.0% |  57,634 | `merge`          | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 | 100.0% |  57,634 | `combineResults` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-
-##### `lambda$merge$7` (`org.renaissance.jdk.concurrent.JavaKMeans`)
-
-|      % | Samples | Callee         | Location                               |
-| -----: | ------: | -------------- | -------------------------------------- |
-| 100.0% |  57,122 | `merge`        | `java.util.HashMap`                    |
-|  <0.1% |       1 | `linkCallSite` | `java.lang.invoke.MethodHandleNatives` |
+| 100.0% |  57,634 | `merge`          | `org.renaissance.jdk.concurrent.JavaKMeans`                |
 
 ##### `accept` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88`)
 
@@ -805,13 +798,26 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | ---------------------------------------------------------------------- |
 | 100.0% |  57,123 | `accept` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88` |
 
+##### `lambda$merge$7` (`org.renaissance.jdk.concurrent.JavaKMeans`)
+
+|      % | Samples | Callee         | Location                               |
+| -----: | ------: | -------------- | -------------------------------------- |
+| 100.0% |  57,122 | `merge`        | `java.util.HashMap`                    |
+|  <0.1% |       1 | `linkCallSite` | `java.lang.invoke.MethodHandleNatives` |
+
 ##### `merge` (`java.util.HashMap`)
 
 |      % | Samples | Callee    | Location                                                               |
 | -----: | ------: | --------- | ---------------------------------------------------------------------- |
 | 100.0% |  57,120 | `apply`   | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218` |
-|  <0.1% |       1 | `resize`  | `java.util.HashMap`                                                    |
 |  <0.1% |       1 | `newNode` | `java.util.HashMap`                                                    |
+|  <0.1% |       1 | `resize`  | `java.util.HashMap`                                                    |
+
+##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218`)
+
+|      % | Samples | Callee           | Location                                    |
+| -----: | ------: | ---------------- | ------------------------------------------- |
+| 100.0% |  57,120 | `lambda$merge$6` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `lambda$merge$6` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
@@ -819,12 +825,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | -------- | --------------------- |
 | 74.6% |  42,623 | `addAll` | `java.util.ArrayList` |
 | 25.0% |  14,254 | `<init>` | `java.util.ArrayList` |
-
-##### `apply` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801187218`)
-
-|      % | Samples | Callee           | Location                                    |
-| -----: | ------: | ---------------- | ------------------------------------------- |
-| 100.0% |  57,120 | `lambda$merge$6` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `addAll` (`java.util.ArrayList`)
 
@@ -866,18 +866,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------ | ---------------------------------------------------------------------- |
 | 100.0% |  15,311 | `call` | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68` |
 
+##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68`)
+
+|      % | Samples | Callee         | Location                                    |
+| -----: | ------: | -------------- | ------------------------------------------- |
+| 100.0% |  15,311 | `lambda$run$0` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+
 ##### `lambda$run$0` (`org.renaissance.jdk.concurrent.JavaKMeans`)
 
 |      % | Samples | Callee   | Location                                               |
 | -----: | ------: | -------- | ------------------------------------------------------ |
 | 100.0% |  15,308 | `invoke` | `java.util.concurrent.ForkJoinTask`                    |
 |  <0.1% |       1 | `<init>` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-
-##### `call` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801183d68`)
-
-|      % | Samples | Callee         | Location                                    |
-| -----: | ------: | -------------- | ------------------------------------------- |
-| 100.0% |  15,311 | `lambda$run$0` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ##### `<init>` (`java.util.ArrayList`)
 
@@ -896,8 +896,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Callee | Location              |
 | -----: | ------: | ------ | --------------------- |
-| 100.0% |  12,191 | `grow` | `java.util.ArrayList` |
 | 100.0% |  12,191 | `add`  | `java.util.ArrayList` |
+| 100.0% |  12,191 | `grow` | `java.util.ArrayList` |
 
 ##### `helpJoin` (`java.util.concurrent.ForkJoinPool`)
 
@@ -910,8 +910,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                      | Location                            |
 | ----: | ------: | --------------------------- | ----------------------------------- |
 | 99.5% |     380 | `loadAndInvokeHarnessClass` | `org.renaissance.core.Launcher`     |
-|  0.3% |       1 | `createScratchRoot`         | `org.renaissance.core.Launcher`     |
 |  0.3% |       1 | `create`                    | `org.renaissance.core.ModuleLoader` |
+|  0.3% |       1 | `createScratchRoot`         | `org.renaissance.core.Launcher`     |
 
 ##### `main` (`org.renaissance.core.Launcher`)
 
@@ -934,18 +934,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |     380 | `computeClusterAverages` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 | 100.0% |     380 | `computeDirectly`        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
+##### `loadAndInvokeHarnessClass` (`org.renaissance.core.Launcher`)
+
+|      % | Samples | Callee   | Location                   |
+| -----: | ------: | -------- | -------------------------- |
+| 100.0% |     380 | `invoke` | `java.lang.reflect.Method` |
+
 ##### `main` (`org.renaissance.harness.RenaissanceSuite`)
 
 |     % | Samples | Callee      | Location                                    |
 | ----: | ------: | ----------- | ------------------------------------------- |
 | 98.2% |     373 | `main`      | `org.renaissance.harness.RenaissanceSuite$` |
 |  1.8% |       7 | `loadClass` | `java.lang.ClassLoader`                     |
-
-##### `loadAndInvokeHarnessClass` (`org.renaissance.core.Launcher`)
-
-|      % | Samples | Callee   | Location                   |
-| -----: | ------: | -------- | -------------------------- |
-| 100.0% |     380 | `invoke` | `java.lang.reflect.Method` |
 
 ##### `main` (`org.renaissance.harness.RenaissanceSuite$`)
 

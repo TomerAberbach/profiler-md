@@ -44,11 +44,11 @@ Call paths to the hottest functions.
         │   │       │           ├── 1 MiB (1.3%) __init__ at 248
         │   │       │           └── 1 MiB (1.3%) __new__ at 81
         │   │       ├── 5.01 MiB (6.4%, self 2.5%) transform_line at ./black/linegen.py:601
-        │   │       │   ├── 1 MiB (1.3%) line_to_string at ./black/lines.py:1073
-        │   │       │   │   └── 1 MiB (1.3%, self 2.5% globally) __str__ at 490
-        │   │       │   ├── … 1 MiB (1.3%) replace at /usr/lib/python3.11/dataclasses.py:1443
-        │   │       │   └── 1 MiB (1.3%) 2 more callees, led by (1.3%) contains_unsplittable_type_ignore at ./black/lines.py:312
-        │   │       └── 2.03 MiB (2.6%) 6 more callees, led by (1.3%) __str__ at ./black/lines.py:490
+        │   │       │   ├── 1 MiB (1.3%) contains_unsplittable_type_ignore at ./black/lines.py:312
+        │   │       │   │   └── 1 MiB (1.3%) <genexpr> at 329
+        │   │       │   └── 2.01 MiB (2.6%) 3 more callees, led by (1.3%) run_transformer at 1755
+        │   │       ├── 1 MiB (1.3%, self 2.5% globally) __str__ at ./black/lines.py:490
+        │   │       └── 1.03 MiB (1.3%) 5 more callees, led by (1.3%) all_lines at ./black/lines.py:538
         │   └── 22.3 MiB (28.3%) check_stability_and_equivalence at 1037
         │       └── 22.3 MiB (28.3%, self 9.0%) assert_equivalent at 1524
         │           ├── … 9.12 MiB (11.6%) parse at /usr/lib/python3.11/ast.py:33
@@ -77,15 +77,15 @@ Functions with the most bytes held at peak memory within the function body, excl
 |  3.8% |    3 MiB |           4 | `visit_default`       | `./black/linegen.py:134`                     |
 |  3.2% | 2.55 MiB |         619 | `_compile_bytecode`   | `<frozen importlib._bootstrap_external>:727` |
 |  2.5% |    2 MiB |           5 | `transform_line`      | `./black/linegen.py:601`                     |
-|  2.5% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398`              |
 |  2.5% |    2 MiB |           2 | `__str__`             | `./black/lines.py:490`                       |
+|  2.5% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398`              |
 |  1.3% |    1 MiB |           5 | `visit`               | `./black/nodes.py:163`                       |
 |  1.3% |    1 MiB |           5 | `__init__`            | `./blib2to3/pytree.py:248`                   |
-|  1.3% |    1 MiB |           1 | `__getitem__`         | `/usr/lib/python3.11/re/_parser.py:162`      |
-|  1.3% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`                   |
-|  1.3% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`                   |
-|  1.3% |    1 MiB |           1 | `visit_default`       | `./black/nodes.py:187`                       |
 |  1.3% |    1 MiB |           1 | `<genexpr>`           | `./black/lines.py:329`                       |
+|  1.3% |    1 MiB |           1 | `__getitem__`         | `/usr/lib/python3.11/re/_parser.py:162`      |
+|  1.3% |    1 MiB |           1 | `__init__`            | `<string>:2`                                 |
+|  1.3% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`                   |
+|  1.3% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`                   |
 |  1.3% |    1 MiB |           1 | `generate_comments`   | `./black/comments.py:52`                     |
 
 #### Categories
@@ -104,17 +104,17 @@ Categories accounting for at least 1.0% of self size.
 |  4.0% | 3.14 MiB |         198 | `update_sibling_maps` | `./blib2to3/pytree.py:369`      |
 |  3.8% |    3 MiB |           4 | `visit_default`       | `./black/linegen.py:134`        |
 |  2.5% |    2 MiB |           5 | `transform_line`      | `./black/linegen.py:601`        |
-|  2.5% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398` |
 |  2.5% |    2 MiB |           2 | `__str__`             | `./black/lines.py:490`          |
+|  2.5% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398` |
 |  1.3% |    1 MiB |           5 | `visit`               | `./black/nodes.py:163`          |
 |  1.3% |    1 MiB |           5 | `__init__`            | `./blib2to3/pytree.py:248`      |
-|  1.3% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`      |
-|  1.3% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`      |
-|  1.3% |    1 MiB |           1 | `visit_default`       | `./black/nodes.py:187`          |
 |  1.3% |    1 MiB |           1 | `<genexpr>`           | `./black/lines.py:329`          |
+|  1.3% |    1 MiB |           1 | `__init__`            | `<string>:2`                    |
+|  1.3% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`      |
+|  1.3% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`      |
 |  1.3% |    1 MiB |           1 | `generate_comments`   | `./black/comments.py:52`        |
 |  1.3% |    1 MiB |           1 | `prefix`              | `./blib2to3/pytree.py:480`      |
-|  1.3% |    1 MiB |           1 | `__init__`            | `<string>:2`                    |
+|  1.3% |    1 MiB |           1 | `visit_default`       | `./black/nodes.py:187`          |
 |  0.3% |  225 KiB |           5 | `_format_str_once`    | `./black/__init__.py:1236`      |
 
 ##### Standard library
@@ -177,8 +177,8 @@ Lines with the largest contribution to each function's self size.
 |     % |     Size | Allocations | Location                 |
 | ----: | -------: | ----------: | ------------------------ |
 | 66.2% |    4 MiB |           4 | `./black/parsing.py:197` |
-| 16.5% |    1 MiB |           1 | `./black/parsing.py:244` |
 | 16.5% |    1 MiB |           1 | `./black/parsing.py:185` |
+| 16.5% |    1 MiB |           1 | `./black/parsing.py:244` |
 |  0.8% | 46.8 KiB |          56 | `./black/parsing.py:240` |
 
 ##### `changed` (`./blib2to3/pytree.py:171`)
@@ -220,17 +220,17 @@ Lines with the largest contribution to each function's self size.
 |  0.1% | 1.39 KiB |           1 | `./black/linegen.py:635` |
 | <0.1% |    518 B |           1 | `./black/linegen.py:631` |
 
-##### `pop` (`./blib2to3/pgen2/parse.py:398`)
-
-|      % |  Size | Allocations | Location                        |
-| -----: | ----: | ----------: | ------------------------------- |
-| 100.0% | 2 MiB |           2 | `./blib2to3/pgen2/parse.py:408` |
-
 ##### `__str__` (`./black/lines.py:490`)
 
 |      % |  Size | Allocations | Location               |
 | -----: | ----: | ----------: | ---------------------- |
 | 100.0% | 2 MiB |           2 | `./black/lines.py:500` |
+
+##### `pop` (`./blib2to3/pgen2/parse.py:398`)
+
+|      % |  Size | Allocations | Location                        |
+| -----: | ----: | ----------: | ------------------------------- |
+| 100.0% | 2 MiB |           2 | `./blib2to3/pgen2/parse.py:408` |
 
 ##### `visit` (`./black/nodes.py:163`)
 
@@ -245,17 +245,23 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           5 | `./blib2to3/pytree.py:266` |
 
+##### `<genexpr>` (`./black/lines.py:329`)
+
+|      % |  Size | Allocations | Location               |
+| -----: | ----: | ----------: | ---------------------- |
+| 100.0% | 1 MiB |           1 | `./black/lines.py:329` |
+
 ##### `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`)
 
 |      % |  Size | Allocations | Location                                |
 | -----: | ----: | ----------: | --------------------------------------- |
 | 100.0% | 1 MiB |           1 | `/usr/lib/python3.11/re/_parser.py:164` |
 
-##### `convert` (`./blib2to3/pytree.py:486`)
+##### `__init__` (`<string>:2`)
 
-|      % |  Size | Allocations | Location                   |
-| -----: | ----: | ----------: | -------------------------- |
-| 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:501` |
+|      % |  Size | Allocations | Location     |
+| -----: | ----: | ----------: | ------------ |
+| 100.0% | 1 MiB |           1 | `<string>:6` |
 
 ##### `__init__` (`./blib2to3/pytree.py:400`)
 
@@ -263,17 +269,11 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:425` |
 
-##### `visit_default` (`./black/nodes.py:187`)
+##### `convert` (`./blib2to3/pytree.py:486`)
 
-|      % |  Size | Allocations | Location               |
-| -----: | ----: | ----------: | ---------------------- |
-| 100.0% | 1 MiB |           1 | `./black/nodes.py:191` |
-
-##### `<genexpr>` (`./black/lines.py:329`)
-
-|      % |  Size | Allocations | Location               |
-| -----: | ----: | ----------: | ---------------------- |
-| 100.0% | 1 MiB |           1 | `./black/lines.py:329` |
+|      % |  Size | Allocations | Location                   |
+| -----: | ----: | ----------: | -------------------------- |
+| 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:501` |
 
 ##### `generate_comments` (`./black/comments.py:52`)
 
@@ -287,11 +287,11 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:482` |
 
-##### `__init__` (`<string>:2`)
+##### `visit_default` (`./black/nodes.py:187`)
 
-|      % |  Size | Allocations | Location     |
-| -----: | ----: | ----------: | ------------ |
-| 100.0% | 1 MiB |           1 | `<string>:6` |
+|      % |  Size | Allocations | Location               |
+| -----: | ----: | ----------: | ---------------------- |
+| 100.0% | 1 MiB |           1 | `./black/nodes.py:191` |
 
 ##### `replace` (`/usr/lib/python3.11/dataclasses.py:1443`)
 
@@ -484,18 +484,18 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | ------------------ | -------------------------- |
 | 100.0% | 2 MiB |           5 | `_format_str_once` | `./black/__init__.py:1236` |
 
+##### `__str__` (`./black/lines.py:490`)
+
+|     % |  Size | Allocations | Caller             | Location                   |
+| ----: | ----: | ----------: | ------------------ | -------------------------- |
+| 50.0% | 1 MiB |           1 | `_format_str_once` | `./black/__init__.py:1236` |
+| 50.0% | 1 MiB |           1 | `line_to_string`   | `./black/lines.py:1073`    |
+
 ##### `pop` (`./blib2to3/pgen2/parse.py:398`)
 
 |      % |  Size | Allocations | Caller      | Location                        |
 | -----: | ----: | ----------: | ----------- | ------------------------------- |
 | 100.0% | 2 MiB |           2 | `_addtoken` | `./blib2to3/pgen2/parse.py:290` |
-
-##### `__str__` (`./black/lines.py:490`)
-
-|     % |  Size | Allocations | Caller             | Location                   |
-| ----: | ----: | ----------: | ------------------ | -------------------------- |
-| 50.0% | 1 MiB |           1 | `line_to_string`   | `./black/lines.py:1073`    |
-| 50.0% | 1 MiB |           1 | `_format_str_once` | `./black/__init__.py:1236` |
 
 ##### `visit` (`./black/nodes.py:163`)
 
@@ -510,17 +510,23 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | --------- | -------------------------- |
 | 100.0% | 1 MiB |           5 | `convert` | `./blib2to3/pytree.py:486` |
 
+##### `<genexpr>` (`./black/lines.py:329`)
+
+|      % |  Size | Allocations | Caller                              | Location               |
+| -----: | ----: | ----------: | ----------------------------------- | ---------------------- |
+| 100.0% | 1 MiB |           1 | `contains_unsplittable_type_ignore` | `./black/lines.py:312` |
+
 ##### `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`)
 
 |      % |  Size | Allocations | Caller   | Location                                |
 | -----: | ----: | ----------: | -------- | --------------------------------------- |
 | 100.0% | 1 MiB |           1 | `_parse` | `/usr/lib/python3.11/re/_parser.py:507` |
 
-##### `convert` (`./blib2to3/pytree.py:486`)
+##### `__init__` (`<string>:2`)
 
-|      % |  Size | Allocations | Caller | Location                        |
-| -----: | ----: | ----------: | ------ | ------------------------------- |
-| 100.0% | 1 MiB |           1 | `pop`  | `./blib2to3/pgen2/parse.py:398` |
+|      % |  Size | Allocations | Caller      | Location               |
+| -----: | ----: | ----------: | ----------- | ---------------------- |
+| 100.0% | 1 MiB |           1 | `all_lines` | `./black/lines.py:538` |
 
 ##### `__init__` (`./blib2to3/pytree.py:400`)
 
@@ -528,17 +534,11 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | --------- | -------------------------- |
 | 100.0% | 1 MiB |           1 | `convert` | `./blib2to3/pytree.py:486` |
 
-##### `visit_default` (`./black/nodes.py:187`)
+##### `convert` (`./blib2to3/pytree.py:486`)
 
-|      % |  Size | Allocations | Caller          | Location                 |
-| -----: | ----: | ----------: | --------------- | ------------------------ |
-| 100.0% | 1 MiB |           1 | `visit_default` | `./black/linegen.py:134` |
-
-##### `<genexpr>` (`./black/lines.py:329`)
-
-|      % |  Size | Allocations | Caller                              | Location               |
-| -----: | ----: | ----------: | ----------------------------------- | ---------------------- |
-| 100.0% | 1 MiB |           1 | `contains_unsplittable_type_ignore` | `./black/lines.py:312` |
+|      % |  Size | Allocations | Caller | Location                        |
+| -----: | ----: | ----------: | ------ | ------------------------------- |
+| 100.0% | 1 MiB |           1 | `pop`  | `./blib2to3/pgen2/parse.py:398` |
 
 ##### `generate_comments` (`./black/comments.py:52`)
 
@@ -552,11 +552,11 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | -------- | --------------------- |
 | 100.0% | 1 MiB |           1 | `append` | `./black/lines.py:63` |
 
-##### `__init__` (`<string>:2`)
+##### `visit_default` (`./black/nodes.py:187`)
 
-|      % |  Size | Allocations | Caller      | Location               |
-| -----: | ----: | ----------: | ----------- | ---------------------- |
-| 100.0% | 1 MiB |           1 | `all_lines` | `./black/lines.py:538` |
+|      % |  Size | Allocations | Caller          | Location                 |
+| -----: | ----: | ----------: | --------------- | ------------------------ |
+| 100.0% | 1 MiB |           1 | `visit_default` | `./black/linegen.py:134` |
 
 ##### `replace` (`/usr/lib/python3.11/dataclasses.py:1443`)
 
@@ -686,11 +686,11 @@ Functions with the most bytes held at peak memory within the function and its ca
 | -----: | -------: | ----------: | ---------------------- | -------------------------------------------------------------- |
 | 100.0% | 78.6 MiB |      22,697 | `_run_tracker`         | `/venv/lib/python3.11/site-packages/memray/commands/run.py:40` |
 | 100.0% | 78.6 MiB |      22,696 | `run_module`           | `<frozen runpy>:201`                                           |
-|  94.5% | 74.3 MiB |      21,395 | `__call__`             | `/venv/lib/python3.11/site-packages/click/core.py:1629`        |
-|  94.5% | 74.3 MiB |      21,395 | `patched_main`         | `./black/__init__.py:1594`                                     |
 |  94.5% | 74.3 MiB |      21,395 | `<module>`             | `./black/__main__.py:1`                                        |
+|  94.5% | 74.3 MiB |      21,395 | `__call__`             | `/venv/lib/python3.11/site-packages/click/core.py:1629`        |
 |  94.5% | 74.3 MiB |      21,395 | `_run_code`            | `<frozen runpy>:65`                                            |
 |  94.5% | 74.3 MiB |      21,395 | `_run_module_code`     | `<frozen runpy>:91`                                            |
+|  94.5% | 74.3 MiB |      21,395 | `patched_main`         | `./black/__init__.py:1594`                                     |
 |  94.5% | 74.3 MiB |      21,394 | `main`                 | `/venv/lib/python3.11/site-packages/click/core.py:1484`        |
 |  94.5% | 74.3 MiB |      21,374 | `invoke`               | `/venv/lib/python3.11/site-packages/click/core.py:1401`        |
 |  94.5% | 74.3 MiB |      21,371 | `invoke`               | `/venv/lib/python3.11/site-packages/click/core.py:857`         |
@@ -702,8 +702,8 @@ Functions with the most bytes held at peak memory within the function and its ca
 |  65.9% | 51.8 MiB |      21,147 | `format_str`           | `./black/__init__.py:1189`                                     |
 |  65.9% | 51.8 MiB |      21,146 | `_format_str_once`     | `./black/__init__.py:1236`                                     |
 |  41.3% | 32.4 MiB |      21,083 | `visit`                | `./black/nodes.py:163`                                         |
-|  41.3% | 32.4 MiB |      21,081 | `visit_default`        | `./black/nodes.py:187`                                         |
 |  41.3% | 32.4 MiB |      21,081 | `visit_default`        | `./black/linegen.py:134`                                       |
+|  41.3% | 32.4 MiB |      21,081 | `visit_default`        | `./black/nodes.py:187`                                         |
 
 #### Categories
 
@@ -713,8 +713,8 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Allocations | Function                          | Location                   |
 | ----: | -------: | ----------: | --------------------------------- | -------------------------- |
-| 94.5% | 74.3 MiB |      21,395 | `patched_main`                    | `./black/__init__.py:1594` |
 | 94.5% | 74.3 MiB |      21,395 | `<module>`                        | `./black/__main__.py:1`    |
+| 94.5% | 74.3 MiB |      21,395 | `patched_main`                    | `./black/__init__.py:1594` |
 | 94.5% | 74.2 MiB |      21,366 | `main`                            | `./black/__init__.py:244`  |
 | 94.5% | 74.2 MiB |      21,362 | `reformat_one`                    | `./black/__init__.py:860`  |
 | 94.5% | 74.2 MiB |      21,359 | `format_file_in_place`            | `./black/__init__.py:917`  |
@@ -722,8 +722,8 @@ Categories accounting for at least 1.0% of self size.
 | 65.9% | 51.8 MiB |      21,147 | `format_str`                      | `./black/__init__.py:1189` |
 | 65.9% | 51.8 MiB |      21,146 | `_format_str_once`                | `./black/__init__.py:1236` |
 | 41.3% | 32.4 MiB |      21,083 | `visit`                           | `./black/nodes.py:163`     |
-| 41.3% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/nodes.py:187`     |
 | 41.3% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/linegen.py:134`   |
+| 41.3% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/nodes.py:187`     |
 | 40.9% | 32.2 MiB |      20,710 | `visit_stmt`                      | `./black/linegen.py:199`   |
 | 40.5% | 31.8 MiB |      20,269 | `visit_funcdef`                   | `./black/linegen.py:254`   |
 | 40.4% | 31.7 MiB |      20,143 | `visit_suite`                     | `./black/linegen.py:288`   |
@@ -769,23 +769,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----------: | -------------- | -------------------------------------------------------------- |
 | 100.0% | 78.6 MiB |      22,696 | `_run_tracker` | `/venv/lib/python3.11/site-packages/memray/commands/run.py:40` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
-
-|      % |     Size | Allocations | Caller         | Location                   |
-| -----: | -------: | ----------: | -------------- | -------------------------- |
-| 100.0% | 74.3 MiB |      21,395 | `patched_main` | `./black/__init__.py:1594` |
-
-##### `patched_main` (`./black/__init__.py:1594`)
-
-|      % |     Size | Allocations | Caller     | Location                |
-| -----: | -------: | ----------: | ---------- | ----------------------- |
-| 100.0% | 74.3 MiB |      21,395 | `<module>` | `./black/__main__.py:1` |
-
 ##### `<module>` (`./black/__main__.py:1`)
 
 |      % |     Size | Allocations | Caller      | Location            |
 | -----: | -------: | ----------: | ----------- | ------------------- |
 | 100.0% | 74.3 MiB |      21,395 | `_run_code` | `<frozen runpy>:65` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
+
+|      % |     Size | Allocations | Caller         | Location                   |
+| -----: | -------: | ----------: | -------------- | -------------------------- |
+| 100.0% | 74.3 MiB |      21,395 | `patched_main` | `./black/__init__.py:1594` |
 
 ##### `_run_code` (`<frozen runpy>:65`)
 
@@ -798,6 +792,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Allocations | Caller       | Location             |
 | -----: | -------: | ----------: | ------------ | -------------------- |
 | 100.0% | 74.3 MiB |      21,395 | `run_module` | `<frozen runpy>:201` |
+
+##### `patched_main` (`./black/__init__.py:1594`)
+
+|      % |     Size | Allocations | Caller     | Location                |
+| -----: | -------: | ----------: | ---------- | ----------------------- |
+| 100.0% | 74.3 MiB |      21,395 | `<module>` | `./black/__main__.py:1` |
 
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
 
@@ -869,12 +869,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  98.1% | 31.8 MiB |      20,269 | `visit_funcdef`    | `./black/linegen.py:254`   |
 |   0.4% |  135 KiB |         180 | `visit_decorators` | `./black/linegen.py:335`   |
 
-##### `visit_default` (`./black/nodes.py:187`)
-
-|      % |     Size | Allocations | Caller          | Location                 |
-| -----: | -------: | ----------: | --------------- | ------------------------ |
-| 100.0% | 32.4 MiB |      21,081 | `visit_default` | `./black/linegen.py:134` |
-
 ##### `visit_default` (`./black/linegen.py:134`)
 
 |      % |     Size | Allocations | Caller              | Location                 |
@@ -884,6 +878,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  61.1% | 19.8 MiB |      13,398 | `visit_simple_stmt` | `./black/linegen.py:295` |
 |  45.9% | 14.9 MiB |      10,805 | `visit_power`       | `./black/linegen.py:341` |
 |   1.6% |  546 KiB |         724 | `visit_STRING`      | `./black/linegen.py:413` |
+
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |     Size | Allocations | Caller          | Location                 |
+| -----: | -------: | ----------: | --------------- | ------------------------ |
+| 100.0% | 32.4 MiB |      21,081 | `visit_default` | `./black/linegen.py:134` |
 
 ##### `visit_stmt` (`./black/linegen.py:199`)
 
@@ -1074,23 +1074,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 94.5% | 74.3 MiB |      21,395 | `_run_module_code`    | `<frozen runpy>:91`  |
 |  5.5% | 4.31 MiB |       1,300 | `_get_module_details` | `<frozen runpy>:105` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
-
-|      % |     Size | Allocations | Callee | Location                                                |
-| -----: | -------: | ----------: | ------ | ------------------------------------------------------- |
-| 100.0% | 74.3 MiB |      21,394 | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
-
-##### `patched_main` (`./black/__init__.py:1594`)
-
-|      % |     Size | Allocations | Callee     | Location                                                |
-| -----: | -------: | ----------: | ---------- | ------------------------------------------------------- |
-| 100.0% | 74.3 MiB |      21,395 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
-
 ##### `<module>` (`./black/__main__.py:1`)
 
 |      % |     Size | Allocations | Callee         | Location                   |
 | -----: | -------: | ----------: | -------------- | -------------------------- |
 | 100.0% | 74.3 MiB |      21,395 | `patched_main` | `./black/__init__.py:1594` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
+
+|      % |     Size | Allocations | Callee | Location                                                |
+| -----: | -------: | ----------: | ------ | ------------------------------------------------------- |
+| 100.0% | 74.3 MiB |      21,394 | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
 
 ##### `_run_code` (`<frozen runpy>:65`)
 
@@ -1103,6 +1097,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Allocations | Callee      | Location            |
 | -----: | -------: | ----------: | ----------- | ------------------- |
 | 100.0% | 74.3 MiB |      21,395 | `_run_code` | `<frozen runpy>:65` |
+
+##### `patched_main` (`./black/__init__.py:1594`)
+
+|      % |     Size | Allocations | Callee     | Location                                                |
+| -----: | -------: | ----------: | ---------- | ------------------------------------------------------- |
+| 100.0% | 74.3 MiB |      21,395 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
 
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
 
@@ -1184,12 +1184,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  97.8% | 31.7 MiB |      20,143 | `visit_suite`       | `./black/linegen.py:288` |
 |  61.1% | 19.8 MiB |      13,398 | `visit_simple_stmt` | `./black/linegen.py:295` |
 
-##### `visit_default` (`./black/nodes.py:187`)
-
-|      % |     Size | Allocations | Callee  | Location               |
-| -----: | -------: | ----------: | ------- | ---------------------- |
-| 100.0% | 32.4 MiB |      21,081 | `visit` | `./black/nodes.py:163` |
-
 ##### `visit_default` (`./black/linegen.py:134`)
 
 |      % |     Size | Allocations | Callee              | Location                 |
@@ -1197,6 +1191,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 32.4 MiB |      21,081 | `visit_default`     | `./black/nodes.py:187`   |
 |  62.5% | 20.3 MiB |      20,885 | `append`            | `./black/lines.py:63`    |
 |  15.4% |    5 MiB |           5 | `generate_comments` | `./black/comments.py:52` |
+
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |     Size | Allocations | Callee  | Location               |
+| -----: | -------: | ----------: | ------- | ---------------------- |
+| 100.0% | 32.4 MiB |      21,081 | `visit` | `./black/nodes.py:163` |
 
 ##### `visit_stmt` (`./black/linegen.py:199`)
 
@@ -1368,14 +1368,14 @@ Common call stack: `run_module` (`<frozen runpy>:201`) ← `_run_tracker` (`/ven
 |  1.3% | 1.02 MiB |          27 | `update_sibling_maps` (`./blib2to3/pytree.py:369`) ← `prev_sibling` (207) ← `preceding_leaf` (`./black/nodes.py:441`) ← `whitespace` (194) ← `append` (`./black/lines.py:63`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |  1.3% | 1.01 MiB |          16 | `_stringify_ast` (`./black/parsing.py:174`) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `assert_equivalent` (`./black/__init__.py:1524`) ← `check_stability_and_equivalence` (1037) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  1.3% |    1 MiB |           5 | `__init__` (`./blib2to3/pytree.py:248`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  1.3% |    1 MiB |           1 | `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `parse` (970) ← `compile` (`/usr/lib/python3.11/re/_compiler.py:738`) ← `_compile` (`/usr/lib/python3.11/re/__init__.py:272`) ← `compile` (225) ← `<module>` (`./blib2to3/pgen2/tokenize.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./blib2to3/pgen2/driver.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./blib2to3/pygram.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./black/nodes.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/comments.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105) |
-|  1.3% |    1 MiB |           1 | `convert` (`./blib2to3/pytree.py:486`) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|  1.3% |    1 MiB |           1 | `__new__` (`./blib2to3/pytree.py:81`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  1.3% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:400`) ← `convert` (486) ← `shift` (`./blib2to3/pgen2/parse.py:373`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  1.3% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `line_to_string` (1073) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.3% |    1 MiB |           1 | `<genexpr>` (`./black/lines.py:329`) ← `contains_unsplittable_type_ignore` (312) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|  1.3% |    1 MiB |           1 | `generate_comments` (`./black/comments.py:52`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                 |
-|  1.3% |    1 MiB |           1 | `update_sibling_maps` (`./blib2to3/pytree.py:369`) ← `prev_sibling` (207) ← `preceding_leaf` (`./black/nodes.py:441`) ← `whitespace` (194) ← `append` (`./black/lines.py:63`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  1.3% |    1 MiB |           1 | `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `parse` (970) ← `compile` (`/usr/lib/python3.11/re/_compiler.py:738`) ← `_compile` (`/usr/lib/python3.11/re/__init__.py:272`) ← `compile` (225) ← `<module>` (`./blib2to3/pgen2/tokenize.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./blib2to3/pgen2/driver.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./blib2to3/pygram.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./black/nodes.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/comments.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105) |
+|  1.3% |    1 MiB |           1 | `__init__` (`<string>:2`) ← `all_lines` (`./black/lines.py:538`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  1.3% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:400`) ← `convert` (486) ← `shift` (`./blib2to3/pgen2/parse.py:373`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  1.3% |    1 MiB |           1 | `__new__` (`./blib2to3/pytree.py:81`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  1.3% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  1.3% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `line_to_string` (1073) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  1.3% |    1 MiB |           1 | `_stringify_ast` (`./black/parsing.py:174`) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `assert_equivalent` (`./black/__init__.py:1524`) ← `check_stability_and_equivalence` (1037) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 # Leaked memory profile
 
@@ -1420,9 +1420,9 @@ Call paths to the hottest functions.
         │   │       │   └── 5 MiB (8.3%, self 3.3%) pop at 398
         │   │       │       └── 3 MiB (5.0%) convert at ./blib2to3/pytree.py:486 …
         │   │       ├── 5.01 MiB (8.4%, self 3.3%) transform_line at ./black/linegen.py:601
-        │   │       │   ├── … 1 MiB (1.7%) replace at /usr/lib/python3.11/dataclasses.py:1443
-        │   │       │   └── 2 MiB (3.3%) 3 more callees, led by (1.7%) line_to_string at ./black/lines.py:1073
-        │   │       └── 2.03 MiB (3.4%) 6 more callees, led by (1.7%) __str__ at ./black/lines.py:490
+        │   │       │   └── 3.01 MiB (5.0%) 4 more callees, led by (1.7%) run_transformer at 1755
+        │   │       ├── 1 MiB (1.7%, self 3.3% globally) __str__ at ./black/lines.py:490
+        │   │       └── 1.03 MiB (1.7%) 5 more callees, led by (1.7%) all_lines at ./black/lines.py:538
         │   └── 19.5 MiB (32.6%) check_stability_and_equivalence at 1037
         │       ├── … 15.4 MiB (25.7%) visit at ./black/nodes.py:163
         │       │   ├── … 14.3 MiB (23.8%) visit_default at ./black/linegen.py:134
@@ -1454,18 +1454,18 @@ Functions with the most bytes never freed within the function body, excluding ca
 |  5.0% |    3 MiB |           4 | `visit_default`       | `./black/linegen.py:134`                     |
 |  4.3% | 2.55 MiB |         619 | `_compile_bytecode`   | `<frozen importlib._bootstrap_external>:727` |
 |  3.4% | 2.04 MiB |           8 | `transform_line`      | `./black/linegen.py:601`                     |
-|  3.3% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398`              |
 |  3.3% |    2 MiB |           2 | `__str__`             | `./black/lines.py:490`                       |
+|  3.3% |    2 MiB |           2 | `pop`                 | `./blib2to3/pgen2/parse.py:398`              |
 |  1.7% |    1 MiB |           5 | `visit`               | `./black/nodes.py:163`                       |
 |  1.7% |    1 MiB |           5 | `__init__`            | `./blib2to3/pytree.py:248`                   |
-|  1.7% |    1 MiB |           1 | `__getitem__`         | `/usr/lib/python3.11/re/_parser.py:162`      |
-|  1.7% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`                   |
-|  1.7% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`                   |
-|  1.7% |    1 MiB |           1 | `visit_default`       | `./black/nodes.py:187`                       |
 |  1.7% |    1 MiB |           1 | `<genexpr>`           | `./black/lines.py:329`                       |
+|  1.7% |    1 MiB |           1 | `__getitem__`         | `/usr/lib/python3.11/re/_parser.py:162`      |
+|  1.7% |    1 MiB |           1 | `__init__`            | `<string>:2`                                 |
+|  1.7% |    1 MiB |           1 | `__init__`            | `./blib2to3/pytree.py:400`                   |
+|  1.7% |    1 MiB |           1 | `_stringify_ast`      | `./black/parsing.py:174`                     |
+|  1.7% |    1 MiB |           1 | `convert`             | `./blib2to3/pytree.py:486`                   |
 |  1.7% |    1 MiB |           1 | `generate_comments`   | `./black/comments.py:52`                     |
 |  1.7% |    1 MiB |           1 | `prefix`              | `./blib2to3/pytree.py:480`                   |
-|  1.7% |    1 MiB |           1 | `replace`             | `/usr/lib/python3.11/dataclasses.py:1443`    |
 
 #### Categories
 
@@ -1481,18 +1481,18 @@ Categories accounting for at least 1.0% of self size.
 |  5.2% | 3.14 MiB |         198 | `update_sibling_maps`     | `./blib2to3/pytree.py:369`        |
 |  5.0% |    3 MiB |           4 | `visit_default`           | `./black/linegen.py:134`          |
 |  3.4% | 2.04 MiB |           8 | `transform_line`          | `./black/linegen.py:601`          |
-|  3.3% |    2 MiB |           2 | `pop`                     | `./blib2to3/pgen2/parse.py:398`   |
 |  3.3% |    2 MiB |           2 | `__str__`                 | `./black/lines.py:490`            |
+|  3.3% |    2 MiB |           2 | `pop`                     | `./blib2to3/pgen2/parse.py:398`   |
 |  1.7% |    1 MiB |           5 | `visit`                   | `./black/nodes.py:163`            |
 |  1.7% |    1 MiB |           5 | `__init__`                | `./blib2to3/pytree.py:248`        |
-|  1.7% |    1 MiB |           1 | `convert`                 | `./blib2to3/pytree.py:486`        |
-|  1.7% |    1 MiB |           1 | `__init__`                | `./blib2to3/pytree.py:400`        |
-|  1.7% |    1 MiB |           1 | `visit_default`           | `./black/nodes.py:187`            |
 |  1.7% |    1 MiB |           1 | `<genexpr>`               | `./black/lines.py:329`            |
+|  1.7% |    1 MiB |           1 | `__init__`                | `<string>:2`                      |
+|  1.7% |    1 MiB |           1 | `__init__`                | `./blib2to3/pytree.py:400`        |
+|  1.7% |    1 MiB |           1 | `_stringify_ast`          | `./black/parsing.py:174`          |
+|  1.7% |    1 MiB |           1 | `convert`                 | `./blib2to3/pytree.py:486`        |
 |  1.7% |    1 MiB |           1 | `generate_comments`       | `./black/comments.py:52`          |
 |  1.7% |    1 MiB |           1 | `prefix`                  | `./blib2to3/pytree.py:480`        |
-|  1.7% |    1 MiB |           1 | `__init__`                | `<string>:2`                      |
-|  1.7% |    1 MiB |           1 | `_stringify_ast`          | `./black/parsing.py:174`          |
+|  1.7% |    1 MiB |           1 | `visit_default`           | `./black/nodes.py:187`            |
 |  0.1% | 57.2 KiB |          65 | `normalize_string_prefix` | `./black/strings.py:143`          |
 |  0.1% | 46.7 KiB |          49 | `load`                    | `./blib2to3/pgen2/grammar.py:121` |
 
@@ -1584,17 +1584,17 @@ Lines with the largest contribution to each function's self size.
 |  0.1% | 1.39 KiB |           1 | `./black/linegen.py:635` |
 | <0.1% |    518 B |           1 | `./black/linegen.py:631` |
 
-##### `pop` (`./blib2to3/pgen2/parse.py:398`)
-
-|      % |  Size | Allocations | Location                        |
-| -----: | ----: | ----------: | ------------------------------- |
-| 100.0% | 2 MiB |           2 | `./blib2to3/pgen2/parse.py:408` |
-
 ##### `__str__` (`./black/lines.py:490`)
 
 |      % |  Size | Allocations | Location               |
 | -----: | ----: | ----------: | ---------------------- |
 | 100.0% | 2 MiB |           2 | `./black/lines.py:500` |
+
+##### `pop` (`./blib2to3/pgen2/parse.py:398`)
+
+|      % |  Size | Allocations | Location                        |
+| -----: | ----: | ----------: | ------------------------------- |
+| 100.0% | 2 MiB |           2 | `./blib2to3/pgen2/parse.py:408` |
 
 ##### `visit` (`./black/nodes.py:163`)
 
@@ -1609,17 +1609,23 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           5 | `./blib2to3/pytree.py:266` |
 
+##### `<genexpr>` (`./black/lines.py:329`)
+
+|      % |  Size | Allocations | Location               |
+| -----: | ----: | ----------: | ---------------------- |
+| 100.0% | 1 MiB |           1 | `./black/lines.py:329` |
+
 ##### `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`)
 
 |      % |  Size | Allocations | Location                                |
 | -----: | ----: | ----------: | --------------------------------------- |
 | 100.0% | 1 MiB |           1 | `/usr/lib/python3.11/re/_parser.py:164` |
 
-##### `convert` (`./blib2to3/pytree.py:486`)
+##### `__init__` (`<string>:2`)
 
-|      % |  Size | Allocations | Location                   |
-| -----: | ----: | ----------: | -------------------------- |
-| 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:501` |
+|      % |  Size | Allocations | Location     |
+| -----: | ----: | ----------: | ------------ |
+| 100.0% | 1 MiB |           1 | `<string>:6` |
 
 ##### `__init__` (`./blib2to3/pytree.py:400`)
 
@@ -1627,17 +1633,17 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:425` |
 
-##### `visit_default` (`./black/nodes.py:187`)
+##### `_stringify_ast` (`./black/parsing.py:174`)
 
-|      % |  Size | Allocations | Location               |
-| -----: | ----: | ----------: | ---------------------- |
-| 100.0% | 1 MiB |           1 | `./black/nodes.py:191` |
+|      % |  Size | Allocations | Location                 |
+| -----: | ----: | ----------: | ------------------------ |
+| 100.0% | 1 MiB |           1 | `./black/parsing.py:197` |
 
-##### `<genexpr>` (`./black/lines.py:329`)
+##### `convert` (`./blib2to3/pytree.py:486`)
 
-|      % |  Size | Allocations | Location               |
-| -----: | ----: | ----------: | ---------------------- |
-| 100.0% | 1 MiB |           1 | `./black/lines.py:329` |
+|      % |  Size | Allocations | Location                   |
+| -----: | ----: | ----------: | -------------------------- |
+| 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:501` |
 
 ##### `generate_comments` (`./black/comments.py:52`)
 
@@ -1651,23 +1657,17 @@ Lines with the largest contribution to each function's self size.
 | -----: | ----: | ----------: | -------------------------- |
 | 100.0% | 1 MiB |           1 | `./blib2to3/pytree.py:482` |
 
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |  Size | Allocations | Location               |
+| -----: | ----: | ----------: | ---------------------- |
+| 100.0% | 1 MiB |           1 | `./black/nodes.py:191` |
+
 ##### `replace` (`/usr/lib/python3.11/dataclasses.py:1443`)
 
 |      % |  Size | Allocations | Location                                  |
 | -----: | ----: | ----------: | ----------------------------------------- |
 | 100.0% | 1 MiB |           1 | `/usr/lib/python3.11/dataclasses.py:1484` |
-
-##### `__init__` (`<string>:2`)
-
-|      % |  Size | Allocations | Location     |
-| -----: | ----: | ----------: | ------------ |
-| 100.0% | 1 MiB |           1 | `<string>:6` |
-
-##### `_stringify_ast` (`./black/parsing.py:174`)
-
-|      % |  Size | Allocations | Location                 |
-| -----: | ----: | ----------: | ------------------------ |
-| 100.0% | 1 MiB |           1 | `./black/parsing.py:197` |
 
 ##### `__new__` (`<frozen abc>:105`)
 
@@ -1846,18 +1846,18 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | -------: | ----------: | ------------------ | -------------------------- |
 | 100.0% | 2.04 MiB |           8 | `_format_str_once` | `./black/__init__.py:1236` |
 
+##### `__str__` (`./black/lines.py:490`)
+
+|     % |  Size | Allocations | Caller             | Location                   |
+| ----: | ----: | ----------: | ------------------ | -------------------------- |
+| 50.0% | 1 MiB |           1 | `_format_str_once` | `./black/__init__.py:1236` |
+| 50.0% | 1 MiB |           1 | `line_to_string`   | `./black/lines.py:1073`    |
+
 ##### `pop` (`./blib2to3/pgen2/parse.py:398`)
 
 |      % |  Size | Allocations | Caller      | Location                        |
 | -----: | ----: | ----------: | ----------- | ------------------------------- |
 | 100.0% | 2 MiB |           2 | `_addtoken` | `./blib2to3/pgen2/parse.py:290` |
-
-##### `__str__` (`./black/lines.py:490`)
-
-|     % |  Size | Allocations | Caller             | Location                   |
-| ----: | ----: | ----------: | ------------------ | -------------------------- |
-| 50.0% | 1 MiB |           1 | `line_to_string`   | `./black/lines.py:1073`    |
-| 50.0% | 1 MiB |           1 | `_format_str_once` | `./black/__init__.py:1236` |
 
 ##### `visit` (`./black/nodes.py:163`)
 
@@ -1872,17 +1872,23 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | --------- | -------------------------- |
 | 100.0% | 1 MiB |           5 | `convert` | `./blib2to3/pytree.py:486` |
 
+##### `<genexpr>` (`./black/lines.py:329`)
+
+|      % |  Size | Allocations | Caller                              | Location               |
+| -----: | ----: | ----------: | ----------------------------------- | ---------------------- |
+| 100.0% | 1 MiB |           1 | `contains_unsplittable_type_ignore` | `./black/lines.py:312` |
+
 ##### `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`)
 
 |      % |  Size | Allocations | Caller   | Location                                |
 | -----: | ----: | ----------: | -------- | --------------------------------------- |
 | 100.0% | 1 MiB |           1 | `_parse` | `/usr/lib/python3.11/re/_parser.py:507` |
 
-##### `convert` (`./blib2to3/pytree.py:486`)
+##### `__init__` (`<string>:2`)
 
-|      % |  Size | Allocations | Caller | Location                        |
-| -----: | ----: | ----------: | ------ | ------------------------------- |
-| 100.0% | 1 MiB |           1 | `pop`  | `./blib2to3/pgen2/parse.py:398` |
+|      % |  Size | Allocations | Caller      | Location               |
+| -----: | ----: | ----------: | ----------- | ---------------------- |
+| 100.0% | 1 MiB |           1 | `all_lines` | `./black/lines.py:538` |
 
 ##### `__init__` (`./blib2to3/pytree.py:400`)
 
@@ -1890,17 +1896,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | --------- | -------------------------- |
 | 100.0% | 1 MiB |           1 | `convert` | `./blib2to3/pytree.py:486` |
 
-##### `visit_default` (`./black/nodes.py:187`)
+##### `_stringify_ast` (`./black/parsing.py:174`)
 
-|      % |  Size | Allocations | Caller          | Location                 |
-| -----: | ----: | ----------: | --------------- | ------------------------ |
-| 100.0% | 1 MiB |           1 | `visit_default` | `./black/linegen.py:134` |
+|      % |  Size | Allocations | Caller                           | Location                 |
+| -----: | ----: | ----------: | -------------------------------- | ------------------------ |
+| 100.0% | 1 MiB |           1 | `_stringify_ast_with_new_parent` | `./black/parsing.py:166` |
 
-##### `<genexpr>` (`./black/lines.py:329`)
+##### `convert` (`./blib2to3/pytree.py:486`)
 
-|      % |  Size | Allocations | Caller                              | Location               |
-| -----: | ----: | ----------: | ----------------------------------- | ---------------------- |
-| 100.0% | 1 MiB |           1 | `contains_unsplittable_type_ignore` | `./black/lines.py:312` |
+|      % |  Size | Allocations | Caller | Location                        |
+| -----: | ----: | ----------: | ------ | ------------------------------- |
+| 100.0% | 1 MiB |           1 | `pop`  | `./blib2to3/pgen2/parse.py:398` |
 
 ##### `generate_comments` (`./black/comments.py:52`)
 
@@ -1914,23 +1920,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ----------: | -------- | --------------------- |
 | 100.0% | 1 MiB |           1 | `append` | `./black/lines.py:63` |
 
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |  Size | Allocations | Caller          | Location                 |
+| -----: | ----: | ----------: | --------------- | ------------------------ |
+| 100.0% | 1 MiB |           1 | `visit_default` | `./black/linegen.py:134` |
+
 ##### `replace` (`/usr/lib/python3.11/dataclasses.py:1443`)
 
 |      % |  Size | Allocations | Caller                                  | Location                 |
 | -----: | ----: | ----------: | --------------------------------------- | ------------------------ |
 | 100.0% | 1 MiB |           1 | `_maybe_split_omitting_optional_parens` | `./black/linegen.py:932` |
-
-##### `__init__` (`<string>:2`)
-
-|      % |  Size | Allocations | Caller      | Location               |
-| -----: | ----: | ----------: | ----------- | ---------------------- |
-| 100.0% | 1 MiB |           1 | `all_lines` | `./black/lines.py:538` |
-
-##### `_stringify_ast` (`./black/parsing.py:174`)
-
-|      % |  Size | Allocations | Caller                           | Location                 |
-| -----: | ----: | ----------: | -------------------------------- | ------------------------ |
-| 100.0% | 1 MiB |           1 | `_stringify_ast_with_new_parent` | `./black/parsing.py:166` |
 
 ##### `__new__` (`<frozen abc>:105`)
 
@@ -2060,11 +2060,11 @@ Functions with the most bytes never freed within the function and its callees. E
 | -----: | -------: | ----------: | ---------------------- | -------------------------------------------------------------- |
 | 100.0% | 59.9 MiB |      22,502 | `_run_tracker`         | `/venv/lib/python3.11/site-packages/memray/commands/run.py:40` |
 | 100.0% | 59.9 MiB |      22,501 | `run_module`           | `<frozen runpy>:201`                                           |
-|  92.9% | 55.6 MiB |      21,201 | `__call__`             | `/venv/lib/python3.11/site-packages/click/core.py:1629`        |
-|  92.9% | 55.6 MiB |      21,201 | `patched_main`         | `./black/__init__.py:1594`                                     |
 |  92.9% | 55.6 MiB |      21,201 | `<module>`             | `./black/__main__.py:1`                                        |
+|  92.9% | 55.6 MiB |      21,201 | `__call__`             | `/venv/lib/python3.11/site-packages/click/core.py:1629`        |
 |  92.9% | 55.6 MiB |      21,201 | `_run_code`            | `<frozen runpy>:65`                                            |
 |  92.9% | 55.6 MiB |      21,201 | `_run_module_code`     | `<frozen runpy>:91`                                            |
+|  92.9% | 55.6 MiB |      21,201 | `patched_main`         | `./black/__init__.py:1594`                                     |
 |  92.9% | 55.6 MiB |      21,200 | `main`                 | `/venv/lib/python3.11/site-packages/click/core.py:1484`        |
 |  92.8% | 55.6 MiB |      21,180 | `invoke`               | `/venv/lib/python3.11/site-packages/click/core.py:1401`        |
 |  92.8% | 55.6 MiB |      21,178 | `invoke`               | `/venv/lib/python3.11/site-packages/click/core.py:857`         |
@@ -2076,8 +2076,8 @@ Functions with the most bytes never freed within the function and its callees. E
 |  86.1% | 51.6 MiB |      21,148 | `_format_str_once`     | `./black/__init__.py:1236`                                     |
 |  60.2% | 36.1 MiB |          95 | `format_str`           | `./black/__init__.py:1189`                                     |
 |  54.2% | 32.4 MiB |      21,083 | `visit`                | `./black/nodes.py:163`                                         |
-|  54.2% | 32.4 MiB |      21,081 | `visit_default`        | `./black/nodes.py:187`                                         |
 |  54.2% | 32.4 MiB |      21,081 | `visit_default`        | `./black/linegen.py:134`                                       |
+|  54.2% | 32.4 MiB |      21,081 | `visit_default`        | `./black/nodes.py:187`                                         |
 
 #### Categories
 
@@ -2087,8 +2087,8 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Allocations | Function                          | Location                   |
 | ----: | -------: | ----------: | --------------------------------- | -------------------------- |
-| 92.9% | 55.6 MiB |      21,201 | `patched_main`                    | `./black/__init__.py:1594` |
 | 92.9% | 55.6 MiB |      21,201 | `<module>`                        | `./black/__main__.py:1`    |
+| 92.9% | 55.6 MiB |      21,201 | `patched_main`                    | `./black/__init__.py:1594` |
 | 92.8% | 55.6 MiB |      21,175 | `main`                            | `./black/__init__.py:244`  |
 | 92.8% | 55.6 MiB |      21,169 | `reformat_one`                    | `./black/__init__.py:860`  |
 | 92.8% | 55.6 MiB |      21,157 | `format_file_in_place`            | `./black/__init__.py:917`  |
@@ -2096,8 +2096,8 @@ Categories accounting for at least 1.0% of self size.
 | 86.1% | 51.6 MiB |      21,148 | `_format_str_once`                | `./black/__init__.py:1236` |
 | 60.2% | 36.1 MiB |          95 | `format_str`                      | `./black/__init__.py:1189` |
 | 54.2% | 32.4 MiB |      21,083 | `visit`                           | `./black/nodes.py:163`     |
-| 54.2% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/nodes.py:187`     |
 | 54.2% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/linegen.py:134`   |
+| 54.2% | 32.4 MiB |      21,081 | `visit_default`                   | `./black/nodes.py:187`     |
 | 53.7% | 32.2 MiB |      20,710 | `visit_stmt`                      | `./black/linegen.py:199`   |
 | 53.1% | 31.8 MiB |      20,269 | `visit_funcdef`                   | `./black/linegen.py:254`   |
 | 53.0% | 31.7 MiB |      20,143 | `visit_suite`                     | `./black/linegen.py:288`   |
@@ -2143,23 +2143,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----------: | -------------- | -------------------------------------------------------------- |
 | 100.0% | 59.9 MiB |      22,501 | `_run_tracker` | `/venv/lib/python3.11/site-packages/memray/commands/run.py:40` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
-
-|      % |     Size | Allocations | Caller         | Location                   |
-| -----: | -------: | ----------: | -------------- | -------------------------- |
-| 100.0% | 55.6 MiB |      21,201 | `patched_main` | `./black/__init__.py:1594` |
-
-##### `patched_main` (`./black/__init__.py:1594`)
-
-|      % |     Size | Allocations | Caller     | Location                |
-| -----: | -------: | ----------: | ---------- | ----------------------- |
-| 100.0% | 55.6 MiB |      21,201 | `<module>` | `./black/__main__.py:1` |
-
 ##### `<module>` (`./black/__main__.py:1`)
 
 |      % |     Size | Allocations | Caller      | Location            |
 | -----: | -------: | ----------: | ----------- | ------------------- |
 | 100.0% | 55.6 MiB |      21,201 | `_run_code` | `<frozen runpy>:65` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
+
+|      % |     Size | Allocations | Caller         | Location                   |
+| -----: | -------: | ----------: | -------------- | -------------------------- |
+| 100.0% | 55.6 MiB |      21,201 | `patched_main` | `./black/__init__.py:1594` |
 
 ##### `_run_code` (`<frozen runpy>:65`)
 
@@ -2172,6 +2166,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Allocations | Caller       | Location             |
 | -----: | -------: | ----------: | ------------ | -------------------- |
 | 100.0% | 55.6 MiB |      21,201 | `run_module` | `<frozen runpy>:201` |
+
+##### `patched_main` (`./black/__init__.py:1594`)
+
+|      % |     Size | Allocations | Caller     | Location                |
+| -----: | -------: | ----------: | ---------- | ----------------------- |
+| 100.0% | 55.6 MiB |      21,201 | `<module>` | `./black/__main__.py:1` |
 
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
 
@@ -2244,12 +2244,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  98.1% | 31.8 MiB |      20,269 | `visit_funcdef`    | `./black/linegen.py:254`   |
 |   0.4% |  135 KiB |         180 | `visit_decorators` | `./black/linegen.py:335`   |
 
-##### `visit_default` (`./black/nodes.py:187`)
-
-|      % |     Size | Allocations | Caller          | Location                 |
-| -----: | -------: | ----------: | --------------- | ------------------------ |
-| 100.0% | 32.4 MiB |      21,081 | `visit_default` | `./black/linegen.py:134` |
-
 ##### `visit_default` (`./black/linegen.py:134`)
 
 |      % |     Size | Allocations | Caller              | Location                 |
@@ -2259,6 +2253,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  61.1% | 19.8 MiB |      13,398 | `visit_simple_stmt` | `./black/linegen.py:295` |
 |  45.9% | 14.9 MiB |      10,805 | `visit_power`       | `./black/linegen.py:341` |
 |   1.6% |  546 KiB |         724 | `visit_STRING`      | `./black/linegen.py:413` |
+
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |     Size | Allocations | Caller          | Location                 |
+| -----: | -------: | ----------: | --------------- | ------------------------ |
+| 100.0% | 32.4 MiB |      21,081 | `visit_default` | `./black/linegen.py:134` |
 
 ##### `visit_stmt` (`./black/linegen.py:199`)
 
@@ -2449,23 +2449,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 92.9% | 55.6 MiB |      21,201 | `_run_module_code`    | `<frozen runpy>:91`  |
 |  7.1% | 4.27 MiB |       1,299 | `_get_module_details` | `<frozen runpy>:105` |
 
-##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
-
-|      % |     Size | Allocations | Callee | Location                                                |
-| -----: | -------: | ----------: | ------ | ------------------------------------------------------- |
-| 100.0% | 55.6 MiB |      21,200 | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
-
-##### `patched_main` (`./black/__init__.py:1594`)
-
-|      % |     Size | Allocations | Callee     | Location                                                |
-| -----: | -------: | ----------: | ---------- | ------------------------------------------------------- |
-| 100.0% | 55.6 MiB |      21,201 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
-
 ##### `<module>` (`./black/__main__.py:1`)
 
 |      % |     Size | Allocations | Callee         | Location                   |
 | -----: | -------: | ----------: | -------------- | -------------------------- |
 | 100.0% | 55.6 MiB |      21,201 | `patched_main` | `./black/__init__.py:1594` |
+
+##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
+
+|      % |     Size | Allocations | Callee | Location                                                |
+| -----: | -------: | ----------: | ------ | ------------------------------------------------------- |
+| 100.0% | 55.6 MiB |      21,200 | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
 
 ##### `_run_code` (`<frozen runpy>:65`)
 
@@ -2478,6 +2472,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Allocations | Callee      | Location            |
 | -----: | -------: | ----------: | ----------- | ------------------- |
 | 100.0% | 55.6 MiB |      21,201 | `_run_code` | `<frozen runpy>:65` |
+
+##### `patched_main` (`./black/__init__.py:1594`)
+
+|      % |     Size | Allocations | Callee     | Location                                                |
+| -----: | -------: | ----------: | ---------- | ------------------------------------------------------- |
+| 100.0% | 55.6 MiB |      21,201 | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
 
 ##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
 
@@ -2562,12 +2562,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  97.8% | 31.7 MiB |      20,143 | `visit_suite`       | `./black/linegen.py:288` |
 |  61.1% | 19.8 MiB |      13,398 | `visit_simple_stmt` | `./black/linegen.py:295` |
 
-##### `visit_default` (`./black/nodes.py:187`)
-
-|      % |     Size | Allocations | Callee  | Location               |
-| -----: | -------: | ----------: | ------- | ---------------------- |
-| 100.0% | 32.4 MiB |      21,081 | `visit` | `./black/nodes.py:163` |
-
 ##### `visit_default` (`./black/linegen.py:134`)
 
 |      % |     Size | Allocations | Callee              | Location                 |
@@ -2575,6 +2569,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 32.4 MiB |      21,081 | `visit_default`     | `./black/nodes.py:187`   |
 |  62.5% | 20.3 MiB |      20,885 | `append`            | `./black/lines.py:63`    |
 |  15.4% |    5 MiB |           5 | `generate_comments` | `./black/comments.py:52` |
+
+##### `visit_default` (`./black/nodes.py:187`)
+
+|      % |     Size | Allocations | Callee  | Location               |
+| -----: | -------: | ----------: | ------- | ---------------------- |
+| 100.0% | 32.4 MiB |      21,081 | `visit` | `./black/nodes.py:163` |
 
 ##### `visit_stmt` (`./black/linegen.py:199`)
 
@@ -2740,17 +2740,17 @@ Common call stack: `run_module` (`<frozen runpy>:201`) ← `_run_tracker` (`/ven
 |  3.3% |    2 MiB |           2 | `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  1.8% | 1.06 MiB |          75 | `_compile_bytecode` (`<frozen importlib._bootstrap_external>:727`) ← `get_code` (1007) ← `exec_module` (934) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.7% | 1.03 MiB |          23 | `_compile_bytecode` (`<frozen importlib._bootstrap_external>:727`) ← `get_code` (1007) ← `exec_module` (934) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`/venv/lib/python3.11/site-packages/click/core.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`/venv/lib/python3.11/site-packages/click/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|  1.7% |    1 MiB |           1 | `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `parse` (970) ← `compile` (`/usr/lib/python3.11/re/_compiler.py:738`) ← `_compile` (`/usr/lib/python3.11/re/__init__.py:272`) ← `compile` (225) ← `<module>` (`./blib2to3/pgen2/tokenize.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./blib2to3/pgen2/driver.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./blib2to3/pygram.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./black/nodes.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/comments.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105) |
-|  1.7% |    1 MiB |           1 | `convert` (`./blib2to3/pytree.py:486`) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|  1.7% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:248`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  1.7% |    1 MiB |           1 | `__new__` (`./blib2to3/pytree.py:81`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  1.7% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:400`) ← `convert` (486) ← `shift` (`./blib2to3/pgen2/parse.py:373`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  1.7% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `line_to_string` (1073) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.7% |    1 MiB |           1 | `<genexpr>` (`./black/lines.py:329`) ← `contains_unsplittable_type_ignore` (312) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|  1.7% |    1 MiB |           1 | `mark` (`./black/brackets.py:70`) ← `append` (`./black/lines.py:63`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  1.7% |    1 MiB |           1 | `generate_comments` (`./black/comments.py:52`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                 |
-|  1.7% |    1 MiB |           1 | `update_sibling_maps` (`./blib2to3/pytree.py:369`) ← `prev_sibling` (207) ← `preceding_leaf` (`./black/nodes.py:441`) ← `whitespace` (194) ← `append` (`./black/lines.py:63`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  1.7% |    1 MiB |           1 | `update_sibling_maps` (`./blib2to3/pytree.py:369`) ← `prev_sibling` (207) ← `preceding_leaf` (`./black/nodes.py:441`) ← `whitespace` (194) ← `append` (`./black/lines.py:63`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `prefix` (480) ← `normalize_trailing_prefix` (`./black/comments.py:127`) ← `generate_comments` (52) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  1.7% |    1 MiB |           1 | `replace` (`/usr/lib/python3.11/dataclasses.py:1443`) ← `_maybe_split_omitting_optional_parens` (`./black/linegen.py:932`) ← `right_hand_split` (809) ← `_rhs` (650) ← `run_transformer` (1755) ← `transform_line` (601) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|  1.7% |    1 MiB |           1 | `visit_default` (`./black/nodes.py:187`) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|  1.7% |    1 MiB |           1 | `__getitem__` (`/usr/lib/python3.11/re/_parser.py:162`) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `_parse` (507) ← `_parse_sub` (447) ← `parse` (970) ← `compile` (`/usr/lib/python3.11/re/_compiler.py:738`) ← `_compile` (`/usr/lib/python3.11/re/__init__.py:272`) ← `compile` (225) ← `<module>` (`./blib2to3/pgen2/tokenize.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./blib2to3/pgen2/driver.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./blib2to3/pygram.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_call_with_frames_removed` (233) ← `_handle_fromlist` (1209) ← `<module>` (`./black/nodes.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/comments.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `<module>` (`./black/__init__.py:1`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>:233`) ← `exec_module` (`<frozen importlib._bootstrap_external>:934`) ← `_load_unlocked` (`<frozen importlib._bootstrap>:666`) ← `_find_and_load_unlocked` (1122) ← `_find_and_load` (1167) ← `_get_module_details` (`<frozen runpy>:105`) ← `_get_module_details` (105) |
+|  1.7% |    1 MiB |           1 | `__init__` (`<string>:2`) ← `all_lines` (`./black/lines.py:538`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  1.7% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:248`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|  1.7% |    1 MiB |           1 | `__init__` (`./blib2to3/pytree.py:400`) ← `convert` (486) ← `shift` (`./blib2to3/pgen2/parse.py:373`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  1.7% |    1 MiB |           1 | `__new__` (`./blib2to3/pytree.py:81`) ← `convert` (486) ← `pop` (`./blib2to3/pgen2/parse.py:398`) ← `_addtoken` (290) ← `addtoken` (242) ← `parse_tokens` (`./blib2to3/pgen2/driver.py:114`) ← `parse_string` (198) ← `lib2to3_parse` (`./black/parsing.py:55`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  1.7% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  1.7% |    1 MiB |           1 | `__str__` (`./black/lines.py:490`) ← `line_to_string` (1073) ← `transform_line` (`./black/linegen.py:601`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  1.7% |    1 MiB |           1 | `_stringify_ast` (`./black/parsing.py:174`) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `_stringify_ast_with_new_parent` (166) ← `_stringify_ast` (174) ← `assert_equivalent` (`./black/__init__.py:1524`) ← `check_stability_and_equivalence` (1037) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `changed` (171) ← `changed` (171) ← `changed` (171) ← `prefix` (480) ← `prefix` (329) ← `prefix` (329) ← `prefix` (329) ← `wrap_in_parentheses` (`./black/nodes.py:935`) ← `normalize_invisible_parens` (`./black/linegen.py:1328`) ← `visit_stmt` (199) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `changed` (171) ← `prefix` (480) ← `prefix` (329) ← `wrap_in_parentheses` (`./black/nodes.py:935`) ← `normalize_invisible_parens` (`./black/linegen.py:1328`) ← `visit_stmt` (199) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `prefix` (480) ← `normalize_trailing_prefix` (`./black/comments.py:127`) ← `generate_comments` (52) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `prefix` (480) ← `normalize_trailing_prefix` (`./black/comments.py:127`) ← `generate_comments` (52) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  1.7% |    1 MiB |           1 | `changed` (`./blib2to3/pytree.py:171`) ← `changed` (171) ← `prefix` (480) ← `normalize_trailing_prefix` (`./black/comments.py:127`) ← `generate_comments` (52) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_power` (341) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_simple_stmt` (295) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_funcdef` (`./black/linegen.py:254`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit_suite` (288) ← `visit` (`./black/nodes.py:163`) ← `visit_stmt` (`./black/linegen.py:199`) ← `visit` (`./black/nodes.py:163`) ← `visit_default` (187) ← `visit_default` (`./black/linegen.py:134`) ← `visit` (`./black/nodes.py:163`) ← `_format_str_once` (`./black/__init__.py:1236`) ← `format_str` (1189) ← `format_file_contents` (1054) ← `format_file_in_place` (917) ← `reformat_one` (860) ← `main` (244) ← `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`) ← `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`) ← `invoke` (1401) ← `main` (1484) ← `__call__` (1629) ← `patched_main` (`./black/__init__.py:1594`) ← `<module>` (`./black/__main__.py:1`) ← `_run_code` (`<frozen runpy>:65`) ← `_run_module_code` (91)                                                                                                                                                                                                                                                                                          |

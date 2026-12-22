@@ -107,8 +107,8 @@ Categories accounting for at least 1.0% of self size.
 |  0.4% | 7.93 MiB |      78 | `Get(int32)`                                                                                                   | `Newtonsoft.Json.Utilities.BoxedPrimitives`                  |
 |  0.3% | 6.61 MiB |      65 | `Get(float64)`                                                                                                 | `Newtonsoft.Json.Utilities.BoxedPrimitives`                  |
 |  0.3% |  6.3 MiB |      62 | `Create()`                                                                                                     | `Newtonsoft.Json.JsonSerializer`                             |
-| <0.1% |  312 KiB |       3 | `Push(JsonContainerType)`                                                                                      | `Newtonsoft.Json.JsonWriter`                                 |
 | <0.1% |  312 KiB |       3 | `.ctor(JsonSerializer)`                                                                                        | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+| <0.1% |  312 KiB |       3 | `Push(JsonContainerType)`                                                                                      | `Newtonsoft.Json.JsonWriter`                                 |
 
 ##### Standard library
 
@@ -330,17 +330,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | -------: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% | 2.34 MiB |      23 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, Object, String)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `Push(JsonContainerType)` (`Newtonsoft.Json.JsonWriter`)
-
-|      % |    Size | Samples | Caller                                             | Location                     |
-| -----: | ------: | ------: | -------------------------------------------------- | ---------------------------- |
-| 100.0% | 312 KiB |       3 | `InternalWriteStart(JsonToken, JsonContainerType)` | `Newtonsoft.Json.JsonWriter` |
-
 ##### `.ctor(JsonSerializer)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
 |      % |    Size | Samples | Caller                                        | Location                         |
 | -----: | ------: | ------: | --------------------------------------------- | -------------------------------- |
 | 100.0% | 312 KiB |       3 | `SerializeInternal(JsonWriter, Object, Type)` | `Newtonsoft.Json.JsonSerializer` |
+
+##### `Push(JsonContainerType)` (`Newtonsoft.Json.JsonWriter`)
+
+|      % |    Size | Samples | Caller                                             | Location                     |
+| -----: | ------: | ------: | -------------------------------------------------- | ---------------------------- |
+| 100.0% | 312 KiB |       3 | `InternalWriteStart(JsonToken, JsonContainerType)` | `Newtonsoft.Json.JsonWriter` |
 
 ##### `AddEventDescriptor(EventMetadata[]&, String, EventAttribute, ParameterInfo[], bool)` (`System.Diagnostics.Tracing.EventSource`)
 
@@ -402,14 +402,14 @@ Functions with the most bytes allocated within the function and its callees. Eve
 |  19.9% |  423 MiB |   4,156 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)`        | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  19.9% |  423 MiB |   4,156 | `CreateValueInternal(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  19.1% |  406 MiB |   3,992 | `PopulateObject(Object, JsonReader, JsonObjectContract, JsonProperty, String)`                                   | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  18.9% |  401 MiB |   3,942 | `Serialize(JsonWriter, Object, Type)`                                                                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  18.9% |  401 MiB |   3,942 | `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)`     | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  18.9% |  401 MiB |   3,942 | `SerializeValue(JsonWriter, Object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-|  18.9% |  401 MiB |   3,942 | `Serialize(JsonWriter, Object, Type)`                                                                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  15.3% |  326 MiB |   3,206 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`   | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  14.9% |  318 MiB |   3,126 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, Object, String)`                                       | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |  12.7% |  270 MiB |   2,659 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, String)`                                       | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
-|   8.4% |  179 MiB |   1,759 | `ExpandByABlock(int32)`                                                                                          | `System.Text.StringBuilder`                                  |
 |   8.4% |  179 MiB |   1,759 | `AppendWithExpansion(wchar&, int32)`                                                                             | `System.Text.StringBuilder`                                  |
+|   8.4% |  179 MiB |   1,759 | `ExpandByABlock(int32)`                                                                                          | `System.Text.StringBuilder`                                  |
 
 #### Categories
 
@@ -430,9 +430,9 @@ Categories accounting for at least 1.0% of self size.
 | 19.9% |  423 MiB |   4,156 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)`        | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 19.9% |  423 MiB |   4,156 | `CreateValueInternal(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 19.1% |  406 MiB |   3,992 | `PopulateObject(Object, JsonReader, JsonObjectContract, JsonProperty, String)`                                   | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+| 18.9% |  401 MiB |   3,942 | `Serialize(JsonWriter, Object, Type)`                                                                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 18.9% |  401 MiB |   3,942 | `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)`     | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 18.9% |  401 MiB |   3,942 | `SerializeValue(JsonWriter, Object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-| 18.9% |  401 MiB |   3,942 | `Serialize(JsonWriter, Object, Type)`                                                                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 15.3% |  326 MiB |   3,206 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`   | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 14.9% |  318 MiB |   3,126 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, Object, String)`                                       | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 | 12.7% |  270 MiB |   2,659 | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, String)`                                       | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
@@ -444,18 +444,18 @@ Categories accounting for at least 1.0% of self size.
 
 |    % |     Size | Samples | Function                                          | Location                                                            |
 | ---: | -------: | ------: | ------------------------------------------------- | ------------------------------------------------------------------- |
-| 8.4% |  179 MiB |   1,759 | `ExpandByABlock(int32)`                           | `System.Text.StringBuilder`                                         |
 | 8.4% |  179 MiB |   1,759 | `AppendWithExpansion(wchar&, int32)`              | `System.Text.StringBuilder`                                         |
+| 8.4% |  179 MiB |   1,759 | `ExpandByABlock(int32)`                           | `System.Text.StringBuilder`                                         |
 | 8.0% |  170 MiB |   1,668 | `ToString()`                                      | `System.Text.StringBuilder`                                         |
 | 7.1% |  151 MiB |   1,490 | `Ctor(wchar[], int32, int32)`                     | `System.String`                                                     |
-| 4.1% |   87 MiB |     855 | `set_Capacity(int32)`                             | ``System.Collections.Generic.List`1[System.__Canon]``               |
 | 4.1% |   87 MiB |     855 | `AddWithResize(!0)`                               | ``System.Collections.Generic.List`1[System.__Canon]``               |
-| 3.4% | 71.6 MiB |     704 | `set_Capacity(int32)`                             | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
+| 4.1% |   87 MiB |     855 | `set_Capacity(int32)`                             | ``System.Collections.Generic.List`1[System.__Canon]``               |
 | 3.4% | 71.6 MiB |     704 | `AddWithResize(!0)`                               | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
+| 3.4% | 71.6 MiB |     704 | `set_Capacity(int32)`                             | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
 | 3.3% | 69.2 MiB |     680 | `System.Collections.IList.Add(Object)`            | ``System.Collections.Generic.List`1[System.__Canon]``               |
 | 1.2% |   25 MiB |     246 | ``Ctor(ReadOnlySpan`1<wchar>)``                   | `System.String`                                                     |
-| 1.2% |   25 MiB |     246 | `ToString()`                                      | ``System.ReadOnlySpan`1[System.Char]``                              |
 | 1.2% |   25 MiB |     246 | `FormatDouble(float64, String, NumberFormatInfo)` | `System.Number`                                                     |
+| 1.2% |   25 MiB |     246 | `ToString()`                                      | ``System.ReadOnlySpan`1[System.Char]``                              |
 | 0.9% | 18.9 MiB |     186 | `Concat(String, String)`                          | `System.String`                                                     |
 | 0.5% | 11.4 MiB |     112 | `GetEnumerator()`                                 | `System.Array`                                                      |
 | 0.5% | 10.5 MiB |     103 | `Write(String)`                                   | `System.IO.StringWriter`                                            |
@@ -563,6 +563,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% | 406 MiB |   3,992 | `CreateObject(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
+##### `Serialize(JsonWriter, Object, Type)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
+
+|      % |    Size | Samples | Caller                                        | Location                         |
+| -----: | ------: | ------: | --------------------------------------------- | -------------------------------- |
+| 100.0% | 401 MiB |   3,942 | `SerializeInternal(JsonWriter, Object, Type)` | `Newtonsoft.Json.JsonSerializer` |
+
 ##### `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
 |      % |    Size | Samples | Caller                                                                                                | Location                                                     |
@@ -576,12 +582,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 401 MiB |   3,942 | `Serialize(JsonWriter, Object, Type)`                                                                          | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  92.1% | 369 MiB |   3,630 | `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)`   | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  64.9% | 260 MiB |   2,558 | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-
-##### `Serialize(JsonWriter, Object, Type)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
-
-|      % |    Size | Samples | Caller                                        | Location                         |
-| -----: | ------: | ------: | --------------------------------------------- | -------------------------------- |
-| 100.0% | 401 MiB |   3,942 | `SerializeInternal(JsonWriter, Object, Type)` | `Newtonsoft.Json.JsonSerializer` |
 
 ##### `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -601,12 +601,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 100.0% | 270 MiB |   2,659 | `CreateList(JsonReader, Type, JsonContract, JsonProperty, Object, String)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `ExpandByABlock(int32)` (`System.Text.StringBuilder`)
-
-|      % |    Size | Samples | Caller                               | Location                    |
-| -----: | ------: | ------: | ------------------------------------ | --------------------------- |
-| 100.0% | 179 MiB |   1,759 | `AppendWithExpansion(wchar&, int32)` | `System.Text.StringBuilder` |
-
 ##### `AppendWithExpansion(wchar&, int32)` (`System.Text.StringBuilder`)
 
 |     % |     Size | Samples | Caller           | Location                         |
@@ -614,6 +608,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 94.1% |  168 MiB |   1,656 | `WriteNull()`    | `Newtonsoft.Json.JsonTextWriter` |
 |  3.0% | 5.39 MiB |      53 | `Write(String)`  | `System.IO.StringWriter`         |
 |  2.8% | 5.08 MiB |      50 | `Append(String)` | `System.Text.StringBuilder`      |
+
+##### `ExpandByABlock(int32)` (`System.Text.StringBuilder`)
+
+|      % |    Size | Samples | Caller                               | Location                    |
+| -----: | ------: | ------: | ------------------------------------ | --------------------------- |
+| 100.0% | 179 MiB |   1,759 | `AppendWithExpansion(wchar&, int32)` | `System.Text.StringBuilder` |
 
 ##### `WriteNull()` (`Newtonsoft.Json.JsonTextWriter`)
 
@@ -650,12 +650,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 96.4% |  117 MiB |   1,148 | `ReadForType(JsonContract, bool)` | `Newtonsoft.Json.JsonReader`     |
 |  3.6% | 4.37 MiB |      43 | `ReadAsString()`                  | `Newtonsoft.Json.JsonTextReader` |
 
-##### `set_Capacity(int32)` (``System.Collections.Generic.List`1[System.__Canon]``)
-
-|      % |   Size | Samples | Caller              | Location                                              |
-| -----: | -----: | ------: | ------------------- | ----------------------------------------------------- |
-| 100.0% | 87 MiB |     855 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[System.__Canon]`` |
-
 ##### `AddWithResize(!0)` (``System.Collections.Generic.List`1[System.__Canon]``)
 
 |     % |     Size | Samples | Caller                                                                                                       | Location                                                     |
@@ -663,12 +657,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 79.5% | 69.2 MiB |     680 | `System.Collections.IList.Add(Object)`                                                                       | ``System.Collections.Generic.List`1[System.__Canon]``        |
 | 20.5% | 17.8 MiB |     175 | `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `set_Capacity(int32)` (``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``)
+##### `set_Capacity(int32)` (``System.Collections.Generic.List`1[System.__Canon]``)
 
-|     % |     Size | Samples | Caller              | Location                                                            |
-| ----: | -------: | ------: | ------------------- | ------------------------------------------------------------------- |
-| 93.5% | 66.9 MiB |     658 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
-|  6.5% | 4.67 MiB |      46 | `Grow(int32)`       | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
+|      % |   Size | Samples | Caller              | Location                                              |
+| -----: | -----: | ------: | ------------------- | ----------------------------------------------------- |
+| 100.0% | 87 MiB |     855 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[System.__Canon]`` |
 
 ##### `AddWithResize(!0)` (``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``)
 
@@ -678,6 +671,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 46.9% | 33.6 MiB |     330 | `Push(JsonContainerType)`                                                                                      | `Newtonsoft.Json.JsonReader`                                        |
 |  4.0% | 2.84 MiB |      28 | `Add(!0)`                                                                                                      | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
 |  0.3% |  208 KiB |       2 | `Push(JsonContainerType)`                                                                                      | `Newtonsoft.Json.JsonWriter`                                        |
+
+##### `set_Capacity(int32)` (``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]``)
+
+|     % |     Size | Samples | Caller              | Location                                                            |
+| ----: | -------: | ------: | ------------------- | ------------------------------------------------------------------- |
+| 93.5% | 66.9 MiB |     658 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
+|  6.5% | 4.67 MiB |      46 | `Grow(int32)`       | ``System.Collections.Generic.List`1[Newtonsoft.Json.JsonPosition]`` |
 
 ##### `System.Collections.IList.Add(Object)` (``System.Collections.Generic.List`1[System.__Canon]``)
 
@@ -704,18 +704,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ------: | ------------ | -------------------------------------- |
 | 100.0% | 25 MiB |     246 | `ToString()` | ``System.ReadOnlySpan`1[System.Char]`` |
 
-##### `ToString()` (``System.ReadOnlySpan`1[System.Char]``)
-
-|      % |   Size | Samples | Caller                                            | Location        |
-| -----: | -----: | ------: | ------------------------------------------------- | --------------- |
-| 100.0% | 25 MiB |     246 | `FormatDouble(float64, String, NumberFormatInfo)` | `System.Number` |
-
 ##### `FormatDouble(float64, String, NumberFormatInfo)` (`System.Number`)
 
 |     % |     Size | Samples | Caller                                                | Location                         |
 | ----: | -------: | ------: | ----------------------------------------------------- | -------------------------------- |
 | 94.7% | 23.7 MiB |     233 | `WriteValue(float64)`                                 | `Newtonsoft.Json.JsonTextWriter` |
 |  5.3% | 1.32 MiB |      13 | `ToString(float64, FloatFormatHandling, wchar, bool)` | `Newtonsoft.Json.JsonConvert`    |
+
+##### `ToString()` (``System.ReadOnlySpan`1[System.Char]``)
+
+|      % |   Size | Samples | Caller                                            | Location        |
+| -----: | -----: | ------: | ------------------------------------------------- | --------------- |
+| 100.0% | 25 MiB |     246 | `FormatDouble(float64, String, NumberFormatInfo)` | `System.Number` |
 
 ##### `GetRatio(Object)` (`dynamicClass`)
 
@@ -880,6 +880,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 32.0% |  130 MiB |   1,278 | `ReadForType(JsonContract, bool)`                                                                                | `Newtonsoft.Json.JsonReader`                                 |
 |  3.4% | 13.8 MiB |     136 | `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)`         | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
+##### `Serialize(JsonWriter, Object, Type)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
+
+|      % |    Size | Samples | Callee                                                                                                | Location                                                     |
+| -----: | ------: | ------: | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% | 401 MiB |   3,942 | `SerializeValue(JsonWriter, Object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
+
 ##### `SerializeObject(JsonWriter, Object, JsonObjectContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
 |     % |     Size | Samples | Callee                                                                                                                   | Location                                                     |
@@ -898,12 +904,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  44.6% |  179 MiB |   1,759 | `WriteNull()`                                                                                                      | `Newtonsoft.Json.JsonTextWriter`                             |
 |  18.1% | 72.7 MiB |     715 | `WriteValue(JsonWriter, PrimitiveTypeCode, Object)`                                                                | `Newtonsoft.Json.JsonWriter`                                 |
 |   0.7% | 2.75 MiB |      27 | `SerializePrimitive(JsonWriter, Object, JsonPrimitiveContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
-
-##### `Serialize(JsonWriter, Object, Type)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
-
-|      % |    Size | Samples | Callee                                                                                                | Location                                                     |
-| -----: | ------: | ------: | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% | 401 MiB |   3,942 | `SerializeValue(JsonWriter, Object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
 ##### `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`)
 
@@ -977,17 +977,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------- | ----------------------------------------------------- |
 | 100.0% | 69.2 MiB |     680 | `AddWithResize(!0)` | ``System.Collections.Generic.List`1[System.__Canon]`` |
 
-##### `ToString()` (``System.ReadOnlySpan`1[System.Char]``)
-
-|      % |   Size | Samples | Callee                          | Location        |
-| -----: | -----: | ------: | ------------------------------- | --------------- |
-| 100.0% | 25 MiB |     246 | ``Ctor(ReadOnlySpan`1<wchar>)`` | `System.String` |
-
 ##### `FormatDouble(float64, String, NumberFormatInfo)` (`System.Number`)
 
 |      % |   Size | Samples | Callee       | Location                               |
 | -----: | -----: | ------: | ------------ | -------------------------------------- |
 | 100.0% | 25 MiB |     246 | `ToString()` | ``System.ReadOnlySpan`1[System.Char]`` |
+
+##### `ToString()` (``System.ReadOnlySpan`1[System.Char]``)
+
+|      % |   Size | Samples | Callee                          | Location        |
+| -----: | -----: | ------: | ------------------------------- | --------------- |
+| 100.0% | 25 MiB |     246 | ``Ctor(ReadOnlySpan`1<wchar>)`` | `System.String` |
 
 ##### `Write(String)` (`System.IO.StringWriter`)
 

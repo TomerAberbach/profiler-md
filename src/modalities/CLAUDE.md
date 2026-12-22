@@ -50,6 +50,10 @@ modalities
   and a section whose children format as nothing is omitted, so NEVER pass a
   heading level or check for an empty section
 - Select a ranking's top N with a heap instead of fully sorting its rows
+- Break a tie between rows by what identifies them (e.g. `compareNamed`), never
+  by the order the input recorded them. Sort values with `compareLargestFirst`
+  and compute a delta with `subtractSums`, because sums of the same numbers
+  added in different orders differ in their last bits
 - Rank a call stack profile's or call graph's rows by the magnitude of their
   values, and drop only a row whose value is 0, because a profile made by
   subtracting another contains negative values

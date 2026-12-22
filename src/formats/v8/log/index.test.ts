@@ -87,9 +87,9 @@ describe(`ticks`, () => {
 
     expect(callTreeLines(md)).toStrictEqual([
       [
-        `├── 1 sample (50.0%) run at /app/run.js:3:14`,
-        `│   └── 1 sample (50.0%) ArrayMap`,
-        `└── 1 sample (50.0%, self 100.0% globally) ArrayMap`,
+        `├── 1 sample (50.0%, self 100.0% globally) ArrayMap`,
+        `└── 1 sample (50.0%) run at /app/run.js:3:14`,
+        `    └── 1 sample (50.0%) ArrayMap`,
       ],
     ])
   })
@@ -183,14 +183,14 @@ describe(`ticks`, () => {
         },
         {
           '%': `25.0%`,
-          Function: `second`,
-          Location: `/a.js:2:1`,
+          Function: `(unknown)`,
+          Location: `<unknown>`,
           Samples: `1`,
         },
         {
           '%': `25.0%`,
-          Function: `(unknown)`,
-          Location: `<unknown>`,
+          Function: `second`,
+          Location: `/a.js:2:1`,
           Samples: `1`,
         },
       ],
@@ -466,40 +466,40 @@ describe(`instants`, () => {
             Count: `2`,
             Value: `polymorphic`,
           },
-          { '%': `50.0%`, Attribute: `key`, Count: `1`, Value: `length` },
           {
             '%': `50.0%`,
             Attribute: `key`,
             Count: `1`,
             Value: `Symbol(kState)`,
           },
+          { '%': `50.0%`, Attribute: `key`, Count: `1`, Value: `length` },
         ],
       ],
       'LoadIC monomorphic': [
         [
+          { '%': `100.0%`, Attribute: `key`, Count: `1`, Value: `length` },
           {
             '%': `100.0%`,
             Attribute: `previous state`,
             Count: `1`,
             Value: `uninitialized`,
           },
-          { '%': `100.0%`, Attribute: `key`, Count: `1`, Value: `length` },
         ],
       ],
       'KeyedStoreIC generic': [
         [
-          {
-            '%': `100.0%`,
-            Attribute: `previous state`,
-            Count: `1`,
-            Value: `no feedback`,
-          },
           { '%': `100.0%`, Attribute: `key`, Count: `1`, Value: `Symbol()` },
           {
             '%': `100.0%`,
             Attribute: `modifier`,
             Count: `1`,
             Value: `.STORE+COW`,
+          },
+          {
+            '%': `100.0%`,
+            Attribute: `previous state`,
+            Count: `1`,
+            Value: `no feedback`,
           },
           {
             '%': `100.0%`,

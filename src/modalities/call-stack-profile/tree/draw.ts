@@ -1,11 +1,13 @@
+import { compareLargestFirst, subtractSums } from '../../../helpers/compare.ts'
 import { isCallTreeNode, NO_DRAWN_CALLEES } from './node.ts'
 import type { CallTreeNode, CallTreeRoot, FunctionNode } from './node.ts'
 import type { DrawnCallTree, Run, UndrawnBranches } from './state.ts'
 import {
+  compareNodes,
+  compareTiedNodes,
   countLines,
   forEachRun,
   isBelowResolution,
-  magnitudeOf,
   summarizedValuesOf,
   undrawnBranchesOf,
 } from './state.ts'
@@ -50,9 +52,7 @@ const largestSummarizedCallee = (
     if (
       !isBelowResolution(tree, hottest) &&
       !excluded.has(hottest) &&
-      (largest === undefined ||
-        magnitudeOf(tree, hottest, `value`) >
-          magnitudeOf(tree, largest, `value`))
+      (largest === undefined || compareNodes(tree, hottest, largest) < 0)
     ) {
       largest = hottest
     }
@@ -94,10 +94,7 @@ const loneSummarizedCallees = (tree: DrawnCallTree): CallTreeNode[] =>
   summarizedBranchesOf(tree)
     .filter(({ count }) => count === 1)
     .map(({ hottest }) => hottest)
-    .sort(
-      (left, right) =>
-        magnitudeOf(tree, right, `value`) - magnitudeOf(tree, left, `value`),
-    )
+    .sort((left, right) => compareNodes(tree, left, right))
 
 /**
  * The undrawn callees of each drawn node with a summary line, in the order a
@@ -186,12 +183,14 @@ const drawPathIfItFits = (
 const hottestNodeOf = (nodes: FunctionNode[]): FunctionNode | undefined => {
   let hottest = nodes[0]
   for (const node of nodes) {
-    const difference = rankOf(node, `value`) - rankOf(hottest!, `value`)
-    if (
-      difference > 0 ||
-      (difference === 0 &&
-        rankOf(node, `selfValue`) > rankOf(hottest!, `selfValue`))
-    ) {
+    const order =
+      compareLargestFirst(rankOf(node, `value`), rankOf(hottest!, `value`)) ||
+      compareLargestFirst(
+        rankOf(node, `selfValue`),
+        rankOf(hottest!, `selfValue`),
+      ) ||
+      compareTiedNodes(node, hottest!)
+    if (order < 0) {
       hottest = node
     }
   }
@@ -204,7 +203,7 @@ const hottestNodeOf = (nodes: FunctionNode[]): FunctionNode | undefined => {
  * its change is on.
  */
 const rankOf = (node: FunctionNode, field: `value` | `selfValue`): number =>
-  Math.abs((node.current?.[field] ?? 0) - node[field])
+  Math.abs(subtractSums(node.current?.[field] ?? 0, node[field]))
 
 /**
  * Draws {@link terminal} and its undrawn callers, and returns them, terminal
@@ -256,11 +255,7 @@ export const expandRuns = (tree: DrawnCallTree): void => {
       runs.push(run)
     }
   })
-  runs.sort(
-    (left, right) =>
-      magnitudeOf(tree, right.deepest, `value`) -
-      magnitudeOf(tree, left.deepest, `value`),
-  )
+  runs.sort((left, right) => compareNodes(tree, left.deepest, right.deepest))
   const partialRuns = runs.filter(({ omitted }) => !nameIfFits(tree, omitted))
   for (const { omitted } of partialRuns) {
     const linesLeft = tree.lineBudget - countLines(tree)

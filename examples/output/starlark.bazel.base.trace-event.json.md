@@ -1830,10 +1830,10 @@ Thread spans with the most occurrences recorded.
 |  0.8% |   180 | `sandbox.createInputs`                  |
 |  0.8% |   177 | `sandbox.populateInputsAndDirsToCreate` |
 |  0.7% |   174 | `sandbox.createDirectories`             |
-|  0.7% |   163 | `context.prefetchInputs`                |
 |  0.7% |   163 | `AbstractSpawnStrategy.getInputMapping` |
-|  0.7% |   161 | `sandbox.verifyPostCondition`           |
+|  0.7% |   163 | `context.prefetchInputs`                |
 |  0.7% |   161 | `sandbox.copyOutputs`                   |
+|  0.7% |   161 | `sandbox.delete`                        |
 
 #### Categories
 
@@ -1852,13 +1852,13 @@ Categories accounting for at least 1.0% of self time.
 |  2.4% |   564 | `checkOutputs`                                                                        |
 |  2.4% |   564 | `postprocessing.run`                                                                  |
 |  2.4% |   560 | `outputService.finalizeAction`                                                        |
-|  0.7% |   163 | `context.prefetchInputs`                                                              |
 |  0.7% |   163 | `AbstractSpawnStrategy.getInputMapping`                                               |
+|  0.7% |   163 | `context.prefetchInputs`                                                              |
 |  0.5% |   107 | `discoverInputs`                                                                      |
-|  0.1% |    33 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]`       |
 |  0.1% |    33 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite`                  |
-|  0.1% |    32 | `Symlinking virtual headers for //src/google/protobuf:protobuf [for tool]`            |
+|  0.1% |    33 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]`       |
 |  0.1% |    32 | `Symlinking virtual headers for //src/google/protobuf:protobuf`                       |
+|  0.1% |    32 | `Symlinking virtual headers for //src/google/protobuf:protobuf [for tool]`            |
 |  0.1% |    17 | `Symlinking virtual headers for //src/google/protobuf/compiler/csharp:csharp`         |
 |  0.1% |    15 | `Symlinking virtual headers for //src/google/protobuf/compiler/objectivec:objectivec` |
 |  0.1% |    14 | `Symlinking virtual headers for //src/google/protobuf/compiler/cpp:cpp`               |
@@ -1876,15 +1876,15 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |    35 | `15x various events`            |
 |  0.1% |    27 | `4x various events`             |
 |  0.1% |    21 | `7x various events`             |
-|  0.1% |    19 | `ParallelEvaluator.eval`        |
 |  0.1% |    19 | `9x various events`             |
+|  0.1% |    19 | `ParallelEvaluator.eval`        |
 |  0.1% |    15 | `execute`                       |
 |  0.1% |    14 | `5x various events`             |
 |  0.1% |    12 | `Parallel Evaluator evaluation` |
 | <0.1% |    10 | `6x various events`             |
 | <0.1% |    10 | `8x various events`             |
-| <0.1% |     8 | `36x various events`            |
 | <0.1% |     8 | `13x various events`            |
+| <0.1% |     8 | `36x various events`            |
 | <0.1% |     6 | `10x various events`            |
 | <0.1% |     6 | `11x various events`            |
 | <0.1% |     5 | `14x various events`            |
@@ -1899,9 +1899,9 @@ Categories accounting for at least 1.0% of self time.
 |  0.8% |   180 | `sandbox.createInputs`                  |
 |  0.8% |   177 | `sandbox.populateInputsAndDirsToCreate` |
 |  0.7% |   174 | `sandbox.createDirectories`             |
-|  0.7% |   161 | `sandbox.verifyPostCondition`           |
 |  0.7% |   161 | `sandbox.copyOutputs`                   |
 |  0.7% |   161 | `sandbox.delete`                        |
+|  0.7% |   161 | `sandbox.verifyPostCondition`           |
 |  0.4% |    94 | `2x trashPath.deleteTree`               |
 |  0.2% |    44 | `4x trashPath.deleteTree`               |
 |  0.2% |    43 | `3x trashPath.deleteTree`               |
@@ -1909,10 +1909,10 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |    25 | `5x trashPath.deleteTree`               |
 |  0.1% |    21 | `6x trashPath.deleteTree`               |
 |  0.1% |    18 | `download`                              |
-| <0.1% |    11 | `@@com_google_protobuf_v25+`            |
-| <0.1% |    11 | `9x trashPath.deleteTree`               |
 | <0.1% |    11 | `8x trashPath.deleteTree`               |
-| <0.1% |    10 | `glob`                                  |
+| <0.1% |    11 | `9x trashPath.deleteTree`               |
+| <0.1% |    11 | `@@com_google_protobuf_v25+`            |
+| <0.1% |    10 | `10x trashPath.deleteTree`              |
 
 ## Longest async spans
 
@@ -2004,10 +2004,10 @@ Async spans with the most occurrences recorded.
 
 |     % | Count | Span                                                                          |
 | ----: | ----: | ----------------------------------------------------------------------------- |
-| 20.0% |     1 | `action 'Symlinking virtual headers for //src/google/protobuf:arena_cleanup'` |
 | 20.0% |     1 | `action 'Compiling src/google/protobuf/text_format.cc'`                       |
-| 20.0% |     1 | `action 'Linking src/google/protobuf/libprotobuf.a'`                          |
 | 20.0% |     1 | `action 'Linking protoc'`                                                     |
+| 20.0% |     1 | `action 'Linking src/google/protobuf/libprotobuf.a'`                          |
+| 20.0% |     1 | `action 'Symlinking virtual headers for //src/google/protobuf:arena_cleanup'` |
 | 20.0% |     1 | `runfiles for //:protoc`                                                      |
 
 ## Most frequent instants
@@ -2024,17 +2024,17 @@ Categories accounting for at least 1.0% of instants.
 
 |     % | Count | Instant                                          |
 | ----: | ----: | ------------------------------------------------ |
-| 20.0% |     1 | `Initialize command`                             |
-| 20.0% |     1 | `Evaluate target patterns`                       |
-| 20.0% |     1 | `Load, analyze dependencies and build artifacts` |
 | 20.0% |     1 | `Complete build`                                 |
+| 20.0% |     1 | `Evaluate target patterns`                       |
 | 20.0% |     1 | `Finishing`                                      |
+| 20.0% |     1 | `Initialize command`                             |
+| 20.0% |     1 | `Load, analyze dependencies and build artifacts` |
 
 #### Threads
 
 Threads with the largest contribution to each instant's count.
 
-##### `Initialize command`
+##### `Complete build`
 
 |      % | Count | Thread        |
 | -----: | ----: | ------------- |
@@ -2046,19 +2046,19 @@ Threads with the largest contribution to each instant's count.
 | -----: | ----: | ------------- |
 | 100.0% |     1 | `Main Thread` |
 
-##### `Load, analyze dependencies and build artifacts`
-
-|      % | Count | Thread        |
-| -----: | ----: | ------------- |
-| 100.0% |     1 | `Main Thread` |
-
-##### `Complete build`
-
-|      % | Count | Thread        |
-| -----: | ----: | ------------- |
-| 100.0% |     1 | `Main Thread` |
-
 ##### `Finishing`
+
+|      % | Count | Thread        |
+| -----: | ----: | ------------- |
+| 100.0% |     1 | `Main Thread` |
+
+##### `Initialize command`
+
+|      % | Count | Thread        |
+| -----: | ----: | ------------- |
+| 100.0% |     1 | `Main Thread` |
+
+##### `Load, analyze dependencies and build artifacts`
 
 |      % | Count | Thread        |
 | -----: | ----: | ------------- |
@@ -2073,10 +2073,10 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | `action count action`             |   11,582 |            0 at 35.75s |    4.866 |            5 at 57.55s |      0.3 |        0 | `████████████████████` |
 | `action count local action cache` |   11,582 |            0 at 35.55s |        0 |    0.175 at 31m 13.95s |        0 |        0 | `▁▁▁▁▄▁▁▁▇▁▁▃▁▆▁█▁▁▁▁` |
 | `action count (local)`            |   11,473 |        0 at 39m 10.95s |    4.883 |            5 at 57.55s |     4.77 |        0 | `████████████████████` |
-| `System load average`             |    2,342 |    3.254 at 39m 11.66s |   15.643 |    22.854 at 6m 51.66s |     6.35 |    3.254 | `▄▅▆█▇▇▇▆▆▅▅▆▇▇▆▆▆▅▅▆` |
-| `CPU usage (total)`               |    2,342 |    1.138 at 39m 11.66s |    9.435 |       10 at 18m 19.66s |    2.981 |    1.138 | `████████████████████` |
 | `CPU usage (Bazel)`               |    2,342 |         0 at 6m 31.66s |    0.242 |        5.038 at 50.66s |    2.325 |    0.476 | `█▂▄▂▃▄▃▃▃▃▂▃▃▄▂▃▃▃▂▃` |
+| `CPU usage (total)`               |    2,342 |    1.138 at 39m 11.66s |    9.435 |       10 at 18m 19.66s |    2.981 |    1.138 | `████████████████████` |
+| `Memory usage (Bazel)`            |    2,342 | 61.8 MiB at 39m 11.66s |  240 MiB |   395 MiB at 3m 49.66s | 71.8 MiB | 61.8 MiB | `██▆███▅▅▅▅▅▅▅▅▅▅▅▅▅▅` |
 | `Memory usage (total)`            |    2,342 |    1 GiB at 39m 11.66s | 5.75 GiB | 7.33 GiB at 16m 22.66s | 1.43 GiB |    1 GiB | `▄▆▇█▇▇▇██▇▇█▇██▇▇▇▇█` |
 | `Network Down usage (total)`      |    2,342 |            0 at 12.66s |    0.503 |      195.152 at 40.66s |        0 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
-| `Memory usage (Bazel)`            |    2,342 | 61.8 MiB at 39m 11.66s |  240 MiB |   395 MiB at 3m 49.66s | 71.8 MiB | 61.8 MiB | `██▆███▅▅▅▅▅▅▅▅▅▅▅▅▅▅` |
+| `System load average`             |    2,342 |    3.254 at 39m 11.66s |   15.643 |    22.854 at 6m 51.66s |     6.35 |    3.254 | `▄▅▆█▇▇▇▆▆▅▅▆▇▇▆▆▆▅▅▆` |
 | `Network Up usage (total)`        |    2,339 |            0 at 18.66s |    0.002 |        0.351 at 23.66s |    0.134 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |

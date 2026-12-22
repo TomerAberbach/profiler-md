@@ -202,17 +202,17 @@ Attribute amounts with the largest contribution to each span's total time.
 
 |      % |    Time | Count | Attribute         |    Total |    Mean |     Max |
 | -----: | ------: | ----: | ----------------- | -------: | ------: | ------: |
-| 100.0% | 630.0ms |    98 | `user CPU time`   |  440.0ms |   4.5ms | 200.0ms |
-| 100.0% | 630.0ms |    98 | `system CPU time` |   90.0ms |   0.9ms |  20.0ms |
 | 100.0% | 630.0ms |    98 | `reclaimed`       | 9.74 GiB | 102 MiB | 128 MiB |
+| 100.0% | 630.0ms |    98 | `system CPU time` |   90.0ms |   0.9ms |  20.0ms |
+| 100.0% | 630.0ms |    98 | `user CPU time`   |  440.0ms |   4.5ms | 200.0ms |
 
 ##### `Pause Full`
 
 |      % |    Time | Count | Attribute         |   Total |    Mean |     Max |
 | -----: | ------: | ----: | ----------------- | ------: | ------: | ------: |
-| 100.0% | 167.1ms |     1 | `user CPU time`   | 420.0ms | 420.0ms | 420.0ms |
-| 100.0% | 167.1ms |     1 | `system CPU time` |  10.0ms |  10.0ms |  10.0ms |
 | 100.0% | 167.1ms |     1 | `reclaimed`       |     0 B |     0 B |     0 B |
+| 100.0% | 167.1ms |     1 | `system CPU time` |  10.0ms |  10.0ms |  10.0ms |
+| 100.0% | 167.1ms |     1 | `user CPU time`   | 420.0ms | 420.0ms | 420.0ms |
 
 #### Parents
 
@@ -420,18 +420,18 @@ Thread spans with the most occurrences recorded.
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 16.6% |   100 | `Safepoint`          |
-| 16.6% |   100 | `Reaching safepoint` |
-| 16.6% |   100 | `Safepoint cleanup`  |
 | 16.6% |   100 | `At safepoint`       |
 | 16.6% |   100 | `Leaving safepoint`  |
+| 16.6% |   100 | `Reaching safepoint` |
+| 16.6% |   100 | `Safepoint`          |
+| 16.6% |   100 | `Safepoint cleanup`  |
 | 16.2% |    98 | `Pause Young`        |
-|  0.2% |     1 | `Pause Full`         |
-|  0.2% |     1 | `Marking Phase`      |
-|  0.2% |     1 | `Summary Phase`      |
 |  0.2% |     1 | `Adjust Roots`       |
 |  0.2% |     1 | `Compaction Phase`   |
+|  0.2% |     1 | `Marking Phase`      |
+|  0.2% |     1 | `Pause Full`         |
 |  0.2% |     1 | `Post Compact`       |
+|  0.2% |     1 | `Summary Phase`      |
 
 #### Categories
 
@@ -442,22 +442,22 @@ Categories accounting for at least 1.0% of self time.
 |     % | Count | Span               |
 | ----: | ----: | ------------------ |
 | 16.2% |    98 | `Pause Young`      |
-|  0.2% |     1 | `Pause Full`       |
-|  0.2% |     1 | `Marking Phase`    |
-|  0.2% |     1 | `Summary Phase`    |
 |  0.2% |     1 | `Adjust Roots`     |
 |  0.2% |     1 | `Compaction Phase` |
+|  0.2% |     1 | `Marking Phase`    |
+|  0.2% |     1 | `Pause Full`       |
 |  0.2% |     1 | `Post Compact`     |
+|  0.2% |     1 | `Summary Phase`    |
 
 ##### Other
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 16.6% |   100 | `Safepoint`          |
-| 16.6% |   100 | `Reaching safepoint` |
-| 16.6% |   100 | `Safepoint cleanup`  |
 | 16.6% |   100 | `At safepoint`       |
 | 16.6% |   100 | `Leaving safepoint`  |
+| 16.6% |   100 | `Reaching safepoint` |
+| 16.6% |   100 | `Safepoint`          |
+| 16.6% |   100 | `Safepoint cleanup`  |
 
 ## Gauges
 
@@ -465,7 +465,7 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                             | Readings |                 Min |     Mean |               Max |    First |     Last | Trend                  |
 | --------------------------------- | -------: | ------------------: | -------: | ----------------: | -------: | -------: | ---------------------- |
-| `Metaspace used after collection` |       99 | 8.65 MiB at 890.0ms | 11.4 MiB | 11.7 MiB at 5.59s | 8.65 MiB | 11.7 MiB | `··▁▁████████████████` |
-| `Heap used before collection`     |       99 |     82 MiB at 1.06s |  185 MiB |  213 MiB at 4.88s |  101 MiB |  212 MiB | `··▄▁▇▄▆▇▇███████████` |
-| `Heap used after collection`      |       99 |   33 MiB at 890.0ms | 84.7 MiB |   88 MiB at 5.59s |   33 MiB |   87 MiB | `··▁▇████████████████` |
 | `Heap capacity after collection`  |       99 |    314 MiB at 1.92s |  387 MiB |  396 MiB at 4.24s |  383 MiB |  396 MiB | `··▇▇▇▅▆▇▇███████████` |
+| `Heap used after collection`      |       99 |   33 MiB at 890.0ms | 84.7 MiB |   88 MiB at 5.59s |   33 MiB |   87 MiB | `··▁▇████████████████` |
+| `Heap used before collection`     |       99 |     82 MiB at 1.06s |  185 MiB |  213 MiB at 4.88s |  101 MiB |  212 MiB | `··▄▁▇▄▆▇▇███████████` |
+| `Metaspace used after collection` |       99 | 8.65 MiB at 890.0ms | 11.4 MiB | 11.7 MiB at 5.59s | 8.65 MiB | 11.7 MiB | `··▁▁████████████████` |

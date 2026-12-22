@@ -1,3 +1,4 @@
+import { compareLargestFirst, compareStrings } from '../helpers/compare.ts'
 import { capitalizeFirst } from '../helpers/format.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import type { EntryCategory } from './registry.ts'
@@ -47,7 +48,11 @@ export const subsectionCategories = <Entry, Category extends EntryCategory>(
   }
   return [...categoryToShare]
     .filter(([, share]) => share >= minCategoryShare)
-    .sort(([, share1], [, share2]) => share2 - share1)
+    .sort(
+      ([category1, share1], [category2, share2]) =>
+        compareLargestFirst(share1, share2) ||
+        compareStrings(category1, category2),
+    )
     .map(([category]) => category)
 }
 
@@ -62,9 +67,9 @@ type DiffCategoryMeasure<Stats> = {
  * Sorts by the larger of a category's two side shares, as
  * {@link subsectionCategories} qualifies categories, so a category that shrank
  * or vanished sorts by its base side. Each measure after the first breaks ties
- * of the ones before it.
+ * of the ones before it, and the category's name breaks the rest.
  */
-export const sortDiffCategories = <Category, Stats>(
+export const sortDiffCategories = <Category extends EntryCategory, Stats>(
   categoryToStats: Map<Category, Diff<Stats>>,
   measures: readonly DiffCategoryMeasure<Stats>[],
 ): [Category, Diff<Stats>][] =>
@@ -81,7 +86,11 @@ export const sortDiffCategories = <Category, Stats>(
         )
       }),
     }))
-    .sort((left, right) => compareSharesDescending(left.shares, right.shares))
+    .sort(
+      (left, right) =>
+        compareSharesDescending(left.shares, right.shares) ||
+        compareStrings(left.entry[0], right.entry[0]),
+    )
     .map(({ entry }) => entry)
 
 const compareSharesDescending = (
@@ -89,9 +98,9 @@ const compareSharesDescending = (
   right: readonly number[],
 ): number => {
   for (let index = 0; index < left.length; index++) {
-    const difference = right[index]! - left[index]!
-    if (difference !== 0) {
-      return difference
+    const order = compareLargestFirst(left[index]!, right[index]!)
+    if (order !== 0) {
+      return order
     }
   }
   return 0

@@ -32,7 +32,10 @@ Call paths to the hottest and most changed functions.
         │       │   │       │   └── 23 → 18 samples (1.3% → 1.1%) 4 more callees, led by (1.2% → 0.9%) TokenProxy.__next__
         │       │   │       ├── 145 → 105 samples (8.0% → 6.6%, self 0.5% → 1.9%) Visitor.visit at nodes.py
         │       │   │       │   └── 136 → 75 samples (7.5% → 4.7%) 10 more callees, led by (5.2% → 1.9%) LineGenerator.visit_default at linegen.py
-        │       │   │       └── 81 → 68 samples (4.5% → 4.3%) 6 more callees, led by (2.5% → 2.6%) detect_target_versions
+        │       │   │       ├── 23 → 10 samples (1.3% → 0.6%, self 0.6% → 0.5% globally) transform_line at linegen.py
+        │       │   │       │   ├── 9 → 5 samples (0.5% → 0.3%) run_transformer
+        │       │   │       │   └── 8 → 1 sample (0.4% → 0.1%) _hugging_power_ops_line_to_string
+        │       │   │       └── 58 samples (3.2% → 3.7%) 5 more callees, led by (2.5% → 2.6%) detect_target_versions
         │       │   └── 79 → 194 samples (4.4% → 12.2%, self 0.7% → 2.0%) assert_equivalent
         │       │       ├── 17 → 116 samples (0.9% → 7.3%, self 0.8% → 7.2%) _stringify_ast at parsing.py
         │       │       └── 50 → 47 samples (2.8% → 3.0%) parse_ast at parsing.py …
@@ -46,14 +49,11 @@ Call paths to the hottest and most changed functions.
         │               │   │   │   ├── 37 → 27 samples (2.1% → 1.7%, self 1.9% → 1.6%, self 2.7% → 2.0% globally) BracketTracker.mark at brackets.py
         │               │   │   │   └── 11 → 0 samples (0.6% → 0.0%) Line.is_complex_subscript
         │               │   │   │       └── 11 → 0 samples (0.6% → 0.0%) BracketTracker.get_open_lsqb at brackets.py
-        │               │   │   ├── 10 → 3 samples (0.6% → 0.2%) Visitor.visit_default at nodes.py
-        │               │   │   └── 22 → 84 samples (1.2% → 5.3%) 2 more callees, led by (1.2% → 5.3%) generate_comments at comments.py
+        │               │   │   └── 32 → 87 samples (1.8% → 5.5%) 3 more callees, led by (1.2% → 5.3%) generate_comments at comments.py
         │               │   └── 103 → 85 samples (5.7% → 5.3%) 11 more callees, led by (2.8% → 0.9%) (garbage collector)
         │               ├── 145 → 64 samples (8.0% → 4.0%) detect_target_versions
         │               │   └── 145 → 63 samples (8.0% → 4.0%, self 7.6% → 3.9%, self 9.8% → 6.5% globally) get_features_used
-        │               ├── 13 → 23 samples (0.7% → 1.4%) normalize_fmt_off at comments.py
-        │               │   └── 13 → 23 samples (0.7% → 1.4%, self 0.7% → 1.4%) convert_one_fmt_off_pair
-        │               └── 387 → 394 samples (21.5% → 24.8%) 5 more callees, led by (15.9% → 19.7%) lib2to3_parse at parsing.py
+        │               └── 400 → 417 samples (22.2% → 26.2%) 6 more callees, led by (15.9% → 19.7%) lib2to3_parse at parsing.py
         └── 16 → 44 samples (0.9% → 2.8%) run_module …
 ```
 
@@ -70,19 +70,19 @@ Functions with the largest increase in samples collected within the function bod
 |  +660.0% |   +99 | 0.8% → 7.2% | 15 → 114 | `_stringify_ast`                                        | `parsing.py`                             |
 |   +45.3% |   +24 | 2.9% → 4.8% |  53 → 77 | `Visitor.visit`                                         | `nodes.py`                               |
 |   +54.1% |   +20 | 2.1% → 3.6% |  37 → 57 | `Driver.parse_tokens`                                   | `driver.py`                              |
-|  +271.4% |   +19 | 0.4% → 1.6% |   7 → 26 | `check_stability_and_equivalence`                       | `__init__.py`                            |
 |  +158.3% |   +19 | 0.7% → 2.0% |  12 → 31 | `assert_equivalent`                                     | `__init__.py`                            |
+|  +271.4% |   +19 | 0.4% → 1.6% |   7 → 26 | `check_stability_and_equivalence`                       | `__init__.py`                            |
 |      new |   +15 | 0.0% → 0.9% |   0 → 15 | `is_fstring`                                            | `nodes.py`                               |
 |   +52.0% |   +13 | 1.4% → 2.4% |  25 → 38 | `Parser.pop`                                            | `parse.py`                               |
-|   +80.0% |   +12 | 0.8% → 1.7% |  15 → 27 | `convert_one_fmt_off_pair`                              | `comments.py`                            |
 |  +133.3% |   +12 | 0.5% → 1.3% |   9 → 21 | `Node.update_sibling_maps`                              | `pytree.py`                              |
+|   +80.0% |   +12 | 0.8% → 1.7% |  15 → 27 | `convert_one_fmt_off_pair`                              | `comments.py`                            |
 | +1000.0% |   +10 | 0.1% → 0.7% |   1 → 11 | `_compile_bytecode`                                     | `<frozen importlib._bootstrap_external>` |
-|      new |    +9 | 0.0% → 0.6% |    0 → 9 | `_call_with_frames_removed`                             | `<frozen importlib._bootstrap>`          |
 |   +75.0% |    +9 | 0.7% → 1.3% |  12 → 21 | `Parser.shift`                                          | `parse.py`                               |
+|      new |    +9 | 0.0% → 0.6% |    0 → 9 | `_call_with_frames_removed`                             | `<frozen importlib._bootstrap>`          |
 |  +900.0% |    +9 | 0.1% → 0.6% |   1 → 10 | `sub_twice`                                             | `strings.py`                             |
 |      new |    +8 | 0.0% → 0.5% |    0 → 8 | `_parse`                                                | `_parser.py`                             |
-|  +140.0% |    +7 | 0.3% → 0.8% |   5 → 12 | `format_str`                                            | `__init__.py`                            |
 |  +700.0% |    +7 | 0.1% → 0.5% |    1 → 8 | `Line.contains_implicit_multiline_string_with_comments` | `lines.py`                               |
+|  +140.0% |    +7 | 0.3% → 0.8% |   5 → 12 | `format_str`                                            | `__init__.py`                            |
 |      new |    +7 | 0.0% → 0.4% |    0 → 7 | `is_stub_suite`                                         | `nodes.py`                               |
 |  +166.7% |    +5 | 0.2% → 0.5% |    3 → 8 | `Base.__new__`                                          | `pytree.py`                              |
 |  +400.0% |    +4 | 0.1% → 0.3% |    1 → 5 | `Node.__init__`                                         | `pytree.py`                              |
@@ -95,23 +95,23 @@ Functions with the largest increase in samples collected within the function bod
 | +660.0% |   +99 | 0.8% → 7.2% | 15 → 114 | `_stringify_ast`                                        | `parsing.py`  |
 |  +45.3% |   +24 | 2.9% → 4.8% |  53 → 77 | `Visitor.visit`                                         | `nodes.py`    |
 |  +54.1% |   +20 | 2.1% → 3.6% |  37 → 57 | `Driver.parse_tokens`                                   | `driver.py`   |
-| +271.4% |   +19 | 0.4% → 1.6% |   7 → 26 | `check_stability_and_equivalence`                       | `__init__.py` |
 | +158.3% |   +19 | 0.7% → 2.0% |  12 → 31 | `assert_equivalent`                                     | `__init__.py` |
+| +271.4% |   +19 | 0.4% → 1.6% |   7 → 26 | `check_stability_and_equivalence`                       | `__init__.py` |
 |     new |   +15 | 0.0% → 0.9% |   0 → 15 | `is_fstring`                                            | `nodes.py`    |
 |  +52.0% |   +13 | 1.4% → 2.4% |  25 → 38 | `Parser.pop`                                            | `parse.py`    |
-|  +80.0% |   +12 | 0.8% → 1.7% |  15 → 27 | `convert_one_fmt_off_pair`                              | `comments.py` |
 | +133.3% |   +12 | 0.5% → 1.3% |   9 → 21 | `Node.update_sibling_maps`                              | `pytree.py`   |
+|  +80.0% |   +12 | 0.8% → 1.7% |  15 → 27 | `convert_one_fmt_off_pair`                              | `comments.py` |
 |  +75.0% |    +9 | 0.7% → 1.3% |  12 → 21 | `Parser.shift`                                          | `parse.py`    |
 | +900.0% |    +9 | 0.1% → 0.6% |   1 → 10 | `sub_twice`                                             | `strings.py`  |
 |     new |    +8 | 0.0% → 0.5% |    0 → 8 | `_parse`                                                | `_parser.py`  |
-| +140.0% |    +7 | 0.3% → 0.8% |   5 → 12 | `format_str`                                            | `__init__.py` |
 | +700.0% |    +7 | 0.1% → 0.5% |    1 → 8 | `Line.contains_implicit_multiline_string_with_comments` | `lines.py`    |
+| +140.0% |    +7 | 0.3% → 0.8% |   5 → 12 | `format_str`                                            | `__init__.py` |
 |     new |    +7 | 0.0% → 0.4% |    0 → 7 | `is_stub_suite`                                         | `nodes.py`    |
 | +166.7% |    +5 | 0.2% → 0.5% |    3 → 8 | `Base.__new__`                                          | `pytree.py`   |
 | +400.0% |    +4 | 0.1% → 0.3% |    1 → 5 | `Node.__init__`                                         | `pytree.py`   |
 | +400.0% |    +4 | 0.1% → 0.3% |    1 → 5 | `has_triple_quotes`                                     | `strings.py`  |
+|     new |    +3 | 0.0% → 0.2% |    0 → 3 | `Line.contains_uncollapsable_type_comments`             | `lines.py`    |
 |     new |    +3 | 0.0% → 0.2% |    0 → 3 | `_compile`                                              | `__init__.py` |
-|     new |    +3 | 0.0% → 0.2% |    0 → 3 | `format_file_in_place`                                  | `__init__.py` |
 
 ##### Standard library
 
@@ -137,16 +137,16 @@ Functions with the largest decrease in samples collected within the function bod
 |  -76.2% |   -16 |   1.2% → 0.3% |    21 → 5 | `convert`                           | `pytree.py`   |
 | removed |   -14 |   0.8% → 0.0% |    14 → 0 | `Leaf.prefix`                       | `pytree.py`   |
 |  -80.0% |   -12 |   0.8% → 0.2% |    15 → 3 | `_hugging_power_ops_line_to_string` | `linegen.py`  |
-|  -73.3% |   -11 |   0.8% → 0.3% |    15 → 4 | `Visitor.visit_default`             | `nodes.py`    |
 | removed |   -11 |   0.6% → 0.0% |    11 → 0 | `BracketTracker.get_open_lsqb`      | `brackets.py` |
+|  -73.3% |   -11 |   0.8% → 0.3% |    15 → 4 | `Visitor.visit_default`             | `nodes.py`    |
 |  -58.8% |   -10 |   0.9% → 0.4% |    17 → 7 | `Line.__str__`                      | `lines.py`    |
 | removed |   -10 |   0.6% → 0.0% |    10 → 0 | `Line.is_decorator`                 | `lines.py`    |
 | removed |   -10 |   0.6% → 0.0% |    10 → 0 | `is_parent_function_or_class`       | `nodes.py`    |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Node.pre_order`                    | `pytree.py`   |
 | removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Base.prev_sibling`                 | `pytree.py`   |
-|  -11.8% |    -6 |          2.8% |   51 → 45 | `generate_tokens`                   | `tokenize.py` |
-|  -85.7% |    -6 |   0.4% → 0.1% |     7 → 1 | `run_transformer`                   | `linegen.py`  |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Node.pre_order`                    | `pytree.py`   |
 |  -37.5% |    -6 |   0.9% → 0.6% |   16 → 10 | `LineGenerator.visit_default`       | `linegen.py`  |
+|  -11.8% |    -6 |          2.8% |   51 → 45 | `generate_tokens`                   | `tokenize.py` |
+|  -75.0% |    -6 |   0.4% → 0.1% |     8 → 2 | `line_to_string`                    | `lines.py`    |
 |  -40.0% |    -6 |   0.8% → 0.6% |    15 → 9 | `normalize_invisible_parens`        | `linegen.py`  |
 
 ##### Ours
@@ -161,18 +161,18 @@ Functions with the largest decrease in samples collected within the function bod
 |  -76.2% |   -16 |   1.2% → 0.3% |    21 → 5 | `convert`                           | `pytree.py`   |
 | removed |   -14 |   0.8% → 0.0% |    14 → 0 | `Leaf.prefix`                       | `pytree.py`   |
 |  -80.0% |   -12 |   0.8% → 0.2% |    15 → 3 | `_hugging_power_ops_line_to_string` | `linegen.py`  |
-|  -73.3% |   -11 |   0.8% → 0.3% |    15 → 4 | `Visitor.visit_default`             | `nodes.py`    |
 | removed |   -11 |   0.6% → 0.0% |    11 → 0 | `BracketTracker.get_open_lsqb`      | `brackets.py` |
+|  -73.3% |   -11 |   0.8% → 0.3% |    15 → 4 | `Visitor.visit_default`             | `nodes.py`    |
 |  -58.8% |   -10 |   0.9% → 0.4% |    17 → 7 | `Line.__str__`                      | `lines.py`    |
 | removed |   -10 |   0.6% → 0.0% |    10 → 0 | `Line.is_decorator`                 | `lines.py`    |
 | removed |   -10 |   0.6% → 0.0% |    10 → 0 | `is_parent_function_or_class`       | `nodes.py`    |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Node.pre_order`                    | `pytree.py`   |
 | removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Base.prev_sibling`                 | `pytree.py`   |
-|  -11.8% |    -6 |          2.8% |   51 → 45 | `generate_tokens`                   | `tokenize.py` |
-|  -85.7% |    -6 |   0.4% → 0.1% |     7 → 1 | `run_transformer`                   | `linegen.py`  |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Node.pre_order`                    | `pytree.py`   |
 |  -37.5% |    -6 |   0.9% → 0.6% |   16 → 10 | `LineGenerator.visit_default`       | `linegen.py`  |
+|  -11.8% |    -6 |          2.8% |   51 → 45 | `generate_tokens`                   | `tokenize.py` |
+|  -75.0% |    -6 |   0.4% → 0.1% |     8 → 2 | `line_to_string`                    | `lines.py`    |
 |  -40.0% |    -6 |   0.8% → 0.6% |    15 → 9 | `normalize_invisible_parens`        | `linegen.py`  |
-|  -46.2% |    -6 |   0.7% → 0.4% |    13 → 7 | `wrap_in_parentheses`               | `nodes.py`    |
+|  -85.7% |    -6 |   0.4% → 0.1% |     7 → 1 | `run_transformer`                   | `linegen.py`  |
 
 ##### Garbage collector
 
@@ -205,10 +205,10 @@ Lines with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % | Samples | Location             |
 | ------: | ----: | ------------: | ------: | -------------------- |
 |  +82.4% |   +14 | 32.1% → 40.3% | 17 → 31 | `nodes.py:181 → 170` |
-|  -60.0% |   -12 | 37.7% → 10.4% |  20 → 8 | `nodes.py:183 → 172` |
 |     new |   +12 |  0.0% → 15.6% |  0 → 12 | `nodes.py:162`       |
+|  -60.0% |   -12 | 37.7% → 10.4% |  20 → 8 | `nodes.py:183 → 172` |
 | +400.0% |    +8 |  3.8% → 13.0% |  2 → 10 | `nodes.py:163`       |
-| removed |    -4 |   7.5% → 0.0% |   4 → 0 | `nodes.py:182`       |
+|     new |    +4 |   0.0% → 5.2% |   0 → 4 | `nodes.py:152`       |
 
 ##### `Driver.parse_tokens` (`driver.py`)
 
@@ -220,13 +220,6 @@ Lines with the largest change in contribution to each function's self samples.
 |     new |    +3 |   0.0% → 5.3% |   0 → 3 | `driver.py:172` |
 | removed |    -2 |   5.4% → 0.0% |   2 → 0 | `driver.py:152` |
 
-##### `check_stability_and_equivalence` (`__init__.py`)
-
-|  Change | Delta |             % | Samples | Location           |
-| ------: | ----: | ------------: | ------: | ------------------ |
-|     new |   +26 | 0.0% → 100.0% |  0 → 26 | `__init__.py:1055` |
-| removed |    -7 | 100.0% → 0.0% |   7 → 0 | `__init__.py:1050` |
-
 ##### `assert_equivalent` (`__init__.py`)
 
 |  Change | Delta |             % | Samples | Location                  |
@@ -234,6 +227,13 @@ Lines with the largest change in contribution to each function's self samples.
 | +283.3% |   +17 | 50.0% → 74.2% |  6 → 23 | `__init__.py:1547 → 1533` |
 | +100.0% |    +4 | 33.3% → 25.8% |   4 → 8 | `__init__.py:1546 → 1532` |
 | removed |    -2 |  16.7% → 0.0% |   2 → 0 | `__init__.py:1548`        |
+
+##### `check_stability_and_equivalence` (`__init__.py`)
+
+|  Change | Delta |             % | Samples | Location           |
+| ------: | ----: | ------------: | ------: | ------------------ |
+|     new |   +26 | 0.0% → 100.0% |  0 → 26 | `__init__.py:1055` |
+| removed |    -7 | 100.0% → 0.0% |   7 → 0 | `__init__.py:1050` |
 
 ##### `is_fstring` (`nodes.py`)
 
@@ -251,6 +251,14 @@ Lines with the largest change in contribution to each function's self samples.
 | +200.0% |    +2 |   4.0% → 7.9% |   1 → 3 | `parse.py:403 → 391` |
 |  +40.0% |    +2 | 20.0% → 18.4% |   5 → 7 | `parse.py:404 → 392` |
 
+##### `Node.update_sibling_maps` (`pytree.py`)
+
+|   Change | Delta |             % | Samples | Location              |
+| -------: | ----: | ------------: | ------: | --------------------- |
+| +1000.0% |   +10 | 11.1% → 52.4% |  1 → 11 | `pytree.py:376 → 365` |
+|      new |    +1 |   0.0% → 4.8% |   0 → 1 | `pytree.py:360`       |
+|   +12.5% |    +1 | 88.9% → 42.9% |   8 → 9 | `pytree.py:377 → 366` |
+
 ##### `convert_one_fmt_off_pair` (`comments.py`)
 
 |   Change | Delta |             % | Samples | Location          |
@@ -258,25 +266,11 @@ Lines with the largest change in contribution to each function's self samples.
 | +1400.0% |   +14 |  6.7% → 55.6% |  1 → 15 | `comments.py:186` |
 |   -14.3% |    -2 | 93.3% → 44.4% | 14 → 12 | `comments.py:184` |
 
-##### `Node.update_sibling_maps` (`pytree.py`)
-
-|   Change | Delta |             % | Samples | Location              |
-| -------: | ----: | ------------: | ------: | --------------------- |
-| +1000.0% |   +10 | 11.1% → 52.4% |  1 → 11 | `pytree.py:376 → 365` |
-|   +12.5% |    +1 | 88.9% → 42.9% |   8 → 9 | `pytree.py:377 → 366` |
-|      new |    +1 |   0.0% → 4.8% |   0 → 1 | `pytree.py:360`       |
-
 ##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
 
 |   Change | Delta |      % | Samples | Location                                     |
 | -------: | ----: | -----: | ------: | -------------------------------------------- |
 | +1000.0% |   +10 | 100.0% |  1 → 11 | `<frozen importlib._bootstrap_external>:500` |
-
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Location                            |
-| -----: | ----: | ------------: | ------: | ----------------------------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `<frozen importlib._bootstrap>:549` |
 
 ##### `Parser.shift` (`parse.py`)
 
@@ -284,8 +278,14 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------------------- |
 | +500.0% |    +5 |  8.3% → 28.6% |   1 → 6 | `parse.py:379 → 367` |
 |  +44.4% |    +4 | 75.0% → 61.9% |  9 → 13 | `parse.py:381 → 369` |
-| removed |    -1 |   8.3% → 0.0% |   1 → 0 | `parse.py:383`       |
 |     new |    +1 |   0.0% → 4.8% |   0 → 1 | `parse.py:361`       |
+| removed |    -1 |   8.3% → 0.0% |   1 → 0 | `parse.py:383`       |
+
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Location                            |
+| -----: | ----: | ------------: | ------: | ----------------------------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `<frozen importlib._bootstrap>:549` |
 
 ##### `sub_twice` (`strings.py`)
 
@@ -301,19 +301,19 @@ Lines with the largest change in contribution to each function's self samples.
 |    new |    +1 | 0.0% → 12.5% |   0 → 1 | `_parser.py:543` |
 |    new |    +1 | 0.0% → 12.5% |   0 → 1 | `_parser.py:623` |
 
-##### `format_str` (`__init__.py`)
-
-|  Change | Delta |              % | Samples | Location                  |
-| ------: | ----: | -------------: | ------: | ------------------------- |
-| +500.0% |   +10 | 40.0% → 100.0% |  2 → 12 | `__init__.py:1232 → 1211` |
-| removed |    -3 |   60.0% → 0.0% |   3 → 0 | `__init__.py:1225`        |
-
 ##### `Line.contains_implicit_multiline_string_with_comments` (`lines.py`)
 
 |  Change | Delta |              % | Samples | Location             |
 | ------: | ----: | -------------: | ------: | -------------------- |
 | +600.0% |    +6 | 100.0% → 87.5% |   1 → 7 | `lines.py:263 → 252` |
 |     new |    +1 |   0.0% → 12.5% |   0 → 1 | `lines.py:253`       |
+
+##### `format_str` (`__init__.py`)
+
+|  Change | Delta |              % | Samples | Location                  |
+| ------: | ----: | -------------: | ------: | ------------------------- |
+| +500.0% |   +10 | 40.0% → 100.0% |  2 → 12 | `__init__.py:1232 → 1211` |
+| removed |    -3 |   60.0% → 0.0% |   3 → 0 | `__init__.py:1225`        |
 
 ##### `is_stub_suite` (`nodes.py`)
 
@@ -340,17 +340,19 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | --------------- |
 | +400.0% |    +4 | 100.0% |   1 → 5 | `strings.py:43` |
 
+##### `Line.contains_uncollapsable_type_comments` (`lines.py`)
+
+| Change | Delta |            % | Samples | Location       |
+| -----: | ----: | -----------: | ------: | -------------- |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `lines.py:269` |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `lines.py:270` |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `lines.py:288` |
+
 ##### `_compile` (`__init__.py`)
 
 | Change | Delta |             % | Samples | Location          |
 | -----: | ----: | ------------: | ------: | ----------------- |
 |    new |    +3 | 0.0% → 100.0% |   0 → 3 | `__init__.py:334` |
-
-##### `format_file_in_place` (`__init__.py`)
-
-| Change | Delta |             % | Samples | Location          |
-| -----: | ----: | ------------: | ------: | ----------------- |
-|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `__init__.py:947` |
 
 ##### `cache_from_source` (`<frozen importlib._bootstrap_external>`)
 
@@ -410,8 +412,8 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ----------------- |
 | removed |    -8 |  16.7% → 0.0% |   8 → 0 | `brackets.py:101` |
 | removed |    -5 |  10.4% → 0.0% |   5 → 0 | `brackets.py:121` |
-|  -10.0% |    -3 | 62.5% → 87.1% | 30 → 27 | `brackets.py:112` |
 |     new |    +3 |   0.0% → 9.7% |   0 → 3 | `brackets.py:99`  |
+|  -10.0% |    -3 | 62.5% → 87.1% | 30 → 27 | `brackets.py:112` |
 |  -66.7% |    -2 |   6.3% → 3.2% |   3 → 1 | `brackets.py:114` |
 
 ##### `convert` (`pytree.py`)
@@ -435,6 +437,12 @@ Lines with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ---------------- |
 | -80.0% |   -12 | 100.0% |  15 → 3 | `linegen.py:596` |
 
+##### `BracketTracker.get_open_lsqb` (`brackets.py`)
+
+|  Change | Delta |             % | Samples | Location          |
+| ------: | ----: | ------------: | ------: | ----------------- |
+| removed |   -11 | 100.0% → 0.0% |  11 → 0 | `brackets.py:215` |
+
 ##### `Visitor.visit_default` (`nodes.py`)
 
 | Change | Delta |             % | Samples | Location             |
@@ -442,12 +450,6 @@ Lines with the largest change in contribution to each function's self samples.
 | -87.5% |    -7 | 53.3% → 25.0% |   8 → 1 | `nodes.py:187 → 176` |
 | -85.7% |    -6 | 46.7% → 25.0% |   7 → 1 | `nodes.py:191 → 180` |
 |    new |    +2 |  0.0% → 50.0% |   0 → 2 | `nodes.py:178`       |
-
-##### `BracketTracker.get_open_lsqb` (`brackets.py`)
-
-|  Change | Delta |             % | Samples | Location          |
-| ------: | ----: | ------------: | ------: | ----------------- |
-| removed |   -11 | 100.0% → 0.0% |  11 → 0 | `brackets.py:215` |
 
 ##### `Line.__str__` (`lines.py`)
 
@@ -470,35 +472,17 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------------- |
 | removed |   -10 | 100.0% → 0.0% |  10 → 0 | `nodes.py:794` |
 
-##### `Node.pre_order` (`pytree.py`)
-
-|  Change | Delta |             % | Samples | Location        |
-| ------: | ----: | ------------: | ------: | --------------- |
-| removed |    -8 | 100.0% → 0.0% |   8 → 0 | `pytree.py:318` |
-
 ##### `Base.prev_sibling` (`pytree.py`)
 
 |  Change | Delta |             % | Samples | Location        |
 | ------: | ----: | ------------: | ------: | --------------- |
 | removed |    -8 | 100.0% → 0.0% |   8 → 0 | `pytree.py:216` |
 
-##### `generate_tokens` (`tokenize.py`)
+##### `Node.pre_order` (`pytree.py`)
 
-|  Change | Delta |             % | Samples | Location                |
-| ------: | ----: | ------------: | ------: | ----------------------- |
-|     new |   +13 |  0.0% → 28.9% |  0 → 13 | `tokenize.py:885`       |
-| removed |    -5 |   9.8% → 0.0% |   5 → 0 | `tokenize.py:739`       |
-|  +66.7% |    +4 | 11.8% → 22.2% |  6 → 10 | `tokenize.py:875 → 864` |
-| removed |    -4 |   7.8% → 0.0% |   4 → 0 | `tokenize.py:877`       |
-|  -66.7% |    -4 |  11.8% → 4.4% |   6 → 2 | `tokenize.py:878 → 867` |
-
-##### `run_transformer` (`linegen.py`)
-
-|  Change | Delta |              % | Samples | Location                 |
-| ------: | ----: | -------------: | ------: | ------------------------ |
-|  -75.0% |    -3 | 57.1% → 100.0% |   4 → 1 | `linegen.py:1766 → 1782` |
-| removed |    -2 |   28.6% → 0.0% |   2 → 0 | `linegen.py:1763`        |
-| removed |    -1 |   14.3% → 0.0% |   1 → 0 | `linegen.py:1770`        |
+|  Change | Delta |             % | Samples | Location        |
+| ------: | ----: | ------------: | ------: | --------------- |
+| removed |    -8 | 100.0% → 0.0% |   8 → 0 | `pytree.py:318` |
 
 ##### `LineGenerator.visit_default` (`linegen.py`)
 
@@ -510,25 +494,39 @@ Lines with the largest change in contribution to each function's self samples.
 | removed |    -1 |   6.3% → 0.0% |   1 → 0 | `linegen.py:134` |
 | removed |    -1 |   6.3% → 0.0% |   1 → 0 | `linegen.py:136` |
 
+##### `generate_tokens` (`tokenize.py`)
+
+|  Change | Delta |             % | Samples | Location                |
+| ------: | ----: | ------------: | ------: | ----------------------- |
+|     new |   +13 |  0.0% → 28.9% |  0 → 13 | `tokenize.py:885`       |
+| removed |    -5 |   9.8% → 0.0% |   5 → 0 | `tokenize.py:739`       |
+|  +66.7% |    +4 | 11.8% → 22.2% |  6 → 10 | `tokenize.py:875 → 864` |
+|  -66.7% |    -4 |  11.8% → 4.4% |   6 → 2 | `tokenize.py:878 → 867` |
+| removed |    -4 |   7.8% → 0.0% |   4 → 0 | `tokenize.py:877`       |
+
+##### `line_to_string` (`lines.py`)
+
+| Change | Delta |      % | Samples | Location               |
+| -----: | ----: | -----: | ------: | ---------------------- |
+| -75.0% |    -6 | 100.0% |   8 → 2 | `lines.py:1078 → 1067` |
+
 ##### `normalize_invisible_parens` (`linegen.py`)
 
 |  Change | Delta |             % | Samples | Location                 |
 | ------: | ----: | ------------: | ------: | ------------------------ |
 | removed |    -6 |  40.0% → 0.0% |   6 → 0 | `linegen.py:1384`        |
 |  -33.3% |    -2 | 40.0% → 44.4% |   6 → 4 | `linegen.py:1432 → 1448` |
-| removed |    -1 |   6.7% → 0.0% |   1 → 0 | `linegen.py:1408`        |
-|  -50.0% |    -1 | 13.3% → 11.1% |   2 → 1 | `linegen.py:1437 → 1453` |
 |     new |    +1 |  0.0% → 11.1% |   0 → 1 | `linegen.py:1367`        |
+|     new |    +1 |  0.0% → 11.1% |   0 → 1 | `linegen.py:1370`        |
+|     new |    +1 |  0.0% → 11.1% |   0 → 1 | `linegen.py:1395`        |
 
-##### `wrap_in_parentheses` (`nodes.py`)
+##### `run_transformer` (`linegen.py`)
 
-|  Change | Delta |            % | Samples | Location       |
-| ------: | ----: | -----------: | ------: | -------------- |
-| removed |    -8 | 61.5% → 0.0% |   8 → 0 | `nodes.py:944` |
-| removed |    -5 | 38.5% → 0.0% |   5 → 0 | `nodes.py:948` |
-|     new |    +4 | 0.0% → 57.1% |   0 → 4 | `nodes.py:938` |
-|     new |    +2 | 0.0% → 28.6% |   0 → 2 | `nodes.py:945` |
-|     new |    +1 | 0.0% → 14.3% |   0 → 1 | `nodes.py:942` |
+|  Change | Delta |              % | Samples | Location                 |
+| ------: | ----: | -------------: | ------: | ------------------------ |
+|  -75.0% |    -3 | 57.1% → 100.0% |   4 → 1 | `linegen.py:1766 → 1782` |
+| removed |    -2 |   28.6% → 0.0% |   2 → 0 | `linegen.py:1763`        |
+| removed |    -1 |   14.3% → 0.0% |   1 → 0 | `linegen.py:1770`        |
 
 ##### `FileLoader.get_data` (`<frozen importlib._bootstrap_external>`)
 
@@ -561,17 +559,17 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | --------------------- | ----------- |
 | +54.1% |   +20 | 100.0% | 37 → 57 | `Driver.parse_string` | `driver.py` |
 
-##### `check_stability_and_equivalence` (`__init__.py`)
-
-|  Change | Delta |      % | Samples | Caller                 | Location      |
-| ------: | ----: | -----: | ------: | ---------------------- | ------------- |
-| +271.4% |   +19 | 100.0% |  7 → 26 | `format_file_contents` | `__init__.py` |
-
 ##### `assert_equivalent` (`__init__.py`)
 
 |  Change | Delta |      % | Samples | Caller                            | Location      |
 | ------: | ----: | -----: | ------: | --------------------------------- | ------------- |
 | +158.3% |   +19 | 100.0% | 12 → 31 | `check_stability_and_equivalence` | `__init__.py` |
+
+##### `check_stability_and_equivalence` (`__init__.py`)
+
+|  Change | Delta |      % | Samples | Caller                 | Location      |
+| ------: | ----: | -----: | ------: | ---------------------- | ------------- |
+| +271.4% |   +19 | 100.0% |  7 → 26 | `format_file_contents` | `__init__.py` |
 
 ##### `is_fstring` (`nodes.py`)
 
@@ -585,12 +583,6 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ------------------ | ---------- |
 | +52.0% |   +13 | 100.0% | 25 → 38 | `Parser._addtoken` | `parse.py` |
 
-##### `convert_one_fmt_off_pair` (`comments.py`)
-
-| Change | Delta |      % | Samples | Caller              | Location      |
-| -----: | ----: | -----: | ------: | ------------------- | ------------- |
-| +80.0% |   +12 | 100.0% | 15 → 27 | `normalize_fmt_off` | `comments.py` |
-
 ##### `Node.update_sibling_maps` (`pytree.py`)
 
 |  Change | Delta |              % | Samples | Caller              | Location    |
@@ -598,23 +590,29 @@ Callers with the largest change in contribution to each function's self samples.
 | +122.2% |   +11 | 100.0% → 95.2% |  9 → 20 | `Base.prev_sibling` | `pytree.py` |
 |     new |    +1 |    0.0% → 4.8% |   0 → 1 | `Base.next_sibling` | `pytree.py` |
 
+##### `convert_one_fmt_off_pair` (`comments.py`)
+
+| Change | Delta |      % | Samples | Caller              | Location      |
+| -----: | ----: | -----: | ------: | ------------------- | ------------- |
+| +80.0% |   +12 | 100.0% | 15 → 27 | `normalize_fmt_off` | `comments.py` |
+
 ##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
 
 |   Change | Delta |      % | Samples | Caller                  | Location                                 |
 | -------: | ----: | -----: | ------: | ----------------------- | ---------------------------------------- |
 | +1000.0% |   +10 | 100.0% |  1 → 11 | `SourceLoader.get_code` | `<frozen importlib._bootstrap_external>` |
 
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Caller                              | Location                                 |
-| -----: | ----: | ------------: | ------: | ----------------------------------- | ---------------------------------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
-
 ##### `Parser.shift` (`parse.py`)
 
 | Change | Delta |      % | Samples | Caller             | Location   |
 | -----: | ----: | -----: | ------: | ------------------ | ---------- |
 | +75.0% |    +9 | 100.0% | 12 → 21 | `Parser._addtoken` | `parse.py` |
+
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Caller                              | Location                                 |
+| -----: | ----: | ------------: | ------: | ----------------------------------- | ---------------------------------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
 
 ##### `sub_twice` (`strings.py`)
 
@@ -628,17 +626,17 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ------------ | ------------ |
 |    new |    +8 | 0.0% → 100.0% |   0 → 8 | `_parse_sub` | `_parser.py` |
 
-##### `format_str` (`__init__.py`)
-
-|  Change | Delta |      % | Samples | Caller                 | Location      |
-| ------: | ----: | -----: | ------: | ---------------------- | ------------- |
-| +140.0% |    +7 | 100.0% |  5 → 12 | `format_file_contents` | `__init__.py` |
-
 ##### `Line.contains_implicit_multiline_string_with_comments` (`lines.py`)
 
 |  Change | Delta |      % | Samples | Caller           | Location     |
 | ------: | ----: | -----: | ------: | ---------------- | ------------ |
 | +700.0% |    +7 | 100.0% |   1 → 8 | `transform_line` | `linegen.py` |
+
+##### `format_str` (`__init__.py`)
+
+|  Change | Delta |      % | Samples | Caller                 | Location      |
+| ------: | ----: | -----: | ------: | ---------------------- | ------------- |
+| +140.0% |    +7 | 100.0% |  5 → 12 | `format_file_contents` | `__init__.py` |
 
 ##### `is_stub_suite` (`nodes.py`)
 
@@ -664,17 +662,17 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | --------------------- | ---------- |
 | +400.0% |    +4 | 100.0% |   1 → 5 | `is_multiline_string` | `nodes.py` |
 
+##### `Line.contains_uncollapsable_type_comments` (`lines.py`)
+
+| Change | Delta |             % | Samples | Caller           | Location     |
+| -----: | ----: | ------------: | ------: | ---------------- | ------------ |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `transform_line` | `linegen.py` |
+
 ##### `_compile` (`__init__.py`)
 
 | Change | Delta |             % | Samples | Caller   | Location      |
 | -----: | ----: | ------------: | ------: | -------- | ------------- |
 |    new |    +3 | 0.0% → 100.0% |   0 → 3 | `search` | `__init__.py` |
-
-##### `format_file_in_place` (`__init__.py`)
-
-| Change | Delta |             % | Samples | Caller         | Location      |
-| -----: | ----: | ------------: | ------: | -------------- | ------------- |
-|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `reformat_one` | `__init__.py` |
 
 ##### `cache_from_source` (`<frozen importlib._bootstrap_external>`)
 
@@ -696,7 +694,7 @@ Callers with the largest change in contribution to each function's self samples.
 | +957.1% |   +67 |  1.2% → 17.4% |    7 → 74 | `generate_comments`           | `comments.py` |
 |  -64.0% |   -32 |   8.4% → 4.2% |   50 → 18 | `Visitor.visit`               | `nodes.py`    |
 |  -86.2% |   -25 |   4.9% → 0.9% |    29 → 4 | `LineGenerator.visit_default` | `linegen.py`  |
-|  -75.0% |    -9 |   2.0% → 0.7% |    12 → 3 | `convert`                     | `pytree.py`   |
+|  -75.0% |    -9 |   2.0% → 0.7% |    12 → 3 | `Base.__new__`                | `pytree.py`   |
 
 ##### `get_features_used` (`__init__.py`)
 
@@ -724,8 +722,8 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |              % | Samples | Caller                               | Location   |
 | ------: | ----: | -------------: | ------: | ------------------------------------ | ---------- |
 |  -67.6% |   -23 | 94.4% → 100.0% | 34 → 11 | `Line.append`                        | `lines.py` |
-| removed |    -1 |    2.8% → 0.0% |   1 → 0 | `Visitor.visit`                      | `nodes.py` |
 | removed |    -1 |    2.8% → 0.0% |   1 → 0 | `EmptyLineTracker.maybe_empty_lines` | `lines.py` |
+| removed |    -1 |    2.8% → 0.0% |   1 → 0 | `Visitor.visit`                      | `nodes.py` |
 
 ##### `BracketTracker.mark` (`brackets.py`)
 
@@ -753,17 +751,17 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ---------------- | ------------ |
 | -80.0% |   -12 | 100.0% |  15 → 3 | `transform_line` | `linegen.py` |
 
-##### `Visitor.visit_default` (`nodes.py`)
-
-| Change | Delta |      % | Samples | Caller                        | Location     |
-| -----: | ----: | -----: | ------: | ----------------------------- | ------------ |
-| -73.3% |   -11 | 100.0% |  15 → 4 | `LineGenerator.visit_default` | `linegen.py` |
-
 ##### `BracketTracker.get_open_lsqb` (`brackets.py`)
 
 |  Change | Delta |             % | Samples | Caller                      | Location   |
 | ------: | ----: | ------------: | ------: | --------------------------- | ---------- |
 | removed |   -11 | 100.0% → 0.0% |  11 → 0 | `Line.is_complex_subscript` | `lines.py` |
+
+##### `Visitor.visit_default` (`nodes.py`)
+
+| Change | Delta |      % | Samples | Caller                        | Location     |
+| -----: | ----: | -----: | ------: | ----------------------------- | ------------ |
+| -73.3% |   -11 | 100.0% |  15 → 4 | `LineGenerator.visit_default` | `linegen.py` |
 
 ##### `Line.__str__` (`lines.py`)
 
@@ -785,17 +783,26 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | --------------- | ---------- |
 | removed |   -10 | 100.0% → 0.0% |  10 → 0 | `is_stub_suite` | `nodes.py` |
 
+##### `Base.prev_sibling` (`pytree.py`)
+
+|  Change | Delta |             % | Samples | Caller       | Location   |
+| ------: | ----: | ------------: | ------: | ------------ | ---------- |
+| removed |    -8 | 100.0% → 0.0% |   8 → 0 | `whitespace` | `nodes.py` |
+
 ##### `Node.pre_order` (`pytree.py`)
 
 |  Change | Delta |             % | Samples | Caller           | Location    |
 | ------: | ----: | ------------: | ------: | ---------------- | ----------- |
 | removed |    -8 | 100.0% → 0.0% |   8 → 0 | `Node.pre_order` | `pytree.py` |
 
-##### `Base.prev_sibling` (`pytree.py`)
+##### `LineGenerator.visit_default` (`linegen.py`)
 
-|  Change | Delta |             % | Samples | Caller       | Location   |
-| ------: | ----: | ------------: | ------: | ------------ | ---------- |
-| removed |    -8 | 100.0% → 0.0% |   8 → 0 | `whitespace` | `nodes.py` |
+|  Change | Delta |             % | Samples | Caller                            | Location     |
+| ------: | ----: | ------------: | ------: | --------------------------------- | ------------ |
+|  -30.8% |    -4 | 81.3% → 90.0% |  13 → 9 | `Visitor.visit`                   | `nodes.py`   |
+| removed |    -2 |  12.5% → 0.0% |   2 → 0 | `LineGenerator.visit_power`       | `linegen.py` |
+|     new |    +1 |  0.0% → 10.0% |   0 → 1 | `LineGenerator.visit_simple_stmt` | `linegen.py` |
+| removed |    -1 |   6.3% → 0.0% |   1 → 0 | `LineGenerator.visit_suite`       | `linegen.py` |
 
 ##### `generate_tokens` (`tokenize.py`)
 
@@ -804,20 +811,11 @@ Callers with the largest change in contribution to each function's self samples.
 | -19.5% |    -8 | 80.4% → 73.3% | 41 → 33 | `TokenProxy.__next__` | `driver.py` |
 | +20.0% |    +2 | 19.6% → 26.7% | 10 → 12 | `Parser.addtoken`     | `parse.py`  |
 
-##### `run_transformer` (`linegen.py`)
+##### `line_to_string` (`lines.py`)
 
-| Change | Delta |      % | Samples | Caller           | Location     |
-| -----: | ----: | -----: | ------: | ---------------- | ------------ |
-| -85.7% |    -6 | 100.0% |   7 → 1 | `transform_line` | `linegen.py` |
-
-##### `LineGenerator.visit_default` (`linegen.py`)
-
-|  Change | Delta |             % | Samples | Caller                            | Location     |
-| ------: | ----: | ------------: | ------: | --------------------------------- | ------------ |
-|  -30.8% |    -4 | 81.3% → 90.0% |  13 → 9 | `Visitor.visit`                   | `nodes.py`   |
-| removed |    -2 |  12.5% → 0.0% |   2 → 0 | `LineGenerator.visit_power`       | `linegen.py` |
-| removed |    -1 |   6.3% → 0.0% |   1 → 0 | `LineGenerator.visit_suite`       | `linegen.py` |
-|     new |    +1 |  0.0% → 10.0% |   0 → 1 | `LineGenerator.visit_simple_stmt` | `linegen.py` |
+| Change | Delta |             % | Samples | Caller           | Location     |
+| -----: | ----: | ------------: | ------: | ---------------- | ------------ |
+| -85.7% |    -6 | 87.5% → 50.0% |   7 → 1 | `transform_line` | `linegen.py` |
 
 ##### `normalize_invisible_parens` (`linegen.py`)
 
@@ -825,11 +823,11 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | -------------------------- | ------------ |
 | -40.0% |    -6 | 100.0% |  15 → 9 | `LineGenerator.visit_stmt` | `linegen.py` |
 
-##### `wrap_in_parentheses` (`nodes.py`)
+##### `run_transformer` (`linegen.py`)
 
-| Change | Delta |      % | Samples | Caller                       | Location     |
-| -----: | ----: | -----: | ------: | ---------------------------- | ------------ |
-| -46.2% |    -6 | 100.0% |  13 → 7 | `normalize_invisible_parens` | `linegen.py` |
+| Change | Delta |      % | Samples | Caller           | Location     |
+| -----: | ----: | -----: | ------: | ---------------- | ------------ |
+| -85.7% |    -6 | 100.0% |   7 → 1 | `transform_line` | `linegen.py` |
 
 ##### `FileLoader.get_data` (`<frozen importlib._bootstrap_external>`)
 
@@ -849,20 +847,20 @@ Functions with the largest increase in samples collected within the function and
 |  +721.4% |  +101 |  0.8% → 7.2% | 14 → 115 | `_stringify_ast_with_new_parent` | `parsing.py`                             |
 |  +582.4% |   +99 |  0.9% → 7.3% | 17 → 116 | `_stringify_ast`                 | `parsing.py`                             |
 |   +73.6% |   +39 |  2.9% → 5.8% |  53 → 92 | `generate_comments`              | `comments.py`                            |
-|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_call_with_frames_removed`      | `<frozen importlib._bootstrap>`          |
-|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_LoaderBasics.exec_module`      | `<frozen importlib._bootstrap_external>` |
-|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_load_unlocked`                 | `<frozen importlib._bootstrap>`          |
-|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_find_and_load_unlocked`        | `<frozen importlib._bootstrap>`          |
-|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_find_and_load`                 | `<frozen importlib._bootstrap>`          |
 |  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `<module>`                       | `__init__.py`                            |
+|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_LoaderBasics.exec_module`      | `<frozen importlib._bootstrap_external>` |
+|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_call_with_frames_removed`      | `<frozen importlib._bootstrap>`          |
+|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_find_and_load`                 | `<frozen importlib._bootstrap>`          |
+|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_find_and_load_unlocked`        | `<frozen importlib._bootstrap>`          |
 |  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_get_module_details`            | `<frozen runpy>`                         |
+|  +175.0% |   +28 |  0.9% → 2.8% |  16 → 44 | `_load_unlocked`                 | `<frozen importlib._bootstrap>`          |
 |      new |   +21 |  0.0% → 1.3% |   0 → 21 | `<module>`                       | `cache.py`                               |
 | +2000.0% |   +20 |  0.1% → 1.3% |   1 → 21 | `is_multiline_string`            | `nodes.py`                               |
 |  +200.0% |   +18 |  0.5% → 1.7% |   9 → 27 | `Node.update_sibling_maps`       | `pytree.py`                              |
 |   +48.5% |   +16 |  1.8% → 3.1% |  33 → 49 | `normalize_invisible_parens`     | `linegen.py`                             |
 |      new |   +15 |  0.0% → 0.9% |   0 → 15 | `is_fstring`                     | `nodes.py`                               |
-|   +26.9% |   +14 |  2.9% → 4.2% |  52 → 66 | `Parser.pop`                     | `parse.py`                               |
 |  +140.0% |   +14 |  0.6% → 1.5% |  10 → 24 | `LineGenerator.visit_STRING`     | `linegen.py`                             |
+|   +26.9% |   +14 |  2.9% → 4.2% |  52 → 66 | `Parser.pop`                     | `parse.py`                               |
 |   +81.3% |   +13 |  0.9% → 1.8% |  16 → 29 | `convert_one_fmt_off_pair`       | `comments.py`                            |
 |   +81.3% |   +13 |  0.9% → 1.8% |  16 → 29 | `normalize_fmt_off`              | `comments.py`                            |
 
@@ -880,41 +878,41 @@ Functions with the largest increase in samples collected within the function and
 |  +200.0% |   +18 |  0.5% → 1.7% |   9 → 27 | `Node.update_sibling_maps`       | `pytree.py`   |
 |   +48.5% |   +16 |  1.8% → 3.1% |  33 → 49 | `normalize_invisible_parens`     | `linegen.py`  |
 |      new |   +15 |  0.0% → 0.9% |   0 → 15 | `is_fstring`                     | `nodes.py`    |
-|   +26.9% |   +14 |  2.9% → 4.2% |  52 → 66 | `Parser.pop`                     | `parse.py`    |
 |  +140.0% |   +14 |  0.6% → 1.5% |  10 → 24 | `LineGenerator.visit_STRING`     | `linegen.py`  |
+|   +26.9% |   +14 |  2.9% → 4.2% |  52 → 66 | `Parser.pop`                     | `parse.py`    |
 |   +81.3% |   +13 |  0.9% → 1.8% |  16 → 29 | `convert_one_fmt_off_pair`       | `comments.py` |
 |   +81.3% |   +13 |  0.9% → 1.8% |  16 → 29 | `normalize_fmt_off`              | `comments.py` |
 |      new |   +12 |  0.0% → 0.8% |   0 → 12 | `preceding_leaf`                 | `nodes.py`    |
 | +1100.0% |   +11 |  0.1% → 0.8% |   1 → 12 | `_compile`                       | `__init__.py` |
 | +1000.0% |   +10 |  0.1% → 0.7% |   1 → 11 | `normalize_string_quotes`        | `strings.py`  |
-|   +52.9% |    +9 |  0.9% → 1.6% |  17 → 26 | `Base.prev_sibling`              | `pytree.py`   |
-|  +900.0% |    +9 |  0.1% → 0.6% |   1 → 10 | `sub_twice`                      | `strings.py`  |
 |      new |    +9 |  0.0% → 0.6% |    0 → 9 | `<module>`                       | `hashlib.py`  |
+|   +52.9% |    +9 |  0.9% → 1.6% |  17 → 26 | `Base.prev_sibling`              | `pytree.py`   |
+|      new |    +9 |  0.0% → 0.6% |    0 → 9 | `Node.prefix`                    | `pytree.py`   |
 
 ##### Standard library
 
 |  Change | Delta |           % | Samples | Function                                                  | Location                                 |
 | ------: | ----: | ----------: | ------: | --------------------------------------------------------- | ---------------------------------------- |
-| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_call_with_frames_removed`                               | `<frozen importlib._bootstrap>`          |
 | +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_LoaderBasics.exec_module`                               | `<frozen importlib._bootstrap_external>` |
-| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_load_unlocked`                                          | `<frozen importlib._bootstrap>`          |
-| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_find_and_load_unlocked`                                 | `<frozen importlib._bootstrap>`          |
+| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_call_with_frames_removed`                               | `<frozen importlib._bootstrap>`          |
 | +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_find_and_load`                                          | `<frozen importlib._bootstrap>`          |
+| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_find_and_load_unlocked`                                 | `<frozen importlib._bootstrap>`          |
 | +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_get_module_details`                                     | `<frozen runpy>`                         |
+| +175.0% |   +28 | 0.9% → 2.8% | 16 → 44 | `_load_unlocked`                                          | `<frozen importlib._bootstrap>`          |
 | +333.3% |   +10 | 0.2% → 0.8% |  3 → 13 | `SourceLoader.get_code`                                   | `<frozen importlib._bootstrap_external>` |
-| +450.0% |    +9 | 0.1% → 0.7% |  2 → 11 | `_compile_bytecode`                                       | `<frozen importlib._bootstrap_external>` |
 |     new |    +9 | 0.0% → 0.6% |   0 → 9 | `ExtensionFileLoader.create_module`                       | `<frozen importlib._bootstrap_external>` |
+| +450.0% |    +9 | 0.1% → 0.7% |  2 → 11 | `_compile_bytecode`                                       | `<frozen importlib._bootstrap_external>` |
 |     new |    +9 | 0.0% → 0.6% |   0 → 9 | `module_from_spec`                                        | `<frozen importlib._bootstrap>`          |
 | +300.0% |    +6 | 0.1% → 0.5% |   2 → 8 | `_handle_fromlist`                                        | `<frozen importlib._bootstrap>`          |
 |     new |    +2 | 0.0% → 0.1% |   0 → 2 | `cache_from_source`                                       | `<frozen importlib._bootstrap_external>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `FileFinder.find_spec`                                    | `<frozen importlib._bootstrap_external>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `PathFinder._get_spec`                                    | `<frozen importlib._bootstrap_external>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `PathFinder.find_spec`                                    | `<frozen importlib._bootstrap_external>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_BlockingOnManager.__enter__`                            | `<frozen importlib._bootstrap>`          |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_HierarchicalLockManager.__enter__`                      | `<frozen importlib._bootstrap>`          |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_ModuleLock.acquire`                                     | `<frozen importlib._bootstrap>`          |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_WeakValueDictionary.__init__.<locals>.KeyedRef.__new__` | `<frozen importlib._bootstrap>`          |
 |     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_WeakValueDictionary.setdefault`                         | `<frozen importlib._bootstrap>`          |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_BlockingOnManager.__enter__`                            | `<frozen importlib._bootstrap>`          |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_ModuleLock.acquire`                                     | `<frozen importlib._bootstrap>`          |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_HierarchicalLockManager.__enter__`                      | `<frozen importlib._bootstrap>`          |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_path_stat`                                              | `<frozen importlib._bootstrap_external>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_path_is_mode_type`                                      | `<frozen importlib._bootstrap_external>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `_path_isfile`                                            | `<frozen importlib._bootstrap_external>` |
 
 #### Improvements
 
@@ -927,21 +925,21 @@ Functions with the largest decrease in samples collected within the function and
 | -14.1% |  -252 | 99.1% → 96.7% | 1,788 → 1,536 | `format_file_contents`           | `__init__.py`    |
 | -13.9% |  -249 | 99.1% → 96.9% | 1,788 → 1,539 | `format_file_in_place`           | `__init__.py`    |
 | -13.7% |  -245 | 99.1% → 97.1% | 1,788 → 1,543 | `reformat_one`                   | `__init__.py`    |
+| -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `Context.invoke`                 | `core.py`        |
 | -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `main`                           | `__init__.py`    |
 | -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `pass_context.<locals>.new_func` | `decorators.py`  |
-| -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `Context.invoke`                 | `core.py`        |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`                       | `__main__.py`    |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.__call__`               | `core.py`        |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.invoke`                 | `core.py`        |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.main`                   | `core.py`        |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.__call__`               | `core.py`        |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `patched_main`                   | `__init__.py`    |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`                       | `__main__.py`    |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`               | `<frozen runpy>` |
-| -30.6% |  -237 | 42.9% → 33.8% |     774 → 537 | `Parser.addtoken`                | `parse.py`       |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `patched_main`                   | `__init__.py`    |
 | -31.3% |  -237 | 42.0% → 32.7% |     757 → 520 | `Parser._addtoken`               | `parse.py`       |
-| -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_tokens`            | `driver.py`      |
+| -30.6% |  -237 | 42.9% → 33.8% |     774 → 537 | `Parser.addtoken`                | `parse.py`       |
 | -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_string`            | `driver.py`      |
+| -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_tokens`            | `driver.py`      |
 | -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `lib2to3_parse`                  | `parsing.py`     |
-| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `run_module`                     | `<frozen runpy>` |
+| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `_run_code`                      | `<frozen runpy>` |
 
 ##### Ours
 
@@ -952,18 +950,18 @@ Functions with the largest decrease in samples collected within the function and
 | -14.1% |  -252 | 99.1% → 96.7% | 1,788 → 1,536 | `format_file_contents`            | `__init__.py`   |
 | -13.9% |  -249 | 99.1% → 96.9% | 1,788 → 1,539 | `format_file_in_place`            | `__init__.py`   |
 | -13.7% |  -245 | 99.1% → 97.1% | 1,788 → 1,543 | `reformat_one`                    | `__init__.py`   |
+| -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `Context.invoke`                  | `core.py`       |
 | -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `main`                            | `__init__.py`   |
 | -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `pass_context.<locals>.new_func`  | `decorators.py` |
-| -13.6% |  -244 | 99.1% → 97.2% | 1,788 → 1,544 | `Context.invoke`                  | `core.py`       |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`                        | `__main__.py`   |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.__call__`                | `core.py`       |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.invoke`                  | `core.py`       |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.main`                    | `core.py`       |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `Command.__call__`                | `core.py`       |
 | -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `patched_main`                    | `__init__.py`   |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`                        | `__main__.py`   |
-| -30.6% |  -237 | 42.9% → 33.8% |     774 → 537 | `Parser.addtoken`                 | `parse.py`      |
 | -31.3% |  -237 | 42.0% → 32.7% |     757 → 520 | `Parser._addtoken`                | `parse.py`      |
-| -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_tokens`             | `driver.py`     |
+| -30.6% |  -237 | 42.9% → 33.8% |     774 → 537 | `Parser.addtoken`                 | `parse.py`      |
 | -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_string`             | `driver.py`     |
+| -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `Driver.parse_tokens`             | `driver.py`     |
 | -25.2% |  -223 | 49.1% → 41.7% |     885 → 662 | `lib2to3_parse`                   | `parsing.py`    |
 | -18.7% |  -173 | 51.3% → 47.3% |     925 → 752 | `check_stability_and_equivalence` | `__init__.py`   |
 | -44.7% |   -85 |  10.5% → 6.6% |     190 → 105 | `get_features_used`               | `__init__.py`   |
@@ -979,9 +977,9 @@ Functions with the largest decrease in samples collected within the function and
 |  Change | Delta |             % |       Samples | Function              | Location                                 |
 | ------: | ----: | ------------: | ------------: | --------------------- | ---------------------------------------- |
 |  -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`    | `<frozen runpy>`                         |
-|  -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `run_module`          | `<frozen runpy>`                         |
 |  -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `_run_code`           | `<frozen runpy>`                         |
 |  -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `_run_module_as_main` | `<frozen runpy>`                         |
+|  -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `run_module`          | `<frozen runpy>`                         |
 | removed |    -1 |   0.1% → 0.0% |         1 → 0 | `FileLoader.get_data` | `<frozen importlib._bootstrap_external>` |
 
 #### Callers
@@ -1013,13 +1011,11 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ----------------------------- | ------------ |
 | +73.6% |   +39 | 100.0% | 53 → 92 | `LineGenerator.visit_default` | `linegen.py` |
 
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
+##### `<module>` (`__init__.py`)
 
-|  Change | Delta |             % | Samples | Caller                              | Location                                 |
-| ------: | ----: | ------------: | ------: | ----------------------------------- | ---------------------------------------- |
-| +175.0% |   +28 |        100.0% | 16 → 44 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
-|     new |    +9 |  0.0% → 20.5% |   0 → 9 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
-| +300.0% |    +6 | 12.5% → 18.2% |   2 → 8 | `_handle_fromlist`                  | `<frozen importlib._bootstrap>`          |
+|  Change | Delta |      % | Samples | Caller                      | Location                        |
+| ------: | ----: | -----: | ------: | --------------------------- | ------------------------------- |
+| +175.0% |   +28 | 100.0% | 16 → 44 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
@@ -1027,17 +1023,13 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | ---------------- | ------------------------------- |
 | +175.0% |   +28 | 100.0% | 16 → 44 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
-|  Change | Delta |      % | Samples | Caller                    | Location                        |
-| ------: | ----: | -----: | ------: | ------------------------- | ------------------------------- |
-| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|  Change | Delta |      % | Samples | Caller           | Location                        |
-| ------: | ----: | -----: | ------: | ---------------- | ------------------------------- |
-| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+|  Change | Delta |             % | Samples | Caller                              | Location                                 |
+| ------: | ----: | ------------: | ------: | ----------------------------------- | ---------------------------------------- |
+| +175.0% |   +28 |        100.0% | 16 → 44 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
+|     new |    +9 |  0.0% → 20.5% |   0 → 9 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
+| +300.0% |    +6 | 12.5% → 18.2% |   2 → 8 | `_handle_fromlist`                  | `<frozen importlib._bootstrap>`          |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
@@ -1049,11 +1041,11 @@ Callers with the largest change in contribution to each function's total samples
 | removed |   -11 | 68.8% → 0.0% |  11 → 0 | `<module>`            | `linegen.py`     |
 |     new |    +9 | 0.0% → 20.5% |   0 → 9 | `<module>`            | `hashlib.py`     |
 
-##### `<module>` (`__init__.py`)
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-|  Change | Delta |      % | Samples | Caller                      | Location                        |
-| ------: | ----: | -----: | ------: | --------------------------- | ------------------------------- |
-| +175.0% |   +28 | 100.0% | 16 → 44 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change | Delta |      % | Samples | Caller           | Location                        |
+| ------: | ----: | -----: | ------: | ---------------- | ------------------------------- |
+| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
@@ -1061,6 +1053,12 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | --------------------- | ---------------- |
 | +175.0% |   +28 | 100.0% | 16 → 44 | `_get_module_details` | `<frozen runpy>` |
 | +175.0% |   +28 | 100.0% | 16 → 44 | `run_module`          | `<frozen runpy>` |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|  Change | Delta |      % | Samples | Caller                    | Location                        |
+| ------: | ----: | -----: | ------: | ------------------------- | ------------------------------- |
+| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`cache.py`)
 
@@ -1094,17 +1092,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | --------------------- | ---------- |
 |    new |   +15 | 0.0% → 100.0% |  0 → 15 | `is_multiline_string` | `nodes.py` |
 
-##### `Parser.pop` (`parse.py`)
-
-| Change | Delta |      % | Samples | Caller             | Location   |
-| -----: | ----: | -----: | ------: | ------------------ | ---------- |
-| +26.9% |   +14 | 100.0% | 52 → 66 | `Parser._addtoken` | `parse.py` |
-
 ##### `LineGenerator.visit_STRING` (`linegen.py`)
 
 |  Change | Delta |      % | Samples | Caller          | Location   |
 | ------: | ----: | -----: | ------: | --------------- | ---------- |
 | +140.0% |   +14 | 100.0% | 10 → 24 | `Visitor.visit` | `nodes.py` |
+
+##### `Parser.pop` (`parse.py`)
+
+| Change | Delta |      % | Samples | Caller             | Location   |
+| -----: | ----: | -----: | ------: | ------------------ | ---------- |
+| +26.9% |   +14 | 100.0% | 52 → 66 | `Parser._addtoken` | `parse.py` |
 
 ##### `convert_one_fmt_off_pair` (`comments.py`)
 
@@ -1137,6 +1135,12 @@ Callers with the largest change in contribution to each function's total samples
 | -------: | ----: | -----: | ------: | ---------------------------- | ------------ |
 | +1000.0% |   +10 | 100.0% |  1 → 11 | `LineGenerator.visit_STRING` | `linegen.py` |
 
+##### `<module>` (`hashlib.py`)
+
+| Change | Delta |             % | Samples | Caller                      | Location                        |
+| -----: | ----: | ------------: | ------: | --------------------------- | ------------------------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+
 ##### `Base.prev_sibling` (`pytree.py`)
 
 | Change | Delta |              % | Samples | Caller           | Location   |
@@ -1144,17 +1148,11 @@ Callers with the largest change in contribution to each function's total samples
 |    new |   +12 |   0.0% → 46.2% |  0 → 12 | `preceding_leaf` | `nodes.py` |
 | -17.6% |    -3 | 100.0% → 53.8% | 17 → 14 | `whitespace`     | `nodes.py` |
 
-##### `sub_twice` (`strings.py`)
+##### `Node.prefix` (`pytree.py`)
 
-|  Change | Delta |      % | Samples | Caller                    | Location     |
-| ------: | ----: | -----: | ------: | ------------------------- | ------------ |
-| +900.0% |    +9 | 100.0% |  1 → 10 | `normalize_string_quotes` | `strings.py` |
-
-##### `<module>` (`hashlib.py`)
-
-| Change | Delta |             % | Samples | Caller                      | Location                        |
-| -----: | ----: | ------------: | ------: | --------------------------- | ------------------------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change | Delta |             % | Samples | Caller                | Location   |
+| -----: | ----: | ------------: | ------: | --------------------- | ---------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `wrap_in_parentheses` | `nodes.py` |
 
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
@@ -1162,17 +1160,17 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | --------------------------- | ---------------------------------------- |
 | +333.3% |   +10 | 100.0% |  3 → 13 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
 
-##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
-
-|  Change | Delta |      % | Samples | Caller                  | Location                                 |
-| ------: | ----: | -----: | ------: | ----------------------- | ---------------------------------------- |
-| +450.0% |    +9 | 100.0% |  2 → 11 | `SourceLoader.get_code` | `<frozen importlib._bootstrap_external>` |
-
 ##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
 
 | Change | Delta |             % | Samples | Caller             | Location                        |
 | -----: | ----: | ------------: | ------: | ------------------ | ------------------------------- |
 |    new |    +9 | 0.0% → 100.0% |   0 → 9 | `module_from_spec` | `<frozen importlib._bootstrap>` |
+
+##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
+
+|  Change | Delta |      % | Samples | Caller                  | Location                                 |
+| ------: | ----: | -----: | ------: | ----------------------- | ---------------------------------------- |
+| +450.0% |    +9 | 100.0% |  2 → 11 | `SourceLoader.get_code` | `<frozen importlib._bootstrap_external>` |
 
 ##### `module_from_spec` (`<frozen importlib._bootstrap>`)
 
@@ -1184,14 +1182,50 @@ Callers with the largest change in contribution to each function's total samples
 
 |  Change | Delta |      % | Samples | Caller     | Location    |
 | ------: | ----: | -----: | ------: | ---------- | ----------- |
-| +300.0% |    +6 | 100.0% |   2 → 8 | `<module>` | `pygram.py` |
 | +300.0% |    +6 | 100.0% |   2 → 8 | `<module>` | `nodes.py`  |
+| +300.0% |    +6 | 100.0% |   2 → 8 | `<module>` | `pygram.py` |
 
 ##### `cache_from_source` (`<frozen importlib._bootstrap_external>`)
 
 | Change | Delta |             % | Samples | Caller                  | Location                                 |
 | -----: | ----: | ------------: | ------: | ----------------------- | ---------------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `SourceLoader.get_code` | `<frozen importlib._bootstrap_external>` |
+
+##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Caller                 | Location                                 |
+| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `PathFinder._get_spec` | `<frozen importlib._bootstrap_external>` |
+
+##### `PathFinder._get_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Caller                 | Location                                 |
+| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `PathFinder.find_spec` | `<frozen importlib._bootstrap_external>` |
+
+##### `PathFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Caller       | Location                        |
+| -----: | ----: | ------------: | ------: | ------------ | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_find_spec` | `<frozen importlib._bootstrap>` |
+
+##### `_BlockingOnManager.__enter__` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Caller                | Location                        |
+| -----: | ----: | ------------: | ------: | --------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_ModuleLock.acquire` | `<frozen importlib._bootstrap>` |
+
+##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Caller           | Location                        |
+| -----: | ----: | ------------: | ------: | ---------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
+##### `_ModuleLock.acquire` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Caller                               | Location                        |
+| -----: | ----: | ------------: | ------: | ------------------------------------ | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `_WeakValueDictionary.__init__.<locals>.KeyedRef.__new__` (`<frozen importlib._bootstrap>`)
 
@@ -1204,42 +1238,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Caller                         | Location                        |
 | -----: | ----: | ------------: | ------: | ------------------------------ | ------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_BlockingOnManager.__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `_BlockingOnManager.__enter__` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Caller                | Location                        |
-| -----: | ----: | ------------: | ------: | --------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_ModuleLock.acquire` | `<frozen importlib._bootstrap>` |
-
-##### `_ModuleLock.acquire` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Caller                               | Location                        |
-| -----: | ----: | ------------: | ------: | ------------------------------------ | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Caller           | Location                        |
-| -----: | ----: | ------------: | ------: | ---------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
-
-##### `_path_stat` (`<frozen importlib._bootstrap_external>`)
-
-| Change | Delta |             % | Samples | Caller               | Location                                 |
-| -----: | ----: | ------------: | ------: | -------------------- | ---------------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_path_is_mode_type` | `<frozen importlib._bootstrap_external>` |
-
-##### `_path_is_mode_type` (`<frozen importlib._bootstrap_external>`)
-
-| Change | Delta |             % | Samples | Caller         | Location                                 |
-| -----: | ----: | ------------: | ------: | -------------- | ---------------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_path_isfile` | `<frozen importlib._bootstrap_external>` |
-
-##### `_path_isfile` (`<frozen importlib._bootstrap_external>`)
-
-| Change | Delta |             % | Samples | Caller                 | Location                                 |
-| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `FileFinder.find_spec` | `<frozen importlib._bootstrap_external>` |
 
 ##### `_format_str_once` (`__init__.py`)
 
@@ -1272,6 +1270,12 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ------ | ------------- |
 | -13.7% |  -245 | 100.0% | 1,788 → 1,543 | `main` | `__init__.py` |
 
+##### `Context.invoke` (`core.py`)
+
+| Change | Delta |      % |       Samples | Caller           | Location  |
+| -----: | ----: | -----: | ------------: | ---------------- | --------- |
+| -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `Command.invoke` | `core.py` |
+
 ##### `main` (`__init__.py`)
 
 | Change | Delta |      % |       Samples | Caller                           | Location        |
@@ -1284,11 +1288,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ---------------- | --------- |
 | -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `Context.invoke` | `core.py` |
 
-##### `Context.invoke` (`core.py`)
+##### `<module>` (`__main__.py`)
 
-| Change | Delta |      % |       Samples | Caller           | Location  |
-| -----: | ----: | -----: | ------------: | ---------------- | --------- |
-| -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `Command.invoke` | `core.py` |
+| Change | Delta |      % |       Samples | Caller      | Location         |
+| -----: | ----: | -----: | ------------: | ----------- | ---------------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `_run_code` | `<frozen runpy>` |
+
+##### `Command.__call__` (`core.py`)
+
+| Change | Delta |      % |       Samples | Caller         | Location      |
+| -----: | ----: | -----: | ------------: | -------------- | ------------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `patched_main` | `__init__.py` |
 
 ##### `Command.invoke` (`core.py`)
 
@@ -1302,35 +1312,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ------------------ | --------- |
 | -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.__call__` | `core.py` |
 
-##### `Command.__call__` (`core.py`)
-
-| Change | Delta |      % |       Samples | Caller         | Location      |
-| -----: | ----: | -----: | ------------: | -------------- | ------------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `patched_main` | `__init__.py` |
-
-##### `patched_main` (`__init__.py`)
-
-| Change | Delta |      % |       Samples | Caller     | Location      |
-| -----: | ----: | -----: | ------------: | ---------- | ------------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `<module>` | `__main__.py` |
-
-##### `<module>` (`__main__.py`)
-
-| Change | Delta |      % |       Samples | Caller      | Location         |
-| -----: | ----: | -----: | ------------: | ----------- | ---------------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `_run_code` | `<frozen runpy>` |
-
 ##### `_run_module_code` (`<frozen runpy>`)
 
 | Change | Delta |      % |       Samples | Caller       | Location         |
 | -----: | ----: | -----: | ------------: | ------------ | ---------------- |
 | -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `run_module` | `<frozen runpy>` |
 
-##### `Parser.addtoken` (`parse.py`)
+##### `patched_main` (`__init__.py`)
 
-| Change | Delta |      % |   Samples | Caller                | Location    |
-| -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| -30.6% |  -237 | 100.0% | 774 → 537 | `Driver.parse_tokens` | `driver.py` |
+| Change | Delta |      % |       Samples | Caller     | Location      |
+| -----: | ----: | -----: | ------------: | ---------- | ------------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `<module>` | `__main__.py` |
 
 ##### `Parser._addtoken` (`parse.py`)
 
@@ -1339,11 +1331,11 @@ Callers with the largest change in contribution to each function's total samples
 | -31.8% |  -238 | 98.8% → 98.1% | 748 → 510 | `Parser.addtoken`     | `parse.py`  |
 | +25.0% |    +1 |   0.5% → 1.0% |     4 → 5 | `Driver.parse_tokens` | `driver.py` |
 
-##### `Driver.parse_tokens` (`driver.py`)
+##### `Parser.addtoken` (`parse.py`)
 
 | Change | Delta |      % |   Samples | Caller                | Location    |
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| -25.2% |  -223 | 100.0% | 885 → 662 | `Driver.parse_string` | `driver.py` |
+| -30.6% |  -237 | 100.0% | 774 → 537 | `Driver.parse_tokens` | `driver.py` |
 
 ##### `Driver.parse_string` (`driver.py`)
 
@@ -1351,17 +1343,24 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | --------: | --------------- | ------------ |
 | -25.2% |  -223 | 100.0% | 885 → 662 | `lib2to3_parse` | `parsing.py` |
 
+##### `Driver.parse_tokens` (`driver.py`)
+
+| Change | Delta |      % |   Samples | Caller                | Location    |
+| -----: | ----: | -----: | --------: | --------------------- | ----------- |
+| -25.2% |  -223 | 100.0% | 885 → 662 | `Driver.parse_string` | `driver.py` |
+
 ##### `lib2to3_parse` (`parsing.py`)
 
 | Change | Delta |      % |   Samples | Caller             | Location      |
 | -----: | ----: | -----: | --------: | ------------------ | ------------- |
 | -25.2% |  -223 | 100.0% | 885 → 662 | `_format_str_once` | `__init__.py` |
 
-##### `run_module` (`<frozen runpy>`)
+##### `_run_code` (`<frozen runpy>`)
 
-| Change | Delta |      % |       Samples | Caller      | Location         |
-| -----: | ----: | -----: | ------------: | ----------- | ---------------- |
-| -11.9% |  -215 | 100.0% | 1,804 → 1,589 | `_run_code` | `<frozen runpy>` |
+| Change | Delta |             % |       Samples | Caller                | Location         |
+| -----: | ----: | ------------: | ------------: | --------------------- | ---------------- |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`    | `<frozen runpy>` |
+| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `_run_module_as_main` | `<frozen runpy>` |
 
 ##### `check_stability_and_equivalence` (`__init__.py`)
 
@@ -1383,14 +1382,13 @@ Callers with the largest change in contribution to each function's total samples
 | +957.1% |   +67 |  1.2% → 17.4% |    7 → 74 | `generate_comments`           | `comments.py` |
 |  -64.0% |   -32 |   8.4% → 4.2% |   50 → 18 | `Visitor.visit`               | `nodes.py`    |
 |  -86.2% |   -25 |   4.9% → 0.9% |    29 → 4 | `LineGenerator.visit_default` | `linegen.py`  |
-|  -75.0% |    -9 |   2.0% → 0.7% |    12 → 3 | `convert`                     | `pytree.py`   |
+|  -75.0% |    -9 |   2.0% → 0.7% |    12 → 3 | `Base.__new__`                | `pytree.py`   |
 
-##### `_run_code` (`<frozen runpy>`)
+##### `run_module` (`<frozen runpy>`)
 
-| Change | Delta |             % |       Samples | Caller                | Location         |
-| -----: | ----: | ------------: | ------------: | --------------------- | ---------------- |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`    | `<frozen runpy>` |
-| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `_run_module_as_main` | `<frozen runpy>` |
+| Change | Delta |      % |       Samples | Caller      | Location         |
+| -----: | ----: | -----: | ------------: | ----------- | ---------------- |
+| -11.9% |  -215 | 100.0% | 1,804 → 1,589 | `_run_code` | `<frozen runpy>` |
 
 ##### `FileLoader.get_data` (`<frozen importlib._bootstrap_external>`)
 
@@ -1428,6 +1426,19 @@ Callees with the largest change in contribution to each function's total samples
 | +957.1% |   +67 | 13.2% → 80.4% |  7 → 74 | `(garbage collector)`       | `<unknown>`   |
 |  -76.5% |   -26 |  64.2% → 8.7% |  34 → 8 | `normalize_trailing_prefix` | `comments.py` |
 
+##### `<module>` (`__init__.py`)
+
+|  Change | Delta |      % | Samples | Callee           | Location                        |
+| ------: | ----: | -----: | ------: | ---------------- | ------------------------------- |
+| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
+##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
+
+|  Change | Delta |             % | Samples | Callee                      | Location                                 |
+| ------: | ----: | ------------: | ------: | --------------------------- | ---------------------------------------- |
+| +175.0% |   +28 |        100.0% | 16 → 44 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
+| +333.3% |   +10 | 18.8% → 29.5% |  3 → 13 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
+
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
 |  Change | Delta |            % | Samples | Callee     | Location      |
@@ -1438,19 +1449,12 @@ Callees with the largest change in contribution to each function's total samples
 | removed |   -10 | 62.5% → 0.0% |  10 → 0 | `<module>` | `lines.py`    |
 |     new |    +9 | 0.0% → 20.5% |   0 → 9 | `<module>` | `hashlib.py`  |
 
-##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
+##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
-|  Change | Delta |             % | Samples | Callee                      | Location                                 |
-| ------: | ----: | ------------: | ------: | --------------------------- | ---------------------------------------- |
-| +175.0% |   +28 |        100.0% | 16 → 44 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
-| +333.3% |   +10 | 18.8% → 29.5% |  3 → 13 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|  Change | Delta |            % | Samples | Callee                      | Location                                 |
-| ------: | ----: | -----------: | ------: | --------------------------- | ---------------------------------------- |
-| +175.0% |   +28 |       100.0% | 16 → 44 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
-|     new |    +9 | 0.0% → 20.5% |   0 → 9 | `module_from_spec`          | `<frozen importlib._bootstrap>`          |
+|  Change | Delta |           % | Samples | Callee                               | Location                        |
+| ------: | ----: | ----------: | ------: | ------------------------------------ | ------------------------------- |
+| +175.0% |   +28 |      100.0% | 16 → 44 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>` |
+|     new |    +1 | 0.0% → 2.3% |   0 → 1 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
@@ -1459,25 +1463,19 @@ Callees with the largest change in contribution to each function's total samples
 | +175.0% |   +28 |      100.0% | 16 → 44 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 |     new |    +1 | 0.0% → 2.3% |   0 → 1 | `_find_spec`     | `<frozen importlib._bootstrap>` |
 
-##### `_find_and_load` (`<frozen importlib._bootstrap>`)
-
-|  Change | Delta |           % | Samples | Callee                               | Location                        |
-| ------: | ----: | ----------: | ------: | ------------------------------------ | ------------------------------- |
-| +175.0% |   +28 |      100.0% | 16 → 44 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>` |
-|     new |    +1 | 0.0% → 2.3% |   0 → 1 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `<module>` (`__init__.py`)
-
-|  Change | Delta |      % | Samples | Callee           | Location                        |
-| ------: | ----: | -----: | ------: | ---------------- | ------------------------------- |
-| +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load` | `<frozen importlib._bootstrap>` |
-
 ##### `_get_module_details` (`<frozen runpy>`)
 
 |  Change | Delta |      % | Samples | Callee                | Location                        |
 | ------: | ----: | -----: | ------: | --------------------- | ------------------------------- |
 | +175.0% |   +28 | 100.0% | 16 → 44 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
 | +175.0% |   +28 | 100.0% | 16 → 44 | `_get_module_details` | `<frozen runpy>`                |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|  Change | Delta |            % | Samples | Callee                      | Location                                 |
+| ------: | ----: | -----------: | ------: | --------------------------- | ---------------------------------------- |
+| +175.0% |   +28 |       100.0% | 16 → 44 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
+|     new |    +9 | 0.0% → 20.5% |   0 → 9 | `module_from_spec`          | `<frozen importlib._bootstrap>`          |
 
 ##### `<module>` (`cache.py`)
 
@@ -1506,13 +1504,6 @@ Callees with the largest change in contribution to each function's total samples
 | +29.4% |    +5 | 51.5% → 44.9% | 17 → 22 | `wrap_in_parentheses`                 | `nodes.py`   |
 |    new |    +1 |   0.0% → 2.0% |   0 → 1 | `maybe_make_parens_invisible_in_atom` | `linegen.py` |
 
-##### `Parser.pop` (`parse.py`)
-
-| Change | Delta |             % | Samples | Callee                | Location    |
-| -----: | ----: | ------------: | ------: | --------------------- | ----------- |
-|    new |    +4 |   0.0% → 6.1% |   0 → 4 | `(garbage collector)` | `<unknown>` |
-| -11.1% |    -3 | 51.9% → 36.4% | 27 → 24 | `convert`             | `pytree.py` |
-
 ##### `LineGenerator.visit_STRING` (`linegen.py`)
 
 |   Change | Delta |             % | Samples | Callee                        | Location      |
@@ -1522,6 +1513,13 @@ Callees with the largest change in contribution to each function's total samples
 |  removed |    -3 |  30.0% → 0.0% |   3 → 0 | `LineGenerator.visit_default` | `linegen.py`  |
 |      new |    +3 |  0.0% → 12.5% |   0 → 3 | `search`                      | `__init__.py` |
 |  removed |    -1 |  10.0% → 0.0% |   1 → 0 | `normalize_string_prefix`     | `strings.py`  |
+
+##### `Parser.pop` (`parse.py`)
+
+| Change | Delta |             % | Samples | Callee                | Location    |
+| -----: | ----: | ------------: | ------: | --------------------- | ----------- |
+|    new |    +4 |   0.0% → 6.1% |   0 → 4 | `(garbage collector)` | `<unknown>` |
+| -11.1% |    -3 | 51.9% → 36.4% | 27 → 24 | `convert`             | `pytree.py` |
 
 ##### `convert_one_fmt_off_pair` (`comments.py`)
 
@@ -1553,17 +1551,23 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | -------------: | ------: | ----------- | ------------ |
 | +900.0% |    +9 | 100.0% → 90.9% |  1 → 10 | `sub_twice` | `strings.py` |
 
+##### `<module>` (`hashlib.py`)
+
+| Change | Delta |             % | Samples | Callee           | Location                        |
+| -----: | ----: | ------------: | ------: | ---------------- | ------------------------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
 ##### `Base.prev_sibling` (`pytree.py`)
 
 |  Change | Delta |              % | Samples | Callee                     | Location    |
 | ------: | ----: | -------------: | ------: | -------------------------- | ----------- |
 | +188.9% |   +17 | 52.9% → 100.0% |  9 → 26 | `Node.update_sibling_maps` | `pytree.py` |
 
-##### `<module>` (`hashlib.py`)
+##### `Node.prefix` (`pytree.py`)
 
-| Change | Delta |             % | Samples | Callee           | Location                        |
-| -----: | ----: | ------------: | ------: | ---------------- | ------------------------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| Change | Delta |             % | Samples | Callee        | Location    |
+| -----: | ----: | ------------: | ------: | ------------- | ----------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `Leaf.prefix` | `pytree.py` |
 
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
@@ -1573,17 +1577,17 @@ Callees with the largest change in contribution to each function's total samples
 |     new |    +2 |  0.0% → 15.4% |   0 → 2 | `cache_from_source`   | `<frozen importlib._bootstrap_external>` |
 | removed |    -1 |  33.3% → 0.0% |   1 → 0 | `FileLoader.get_data` | `<frozen importlib._bootstrap_external>` |
 
-##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
-
-|  Change | Delta |            % | Samples | Callee                | Location    |
-| ------: | ----: | -----------: | ------: | --------------------- | ----------- |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `(garbage collector)` | `<unknown>` |
-
 ##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
 
 | Change | Delta |             % | Samples | Callee                      | Location                        |
 | -----: | ----: | ------------: | ------: | --------------------------- | ------------------------------- |
 |    new |    +9 | 0.0% → 100.0% |   0 → 9 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+
+##### `_compile_bytecode` (`<frozen importlib._bootstrap_external>`)
+
+|  Change | Delta |            % | Samples | Callee                | Location    |
+| ------: | ----: | -----------: | ------: | --------------------- | ----------- |
+| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `(garbage collector)` | `<unknown>` |
 
 ##### `module_from_spec` (`<frozen importlib._bootstrap>`)
 
@@ -1597,6 +1601,42 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | --------------------------- | ------------------------------- |
 | +300.0% |    +6 | 100.0% |   2 → 8 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
+##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Callee         | Location                                 |
+| -----: | ----: | ------------: | ------: | -------------- | ---------------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_path_isfile` | `<frozen importlib._bootstrap_external>` |
+
+##### `PathFinder._get_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Callee                 | Location                                 |
+| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `FileFinder.find_spec` | `<frozen importlib._bootstrap_external>` |
+
+##### `PathFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
+
+| Change | Delta |             % | Samples | Callee                 | Location                                 |
+| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `PathFinder._get_spec` | `<frozen importlib._bootstrap_external>` |
+
+##### `_BlockingOnManager.__enter__` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Callee                            | Location                        |
+| -----: | ----: | ------------: | ------: | --------------------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_WeakValueDictionary.setdefault` | `<frozen importlib._bootstrap>` |
+
+##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Callee                | Location                        |
+| -----: | ----: | ------------: | ------: | --------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_ModuleLock.acquire` | `<frozen importlib._bootstrap>` |
+
+##### `_ModuleLock.acquire` (`<frozen importlib._bootstrap>`)
+
+| Change | Delta |             % | Samples | Callee                         | Location                        |
+| -----: | ----: | ------------: | ------: | ------------------------------ | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_BlockingOnManager.__enter__` | `<frozen importlib._bootstrap>` |
+
 ##### `_WeakValueDictionary.__init__.<locals>.KeyedRef.__new__` (`<frozen importlib._bootstrap>`)
 
 | Change | Delta |             % | Samples | Callee                | Location    |
@@ -1608,36 +1648,6 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Callee                                                    | Location                        |
 | -----: | ----: | ------------: | ------: | --------------------------------------------------------- | ------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_WeakValueDictionary.__init__.<locals>.KeyedRef.__new__` | `<frozen importlib._bootstrap>` |
-
-##### `_BlockingOnManager.__enter__` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Callee                            | Location                        |
-| -----: | ----: | ------------: | ------: | --------------------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_WeakValueDictionary.setdefault` | `<frozen importlib._bootstrap>` |
-
-##### `_ModuleLock.acquire` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Callee                         | Location                        |
-| -----: | ----: | ------------: | ------: | ------------------------------ | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_BlockingOnManager.__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
-
-| Change | Delta |             % | Samples | Callee                | Location                        |
-| -----: | ----: | ------------: | ------: | --------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_ModuleLock.acquire` | `<frozen importlib._bootstrap>` |
-
-##### `_path_is_mode_type` (`<frozen importlib._bootstrap_external>`)
-
-| Change | Delta |             % | Samples | Callee       | Location                                 |
-| -----: | ----: | ------------: | ------: | ------------ | ---------------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_path_stat` | `<frozen importlib._bootstrap_external>` |
-
-##### `_path_isfile` (`<frozen importlib._bootstrap_external>`)
-
-| Change | Delta |             % | Samples | Callee               | Location                                 |
-| -----: | ----: | ------------: | ------: | -------------------- | ---------------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `_path_is_mode_type` | `<frozen importlib._bootstrap_external>` |
 
 ##### `_format_str_once` (`__init__.py`)
 
@@ -1676,6 +1686,12 @@ Callees with the largest change in contribution to each function's total samples
 |    new |    +3 |    0.0% → 0.2% |         0 → 3 | `Cache.write`          | `cache.py`    |
 |    new |    +1 |    0.0% → 0.1% |         0 → 1 | `Cache.read`           | `cache.py`    |
 
+##### `Context.invoke` (`core.py`)
+
+| Change | Delta |      % |       Samples | Callee                           | Location        |
+| -----: | ----: | -----: | ------------: | -------------------------------- | --------------- |
+| -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `pass_context.<locals>.new_func` | `decorators.py` |
+
 ##### `main` (`__init__.py`)
 
 | Change | Delta |              % |       Samples | Callee         | Location      |
@@ -1689,11 +1705,17 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ------ | ------------- |
 | -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `main` | `__init__.py` |
 
-##### `Context.invoke` (`core.py`)
+##### `<module>` (`__main__.py`)
 
-| Change | Delta |      % |       Samples | Callee                           | Location        |
-| -----: | ----: | -----: | ------------: | -------------------------------- | --------------- |
-| -13.6% |  -244 | 100.0% | 1,788 → 1,544 | `pass_context.<locals>.new_func` | `decorators.py` |
+| Change | Delta |      % |       Samples | Callee         | Location      |
+| -----: | ----: | -----: | ------------: | -------------- | ------------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `patched_main` | `__init__.py` |
+
+##### `Command.__call__` (`core.py`)
+
+| Change | Delta |      % |       Samples | Callee         | Location  |
+| -----: | ----: | -----: | ------------: | -------------- | --------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.main` | `core.py` |
 
 ##### `Command.invoke` (`core.py`)
 
@@ -1707,37 +1729,17 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------------: | ---------------- | --------- |
 | -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.invoke` | `core.py` |
 
-##### `Command.__call__` (`core.py`)
-
-| Change | Delta |      % |       Samples | Callee         | Location  |
-| -----: | ----: | -----: | ------------: | -------------- | --------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.main` | `core.py` |
-
-##### `patched_main` (`__init__.py`)
-
-| Change | Delta |      % |       Samples | Callee             | Location  |
-| -----: | ----: | -----: | ------------: | ------------------ | --------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.__call__` | `core.py` |
-
-##### `<module>` (`__main__.py`)
-
-| Change | Delta |      % |       Samples | Callee         | Location      |
-| -----: | ----: | -----: | ------------: | -------------- | ------------- |
-| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `patched_main` | `__init__.py` |
-
 ##### `_run_module_code` (`<frozen runpy>`)
 
 | Change | Delta |      % |       Samples | Callee      | Location         |
 | -----: | ----: | -----: | ------------: | ----------- | ---------------- |
 | -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `_run_code` | `<frozen runpy>` |
 
-##### `Parser.addtoken` (`parse.py`)
+##### `patched_main` (`__init__.py`)
 
-| Change | Delta |             % |   Samples | Callee             | Location      |
-| -----: | ----: | ------------: | --------: | ------------------ | ------------- |
-| -31.8% |  -238 | 96.6% → 95.0% | 748 → 510 | `Parser._addtoken` | `parse.py`    |
-| +20.0% |    +2 |   1.3% → 2.2% |   10 → 12 | `generate_tokens`  | `tokenize.py` |
-| -40.0% |    -2 |          0.6% |     5 → 3 | `Parser.classify`  | `parse.py`    |
+| Change | Delta |      % |       Samples | Callee             | Location  |
+| -----: | ----: | -----: | ------------: | ------------------ | --------- |
+| -13.6% |  -243 | 100.0% | 1,788 → 1,545 | `Command.__call__` | `core.py` |
 
 ##### `Parser._addtoken` (`parse.py`)
 
@@ -1748,15 +1750,13 @@ Callees with the largest change in contribution to each function's total samples
 | -50.0% |    -4 |   1.1% → 0.8% |     8 → 4 | `Parser.push`         | `parse.py`  |
 |  -9.7% |    -3 |   4.1% → 5.4% |   31 → 28 | `Parser.shift`        | `parse.py`  |
 
-##### `Driver.parse_tokens` (`driver.py`)
+##### `Parser.addtoken` (`parse.py`)
 
-| Change | Delta |             % |   Samples | Callee                             | Location      |
-| -----: | ----: | ------------: | --------: | ---------------------------------- | ------------- |
-| -30.6% |  -237 | 87.5% → 81.1% | 774 → 537 | `Parser.addtoken`                  | `parse.py`    |
-| -16.1% |    -9 |   6.3% → 7.1% |   56 → 47 | `TokenProxy.__next__`              | `driver.py`   |
-|    new |    +2 |   0.0% → 0.3% |     0 → 2 | `Driver._partially_consume_prefix` | `driver.py`   |
-| +50.0% |    +1 |   0.2% → 0.5% |     2 → 3 | `Logger.debug`                     | `__init__.py` |
-|  -8.3% |    -1 |   1.4% → 1.7% |   12 → 11 | `(garbage collector)`              | `<unknown>`   |
+| Change | Delta |             % |   Samples | Callee             | Location      |
+| -----: | ----: | ------------: | --------: | ------------------ | ------------- |
+| -31.8% |  -238 | 96.6% → 95.0% | 748 → 510 | `Parser._addtoken` | `parse.py`    |
+| -40.0% |    -2 |          0.6% |     5 → 3 | `Parser.classify`  | `parse.py`    |
+| +20.0% |    +2 |   1.3% → 2.2% |   10 → 12 | `generate_tokens`  | `tokenize.py` |
 
 ##### `Driver.parse_string` (`driver.py`)
 
@@ -1764,18 +1764,28 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
 | -25.2% |  -223 | 100.0% | 885 → 662 | `Driver.parse_tokens` | `driver.py` |
 
+##### `Driver.parse_tokens` (`driver.py`)
+
+| Change | Delta |             % |   Samples | Callee                             | Location      |
+| -----: | ----: | ------------: | --------: | ---------------------------------- | ------------- |
+| -30.6% |  -237 | 87.5% → 81.1% | 774 → 537 | `Parser.addtoken`                  | `parse.py`    |
+| -16.1% |    -9 |   6.3% → 7.1% |   56 → 47 | `TokenProxy.__next__`              | `driver.py`   |
+|    new |    +2 |   0.0% → 0.3% |     0 → 2 | `Driver._partially_consume_prefix` | `driver.py`   |
+|  -8.3% |    -1 |   1.4% → 1.7% |   12 → 11 | `(garbage collector)`              | `<unknown>`   |
+| +50.0% |    +1 |   0.2% → 0.5% |     2 → 3 | `Logger.debug`                     | `__init__.py` |
+
 ##### `lib2to3_parse` (`parsing.py`)
 
 | Change | Delta |      % |   Samples | Callee                | Location    |
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
 | -25.2% |  -223 | 100.0% | 885 → 662 | `Driver.parse_string` | `driver.py` |
 
-##### `run_module` (`<frozen runpy>`)
+##### `_run_code` (`<frozen runpy>`)
 
-|  Change | Delta |             % |       Samples | Callee                | Location         |
-| ------: | ----: | ------------: | ------------: | --------------------- | ---------------- |
-|  -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`    | `<frozen runpy>` |
-| +175.0% |   +28 |   0.9% → 2.8% |       16 → 44 | `_get_module_details` | `<frozen runpy>` |
+| Change | Delta |             % |       Samples | Callee       | Location         |
+| -----: | ----: | ------------: | ------------: | ------------ | ---------------- |
+| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`   | `__main__.py`    |
+| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `run_module` | `<frozen runpy>` |
 
 ##### `check_stability_and_equivalence` (`__init__.py`)
 
@@ -1791,18 +1801,18 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -9 | 4.7% → 0.0% |   9 → 0 | `Node.pre_order`  | `pytree.py` |
 | removed |    -4 | 2.1% → 0.0% |   4 → 0 | `is_number_token` | `nodes.py`  |
 
-##### `_run_code` (`<frozen runpy>`)
-
-| Change | Delta |             % |       Samples | Callee       | Location         |
-| -----: | ----: | ------------: | ------------: | ------------ | ---------------- |
-| -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `<module>`   | `__main__.py`    |
-| -11.9% |  -215 |        100.0% | 1,804 → 1,589 | `run_module` | `<frozen runpy>` |
-
 ##### `_run_module_as_main` (`<frozen runpy>`)
 
 | Change | Delta |      % |       Samples | Callee      | Location         |
 | -----: | ----: | -----: | ------------: | ----------- | ---------------- |
 | -11.9% |  -215 | 100.0% | 1,804 → 1,589 | `_run_code` | `<frozen runpy>` |
+
+##### `run_module` (`<frozen runpy>`)
+
+|  Change | Delta |             % |       Samples | Callee                | Location         |
+| ------: | ----: | ------------: | ------------: | --------------------- | ---------------- |
+|  -13.6% |  -243 | 99.1% → 97.2% | 1,788 → 1,545 | `_run_module_code`    | `<frozen runpy>` |
+| +175.0% |   +28 |   0.9% → 2.8% |       16 → 44 | `_get_module_details` | `<frozen runpy>` |
 
 ## Hottest call stacks
 
@@ -1819,21 +1829,21 @@ Common call stack: `run_module` (`<frozen runpy>`) ← `_run_code` ← `_run_mod
 | +2600.0% |   +26 | 0.1% → 1.7% |  1 → 27 | `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |   +80.8% |   +21 | 1.4% → 3.0% | 26 → 47 | `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  +158.3% |   +19 | 0.7% → 2.0% | 12 → 31 | `Parser.pop` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  +271.4% |   +19 | 0.4% → 1.6% |  7 → 26 | `check_stability_and_equivalence` (`__init__.py`) ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  +158.3% |   +19 | 0.7% → 2.0% | 12 → 31 | `assert_equivalent` (`__init__.py`) ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|  +271.4% |   +19 | 0.4% → 1.6% |  7 → 26 | `check_stability_and_equivalence` (`__init__.py`) ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |      new |   +15 | 0.0% → 0.9% |  0 → 15 | `is_fstring` (`nodes.py`) ← `is_multiline_string` ← `normalize_invisible_parens` (`linegen.py`) ← `LineGenerator.visit_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |      new |   +13 | 0.0% → 0.8% |  0 → 13 | `BracketTracker.mark` (`brackets.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code` |
 |      new |   +11 | 0.0% → 0.7% |  0 → 11 | `(garbage collector)` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|      new |   +11 | 0.0% → 0.7% |  0 → 11 | `hug_power_op` (`trans.py`) ← `_hugging_power_ops_line_to_string` (`linegen.py`) ← `transform_line` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |      new |   +11 | 0.0% → 0.7% |  0 → 11 | `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |      new |   +11 | 0.0% → 0.7% |  0 → 11 | `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|      new |   +11 | 0.0% → 0.7% |  0 → 11 | `hug_power_op` (`trans.py`) ← `_hugging_power_ops_line_to_string` (`linegen.py`) ← `transform_line` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |   +83.3% |   +10 | 0.7% → 1.4% | 12 → 22 | `convert_one_fmt_off_pair` (`comments.py`) ← `normalize_fmt_off` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|      new |    +9 | 0.0% → 0.6% |   0 → 9 | `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`) ← `module_from_spec` (`<frozen importlib._bootstrap>`) ← `_load_unlocked` ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`hashlib.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`cache.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`__init__.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `_get_module_details` (`<frozen runpy>`) ← `_get_module_details`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |      new |    +9 | 0.0% → 0.6% |   0 → 9 | `Base.changed` (`pytree.py`) ← `Base.changed` ← `Base.changed` ← `Leaf.prefix` ← `Node.prefix` ← `wrap_in_parentheses` (`nodes.py`) ← `normalize_invisible_parens` (`linegen.py`) ← `LineGenerator.visit_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|      new |    +9 | 0.0% → 0.6% |   0 → 9 | `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`) ← `module_from_spec` (`<frozen importlib._bootstrap>`) ← `_load_unlocked` ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`hashlib.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`cache.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`__init__.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `_get_module_details` (`<frozen runpy>`) ← `_get_module_details`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |      new |    +9 | 0.0% → 0.6% |   0 → 9 | `sub_twice` (`strings.py`) ← `normalize_string_quotes` ← `LineGenerator.visit_STRING` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  +100.0% |    +8 | 0.4% → 1.0% |  8 → 16 | `Parser.shift` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|      new |    +8 | 0.0% → 0.5% |   0 → 8 | `Node.update_sibling_maps` (`pytree.py`) ← `Base.prev_sibling` ← `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |      new |    +8 | 0.0% → 0.5% |   0 → 8 | `(garbage collector)` ← `generate_comments` (`comments.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|      new |    +8 | 0.0% → 0.5% |   0 → 8 | `Node.update_sibling_maps` (`pytree.py`) ← `Base.prev_sibling` ← `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  +100.0% |    +8 | 0.4% → 1.0% |  8 → 16 | `Parser.shift` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### Improvements
 
@@ -1841,25 +1851,25 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 Common call stack: `run_module` (`<frozen runpy>`) ← `_run_code` ← `_run_module_as_main`
 
-|  Change | Delta |             % |   Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ------: | ----: | ------------: | --------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|  -42.6% |  -180 | 23.4% → 15.3% | 423 → 243 | `(garbage collector)` ← `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  -54.7% |   -75 |   7.6% → 3.9% |  137 → 62 | `get_features_used` (`__init__.py`) ← `detect_target_versions` ← `_format_str_once` ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| removed |   -50 |   2.8% → 0.0% |    50 → 0 | `(garbage collector)` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  -45.7% |   -37 |   4.5% → 2.8% |   81 → 44 | `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  -22.1% |   -32 |   8.0% → 7.1% | 145 → 113 | `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  -86.2% |   -25 |   1.6% → 0.3% |    29 → 4 | `(garbage collector)` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                    |
-| removed |   -16 |   0.9% → 0.0% |    16 → 0 | `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                     |
-|  -86.7% |   -13 |   0.8% → 0.1% |    15 → 2 | `convert` (`pytree.py`) ← `Parser.pop` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| removed |   -13 |   0.7% → 0.0% |    13 → 0 | `Leaf.prefix` (`pytree.py`) ← `normalize_trailing_prefix` (`comments.py`) ← `generate_comments` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code` |
-|  -92.3% |   -12 |   0.7% → 0.1% |    13 → 1 | `BracketTracker.mark` (`brackets.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| removed |   -12 |   0.7% → 0.0% |    12 → 0 | `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                       |
-| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `_FuncBuilder.add_fns_to_class` (`dataclasses.py`) ← `_process_class` ← `dataclass.<locals>.wrap` ← `dataclass` ← `<module>` (`lines.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`linegen.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`__init__.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `_get_module_details` (`<frozen runpy>`) ← `_get_module_details`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `Line.is_decorator` (`lines.py`) ← `EmptyLineTracker.maybe_empty_lines` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `is_parent_function_or_class` (`nodes.py`) ← `is_stub_suite` ← `LineGenerator.visit_simple_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|  -90.0% |    -9 |   0.6% → 0.1% |    10 → 1 | `Line.__str__` (`lines.py`) ← `line_to_string` ← `transform_line` (`linegen.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  -50.0% |    -9 |   1.0% → 0.6% |    18 → 9 | `generate_tokens` (`tokenize.py`) ← `TokenProxy.__next__` (`driver.py`) ← `Driver.parse_tokens` ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `hug_power_op` (`trans.py`) ← `_hugging_power_ops_line_to_string` (`linegen.py`) ← `transform_line` ← `run_transformer` ← `transform_line` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `(garbage collector)` ← `Base.__new__` (`pytree.py`) ← `Leaf.clone` ← `hug_power_op` (`trans.py`) ← `run_transformer` (`linegen.py`) ← `transform_line` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Base.prev_sibling` (`pytree.py`) ← `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                |
+|  Change | Delta |             % |   Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------: | ----: | ------------: | --------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  -42.6% |  -180 | 23.4% → 15.3% | 423 → 243 | `(garbage collector)` ← `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  -54.7% |   -75 |   7.6% → 3.9% |  137 → 62 | `get_features_used` (`__init__.py`) ← `detect_target_versions` ← `_format_str_once` ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| removed |   -50 |   2.8% → 0.0% |    50 → 0 | `(garbage collector)` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|  -45.7% |   -37 |   4.5% → 2.8% |   81 → 44 | `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  -22.1% |   -32 |   8.0% → 7.1% | 145 → 113 | `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  -86.2% |   -25 |   1.6% → 0.3% |    29 → 4 | `(garbage collector)` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                         |
+| removed |   -16 |   0.9% → 0.0% |    16 → 0 | `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| removed |   -13 |   0.7% → 0.0% |    13 → 0 | `Leaf.prefix` (`pytree.py`) ← `normalize_trailing_prefix` (`comments.py`) ← `generate_comments` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                      |
+|  -86.7% |   -13 |   0.8% → 0.1% |    15 → 2 | `convert` (`pytree.py`) ← `Parser.pop` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  -92.3% |   -12 |   0.7% → 0.1% |    13 → 1 | `BracketTracker.mark` (`brackets.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| removed |   -12 |   0.7% → 0.0% |    12 → 0 | `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `Line.is_decorator` (`lines.py`) ← `EmptyLineTracker.maybe_empty_lines` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `_FuncBuilder.add_fns_to_class` (`dataclasses.py`) ← `_process_class` ← `dataclass.<locals>.wrap` ← `dataclass` ← `<module>` (`lines.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`linegen.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `<module>` (`__init__.py`) ← `_call_with_frames_removed` (`<frozen importlib._bootstrap>`) ← `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`) ← `_load_unlocked` (`<frozen importlib._bootstrap>`) ← `_find_and_load_unlocked` ← `_find_and_load` ← `_get_module_details` (`<frozen runpy>`) ← `_get_module_details`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| removed |   -10 |   0.6% → 0.0% |    10 → 0 | `is_parent_function_or_class` (`nodes.py`) ← `is_stub_suite` ← `LineGenerator.visit_simple_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|  -90.0% |    -9 |   0.6% → 0.1% |    10 → 1 | `Line.__str__` (`lines.py`) ← `line_to_string` ← `transform_line` (`linegen.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|  -50.0% |    -9 |   1.0% → 0.6% |    18 → 9 | `generate_tokens` (`tokenize.py`) ← `TokenProxy.__next__` (`driver.py`) ← `Driver.parse_tokens` ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `(garbage collector)` ← `Base.__new__` (`pytree.py`) ← `Leaf.clone` ← `hug_power_op` (`trans.py`) ← `run_transformer` (`linegen.py`) ← `transform_line` ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `Base.prev_sibling` (`pytree.py`) ← `whitespace` (`nodes.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                     |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `BracketTracker.get_open_lsqb` (`brackets.py`) ← `Line.is_complex_subscript` (`lines.py`) ← `Line.append` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code`                                                                                                                                                                                                                                                                                                           |
+| removed |    -8 |   0.4% → 0.0% |     8 → 0 | `BracketTracker.mark` (`brackets.py`) ← `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_factor` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_power` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str` ← `format_file_contents` ← `format_file_in_place` ← `reformat_one` ← `main` ← `pass_context.<locals>.new_func` (`decorators.py`) ← `Context.invoke` (`core.py`) ← `Command.invoke` ← `Command.main` ← `Command.__call__` ← `patched_main` (`__init__.py`) ← `<module>` (`__main__.py`) ← `_run_code` (`<frozen runpy>`) ← `_run_module_code` |

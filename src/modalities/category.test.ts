@@ -29,6 +29,14 @@ describe(`category subsections`, () => {
     },
   )
 
+  test(`order the categories whose shares tie by name`, () => {
+    const md = callStackProfileToMd(makeMixedProfile([10, 10, 10]))
+
+    expect(
+      Object.keys(categorySubsectionTables(md, `Self time`)),
+    ).toStrictEqual([`Native`, `Ours`, `Third-party`])
+  })
+
   test(`admit a category of a diff by its larger side`, () => {
     // The dependency's share drops from 39.0% to under 1%, so only its base
     // side meets the threshold.

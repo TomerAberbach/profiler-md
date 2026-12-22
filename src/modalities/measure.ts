@@ -1,3 +1,4 @@
+import { subtractSums } from '../helpers/compare.ts'
 import {
   formatArrow,
   formatBytes,
@@ -131,10 +132,10 @@ const formatProseChange = (
   current: number,
   metric: Metric,
 ): Phrase => {
-  if (base === current) {
+  const delta = subtractSums(current, base)
+  if (delta === 0) {
     return ``
   }
-  const delta = current - base
   return phrasing` (${formatSigned(delta, ``)}${formatProseValueDelta(
     Math.abs(delta),
     metric,

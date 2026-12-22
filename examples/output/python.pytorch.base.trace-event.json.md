@@ -794,28 +794,28 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Script
 
-|    % | Count | Span                                                                   |
-| ---: | ----: | ---------------------------------------------------------------------- |
-| 8.7% | 2,865 | `aten::as_strided`                                                     |
-| 7.9% | 2,605 | `aten::transpose`                                                      |
-| 5.5% | 1,815 | `aten::empty_strided`                                                  |
-| 5.4% | 1,755 | `aten::to`                                                             |
-| 5.3% | 1,750 | `aten::_to_copy`                                                       |
-| 5.3% | 1,750 | `aten::copy_`                                                          |
-| 5.2% | 1,715 | `aten::resolve_conj`                                                   |
-| 4.6% | 1,505 | `aten::view`                                                           |
-| 4.0% | 1,315 | `aten::empty`                                                          |
-| 3.7% | 1,225 | `aten::t`                                                              |
-| 3.0% |   985 | `aten::reshape`                                                        |
-| 2.7% |   870 | `aten::add_`                                                           |
-| 2.2% |   735 | `aten::mm`                                                             |
-| 1.9% |   625 | `aten::mul_`                                                           |
-| 1.5% |   490 | `autograd::engine::evaluate_function: ViewBackward0`                   |
-| 1.5% |   490 | `ViewBackward0`                                                        |
-| 1.2% |   380 | `aten::item`                                                           |
-| 1.2% |   380 | `aten::_local_scalar_dense`                                            |
-| 1.1% |   375 | `autograd::engine::evaluate_function: torch::autograd::AccumulateGrad` |
-| 1.1% |   375 | `torch::autograd::AccumulateGrad`                                      |
+|    % | Count | Span                                                 |
+| ---: | ----: | ---------------------------------------------------- |
+| 8.7% | 2,865 | `aten::as_strided`                                   |
+| 7.9% | 2,605 | `aten::transpose`                                    |
+| 5.5% | 1,815 | `aten::empty_strided`                                |
+| 5.4% | 1,755 | `aten::to`                                           |
+| 5.3% | 1,750 | `aten::_to_copy`                                     |
+| 5.3% | 1,750 | `aten::copy_`                                        |
+| 5.2% | 1,715 | `aten::resolve_conj`                                 |
+| 4.6% | 1,505 | `aten::view`                                         |
+| 4.0% | 1,315 | `aten::empty`                                        |
+| 3.7% | 1,225 | `aten::t`                                            |
+| 3.0% |   985 | `aten::reshape`                                      |
+| 2.7% |   870 | `aten::add_`                                         |
+| 2.2% |   735 | `aten::mm`                                           |
+| 1.9% |   625 | `aten::mul_`                                         |
+| 1.5% |   490 | `ViewBackward0`                                      |
+| 1.5% |   490 | `autograd::engine::evaluate_function: ViewBackward0` |
+| 1.2% |   380 | `aten::_local_scalar_dense`                          |
+| 1.2% |   380 | `aten::item`                                         |
+| 1.1% |   375 | `aten::addcdiv_`                                     |
+| 1.1% |   375 | `aten::addcmul_`                                     |
 
 ## Most frequent instants
 

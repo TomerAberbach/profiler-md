@@ -43,7 +43,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +90.4% |  +10.50ms |   1.1% → 1.3% |   11.6ms → 22.1ms |         192 |            0.1ms |    0.5ms → 9.2ms | `Typeops.execute`              |
 |  +92.1% |   +9.42ms |   1.0% → 1.2% |   10.2ms → 19.6ms |         228 |   44.8µs → 0.1ms |    0.5ms → 8.7ms | `Constr.hcons`                 |
 | +115.5% |   +7.46ms |   0.6% → 0.8% |    6.5ms → 13.9ms |           1 |   6.5ms → 13.9ms |   6.5ms → 13.9ms | `init`                         |
-| +187.7% |   +4.41ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 |  25.0µs → 29.3µs |    0.2ms → 1.5ms | `vm_compile`                   |
+| +187.7% |   +4.42ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 |  25.0µs → 29.3µs |    0.2ms → 1.5ms | `vm_compile`                   |
 |  +20.8% |   +1.85ms |   0.9% → 0.6% |    8.9ms → 10.7ms |         192 |   46.3µs → 0.1ms |    0.4ms → 0.6ms | `HConstr.of_constr`            |
 |   +5.1% |   +0.19ms |   0.4% → 0.2% |     3.6ms → 3.8ms |         192 |  18.8µs → 19.8µs |    0.3ms → 0.1ms | `check-wf-univs`               |
 |  +13.6% |   +0.13ms |          0.1% |     1.0ms → 1.1ms |          12 |            0.1ms |            0.2ms | `vm_conv`                      |
@@ -67,7 +67,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +90.4% |  +10.50ms |   1.1% → 1.3% |   11.6ms → 22.1ms |         192 |            0.1ms |    0.5ms → 9.2ms | `Typeops.execute`              |
 |  +92.1% |   +9.42ms |   1.0% → 1.2% |   10.2ms → 19.6ms |         228 |   44.8µs → 0.1ms |    0.5ms → 8.7ms | `Constr.hcons`                 |
 | +115.5% |   +7.46ms |   0.6% → 0.8% |    6.5ms → 13.9ms |           1 |   6.5ms → 13.9ms |   6.5ms → 13.9ms | `init`                         |
-| +187.7% |   +4.41ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 |  25.0µs → 29.3µs |    0.2ms → 1.5ms | `vm_compile`                   |
+| +187.7% |   +4.42ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 |  25.0µs → 29.3µs |    0.2ms → 1.5ms | `vm_compile`                   |
 |  +20.8% |   +1.85ms |   0.9% → 0.6% |    8.9ms → 10.7ms |         192 |   46.3µs → 0.1ms |    0.4ms → 0.6ms | `HConstr.of_constr`            |
 |   +5.1% |   +0.19ms |   0.4% → 0.2% |     3.6ms → 3.8ms |         192 |  18.8µs → 19.8µs |    0.3ms → 0.1ms | `check-wf-univs`               |
 |  +13.6% |   +0.13ms |          0.1% |     1.0ms → 1.1ms |          12 |            0.1ms |            0.2ms | `vm_conv`                      |
@@ -193,7 +193,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | ------: | -------: | ------------: | -------------: | ----: | --------------: | ------------: | -------------------- |
 | +272.4% |  +8.75ms | 31.4% → 60.9% | 3.2ms → 12.0ms |   140 |  22.9µs → 0.1ms | 0.5ms → 8.7ms | `kernel`             |
 |  +10.9% |  +0.72ms | 64.6% → 37.3% |  6.6ms → 7.3ms |    68 |           0.1ms | 0.5ms → 0.4ms | `interp-delayed-qed` |
-|  -11.2% | -46.00µs |   4.0% → 1.9% |          0.4ms |    20 | 20.6µs → 18.3µs |        26.0µs | `interp`             |
+|  -11.2% | -46.00µs |   4.0% → 1.9% |          0.4ms |    20 | 20.5µs → 18.3µs |        26.0µs | `interp`             |
 
 ##### `init`
 
@@ -224,7 +224,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | Change |    Delta |             % |          Time | Count |            Mean |             Max | Parent               |
 | -----: | -------: | ------------: | ------------: | ----: | --------------: | --------------: | -------------------- |
 | +20.1% |  +0.23ms | 32.2% → 36.8% | 1.2ms → 1.4ms |    68 | 17.2µs → 20.6µs |           0.1ms | `interp-delayed-qed` |
-|  -2.9% |  -0.06ms | 61.6% → 56.9% |         2.2ms |   110 | 20.3µs → 19.7µs |   0.3ms → 0.1ms | `kernel`             |
+|  -2.9% |  -0.07ms | 61.6% → 56.9% |         2.2ms |   110 | 20.3µs → 19.7µs |   0.3ms → 0.1ms | `kernel`             |
 |  +7.7% | +17.00µs |   6.1% → 6.3% |         0.2ms |    14 | 15.8µs → 17.0µs | 18.0µs → 26.0µs | `interp`             |
 
 ##### `vm_conv`
@@ -243,7 +243,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |    Delta |             % |           Time | Count |           Mean |            Max | Parent               |
 | -----: | -------: | ------------: | -------------: | ----: | -------------: | -------------: | -------------------- |
-| -57.1% | -12.00µs | 21.0% → 11.2% | 21.0µs → 9.0µs |     1 | 21.0µs → 9.0µs | 21.0µs → 9.0µs | `interp-delayed-qed` |
+| -57.1% | -12.00µs | 21.0% → 11.3% | 21.0µs → 9.0µs |     1 | 21.0µs → 9.0µs | 21.0µs → 9.0µs | `interp-delayed-qed` |
 | -10.1% |  -8.00µs | 79.0% → 88.8% |          0.1ms |    10 |  7.9µs → 7.1µs | 10.0µs → 8.0µs | `interp`             |
 
 ##### `compute_implicits_explanation_gen`
@@ -277,7 +277,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |  +14.5% |  +11.04ms |   7.5% → 5.3% |   76.2ms → 87.2ms |         635 |           0.1ms |   54.4ms → 60.5ms | `synterp`                      |
 |  +92.1% |   +9.42ms |   1.0% → 1.2% |   10.2ms → 19.6ms |         228 |  44.8µs → 0.1ms |     0.5ms → 8.7ms | `Constr.hcons`                 |
 | +115.5% |   +7.46ms |   0.6% → 0.8% |    6.5ms → 13.9ms |           1 |  6.5ms → 13.9ms |    6.5ms → 13.9ms | `init`                         |
-| +187.7% |   +4.41ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 | 25.0µs → 29.3µs |     0.2ms → 1.5ms | `vm_compile`                   |
+| +187.7% |   +4.42ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 | 25.0µs → 29.3µs |     0.2ms → 1.5ms | `vm_compile`                   |
 |  +20.8% |   +1.85ms |   0.9% → 0.6% |    8.9ms → 10.7ms |         192 |  46.3µs → 0.1ms |     0.4ms → 0.6ms | `HConstr.of_constr`            |
 | +103.0% |   +1.70ms |          0.2% |     1.7ms → 3.4ms |          12 |   0.1ms → 0.3ms |     0.3ms → 1.7ms | `vm_conv`                      |
 |   +8.4% |   +0.44ms |   0.5% → 0.3% |     5.3ms → 5.7ms |         192 | 27.5µs → 29.8µs |     0.3ms → 0.1ms | `check-wf-univs`               |
@@ -301,7 +301,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |  +14.5% |  +11.04ms |   7.5% → 5.3% |   76.2ms → 87.2ms |         635 |           0.1ms |   54.4ms → 60.5ms | `synterp`                      |
 |  +92.1% |   +9.42ms |   1.0% → 1.2% |   10.2ms → 19.6ms |         228 |  44.8µs → 0.1ms |     0.5ms → 8.7ms | `Constr.hcons`                 |
 | +115.5% |   +7.46ms |   0.6% → 0.8% |    6.5ms → 13.9ms |           1 |  6.5ms → 13.9ms |    6.5ms → 13.9ms | `init`                         |
-| +187.7% |   +4.41ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 | 25.0µs → 29.3µs |     0.2ms → 1.5ms | `vm_compile`                   |
+| +187.7% |   +4.42ms |   0.2% → 0.4% |     2.4ms → 6.8ms |    94 → 231 | 25.0µs → 29.3µs |     0.2ms → 1.5ms | `vm_compile`                   |
 |  +20.8% |   +1.85ms |   0.9% → 0.6% |    8.9ms → 10.7ms |         192 |  46.3µs → 0.1ms |     0.4ms → 0.6ms | `HConstr.of_constr`            |
 | +103.0% |   +1.70ms |          0.2% |     1.7ms → 3.4ms |          12 |   0.1ms → 0.3ms |     0.3ms → 1.7ms | `vm_conv`                      |
 |   +8.4% |   +0.44ms |   0.5% → 0.3% |     5.3ms → 5.7ms |         192 | 27.5µs → 29.8µs |     0.3ms → 0.1ms | `check-wf-univs`               |
@@ -421,8 +421,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |            Time | Count | Attribute       | Change |    Delta |                 Total |                  Mean |             Max |
 | -----: | --------------: | ----: | --------------- | -----: | -------: | --------------------: | --------------------: | --------------: |
 | 100.0% | 28.5ms → 60.3ms |   854 | `minor_words`   | +23.3% | +824,453 | 3,545,092 → 4,369,545 | 4,151.162 → 5,116.563 | 34,000 → 46,300 |
-| 100.0% | 28.5ms → 60.3ms |   854 | `major_words`   |      — |        0 |                     0 |                     0 |               0 |
 | 100.0% | 28.5ms → 60.3ms |   854 | `major_collect` |      — |        0 |                     0 |                     0 |               0 |
+| 100.0% | 28.5ms → 60.3ms |   854 | `major_words`   |      — |        0 |                     0 |                     0 |               0 |
 | 100.0% | 28.5ms → 60.3ms |   854 | `minor_collect` |      — |        0 |                     0 |                     0 |               0 |
 
 ##### `kernel`
@@ -448,8 +448,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |           Time | Count | Attribute       | Change |  Delta |             Total |              Mean |   Max |
 | -----: | -------------: | ----: | --------------- | -----: | -----: | ----------------: | ----------------: | ----: |
 | 100.0% | 4.1ms → 17.0ms |   426 | `minor_words`   |  +1.6% | +2,030 | 124,993 → 127,023 | 293.411 → 298.176 | 3,580 |
-| 100.0% | 4.1ms → 17.0ms |   426 | `major_words`   |      — |      0 |                 0 |                 0 |     0 |
 | 100.0% | 4.1ms → 17.0ms |   426 | `major_collect` |      — |      0 |                 0 |                 0 |     0 |
+| 100.0% | 4.1ms → 17.0ms |   426 | `major_words`   |      — |      0 |                 0 |                 0 |     0 |
 | 100.0% | 4.1ms → 17.0ms |   426 | `minor_collect` |      — |      0 |                 0 |                 0 |     0 |
 
 ##### `close_proof`
@@ -457,8 +457,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |           Time | Count | Attribute       | Change |   Delta |                 Total |                    Mean |               Max |
 | -----: | -------------: | ----: | --------------- | -----: | ------: | --------------------: | ----------------------: | ----------------: |
 | 100.0% | 5.6ms → 18.3ms |   144 | `minor_words`   |  -2.5% | -41,670 | 1,650,820 → 1,609,150 | 11,464.028 → 11,174.653 | 136,000 → 116,000 |
-| 100.0% | 5.6ms → 18.3ms |   144 | `major_words`   |      — |       0 |                     0 |                       0 |                 0 |
 | 100.0% | 5.6ms → 18.3ms |   144 | `major_collect` |      — |       0 |                     0 |                       0 |                 0 |
+| 100.0% | 5.6ms → 18.3ms |   144 | `major_words`   |      — |       0 |                     0 |                       0 |                 0 |
 | 100.0% | 5.6ms → 18.3ms |   144 | `minor_collect` |      — |       0 |                     0 |                       0 |                 0 |
 
 ##### `Typeops.execute`
@@ -466,8 +466,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |            Time | Count | Attribute       | Change |   Delta |                 Total |                    Mean |     Max |
 | -----: | --------------: | ----: | --------------- | -----: | ------: | --------------------: | ----------------------: | ------: |
 | 100.0% | 13.3ms → 25.5ms |   192 | `minor_words`   |  -0.7% | -33,948 | 5,152,773 → 5,118,825 | 26,837.359 → 26,660.547 | 315,000 |
-| 100.0% | 13.3ms → 25.5ms |   192 | `major_words`   |      — |       0 |                     0 |                       0 |       0 |
 | 100.0% | 13.3ms → 25.5ms |   192 | `major_collect` |      — |       0 |                     0 |                       0 |       0 |
+| 100.0% | 13.3ms → 25.5ms |   192 | `major_words`   |      — |       0 |                     0 |                       0 |       0 |
 | 100.0% | 13.3ms → 25.5ms |   192 | `minor_collect` |      — |       0 |                     0 |                       0 |       0 |
 
 ##### `synterp`
@@ -520,8 +520,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |          Time | Count | Attribute       | Change |  Delta |             Total |                Mean |             Max |
 | -----: | ------------: | ----: | --------------- | -----: | -----: | ----------------: | ------------------: | --------------: |
 | 100.0% | 1.7ms → 3.4ms |    12 | `minor_words`   |  +2.4% | +8,600 | 354,100 → 362,700 | 29,508.333 → 30,225 | 64,800 → 65,900 |
-| 100.0% | 1.7ms → 3.4ms |    12 | `major_words`   |      — |      0 |                 0 |                   0 |               0 |
 | 100.0% | 1.7ms → 3.4ms |    12 | `major_collect` |      — |      0 |                 0 |                   0 |               0 |
+| 100.0% | 1.7ms → 3.4ms |    12 | `major_words`   |      — |      0 |                 0 |                   0 |               0 |
 | 100.0% | 1.7ms → 3.4ms |    12 | `minor_collect` |      — |      0 |                 0 |                   0 |               0 |
 
 ##### `check-wf-univs`
@@ -529,8 +529,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |          Time | Count | Attribute       | Change |   Delta |                 Total |              Mean |           Max |
 | -----: | ------------: | ----: | --------------- | -----: | ------: | --------------------: | ----------------: | ------------: |
 | 100.0% | 5.3ms → 5.7ms |   192 | `minor_words`   |  +4.2% | +45,250 | 1,078,080 → 1,123,330 | 5,615 → 5,850.677 | 8,880 → 9,110 |
-| 100.0% | 5.3ms → 5.7ms |   192 | `major_words`   |      — |       0 |                     0 |                 0 |             0 |
 | 100.0% | 5.3ms → 5.7ms |   192 | `major_collect` |      — |       0 |                     0 |                 0 |             0 |
+| 100.0% | 5.3ms → 5.7ms |   192 | `major_words`   |      — |       0 |                     0 |                 0 |             0 |
 | 100.0% | 5.3ms → 5.7ms |   192 | `minor_collect` |      — |       0 |                     0 |                 0 |             0 |
 
 ##### `typeclass search`
@@ -538,8 +538,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |              Time | Count | Attribute       | Change |    Delta |                   Total |                  Mean |                   Max |
 | -----: | ----------------: | ----: | --------------- | -----: | -------: | ----------------------: | --------------------: | --------------------: |
 | 100.0% | 108.5ms → 100.9ms |    25 | `minor_words`   |  -0.7% | -188,500 | 28,188,300 → 27,999,800 | 1,127,532 → 1,119,992 | 9,040,000 → 8,910,000 |
-| 100.0% | 108.5ms → 100.9ms |    25 | `major_words`   |   0.0% |        0 |                      30 |                   1.2 |                    10 |
 | 100.0% | 108.5ms → 100.9ms |    25 | `major_collect` |      — |        0 |                       0 |                     0 |                     0 |
+| 100.0% | 108.5ms → 100.9ms |    25 | `major_words`   |   0.0% |        0 |                      30 |                   1.2 |                    10 |
 | 100.0% | 108.5ms → 100.9ms |    25 | `minor_collect` |      — |        0 |                       0 |                     0 |                     0 |
 
 ##### `compute_implicits_names`
@@ -547,8 +547,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |  Time | Count | Attribute       | Change |  Delta |         Total |              Mean |           Max |
 | -----: | ----: | ----: | --------------- | -----: | -----: | ------------: | ----------------: | ------------: |
 | 100.0% | 0.1ms |    11 | `minor_words`   | -17.9% | -1,316 | 7,362 → 6,046 | 669.273 → 549.636 | 1,650 → 1,280 |
-| 100.0% | 0.1ms |    11 | `major_words`   |      — |      0 |             0 |                 0 |             0 |
 | 100.0% | 0.1ms |    11 | `major_collect` |      — |      0 |             0 |                 0 |             0 |
+| 100.0% | 0.1ms |    11 | `major_words`   |      — |      0 |             0 |                 0 |             0 |
 | 100.0% | 0.1ms |    11 | `minor_collect` |      — |      0 |             0 |                 0 |             0 |
 
 ##### `compute_implicits_explanation_gen`
@@ -556,8 +556,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |  Time | Count | Attribute       | Change | Delta |         Total |              Mean |           Max |
 | -----: | ----: | ----: | --------------- | -----: | ----: | ------------: | ----------------: | ------------: |
 | 100.0% | 0.1ms |    11 | `minor_words`   |  +0.6% |   +34 | 5,732 → 5,766 | 521.091 → 524.182 | 1,250 → 1,260 |
-| 100.0% | 0.1ms |    11 | `major_words`   |      — |     0 |             0 |                 0 |             0 |
 | 100.0% | 0.1ms |    11 | `major_collect` |      — |     0 |             0 |                 0 |             0 |
+| 100.0% | 0.1ms |    11 | `major_words`   |      — |     0 |             0 |                 0 |             0 |
 | 100.0% | 0.1ms |    11 | `minor_collect` |      — |     0 |             0 |                 0 |             0 |
 
 #### Threads
@@ -664,7 +664,7 @@ Threads with the largest change in contribution to each span's total time.
 
 |  Change |   Delta |      % |          Time |    Count |            Mean |           Max | Thread      |
 | ------: | ------: | -----: | ------------: | -------: | --------------: | ------------: | ----------- |
-| +187.7% | +4.41ms | 100.0% | 2.4ms → 6.8ms | 94 → 231 | 25.0µs → 29.3µs | 0.2ms → 1.5ms | `(unnamed)` |
+| +187.7% | +4.42ms | 100.0% | 2.4ms → 6.8ms | 94 → 231 | 25.0µs → 29.3µs | 0.2ms → 1.5ms | `(unnamed)` |
 
 ##### `HConstr.of_constr`
 
@@ -805,7 +805,7 @@ Parent spans with the largest change in contribution to each span's total time.
 | ------: | -------: | ------------: | -------------: | ----: | --------------: | ------------: | -------------------- |
 | +272.4% |  +8.75ms | 31.4% → 60.9% | 3.2ms → 12.0ms |   140 |  22.9µs → 0.1ms | 0.5ms → 8.7ms | `kernel`             |
 |  +10.9% |  +0.72ms | 64.6% → 37.3% |  6.6ms → 7.3ms |    68 |           0.1ms | 0.5ms → 0.4ms | `interp-delayed-qed` |
-|  -11.2% | -46.00µs |   4.0% → 1.9% |          0.4ms |    20 | 20.6µs → 18.3µs |        26.0µs | `interp`             |
+|  -11.2% | -46.00µs |   4.0% → 1.9% |          0.4ms |    20 | 20.5µs → 18.3µs |        26.0µs | `interp`             |
 
 ##### `init`
 
@@ -855,7 +855,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |    Delta |             % |           Time | Count |           Mean |            Max | Parent               |
 | -----: | -------: | ------------: | -------------: | ----: | -------------: | -------------: | -------------------- |
-| -57.1% | -12.00µs | 21.0% → 11.2% | 21.0µs → 9.0µs |     1 | 21.0µs → 9.0µs | 21.0µs → 9.0µs | `interp-delayed-qed` |
+| -57.1% | -12.00µs | 21.0% → 11.3% | 21.0µs → 9.0µs |     1 | 21.0µs → 9.0µs | 21.0µs → 9.0µs | `interp-delayed-qed` |
 | -10.1% |  -8.00µs | 79.0% → 88.8% |          0.1ms |    10 |  7.9µs → 7.1µs | 10.0µs → 8.0µs | `interp`             |
 
 ##### `compute_implicits_explanation_gen`

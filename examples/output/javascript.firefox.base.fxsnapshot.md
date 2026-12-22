@@ -108,8 +108,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% | 2.02 KiB |         1 | `HTMLElementPrototype` | `<unknown>` |
 | <0.1% | 1.02 KiB |         1 | `SVGElementPrototype`  | `<unknown>` |
 | <0.1% |    552 B |         1 | `String`               | `<unknown>` |
+| <0.1% |    536 B |         1 | `Date.prototype`       | `<unknown>` |
 | <0.1% |    536 B |         1 | `Math`                 | `<unknown>` |
-| <0.1% |    536 B |         1 | `TypedArrayPrototype`  | `<unknown>` |
 
 ##### Function
 
@@ -248,8 +248,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 96.5% |  104 KiB |     1 | `ArrayBuffer (unreachable)`                                                                                                                             |
 |  1.9% | 2.05 KiB |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Uint32Array ←.Au– LexicalEnvironment ←(several paths)– (GC root)`                                                    |
-|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.us– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
-|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.rh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.Gh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.as– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 |  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.ih– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 
 ##### `circle` (`<unknown>`)
@@ -346,9 +346,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ---: | ----: | ----: | ------------------------------------------------------------------------- |
 | 1.3% | 176 B |    11 | `js::GetterSetter ←(several paths)– (GC root)`                            |
 | 0.8% | 112 B |     7 | `js::GetterSetter ←.**SYMBOL KEY**– Function ←(several paths)– (GC root)` |
-| 0.1% |  16 B |     1 | `js::GetterSetter ←.self– Window`                                         |
-| 0.1% |  16 B |     1 | `js::GetterSetter ←.name– Window`                                         |
-| 0.1% |  16 B |     1 | `js::GetterSetter ←.history– Window`                                      |
+| 0.1% |  16 B |     1 | `js::GetterSetter ←.**SYMBOL KEY**– TypedArrayPrototype`                  |
+| 0.1% |  16 B |     1 | `js::GetterSetter ←.InstallTrigger– Window`                               |
+| 0.1% |  16 B |     1 | `js::GetterSetter ←.URL– DocumentPrototype`                               |
 
 ##### `SVGRectElement` (`<unknown>`)
 
@@ -482,8 +482,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | ------------------------------------------------------------------- |
 | 19.4% | 152 B |     1 | `Float64Array ←.mu– LexicalEnvironment ←(several paths)– (GC root)` |
 | 15.3% | 120 B |     1 | `Float64Array ←.bu– LexicalEnvironment ←(several paths)– (GC root)` |
-| 11.2% |  88 B |     1 | `Float64Array ←.wu– LexicalEnvironment ←(several paths)– (GC root)` |
 | 11.2% |  88 B |     1 | `Float64Array ←._u– LexicalEnvironment ←(several paths)– (GC root)` |
+| 11.2% |  88 B |     1 | `Float64Array ←.wu– LexicalEnvironment ←(several paths)– (GC root)` |
 |  7.1% |  56 B |     1 | `Float64Array ←.xu– LexicalEnvironment ←(several paths)– (GC root)` |
 
 ##### `String` (`<unknown>`)
@@ -498,17 +498,17 @@ Retainer paths with the largest contribution to each constructor's self size.
 | -----: | ----: | ----: | --------------------------------- |
 | 100.0% | 544 B |     1 | `svg ←(several paths)– (GC root)` |
 
+##### `Date.prototype` (`<unknown>`)
+
+|      % |  Size | Nodes | Path                                         |
+| -----: | ----: | ----: | -------------------------------------------- |
+| 100.0% | 536 B |     1 | `Date.prototype ←(several paths)– (GC root)` |
+
 ##### `Math` (`<unknown>`)
 
 |      % |  Size | Nodes | Path               |
 | -----: | ----: | ----: | ------------------ |
 | 100.0% | 536 B |     1 | `Math ← (GC root)` |
-
-##### `TypedArrayPrototype` (`<unknown>`)
-
-|      % |  Size | Nodes | Path                              |
-| -----: | ----: | ----: | --------------------------------- |
-| 100.0% | 536 B |     1 | `TypedArrayPrototype ← (GC root)` |
 
 ##### `BODY` (`<unknown>`)
 
@@ -866,8 +866,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 96.5% |  104 KiB |     1 | `ArrayBuffer (unreachable)`                                                                                                                             |
 |  1.9% | 2.05 KiB |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Uint32Array ←.Au– LexicalEnvironment ←(several paths)– (GC root)`                                                    |
-|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.us– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
-|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.rh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.Gh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+|  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.as– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 |  0.3% |    312 B |     1 | `ArrayBuffer ←.**UNKNOWN SLOT 0**– Float64Array ←._partials– Object ←.ih– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 
 ##### `circle` (`<unknown>`)
@@ -882,9 +882,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ---: | -------: | ----: | ------------------------------------------------------------------------- |
 | 1.3% | 1.27 KiB |    11 | `js::GetterSetter ←(several paths)– (GC root)`                            |
 | 0.2% |    200 B |     7 | `js::GetterSetter ←.**SYMBOL KEY**– Function ←(several paths)– (GC root)` |
-| 0.1% |    128 B |     1 | `js::GetterSetter ←.self– Window`                                         |
-| 0.1% |    128 B |     1 | `js::GetterSetter ←.name– Window`                                         |
-| 0.1% |    128 B |     1 | `js::GetterSetter ←.navigation– Window`                                   |
+| 0.1% |    128 B |     1 | `js::GetterSetter ←.InstallTrigger– Window`                               |
+| 0.1% |    128 B |     1 | `js::GetterSetter ←.accessKey– HTMLElementPrototype`                      |
+| 0.1% |    128 B |     1 | `js::GetterSetter ←.adoptedStyleSheets– DocumentPrototype`                |
 
 ##### `rect` (`<unknown>`)
 
@@ -1068,11 +1068,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |  Size | Nodes | Path                                                                                                                  |
 | ----: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------- |
-| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.us– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
-| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.rh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
-| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.ih– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 | 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.Gh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 | 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.as– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.ih– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.rh– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
+| 14.6% | 368 B |     1 | `Float64Array ←._partials– Object ←.us– Call ←.enclosing_environment– LexicalEnvironment ←(several paths)– (GC root)` |
 
 ##### `Uint32Array` (`<unknown>`)
 
@@ -1090,7 +1090,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 21.9% | 328 B |     3 | `JIT ShapeList ←GetProp [kind: cacheir-object, ops: GuardToObject GuardMultipleShapes LoadObject GuardObjectFuseProperty CheckWeakValueResultForDynamicSlot UncheckedLoadWeakObjectResult]– js::BaseScript (./node_modules/d3/dist/d3.min.js) ←.JSFunction script– Function ←script-gcthing– js::BaseScript (./node_modules/d3/dist/d3.min.js) ←(several paths)– (GC root)` |
 | 17.6% | 264 B |     3 | `JIT ShapeList ←GetProp [kind: cacheir-object, ops: GuardToObject GuardMultipleShapes LoadFixedSlotResult]– js::BaseScript (./node_modules/d3/dist/d3.min.js) ←(several paths)– (GC root)`                                                                                                                                                                                  |
 | 11.8% | 176 B |     2 | `JIT ShapeList ←GetProp [kind: cacheir-object, ops: GuardToObject GuardMultipleShapes LoadObject GuardObjectFuseProperty CheckWeakValueResultForFixedSlot UncheckedLoadWeakObjectResult]– js::BaseScript (./node_modules/d3/dist/d3.min.js) ←(several paths)– (GC root)`                                                                                                    |
-|  3.7% |  56 B |     1 | `js::Shape ←(several JIT ShapeList paths)– js::BaseScript (./node_modules/d3/dist/d3.min.js) ←(several paths)– (GC root)`                                                                                                                                                                                                                                                   |
+|  3.7% |  56 B |     1 | `js::Shape ←(several JIT ShapeList paths)– (GC root)`                                                                                                                                                                                                                                                                                                                       |
 
 ##### `HEAD` (`<unknown>`)
 
@@ -1196,5 +1196,5 @@ Categories accounting for at least 1.0% of self size.
 |  0.1% | 2.95 KiB |        18 |     1 | `JSString ←.description– Object ←.user– Object ←(several paths)– (GC root)`                                                |
 |  0.1% | 2.94 KiB |        94 |     1 | `JSString ←(several paths)– Window`                                                                                        |
 |  0.1% | 2.74 KiB |         9 |     1 | `JSString ←.text– Object ←(several paths)– (GC root)`                                                                      |
-| <0.1% | 2.34 KiB |        75 |     1 | `JSString ←.name– Object ←.user– Object ←(several paths)– (GC root)`                                                       |
 | <0.1% | 2.34 KiB |        12 |     1 | `JSString ←.description– Object ←.user– Object ←(several paths)– (GC root)`                                                |
+| <0.1% | 2.34 KiB |        75 |     1 | `JSString ←.name– Object ←.user– Object ←(several paths)– (GC root)`                                                       |

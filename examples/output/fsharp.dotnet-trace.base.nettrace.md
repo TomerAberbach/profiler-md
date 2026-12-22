@@ -241,8 +241,8 @@ Functions with the most wall time spent within the function and its callees. Eve
 | 99.5% |   4.96s |   2,626 | `main(String[])`                                                                                                                                                                   | `Profile`                                                        |
 | 96.9% |   4.83s |   2,587 | `UNMANAGED_CODE_TIME`                                                                                                                                                              | `<unknown>`                                                      |
 | 92.6% |   4.62s |   2,441 | `Invoke(BindingEnv)`                                                                                                                                                               | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965`         |
-| 54.7% |   2.73s |   1,436 | `getUnionCaseInfo(Type, String)`                                                                                                                                                   | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 | 54.7% |   2.73s |   1,436 | ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)``                                                                                                                         | `Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10` |
+| 54.7% |   2.73s |   1,436 | `getUnionCaseInfo(Type, String)`                                                                                                                                                   | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 | 54.5% |   2.71s |   1,432 | ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)``                                                                                                                              | `Microsoft.FSharp.Reflection.FSharpType`                         |
 | 54.4% |   2.71s |   1,430 | `GetCustomAttributes(RuntimeType, RuntimeType, bool)`                                                                                                                              | `System.Reflection.CustomAttribute`                              |
 | 54.2% |   2.70s |   1,432 | ``AddCustomAttributes(ListBuilder`1<Object>&, RuntimeModule, int32, RuntimeType, bool, ListBuilder`1<Object>)``                                                                    | `System.Reflection.CustomAttribute`                              |
@@ -274,8 +274,8 @@ Categories accounting for at least 1.0% of self time.
 |     % |    Time | Samples | Function                                                                                                                                                                           | Location                                                         |
 | ----: | ------: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 92.6% |   4.62s |   2,441 | `Invoke(BindingEnv)`                                                                                                                                                               | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965`         |
-| 54.7% |   2.73s |   1,436 | `getUnionCaseInfo(Type, String)`                                                                                                                                                   | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 | 54.7% |   2.73s |   1,436 | ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)``                                                                                                                         | `Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10` |
+| 54.7% |   2.73s |   1,436 | `getUnionCaseInfo(Type, String)`                                                                                                                                                   | `Microsoft.FSharp.Quotations.PatternsModule`                     |
 | 54.5% |   2.71s |   1,432 | ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)``                                                                                                                              | `Microsoft.FSharp.Reflection.FSharpType`                         |
 | 54.4% |   2.71s |   1,430 | `GetCustomAttributes(RuntimeType, RuntimeType, bool)`                                                                                                                              | `System.Reflection.CustomAttribute`                              |
 | 54.2% |   2.70s |   1,432 | ``AddCustomAttributes(ListBuilder`1<Object>&, RuntimeModule, int32, RuntimeType, bool, ListBuilder`1<Object>)``                                                                    | `System.Reflection.CustomAttribute`                              |
@@ -318,18 +318,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  4.6% | 212.4ms |     110 | ``map(FSharpFunc`2<!!0, !!1>, FSharpList`1<!!0>)``                                   | `Microsoft.FSharp.Primitives.Basics.List`                  |
 |  0.6% |  29.3ms |      17 | `Invoke(BindingEnv)`                                                                 | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1994-5` |
 
+##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
+
+|      % |  Time | Samples | Caller               | Location                                                 |
+| -----: | ----: | ------: | -------------------- | -------------------------------------------------------- |
+| 100.0% | 2.73s |   1,436 | `Invoke(BindingEnv)` | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965` |
+
 ##### `getUnionCaseInfo(Type, String)` (`Microsoft.FSharp.Quotations.PatternsModule`)
 
 |     % |    Time | Samples | Caller                                                     | Location                                                          |
 | ----: | ------: | ------: | ---------------------------------------------------------- | ----------------------------------------------------------------- |
 | 88.4% |   2.41s |   1,277 | ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` | `Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`  |
 | 11.6% | 315.6ms |     159 | ``Invoke(FSharpList`1<Type>)``                             | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
-
-##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
-
-|      % |  Time | Samples | Caller               | Location                                                 |
-| -----: | ----: | ------: | -------------------- | -------------------------------------------------------- |
-| 100.0% | 2.73s |   1,436 | `Invoke(BindingEnv)` | `Microsoft.FSharp.Quotations.PatternsModule+u_Expr@1965` |
 
 ##### ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)`` (`Microsoft.FSharp.Reflection.FSharpType`)
 
@@ -480,6 +480,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  4.5% | 209.9ms |     111 | ``Invoke(FSharpFunc`2<int32, Type>)``                                                | `Microsoft.FSharp.Quotations.PatternsModule+u_dtype@1905-3`      |
 |  3.9% | 181.2ms |      92 | ``Invoke(FSharpFunc`2<int32, Type>)``                                                | `Microsoft.FSharp.Quotations.PatternsModule+b@1962-1`            |
 
+##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
+
+|     % |    Time | Samples | Callee                           | Location                                                          |
+| ----: | ------: | ------: | -------------------------------- | ----------------------------------------------------------------- |
+| 88.4% |   2.41s |   1,277 | `getUnionCaseInfo(Type, String)` | `Microsoft.FSharp.Quotations.PatternsModule`                      |
+| 11.6% | 315.6ms |     159 | ``Invoke(FSharpList`1<Type>)``   | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
+
 ##### `getUnionCaseInfo(Type, String)` (`Microsoft.FSharp.Quotations.PatternsModule`)
 
 |     % |   Time | Samples | Callee                                                | Location                                    |
@@ -487,13 +494,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 99.5% |  2.71s |   1,431 | ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)`` | `Microsoft.FSharp.Reflection.FSharpType`    |
 |  0.4% | 10.7ms |       3 | `get_Name()`                                          | `Microsoft.FSharp.Reflection.UnionCaseInfo` |
 |  0.1% |  3.6ms |       2 | ``TryFind(FSharpFunc`2<!!0, bool>, !!0[])``           | `Microsoft.FSharp.Collections.ArrayModule`  |
-
-##### ``Invoke(FSharpList`1<Type>, FSharpValueOption`1<int32>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_constSpec@2137-10`)
-
-|     % |    Time | Samples | Callee                           | Location                                                          |
-| ----: | ------: | ------: | -------------------------------- | ----------------------------------------------------------------- |
-| 88.4% |   2.41s |   1,277 | `getUnionCaseInfo(Type, String)` | `Microsoft.FSharp.Quotations.PatternsModule`                      |
-| 11.6% | 315.6ms |     159 | ``Invoke(FSharpList`1<Type>)``   | `Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017` |
 
 ##### ``GetUnionCases(Type, FSharpOption`1<BindingFlags>)`` (`Microsoft.FSharp.Reflection.FSharpType`)
 

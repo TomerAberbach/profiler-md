@@ -488,13 +488,13 @@ describe(`convert`, () => {
         {
           '%': `50.0%`,
           Samples: `1`,
-          Function: `work`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
         {
           '%': `50.0%`,
           Samples: `1`,
-          Function: `(no call stack)`,
+          Function: `work`,
           Location: `<unknown>`,
         },
       ],

@@ -98,7 +98,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +34.5% |  +0.97ms |        0.1% |     2.8ms → 3.8ms |       348 |  8.1µs → 10.9µs |  38.0µs → 0.7ms | `V8.GCScavenger`                                        |
 |  +66.0% |  +0.49ms |       <0.1% |     0.7ms → 1.2ms |       348 |   2.1µs → 3.6µs |   0.1ms → 0.6ms | `V8.GC_SCAVENGER_SCAVENGE_UPDATE_REFS`                  |
 |   +5.9% |  +0.45ms |        0.1% |     7.6ms → 8.1ms |       348 | 21.9µs → 23.2µs |           0.1ms | `V8.GC_SCAVENGER`                                       |
-|   +5.5% |  +0.32ms |        0.1% |     5.8ms → 6.2ms |       348 | 16.8µs → 17.7µs |           0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`                   |
+|   +5.5% |  +0.32ms |        0.1% |     5.9ms → 6.2ms |       348 | 16.8µs → 17.7µs |           0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`                   |
 |  +16.5% |  +0.21ms |       <0.1% |     1.3ms → 1.5ms |       350 |   3.7µs → 4.3µs |   0.3ms → 0.5ms | `V8.GC_HEAP_PROLOGUE_SAFEPOINT`                         |
 |  +54.9% |  +0.18ms |       <0.1% |     0.3ms → 0.5ms |         2 |   0.2ms → 0.3ms |   0.3ms → 0.4ms | `V8.GC_MC_INCREMENTAL_START`                            |
 |  +25.5% |  +0.15ms |       <0.1% |     0.6ms → 0.7ms |         2 |   0.3ms → 0.4ms |   0.3ms → 0.4ms | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS`        |
@@ -171,17 +171,17 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -7.4% | -23.00µs | <0.1% |           0.3ms |       350 |   0.9µs → 0.8µs |   8.0µs → 5.0µs | `V8.GC_HEAP_DUMP_STATISTICS`                           |
 |  -4.1% | -19.00µs | <0.1% |   0.5ms → 0.4ms |       348 |           1.3µs |   8.0µs → 7.0µs | `V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS`                  |
 |  -2.6% | -15.00µs | <0.1% |           0.6ms |       348 |   1.7µs → 1.6µs | 25.0µs → 13.0µs | `V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS` |
-| -69.2% |  -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                            |
 | -40.9% |  -9.00µs | <0.1% | 22.0µs → 13.0µs |         2 |  11.0µs → 6.5µs |  14.0µs → 7.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`                  |
+| -69.2% |  -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                            |
 |  -6.8% |  -7.00µs | <0.1% |           0.1ms |         2 |  0.1ms → 48.0µs |           0.1ms | `V8.GC_MC_FINISH`                                      |
 | -24.1% |  -7.00µs | <0.1% | 29.0µs → 22.0µs |         4 |   7.3µs → 5.5µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`                      |
-|  -8.3% |  -4.00µs | <0.1% | 48.0µs → 44.0µs |         2 | 24.0µs → 22.0µs | 35.0µs → 25.0µs | `V8.GC_MC_EVACUATE_COPY_PARALLEL`                      |
 | -40.0% |  -4.00µs | <0.1% |  10.0µs → 6.0µs |         2 |   5.0µs → 3.0µs |   8.0µs → 4.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                           |
+|  -8.3% |  -4.00µs | <0.1% | 48.0µs → 44.0µs |         2 | 24.0µs → 22.0µs | 35.0µs → 25.0µs | `V8.GC_MC_EVACUATE_COPY_PARALLEL`                      |
 |  -0.5% |  -3.00µs | <0.1% |           0.6ms |       350 |           1.7µs |  12.0µs → 5.0µs | `V8.GC_HEAP_EPILOGUE`                                  |
 | -30.0% |  -3.00µs | <0.1% |  10.0µs → 7.0µs |         1 |  10.0µs → 7.0µs |  10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`              |
-|  -1.5% |  -2.00µs | <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs |  11.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`            |
 | -40.0% |  -2.00µs | <0.1% |   5.0µs → 3.0µs |         2 |   2.5µs → 1.5µs |   3.0µs → 2.0µs | `V8.GC_MC_CLEAR_WEAK_COLLECTIONS`                      |
 | -28.6% |  -2.00µs | <0.1% |   7.0µs → 5.0µs |         2 |   3.5µs → 2.5µs |   4.0µs → 3.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK`               |
+|  -1.5% |  -2.00µs | <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs |  11.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`            |
 
 ##### I/O
 
@@ -337,7 +337,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Parent                     |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | -------------------------- |
-|  +5.5% | +0.32ms | 100.0% | 5.8ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `V8.GC_SCAVENGER_SCAVENGE` |
+|  +5.5% | +0.32ms | 100.0% | 5.9ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `V8.GC_SCAVENGER_SCAVENGE` |
 
 ##### `V8.GC_HEAP_PROLOGUE_SAFEPOINT`
 
@@ -459,7 +459,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | ------------: | -------------: | -----: | --------------: | --------------: | --------------------------------------------- |
 | -87.7% | -0.36ms | 58.7% → 15.0% |  0.4ms → 0.1ms | 18 → 3 | 22.9µs → 17.0µs | 34.0µs → 27.0µs | `LiveObjectVisitor::VisitMarkedObjectsNoFail` |
 | -65.0% | -0.07ms | 14.2% → 10.3% | 0.1ms → 35.0µs |  3 → 1 | 33.3µs → 35.0µs | 45.0µs → 35.0µs | `LiveObjectVisitor::VisitMarkedObjects`       |
-| +39.6% | +0.06ms | 19.7% → 57.1% |  0.1ms → 0.2ms |      4 | 34.8µs → 48.5µs |   0.1ms → 0.2ms | `V8.GC_MARK_COMPACTOR`                        |
+| +39.6% | +0.05ms | 19.7% → 57.1% |  0.1ms → 0.2ms |      4 | 34.8µs → 48.5µs |   0.1ms → 0.2ms | `V8.GC_MARK_COMPACTOR`                        |
 | +15.4% | +8.00µs |  7.4% → 17.6% |          0.1ms |  3 → 4 | 17.3µs → 15.0µs | 32.0µs → 25.0µs | `V8.HandleInterrupts`                         |
 
 ##### `V8.GC_MC_INCREMENTAL`
@@ -544,17 +544,17 @@ Parent spans with the largest change in contribution to each span's self time.
 |  -0.6% | -3.00µs | 99.2% → 99.4% |         0.5ms | 665 → 611 | 0.7µs → 0.8µs | 2.0µs | `V8.GC_MC_INCREMENTAL`                |
 | -50.0% | -1.00µs |   0.4% → 0.2% | 2.0µs → 1.0µs |         2 | 1.0µs → 0.5µs | 1.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL` |
 
-##### `V8.GC_MC_SWEEP_START_JOBS`
-
-| Change |   Delta |      % |           Time | Count |          Mean |            Max | Parent            |
-| -----: | ------: | -----: | -------------: | ----: | ------------: | -------------: | ----------------- |
-| -69.2% | -9.00µs | 100.0% | 13.0µs → 4.0µs |     2 | 6.5µs → 2.0µs | 11.0µs → 2.0µs | `V8.GC_MC_FINISH` |
-
 ##### `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`
 
 | Change |   Delta |      % |            Time | Count |           Mean |            Max | Parent          |
 | -----: | ------: | -----: | --------------: | ----: | -------------: | -------------: | --------------- |
 | -40.9% | -9.00µs | 100.0% | 22.0µs → 13.0µs |     2 | 11.0µs → 6.5µs | 14.0µs → 7.0µs | `V8.GC_MC_MARK` |
+
+##### `V8.GC_MC_SWEEP_START_JOBS`
+
+| Change |   Delta |      % |           Time | Count |          Mean |            Max | Parent            |
+| -----: | ------: | -----: | -------------: | ----: | ------------: | -------------: | ----------------- |
+| -69.2% | -9.00µs | 100.0% | 13.0µs → 4.0µs |     2 | 6.5µs → 2.0µs | 11.0µs → 2.0µs | `V8.GC_MC_FINISH` |
 
 ##### `V8.GC_MC_FINISH`
 
@@ -568,17 +568,17 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | --------------: | ----: | ------------: | ------------: | ---------------------------- |
 | -24.1% | -7.00µs | 100.0% | 29.0µs → 22.0µs |     4 | 7.3µs → 5.5µs | 9.0µs → 7.0µs | `V8.GC_MC_INCREMENTAL_START` |
 
-##### `V8.GC_MC_EVACUATE_COPY_PARALLEL`
-
-| Change |   Delta |      % |            Time | Count |            Mean |             Max | Parent                                          |
-| -----: | ------: | -----: | --------------: | ----: | --------------: | --------------: | ----------------------------------------------- |
-|  -8.3% | -4.00µs | 100.0% | 48.0µs → 44.0µs |     2 | 24.0µs → 22.0µs | 35.0µs → 25.0µs | `MarkCompactCollector::EvacuatePagesInParallel` |
-
 ##### `V8.GC_MC_EVACUATE_CLEAN_UP`
 
 | Change |   Delta |      % |           Time | Count |          Mean |           Max | Parent              |
 | -----: | ------: | -----: | -------------: | ----: | ------------: | ------------: | ------------------- |
 | -40.0% | -4.00µs | 100.0% | 10.0µs → 6.0µs |     2 | 5.0µs → 3.0µs | 8.0µs → 4.0µs | `V8.GC_MC_EVACUATE` |
+
+##### `V8.GC_MC_EVACUATE_COPY_PARALLEL`
+
+| Change |   Delta |      % |            Time | Count |            Mean |             Max | Parent                                          |
+| -----: | ------: | -----: | --------------: | ----: | --------------: | --------------: | ----------------------------------------------- |
+|  -8.3% | -4.00µs | 100.0% | 48.0µs → 44.0µs |     2 | 24.0µs → 22.0µs | 35.0µs → 25.0µs | `MarkCompactCollector::EvacuatePagesInParallel` |
 
 ##### `V8.GC_HEAP_EPILOGUE`
 
@@ -593,12 +593,6 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | ------: | -----: | -------------: | ----: | -------------: | -------------: | ----------------- |
 | -30.0% | -3.00µs | 100.0% | 10.0µs → 7.0µs |     1 | 10.0µs → 7.0µs | 10.0µs → 7.0µs | `V8.GC_SCAVENGER` |
 
-##### `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`
-
-| Change |   Delta |      % |  Time |   Count |          Mean |            Max | Parent                                |
-| -----: | ------: | -----: | ----: | ------: | ------------: | -------------: | ------------------------------------- |
-|  -1.5% | -2.00µs | 100.0% | 0.1ms | 43 → 44 | 3.1µs → 3.0µs | 11.0µs → 8.0µs | `V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS` |
-
 ##### `V8.GC_MC_CLEAR_WEAK_COLLECTIONS`
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                           |
@@ -610,6 +604,12 @@ Parent spans with the largest change in contribution to each span's self time.
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent                              |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------------------------------- |
 | -28.6% | -2.00µs | 100.0% | 7.0µs → 5.0µs |     2 | 3.5µs → 2.5µs | 4.0µs → 3.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS` |
+
+##### `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`
+
+| Change |   Delta |      % |  Time |   Count |          Mean |            Max | Parent                                |
+| -----: | ------: | -----: | ----: | ------: | ------------: | -------------: | ------------------------------------- |
+|  -1.5% | -2.00µs | 100.0% | 0.1ms | 43 → 44 | 3.1µs → 3.0µs | 11.0µs → 8.0µs | `V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS` |
 
 ##### `fs.sync.realpath`
 
@@ -670,8 +670,8 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |   +8.0% |  +0.11ms |         <0.1% |     1.3ms → 1.4ms |       27 → 26 | 49.4µs → 0.1ms |           0.2ms | `V8.GCDeoptMarkedAllocationSites`              |
 |  +53.5% |  +0.05ms |         <0.1% |     0.1ms → 0.2ms |       42 → 43 |  2.4µs → 3.6µs |  5.0µs → 29.0µs | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`           |
 |   +6.6% | +30.00µs |         <0.1% |             0.5ms |     129 → 130 |  3.6µs → 3.8µs | 19.0µs → 25.0µs | `RememberedSetUpdatingItem::Process`           |
-|   +9.9% | +28.00µs |         <0.1% |             0.3ms |           348 |  0.8µs → 0.9µs |   5.0µs → 3.0µs | `Parallel scavenge started`                    |
 |   +1.1% | +28.00µs |         <0.1% |     2.5ms → 2.6ms |         3 → 1 |  0.8ms → 2.6ms |   0.9ms → 2.6ms | `V8.GC_MC_BACKGROUND_EVACUATE_COPY`            |
+|   +9.9% | +28.00µs |         <0.1% |             0.3ms |           348 |  0.8µs → 0.9µs |   5.0µs → 3.0µs | `Parallel scavenge started`                    |
 |  +40.9% |  +9.00µs |         <0.1% |   22.0µs → 31.0µs |             8 |  2.8µs → 3.9µs |  6.0µs → 14.0µs | `ConcurrentMarking::RunMajor Preempted`        |
 |  +38.5% |  +5.00µs |         <0.1% |   13.0µs → 18.0µs |             2 |  6.5µs → 9.0µs |  9.0µs → 12.0µs | `V8.GC_BACKGROUND_FULL_ARRAY_BUFFER_SWEEP`     |
 |     new |  +2.00µs |  0.0% → <0.1% |       0ms → 2.0µs |             2 |    0ms → 1.0µs |     0ms → 1.0µs | `ClearStringTableJob started`                  |
@@ -690,7 +690,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |  +29.3% |  +1.83ms |          0.1% |     6.2ms → 8.1ms |       348 | 17.9µs → 23.1µs |   0.1ms → 1.4ms | `V8.GC_SCAVENGER_SCAVENGE_FINALIZE`                     |
 |   +8.1% |  +1.77ms |          0.4% |   21.9ms → 23.7ms |       348 |           0.1ms |           0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`                        |
 |  +66.0% |  +0.49ms |         <0.1% |     0.7ms → 1.2ms |       348 |   2.1µs → 3.6µs |   0.1ms → 0.6ms | `V8.GC_SCAVENGER_SCAVENGE_UPDATE_REFS`                  |
-|   +5.5% |  +0.32ms |          0.1% |     5.8ms → 6.2ms |       348 | 16.8µs → 17.7µs |           0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`                   |
+|   +5.5% |  +0.32ms |          0.1% |     5.9ms → 6.2ms |       348 | 16.8µs → 17.7µs |           0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`                   |
 |  +16.5% |  +0.21ms |         <0.1% |     1.3ms → 1.5ms |       350 |   3.7µs → 4.3µs |   0.3ms → 0.5ms | `V8.GC_HEAP_PROLOGUE_SAFEPOINT`                         |
 |  +40.0% |  +0.21ms |         <0.1% |     0.5ms → 0.7ms |         2 |   0.3ms → 0.4ms |   0.4ms → 0.5ms | `V8.GC_MC_INCREMENTAL_START`                            |
 |  +24.4% |  +0.20ms |         <0.1% |     0.8ms → 1.0ms |         2 |   0.4ms → 0.5ms |   0.5ms → 0.6ms | `V8.GC_MC_MARK`                                         |
@@ -979,17 +979,17 @@ Threads with the largest change in contribution to each span's total time.
 | +472.2% | +0.17ms |  7.9% → 42.2% | 36.0µs → 0.2ms |  15 → 46 | 2.4µs → 4.5µs |  7.0µs → 25.0µs | `PlatformWorkerThread` |
 |  -33.2% | -0.14ms | 92.1% → 57.8% |  0.4ms → 0.3ms | 114 → 84 | 3.7µs → 3.4µs | 19.0µs → 24.0µs | `JavaScriptMainThread` |
 
-##### `Parallel scavenge started`
-
-| Change |    Delta |      % |  Time | Count |          Mean |           Max | Thread                 |
-| -----: | -------: | -----: | ----: | ----: | ------------: | ------------: | ---------------------- |
-|  +9.9% | +28.00µs | 100.0% | 0.3ms |   348 | 0.8µs → 0.9µs | 5.0µs → 3.0µs | `JavaScriptMainThread` |
-
 ##### `V8.GC_MC_BACKGROUND_EVACUATE_COPY`
 
 | Change |    Delta |      % |          Time | Count |          Mean |           Max | Thread                 |
 | -----: | -------: | -----: | ------------: | ----: | ------------: | ------------: | ---------------------- |
 |  +1.1% | +28.00µs | 100.0% | 2.5ms → 2.6ms | 3 → 1 | 0.8ms → 2.6ms | 0.9ms → 2.6ms | `PlatformWorkerThread` |
+
+##### `Parallel scavenge started`
+
+| Change |    Delta |      % |  Time | Count |          Mean |           Max | Thread                 |
+| -----: | -------: | -----: | ----: | ----: | ------------: | ------------: | ---------------------- |
+|  +9.9% | +28.00µs | 100.0% | 0.3ms |   348 | 0.8µs → 0.9µs | 5.0µs → 3.0µs | `JavaScriptMainThread` |
 
 ##### `ConcurrentMarking::RunMajor Preempted`
 
@@ -1025,7 +1025,7 @@ Threads with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Thread                 |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | ---------------------- |
-|  +5.5% | +0.32ms | 100.0% | 5.8ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `JavaScriptMainThread` |
+|  +5.5% | +0.32ms | 100.0% | 5.9ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `JavaScriptMainThread` |
 
 ##### `V8.GC_HEAP_PROLOGUE_SAFEPOINT`
 
@@ -1438,7 +1438,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Parent                     |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | -------------------------- |
-|  +5.5% | +0.32ms | 100.0% | 5.8ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `V8.GC_SCAVENGER_SCAVENGE` |
+|  +5.5% | +0.32ms | 100.0% | 5.9ms → 6.2ms |   348 | 16.8µs → 17.7µs | 0.2ms | `V8.GC_SCAVENGER_SCAVENGE` |
 
 ##### `V8.GC_HEAP_PROLOGUE_SAFEPOINT`
 
@@ -1578,7 +1578,7 @@ Parent spans with the largest change in contribution to each span's total time.
 | -----: | ------: | ------------: | -------------: | -----: | --------------: | --------------: | --------------------------------------------- |
 | -87.7% | -0.36ms | 58.5% → 14.9% |  0.4ms → 0.1ms | 18 → 3 | 22.9µs → 17.0µs | 34.0µs → 27.0µs | `LiveObjectVisitor::VisitMarkedObjectsNoFail` |
 | -65.0% | -0.07ms | 14.2% → 10.2% | 0.1ms → 35.0µs |  3 → 1 | 33.3µs → 35.0µs | 45.0µs → 35.0µs | `LiveObjectVisitor::VisitMarkedObjects`       |
-| +39.0% | +0.06ms | 20.0% → 57.3% |  0.1ms → 0.2ms |      4 | 35.3µs → 49.0µs |   0.1ms → 0.2ms | `V8.GC_MARK_COMPACTOR`                        |
+| +39.0% | +0.05ms | 20.0% → 57.3% |  0.1ms → 0.2ms |      4 | 35.3µs → 49.0µs |   0.1ms → 0.2ms | `V8.GC_MARK_COMPACTOR`                        |
 | +15.4% | +8.00µs |  7.4% → 17.5% |          0.1ms |  3 → 4 | 17.3µs → 15.0µs | 32.0µs → 25.0µs | `V8.HandleInterrupts`                         |
 
 ##### `V8.GC_MC_INCREMENTAL`
@@ -1771,7 +1771,7 @@ Child spans with the largest change in contribution to each span's total time.
 | +29.3% | +1.83ms |   1.0% → 1.2% |     6.2ms → 8.1ms |   348 | 17.9µs → 23.1µs | 0.1ms → 1.4ms | `V8.GC_SCAVENGER_SCAVENGE_FINALIZE`       |
 |  +8.1% | +1.77ms |   3.4% → 3.5% |   21.9ms → 23.7ms |   348 |           0.1ms |         0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`          |
 | +66.0% | +0.49ms |   0.1% → 0.2% |     0.7ms → 1.2ms |   348 |   2.1µs → 3.6µs | 0.1ms → 0.6ms | `V8.GC_SCAVENGER_SCAVENGE_UPDATE_REFS`    |
-|  +5.5% | +0.32ms |          0.9% |     5.8ms → 6.2ms |   348 | 16.8µs → 17.7µs |         0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`     |
+|  +5.5% | +0.32ms |          0.9% |     5.9ms → 6.2ms |   348 | 16.8µs → 17.7µs |         0.2ms | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`     |
 
 ##### `V8.StackGuard`
 
@@ -1859,8 +1859,8 @@ Child spans with the largest change in contribution to each span's total time.
 | -----: | -------: | ------------: | -------------: | ----: | --------------: | --------------: | ---------------------------------------------- |
 | +34.5% |  +0.07ms | 72.2% → 76.0% |  0.2ms → 0.3ms |     2 |           0.1ms |   0.1ms → 0.2ms | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL_JOIN`     |
 | +36.2% | +17.00µs | 17.0% → 18.1% | 47.0µs → 0.1ms |     4 | 11.8µs → 16.0µs | 28.0µs → 41.0µs | `V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING` |
-| -50.0% |  -1.00µs |   0.7% → 0.3% |  2.0µs → 1.0µs |     2 |   1.0µs → 0.5µs |           1.0µs | `Major concurrent marking rescheduled`         |
 | +16.7% |  +1.00µs |   2.2% → 2.0% |  6.0µs → 7.0µs |     4 |   1.5µs → 1.8µs |   2.0µs → 3.0µs | `V8.GC_MC_MARK_EMBEDDER_TRACING`               |
+| -50.0% |  -1.00µs |   0.7% → 0.3% |  2.0µs → 1.0µs |     2 |   1.0µs → 0.5µs |           1.0µs | `Major concurrent marking rescheduled`         |
 
 ##### `V8.GC_MC_EVACUATE_COPY_PARALLEL`
 
@@ -2007,7 +2007,7 @@ Thread spans with the largest increase in time on a CPU, excluding child spans. 
 |   +5.7% |   +0.71ms |          0.2% |   12.5ms → 13.2ms |   1,580 → 1,540 |   7.9µs → 8.6µs |           0.1ms | `V8.DeoptimizeCode`                            |
 |   +9.5% |   +0.65ms |          0.1% |     6.8ms → 7.4ms |       434 → 452 | 15.6µs → 16.4µs |   0.3ms → 0.5ms | `V8.BytecodeBudgetInterruptWithStackCheck`     |
 |   +7.9% |   +0.59ms |          0.1% |     7.5ms → 8.1ms |             348 | 21.5µs → 23.2µs |           0.1ms | `V8.GC_SCAVENGER`                              |
-|  +25.2% |   +0.54ms |         <0.1% |     2.2ms → 2.7ms |       195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
+|  +25.2% |   +0.55ms |         <0.1% |     2.2ms → 2.7ms |       195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
 | +162.4% |   +0.50ms |         <0.1% |     0.3ms → 0.8ms |         42 → 43 |  7.3µs → 18.7µs |  46.0µs → 0.3ms | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
 |  +66.6% |   +0.50ms |         <0.1% |     0.7ms → 1.2ms |             348 |   2.1µs → 3.6µs |   0.1ms → 0.6ms | `V8.GC_SCAVENGER_SCAVENGE_UPDATE_REFS`         |
 |   +6.8% |   +0.42ms |          0.1% |     6.2ms → 6.7ms |             348 | 17.9µs → 19.1µs |           0.1ms | `V8.GC_SCAVENGER_SCAVENGE_FINALIZE`            |
@@ -2029,7 +2029,7 @@ Thread spans with the largest increase in time on a CPU, excluding child spans. 
 |   +8.1% | +55.61ms | 12.7% → 13.3% | 689.1ms → 744.8ms | 1,391 → 1,413 |           0.5ms |   4.6ms → 3.6ms | `V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL`  |
 |  +32.8% | +54.92ms |   3.1% → 4.0% | 167.7ms → 222.6ms |       30 → 23 |   5.6ms → 9.7ms | 15.6ms → 28.6ms | `V8.GC_MC_BACKGROUND_MARKING`                   |
 |  +25.9% |  +7.07ms |   0.5% → 0.6% |   27.3ms → 34.4ms |        7 → 15 |   3.9ms → 2.3ms |  9.4ms → 14.6ms | `V8.GC_MC_BACKGROUND_SWEEPING`                  |
-|  +25.2% |  +0.54ms |         <0.1% |     2.2ms → 2.7ms |     195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                       |
+|  +25.2% |  +0.55ms |         <0.1% |     2.2ms → 2.7ms |     195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                       |
 | +162.4% |  +0.50ms |         <0.1% |     0.3ms → 0.8ms |       42 → 43 |  7.3µs → 18.7µs |  46.0µs → 0.3ms | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`     |
 |  +30.6% |  +0.38ms |         <0.1% |     1.2ms → 1.6ms |       82 → 88 | 15.0µs → 18.2µs | 32.0µs → 45.0µs | `V8.GC_BACKGROUND_SAFEPOINT`                    |
 |   +7.8% |  +0.10ms |         <0.1% |     1.3ms → 1.4ms |       27 → 26 |  49.6µs → 0.1ms |           0.2ms | `V8.GCDeoptMarkedAllocationSites`               |
@@ -2041,8 +2041,8 @@ Thread spans with the largest increase in time on a CPU, excluding child spans. 
 |  +88.9% |  +8.00µs |         <0.1% |    9.0µs → 17.0µs |             2 |   4.5µs → 8.5µs |  5.0µs → 11.0µs | `V8.GCHandleGCRequest`                          |
 |  +28.6% |  +4.00µs |         <0.1% |   14.0µs → 18.0µs |             2 |   7.0µs → 9.0µs | 10.0µs → 12.0µs | `V8.GC_BACKGROUND_FULL_ARRAY_BUFFER_SWEEP`      |
 |   +1.1% |  +3.00µs |         <0.1% |             0.3ms |           348 |           0.8µs |   5.0µs → 3.0µs | `Parallel scavenge started`                     |
-|  +50.0% |  +1.00µs |         <0.1% |     2.0µs → 3.0µs |             2 |   1.0µs → 1.5µs |   1.0µs → 2.0µs | `PageEvacuationJob started`                     |
 | +100.0% |  +1.00µs |         <0.1% |     1.0µs → 2.0µs |             2 |   0.5µs → 1.0µs |           1.0µs | `Major concurrent marking paused`               |
+|  +50.0% |  +1.00µs |         <0.1% |     2.0µs → 3.0µs |             2 |   1.0µs → 1.5µs |   1.0µs → 2.0µs | `PageEvacuationJob started`                     |
 
 ##### Garbage collection pause
 
@@ -2093,7 +2093,7 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 |  -1.5% |  -0.12ms |        0.1% |   7.6ms → 7.5ms |       91 → 82 |           0.1ms |   0.2ms → 0.1ms | `LiveObjectVisitor::VisitMarkedObjectsNoFail`  |
 | -53.1% |  -0.11ms |       <0.1% |   0.2ms → 0.1ms |         5 → 2 | 41.4µs → 48.5µs |           0.1ms | `LiveObjectVisitor::VisitMarkedObjects`        |
 |  -6.0% |  -0.10ms |       <0.1% |   1.6ms → 1.5ms |             1 |   1.6ms → 1.5ms |   1.6ms → 1.5ms | `V8.DeserializeIsolate`                        |
-|  -8.3% |  -0.09ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir`                              |
+|  -8.3% |  -0.10ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir`                              |
 |  -2.0% | -37.00µs |       <0.1% |           1.9ms |             1 |           1.9ms |           1.9ms | `V8.DeserializeContext`                        |
 | -20.1% | -34.00µs |       <0.1% |   0.2ms → 0.1ms |       96 → 84 |   1.8µs → 1.6µs |   9.0µs → 6.0µs | `Evacuator::EvacuatePage`                      |
 | -57.8% | -26.00µs |       <0.1% | 45.0µs → 19.0µs |         3 → 1 | 15.0µs → 19.0µs | 22.0µs → 19.0µs | `V8.GC_MC_BACKGROUND_EVACUATE_COPY`            |
@@ -2101,10 +2101,10 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 | -69.2% |  -9.00µs |       <0.1% |  13.0µs → 4.0µs |             2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                    |
 |  -1.4% |  -7.00µs |       <0.1% |           0.5ms |     669 → 615 |   0.7µs → 0.8µs |           3.0µs | `Major concurrent marking rescheduled`         |
 | -23.3% |  -7.00µs |       <0.1% | 30.0µs → 23.0µs |             4 |   7.5µs → 5.8µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`              |
+| -23.5% |  -4.00µs |       <0.1% | 17.0µs → 13.0µs |             2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
 | -19.0% |  -4.00µs |       <0.1% | 21.0µs → 17.0µs |       13 → 14 |   1.6µs → 1.2µs |   2.0µs → 4.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
 | -44.4% |  -4.00µs |       <0.1% |   9.0µs → 5.0µs |             2 |   4.5µs → 2.5µs |   7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
-| -23.5% |  -4.00µs |       <0.1% | 17.0µs → 13.0µs |             2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
-|  -3.0% |  -3.00µs |       <0.1% |           0.1ms |             2 |  0.1ms → 48.5µs |           0.1ms | `V8.GC_MC_FINISH`                              |
+| -30.0% |  -3.00µs |       <0.1% |  10.0µs → 7.0µs |             1 |  10.0µs → 7.0µs |  10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`      |
 
 ##### Garbage collection
 
@@ -2117,30 +2117,29 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 |  -12.4% | -21.00µs |        <0.1% |   0.2ms → 0.1ms |   96 → 84 |           1.8µs |           6.0µs | `FullEvacuator::RawEvacuatePage`              |
 |   -1.4% |  -7.00µs |        <0.1% |           0.5ms | 669 → 615 |   0.7µs → 0.8µs |           3.0µs | `Major concurrent marking rescheduled`        |
 |  -66.7% |  -2.00µs |        <0.1% |   3.0µs → 1.0µs |         2 |   1.5µs → 0.5µs |   2.0µs → 1.0µs | `PointersUpdatingJob started`                 |
-|  -50.0% |  -1.00µs |        <0.1% |   2.0µs → 1.0µs |         2 |   1.0µs → 0.5µs |           1.0µs | `ClearStringTableJob started`                 |
 | removed |  -1.00µs | <0.1% → 0.0% |     1.0µs → 0ms |         2 |     0.5µs → 0ms |     1.0µs → 0ms | `Major concurrent marking resumed`            |
+|  -50.0% |  -1.00µs |        <0.1% |   2.0µs → 1.0µs |         2 |   1.0µs → 0.5µs |           1.0µs | `ClearStringTableJob started`                 |
 
 ##### Garbage collection pause
 
-| Change |    Delta |     % |        CPU time |     Count |            Mean |             Max | Span                                           |
-| -----: | -------: | ----: | --------------: | --------: | --------------: | --------------: | ---------------------------------------------- |
-| -52.1% |  -0.37ms | <0.1% |   0.7ms → 0.3ms |   28 → 12 | 25.2µs → 28.2µs |   0.1ms → 0.2ms | `V8.GC_MC_SWEEP`                               |
-|  -7.6% |  -0.36ms |  0.1% |   4.7ms → 4.4ms | 667 → 613 |           7.1µs |   0.1ms → 0.2ms | `V8.GC_MC_INCREMENTAL`                         |
-| -69.2% |  -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                    |
-| -23.3% |  -7.00µs | <0.1% | 30.0µs → 23.0µs |         4 |   7.5µs → 5.8µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`              |
-| -19.0% |  -4.00µs | <0.1% | 21.0µs → 17.0µs |   13 → 14 |   1.6µs → 1.2µs |   2.0µs → 4.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
-| -44.4% |  -4.00µs | <0.1% |   9.0µs → 5.0µs |         2 |   4.5µs → 2.5µs |   7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
-| -23.5% |  -4.00µs | <0.1% | 17.0µs → 13.0µs |         2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
-|  -3.0% |  -3.00µs | <0.1% |           0.1ms |         2 |  0.1ms → 48.5µs |           0.1ms | `V8.GC_MC_FINISH`                              |
-| -30.0% |  -3.00µs | <0.1% |  10.0µs → 7.0µs |         1 |  10.0µs → 7.0µs |  10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`      |
-| -15.0% |  -3.00µs | <0.1% | 20.0µs → 17.0µs |         2 |  10.0µs → 8.5µs |  11.0µs → 9.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS`            |
-|  -1.5% |  -2.00µs | <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs |  12.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
-| -28.6% |  -2.00µs | <0.1% |   7.0µs → 5.0µs |         2 |   3.5µs → 2.5µs |   4.0µs → 3.0µs | `V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE`         |
-| -50.0% |  -1.00µs | <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |   2.0µs → 1.0µs | `V8.GC_MINOR_MS_SWEEP`                         |
-| -33.3% |  -1.00µs | <0.1% |   3.0µs → 2.0µs |         2 |   1.5µs → 1.0µs |   2.0µs → 1.0µs | `V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES`           |
-| -20.0% |  -1.00µs | <0.1% |   5.0µs → 4.0µs |         2 |   2.5µs → 2.0µs |   3.0µs → 2.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK`       |
-| -50.0% |  -1.00µs | <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |   2.0µs → 1.0µs | `V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS`        |
-|    ~0% | -<0.01µs | <0.1% |           1.5ms |       350 |           4.4µs | 20.0µs → 16.0µs | `V8.GC_HEAP_EPILOGUE_SAFEPOINT`                |
+| Change |   Delta |     % |        CPU time |     Count |            Mean |            Max | Span                                           |
+| -----: | ------: | ----: | --------------: | --------: | --------------: | -------------: | ---------------------------------------------- |
+| -52.1% | -0.37ms | <0.1% |   0.7ms → 0.3ms |   28 → 12 | 25.2µs → 28.2µs |  0.1ms → 0.2ms | `V8.GC_MC_SWEEP`                               |
+|  -7.6% | -0.36ms |  0.1% |   4.7ms → 4.4ms | 667 → 613 |           7.1µs |  0.1ms → 0.2ms | `V8.GC_MC_INCREMENTAL`                         |
+| -69.2% | -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs | 11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                    |
+| -23.3% | -7.00µs | <0.1% | 30.0µs → 23.0µs |         4 |   7.5µs → 5.8µs |  9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`              |
+| -23.5% | -4.00µs | <0.1% | 17.0µs → 13.0µs |         2 |   8.5µs → 6.5µs | 11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
+| -19.0% | -4.00µs | <0.1% | 21.0µs → 17.0µs |   13 → 14 |   1.6µs → 1.2µs |  2.0µs → 4.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
+| -44.4% | -4.00µs | <0.1% |   9.0µs → 5.0µs |         2 |   4.5µs → 2.5µs |  7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
+| -30.0% | -3.00µs | <0.1% |  10.0µs → 7.0µs |         1 |  10.0µs → 7.0µs | 10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`      |
+| -15.0% | -3.00µs | <0.1% | 20.0µs → 17.0µs |         2 |  10.0µs → 8.5µs | 11.0µs → 9.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS`            |
+|  -3.0% | -3.00µs | <0.1% |           0.1ms |         2 |  0.1ms → 48.5µs |          0.1ms | `V8.GC_MC_FINISH`                              |
+| -28.6% | -2.00µs | <0.1% |   7.0µs → 5.0µs |         2 |   3.5µs → 2.5µs |  4.0µs → 3.0µs | `V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE`         |
+|  -1.5% | -2.00µs | <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs | 12.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
+| -20.0% | -1.00µs | <0.1% |   5.0µs → 4.0µs |         2 |   2.5µs → 2.0µs |  3.0µs → 2.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK`       |
+| -33.3% | -1.00µs | <0.1% |   3.0µs → 2.0µs |         2 |   1.5µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES`           |
+| -50.0% | -1.00µs | <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS`        |
+| -50.0% | -1.00µs | <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MINOR_MS_SWEEP`                         |
 
 ##### I/O
 
@@ -2149,7 +2148,7 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 | -42.9% | -7.11ms | 0.3% → 0.2% |  16.6ms → 9.5ms | 1,122 → 1,125 |  14.8µs → 8.4µs |   4.9ms → 3.8ms | `fs.sync.read`    |
 |  -1.6% | -0.38ms |        0.4% | 23.5ms → 23.2ms | 1,122 → 1,125 | 21.0µs → 20.6µs |           0.1ms | `fs.sync.open`    |
 |  -5.3% | -0.13ms |       <0.1% |   2.5ms → 2.4ms | 1,122 → 1,125 |   2.2µs → 2.1µs | 23.0µs → 15.0µs | `fs.sync.close`   |
-|  -8.3% | -0.09ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir` |
+|  -8.3% | -0.10ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir` |
 
 ### Total CPU time
 
@@ -2164,7 +2163,7 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 |  +32.8% |  +54.93ms |   3.1% → 4.0% | 167.7ms → 222.6ms |         30 → 23 |   5.6ms → 9.7ms | 15.6ms → 28.6ms | `V8.GC_MC_BACKGROUND_MARKING`                  |
 |   +6.5% |  +40.21ms | 11.4% → 11.8% | 618.6ms → 658.8ms |             348 |   1.8ms → 1.9ms |           8.5ms | `MinorGC`                                      |
 |   +6.5% |  +39.00ms | 11.1% → 11.4% | 600.6ms → 639.6ms |             348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GCScavenger`                               |
-|   +6.4% |  +38.37ms | 11.0% → 11.3% | 596.8ms → 635.2ms |             348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GC_SCAVENGER`                              |
+|   +6.4% |  +38.38ms | 11.0% → 11.3% | 596.8ms → 635.2ms |             348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GC_SCAVENGER`                              |
 |   +6.4% |  +37.58ms | 10.8% → 11.1% | 586.2ms → 623.8ms |             348 |   1.7ms → 1.8ms |           8.4ms | `V8.GC_SCAVENGER_SCAVENGE`                     |
 |   +2.9% |  +10.18ms |          6.4% | 346.9ms → 357.0ms |             348 |           1.0ms |   7.4ms → 7.3ms | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE`      |
 |  +11.8% |   +9.95ms |   1.6% → 1.7% |   84.6ms → 94.6ms |   2,718 → 2,735 | 31.1µs → 34.6µs |   8.2ms → 5.5ms | `V8.StackGuard`                                |
@@ -2176,7 +2175,7 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 |   +3.0% |   +0.92ms |          0.6% |   30.4ms → 31.3ms | 10,058 → 10,115 |   3.0µs → 3.1µs |           0.1ms | `fs.sync.stat`                                 |
 |   +5.7% |   +0.71ms |          0.2% |   12.5ms → 13.2ms |   1,580 → 1,540 |   7.9µs → 8.6µs |           0.1ms | `V8.DeoptimizeCode`                            |
 |  +10.3% |   +0.69ms |          0.1% |     6.8ms → 7.5ms |       434 → 452 | 15.6µs → 16.5µs |   0.3ms → 0.5ms | `V8.BytecodeBudgetInterruptWithStackCheck`     |
-|  +25.2% |   +0.54ms |         <0.1% |     2.2ms → 2.7ms |       195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
+|  +25.2% |   +0.55ms |         <0.1% |     2.2ms → 2.7ms |       195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
 | +162.4% |   +0.50ms |         <0.1% |     0.3ms → 0.8ms |         42 → 43 |  7.3µs → 18.7µs |  46.0µs → 0.3ms | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
 |  +66.6% |   +0.50ms |         <0.1% |     0.7ms → 1.2ms |             348 |   2.1µs → 3.6µs |   0.1ms → 0.6ms | `V8.GC_SCAVENGER_SCAVENGE_UPDATE_REFS`         |
 
@@ -2197,7 +2196,7 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 |   +8.1% | +55.61ms | 12.7% → 13.3% | 689.1ms → 744.8ms | 1,391 → 1,413 |           0.5ms |   4.6ms → 3.6ms | `V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL` |
 |  +32.8% | +54.93ms |   3.1% → 4.0% | 167.7ms → 222.6ms |       30 → 23 |   5.6ms → 9.7ms | 15.6ms → 28.6ms | `V8.GC_MC_BACKGROUND_MARKING`                  |
 |  +25.9% |  +7.07ms |   0.5% → 0.6% |   27.3ms → 34.4ms |        7 → 15 |   3.9ms → 2.3ms |  9.4ms → 14.6ms | `V8.GC_MC_BACKGROUND_SWEEPING`                 |
-|  +25.2% |  +0.54ms |         <0.1% |     2.2ms → 2.7ms |     195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
+|  +25.2% |  +0.55ms |         <0.1% |     2.2ms → 2.7ms |     195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
 | +162.4% |  +0.50ms |         <0.1% |     0.3ms → 0.8ms |       42 → 43 |  7.3µs → 18.7µs |  46.0µs → 0.3ms | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
 |  +30.6% |  +0.38ms |         <0.1% |     1.2ms → 1.6ms |       82 → 88 | 15.0µs → 18.2µs | 32.0µs → 45.0µs | `V8.GC_BACKGROUND_SAFEPOINT`                   |
 | +443.1% |  +0.23ms |         <0.1% |     0.1ms → 0.3ms |         2 → 1 |  25.5µs → 0.3ms |  29.0µs → 0.3ms | `V8.GC_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS` |
@@ -2209,8 +2208,8 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 |  +41.7% | +10.00µs |         <0.1% |   24.0µs → 34.0µs |             8 |   3.0µs → 4.3µs |  6.0µs → 14.0µs | `ConcurrentMarking::RunMajor Preempted`        |
 |  +28.6% |  +4.00µs |         <0.1% |   14.0µs → 18.0µs |             2 |   7.0µs → 9.0µs | 10.0µs → 12.0µs | `V8.GC_BACKGROUND_FULL_ARRAY_BUFFER_SWEEP`     |
 |   +1.1% |  +3.00µs |         <0.1% |             0.3ms |           348 |           0.8µs |   5.0µs → 3.0µs | `Parallel scavenge started`                    |
-|  +50.0% |  +1.00µs |         <0.1% |     2.0µs → 3.0µs |             2 |   1.0µs → 1.5µs |   1.0µs → 2.0µs | `PageEvacuationJob started`                    |
 | +100.0% |  +1.00µs |         <0.1% |     1.0µs → 2.0µs |             2 |   0.5µs → 1.0µs |           1.0µs | `Major concurrent marking paused`              |
+|  +50.0% |  +1.00µs |         <0.1% |     2.0µs → 3.0µs |             2 |   1.0µs → 1.5µs |   1.0µs → 2.0µs | `PageEvacuationJob started`                    |
 
 ##### Garbage collection pause
 
@@ -2218,7 +2217,7 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 | ------: | -------: | ------------: | ----------------: | --------: | --------------: | --------------: | ------------------------------------------------ |
 |   +6.5% | +40.21ms | 11.4% → 11.8% | 618.6ms → 658.8ms |       348 |   1.8ms → 1.9ms |           8.5ms | `MinorGC`                                        |
 |   +6.5% | +39.00ms | 11.1% → 11.4% | 600.6ms → 639.6ms |       348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GCScavenger`                                 |
-|   +6.4% | +38.37ms | 11.0% → 11.3% | 596.8ms → 635.2ms |       348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GC_SCAVENGER`                                |
+|   +6.4% | +38.38ms | 11.0% → 11.3% | 596.8ms → 635.2ms |       348 |   1.7ms → 1.8ms |   8.5ms → 8.4ms | `V8.GC_SCAVENGER`                                |
 |   +6.4% | +37.58ms | 10.8% → 11.1% | 586.2ms → 623.8ms |       348 |   1.7ms → 1.8ms |           8.4ms | `V8.GC_SCAVENGER_SCAVENGE`                       |
 |   +2.9% | +10.18ms |          6.4% | 346.9ms → 357.0ms |       348 |           1.0ms |   7.4ms → 7.3ms | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE`        |
 |   +2.8% |  +9.37ms |          6.2% | 337.6ms → 346.9ms | 379 → 388 |           0.9ms |   7.4ms → 7.3ms | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL`              |
@@ -2269,7 +2268,7 @@ Thread spans with the largest decrease in time on a CPU, including child spans. 
 | -29.2% |  -0.15ms |       <0.1% |   0.5ms → 0.4ms |             2 |   0.3ms → 0.2ms |   0.5ms → 0.3ms | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL`    |
 |  -5.3% |  -0.13ms |       <0.1% |   2.5ms → 2.4ms | 1,122 → 1,125 |   2.2µs → 2.1µs | 23.0µs → 15.0µs | `fs.sync.close`                                 |
 |  -6.0% |  -0.10ms |       <0.1% |   1.6ms → 1.5ms |             1 |   1.6ms → 1.5ms |   1.6ms → 1.5ms | `V8.DeserializeIsolate`                         |
-|  -8.3% |  -0.09ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir`                               |
+|  -8.3% |  -0.10ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir`                               |
 | -13.4% |  -0.09ms |       <0.1% |   0.7ms → 0.6ms |             2 |           0.3ms |   0.6ms → 0.5ms | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN`  |
 |  -2.0% | -37.00µs |       <0.1% |           1.9ms |             1 |           1.9ms |           1.9ms | `V8.DeserializeContext`                         |
 |  -8.5% | -10.00µs |       <0.1% |           0.1ms |             2 |           0.1ms |           0.1ms | `V8.GC_MC_FINISH`                               |
@@ -2285,8 +2284,8 @@ Thread spans with the largest decrease in time on a CPU, including child spans. 
 |  -56.7% | -0.17ms |        <0.1% | 0.3ms → 0.1ms |     5 → 2 |         0.1ms |         0.1ms | `LiveObjectVisitor::VisitMarkedObjects`         |
 |   -1.4% | -7.00µs |        <0.1% |         0.5ms | 669 → 615 | 0.7µs → 0.8µs |         3.0µs | `Major concurrent marking rescheduled`          |
 |  -66.7% | -2.00µs |        <0.1% | 3.0µs → 1.0µs |         2 | 1.5µs → 0.5µs | 2.0µs → 1.0µs | `PointersUpdatingJob started`                   |
-|  -50.0% | -1.00µs |        <0.1% | 2.0µs → 1.0µs |         2 | 1.0µs → 0.5µs |         1.0µs | `ClearStringTableJob started`                   |
 | removed | -1.00µs | <0.1% → 0.0% |   1.0µs → 0ms |         2 |   0.5µs → 0ms |   1.0µs → 0ms | `Major concurrent marking resumed`              |
+|  -50.0% | -1.00µs |        <0.1% | 2.0µs → 1.0µs |         2 | 1.0µs → 0.5µs |         1.0µs | `ClearStringTableJob started`                   |
 
 ##### Garbage collection pause
 
@@ -2306,12 +2305,12 @@ Thread spans with the largest decrease in time on a CPU, including child spans. 
 | -15.4% |  -4.00µs |       <0.1% | 26.0µs → 22.0µs |   13 → 14 |   2.0µs → 1.6µs |  7.0µs → 9.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
 | -44.4% |  -4.00µs |       <0.1% |   9.0µs → 5.0µs |         2 |   4.5µs → 2.5µs |  7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
 | -30.0% |  -3.00µs |       <0.1% |  10.0µs → 7.0µs |         1 |  10.0µs → 7.0µs | 10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`      |
-|  -1.5% |  -2.00µs |       <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs | 12.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
 | -28.6% |  -2.00µs |       <0.1% |   7.0µs → 5.0µs |         2 |   3.5µs → 2.5µs |  4.0µs → 3.0µs | `V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE`         |
-| -50.0% |  -1.00µs |       <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MINOR_MS_SWEEP`                         |
-| -33.3% |  -1.00µs |       <0.1% |   3.0µs → 2.0µs |         2 |   1.5µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES`           |
+|  -1.5% |  -2.00µs |       <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs | 12.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
 | -20.0% |  -1.00µs |       <0.1% |   5.0µs → 4.0µs |         2 |   2.5µs → 2.0µs |  3.0µs → 2.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK`       |
+| -33.3% |  -1.00µs |       <0.1% |   3.0µs → 2.0µs |         2 |   1.5µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES`           |
 | -50.0% |  -1.00µs |       <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS`        |
+| -50.0% |  -1.00µs |       <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |  2.0µs → 1.0µs | `V8.GC_MINOR_MS_SWEEP`                         |
 
 ##### I/O
 
@@ -2320,7 +2319,7 @@ Thread spans with the largest decrease in time on a CPU, including child spans. 
 | -42.9% | -7.11ms | 0.3% → 0.2% |  16.6ms → 9.5ms | 1,122 → 1,125 |  14.8µs → 8.4µs |   4.9ms → 3.8ms | `fs.sync.read`    |
 |  -1.6% | -0.38ms |        0.4% | 23.5ms → 23.2ms | 1,122 → 1,125 | 21.0µs → 20.6µs |           0.1ms | `fs.sync.open`    |
 |  -5.3% | -0.13ms |       <0.1% |   2.5ms → 2.4ms | 1,122 → 1,125 |   2.2µs → 2.1µs | 23.0µs → 15.0µs | `fs.sync.close`   |
-|  -8.3% | -0.09ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir` |
+|  -8.3% | -0.10ms |       <0.1% |           1.1ms |            21 |           0.1ms |           0.2ms | `fs.sync.readdir` |
 
 ### Count
 
@@ -2340,15 +2339,15 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | +114.3% |    +8 |         <0.1% |          7 → 15 | `V8.GC_MC_BACKGROUND_SWEEPING`                 |
 |   +7.3% |    +6 |          0.2% |         82 → 88 | `V8.GC_BACKGROUND_SAFEPOINT`                   |
 |   +3.1% |    +6 |          0.5% |       195 → 201 | `V8.GC_BACKGROUND_UNPARK`                      |
-|   +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.open`                                 |
-|   +0.3% |    +3 |          2.7% |   1,121 → 1,124 | `fs.sync.fstat`                                |
-|   +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.read`                                 |
 |   +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.close`                                |
+|   +0.3% |    +3 |          2.7% |   1,121 → 1,124 | `fs.sync.fstat`                                |
+|   +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.open`                                 |
+|   +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.read`                                 |
+|   +0.8% |    +1 |          0.3% |       129 → 130 | `RememberedSetUpdatingItem::Process`           |
+|   +2.4% |    +1 |          0.1% |         42 → 43 | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
+|   +2.4% |    +1 |          0.1% |         42 → 43 | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`           |
 |   +2.3% |    +1 |          0.1% |         43 → 44 | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
 |   +7.7% |    +1 |         <0.1% |         13 → 14 | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
-|   +0.8% |    +1 |          0.3% |       129 → 130 | `RememberedSetUpdatingItem::Process`           |
-|   +2.4% |    +1 |          0.1% |         42 → 43 | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`           |
-|   +2.4% |    +1 |          0.1% |         42 → 43 | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
 
 ##### Script
 
@@ -2368,8 +2367,8 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |   +7.3% |    +6 |        0.2% |       82 → 88 | `V8.GC_BACKGROUND_SAFEPOINT`                   |
 |   +3.1% |    +6 |        0.5% |     195 → 201 | `V8.GC_BACKGROUND_UNPARK`                      |
 |   +0.8% |    +1 |        0.3% |     129 → 130 | `RememberedSetUpdatingItem::Process`           |
-|   +2.4% |    +1 |        0.1% |       42 → 43 | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`           |
 |   +2.4% |    +1 |        0.1% |       42 → 43 | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |
+|   +2.4% |    +1 |        0.1% |       42 → 43 | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`           |
 
 ##### Garbage collection pause
 
@@ -2384,10 +2383,10 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 | Change | Delta |             % |           Count | Span            |
 | -----: | ----: | ------------: | --------------: | --------------- |
 |  +0.6% |   +57 | 23.9% → 24.1% | 10,058 → 10,115 | `fs.sync.stat`  |
-|  +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.open`  |
-|  +0.3% |    +3 |          2.7% |   1,121 → 1,124 | `fs.sync.fstat` |
-|  +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.read`  |
 |  +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.close` |
+|  +0.3% |    +3 |          2.7% |   1,121 → 1,124 | `fs.sync.fstat` |
+|  +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.open`  |
+|  +0.3% |    +3 |          2.7% |   1,122 → 1,125 | `fs.sync.read`  |
 
 #### Improvements
 
@@ -2395,10 +2394,10 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |            % |         Count | Span                                           |
 | -----: | ----: | -----------: | ------------: | ---------------------------------------------- |
+|  -8.1% |   -54 |  1.6% → 1.5% |     669 → 615 | `Major concurrent marking rescheduled`         |
 |  -8.1% |   -54 |  1.6% → 1.5% |     667 → 613 | `V8.GCIncrementalMarking`                      |
 |  -8.1% |   -54 |  1.6% → 1.5% |     667 → 613 | `V8.GC_MC_INCREMENTAL`                         |
 |  -8.1% |   -54 |  1.6% → 1.5% |     667 → 613 | `V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING`        |
-|  -8.1% |   -54 |  1.6% → 1.5% |     669 → 615 | `Major concurrent marking rescheduled`         |
 |  -2.5% |   -40 |  3.8% → 3.7% | 1,580 → 1,540 | `V8.DeoptimizeCode`                            |
 | -57.1% |   -16 | 0.1% → <0.1% |       28 → 12 | `V8.GC_MC_SWEEP`                               |
 | -12.5% |   -12 |         0.2% |       96 → 84 | `Evacuator::EvacuatePage`                      |
@@ -2447,7 +2446,7 @@ Async spans with the largest increase in time elapsed from start to end.
 | -----: | --------: | --------------------: | ----: | ----------------: | ------------: | ------------------ |
 |  +3.4% |  +10.824s | 5m 19.30s → 5m 30.13s |    80 |     5.41s → 5.60s | 5.42s → 5.60s | `PROMISE`          |
 |  +3.4% | +183.26ms |         5.41s → 5.59s |     1 |     5.41s → 5.59s | 5.41s → 5.59s | `PIPEWRAP`         |
-|  +3.4% | +182.49ms |         5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE_CALLBACK` |
+|  +3.4% | +182.48ms |         5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE_CALLBACK` |
 
 #### Parents
 
@@ -2457,7 +2456,7 @@ Parent spans with the largest change in contribution to each span's elapsed time
 
 | Change |     Delta |      % |          Time | Count |              Mean |           Max | Parent    |
 | -----: | --------: | -----: | ------------: | ----: | ----------------: | ------------: | --------- |
-|  +3.4% | +182.49ms | 100.0% | 5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE` |
+|  +3.4% | +182.48ms | 100.0% | 5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE` |
 
 #### Children
 
@@ -2467,7 +2466,7 @@ Child spans with the largest change in contribution to each span's elapsed time.
 
 | Change |     Delta |    % |          Time | Count |              Mean |           Max | Child              |
 | -----: | --------: | ---: | ------------: | ----: | ----------------: | ------------: | ------------------ |
-|  +3.4% | +182.49ms | 1.7% | 5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE_CALLBACK` |
+|  +3.4% | +182.48ms | 1.7% | 5.41s → 5.60s |    51 | 106.1ms → 109.7ms | 5.41s → 5.59s | `PROMISE_CALLBACK` |
 
 ### Count
 
