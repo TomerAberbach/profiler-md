@@ -331,25 +331,15 @@ size before and after it, the collector's phases on every thread, synchronous
 file system calls, and the lifetime of each async resource. Useful for finding
 how much of a run was spent paused in garbage collection, and why.
 
-### CLI
+### Trace events
+
+#### CLI
 
 ```sh
 node --trace-event-categories v8,v8.execute,node.async_hooks,node.fs.sync,devtools.timeline,disabled-by-default-v8.gc script.js
 ```
 
-#### Flags
-
-| Flag                                | Default                      | Description                                             |
-| ----------------------------------- | ---------------------------- | ------------------------------------------------------- |
-| `--trace-event-categories=<list>`   | —                            | Comma-separated categories that enable tracing when set |
-| `--trace-event-file-pattern=<path>` | `node_trace.${rotation}.log` | Path for the trace, which may use `${pid}`              |
-
-The `devtools.timeline` category records each garbage collection, and
-`disabled-by-default-v8.gc` its phases. The `node.environment` category records
-the process's command line, and `node.fs.async` the path of each file opened, so
-leave both out of a trace you share.
-
-### Programmatic API
+#### Programmatic API
 
 Trace a section of code rather than the whole process:
 
@@ -366,13 +356,37 @@ tracing.enable()
 tracing.disable()
 ```
 
+### V8 trace output
+
+V8 can print each garbage collection to stdout instead, with the heap's size
+before and after it:
+
+```sh
+node --trace-gc script.js > v8-trace.txt
+```
+
+Pass `--trace-gc-nvp` in place of `--trace-gc` to print the time of each phase
+of a collection too.
+
+## Trace event CLI flags
+
+| Flag                                | Default                      | Description                                             |
+| ----------------------------------- | ---------------------------- | ------------------------------------------------------- |
+| `--trace-event-categories=<list>`   | —                            | Comma-separated categories that enable tracing when set |
+| `--trace-event-file-pattern=<path>` | `node_trace.${rotation}.log` | Path for the trace, which may use `${pid}`              |
+
+The `devtools.timeline` category records each garbage collection, and
+`disabled-by-default-v8.gc` its phases. The `node.environment` category records
+the process's command line, and `node.fs.async` the path of each file opened, so
+leave both out of a trace you share.
+
 ## Engine optimization tracing
 
 Records what V8 did to each function: when it parsed, compiled, optimized, and
 deoptimized it, which of its property accesses missed an inline cache, and which
 hidden classes it changed. Useful for finding why a function stays slow.
 
-### CLI
+### V8 log
 
 ```sh
 node --log-deopt --log-ic --log-maps --no-log-maps-details --log-function-events --no-log-source-position script.js
@@ -380,7 +394,17 @@ node --log-deopt --log-ic --log-maps --no-log-maps-details --log-function-events
 
 Node.js writes a `*-v8.log` file per thread to the working directory.
 
-#### Flags
+### V8 trace output
+
+V8 can print its optimizations to stdout instead. The output is much smaller
+than the log and contains no source code, but it leaves out parses, inline
+caches, hidden classes, and the line of each function:
+
+```sh
+node --trace-opt --trace-deopt --trace-osr --trace-file-names script.js > v8-trace.txt
+```
+
+## V8 log CLI flags
 
 | Flag                       | Default                   | Description                                                       |
 | -------------------------- | ------------------------- | ----------------------------------------------------------------- |
@@ -407,6 +431,17 @@ Node.js writes a `*-v8.log` file per thread to the working directory.
 
 The log contains the program's source code and the keys of the properties it
 accesses, so review it before you share it.
+
+## V8 trace output CLI flags
+
+| Flag                 | Description                                                        |
+| -------------------- | ------------------------------------------------------------------ |
+| `--trace-gc`         | Print each garbage collection                                      |
+| `--trace-gc-nvp`     | Print each garbage collection with the time of each phase          |
+| `--trace-opt`        | Print each compilation by an optimizing compiler                   |
+| `--trace-deopt`      | Print each deoptimization and its reason                           |
+| `--trace-osr`        | Print each switch to optimized code in the middle of a loop        |
+| `--trace-file-names` | Print each function's file, which tells same-named functions apart |
 
 ## Type check tracing
 

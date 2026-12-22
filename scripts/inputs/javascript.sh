@@ -179,6 +179,19 @@ capture_node_log_ticks() {
     --no-log-source-code --no-log-source-position
 }
 
+capture_node_trace_output() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/node-trace-output"
+  shift 2
+  setup_node "$side" || return 1
+  mkdir -p "$dir" || return 1
+  notice "Printing $* of zod type-check using node ($side)"
+  DOCKER_IMAGE="$NODE_IMAGE" docker_capture "$dir" \
+    "node $* /zod/tsc-run.mjs /zod 1 >/tmp/trace.txt && cp /tmp/trace.txt /out" \
+    -v "$node_proj:/zod:ro" || return 1
+  mv "$dir/trace.txt" "$out"
+}
+
 capture_pprof_cpu() {
   local out=$1 side=$2
   setup_node "$side" || return 1
@@ -401,6 +414,13 @@ for side in base current; do
     capture_node_log_events "$side"
   try emit "$GENERATED_INPUTS/javascript.node.prof.$side.v8.log" \
     capture_node_log_ticks "$side"
+  try emit "$GENERATED_INPUTS/javascript.node.$side.v8-trace.txt" \
+    capture_node_trace_output "$side" --trace-gc --trace-opt --trace-deopt \
+    --trace-osr --trace-file-names
+  # Only a compilation's file name (`node:internal/url`) identifies Node.
+  try emit "$GENERATED_INPUTS/javascript.node.gc.$side.v8-trace.txt" \
+    capture_node_trace_output "$side" --trace-gc-nvp --trace-opt \
+    --trace-file-names
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu.$side.pprof" \
     capture_pprof_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu-lines.$side.pprof" \

@@ -91,10 +91,14 @@ export const V8_ACTIVITY_LABELS: ReadonlyMap<string, string> = new Map([
 export const v8Deoptimization = ({
   kind,
   reason,
+  tier,
   time,
 }: {
   kind: string
   reason: string
+
+  /** The compiler whose code was deoptimized, where the input states it. */
+  tier?: string
   time?: number
 }): TraceInstant => ({
   type: `instant`,
@@ -103,6 +107,7 @@ export const v8Deoptimization = ({
   time,
   attributes: attributesOf({
     reason: reason === UNKNOWN_DEOPTIMIZATION_REASON ? `` : reason,
+    tier,
   }),
 })
 
