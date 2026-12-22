@@ -92,13 +92,13 @@ const checkInput = async (path: string): Promise<Finding[]> => {
 }
 
 /**
- * The texts of the compressed streams the bytes embed, and of the streams
- * those embed in turn. The rules match only the bytes' own printable runs,
- * which a stream embedded in a text input hides.
+ * The texts of the compressed streams and the base64 bodies the bytes embed, and
+ * of those they embed in turn. The rules match only the bytes' own printable
+ * runs, which hide both.
  */
 const embeddedTexts = (bytes: Uint8Array): string[] => {
   const buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
-  if (!EMBEDDED_STREAM_PREFIXES.some(prefix => buffer.includes(prefix))) {
+  if (!EMBEDDED_TEXT_MARKERS.some(marker => buffer.includes(marker))) {
     return []
   }
   const text = new TextDecoder().decode(bytes)
@@ -109,11 +109,14 @@ const embeddedTexts = (bytes: Uint8Array): string[] => {
     ...[...text.matchAll(BASE64_GZIP)].map(([encoded]) =>
       Buffer.from(encoded, `base64`),
     ),
+    ...[...text.matchAll(BASE64_BODY)].map(({ groups }) =>
+      Buffer.from((groups!.before ?? groups!.after)!, `base64`),
+    ),
   ].flatMap(stream => (stream ? streamTexts(stream) : []))
 }
 
 /**
- * The text of a compressed stream and of the streams it embeds, or nothing
+ * The text of a stream, compressed or not, and the texts it embeds, or nothing
  * when the stream fails to decompress, because the rules can read no text of
  * a truncated or lossily stored body.
  */
@@ -128,13 +131,14 @@ const streamTexts = (stream: Uint8Array): string[] => {
 }
 
 /**
- * A prefix of every {@link JSON_BYTE_STRING} or {@link BASE64_GZIP} match, to
- * find in the bytes before decoding them.
+ * Text that every {@link JSON_BYTE_STRING}, {@link BASE64_GZIP}, or
+ * {@link BASE64_BODY} match contains, to find in the bytes before decoding them.
  */
-const EMBEDDED_STREAM_PREFIXES = [
+const EMBEDDED_TEXT_MARKERS = [
   String.raw`\u001`,
   String.raw`\u0004\"M`,
   `H4sI`,
+  `"base64"`,
 ]
 
 /**
@@ -168,6 +172,10 @@ const jsonByteStringBytes = (literal: string): Uint8Array | undefined => {
 
 /** Base64 or base64url text that decodes to a gzip magic. */
 const BASE64_GZIP = /(?<![\w+/-])H4sI[\w+/-]+={0,2}/gu
+
+/** A HAR body that the writer encoded, with its encoding on either side. */
+const BASE64_BODY =
+  /"text"\s*:\s*"(?<before>[\w+/-]+={0,2})"\s*,\s*"encoding"\s*:\s*"base64"|"encoding"\s*:\s*"base64"\s*,\s*"text"\s*:\s*"(?<after>[\w+/-]+={0,2})"/gu
 
 const opaqueFinding = (bytes: Uint8Array): Finding | undefined => {
   const entropy = bytes.length >= MIN_ENTROPY_BYTES ? entropyOf(bytes) : 0
@@ -267,7 +275,7 @@ const headerMatches = (text: string): string[] => {
   const values: string[] = []
   // A HAR header (`"name":"Cookie","value":"…"`) or a raw header line.
   const regex =
-    /"name":"(?<harName>[A-Za-z-]+)","value":"(?<harValue>(?:[^"\\]|\\.)*)"|^(?<rawName>[A-Za-z-]+):[ \t]*(?<rawValue>\S.*)$/gmu
+    /"name"\s*:\s*"(?<harName>[A-Za-z-]+)"\s*,\s*"value"\s*:\s*"(?<harValue>(?:[^"\\]|\\.)*)"|^(?<rawName>[A-Za-z-]+):[ \t]*(?<rawValue>\S.*)$/gmu
   for (const match of text.matchAll(regex)) {
     const groups = match.groups!
     const name = (groups.harName ?? groups.rawName)!.toLowerCase()
