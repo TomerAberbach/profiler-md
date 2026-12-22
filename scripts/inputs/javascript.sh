@@ -334,6 +334,7 @@ run_firefox() {
         wait "$server" || true
       }
       capture cpu js,stackwalk 100
+      cp /tmp/raw.json /out/raw.json
       capture allocations js,stackwalk,jsallocations,nativeallocations 5
     ' --shm-size 2g \
     -e D3_VERSION="${D3_VERSION[$side]}" || return 1
@@ -378,6 +379,8 @@ for side in base current; do
     copy_from_run cpu.json run_firefox "$side"
   try emit "$GENERATED_INPUTS/javascript.firefox.allocations.$side.firefox-profile.json" \
     copy_from_run allocations.json run_firefox "$side"
+  try emit "$GENERATED_INPUTS/javascript.firefox.$side.gecko-profile.json" \
+    copy_from_run raw.json run_firefox "$side"
 done
 
 verify_pairs

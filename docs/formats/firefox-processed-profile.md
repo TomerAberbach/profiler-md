@@ -1,14 +1,13 @@
 # Firefox processed profile
 
 A Firefox processed profile is the JSON format the
-[Firefox Profiler](https://profiler.firefox.com) web app saves and loads.
-Firefox's own profiles reach it through the web app, and other profilers, such
-as [samply](https://github.com/mstange/samply), write it directly.
+[Firefox Profiler](https://profiler.firefox.com) web app saves and loads. Some
+profilers, such as [samply](https://github.com/mstange/samply), write it
+directly.
 
 A profile lists threads, each with a table of samples that reference call
-stacks. Firefox also writes a second, raw form of its profiles, which the web
-app turns into this one. Open a raw profile in the web app and save it from
-there.
+stacks. Firefox itself writes a Gecko profile
+(`profiler-md --help gecko-profile`), which the web app turns into this format.
 
 The output adds up every thread of every process. Where the profiler recorded
 the CPU time a thread spent between two samples, the output reports it beside
