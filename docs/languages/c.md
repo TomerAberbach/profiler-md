@@ -145,7 +145,8 @@ gecko_profile_generator.py -i perf.data > profile.gecko-profile.json
 
 `perf` and simpleperf write a `perf.data` that contains addresses rather than
 function names. See `profiler-md --help perf` for how frames are named and how
-to symbolize them.
+to symbolize them. A caller's offset in a simpleperf recording is already inside
+the call instruction, so resolve it without subtracting 1.
 
 ## Linux perf CLI flags
 
@@ -433,6 +434,9 @@ sudo systing --duration 30 --output profile.systing -- ./program args
 
 # Or attach to a running process
 sudo systing --duration 30 --output profile.systing --pid <pid>
+
+# Or convert an existing trace database
+systing-util convert trace.duckdb --output profile.systing
 ```
 
 #### Flags

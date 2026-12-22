@@ -218,6 +218,9 @@ java '-Xlog:gc*,safepoint:file=gc.log::filecount=0' -jar app.jar
 ./app -XX:+PrintGC 2> gc.log
 ```
 
+The program stops for the whole of a collection, so each is one pause without
+phases.
+
 ## Profiling all events
 
 ### Java Flight Recorder

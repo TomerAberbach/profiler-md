@@ -56,6 +56,8 @@ Node.js writes a `*-v8.log` file per thread to the working directory. The
 `--no-log-source-*` flags leave out the program's source and the positions in
 it, which are most of the file's size and which samples don't use.
 
+Code from Node.js's startup snapshot is `(unknown)`, because V8 doesn't log it.
+
 ### @datadog/pprof
 
 The [`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) package

@@ -63,6 +63,11 @@ py-spy record -f raw --full-filenames -o wall.collapsed --idle -- python script.
 
 Wall-clock time is Tachyon's default mode.
 
+Prefer `--collapsed` to `--pstats`, because a pstats file contains no call
+stacks. Tachyon's locates each function by the lines it was executing. A sample
+in which a function called itself from another of its lines counts twice toward
+the function's total.
+
 ```sh
 # Profile a script
 python -m profiling.sampling run --collapsed -o wall.collapsed script.py
@@ -108,6 +113,9 @@ export covers only the imports. `--show-all` can trim the run the same way.
 By default the export keeps the frames above 1% of the total and folds the rest
 into the self time of the frame that called them.
 
+Prefer `-r speedscope` to `-r pstats`, because a pstats file contains no call
+stacks. pyinstrument's contains times and no counts.
+
 ## Call tracing
 
 Times every function call instead of sampling. Useful for exact call counts and
@@ -117,7 +125,12 @@ each call, so a function called many times looks slower than it is.
 ### cProfile
 
 [`cProfile`](https://docs.python.org/3/library/profile.html) ships with Python,
-and measures wall-clock time. Python 3.15 also names it `profiling.tracing`.
+and measures wall-clock time. Python 3.15 also names it `profiling.tracing`. A
+function's total counts a recursive call once.
+
+Python's `profile` module writes the same format, and measures CPU time. It
+counts the calls from each caller without timing them, so callers and callees
+rank by calls.
 
 #### CLI
 
@@ -142,7 +155,8 @@ profiler.dump_stats("profile.pstats")
 ### yappi
 
 [yappi](https://github.com/sumerc/yappi) traces every thread of the program, and
-names a method with its class. It measures CPU time unless `-c wall` is set.
+names a method with its class. It measures CPU time unless `-c wall` is set. A
+function's total counts a recursive call once.
 
 #### CLI
 
