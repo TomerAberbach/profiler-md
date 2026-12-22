@@ -201,6 +201,21 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
     download: crateDownload(`serde_json`),
   },
   {
+    name: `protobuf`,
+    path: /^\/src\/protobuf\/(?<path>.+)$/u,
+    script: `starlark`,
+    pin: `PROTOBUF_VERSION`,
+    download: clonedRepositoryDownload(`starlark`, `PROTOBUF_REPO`),
+  },
+  {
+    // Each Protobuf version selects the versions of its dependencies, which
+    // Bazel fetches from many archives, and their module files from a registry.
+    name: `protobuf dependencies`,
+    path: /^(?:\/src\/output_base\/external\/(?!bazel_tools\/)|\/modules\/(?=.+\/MODULE\.bazel$))(?<path>.+)$/u,
+    script: `starlark`,
+    pin: `PROTOBUF_VERSION`,
+  },
+  {
     name: `swift-syntax`,
     path: /^\/src\/\.build\/checkouts\/swift-syntax\/(?<path>Sources\/.+\.swift)$/u,
     script: `swift`,
@@ -276,7 +291,6 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
   [`cmake:CURL_TAG`, TRACE_REASON],
   [`python:TORCH_VERSION`, TRACE_REASON],
-  [`starlark:PROTOBUF_VERSION`, TRACE_REASON],
   [`typescript:ZOD_TAG`, TRACE_REASON],
 ])
 

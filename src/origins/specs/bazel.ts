@@ -1,8 +1,10 @@
 import { MEGABYTES_METRIC } from '../../modalities/metrics.ts'
+import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { gcEvents } from '../../modalities/trace/gc.ts'
 import type { TraceEventCategory } from '../../modalities/trace/type.ts'
-import { categorizeGenericEntry } from '../categorize.ts'
-import { matchEntryFromRules } from '../spec.ts'
+import { categorizeGenericEntry, pathCategory } from '../categorize.ts'
+import type { CategoryRule } from '../categorize.ts'
+import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
 
 /**
@@ -37,17 +39,46 @@ const EVENT_MATCH_RULES: EntryMatchRule[] = [
 ]
 
 /**
- * Bazel's `--profile`, which traces a build.
+ * The version of a module in a registry, e.g. the `/0.2.17` of
+ * `https://bcr.bazel.build/modules/rules_cc/0.2.17/MODULE.bazel`. The URL
+ * without it identifies the file across versions. A registry can also be a
+ * directory, given as a `file:` URL, see
+ * https://bazel.build/external/registry#index_registry.
  *
- * Its events have no marker. A trace states the build's output base outside its
- * events, which the Trace Event Format parser passes on as an origin hint.
+ * Bazel evaluates the files of several versions of a module to select one. Once
+ * the rule strips the versions, those files share a match key.
+ */
+const REGISTRY_MODULE_VERSION =
+  /(?<module>\/modules\/[^/]+)\/[^/]+(?=\/MODULE\.bazel$)/u
+
+const LOCATION_MATCH_RULES: EntryMatchRule[] = [
+  OUTPUT_BASE_MATCH_RULE,
+  [REGISTRY_MODULE_VERSION, `$<module>`],
+]
+
+/**
+ * Bazel's `--profile`, which traces a build, and `--starlark_cpu_profile`, which
+ * samples the Starlark code the build evaluates.
+ *
+ * A trace's events have no marker. A trace states the build's output base
+ * outside its events, which the Trace Event Format parser passes on as an origin
+ * hint.
  */
 export const bazelOriginSpec = {
   id: `bazel`,
   title: `Bazel`,
-  formats: [`trace-event`],
-  isMarkerEntry: () => false,
-  categorizeEntry: categorizeGenericEntry,
+  formats: [`trace-event`, `pprof`],
+  isMarkerEntry: entry => bazelOwnCategory(entry) !== undefined,
+  // A record's value is its ticks multiplied by the period, and Bazel records no
+  // count of them.
+  countMetric: () => null,
+  categorizeEntry: entry =>
+    bazelOwnCategory(entry) ??
+    pathCategory(entry, `stdlib`, BAZEL_TOOLS_REPOSITORY) ??
+    pathCategory(entry, `third-party`, DEPENDENCY_SOURCE) ??
+    categorizeGenericEntry(entry),
+  normalizeStackFrame: input =>
+    dropBuiltinPath(moveLabelToLogicalReference(dropExecutingLine(input))),
   categorizeTraceEvent: ({ name, declaredCategories }) => {
     const task = declaredCategories?.find(category =>
       TASK_CATEGORIES.has(category),
@@ -77,8 +108,70 @@ export const bazelOriginSpec = {
   },
   gaugeMetric: gauge =>
     MEMORY_GAUGE.test(gauge) ? MEGABYTES_METRIC : undefined,
-  matchEntry: matchEntryFromRules({ name: EVENT_MATCH_RULES }),
+  matchEntry: matchEntryFromRules({
+    name: EVENT_MATCH_RULES,
+    location: LOCATION_MATCH_RULES,
+  }),
 } as const satisfies OriginSpec
+
+const bazelOwnCategory: CategoryRule = entry =>
+  pathCategory(entry, `stdlib`, BAZEL_OWN_SOURCE)
+
+/**
+ * The files only Bazel writes: the placeholder of a function it implements in
+ * Java, and the Starlark files in its executable.
+ *
+ * Bazel's executable contains the `@bazel_tools` repository too, but a C++
+ * program Bazel built records paths under `external/bazel_tools/` in the
+ * profiles of other profilers.
+ */
+const BAZEL_OWN_SOURCE = /^(?:<builtin>$|\/virtual_builtins_bzl\/)/u
+
+const BAZEL_TOOLS_REPOSITORY = /\/external\/bazel_tools\//u
+
+/**
+ * A file of another module or repository than the project's. Bazel unpacks each
+ * repository a build depends on to `<output base>/external/`. It records a
+ * module's `MODULE.bazel` by the registry's URL, or by its label
+ * (`@@rules_go+//:MODULE.bazel`) where the project overrides the module.
+ *
+ * A project in a directory named `external`, or with a `MODULE.bazel` two
+ * directories below one named `modules`, matches too.
+ */
+const DEPENDENCY_SOURCE =
+  /^@@|\/external\/[^/]+\/|\/modules\/[^/]+\/[^/]+\/MODULE\.bazel$/u
+
+const dropBuiltinPath = placeholderPathNormalizer(new Set([`<builtin>`]))
+
+/**
+ * Bazel records the `MODULE.bazel` of an overridden module by its label, which
+ * as a path would lose a slash. A frame of the file's top-level code, which
+ * Bazel names after the file, loses its name.
+ *
+ * @see https://github.com/bazelbuild/bazel/blob/d104e2e0543f5625d3b15668e9539d5d4740c883/src/main/java/com/google/devtools/build/lib/bazel/bzlmod/ModuleFileFunction.java#L838-L846
+ */
+const moveLabelToLogicalReference = (input: StackFrame): StackFrame => {
+  const { name, definition } = input
+  if (definition?.type !== `file` || !definition.urlOrPath.startsWith(`@@`)) {
+    return input
+  }
+  const { urlOrPath: label, position } = definition
+  return {
+    ...input,
+    name: name === label ? undefined : name,
+    definition: { type: `logical`, name: label, position },
+  }
+}
+
+/**
+ * Bazel records one location per function, whose line is where the function was
+ * when a record first contained it:
+ * https://github.com/bazelbuild/bazel/blob/d104e2e0543f5625d3b15668e9539d5d4740c883/src/main/java/net/starlark/java/eval/CpuProfiler.java#L461-L476
+ */
+const dropExecutingLine = (input: StackFrame): StackFrame => {
+  const { executing: _, ...frame } = input
+  return frame
+}
 
 /**
  * The amounts of memory in use, such as `Memory usage (Bazel)`. Bazel converts

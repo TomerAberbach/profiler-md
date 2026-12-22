@@ -14,6 +14,7 @@ export const pprofFormatSpec = {
     `julia`,
     `ruby`,
     `rust`,
+    `starlark`,
     `swift`,
     `zig`,
   ],

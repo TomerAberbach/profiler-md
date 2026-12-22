@@ -2,6 +2,22 @@
 
 Starlark is the language of Bazel's `BUILD` and `.bzl` files.
 
+## CPU profiling
+
+Samples the CPU time of the Starlark code a Bazel build evaluates. Useful for
+finding the rules and macros that slow down a build's loading and analysis.
+Requires Linux or macOS.
+
+### CLI
+
+```sh
+bazel build --nobuild --starlark_cpu_profile=starlark.pprof //path/to:target
+```
+
+`--nobuild` stops before running the build's actions. Run `bazel shutdown`
+first, because a running Bazel server keeps the results of earlier evaluation
+and evaluates less code.
+
 ## Build tracing
 
 Records the actions, downloads, and Starlark evaluation of a Bazel build, with

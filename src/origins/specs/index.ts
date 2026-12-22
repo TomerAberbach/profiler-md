@@ -94,10 +94,10 @@ export const originSpecs = [
   xdebugOriginSpec,
   dartOriginSpec,
   cmakeOriginSpec,
+  bazelOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,
-  bazelOriginSpec,
   clangOriginSpec,
   dotnetGcdumpOriginSpec,
   tscOriginSpec,

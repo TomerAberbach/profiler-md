@@ -1,7 +1,145 @@
 import { describe, expect, test } from 'vitest'
 import { MEGABYTES_METRIC } from '../../modalities/metrics.ts'
 import type { TraceSpan } from '../../modalities/trace/type.ts'
+import {
+  absoluteEntry,
+  determineOrigin,
+  logicalEntry,
+  relativeEntry,
+} from '../testing.ts'
 import { bazelOriginSpec } from './bazel.ts'
+
+describe(`detection`, () => {
+  test.each([
+    relativeEntry(`glob`, `<builtin>`),
+    absoluteEntry(
+      `cc_proto_aspect`,
+      `file:///virtual_builtins_bzl/common/cc/cc_common_bazel.bzl`,
+    ),
+  ])(`detects Bazel by a function of its own: $name`, entry => {
+    expect(determineOrigin({ format: `pprof`, entries: [entry] })).toBe(`bazel`)
+  })
+
+  test.each([
+    [`a project's Starlark file`, `file:///src/project/rules.bzl`],
+    [
+      `a C++ file of @bazel_tools`,
+      `file:///src/project/external/bazel_tools/tools/cpp/malloc.cc`,
+    ],
+  ])(`does not detect Bazel by %s`, (_, url) => {
+    const entry = absoluteEntry(`f`, url)
+
+    expect(determineOrigin({ format: `pprof`, entries: [entry] })).toBe(
+      `unknown`,
+    )
+  })
+})
+
+describe(`categorizeEntry`, () => {
+  const { categorizeEntry } = bazelOriginSpec
+
+  test.each([
+    [
+      `Bazel's own Starlark file`,
+      absoluteEntry(
+        `f`,
+        `file:///virtual_builtins_bzl/common/cc/cc_common_bazel.bzl`,
+      ),
+      `stdlib`,
+    ],
+    [
+      `@bazel_tools`,
+      absoluteEntry(
+        `f`,
+        `file:///src/output_base/external/bazel_tools/tools/cpp/BUILD`,
+      ),
+      `stdlib`,
+    ],
+    [
+      `a repository the build depends on`,
+      absoluteEntry(
+        `f`,
+        `file:///src/output_base/external/rules_cc+/cc/cc_library.bzl`,
+      ),
+      `third-party`,
+    ],
+    [
+      `a registry's module file`,
+      absoluteEntry(
+        `f`,
+        `https://bcr.bazel.build/modules/rules_cc/0.0.1/MODULE.bazel`,
+      ),
+      `third-party`,
+    ],
+    [
+      `a local registry's module file`,
+      absoluteEntry(
+        `f`,
+        `file:///src/registry/modules/rules_cc/0.0.1/MODULE.bazel`,
+      ),
+      `third-party`,
+    ],
+    [
+      `an overridden module's file`,
+      logicalEntry(`f`, `@@rules_go+//:MODULE.bazel`),
+      `third-party`,
+    ],
+    [
+      `the project's Starlark file`,
+      absoluteEntry(`f`, `file:///src/project/rules.bzl`),
+      `ours`,
+    ],
+    [`no file`, relativeEntry(`glob`), `native`],
+  ])(`categorizes a function in %s`, (_, entry, category) => {
+    expect(categorizeEntry(entry)).toBe(category)
+  })
+})
+
+describe(`normalizeStackFrame`, () => {
+  const { normalizeStackFrame } = bazelOriginSpec
+
+  test(`drops the placeholder file of a function implemented in Java`, () => {
+    expect(
+      normalizeStackFrame({
+        name: `glob`,
+        definition: { type: `file`, urlOrPath: `<builtin>` },
+      }),
+    ).toStrictEqual({ name: `glob` })
+  })
+
+  test(`drops the line a function was first recorded at`, () => {
+    const definition = {
+      type: `file`,
+      urlOrPath: `/src/project/rules.bzl`,
+      position: { line: 3 },
+    } as const
+
+    expect(
+      normalizeStackFrame({ name: `f`, definition, executing: { line: 9 } }),
+    ).toStrictEqual({ name: `f`, definition })
+  })
+
+  test.each([
+    [`a function`, `f`, `f`],
+    [`top-level code`, `@@rules_go+//:MODULE.bazel`, undefined],
+  ])(
+    `moves the label of %s in an overridden module's file to a logical reference`,
+    (_, name, normalizedName) => {
+      const label = `@@rules_go+//:MODULE.bazel`
+      const position = { line: 1 }
+
+      expect(
+        normalizeStackFrame({
+          name,
+          definition: { type: `file`, urlOrPath: label, position },
+        }),
+      ).toStrictEqual({
+        name: normalizedName,
+        definition: { type: `logical`, name: label, position },
+      })
+    },
+  )
+})
 
 describe(`categorizeTraceEvent`, () => {
   const { categorizeTraceEvent } = bazelOriginSpec
@@ -129,6 +267,26 @@ describe(`matchEntry`, () => {
     ],
   ])(`matches an event named after %s`, (_, name, matchedName) => {
     expect(matchEntry({ name })).toStrictEqual({ name: matchedName })
+  })
+
+  test.each([
+    [
+      `registry's module file without the module's version`,
+      `https://bcr.bazel.build/modules/rules_cc/0.2.17/MODULE.bazel`,
+      `https://bcr.bazel.build/modules/rules_cc/MODULE.bazel`,
+    ],
+    [
+      `local registry's module file without the module's version`,
+      `file:///src/registry/modules/rules_cc/0.2.17/MODULE.bazel`,
+      `file:///src/registry/modules/rules_cc/MODULE.bazel`,
+    ],
+    [
+      `file without the output base's hash`,
+      `file:///cache/_bazel_user/0123456789abcdef0123456789abcdef/external/rules_cc+/defs.bzl`,
+      `file:///cache/_bazel_user/external/rules_cc+/defs.bzl`,
+    ],
+  ])(`matches a %s`, (_, url, location) => {
+    expect(matchEntry(absoluteEntry(`f`, url))).toStrictEqual({ location })
   })
 
   test(`matches an event naming a module version by its whole name`, () => {
