@@ -457,7 +457,7 @@ describe(`functions with no line on a diff side`, () => {
 
 test(`a caller's options receive the name and the display name of a function`, () => {
   const task = { type: `logical`, name: `java.util.Task` } as const
-  const received: [string | undefined, string | undefined][] = []
+  const received: [string, string][] = []
 
   convertCallStackProfile(
     {
@@ -470,11 +470,10 @@ test(`a caller's options receive the name and the display name of a function`, (
       observations: [{ values: [], count: 1, frameIndices: [0, 1, 2] }],
     },
     {
-      categorizeFunctions: entries =>
-        entries.map(({ name, displayName }) => {
-          received.push([name, displayName])
-          return `ours`
-        }),
+      categorizeFunction: ({ name, displayName }) => {
+        received.push([name, displayName])
+        return `ours`
+      },
     },
   )
 

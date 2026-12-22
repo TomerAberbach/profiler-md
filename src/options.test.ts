@@ -167,21 +167,6 @@ describe(`normalizeProfileToMdOptions`, () => {
     expect(keysA.nameAndLocation).not.toBe(keysB.nameAndLocation)
   })
 
-  test(`throws when categorizeFunctions returns a category count other than the entry count`, () => {
-    const { categorizeFunctions } = normalizeProfileToMdOptions({
-      categorizeFunctions: () => [`ours`],
-    })
-
-    expect(() =>
-      categorizeFunctions(
-        [relativeEntry(`a`), relativeEntry(`b`)],
-        nodeContext,
-      ),
-    ).toThrow(
-      `categorizeFunctions must return one category per entry, aligned by index, got: 1 categories for 2 entries`,
-    )
-  })
-
   describe(`baseURL`, () => {
     test.each<[string, string | URL, URL]>([
       [`an absolute path`, `/project/src`, new URL(`file:///project/src/`)],

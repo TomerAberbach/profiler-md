@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { profileToMd } from '../src/formats/index.ts'
-import { defaultCategorizeFunctions } from '../src/options.ts'
 import { EXAMPLE_INPUT_DIRECTORY } from './helpers/example-inputs.ts'
 
 /**
@@ -35,18 +34,14 @@ const matchNamesByCategory = (rule: RegExp): Map<string, Set<string>> => {
   const categoryToNames = new Map<string, Set<string>>()
   for (const filename of readdirSync(EXAMPLE_INPUT_DIRECTORY)) {
     profileToMd(readFileSync(join(EXAMPLE_INPUT_DIRECTORY, filename)), {
-      // The categorization option is the only place the pipeline exposes the
-      // entries.
-      categorizeFunctions: (entries, context) => {
-        const categories = defaultCategorizeFunctions(entries, context)
-        for (const [index, { name }] of entries.entries()) {
-          if (rule.test(name)) {
-            const category = categories[index]!
-            const names = categoryToNames.get(category) ?? new Set()
-            categoryToNames.set(category, names.add(name))
-          }
+      // The categorization option is the only place the pipeline exposes every
+      // function.
+      categorizeFunction: ({ name, category }) => {
+        if (rule.test(name)) {
+          const names = categoryToNames.get(category) ?? new Set()
+          categoryToNames.set(category, names.add(name))
         }
-        return categories
+        return category
       },
     })
   }

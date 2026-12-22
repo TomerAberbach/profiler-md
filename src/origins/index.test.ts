@@ -10,15 +10,14 @@ import { relativeEntry } from './testing.ts'
 
 vi.setConfig({ testTimeout: 125_000 })
 
-/**
- * Records the origin `categorizeFunctions` receives into {@link origins}, one
- * entry per profile it is called for.
- */
-const recordOriginOptions = (origins: Origin[]): NormalizedProfileToMdOptions =>
+/** Records each origin `categorizeFunction` receives into {@link origins}. */
+const recordOriginOptions = (
+  origins: Set<Origin>,
+): NormalizedProfileToMdOptions =>
   normalizeProfileToMdOptions({
-    categorizeFunctions: (entries, { origin }) => {
-      origins.push(origin)
-      return entries.map(() => `ours`)
+    categorizeFunction: ({ category }, { origin }) => {
+      origins.add(origin)
+      return category
     },
   })
 
@@ -26,23 +25,23 @@ describe(`origin threading`, () => {
   const nodeInput = (): Uint8Array =>
     readInput(`javascript.node.base.cpuprofile`)
 
-  test(`a detected origin reaches categorizeFunctions`, () => {
-    const origins: Origin[] = []
+  test(`a detected origin reaches categorizeFunction`, () => {
+    const origins = new Set<Origin>()
 
     aggregateInput(nodeInput(), recordOriginOptions(origins))
 
-    expect(origins).toStrictEqual([`node`])
+    expect(origins).toStrictEqual(new Set([`node`]))
   })
 
-  test(`a specified origin reaches categorizeFunctions in place of the detected one`, () => {
-    const origins: Origin[] = []
+  test(`a specified origin reaches categorizeFunction in place of the detected one`, () => {
+    const origins = new Set<Origin>()
 
     aggregateInput(
       { data: nodeInput(), origin: `deno` },
       recordOriginOptions(origins),
     )
 
-    expect(origins).toStrictEqual([`deno`])
+    expect(origins).toStrictEqual(new Set([`deno`]))
   })
 })
 

@@ -20,7 +20,7 @@ import {
 } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
-import { assignCategories } from '../function/index.ts'
+import { categorizeFunctions, sumByCategory } from '../function/index.ts'
 import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
@@ -322,6 +322,7 @@ class FunctionsAggregator {
     this.#computeTotals()
 
     const functions = this.#registry.functions()
+    categorizeFunctions(functions, this.#options, this.#context)
     return {
       type: `call-graph`,
       context: this.#context,
@@ -331,11 +332,7 @@ class FunctionsAggregator {
       hasRecordedTotals: this.#hasRecordedTotals,
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
-      categoryToMetrics: assignCategories(
-        functions,
-        // Runs last, because the option receives every function.
-        this.#options.categorizeFunctions(functions, this.#context),
-      ),
+      categoryToMetrics: sumByCategory(functions),
       functions,
     }
   }
