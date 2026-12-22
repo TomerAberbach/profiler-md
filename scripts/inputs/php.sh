@@ -52,8 +52,8 @@ setup_workload_dir() {
   # The profiling script is one of the sampled frames, and the manifest names
   # the sources composer dumps a classmap for, so both are copied beside the
   # workload rather than read from the repo.
-  cp "$workload_assets"/composer*.json "$workload_assets/profile.php" \
-    "$workload_assets/profile-call-graph.php" "$WORKLOAD_DIR" || return 1
+  cp "$workload_assets"/composer*.json "$workload_assets"/profile*.php \
+    "$WORKLOAD_DIR" || return 1
 
   workload_ready=1
 }
@@ -116,7 +116,7 @@ for side in base current; do
   done
 done
 
-# XHProf and Xdebug run under PHP 8.4, which names a closure by the
+# XHProf, Xdebug, and memprof run under PHP 8.4, which names a closure by the
 # function that defines it.
 PHP_8_4_IMAGE="php:8.4.28-cli-trixie"
 XHPROF_VERSION="2.3.10"
@@ -135,7 +135,8 @@ BUILD_EXTENSION='
   export DEBIAN_FRONTEND=noninteractive
 
   apt-get update -qq
-  apt-get install -y -qq --no-install-recommends $PHPIZE_DEPS >/dev/null
+  apt-get install -y -qq --no-install-recommends $PHPIZE_DEPS ${EXTENSION_PACKAGES:-} \
+    >/dev/null
 
   mkdir /extension
   tar -xzf /out/extension.tgz -C /extension --strip-components=1
@@ -226,6 +227,31 @@ run_xdebug() {
     -e COMPOSER_ALLOW_XDEBUG=1 -e COMPOSER_ALLOW_SUPERUSER=1
 }
 
+MEMPROF_VERSION="3.1.0"
+MEMPROF_SHA256="231c8866fc86001659e98b0230d4a19799fd5a3621e8e709f490ea0e9cb7a48f"
+
+MEMPROF_SCRIPT="$BUILD_EXTENSION"'
+  cp -r /mounted-workload "$WORKLOAD_DIR"
+  MEMPROF_PROFILE=1 php -d extension=memprof -d memory_limit=-1 \
+    "$WORKLOAD_DIR/profile-memory.php" /out/memprof.callgrind \
+    "$WORKLOAD_DIR/composer" "$WORKLOAD_DIR"
+'
+
+# run function for copy_from_run: $1=dir  $2=side
+run_memprof() {
+  local dir=$1 side=$2
+  setup_workload "$side" || return 1
+  fetch_asset "memprof $MEMPROF_VERSION" \
+    "https://pecl.php.net/get/memprof-$MEMPROF_VERSION.tgz" \
+    "$MEMPROF_SHA256" "$dir/extension.tgz" || return 1
+
+  notice "Profiling composer dump-autoload using memprof ($side)"
+  DOCKER_IMAGE="$PHP_8_4_IMAGE" docker_capture "$dir" "$MEMPROF_SCRIPT" \
+    -v "$WORKLOAD_DIR:/mounted-workload:ro" \
+    -e EXTENSION_DIR=. -e EXTENSION_PACKAGES=libjudy-dev \
+    -e WORKLOAD_DIR="$WORKLOAD_DIR"
+}
+
 for side in base current; do
   try emit "$GENERATED_INPUTS/php.xhprof.$side.xhprof" \
     copy_from_run xhprof.xhprof run_xhprof "$side"
@@ -237,6 +263,8 @@ for side in base current; do
     copy_from_run tideways-alloc.xhprof run_tideways "$side"
   try emit "$GENERATED_INPUTS/php.xdebug.$side.callgrind" \
     copy_from_run xdebug.callgrind run_xdebug "$side"
+  try emit "$GENERATED_INPUTS/php.memprof.$side.callgrind" \
+    copy_from_run memprof.callgrind run_memprof "$side"
 done
 
 verify_pairs

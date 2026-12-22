@@ -76,6 +76,7 @@ php.excimer.wall-maxdepth-16.collapsed	74	74	74	100.0%	100.0%
 php.excimer.wall-maxdepth-16.speedscope.json	74	74	74	100.0%	100.0%
 php.excimer.wall.collapsed	70	71	70	100.0%	100.0%
 php.excimer.wall.speedscope.json	70	70	70	100.0%	100.0%
+php.memprof.callgrind	486	486	486	100.0%	100.0%
 php.tideways.alloc.xhprof	348	350	348	100.0%	99.9%
 php.tideways.xhprof	348	350	348	100.0%	100.0%
 php.xdebug.callgrind	487	487	487	100.0%	100.0%

@@ -66,7 +66,8 @@ const PHP_INTERNAL_FILE = `php:internal`
 /**
  * Shortens the name of a file's top-level code, which contains the statement
  * that ran the file and the file itself (`require_once::/srv/app/Report.php`),
- * to the statement.
+ * to the statement. memprof separates the two with a space, and names the code
+ * the program starts in `main`.
  */
 export const dropIncludedFile = (frame: StackFrame): StackFrame => {
   const groups = INCLUDED_FILE.exec(frame.name ?? ``)?.groups
@@ -78,7 +79,7 @@ export const dropIncludedFile = (frame: StackFrame): StackFrame => {
 }
 
 const INCLUDED_FILE =
-  /^(?<statement>(?:include|require)(?:_once)?)::(?<file>.+)$/su
+  /^(?<statement>(?:include|require)(?:_once)?|main)(?:::| )(?<file>.+)$/su
 
 /**
  * Like {@link splitPhpQualifier}, and moves the line that PHP packs into a
@@ -104,12 +105,9 @@ export const splitPhpFunctionName = (frame: StackFrame): StackFrame => {
   // A closure defined in other closures contains the name of each one.
   const scope = closure.groups!.scope!.replaceAll(CLOSURE_NESTING, ``)
   if (FILE_PATH.test(scope)) {
-    const name = frame
-      .name!.replace(`:${scope}`, ``)
-      .replaceAll(CLOSURE_LINE, `}`)
     return {
       ...frame,
-      name: unlocatedClosureName(name),
+      name: locationlessClosureName(frame.name!, scope),
       definition: { type: `file`, urlOrPath: scope, position },
     }
   }
@@ -126,6 +124,39 @@ export const splitPhpFunctionName = (frame: StackFrame): StackFrame => {
     definition: { type: `logical`, name: definingClass, position },
   }
 }
+
+/**
+ * Moves the line that PHP packs into a closure's name since 8.4 into its
+ * definition, for a profiler that records the file of every function.
+ *
+ * The line is in that file, because PHP compiles a closure with the function or
+ * the file that defines it.
+ */
+export const movePhpClosureLine = (frame: StackFrame): StackFrame => {
+  const { name, definition } = frame
+  if (definition?.type !== `file` || !name?.includes(`{closure:`)) {
+    return frame
+  }
+  const line = LAST_CLOSURE_LINE.exec(name)?.groups!.line
+  return line === undefined
+    ? frame
+    : {
+        ...frame,
+        name: locationlessClosureName(name, definition.urlOrPath),
+        definition: { ...definition, position: { line: Number(line) } },
+      }
+}
+
+const LAST_CLOSURE_LINE = /:(?<line>\d+)\}$/u
+
+/** The name of a closure without its lines or the {@link file} defining it. */
+const locationlessClosureName = (
+  name: string,
+  file: string,
+): string | undefined =>
+  unlocatedClosureName(
+    name.replace(`:${file}`, ``).replaceAll(CLOSURE_LINE, `}`),
+  )
 
 /**
  * Drops the name of a closure from a name already without the closure's file and

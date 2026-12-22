@@ -15,6 +15,7 @@ import { goOriginSpec } from './go.ts'
 import { gperftoolsOriginSpec } from './gperftools.ts'
 import { jdkOriginSpec } from './jdk.ts'
 import { leanOriginSpec } from './lean.ts'
+import { memprofOriginSpec } from './memprof.ts'
 import { memrayOriginSpec } from './memray.ts'
 import { nixOriginSpec } from './nix.ts'
 import { nodePprofOriginSpec } from './node-pprof.ts'
@@ -95,6 +96,7 @@ export const originSpecs = [
   valgrindOriginSpec,
   dhatRsOriginSpec,
   memrayOriginSpec,
+  memprofOriginSpec,
   profileOriginSpec,
   yappiOriginSpec,
   ghcOriginSpec,

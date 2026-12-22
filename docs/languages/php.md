@@ -128,6 +128,30 @@ profile can exceed the memory the program used.
 Composer restarts itself without Xdebug. Set `COMPOSER_ALLOW_XDEBUG=1` to
 profile it.
 
+## Memory profiling
+
+Records the memory a program still holds when the profile is written, and the
+functions that allocated it. Useful for finding leaks.
+
+### memprof
+
+[memprof](https://github.com/arnaud-lb/php-memory-profiler) profiles a program
+that runs with the `MEMPROF_PROFILE` environment variable set:
+
+```sh
+MEMPROF_PROFILE=1 php -d extension=memprof program.php
+```
+
+Write the profile where the program should hold little memory:
+
+```php
+<?php
+memprof_dump_callgrind(fopen('memory.callgrind', 'w'));
+```
+
+Set `MEMPROF_PROFILE=dump_on_limit` to write the profile to `/tmp` when the
+program reaches its memory limit.
+
 ## Profiling an existing program
 
 To profile a program without editing it, point `auto_prepend_file` at a
