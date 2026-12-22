@@ -18,6 +18,21 @@ modalities
 └── trace/gc.ts           # A shared trace event constructor: one per event several formats record, so each names its category, attributes, and gauges alike
 ```
 
+## Choosing a modality
+
+- Choose a format's modality by the output its data could have. List the
+  rankings, breakdowns, summaries, and visualizations the format would show if
+  it had a modality of its own, and ask of each whether it would make sense in
+  the closest existing modality. Use the existing modality when its output is
+  about as good, or would be once improved with what makes sense there. Add a
+  modality when the output would still be much worse
+- NEVER choose a modality because the data fits its parsed type. Any timed data
+  fits a trace, and a trace of nothing but function calls hides the callers,
+  callees, and locations that a call graph shows
+- Choose per origin where a format's origins record different things. The Trace
+  Event Format's function calls from VizTracer convert to a call stack profile,
+  and the events of its other origins to a trace
+
 ## Aggregating
 
 - NEVER sort, filter by `topN`, or apply any other formatting logic

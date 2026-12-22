@@ -3,7 +3,7 @@ name: new-modality
 description: |
   Implement a new modality end-to-end: aggregated form, modality module,
   registration, tests, and docs. Use when asked to add a modality, or
-  when a format fits none of the supported modalities.
+  when a format's output would be much worse in every supported modality.
 argument-hint: '[modality name, motivating format, issue link, or guidance]'
 ---
 
@@ -16,8 +16,8 @@ $ARGUMENTS
 # Principles
 
 - A modality is a data structure a format captures, defined by its aggregated
-  form and Markdown output, not by any single format. Add one only when a
-  format's data can't aggregate into an existing modality's form
+  form and Markdown output, not by any single format. Decide whether a format
+  needs one as `src/modalities/CLAUDE.md` describes under "Choosing a modality"
 
 - Mirror the existing modalities' pipelines: per-format code only parses to the
   modality's uniform parsed type; aggregation, categorization, diffing, and
@@ -28,8 +28,10 @@ $ARGUMENTS
 ## Design
 
 1. Define the modality: what its inputs contain, its aggregated form, and what
-   its Markdown tables show. If an existing modality can represent it, STOP and
-   explain why none is needed
+   its Markdown tables show. Compare that output with the closest existing
+   modality's. If that modality's output is about as good, or would be once
+   improved, STOP and explain why no new modality is needed, with the
+   improvements it needs
 
 2. Decide:
    - The uniform parsed type: what a format's `parse` produces so aggregation,
