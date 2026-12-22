@@ -47,3 +47,20 @@ test(`accepts an input with no sensitive data`, () => {
 
   expect(status).toBe(0)
 })
+
+test(`accepts the version in a browser's user agent`, () => {
+  const { status } = checkInput(
+    Buffer.from(
+      `Mozilla/5.0 (X11; Linux x86_64) Chrome/160.0.0.0 Safari/537.36`,
+    ),
+  )
+
+  expect(status).toBe(0)
+})
+
+test(`rejects a public IPv4 address`, () => {
+  const { status, stderr } = checkInput(Buffer.from(`connected to 160.1.2.3`))
+
+  expect(stderr).toContain(`ipv4: a public IPv4 address\n    160.1.2.3\n`)
+  expect(status).toBe(1)
+})
