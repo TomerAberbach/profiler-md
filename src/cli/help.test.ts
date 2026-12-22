@@ -6,6 +6,7 @@ import type { Code, Nodes } from 'mdast'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { formats } from '../formats/index.ts'
+import { nodeText } from '../helpers/markdown.ts'
 import { parseMd } from '../helpers/testing.ts'
 import {
   getBriefHelpText,
@@ -165,6 +166,20 @@ test.each(helpTopicDocs)(`docs/%s exists`, doc => {
   expect(existsSync(docsPath(doc))).toBe(true)
 })
 
+test.each(formats)(
+  `docs/formats/%s.md has the sections of a format doc in order`,
+  format => {
+    const doc = readFileSync(docsPath(`formats`, `${format}.md`), `utf8`)
+
+    const sections = sectionHeadings(doc)
+
+    expect([
+      [`Contents`, `Conversion`, `Reading the output`, `Files`],
+      [`Contents`, `Conversion`, `Files`],
+    ]).toContainEqual(sections)
+  },
+)
+
 test.each(helpTopicDocs)(`docs/%s highlights every code fence`, async doc => {
   const fences = await highlightFences(readFileSync(docsPath(doc), `utf8`))
 
@@ -174,6 +189,11 @@ test.each(helpTopicDocs)(`docs/%s highlights every code fence`, async doc => {
     ),
   ).toStrictEqual([])
 })
+
+const sectionHeadings = (markdown: string): string[] =>
+  parseMd(markdown).children.flatMap(node =>
+    node.type === `heading` && node.depth === 2 ? nodeText(node) : [],
+  )
 
 test(`a fence rule added to the Markdown grammar applies beside a grammar that embeds Markdown`, async () => {
   const fences = await highlightFences(
