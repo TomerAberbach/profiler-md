@@ -26,9 +26,8 @@ instructions, page faults).
 
 `perf` records no symbol tables for the programs it samples, because
 `perf report` reads the recorded program and its shared libraries off the
-machine that recorded them. This tool reads no symbol tables, so it resolves an
-address no further than the mapped file it fell in. Every frame is one address,
-named by its offset into that file and located at the file's path, the same form
+machine that recorded them. Every frame is one address, named by its offset into
+the mapped file that contains it and located at the file's path, the same form
 `perf script` prints for a frame it cannot symbolize. An address in memory a
 program obtained without a file (an `//anon` mapping) is located at that name
 and categorized as JIT code.

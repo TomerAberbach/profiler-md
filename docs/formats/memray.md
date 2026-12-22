@@ -26,5 +26,4 @@ allocation rather than per sample.
 
 ## Files
 
-Files use the `.bin` extension. This tool reads capture versions 12 and 13,
-written by memray 1.19 and 1.20.
+Files use the `.bin` extension.
