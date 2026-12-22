@@ -69,6 +69,20 @@ describe(`origin hint`, () => {
       expected: `perf`,
     },
     {
+      scenario: `simpleperf, by the categories its script writes`,
+      categories: [
+        { name: `User` },
+        { name: `Kernel` },
+        { name: `Native` },
+        { name: `DEX` },
+        { name: `OAT` },
+        { name: `Off-CPU` },
+        { name: `Other` },
+        { name: `JIT` },
+      ],
+      expected: `simpleperf`,
+    },
+    {
       scenario: `nothing for the categories of another profiler`,
       categories: [{ name: `User` }, { name: `Kernel` }, { name: `Native` }],
       expected: undefined,

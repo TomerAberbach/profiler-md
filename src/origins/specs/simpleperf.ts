@@ -9,11 +9,13 @@ import type { OriginSpec } from '../spec.ts'
  * Markerless in its frame data like the `perf` origin, since both record
  * addresses and the files they were mapped from. The parser detects it from the
  * feature sections simpleperf adds to the format, which it numbers from a range
- * Linux's `perf` leaves free.
+ * Linux's `perf` leaves free. Its `gecko_profile_generator.py` script converts a
+ * recording to a Gecko profile, which the parser detects from the profile's
+ * metadata.
  */
 export const simpleperfOriginSpec = {
   id: `simpleperf`,
-  formats: [`perf`],
+  formats: [`perf`, `gecko-profile`],
   isMarkerEntry: () => false,
   categorizeEntry: categorizeLinuxEntry,
   matchEntry: nativeMatchEntry,

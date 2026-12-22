@@ -370,13 +370,11 @@ fetch_simpleperf() {
     "$SIMPLEPERF_URL" "$SIMPLEPERF_B64_SHA256" "$SIMPLEPERF_B64"
 }
 
-# capture_fn for emit: $1=out  $2=side
+# run function for copy_from_run: $1=dir  $2=side
 #   simpleperf writes perf.data with the feature sections the parser detects
 #   its origin by.
-capture_simpleperf() {
-  local out=$1 side=$2
-  local dir="$WORKDIR/c-simpleperf-$side"
-  mkdir -p "$dir" || return 1
+run_simpleperf() {
+  local dir=$1 side=$2
   fetch_simpleperf || return 1
   base64 -d "$SIMPLEPERF_B64" >"$dir/simpleperf" || return 1
   chmod +x "$dir/simpleperf" || return 1
@@ -415,9 +413,64 @@ capture_simpleperf() {
       /out/simpleperf record -f 999 -e cpu-clock --call-graph fp \
         -o /out/cpu.perf.data -- "$ZSTD" -19 -T1 -f -q "$INPUT" -o /dev/null
       rm /out/simpleperf
-    ' --privileged || return 1
+    ' --privileged
+}
 
-  cp "$dir/cpu.perf.data" "$out" || return 1
+# simpleperf's Gecko profile script, and the files it loads. Android builds the
+# library for x86-64 hosts alone.
+declare -A SIMPLEPERF_SCRIPT_B64_SHA256=(
+  [gecko_profile_generator.py]="16f52f5cb8869a3a61bf52a6dd617fb22cd4e49296396244aeda2077359ec037"
+  [simpleperf_report_lib.py]="7a7a057b9da28aadf3a84d87a4018a8529c956bf142fbc4c25cb95e01acd9337"
+  [simpleperf_utils.py]="7282c11a9a123be5ee0341620019e3e46fa12327f766085b02120ab24f95463e"
+  [etm_types.py]="8202c9404fadc78d4bebdb8fa6f2ad5bd42f61163d8a6c5bc95e524c2f2e08f1"
+  [bin/linux/x86_64/libsimpleperf_report.so]="5b3e81bfdd8bab53f4e7872f01b2f67b9fa9518bd6a276e46a7fc0ae8f3dbcd0"
+)
+
+# capture_fn for emit: $1=out  $2=side
+capture_simpleperf_gecko() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/c-simpleperf-gecko-$side"
+  local file
+  for file in "${!SIMPLEPERF_SCRIPT_B64_SHA256[@]}"; do
+    fetch_asset "simpleperf's $file" \
+      "https://android.googlesource.com/platform/system/extras/+/refs/tags/$SIMPLEPERF_TAG/simpleperf/scripts/$file?format=TEXT" \
+      "${SIMPLEPERF_SCRIPT_B64_SHA256[$file]}" "$WORKDIR/simpleperf-scripts/$file.b64" || return 1
+    mkdir -p "$dir/scripts/$(dirname "$file")" || return 1
+    base64 -d "$WORKDIR/simpleperf-scripts/$file.b64" >"$dir/scripts/$file" || return 1
+  done
+  copy_from_run "$dir/cpu.perf.data" cpu.perf.data run_simpleperf "$side" || return 1
+
+  notice "Converting the simpleperf recording to a Gecko profile ($side)"
+  DOCKER_IMAGE="python:3.13-slim" DOCKER_PLATFORM="linux/amd64" docker_capture "$dir" '
+      # simpleperf records the version of Android as an empty string outside
+      # Android, and its own reader rejects a property with no value, so this
+      # removes those properties from the section of them (feature 129).
+      python - /out/cpu.perf.data <<"EOF"
+import struct, sys
+
+with open(sys.argv[1], "r+b") as file:
+    data = bytearray(file.read())
+    data_offset, data_size = struct.unpack_from("<QQ", data, 40)
+    features = int.from_bytes(data[72:104], "little")
+    index = (features & ((1 << 129) - 1)).bit_count()
+    descriptor = data_offset + data_size + 16 * index
+    offset, size = struct.unpack_from("<QQ", data, descriptor)
+    strings = data[offset : offset + size].split(b"\0")[:-1]
+    properties = b"".join(
+        key + b"\0" + value + b"\0"
+        for key, value in zip(strings[::2], strings[1::2])
+        if value
+    )
+    data[offset : offset + len(properties)] = properties
+    struct.pack_into("<Q", data, descriptor + 8, len(properties))
+    file.seek(0)
+    file.write(data)
+EOF
+      python /out/scripts/gecko_profile_generator.py -i /out/cpu.perf.data \
+        >/out/cpu.gecko-profile.json
+    ' --network none || return 1
+
+  cp "$dir/cpu.gecko-profile.json" "$out"
 }
 
 # capture_fn for emit: $1=out  $2=side
@@ -531,7 +584,9 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.valgrind.pages.$side.massif" copy_from_run pages.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.gecko-profile.json" capture_perf_gecko "$side"
-  try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
+  try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" \
+    copy_from_run cpu.perf.data run_simpleperf "$side"
+  try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.gecko-profile.json" capture_simpleperf_gecko "$side"
   try emit "$GENERATED_INPUTS/c.samply.$side.firefox-profile.json" capture_samply "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"
   try emit "$GENERATED_INPUTS/c.sample.$side.sample.txt"     capture_sample "$side"
