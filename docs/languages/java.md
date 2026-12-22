@@ -192,7 +192,7 @@ Logs each collection with its cause, its pauses and phases, and the heap in use
 before and after it. Useful for finding long pauses, frequent collections, and a
 heap that grows from one collection to the next.
 
-### CLI
+### HotSpot
 
 ```sh
 # Log collections from startup
@@ -204,20 +204,18 @@ jcmd <pid> VM.log what='gc*,safepoint' output=file=gc.log
 
 `safepoint` adds how long every thread took to stop for each pause.
 
-#### Flags
-
-| Flag             | Default | Description                                                       |
-| ---------------- | ------- | ----------------------------------------------------------------- |
-| `-Xlog:gc`       | off     | Log one line per pause and collection, without its phases         |
-| `-Xlog:gc*`      | off     | Also log the phases, the CPU time, and the metaspace              |
-| `:file=<path>`   | —       | Output filename (`%p` expands to the PID)                         |
-| `:filecount=<n>` | `5`     | Older files to keep. Set to `0` to keep the whole log in one file |
-
 `-Xlog` starts a new file every 20 MB by default and overwrites the oldest of
 five, so pass `filecount=0` for a long run:
 
 ```sh
 java '-Xlog:gc*,safepoint:file=gc.log::filecount=0' -jar app.jar
+```
+
+### GraalVM Native Image
+
+```sh
+# Write the log, which goes to standard error, to a file
+./app -XX:+PrintGC 2> gc.log
 ```
 
 ## Profiling all events
@@ -242,6 +240,15 @@ dominate the recording.
 ```sh
 asprof --all --nofree -d 30 -f all.jfr <pid>
 ```
+
+## HotSpot GC log CLI flags
+
+| Flag             | Default | Description                                                       |
+| ---------------- | ------- | ----------------------------------------------------------------- |
+| `-Xlog:gc`       | off     | Log one line per pause and collection, without its phases         |
+| `-Xlog:gc*`      | off     | Also log the phases, the CPU time, and the metaspace              |
+| `:file=<path>`   | —       | Output filename (`%p` expands to the PID)                         |
+| `:filecount=<n>` | `5`     | Older files to keep. Set to `0` to keep the whole log in one file |
 
 ## async-profiler CLI flags
 

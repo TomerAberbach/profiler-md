@@ -301,11 +301,11 @@ Formats:
 Origins:
   async-profiler, bun, chrome, clang, cprofile, dart, deno, dhat-rs,
   dotnet-gcdump, dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools,
-  jdk, lean, memprof, memray, nix, node, node-pprof, perf, powershell-profiler,
-  pprof-jl, pprof-rs, profile, profile-jl, py-spy, pyinstrument, pytorch, rbspy,
-  rocq, safari, sample, samply, simpleperf, stackprof, systing, tachyon,
-  tideways, tsc, unknown, valgrind, vernier, viztracer, wasmtime, xdebug,
-  xhprof, yappi
+  jdk, lean, memprof, memray, native-image, nix, node, node-pprof, perf,
+  powershell-profiler, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
+  pyinstrument, pytorch, rbspy, rocq, safari, sample, samply, simpleperf,
+  stackprof, systing, tachyon, tideways, tsc, unknown, valgrind, vernier,
+  viztracer, wasmtime, xdebug, xhprof, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -457,7 +457,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 202 examples</b></summary>
+<summary><b>Browse 203 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -511,7 +511,7 @@ the diff between them.
 <tr><td>pprof threadcreate</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/go.go.threadcreate.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/go.go.threadcreate.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/go.go.threadcreate.diff.pprof.md">diff</a></td></tr>
 <tr><td rowspan="2" align="center"><a href="docs/languages/haskell.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/haskell/haskell-original.svg" alt="Haskell" width="32" height="32" /><br /><sub><b>Haskell</b></sub></a></td><td>GHC</td><td><a href="docs/formats/ghc-eventlog.md">GHC&nbsp;eventlog</a></td><td><a href="examples/output/haskell.ghc.base.eventlog.md">base</a>&nbsp;·&nbsp;<a href="examples/output/haskell.ghc.current.eventlog.md">current</a>&nbsp;·&nbsp;<a href="examples/output/haskell.ghc.diff.eventlog.md">diff</a></td></tr>
 <tr><td>GHC</td><td><a href="docs/formats/ghc-json-profile.md">GHC&nbsp;JSON&nbsp;profile</a></td><td><a href="examples/output/haskell.ghc.base.prof.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/haskell.ghc.current.prof.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/haskell.ghc.diff.prof.json.md">diff</a></td></tr>
-<tr><td rowspan="65" align="center"><a href="docs/languages/java.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg" alt="Java" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/kotlin/kotlin-original.svg" alt="Kotlin" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/groovy/groovy-original.svg" alt="Groovy" width="32" height="32" /><br /><sub><b>Java⁠/⁠Kotlin⁠/⁠Groovy</b></sub></a></td><td>Groovy async-profiler alloc</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/groovy.async-profiler.alloc.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.diff.collapsed.md">diff</a></td></tr>
+<tr><td rowspan="66" align="center"><a href="docs/languages/java.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg" alt="Java" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/kotlin/kotlin-original.svg" alt="Kotlin" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/groovy/groovy-original.svg" alt="Groovy" width="32" height="32" /><br /><sub><b>Java⁠/⁠Kotlin⁠/⁠Groovy</b></sub></a></td><td>Groovy async-profiler alloc</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/groovy.async-profiler.alloc.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Groovy async-profiler alloc (dot)</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/groovy.async-profiler.alloc-dot.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc-dot.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc-dot.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Groovy async-profiler CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/groovy.async-profiler.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Groovy async-profiler CPU (dot)</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/groovy.async-profiler.cpu-dot.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.cpu-dot.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.cpu-dot.diff.collapsed.md">diff</a></td></tr>
@@ -537,6 +537,7 @@ the diff between them.
 <tr><td>Java JDK shenandoah-gc</td><td><a href="docs/formats/hotspot-gc-log.md">HotSpot&nbsp;GC&nbsp;log</a></td><td><a href="examples/output/java.jdk.shenandoah-gc.base.gc.log.md">base</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.shenandoah-gc.current.gc.log.md">current</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.shenandoah-gc.diff.gc.log.md">diff</a></td></tr>
 <tr><td>Java JDK z-gc</td><td><a href="docs/formats/hotspot-gc-log.md">HotSpot&nbsp;GC&nbsp;log</a></td><td><a href="examples/output/java.jdk.z-gc.base.gc.log.md">base</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.z-gc.current.gc.log.md">current</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.z-gc.diff.gc.log.md">diff</a></td></tr>
 <tr><td>Java JDK z-generational-gc</td><td><a href="docs/formats/hotspot-gc-log.md">HotSpot&nbsp;GC&nbsp;log</a></td><td><a href="examples/output/java.jdk.z-generational-gc.base.gc.log.md">base</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.z-generational-gc.current.gc.log.md">current</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.z-generational-gc.diff.gc.log.md">diff</a></td></tr>
+<tr><td>Java GraalVM Native Image</td><td><a href="docs/formats/hotspot-gc-log.md">HotSpot&nbsp;GC&nbsp;log</a></td><td><a href="examples/output/java.native-image.base.gc.log.md">base</a>&nbsp;·&nbsp;<a href="examples/output/java.native-image.current.gc.log.md">current</a>&nbsp;·&nbsp;<a href="examples/output/java.native-image.diff.gc.log.md">diff</a></td></tr>
 <tr><td>Java JDK</td><td><a href="docs/formats/hprof.md">HPROF</a></td><td><a href="examples/output/java.jdk.base.hprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.current.hprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/java.jdk.diff.hprof.md">diff</a></td></tr>
 <tr><td>Groovy async-profiler all</td><td><a href="docs/formats/jfr.md">JFR</a></td><td><a href="examples/output/groovy.async-profiler.all.base.jfr.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.all.current.jfr.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.all.diff.jfr.md">diff</a></td></tr>
 <tr><td>Groovy async-profiler alloc</td><td><a href="docs/formats/jfr.md">JFR</a></td><td><a href="examples/output/groovy.async-profiler.alloc.base.jfr.md">base</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.current.jfr.md">current</a>&nbsp;·&nbsp;<a href="examples/output/groovy.async-profiler.alloc.diff.jfr.md">diff</a></td></tr>

@@ -87,7 +87,8 @@ export class HotspotGcLogBuilder {
         recordingStart: this.#recordingEnd === undefined ? undefined : 0,
         recordingEnd: this.#recordingEnd,
         threads: this.#threads,
-        events: this.#events(),
+        // Origin detection reads the events before aggregation does.
+        events: { [Symbol.iterator]: () => this.#events() },
       },
     ]
   }
@@ -325,7 +326,7 @@ export class HotspotGcLogBuilder {
     this.#safepointOperation = undefined
   }
 
-  *#events(): Iterable<TraceEvent | TraceReading> {
+  *#events(): Generator<TraceEvent | TraceReading> {
     yield* this.#others
 
     const parentToChildren = new Map<GcSpan | undefined, GcSpan[]>()
