@@ -11,9 +11,21 @@
 
 ## Format docs
 
-- State what the format records, what it converts to, and how to read it. Leave
-  out everything else (e.g. how the parser reads a record). Compare the doc's
-  length with the other format docs
+- Open with what the format is, who defines it, and a link to its specification,
+  then write these sections in order:
+  - `## Contents`: what a file records. Leave out how the file encodes it
+  - `## Conversion`: what a file converts to, how many of each, and their
+    metrics
+  - `## Reading the output`: what a count or a value means, and what could
+    mislead a reader. Omit the section when there is nothing to state
+  - `## Files`: the extensions or names files use
+- Leave out everything else (e.g. how the parser reads a record). Compare the
+  doc's length with the other format docs
+- Name no origin but the format's canonical origin. Describe how another
+  origin's output differs in the docs of the languages it profiles, beside its
+  instructions. When adding an origin, change a format doc only where the format
+  now converts to something its doc omits, and state that without naming the
+  origin
 
 ## Language docs
 
