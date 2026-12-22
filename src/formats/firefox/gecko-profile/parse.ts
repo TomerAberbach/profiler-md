@@ -1,6 +1,7 @@
 import {
   isArray,
   isNumber,
+  isString,
   isUnknown,
   object,
 } from '../../../helpers/decode.ts'
@@ -41,6 +42,9 @@ const isGeckoProcess = object({
     profilingEndTime: isUnknown,
 
     sampleUnits: isUnknown,
+
+    /** The {@link isCategory} of each kind of code. */
+    categories: isUnknown,
 
     /** The {@link hasFeatures} the profiler ran with. */
     configuration: isUnknown,
@@ -104,6 +108,7 @@ export const parseGeckoProfile = (
   )
   const sampled = sampledProfile(sources, meta.sampleUnits)
   const duration = recordedDuration(meta, sources)
+  const originHint = originHintOf(meta.categories)
   return [
     {
       type: `call-stack-profile`,
@@ -112,6 +117,7 @@ export const parseGeckoProfile = (
       countMetric: sampled.countMetric,
       ...(duration !== undefined && { duration }),
       observations: observations(sampled, recordTally),
+      originHint,
     },
   ]
 }
@@ -251,3 +257,26 @@ const allocationFeatureCount = (configuration: unknown): number =>
 const hasFeatures = object({ features: isArray })
 
 const ALLOCATION_FEATURES = [`jsallocations`, `nativeallocations`]
+
+/**
+ * Returns `perf` for a profile with the categories `User` and `Kernel` alone,
+ * which the script `perf` includes writes.
+ *
+ * Firefox writes more categories, and so does simpleperf's script, whose
+ * metadata is otherwise alike.
+ *
+ * @see https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py
+ */
+const originHintOf = (categories: unknown): string | undefined =>
+  isArray(categories) &&
+  categories.length === PERF_CATEGORIES.length &&
+  categories.every(
+    (category, index) =>
+      isCategory(category) && category.name === PERF_CATEGORIES[index],
+  )
+    ? `perf`
+    : undefined
+
+const isCategory = object({ name: isString })
+
+const PERF_CATEGORIES = [`User`, `Kernel`]

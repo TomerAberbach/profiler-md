@@ -64,3 +64,11 @@ samples' periods.
 ```sh
 perf script -i perf.data -F -period | stackcollapse-perf.pl > profile.collapsed
 ```
+
+`perf` 6.6 or later, built with Python support, can instead convert the
+`perf.data` file in the working directory to a Gecko profile, which this tool
+also reads.
+
+```sh
+perf script report gecko --save-only=profile.gecko-profile.json
+```

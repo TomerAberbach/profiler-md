@@ -10,7 +10,7 @@ import {
   linesTables,
   summaryLines,
 } from '../../../testing.ts'
-import { convertJsonToMd } from '../../testing.ts'
+import { convertJsonToMd, noopRecordTally } from '../../testing.ts'
 import { geckoProfileFormatSpec } from './index.ts'
 import { makeGeckoProfile, makeGeckoThread } from './testing.ts'
 
@@ -58,6 +58,32 @@ describe(`matches`, () => {
     },
   ])(`rejects $scenario`, ({ json }) => {
     expect(geckoProfileFormatSpec.matches(json)).toBe(false)
+  })
+})
+
+describe(`origin hint`, () => {
+  test.each([
+    {
+      scenario: `perf, by the categories its script writes`,
+      categories: [{ name: `User` }, { name: `Kernel` }],
+      expected: `perf`,
+    },
+    {
+      scenario: `nothing for the categories of another profiler`,
+      categories: [{ name: `User` }, { name: `Kernel` }, { name: `Native` }],
+      expected: undefined,
+    },
+    {
+      scenario: `nothing for a profile without categories`,
+      categories: undefined,
+      expected: undefined,
+    },
+  ])(`names $scenario`, ({ categories, expected }) => {
+    const profile = makeGeckoProfile({ meta: { categories }, threads: [] })
+
+    const [parsed] = geckoProfileFormatSpec.parse(profile, noopRecordTally)
+
+    expect(parsed?.originHint).toBe(expected)
   })
 })
 
@@ -156,6 +182,32 @@ describe(`convert`, () => {
         Function: `Task http://localhost:8080`,
         Location: `<unknown>`,
       },
+    },
+    {
+      scenario: `a function of a library something resolved`,
+      location: `operator()(int) (in /usr/lib/libc.so.6)`,
+      expected: {
+        Function: `operator()(int)`,
+        Location: `file:///usr/lib/libc.so.6`,
+      },
+    },
+    {
+      scenario: `a function of a library whose path contains parentheses`,
+      location: `run (in /memfd:jit (deleted))`,
+      expected: {
+        Function: `run`,
+        Location: `file:///memfd:jit%20(deleted)`,
+      },
+    },
+    {
+      scenario: `a function of a mapping no file backs`,
+      location: `vfs_read (in [kernel.kallsyms])`,
+      expected: { Function: `vfs_read`, Location: `[kernel.kallsyms]` },
+    },
+    {
+      scenario: `a function nothing resolved, of an unknown library`,
+      location: `[unknown] (in [unknown])`,
+      expected: { Function: `(anonymous)`, Location: `<unknown>` },
     },
     {
       scenario: `an address by its offset from its library's base`,
