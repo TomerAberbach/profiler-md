@@ -3,18 +3,19 @@
 The
 [JSC heap snapshot](https://webkit.org/blog/6425/memory-debugging-with-web-inspector)
 is a JSON format written by JavaScriptCore, the JavaScript engine of Safari and
-WebKit, that captures the full live object graph at a point in time.
+WebKit.
 
-A heap snapshot is a flat integer array of node records (an id, a self size, a
-class name, and flags marking VM-internal instances) and a flat integer array of
-edge records (the two nodes it connects, a type, and a name), alongside the
-string tables the class and edge names index into.
+## Contents
 
-It converts to a heap snapshot, which shows what the heap holds rather than
-where allocation happens.
+A heap snapshot records the full live object graph at a single point in time.
+Each node has a self size, a class name, and whether it is internal to the
+engine. Each edge has a type and a name.
 
-It supports a single heap snapshot per file.
+## Conversion
 
-Files use the `.json` extension and contain `"type": "Inspector"` and a
-`"version"`: `3` in current WebKit and in Bun's `generateHeapSnapshot("jsc")`,
-and `2` in the older Safari releases that wrote the previous revision.
+A file converts to one heap snapshot, which shows what the heap holds rather
+than where allocation happens.
+
+## Files
+
+Files use the `.json` extension and contain `"type": "Inspector"`.
