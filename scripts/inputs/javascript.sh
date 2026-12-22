@@ -294,6 +294,7 @@ run_firefox() {
     "$FIREFOX_SYMBOLS_SHA256" "$WORKDIR/firefox-symbols.zip" || return 1
   cp "$TWITTER_JSON" "$WORKDIR/firefox.tar.xz" "$WORKDIR/firefox-symbols.zip" \
     "$assets/firefox.mjs" "$assets/firefox-page.mjs" \
+    "$assets/firefox-heap-snapshot.mjs" \
     "$assets/chrome-workload.mjs" "$dir/" || return 1
 
   notice "Profiling d3 charting twitter.json using Firefox ($side)"
@@ -337,6 +338,8 @@ run_firefox() {
       capture cpu js,stackwalk 100
       cp /tmp/raw.json /out/raw.json
       capture allocations js,stackwalk,jsallocations,nativeallocations 5
+      node firefox-heap-snapshot.mjs /out/twitter.json /opt/firefox/firefox \
+        /out/heap.fxsnapshot
     ' --shm-size 2g \
     -e D3_VERSION="${D3_VERSION[$side]}" || return 1
 }
@@ -382,6 +385,8 @@ for side in base current; do
     copy_from_run allocations.json run_firefox "$side"
   try emit "$GENERATED_INPUTS/javascript.firefox.$side.gecko-profile.json" \
     copy_from_run raw.json run_firefox "$side"
+  try emit "$GENERATED_INPUTS/javascript.firefox.$side.fxsnapshot" \
+    copy_from_run heap.fxsnapshot run_firefox "$side"
 done
 
 verify_pairs

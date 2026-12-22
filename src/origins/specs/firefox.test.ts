@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import type { Format } from '../../formats/registry.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { firefoxOriginSpec } from './firefox.ts'
 
@@ -14,6 +15,13 @@ describe(`detection`, () => {
       }),
     ).toBe(`firefox`)
   })
+
+  test.each<Format>([`gecko-profile`, `spidermonkey-heap-snapshot`])(
+    `resolves %s to firefox when no entries match any origin`,
+    format => {
+      expect(determineOrigin({ format, entries: [] })).toBe(`firefox`)
+    },
+  )
 })
 
 describe(`normalizeStackFrame`, () => {

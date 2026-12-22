@@ -251,6 +251,12 @@ await Bun.write(`heap.heapsnapshot`, v8)
 [Connect DevTools](#connecting-an-inspector), open the **Memory** panel, select
 **Heap snapshot**, and click **Take snapshot**.
 
+### Firefox DevTools
+
+[Open the Memory panel](https://source.firefox.dev/docs/devtools-user/memory/),
+click **Take snapshot**, and click **Save** on the snapshot. The snapshot is of
+the page alone.
+
 ### Safari Web Inspector
 
 [Open the Web Inspector](#connecting-an-inspector), open the **Memory** panel,

@@ -19,6 +19,7 @@ import { pstatsFormatSpec } from './pstats/index.ts'
 import { sampleFormatSpec } from './sample/index.ts'
 import type { FormatSpec } from './spec.ts'
 import { speedscopeFormatSpec } from './speedscope/index.ts'
+import { spiderMonkeyHeapSnapshotFormatSpec } from './spidermonkey-heap-snapshot/index.ts'
 import { stackprofFormatSpec } from './stackprof/index.ts'
 import { systingFormatSpec } from './systing/index.ts'
 import { traceEventFormatSpec } from './trace-event/index.ts'
@@ -57,6 +58,7 @@ export const formatSpecs = [
   pstatsFormatSpec,
   sampleFormatSpec,
   speedscopeFormatSpec,
+  spiderMonkeyHeapSnapshotFormatSpec,
   stackprofFormatSpec,
   systingFormatSpec,
   traceEventFormatSpec,
