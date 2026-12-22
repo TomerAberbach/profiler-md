@@ -17,6 +17,7 @@ import {
   summaryTables,
   tablesAt,
   tablesBySubheading,
+  traceDiffMd,
   traceMd,
 } from './testing.ts'
 
@@ -216,7 +217,7 @@ describe(`summary`, () => {
       [
         { Category: `Compilation`, Time: `5.0ms`, Count: `1` },
         { Category: `Script`, Time: `2.0ms`, Count: `2` },
-        { Category: `Other`, Time: `0ms`, Count: `1` },
+        { Category: `Other`, Time: `—`, Count: `1` },
       ],
     ])
     expect(md).not.toContain(`percentages can sum to more than 100%`)
@@ -236,6 +237,84 @@ describe(`summary`, () => {
         { Category: `Script`, Count: `2` },
         { Category: `I/O`, Count: `1` },
       ],
+    ])
+  })
+
+  test(`a trace of async spans alone counts each category`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`a`, { async: true, category: `io`, start: 0, duration: 10 }),
+        span(`b`, { async: true, category: `io`, start: 5, duration: 10 }),
+        span(`c`, { async: true, category: `script`, start: 5, duration: 10 }),
+      ]),
+    )
+
+    expect(summaryTables(md)).toStrictEqual([
+      [
+        { Category: `I/O`, Count: `2` },
+        { Category: `Script`, Count: `1` },
+      ],
+    ])
+  })
+
+  test(`a category of async spans alone has no time beside one of thread spans`, () => {
+    const trace = makeAggregatedTrace([
+      span(`a`, { category: `script`, start: 0, duration: 10 }),
+      span(`b`, { async: true, category: `io`, start: 0, duration: 5 }),
+    ])
+
+    expect(summaryTables(traceMd(trace))).toStrictEqual([
+      [
+        { Category: `Script`, '%': `100.0%`, Time: `10.0ms`, Count: `1` },
+        { Category: `I/O`, '%': `—`, Time: `—`, Count: `1` },
+      ],
+    ])
+    expect(summaryTables(traceDiffMd(trace, trace))).toStrictEqual([
+      [
+        {
+          Category: `Script`,
+          Change: `0.0%`,
+          Delta: `0ms`,
+          '%': `100.0%`,
+          Time: `10.0ms`,
+          Count: `1`,
+        },
+        {
+          Category: `I/O`,
+          Change: `—`,
+          Delta: `—`,
+          '%': `—`,
+          Time: `—`,
+          Count: `1`,
+        },
+      ],
+    ])
+  })
+
+  test.each([
+    { work: `a thread span`, async: false },
+    { work: `an async span of its thread's work`, async: true },
+  ])(`$work that took no time has a time of 0`, ({ async }) => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`Source`, {
+            async,
+            beginThread: 0,
+            category: `parsing`,
+            start: 5,
+            duration: 0,
+          }),
+        ],
+        {
+          threads: [`clang`],
+          context: { format: `trace-event`, origin: `clang` },
+        },
+      ),
+    )
+
+    expect(summaryTables(md)).toStrictEqual([
+      [{ Category: `Parsing`, Time: `0ms`, Count: `1` }],
     ])
   })
 
@@ -872,7 +951,7 @@ describe(`longest spans`, () => {
       `### Count`,
     ])
     expect(summaryTables(md)).toStrictEqual([
-      [{ Category: `Other`, '%': `0.0%`, Time: `0ms`, Count: `2` }],
+      [{ Category: `Other`, Count: `2` }],
     ])
   })
 

@@ -5,7 +5,7 @@ Recorded 32,792 events over 15.78s.
 | Category |     % |   Time |  Count |
 | -------- | ----: | -----: | -----: |
 | Script   | 99.1% | 15.63s | 32,790 |
-| Other    |  0.0% |    0ms |      2 |
+| Other    |     — |      — |      2 |
 
 ## Threads
 
@@ -14,7 +14,7 @@ Threads with the most time in spans.
 |     % |   Time |  Count | Thread                         |
 | ----: | -----: | -----: | ------------------------------ |
 | 99.1% | 15.63s | 32,790 | `python / thread 399 (python)` |
-|  0.0% |    0ms |      2 | `(unnamed) / (unnamed)`        |
+|     — |      — |      2 | `(unnamed) / (unnamed)`        |
 
 ## Longest thread spans
 

@@ -26,7 +26,10 @@ import type { TraceEventCategory } from './type.ts'
 const timeCell = (milliseconds: number): Cell =>
   metricCell(milliseconds, MILLISECONDS_METRIC)
 
-type StatsRow<Stats extends AggregatedTraceStats = AggregatedTraceStats> = {
+type StatsRow<
+  Stats extends AggregatedTraceStats | AggregatedTraceBreakdownStats =
+    AggregatedTraceStats,
+> = {
   stats: Stats
 
   /**
@@ -72,7 +75,9 @@ const shareColumns = <Row>({
   /** Whether a diff's change is of these columns, or of one beside them. */
   hasChange?: boolean
   valueHeader: string | undefined
-  valueOf: (row: Row) => number
+
+  /** `undefined` where the row has no value, which leaves its cells empty. */
+  valueOf: (row: Row) => number | undefined
   countOf: (row: Row) => number
 
   /** What the row's `%` is a share of. */
@@ -85,11 +90,12 @@ const shareColumns = <Row>({
           {
             header: { content: `%`, align: `right` },
             changeDeltaBefore: hasChange,
-            cellOf: row =>
-              shareCell(
-                hasValue ? valueOf(row) : countOf(row),
-                totalOf(row) ?? 0,
-              ),
+            cellOf: row => {
+              const value = hasValue ? valueOf(row) : countOf(row)
+              return value === undefined
+                ? emptyCell
+                : shareCell(value, totalOf(row) ?? 0)
+            },
           } satisfies Column<Row>,
         ]
       : []),
@@ -99,7 +105,10 @@ const shareColumns = <Row>({
             header: { content: valueHeader, align: `right` },
             primary: hasChange,
             changeDeltaBefore: hasChange && !hasPercent,
-            cellOf: row => timeCell(valueOf(row)),
+            cellOf: row => {
+              const value = valueOf(row)
+              return value === undefined ? emptyCell : timeCell(value)
+            },
           } satisfies Column<Row>,
         ]
       : []),

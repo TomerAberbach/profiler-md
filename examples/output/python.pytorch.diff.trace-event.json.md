@@ -5,7 +5,7 @@ Recorded 32,792 events over 28.86s → 15.78s (-13.085s, -45.3%).
 | Category | Change |    Delta |     % |            Time |  Count |
 | -------- | -----: | -------: | ----: | --------------: | -----: |
 | Script   | -45.3% | -12.960s | 99.1% | 28.59s → 15.63s | 32,790 |
-| Other    |      — |      0ms |  0.0% |             0ms |      2 |
+| Other    |      — |        — |     — |               — |      2 |
 
 ## Threads
 

@@ -210,7 +210,7 @@ const sortCategories = (
 ): [TraceEventCategory, Diff<AggregatedTraceStats>][] =>
   sortDiffCategories(categoryToStats, [
     {
-      valueOf: ({ time }) => time,
+      valueOf: ({ time = 0 }) => time,
       baseTotal: timeTotal(base),
       currentTotal: timeTotal(current),
     },
@@ -242,7 +242,7 @@ const formatConcurrencyNote = (...traces: AggregatedTrace[]): Block =>
     : []
 
 const categoriesTime = ({ categoryToStats }: AggregatedTrace): number =>
-  categoryToStats.values().reduce((sum, { time }) => sum + time, 0)
+  categoryToStats.values().reduce((sum, { time = 0 }) => sum + time, 0)
 
 const formatThreads = (
   view: TraceView,
@@ -287,11 +287,13 @@ const threadsSentence = (
 const summaryColumnOptions = (
   ...traces: AggregatedTrace[]
 ): StatsColumnOptions => {
-  const hasTime = traces.some(({ spans }) => spans.length > 0)
+  const hasTime = traces.some(({ categoryToStats }) =>
+    categoryToStats.values().some(({ time }) => time !== undefined),
+  )
   return {
     hasTime,
-    // A row's `%` is its time's share of the recorded duration, so a trace of
-    // instants alone has none.
+    // A row's `%` is its time's share of the recorded duration, so a trace with
+    // no such time has none.
     hasPercent: hasTime && traces.some(({ duration }) => Boolean(duration)),
   }
 }
@@ -777,7 +779,7 @@ const statsChange = (
 const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
 
 const statsValue = (stats: AggregatedTraceStats, hasTime: boolean): number =>
-  hasTime ? stats.time : stats.count
+  hasTime ? (stats.time ?? 0) : stats.count
 
 /**
  * Each of the event's attributes' values with the largest share, or the largest

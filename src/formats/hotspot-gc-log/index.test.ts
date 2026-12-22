@@ -1102,13 +1102,7 @@ describe(`convert`, () => {
     ])
 
     expect(summaryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Garbage collection pause`,
-          Count: `1`,
-          Time: `0ms`,
-        },
-      ],
+      [{ Category: `Garbage collection pause`, Count: `1` }],
     ])
   })
 

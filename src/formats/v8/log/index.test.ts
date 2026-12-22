@@ -627,7 +627,7 @@ describe(`function records`, () => {
     expect(summaryTables(md)).toStrictEqual([
       [
         { '%': `31.6%`, Category: `Compilation`, Count: `2`, Time: `3.0ms` },
-        { '%': `0.0%`, Category: `Script`, Count: `1`, Time: `0ms` },
+        { '%': `—`, Category: `Script`, Count: `1`, Time: `—` },
       ],
     ])
     expect(tablesAt(md, [...SPANS, `Longest instances`])).toStrictEqual([

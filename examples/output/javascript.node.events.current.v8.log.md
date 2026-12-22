@@ -6,8 +6,8 @@ Recorded 188,104 events over 9.76s.
 | ----------- | ----: | ------: | ------: |
 | Compilation | 57.2% |   5.58s |   9,278 |
 | Parsing     |  3.2% | 308.6ms |  36,551 |
-| Other       |  0.0% |     0ms | 137,316 |
-| Script      |  0.0% |     0ms |   4,959 |
+| Other       |     — |       — | 137,316 |
+| Script      |     — |       — |   4,959 |
 
 ## Longest thread spans
 
