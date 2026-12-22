@@ -409,6 +409,8 @@ class TraceEventParser {
           entry.ended = true
           closeSpan(entry.span, record)
         } else {
+          // The Dart VM never begins its `LoadScript` event, see
+          // https://github.com/dart-lang/sdk/issues/65274.
           this.#unbegunEndCount++
         }
       }
@@ -422,12 +424,15 @@ class TraceEventParser {
   #readCounter({ id, ts, args, ...record }: TraceEventRecord): void {
     const name = stringOrEmpty(record.name)
     const pid = record.pid ?? 0
-    const series = Object.entries(isRecord(args) ? args : {}).filter(
-      (entry): entry is [string, number] => isNumber(entry[1]),
-    )
     const counterName = isTraceEventId(id) ? `${name}[${id}]` : name
     const counter = this.#counterOf(pid, counterName)
-    for (const [seriesName, value] of series) {
+    for (const [seriesName, arg] of Object.entries(
+      isRecord(args) ? args : {},
+    )) {
+      const value = counterValue(arg)
+      if (value === undefined) {
+        continue
+      }
       const reading: TraceReading = {
         type: `reading`,
         gauge: counterName,
@@ -527,6 +532,19 @@ type ParsedThread = {
 }
 
 const COUNTER_METRIC = parseMetric({ name: `value`, unit: `none` })
+
+/**
+ * The Dart VM writes a counter's value as a string:
+ * https://github.com/dart-lang/sdk/blob/3.14.4/runtime/vm/heap/heap.cc.
+ */
+const counterValue = (value: unknown): number | undefined => {
+  if (isNumber(value)) {
+    return value
+  }
+  return isString(value) && INTEGER.test(value) ? Number(value) : undefined
+}
+
+const INTEGER = /^-?\d{1,19}$/u
 
 const closeSpan = (span: TraceSpan, { ts, args }: TraceEventRecord): void => {
   if (span.start !== undefined && isNumber(ts)) {

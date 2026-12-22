@@ -72,6 +72,16 @@ export const inputWarnings = (filename: string): readonly string[] =>
   INPUT_WARNINGS.get(filename) ?? []
 
 const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
+  // The Dart VM records the end of loading a script and never its begin:
+  // https://github.com/dart-lang/sdk/blob/3.14.4/runtime/bin/main_impl.cc
+  [
+    `dart.dart.base.trace-event.json`,
+    [`warn: skipped 1 end event ending nothing begun`],
+  ],
+  [
+    `dart.dart.current.trace-event.json`,
+    [`warn: skipped 1 end event ending nothing begun`],
+  ],
   // V8's sampling heap profiler returns a sample whose node the call tree omits:
   // https://issues.chromium.org/issues/566593637
   [

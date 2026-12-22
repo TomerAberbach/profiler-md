@@ -3,6 +3,7 @@ import { bunOriginSpec } from './bun.ts'
 import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
 import { cprofileOriginSpec } from './cprofile.ts'
+import { dartOriginSpec } from './dart.ts'
 import { denoOriginSpec } from './deno.ts'
 import { dhatRsOriginSpec } from './dhat-rs.ts'
 import { dotnetGcdumpOriginSpec } from './dotnet-gcdump.ts'
@@ -87,6 +88,7 @@ export const originSpecs = [
   tidewaysOriginSpec,
   xhprofOriginSpec,
   xdebugOriginSpec,
+  dartOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,

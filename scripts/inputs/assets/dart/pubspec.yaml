@@ -1,0 +1,8 @@
+name: workload
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  sass: ^1.108.2
