@@ -3,6 +3,7 @@ import { phrasing } from '../../helpers/markdown.ts'
 import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
+import { mapDiff } from '../diff.ts'
 import type { Diff, FunctionIdMatcher } from '../diff.ts'
 import type { NamedFunction } from '../format.ts'
 import {
@@ -88,16 +89,32 @@ export const formatNeighbors = <
     rowsOf: ({ base, current }) =>
       selectLargestNeighbors(
         view,
-        matchFunctionIds(
-          base && rowsOf(base, measure.base),
-          current && rowsOf(current, measure.current),
-        ).filter(({ base, current }) =>
-          showsEntity(view, { base: base?.func, current: current?.func }),
-        ),
+        matchShownFunctions(view, matchFunctionIds, {
+          base: base && rowsOf(base, measure.base),
+          current: current && rowsOf(current, measure.current),
+        }),
         breakdownLimit(view.options),
       ),
     columns: columnsOf(measure, entity, view.options),
   })
+
+/**
+ * Pairs the sides' rows, keyed by function ID, and drops each the entry filter
+ * hides.
+ */
+export const matchShownFunctions = <
+  Row extends { func: DeepReadonly<AggregatedProfileEntry> },
+>(
+  view: View,
+  matchFunctionIds: FunctionIdMatcher,
+  { base, current }: Diff<Iterable<readonly [id: number, row: Row]>>,
+): Diff<Row>[] =>
+  matchFunctionIds(base, current).filter(row =>
+    showsEntity(
+      view,
+      mapDiff(row, ({ func }) => func),
+    ),
+  )
 
 /**
  * A neighbor that lacks a cost on a side has none to compare, so it ranks after

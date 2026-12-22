@@ -202,8 +202,9 @@ export type ProfileToMdOptions = {
    *
    * Called once per profile with all its {@link entries}.
    *
-   * Doesn't apply to heap snapshots, which record their own node categories,
-   * or to traces, whose events the origin categorizes.
+   * Applies to the functions a trace's events are about, but not to the events,
+   * which the origin categorizes. Doesn't apply to heap snapshots, which record
+   * their own node categories.
    *
    * Defaults to {@link defaultCategorizeFunctions}.
    */
@@ -318,7 +319,7 @@ export type ProfileEntry = {
    * It is {@link name}, ended with text that tells the function apart where the
    * input has others with its name and location: a JVM method's return type
    * (`run(): Map`), or the file name of the module (`strcmp (libc.so.6)`). Set
-   * only for a function of a call stack profile or call graph.
+   * only for a function of a call stack profile, call graph, or trace.
    */
   displayName?: string
 

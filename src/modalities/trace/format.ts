@@ -15,8 +15,9 @@ import type { Block } from '../../helpers/section.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
-import { mapDiff, matchDiffedMaps } from '../diff.ts'
-import type { Diff, DiffSides } from '../diff.ts'
+import { functionIdMatcher, mapDiff, matchDiffedMaps } from '../diff.ts'
+import type { Diff, DiffSides, FunctionIdMatcher } from '../diff.ts'
+import { matchShownFunctions } from '../function/index.ts'
 import { formatProseValue } from '../measure.ts'
 import { metricsEqual } from '../metric.ts'
 import {
@@ -51,6 +52,7 @@ import {
   attributeValueColumns,
   categoryColumns,
   eventColumns,
+  functionBreakdownColumns,
   gaugeColumns,
   instanceColumns,
   meanOf,
@@ -61,6 +63,7 @@ import type {
   AmountRow,
   AttributeValueRow,
   EventRow,
+  FunctionBreakdownRow,
   StatsColumnOptions,
 } from './table.ts'
 import type { TraceAttribute, TraceEventCategory } from './type.ts'
@@ -68,13 +71,14 @@ import type { TraceAttribute, TraceEventCategory } from './type.ts'
 type TraceView = View & {
   sides: Record<keyof DiffSides, AggregatedTrace>
   indexes: Record<keyof DiffSides, TraceIndex>
+  matchFunctionIds: FunctionIdMatcher
 }
 
 export const formatTrace = (
   diff: AggregatedTraceDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
-  const view = resolveViewFilter<TraceView>(
+  const view = resolveTraceViewFilter(
     {
       type: diff.type,
       sides: diff,
@@ -83,8 +87,9 @@ export const formatTrace = (
         base: indexTrace(diff, `base`),
         current: indexTrace(diff, `current`),
       },
+      matchFunctionIds: functionIdMatcher(diff),
     },
-    { entities: [...diff.spans, ...diff.instants], noun: `event` },
+    diff,
   )
   return formatBlock(
     section({
@@ -101,6 +106,34 @@ export const formatTrace = (
     }),
     1,
   )
+}
+
+/**
+ * Returns {@link view} with a filter that applies to events only where it shows
+ * one of them, and to functions likewise, because a caller's filter can select
+ * only one of the two.
+ */
+const resolveTraceViewFilter = (
+  view: TraceView,
+  { spans, instants, functions }: AggregatedTraceDiff,
+): TraceView => {
+  const events = [...spans, ...instants]
+  const resolved = resolveViewFilter(view, {
+    entities: [...events, ...functions],
+    noun: `event`,
+  })
+  const { showEntry } = resolved.options
+  const filtersEvents = events.some(event => showsEntity(resolved, event))
+  const filtersFunctions = functions.some(func => showsEntity(resolved, func))
+  return {
+    ...resolved,
+    options: {
+      ...resolved.options,
+      showEntry: (entry, context) =>
+        !(entry.type === `function` ? filtersFunctions : filtersEvents) ||
+        showEntry(entry, context),
+    },
+  }
 }
 
 const formatSummaryLine = ({
@@ -308,7 +341,10 @@ type EventMeasure<Event> = {
 
   breakdowns: readonly NamedBreakdown<Event>[]
 
-  /** Whether the event's attributes and instances follow the ranking. */
+  /**
+   * Whether the event's attributes, functions, and instances follow the
+   * ranking.
+   */
   hasDetail: boolean
 }
 
@@ -636,6 +672,15 @@ const formatBreakdowns = <Event extends AggregatedTraceEntity>(
             rowsOf: event => amountRows(view, event, totalsOf(event), hasTime),
             columns: amountColumns({ hasTime }),
           }),
+          formatBreakdown(view, {
+            title: `Functions`,
+            sentence: breakdownSentence(view, `Functions`, whole),
+            entities: events,
+            nameOf,
+            rowsOf: event =>
+              functionRows(view, event, totalsOf(event), hasTime),
+            columns: functionBreakdownColumns({ hasTime }, view.options),
+          }),
         ]
       : [],
     measure.breakdowns.map(({ title, rows, entity, names, statsOf }) =>
@@ -794,6 +839,40 @@ const amountRows = (
   ).map(([key, amounts]) =>
     mapDiff(amounts, (amount, side) => ({ key, amount, total: totals[side] })),
   )
+
+/**
+ * The event's functions with the largest share, or the largest change in a
+ * diff, that the entry filter shows.
+ */
+const functionRows = (
+  view: TraceView,
+  event: Diff<AggregatedTraceEntity>,
+  totals: Record<keyof DiffSides, number>,
+  hasTime: boolean,
+): Diff<FunctionBreakdownRow>[] => {
+  const rowsOf = (event: AggregatedTraceEntity, side: keyof DiffSides) =>
+    Iterator.from(event.functionIdToStats).map(
+      ([id, stats]) =>
+        [
+          id,
+          {
+            func: view.sides[side].functions[id]!,
+            stats,
+            total: totals[side],
+          },
+        ] as const,
+    )
+  return selectLargest(
+    view,
+    matchShownFunctions(view, view.matchFunctionIds, mapDiff(event, rowsOf)),
+    breakdownLimit(view.options),
+    row =>
+      statsChange(
+        mapDiff(row, ({ stats }) => stats),
+        hasTime,
+      ),
+  )
+}
 
 const instanceRowsOf = (
   event: AggregatedTraceEntity,

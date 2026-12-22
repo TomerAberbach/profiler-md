@@ -120,7 +120,7 @@ of any modality.
 | Term                     | Definition                                                                                                                                                     | Aliases to avoid             |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | **Call stack**           | A unique callee-to-caller sequence of functions, aggregating all observations with that exact sequence                                                         | stack                        |
-| **Frame record**         | A parser's record of one function reference, its name and positions, which observations and functions reference by index                                       | frame universe               |
+| **Frame record**         | A parser's record of one function reference, its name and positions, which observations, functions, and events reference by index                              | frame universe               |
 | **Stack frame**          | A function's position within a specific call stack                                                                                                             | call frame                   |
 | **Pseudo-frame**         | A stack entry the profiler inserted that is not a function of the program, dropped during normalization                                                        | scaffolding, wrapper         |
 | **Hidden frame**         | A stack frame whose function the entry filter hides, which the Markdown omits                                                                                  | —                            |
@@ -316,8 +316,9 @@ of any modality.
   **metric**
 - A **call stack** is an ordered list of **frames** and each **frame** is a
   **function**
-- A parsed **input**'s **observations** or **functions** reference **frame
-  records** by index. A parser flattens a **call tree** into **call stacks**
+- A parsed **input**'s **observations**, **functions**, or **events** reference
+  **frame records** by index. A parser flattens a **call tree** into **call
+  stacks**
 - **Call stacks** that differ only in **hidden frames** merge into one row
 - A **hidden frame** is an **omitted frame**. A **call tree** also omits the
   callers a line passes over and the frames a **recursion collapse** skips
@@ -390,6 +391,9 @@ of any modality.
   direction is unknown ranks increases and decreases instead
 - A **trace** contains **events** and **readings**. An **event** is exactly one
   of a **span** or an **instant**
+- An **event** is about at most one **function**: the one a compiler compiled,
+  or the one whose code recorded the **event**. A span or instant **entity**
+  breaks down by the **functions** its **events** are about
 - A **span** is nested in at most one other **span**, its **parent**, only where
   the input states the nesting or its **format**'s **spans** nest by
   construction within one **thread**

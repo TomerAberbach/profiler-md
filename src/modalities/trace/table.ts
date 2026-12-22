@@ -1,5 +1,7 @@
 import { formatMilliseconds } from '../../helpers/format.ts'
+import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { formatCategory } from '../category.ts'
+import { functionNameColumns } from '../function/index.ts'
 import { formatValue, metricCell } from '../measure.ts'
 import { MILLISECONDS_METRIC } from '../metrics.ts'
 import {
@@ -14,6 +16,7 @@ import type { Cell, Column, Table } from '../table.ts'
 import type {
   AggregatedTraceAmount,
   AggregatedTraceBreakdownStats,
+  AggregatedTraceFunction,
   AggregatedTraceGauge,
   AggregatedTraceGaugeTiming,
   AggregatedTraceStats,
@@ -169,6 +172,18 @@ export const namedBreakdownColumns = (
 ): Table<NamedBreakdownRow> => [
   ...breakdownStatsColumns<NamedBreakdownRow>(options.hasTime),
   { header: entity, cellOf: ({ name }) => codeCell(name) },
+]
+
+export type FunctionBreakdownRow = BreakdownStatsRow & {
+  func: AggregatedTraceFunction
+}
+
+export const functionBreakdownColumns = (
+  { hasTime }: { hasTime: boolean },
+  options: FormattingProfileToMdOptions,
+): Table<FunctionBreakdownRow> => [
+  ...breakdownStatsColumns<FunctionBreakdownRow>(hasTime),
+  ...functionNameColumns(`Function`, options),
 ]
 
 export type AttributeValueRow = BreakdownStatsRow & {

@@ -1,6 +1,11 @@
+import { functionLocations } from '../function/index.ts'
 import type { ModalitySpec } from '../spec.ts'
 import { TraceAggregator } from './aggregate.ts'
-import type { AggregatedTrace, AggregatedTraceEntity } from './aggregate.ts'
+import type {
+  AggregatedTrace,
+  AggregatedTraceEntity,
+  AggregatedTraceFunction,
+} from './aggregate.ts'
 import { currentTrace, diffAggregatedTraces } from './diff.ts'
 import type { AggregatedTraceDiff } from './diff.ts'
 import { formatTrace } from './format.ts'
@@ -18,20 +23,22 @@ export const traceModalitySpec = {
   diff: (base, current, _match, options) =>
     diffAggregatedTraces(base, current, options),
   format: formatTrace,
-  // An event has a name and no location.
-  locations: () => [],
-  entries: entities,
+  // An event has no location of its own.
+  locations: ({ functions }) => functionLocations(functions),
+  entries,
 } as const satisfies ModalitySpec<
   Trace,
   AggregatedTrace,
-  AggregatedTraceEntity,
+  AggregatedTraceEntity | AggregatedTraceFunction,
   AggregatedTraceDiff
 >
 
-function* entities({
+function* entries({
   spans,
   instants,
-}: AggregatedTrace): Iterable<AggregatedTraceEntity> {
+  functions,
+}: AggregatedTrace): Iterable<AggregatedTraceEntity | AggregatedTraceFunction> {
   yield* spans
   yield* instants
+  yield* functions
 }

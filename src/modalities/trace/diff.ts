@@ -1,10 +1,13 @@
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { matchDiffedInputEntries, matchDiffedMaps } from '../diff.ts'
-import type { Diff } from '../diff.ts'
+import type { Diff, FunctionIdIndexes } from '../diff.ts'
+import { diffFunctions } from '../function/index.ts'
+import type { FunctionDiff } from '../function/index.ts'
 import { metricsEqual } from '../metric.ts'
 import type { View } from '../view.ts'
 import type {
   AggregatedTrace,
+  AggregatedTraceFunction,
   AggregatedTraceGauge,
   AggregatedTraceInstant,
   AggregatedTraceSpan,
@@ -26,6 +29,11 @@ export type AggregatedTraceDiff = {
 
   /** Gauges paired by thread and name, where both sides measure the same. */
   gauges: Diff<AggregatedTraceGauge>[]
+
+  functions: FunctionDiff<AggregatedTraceFunction>[]
+
+  /** Each side's function IDs mapped to their index in {@link functions}. */
+  functionIdIndexes: FunctionIdIndexes
 }
 
 /**
@@ -63,6 +71,7 @@ export const diffAggregatedTraces = (
   ),
   instants: matchEvents(base, current, ({ instants }) => instants, options),
   gauges: matchGauges(base.gauges, current.gauges),
+  ...diffFunctions(base, current, options),
 })
 
 /** {@link trace} as the current side of a diff with an empty base side. */
@@ -79,6 +88,7 @@ export const currentTrace = (
       spans: [],
       instants: [],
       gauges: [],
+      functions: [],
     },
     trace,
     options,

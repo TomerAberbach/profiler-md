@@ -1,5 +1,6 @@
 import type { CategorySet } from '../category-sets.ts'
 import type { Metric } from '../metric.ts'
+import type { StackFrame } from '../stack-frame.ts'
 
 export type Trace = {
   type: `trace`
@@ -22,6 +23,9 @@ export type Trace = {
 
   /** The threads the events reference by index. */
   threads: TraceThread[]
+
+  /** The frame records the events reference by index, where they have any. */
+  frames?: StackFrame[]
 
   /**
    * The events and readings as a lazily consumed iterable. A span follows the
@@ -59,6 +63,12 @@ type TraceEventFields = {
 
   /** The index in {@link Trace.threads} of the thread the event was on. */
   thread?: number
+
+  /**
+   * The index in {@link Trace.frames} of the function the event is about: the
+   * one a compiler compiled, or the one whose code recorded the event.
+   */
+  frame?: number
 
   /** The attributes the parser or the origin determines. */
   attributes?: readonly TraceAttribute[]
