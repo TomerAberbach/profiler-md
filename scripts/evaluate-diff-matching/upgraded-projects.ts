@@ -276,6 +276,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
   [`cmake:CURL_TAG`, TRACE_REASON],
   [`python:TORCH_VERSION`, TRACE_REASON],
+  [`starlark:PROTOBUF_VERSION`, TRACE_REASON],
   [`typescript:ZOD_TAG`, TRACE_REASON],
 ])
 

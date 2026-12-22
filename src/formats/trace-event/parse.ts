@@ -110,6 +110,14 @@ const DOCUMENT_ORIGINS: readonly (readonly [Decoder<unknown>, string])[] = [
   [object({ viztracer_metadata: isRecord }), `viztracer`],
   // https://github.com/pytorch/pytorch/blob/v2.15.0/third_party/kineto/libkineto/src/output_json.cpp#L473
   [object({ schemaVersion: isNumber, deviceProperties: isArray }), `pytorch`],
+  // Bazel writes its version too, but only since 7.0.0.
+  // https://github.com/bazelbuild/bazel/blob/d104e2e0543f5625d3b15668e9539d5d4740c883/src/main/java/com/google/devtools/build/lib/profiler/JsonTraceFileWriter.java#L290-L294
+  [
+    object({
+      otherData: object({ build_id: isString, output_base: isString }),
+    }),
+    `bazel`,
+  ],
 ]
 
 class TraceEventParser {

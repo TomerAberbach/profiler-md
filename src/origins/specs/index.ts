@@ -1,4 +1,5 @@
 import { asyncProfilerOriginSpec } from './async-profiler.ts'
+import { bazelOriginSpec } from './bazel.ts'
 import { bunOriginSpec } from './bun.ts'
 import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
@@ -96,6 +97,7 @@ export const originSpecs = [
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,
+  bazelOriginSpec,
   clangOriginSpec,
   dotnetGcdumpOriginSpec,
   tscOriginSpec,

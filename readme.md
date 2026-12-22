@@ -299,10 +299,10 @@ Formats:
   v8-heap-profile, v8-heap-snapshot, webkit-timeline-recording, xhprof
 
 Origins:
-  async-profiler, bun, chrome, clang, cmake, cprofile, dart, deno, dhat-rs,
-  dotnet-gcdump, dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools,
-  jdk, lean, memprof, memray, native-image, nix, node, node-pprof, perf,
-  powershell-profiler, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
+  async-profiler, bazel, bun, chrome, clang, cmake, cprofile, dart, deno,
+  dhat-rs, dotnet-gcdump, dotnet-trace, eflambe, excimer, firefox, ghc, go,
+  gperftools, jdk, lean, memprof, memray, native-image, nix, node, node-pprof,
+  perf, powershell-profiler, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
   pyinstrument, pytorch, rbspy, rocq, safari, sample, samply, simpleperf,
   stackprof, systing, tachyon, tideways, tsc, unknown, valgrind, vernier,
   viztracer, wasmtime, xdebug, xhprof, yappi
@@ -323,7 +323,7 @@ Trace event categories:
 Languages:
   c/cpp, cmake, csharp/fsharp, dart, elixir/erlang, fortran, go, haskell,
   java/kotlin/groovy, javascript/typescript, julia, lean, nix, php, powershell,
-  python, rocq, ruby, rust, swift, zig
+  python, rocq, ruby, rust, starlark, swift, zig
 
 Docs: https://github.com/TomerAberbach/profiler-md
 Bugs: https://github.com/TomerAberbach/profiler-md/issues
@@ -447,11 +447,11 @@ generate and read it.
 <td align="center" width="25%"><br /><a href="docs/languages/rocq.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/devicon/devicon-original.svg" alt="Rocq" width="40" height="40" /><br /><b>Rocq</b></a><br /><sub><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="40" height="40" /><br /><b>Ruby</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/stackprof.md">StackProf</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/starlark.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bazel/bazel-original.svg" alt="Starlark" width="40" height="40" /><br /><b>Starlark</b></a><br /><sub><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 </tr>
 <tr>
+<td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/zig.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zig/zig-original.svg" alt="Zig" width="40" height="40" /><br /><b>Zig</b></a><br /><sub><a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
-<td width="25%"></td>
 <td width="25%"></td>
 <td width="25%"></td>
 </tr>
@@ -463,7 +463,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 207 examples</b></summary>
+<summary><b>Browse 208 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -671,6 +671,7 @@ the diff between them.
 <tr><td>samply</td><td><a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a></td><td><a href="examples/output/rust.samply.base.firefox-profile.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.samply.current.firefox-profile.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.samply.diff.firefox-profile.json.md">diff</a></td></tr>
 <tr><td>wasmtime</td><td><a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a></td><td><a href="examples/output/rust.wasmtime.base.firefox-profile.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.wasmtime.current.firefox-profile.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.wasmtime.diff.firefox-profile.json.md">diff</a></td></tr>
 <tr><td>pprof-rs CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/rust.pprof-rs.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.diff.pprof.md">diff</a></td></tr>
+<tr><td rowspan="1" align="center"><a href="docs/languages/starlark.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bazel/bazel-original.svg" alt="Starlark" width="32" height="32" /><br /><sub><b>Starlark</b></sub></a></td><td>Bazel</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/starlark.bazel.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/starlark.bazel.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/starlark.bazel.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td rowspan="3" align="center"><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="32" height="32" /><br /><sub><b>Swift</b></sub></a></td><td>gperftools CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/swift.gperftools.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.cpu.diff.pprof.md">diff</a></td></tr>
 <tr><td>gperftools heap</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/swift.gperftools.heap.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.heap.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.heap.diff.pprof.md">diff</a></td></tr>
 <tr><td>sample</td><td><a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></td><td><a href="examples/output/swift.sample.base.sample.txt.md">base</a>&nbsp;·&nbsp;<a href="examples/output/swift.sample.current.sample.txt.md">current</a>&nbsp;·&nbsp;<a href="examples/output/swift.sample.diff.sample.txt.md">diff</a></td></tr>
