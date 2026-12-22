@@ -101,6 +101,15 @@ class PendingCallSlot {
   }
 }
 
+/**
+ * Begins the line Xdebug writes before each profile where
+ * `xdebug.profiler_append` adds it to the end of an existing file. The
+ * specification has no such line.
+ *
+ * @see https://github.com/xdebug/xdebug/blob/3.5.3/src/profiler/profiler.c#L174-L176
+ */
+const XDEBUG_APPENDED_FILE = `==== NEW PROFILING FILE`
+
 export class CallgrindProfileBuilder {
   /** Global event names, in first-seen order across parts. */
   readonly #eventNames: string[] = []
@@ -177,6 +186,11 @@ export class CallgrindProfileBuilder {
 
     if (startsCostLine(line)) {
       this.#addCostLine(line)
+      return
+    }
+
+    if (line.startsWith(XDEBUG_APPENDED_FILE)) {
+      this.#startPart()
       return
     }
 
@@ -547,6 +561,7 @@ export class CallgrindProfileBuilder {
             this.#eventIndices.has(SYSTEM_CPU_TIME_EVENT),
           ),
         ),
+        metricNames: this.#eventNames,
         // Valgrind's `--xtree-memory` and `--xtree-leak` reports write 0 as the
         // count of every call, see
         // https://sourceware.org/git/?p=valgrind.git;a=blob;f=coregrind/m_xtree.c

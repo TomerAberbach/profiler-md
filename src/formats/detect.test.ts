@@ -15,6 +15,7 @@ test.each([
   [`perf.data`, `perf`],
   [`callgrind.out.1234`, `callgrind`],
   [`callgrind.out.1234.2-01`, `callgrind`],
+  [`cachegrind.out.1234.gz`, `callgrind`],
   [`out.folded`, `collapsed`],
   [`out.kern_folded`, `collapsed`],
   [`/tmp/run.1/cpu.pprof`, `pprof`],

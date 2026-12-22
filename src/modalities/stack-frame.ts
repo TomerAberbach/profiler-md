@@ -261,7 +261,7 @@ const distinguishFunctions = (
         return distinguisher && sharedKeys.has(keyOf(frame))
           ? {
               ...frame,
-              displayName: `${frame.displayName ?? frame.name ?? ``}${distinguisher}`,
+              displayName: `${frame.displayName ?? frame.name ?? ANONYMOUS_FUNCTION_NAME}${distinguisher}`,
             }
           : frame
       })

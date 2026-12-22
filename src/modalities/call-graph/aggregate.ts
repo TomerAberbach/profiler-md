@@ -14,7 +14,11 @@ import type {
   ProfileEntryModule,
   ProfileToMdContext,
 } from '../../options.ts'
-import { originSpecOf, resolveCountMetric } from '../../origins/index.ts'
+import {
+  originSpecOf,
+  resolveCountMetric,
+  resolveMetrics,
+} from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import { assignCategories } from '../function/index.ts'
@@ -25,6 +29,7 @@ import {
   StackFrameTable,
 } from '../stack-frame.ts'
 import type {
+  StackFrame,
   StackFrameFunction,
   StackFrameFunctionTable,
 } from '../stack-frame.ts'
@@ -151,10 +156,33 @@ export class CallGraphAggregator implements InputAggregator<AggregatedCallGraph>
   ): AggregatedCallGraph {
     return new FunctionsAggregator(
       this.#graph,
-      StackFrameTable.for(this.#graph.frames).resolve(context),
+      StackFrameTable.for(this.#frames(context)).resolve(context),
       options,
       context,
     ).aggregate()
+  }
+
+  #frames({ origin }: ProfileToMdContext): StackFrame[] {
+    const { frames, functions } = this.#graph
+    return originSpecOf(origin).selfCostLine === `definition`
+      ? frames.map((frame, index) =>
+          withDefinitionLine(frame, functions[index]!.lineToValues),
+        )
+      : frames
+  }
+}
+
+const withDefinitionLine = (
+  frame: StackFrame,
+  lineToValues: CallGraphFunction[`lineToValues`],
+): StackFrame => {
+  if (!frame.definition || lineToValues.size !== 1) {
+    return frame
+  }
+  const [line] = lineToValues.keys()
+  return {
+    ...frame,
+    definition: { ...frame.definition, position: { line: line! } },
   }
 }
 
@@ -342,25 +370,36 @@ class FunctionsAggregator {
   }
 
   #aggregateCosts(): void {
+    const recordsExecutingLines =
+      originSpecOf(this.#context.origin).selfCostLine === `executing`
     for (const [index, parsed] of this.#functions.entries()) {
       const func = this.#mergedFunctions[index]!
 
       addValues(func.selfValues, parsed.selfValues)
       addValues(this.#totalValues, parsed.selfValues)
       addAbsoluteValues(this.#absoluteTotalValues, parsed.selfValues)
-      this.#aggregateLineCosts(func.lineToMetrics, parsed.lineToValues)
-      for (const { source, lineToValues } of parsed.inlinedLines ?? []) {
-        const location = this.#normalizedLocation(source)
-        if (location) {
-          this.#aggregateLineCosts(
-            this.#inlinedLineToMetrics(func, location),
-            lineToValues,
-          )
-        }
+      if (recordsExecutingLines) {
+        this.#aggregateLines(func, parsed)
       }
 
       for (const arc of parsed.arcs) {
         this.#aggregateArc(index, arc)
+      }
+    }
+  }
+
+  #aggregateLines(
+    func: AggregatedCallGraphFunction,
+    { lineToValues, inlinedLines = [] }: CallGraphFunction,
+  ): void {
+    this.#aggregateLineCosts(func.lineToMetrics, lineToValues)
+    for (const { source, lineToValues } of inlinedLines) {
+      const location = this.#normalizedLocation(source)
+      if (location) {
+        this.#aggregateLineCosts(
+          this.#inlinedLineToMetrics(func, location),
+          lineToValues,
+        )
       }
     }
   }
@@ -581,15 +620,12 @@ class FunctionsAggregator {
 
 export type CallGraphMeasures = Pick<CallGraph, `metrics` | `callCountMetric`>
 
-/**
- * What a call graph measures, with its call count metric resolved for its
- * origin.
- */
+/** What a call graph measures, with its metrics resolved for its origin. */
 export const callGraphMeasuresOf = (
-  { metrics, callCountMetric }: CallGraph,
+  { metrics, metricNames, callCountMetric }: CallGraph,
   context: ProfileToMdContext,
 ): CallGraphMeasures => ({
-  metrics,
+  metrics: resolveMetrics(metrics, metricNames, context),
   callCountMetric: resolveCountMetric(callCountMetric, context),
 })
 

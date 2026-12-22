@@ -171,6 +171,18 @@ export const RETAINED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
   },
 )
 
+/**
+ * How much more memory an allocator had in use after the calls than before them.
+ * It is negative where the calls freed more than they allocated.
+ */
+export const MEMORY_GROWTH_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
+  titleNoun: `memory growth`,
+  columnNoun: `memory growth`,
+  proseNoun: `memory growth`,
+  pastTenseVerb: `raised memory use by`,
+  pastParticipleVerbPhrase: `memory growth`,
+})
+
 /** Bytes live at the moment the profile's total memory was highest. */
 export const PEAK_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `peak memory`,

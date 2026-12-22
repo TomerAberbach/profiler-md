@@ -3,7 +3,11 @@ import { logicalReferenceName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { StackFrame } from '../modalities/stack-frame.ts'
 import type { ProfileEntry } from '../options.ts'
-import { oursIfLocatedCategory, pathCategory } from './categorize.ts'
+import {
+  locationlessCategory,
+  oursIfLocatedCategory,
+  pathCategory,
+} from './categorize.ts'
 import type { CategoryRule } from './categorize.ts'
 import { PHP_CLASSES, PHP_FUNCTIONS } from './php-builtins.ts'
 import { matchEntryFromRules } from './spec.ts'
@@ -39,6 +43,44 @@ const METHOD = /^(?<qualifier>[^#:{]+)::(?<func>.+)$/su
 const NAMESPACED_FUNCTION = /^(?<qualifier>[^#:{]+)\\(?<func>[^\\]+)$/u
 
 /**
+ * Normalizes a function that PHP or an extension implements, for a profiler that
+ * records the file of every function and {@link PHP_INTERNAL_FILE} as theirs.
+ * Any other frame stays the same.
+ *
+ * Such a method is named `PDO->query` where it was called on an object.
+ */
+export const normalizePhpInternalFrame = (frame: StackFrame): StackFrame => {
+  if (!isPhpInternalFrame(frame)) {
+    return frame
+  }
+  const { name, definition, ...rest } = frame
+  return splitPhpQualifier({ ...rest, name: name?.replace(`->`, `::`) })
+}
+
+export const isPhpInternalFrame = ({ definition }: StackFrame): boolean =>
+  definition?.type === `file` && definition.urlOrPath === PHP_INTERNAL_FILE
+
+/** The file Xdebug and memprof record for a function with no PHP source. */
+const PHP_INTERNAL_FILE = `php:internal`
+
+/**
+ * Shortens the name of a file's top-level code, which contains the statement
+ * that ran the file and the file itself (`require_once::/srv/app/Report.php`),
+ * to the statement.
+ */
+export const dropIncludedFile = (frame: StackFrame): StackFrame => {
+  const groups = INCLUDED_FILE.exec(frame.name ?? ``)?.groups
+  return groups &&
+    frame.definition?.type === `file` &&
+    frame.definition.urlOrPath === groups.file
+    ? { ...frame, name: groups.statement! }
+    : frame
+}
+
+const INCLUDED_FILE =
+  /^(?<statement>(?:include|require)(?:_once)?)::(?<file>.+)$/su
+
+/**
  * Like {@link splitPhpQualifier}, and moves the line that PHP packs into a
  * closure's name since 8.4 into its definition, with the file or the class it is
  * a line of.
@@ -67,7 +109,7 @@ export const splitPhpFunctionName = (frame: StackFrame): StackFrame => {
       .replaceAll(CLOSURE_LINE, `}`)
     return {
       ...frame,
-      name: ANONYMOUS_CLOSURE.test(name) ? undefined : name,
+      name: unlocatedClosureName(name),
       definition: { type: `file`, urlOrPath: scope, position },
     }
   }
@@ -86,6 +128,16 @@ export const splitPhpFunctionName = (frame: StackFrame): StackFrame => {
 }
 
 /**
+ * Drops the name of a closure from a name already without the closure's file and
+ * line, unless it also names the class the closure is bound to
+ * (`App\Page::{closure}`) or the closures around it.
+ */
+export const unlocatedClosureName = (name: string): string | undefined =>
+  ANONYMOUS_CLOSURE.test(name) ? undefined : name
+
+const ANONYMOUS_CLOSURE = /^\{closure\}$/u
+
+/**
  * A closure's name since PHP 8.4, which is the function or the file that defines
  * it and its line, see
  * https://github.com/php/php-src/blob/php-8.4.28/Zend/zend_compile.c#L8165-L8201.
@@ -99,7 +151,6 @@ const CLOSURE = /^\{closure:(?<scope>.+):(?<line>\d+)\}$/su
  */
 const CLOSURE_NESTING = /^(?:\{closure:)+|(?<!:\d+\})(?::\d+\})+$/gu
 const CLOSURE_LINE = /:\d+\}/gu
-const ANONYMOUS_CLOSURE = /^\{closure\}$/u
 
 /** A function's name contains no slash, and no colon before a backslash. */
 const FILE_PATH = /\/|^[A-Za-z]:\\/u
@@ -121,6 +172,21 @@ export const phpFunctionCategory = (
   (entry.name !== undefined && CLOSURE_NAME.test(entry.name)
     ? `ours`
     : oursIfLocatedCategory(entry))
+
+/**
+ * Categorizes a function of a profiler that records the file of every function
+ * written in PHP, after {@link normalizePhpInternalFrame}.
+ *
+ * A function left without a file is compiled code, which belongs to an extension
+ * from PECL where PHP does not bundle the function.
+ */
+export const phpFileFunctionCategory = (
+  entry: DeepReadonly<ProfileEntry>,
+): FunctionCategory =>
+  builtinCategory(entry) ??
+  vendorCategory(entry) ??
+  locationlessCategory(entry) ??
+  (logicalReferenceName(entry.location!) === undefined ? `ours` : `native`)
 
 /**
  * Categorizes the code the profiler was started in (`main()`), which it names

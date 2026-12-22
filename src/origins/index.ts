@@ -30,6 +30,24 @@ export const resolveCountMetric = (
 }
 
 /**
+ * The origin's metric for each of {@link names} it defines, and the format's,
+ * from the index-aligned {@link parsed}, for every other.
+ */
+export const resolveMetrics = (
+  parsed: Metric[],
+  names: string[] | undefined,
+  { origin, format }: ProfileToMdContext,
+): Metric[] => {
+  if (!names) {
+    return parsed
+  }
+  const { metric: originMetric } = originSpecOf(origin)
+  return parsed.map(
+    (metric, index) => originMetric(names[index]!, format) ?? metric,
+  )
+}
+
+/**
  * Whether two locations are one source under their origins' entry matches,
  * which strip only an identifier that differs per run or build, such as a
  * store hash or a runtime address. A caller's `matchEntry` can pair two
@@ -283,6 +301,7 @@ const ORIGIN_SPEC_DEFAULTS = {
   heapSnapshotDeclaredTypeEntity: () => undefined,
   heapSnapshotStringValueType: () => `whole`,
   countMetric: () => undefined,
+  metric: () => undefined,
   hasRuntimeInsertedArcs: () => false,
   matchEntry: () => undefined,
   matchHeapSnapshotEdgeName: () => undefined,
@@ -290,6 +309,7 @@ const ORIGIN_SPEC_DEFAULTS = {
   normalizeStackFrame: frame => frame,
   isTruncationMarker: () => false,
   functionIdentity: `definition`,
+  selfCostLine: `executing`,
   categorizeModules: () => () => undefined,
   categorizeTraceEvent: () => undefined,
   normalizeTraceEvent: event => event,

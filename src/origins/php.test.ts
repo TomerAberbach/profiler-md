@@ -1,11 +1,14 @@
 import { describe, expect, test } from 'vitest'
 import {
+  dropIncludedFile,
   matchPhpEntry,
+  normalizePhpInternalFrame,
+  phpFileFunctionCategory,
   phpFunctionCategory,
   splitPhpFunctionName,
   splitPhpQualifier,
 } from './php.ts'
-import { absoluteEntry } from './testing.ts'
+import { absoluteEntry, logicalEntry, relativeEntry } from './testing.ts'
 
 describe(`splitPhpQualifier`, () => {
   test.each([
@@ -217,5 +220,99 @@ describe(`matchPhpEntry`, () => {
         },
       }),
     ).toBeUndefined()
+  })
+})
+
+describe(`normalizePhpInternalFrame`, () => {
+  const definition = { type: `file`, urlOrPath: `php:internal` } as const
+
+  test(`drops the placeholder file of a built-in function`, () => {
+    expect(
+      normalizePhpInternalFrame({ name: `strlen`, definition }),
+    ).toStrictEqual({ name: `strlen` })
+  })
+
+  test.each([`PDO->query`, `PDO::query`])(
+    `locates the built-in method %s in its class`,
+    name => {
+      expect(normalizePhpInternalFrame({ name, definition })).toStrictEqual({
+        name: `query`,
+        definition: { type: `logical`, name: `PDO` },
+      })
+    },
+  )
+
+  test(`keeps the class of a method with a file in its name`, () => {
+    const frame = {
+      name: String.raw`App\Report->render`,
+      definition: { type: `file`, urlOrPath: `/srv/app/Report.php` },
+    } as const
+
+    expect(normalizePhpInternalFrame(frame)).toStrictEqual(frame)
+  })
+})
+
+describe(`dropIncludedFile`, () => {
+  const definition = { type: `file`, urlOrPath: `/srv/app/Report.php` } as const
+
+  test.each([`include`, `include_once`, `require`, `require_once`])(
+    `names the top-level code of a file %s ran by the statement`,
+    statement => {
+      const frame = { name: `${statement}::/srv/app/Report.php`, definition }
+
+      expect(dropIncludedFile(frame)).toStrictEqual({
+        name: statement,
+        definition,
+      })
+    },
+  )
+
+  test.each([
+    { scenario: `another file`, name: `require::/srv/app/Page.php` },
+    { scenario: `no file`, name: `includeIfExists` },
+  ])(`keeps a name that contains $scenario`, ({ name }) => {
+    const frame = { name, definition }
+
+    expect(dropIncludedFile(frame)).toStrictEqual(frame)
+  })
+})
+
+describe(`phpFileFunctionCategory`, () => {
+  test.each([
+    {
+      scenario: `a bundled function`,
+      entry: relativeEntry(`strlen`),
+      category: `stdlib`,
+    },
+    {
+      scenario: `a bundled class's method`,
+      entry: logicalEntry(`query`, `PDO`),
+      category: `stdlib`,
+    },
+    {
+      scenario: `a PECL extension's function`,
+      entry: relativeEntry(`igbinary_serialize`),
+      category: `native`,
+    },
+    {
+      scenario: `a PECL extension's method`,
+      entry: logicalEntry(`get`, `Redis`),
+      category: `native`,
+    },
+    {
+      scenario: `a dependency's polyfill of a bundled function`,
+      entry: absoluteEntry(
+        `array_find`,
+        `file:///srv/vendor/symfony/polyfill/bootstrap.php`,
+      ),
+      category: `third-party`,
+    },
+    {
+      scenario: `the program's function`,
+      entry: absoluteEntry(`render_report`, `file:///srv/app/report.php`),
+      category: `ours`,
+    },
+  ])(`$scenario is $category`, ({ entry, category }) => {
+    expect(phpFileFunctionCategory(entry)).toBe(category)
   })
 })

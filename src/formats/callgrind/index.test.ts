@@ -735,6 +735,49 @@ describe(`convert`, () => {
     expect(profileTitles(md)).toStrictEqual([`Exotic happenings profile`])
   })
 
+  test(`sums the profiles Xdebug appended to one file`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      encodeLines([
+        ``,
+        `==== NEW PROFILING FILE ==============================================`,
+        `creator: xdebug 3.5.3`,
+        `events: Time_(10ns)`,
+        `fl=(1) /app/a.php`,
+        `fn=(1) render`,
+        `1 100000`,
+        ``,
+        `==== NEW PROFILING FILE ==============================================`,
+        `creator: xdebug 3.5.3`,
+        `events: Time_(10ns)`,
+        `fl=(1) /app/b.php`,
+        `fn=(1) query`,
+        `2 200000`,
+        `fl=(2) /app/a.php`,
+        `fn=(2) render`,
+        `1 100000`,
+      ]),
+      options,
+    )
+
+    expect(selfValuesTables(md, `time`)).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Time: `2.0ms`,
+          Function: `render`,
+          Location: `/app/a.php:1`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `2.0ms`,
+          Function: `query`,
+          Location: `/app/b.php:2`,
+        },
+      ],
+    ])
+  })
+
   test(`reads the bytes and blocks of Valgrind's memory reports as sizes and counts`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,

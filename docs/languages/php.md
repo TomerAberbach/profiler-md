@@ -74,7 +74,8 @@ time, and memory. Useful for exact call counts and for finding the functions
 that use the most memory. Tracing slows down small functions the most, so prefer
 a sampled profile for finding CPU hot spots.
 
-Save the profile with `serialize()` instead of `json_encode()`.
+Save an XHProf or Tideways profile with `serialize()` instead of
+`json_encode()`.
 
 ### XHProf
 
@@ -109,6 +110,23 @@ Pass `TIDEWAYS_XHPROF_FLAGS_MEMORY_ALLOC` to record each function's allocations,
 deallocations, and allocated bytes. Avoid
 `TIDEWAYS_XHPROF_FLAGS_MEMORY_ALLOC_AS_MU`, because it writes the allocated
 bytes as memory growth.
+
+### Xdebug
+
+[Xdebug](https://xdebug.org/docs/profiler) profiles a whole program without
+changes to its code, and records the file and line of each function.
+
+```sh
+php -d zend_extension=xdebug -d xdebug.mode=profile \
+  -d xdebug.start_with_request=yes program.php
+```
+
+It writes `cachegrind.out.<pid>.gz` to the temporary directory. A call that
+frees more memory than it allocates records 0 bytes, so the memory growth of a
+profile can exceed the memory the program used.
+
+Composer restarts itself without Xdebug. Set `COMPOSER_ALLOW_XDEBUG=1` to
+profile it.
 
 ## Profiling an existing program
 
@@ -153,3 +171,13 @@ file_put_contents('wall.collapsed', $prof->getLog()->formatCollapsed());
 | `start()` / `stop()`            | Begin and end profiling                               |
 | `getLog()->getSpeedscopeData()` | The collected profile as Speedscope-format data       |
 | `getLog()->formatCollapsed()`   | The collected profile as collapsed stacks             |
+
+## Xdebug settings
+
+| Setting                       | Description                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `xdebug.mode`                 | Set to `profile`                                                               |
+| `xdebug.start_with_request`   | `yes` profiles every run, and `trigger` those with `XDEBUG_TRIGGER` set        |
+| `xdebug.output_dir`           | The directory to write to                                                      |
+| `xdebug.profiler_output_name` | The file's name. The default is `cachegrind.out.%p`, where `%p` is the process |
+| `xdebug.profiler_append`      | Leave at `0`, because `1` adds each profile to the end of the last one's file  |

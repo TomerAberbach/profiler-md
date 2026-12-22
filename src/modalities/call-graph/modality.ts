@@ -17,7 +17,8 @@ export const callGraphModalitySpec = {
     reader.parsed(graph.functions.length)
     return new CallGraphAggregator(graph)
   },
-  name: ({ input }) => formatProfileName(input.metrics),
+  name: ({ input, context }) =>
+    formatProfileName(callGraphMeasuresOf(input, context).metrics),
   matchDiffed: (base, current) =>
     matchCallGraphs(
       callGraphMeasuresOf(base.input, base.context),
