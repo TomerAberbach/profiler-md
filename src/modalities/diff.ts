@@ -1,4 +1,5 @@
 import { alignPositions } from '../helpers/align.ts'
+import { compareNumbered } from '../helpers/compare.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { FileReference, SourceLocation } from '../location.ts'
@@ -7,6 +8,7 @@ import type {
   ProfileEntry,
   ProfileToMdContext,
 } from '../options.ts'
+import { ownEntryMatchKey } from '../options.ts'
 import { originSpecOf } from '../origins/index.ts'
 import { moduleFileName } from './stack-frame.ts'
 
@@ -62,8 +64,27 @@ export const matchDiffedInputEntries = <
     entriesOf(current),
     entry => options.entryMatchKeys(entry, base.context),
     entry => options.entryMatchKeys(entry, current.context),
+    compareOwnKeys,
     matchLocationOf(options),
   )
+
+/**
+ * Orders the entries that a diff pairs in order.
+ *
+ * A compiler numbers functions in the order it generates them, so the order
+ * pairs those of two builds. Entries whose own keys differ by a random address
+ * pair arbitrarily, but alike whatever order the input recorded them in. A
+ * merged entity is first, so it pairs with the other side's merged entity rather
+ * than with one of its functions.
+ */
+export const compareOwnKeys = <
+  Entry extends ProfileEntry & { merged?: boolean },
+>(
+  left: Entry,
+  right: Entry,
+): number =>
+  Number(!left.merged) - Number(!right.merged) ||
+  compareNumbered(ownEntryMatchKey(left), ownEntryMatchKey(right))
 
 /**
  * Returns the location of an entry that {@link matchDiffedEntries} pairs it by
@@ -133,7 +154,9 @@ export type DiffedMatchKeys = {
  * first pairs each entity on both sides with itself.
  *
  * The leftovers pair by the positions {@link leftoverLocationOf} returns for
- * them, their own by default.
+ * them, their own by default. Several at one position pair in the order of
+ * {@link compareTied}. Compare what identifies an entry, never its value or its
+ * place in the input.
  *
  * The result has the order of the pairing by own keys, with a leftover pair in
  * its base entry's position.
@@ -143,6 +166,7 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   currentEntries: Entry[],
   baseMatchKeys: (entry: Entry) => DiffedMatchKeys,
   currentMatchKeys: (entry: Entry) => DiffedMatchKeys,
+  compareTied: (left: Entry, right: Entry) => number,
   leftoverLocationOf: (entry: Entry) => DiffableEntry[`location`] = entry =>
     entry.location,
 ): EntryDiff<Entry>[] => {
@@ -156,6 +180,7 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
     currentEntries,
     entry => baseMatchKeys(entry).ownNameAndLocation,
     entry => currentMatchKeys(entry).ownNameAndLocation,
+    compareTied,
   )
 
   const leftovers = unpairedEntries(matchedByOwnKeys)
@@ -196,6 +221,7 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
     realignableCurrent.map(locate),
     ({ entry }) => baseMatchKeys(entry).nameAndLocation,
     ({ entry }) => currentMatchKeys(entry).nameAndLocation,
+    (left, right) => compareTied(left.entry, right.entry),
   ).map(({ base, current, byPosition }) => ({
     base: base?.entry,
     current: current?.entry,
@@ -271,6 +297,7 @@ const matchEntryGroups = <Entry extends DiffableEntry>(
   currentEntries: Entry[],
   baseMatchKey: (entry: Entry) => string,
   currentMatchKey: (entry: Entry) => string,
+  compareTied: (left: Entry, right: Entry) => number,
 ): EntryDiff<Entry>[] => {
   const baseByKey = Map.groupBy(baseEntries, baseMatchKey)
   const currentByKey = Map.groupBy(currentEntries, currentMatchKey)
@@ -294,7 +321,9 @@ const matchEntryGroups = <Entry extends DiffableEntry>(
       continue
     }
     currentByKey.delete(key)
-    matched.push(...pairGroups(baseGroup, currentGroup, lineWeight, anchors))
+    matched.push(
+      ...pairGroups(baseGroup, currentGroup, lineWeight, anchors, compareTied),
+    )
   }
   for (const currentGroup of currentByKey.values()) {
     matched.push(
@@ -420,11 +449,11 @@ const sourceKeyOf = (location: DeepReadonly<SourceLocation>): string =>
  * rest of its file moved with it. A member the alignment leaves unpaired
  * therefore pairs at the offset of the anchor just before or after it.
  *
- * Members at one position pair with a member of a module with the same
- * file name first, then in order, so a function stays paired when its module is
- * renamed. Members without a line pair alike. When one member is left on each
- * side and one of them has no line, they pair, because the alignment excludes
- * members without a line.
+ * Members at one position pair with a member of a module with the same file
+ * name first, then in the order of {@link compareTied}, so a function stays
+ * paired when its module is renamed. Members without a line pair alike. When one
+ * member is left on each side and one of them has no line, they pair, because
+ * the alignment excludes members without a line.
  *
  * Other profilers' diffs pair no functions by position. pprof, Pyroscope,
  * Parca, and async-profiler merge the functions that share a name. The Firefox
@@ -438,6 +467,7 @@ const pairGroups = <Entry extends DiffableEntry>(
   currentGroup: Entry[],
   lineWeight: number,
   anchors: FileAnchors,
+  compareTied: (left: Entry, right: Entry) => number,
 ): EntryDiff<Entry>[] => {
   if (baseGroup.length === 1 && currentGroup.length === 1) {
     return [
@@ -458,6 +488,7 @@ const pairGroups = <Entry extends DiffableEntry>(
       baseIndices,
       currentIndices,
       pairs,
+      compareTied,
     )
   zipAlignedIndices(base, current, pairIndices, groupAnchors)
   pairIndices(base.lineless, current.lineless)
@@ -641,15 +672,16 @@ const anchorIndexAtOrAfter = (
 }
 
 /**
- * Pairs the indices of members whose modules share a file name in order, then
- * the rest in order.
+ * Pairs the indices of members whose modules share a file name in the order of
+ * {@link compareTied}, then the rest in that order.
  */
-const zipIndicesByModule = (
-  baseGroup: DiffableEntry[],
-  currentGroup: DiffableEntry[],
+const zipIndicesByModule = <Entry extends DiffableEntry>(
+  baseGroup: Entry[],
+  currentGroup: Entry[],
   baseIndices: number[],
   currentIndices: number[],
   pairs: Int32Array,
+  compareTied: (left: Entry, right: Entry) => number,
 ) => {
   if (baseIndices.length === 0 || currentIndices.length === 0) {
     return
@@ -661,10 +693,16 @@ const zipIndicesByModule = (
 
   const moduleOf = ({ module }: DiffableEntry) =>
     module && moduleFileName(module.name)
-  const baseByModule = Map.groupBy(baseIndices, index =>
+  const orderedBase = baseIndices.toSorted((left, right) =>
+    compareTied(baseGroup[left]!, baseGroup[right]!),
+  )
+  const orderedCurrent = currentIndices.toSorted((left, right) =>
+    compareTied(currentGroup[left]!, currentGroup[right]!),
+  )
+  const baseByModule = Map.groupBy(orderedBase, index =>
     moduleOf(baseGroup[index]!),
   )
-  const currentByModule = Map.groupBy(currentIndices, index =>
+  const currentByModule = Map.groupBy(orderedCurrent, index =>
     moduleOf(currentGroup[index]!),
   )
   const pairedCurrent = new Set<number>()
@@ -675,8 +713,8 @@ const zipIndicesByModule = (
     }
   }
   zipIndices(
-    baseIndices.filter(index => pairs[index] === -1),
-    currentIndices.filter(index => !pairedCurrent.has(index)),
+    orderedBase.filter(index => pairs[index] === -1),
+    orderedCurrent.filter(index => !pairedCurrent.has(index)),
     pairs,
   )
 }

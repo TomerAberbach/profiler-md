@@ -2046,8 +2046,9 @@ Callees with the largest change in contribution to each function's total samples
 |  Change | Delta |             % | Samples | Callee                          | Location                                             |
 | ------: | ----: | ------------: | ------: | ------------------------------- | ---------------------------------------------------- |
 | +200.0% |    +4 | 50.0% → 66.7% |   2 → 6 | `newInvokeSpecial(Object)`      | `java.lang.invoke.DirectMethodHandle$Holder`         |
-|     new |    +2 |  0.0% → 22.2% |   0 → 2 | `newInvokeSpecial(Object)`      | `java.lang.invoke.LambdaForm$DMH.0x00000080012c1800` |
 | removed |    -1 |  25.0% → 0.0% |   1 → 0 | `checkCustomized(MethodHandle)` | `java.lang.invoke.Invokers`                          |
+| +100.0% |    +1 | 25.0% → 22.2% |   1 → 2 | `newInvokeSpecial(Object)`      | `java.lang.invoke.LambdaForm$DMH.0x00000080012c1800` |
+|     new |    +1 |  0.0% → 11.1% |   0 → 1 | `newInvokeSpecial(Object)`      | `java.lang.invoke.LambdaForm$DMH.0x00000080012d2800` |
 
 ##### `closeStartTag()` (`com.sun.org.apache.xml.internal.serializer.ToStream`)
 

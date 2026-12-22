@@ -13,6 +13,7 @@ import type {
 import { originSpecOf } from '../../origins/index.ts'
 import type { Diff, DiffedMatchKeys, EntryDiff } from '../diff.ts'
 import {
+  compareOwnKeys,
   copyMergedIdentities,
   matchDiffedEntries,
   matchDiffedMaps,
@@ -193,6 +194,7 @@ const matchDiffedEntities = (
     ),
     entity => entryMatchKeys(entity, base.context),
     entity => entryMatchKeys(entity, current.context),
+    compareOwnKeys,
     matchLocationOf(options),
   )
   copyMergedIdentities(matches)
@@ -1244,6 +1246,9 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
     entries.current,
     entry => entry.keys,
     entry => entry.keys,
+    (left, right) =>
+      paths.compare(left.group.path, right.group.path) ||
+      compareGroupNodes(left.group, right.group),
   )) {
     paired.push({
       base: baseEntry?.group,
@@ -1253,6 +1258,16 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
   }
   return paired
 }
+
+/** Groups of one path all have a node, or none does. */
+const compareGroupNodes = (
+  { node: left }: RetainerGroup,
+  { node: right }: RetainerGroup,
+): number =>
+  left && right
+    ? compareStrings(left.category, right.category) ||
+      compareOwnKeys(left, right)
+    : 0
 
 /** A side has one group per key. */
 const pairGroupsByKey = <Group extends RetainerGroup>(

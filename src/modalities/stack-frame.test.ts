@@ -250,6 +250,49 @@ describe(`functions with no line on a diff side`, () => {
     ])
   })
 
+  test(`merge into one that pairs with the other side's merged function before a function that did not merge`, () => {
+    const frames = [
+      { name: `v0_call` },
+      { name: `v1_call` },
+      { name: `v2_call` },
+    ]
+    const base = {
+      data: JSON.stringify(
+        makeSpeedscopeProfile({
+          frames,
+          profiles: [
+            makeSampledProfile({ samples: [[1], [2]], weights: [5, 5] }),
+          ],
+        }),
+      ),
+      format: `speedscope` as const,
+    }
+    const current = speedscopeInput([
+      { name: `v0_call` },
+      { name: `v3_call` },
+      { name: `v4_call` },
+    ])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: ({ name }) => ({ name: name?.replace(/^v\d+_/u, ``) }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `new`,
+          Delta: `+5.00ms`,
+          '%': `0.0% → 33.3%`,
+          Time: `0ms → 5.0ms`,
+          Samples: `0 → 1`,
+          Function: `v0_call`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
   test(`merge at the entry match's absolute file path`, () => {
     const base = speedscopeInput([{ name: `call`, file: `/app/chunk.3.js` }])
     const current = speedscopeInput([

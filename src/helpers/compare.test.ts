@@ -2,6 +2,7 @@ import { fc, test } from '@fast-check/vitest'
 import { expect } from 'vitest'
 import {
   compareLargestFirst,
+  compareNumbered,
   compareStrings,
   roundSum,
   subtractSums,
@@ -13,6 +14,42 @@ test.prop([fc.array(fc.string({ unit: `binary` }))])(
     expect(strings.toSorted(compareStrings)).toStrictEqual(strings.toSorted())
   },
 )
+
+test(`compareNumbered sorts runs of digits by their values`, () => {
+  const strings = [
+    `f10`,
+    `f9`,
+    `f9_b`,
+    `e11`,
+    `f`,
+    `f20000000000000000001`,
+    `f20000000000000000000`,
+  ]
+
+  expect(strings.toSorted(compareNumbered)).toStrictEqual([
+    `e11`,
+    `f`,
+    `f9`,
+    `f9_b`,
+    `f10`,
+    `f20000000000000000000`,
+    `f20000000000000000001`,
+  ])
+})
+
+test.prop([fc.array(fc.stringMatching(/^[ab019/:]{0,6}$/u), { maxLength: 8 })])(
+  `compareNumbered sorts strings alike in whatever order they are`,
+  strings => {
+    expect(strings.toReversed().toSorted(compareNumbered)).toStrictEqual(
+      strings.toSorted(compareNumbered),
+    )
+  },
+)
+
+test(`compareNumbered ties only equal strings`, () => {
+  expect(compareNumbered(`f1`, `f01`)).not.toBe(0)
+  expect(compareNumbered(`f1`, `f1`)).toBe(0)
+})
 
 test(`compareLargestFirst sorts the largest number first`, () => {
   expect([1, 3, -2, 2].toSorted(compareLargestFirst)).toStrictEqual([

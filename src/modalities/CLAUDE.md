@@ -127,7 +127,9 @@ modalities
 - `pnpm check` fails when a change alters the committed scores of how diffs pair
   entities. Run `pnpm update-diff-matching` only for an intended change, and
   explain each lower score in the commit description. NEVER pair rows by their
-  rank, because a changed value changes the rank
+  rank, because a changed value changes the rank, or by the order the input
+  recorded them. Pass `matchDiffedEntries` a comparison of what identifies them
+  (e.g. `compareOwnKeys`) for those that share a match key and a position
 
 ## Traces
 
