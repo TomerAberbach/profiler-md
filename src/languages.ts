@@ -35,6 +35,15 @@ export const languageMetas = [
     },
   ],
   [
+    `cmake`,
+    {
+      name: `CMake`,
+      icon: `cmake`,
+      aliases: [],
+      extensions: [],
+    },
+  ],
+  [
     `csharp`,
     {
       name: `C#`,

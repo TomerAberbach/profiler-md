@@ -274,6 +274,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`rocq:ROCQ_VERSION`, TRACE_REASON],
   [`rust:DHAT_RESPONSES`, `it pins how many documents each side parses`],
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
+  [`cmake:CURL_TAG`, TRACE_REASON],
   [`python:TORCH_VERSION`, TRACE_REASON],
   [`typescript:ZOD_TAG`, TRACE_REASON],
 ])
