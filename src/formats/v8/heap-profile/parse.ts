@@ -14,7 +14,11 @@ import { SAMPLED_HEAP_METRIC, SAMPLES } from '../../../modalities/metrics.ts'
 import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
 import { CallTree } from '../call-tree.ts'
-import { callFrameToStackFrame, isV8CallFrame } from '../common.ts'
+import {
+  callFrameToStackFrame,
+  isV8CallFrame,
+  V8_ACTIVITY_LABELS,
+} from '../common.ts'
 
 /**
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/inspector/v8-heap-profiler-agent-impl.cc
@@ -139,24 +143,14 @@ const nodeToStackFrame = (node: V8HeapProfileNode) => {
 
 /**
  * V8's sampling heap profiler labels an allocation made outside JS execution
- * with the raw `VMState` tag (see v8's `sampling-heap-profiler.cc`). Mapped to
- * the lowercase labels the V8 CPU profiler uses (`(garbage collector)`) so a V8
- * heap profile and a V8 CPU profile format and categorize consistently.
+ * with the raw `VMState` tag (see v8's `sampling-heap-profiler.cc`).
  *
- * The three stages of V8's compilation pipeline share the `(compiler)` label,
- * the granularity every other runtime reports compilation at. `(ATOMICS_WAIT)`
- * becomes `(idle)` because a thread blocked in `Atomics.wait` is running
- * nothing. `(V8 API)` names no activity, because it records only that the
- * sample fell inside V8's embedder API. It keeps its own label and categorizes
- * by location like any other frame V8 wrote no location for.
+ * `(V8 API)` names no activity, because it records only that the sample fell
+ * inside V8's embedder API. It keeps its own label and categorizes by location
+ * like any other frame V8 wrote no location for.
  */
 const VM_STATE_FRAME_NAMES: ReadonlyMap<string, string> = new Map([
-  [`(GC)`, `(garbage collector)`],
-  [`(PARSER)`, `(compiler)`],
-  [`(COMPILER)`, `(compiler)`],
-  [`(BYTECODE_COMPILER)`, `(compiler)`],
-  [`(ATOMICS_WAIT)`, `(idle)`],
-  [`(IDLE)`, `(idle)`],
+  ...V8_ACTIVITY_LABELS,
   [`(V8 API)`, `(v8 api)`],
 ])
 

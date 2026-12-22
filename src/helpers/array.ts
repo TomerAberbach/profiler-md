@@ -36,3 +36,24 @@ export class DynamicTypedArray<T extends TypedArray> {
     return this.#array
   }
 }
+
+/**
+ * The last index {@link holds} accepts, or `-1` for none, where it accepts no
+ * item after one it rejects.
+ */
+export const lastIndexWhere = <Item>(
+  items: ArrayLike<Item>,
+  holds: (item: Item) => boolean,
+): number => {
+  let low = 0
+  let high = items.length
+  while (low < high) {
+    const middle = (low + high) >> 1
+    if (holds(items[middle]!)) {
+      low = middle + 1
+    } else {
+      high = middle
+    }
+  }
+  return low - 1
+}

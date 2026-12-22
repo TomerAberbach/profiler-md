@@ -554,6 +554,10 @@ const ALLOWED_VALUES: ReadonlySet<string> = new Set([
   // read with the `n` of the escaped newline before it
   `nonestep.revival@gmail.com`,
 
+  // A license notice in Node's `lib/internal/util/inspect.js`, whose source a V8
+  // log contains
+  `sindresorhus@gmail.com`,
+
   // The IDs of add-ons Firefox ships with and every profile lists
   `addons-search-detection@mozilla.com`,
   `default-theme@mozilla.org`,

@@ -69,6 +69,7 @@ javascript.node-pprof.heap.pprof	612	611	611	99.9%	100.0%
 javascript.node.all-allocations.heapprofile	1242	1242	1242	100.0%	100.0%
 javascript.node.cpuprofile	1246	1247	1246	100.0%	100.0%
 javascript.node.heapprofile	123	123	123	100.0%	100.0%
+javascript.node.prof.v8.log	1396	1397	1396	100.0%	100.0%
 julia.pprof-jl.alloc.pprof	112	113	112	100.0%	100.0%
 julia.pprof-jl.cpu.pprof	271	274	271	100.0%	100.0%
 julia.pprof-jl.wall.pprof	279	280	279	100.0%	100.0%
@@ -142,6 +143,7 @@ javascript.node-pprof.heap.pprof	42	41	41	99.2%	100.0%
 javascript.node.all-allocations.heapprofile	118	118	118	100.0%	100.0%
 javascript.node.cpuprofile	103	103	103	100.0%	100.0%
 javascript.node.heapprofile	17	17	17	100.0%	100.0%
+javascript.node.prof.v8.log	129	129	129	100.0%	100.0%
 julia.pprof-jl.alloc.pprof	26	26	26	100.0%	100.0%
 julia.pprof-jl.cpu.pprof	131	131	131	100.0%	100.0%
 julia.pprof-jl.wall.pprof	127	128	127	100.0%	100.0%

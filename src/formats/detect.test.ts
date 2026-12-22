@@ -28,6 +28,9 @@ test.each([
   [`cpu.jfr.br`, `jfr`],
   [`gc.log`, `hotspot-gc-log`],
   [`gc-1234.log.2`, `hotspot-gc-log`],
+  [`v8.log`, `v8-log`],
+  [`isolate-0x7b53c00000-6910-v8.log`, `v8-log`],
+  [`isolate-000001F2A1B2C3D0-6910-v8.log`, `v8-log`],
 ])(`formatSpecOfFilename resolves %s to %s`, (filename, expected) => {
   expect(formatSpecOfFilename(filename)?.id).toBe(expected)
 })

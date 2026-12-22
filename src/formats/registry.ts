@@ -26,6 +26,7 @@ import { traceEventFormatSpec } from './trace-event/index.ts'
 import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
 import { v8HeapProfileFormatSpec } from './v8/heap-profile/index.ts'
 import { v8HeapSnapshotFormatSpec } from './v8/heap-snapshot/index.ts'
+import { v8LogFormatSpec } from './v8/log/index.ts'
 import { webkitTimelineRecordingFormatSpec } from './webkit-timeline-recording/index.ts'
 import { xhprofFormatSpec } from './xhprof/index.ts'
 
@@ -37,9 +38,10 @@ import { xhprofFormatSpec } from './xhprof/index.ts'
  */
 export const formatSpecs = [
   callgrindFormatSpec,
-  // Collapsed accepts any line ending in an integer, such as a log's first one,
-  // `CardTable entry size: 512`.
+  // Collapsed accepts any line ending in an integer, such as a HotSpot log's
+  // first one, `CardTable entry size: 512`, or the space and number in a V8 log.
   hotspotGcLogFormatSpec,
+  v8LogFormatSpec,
   collapsedFormatSpec,
   dhatFormatSpec,
   firefoxProcessedProfileFormatSpec,
