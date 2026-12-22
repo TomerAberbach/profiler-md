@@ -2,7 +2,11 @@ import { compareStrings } from '../../helpers/compare.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { Origin } from '../../origins/index.ts'
-import type { HeapSnapshot, HeapSnapshotNodeCategory } from './type.ts'
+import type {
+  HeapSnapshot,
+  HeapSnapshotDeclaredType,
+  HeapSnapshotNodeCategory,
+} from './type.ts'
 
 /**
  * Returns the function that categorizes a node under {@link origin}: the
@@ -14,25 +18,13 @@ export const nodeCategorizer = (
   entityConstructorNames: readonly (string | undefined)[],
   nodeOrdinalToEntityIndex: Int32Array,
   unresolvedCategoryOf: HeapSnapshot[`unresolvedCategoryOf`],
+  declaredTypeOf: DeclaredTypeResolver,
 ): ((nodeOrdinal: number) => HeapSnapshotNodeCategory) => {
-  const {
-    categorizeHeapSnapshotConstructor,
-    categorizeHeapSnapshotDeclaredType,
-  } = originSpecOf(origin)
+  const { categorizeHeapSnapshotConstructor } = originSpecOf(origin)
   // Resolved per constructor, so a node reads its class's category by index.
   const entityIndexToCategory = entityConstructorNames.map(name =>
     name === undefined ? undefined : categorizeHeapSnapshotConstructor(name),
   )
-  // A snapshot declaring its own type names can hold thousands of them.
-  const declaredTypeToCategory = new Map<string, HeapSnapshotNodeCategory>()
-  const ofDeclaredType = (declaredType: string): HeapSnapshotNodeCategory => {
-    let category = declaredTypeToCategory.get(declaredType)
-    if (category === undefined) {
-      category = categorizeHeapSnapshotDeclaredType(declaredType) ?? `unknown`
-      declaredTypeToCategory.set(declaredType, category)
-    }
-    return category
-  }
   return nodeOrdinal => {
     const entityIndex = nodeOrdinalToEntityIndex[nodeOrdinal]!
     // V8 reads an array's index -1 slowly.
@@ -44,8 +36,30 @@ export const nodeCategorizer = (
     const { category, declaredType } = unresolvedCategoryOf(nodeOrdinal)
     return (
       category ??
-      (declaredType === undefined ? `unknown` : ofDeclaredType(declaredType))
+      (declaredType === undefined
+        ? undefined
+        : declaredTypeOf(declaredType)?.category) ??
+      `unknown`
     )
+  }
+}
+
+export type DeclaredTypeResolver = (
+  declaredType: string,
+) => HeapSnapshotDeclaredType | undefined
+
+/** Returns what {@link origin} states about each declared type. */
+export const declaredTypeResolver = (origin: Origin): DeclaredTypeResolver => {
+  const { heapSnapshotDeclaredType } = originSpecOf(origin)
+  // A snapshot can have thousands of declared types, each with many nodes.
+  const cache = new Map<string, HeapSnapshotDeclaredType | undefined>()
+  return declaredType => {
+    let resolved = cache.get(declaredType)
+    if (!resolved && !cache.has(declaredType)) {
+      resolved = heapSnapshotDeclaredType(declaredType)
+      cache.set(declaredType, resolved)
+    }
+    return resolved
   }
 }
 

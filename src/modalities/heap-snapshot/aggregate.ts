@@ -16,7 +16,12 @@ import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import { nameOrUnnamed } from '../name.ts'
-import { largestCategoryOf, nodeCategorizer } from './categorize.ts'
+import {
+  declaredTypeResolver,
+  largestCategoryOf,
+  nodeCategorizer,
+} from './categorize.ts'
+import type { DeclaredTypeResolver } from './categorize.ts'
 import { computeImmediateDominatorGraph } from './graph.ts'
 import type { ImmediateDominatorGraph, NodeAdjacencyGraph } from './graph.ts'
 import {
@@ -29,7 +34,6 @@ import type { DominatorTreePreorder, EntityRetention } from './retained.ts'
 import { formatStringValue } from './string.ts'
 import type {
   HeapSnapshot,
-  HeapSnapshotDeclaredTypeEntity,
   HeapSnapshotNode,
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
@@ -398,31 +402,16 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     })
   }
 
-  #addDeclaredTypeNodes(
-    entityOfDeclaredType: (
-      declaredType: string,
-    ) => HeapSnapshotDeclaredTypeEntity | undefined,
-  ): void {
+  #addDeclaredTypeNodes(declaredTypeOf: DeclaredTypeResolver): void {
     const recordedNameOf = this.#recordedNameOf
     if (!recordedNameOf) {
       return
     }
 
-    // A snapshot can have thousands of declared types, each with many nodes.
-    const declaredTypeToEntity = new Map<
-      string,
-      HeapSnapshotDeclaredTypeEntity | undefined
-    >()
     const stringOrdinals = new Set<number>()
     for (const nodeOrdinal of this.#declaredTypeOrdinals) {
       const declaredType = this.#unresolvedCategoryOf(nodeOrdinal).declaredType!
-      if (!declaredTypeToEntity.has(declaredType)) {
-        declaredTypeToEntity.set(
-          declaredType,
-          entityOfDeclaredType(declaredType),
-        )
-      }
-      const entity = declaredTypeToEntity.get(declaredType)
+      const entity = declaredTypeOf(declaredType)?.entity
       if (!entity) {
         continue
       }
@@ -463,12 +452,10 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
   ): AggregatedHeapSnapshot {
-    const {
-      normalizeSourceReference,
-      heapSnapshotDeclaredTypeEntity,
-      heapSnapshotStringValueType,
-    } = originSpecOf(context.origin)
-    this.#addDeclaredTypeNodes(heapSnapshotDeclaredTypeEntity)
+    const { normalizeSourceReference, heapSnapshotStringValueType } =
+      originSpecOf(context.origin)
+    const declaredTypeOf = declaredTypeResolver(context.origin)
+    this.#addDeclaredTypeNodes(declaredTypeOf)
     const normalizeLocation = (location: SourceLocation) =>
       normalizeSourceLocation(location, normalizeSourceReference)
     this.#normalizeLocations(normalizeLocation)
@@ -489,6 +476,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       ),
       this.#nodeOrdinalToEntityIndex,
       this.#unresolvedCategoryOf,
+      declaredTypeOf,
     )
     this.#categorizeEntities(categoryOf)
     for (const string of this.#strings) {
