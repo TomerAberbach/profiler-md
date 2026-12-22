@@ -13,6 +13,7 @@ import type {
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
 import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
+import { categorizeFunctions } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import { nameOrUnnamed } from '../name.ts'
 import { FunctionRegistry, StackFrameTable } from '../stack-frame.ts'
@@ -421,6 +422,9 @@ class EventsAggregator {
       ...this.#nameToSpan.values(),
       ...this.#nameToAsyncSpan.values(),
     ]
+    const functions = this.#functions.functions()
+    categorizeFunctions(functions, this.#options, this.#context)
+
     const timed = this.#start <= this.#end
     if (timed) {
       this.#measureStartsFromTraceStart(spans)
@@ -441,23 +445,8 @@ class EventsAggregator {
       gauges: [...this.#keyToGauge.values()].map(readings =>
         aggregateGauge(readings, this.#start, this.#end - this.#start),
       ),
-      functions: this.#categorizedFunctions(),
-    }
-  }
-
-  #categorizedFunctions(): AggregatedTraceFunction[] {
-    const functions = this.#functions.functions()
-    if (functions.length === 0) {
-      return functions
-    }
-    const categories = this.#options.categorizeFunctions(
       functions,
-      this.#context,
-    )
-    for (const [index, func] of functions.entries()) {
-      func.category = categories[index]!
     }
-    return functions
   }
 
   // Kept out of `aggregate`, so V8 never switches into Maglev's code for

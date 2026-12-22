@@ -5,6 +5,7 @@ import {
   linesTables,
   summaryLines,
 } from '../../testing.ts'
+import type { FunctionCategory } from '../category-sets.ts'
 import { MICROSECONDS_METRIC } from '../metrics.ts'
 import type { StackFrame } from '../stack-frame.ts'
 import {
@@ -240,7 +241,7 @@ test(`leaves the frames the origin drops out of every call stack`, () => {
   ])
 })
 
-test(`sums each category's functions by the categories categorizeFunctions returns`, () => {
+test(`sums each category's functions by the category categorizeFunction returns`, () => {
   const md = convertCallStackProfile(
     {
       frames: [makeFrame(`main`), makeFrame(`parse`), makeFrame(`print`)],
@@ -252,8 +253,8 @@ test(`sums each category's functions by the categories categorizeFunctions retur
       ],
     },
     {
-      categorizeFunctions: entries =>
-        entries.map(({ name }) => (name === `main` ? `ours` : `third-party`)),
+      categorizeFunction: ({ name }) =>
+        name === `main` ? `ours` : `third-party`,
     },
   )
 
@@ -263,6 +264,48 @@ test(`sums each category's functions by the categories categorizeFunctions retur
       { Category: `Ours`, '%': `25.0%`, Time: `0.1ms`, Samples: `1` },
     ],
   ])
+})
+
+test(`passes categorizeFunction each function with its inferred category`, () => {
+  const received = new Map<string, FunctionCategory>()
+
+  convertCallStackProfile(
+    {
+      frames: [
+        {
+          name: `main`,
+          definition: { type: `file`, urlOrPath: `file:///app/main.js` },
+        },
+        {
+          name: `parse`,
+          definition: {
+            type: `file`,
+            urlOrPath: `file:///app/node_modules/csv/index.js`,
+          },
+        },
+      ],
+      metrics: [],
+      observations: [
+        { values: [], count: 1, frameIndices: [1, 0] },
+        { values: [], count: 1, frameIndices: [] },
+      ],
+    },
+    {
+      context: { format: `v8-cpu-profile`, origin: `node` },
+      categorizeFunction: ({ name, category }) => {
+        received.set(name, category)
+        return category
+      },
+    },
+  )
+
+  expect(received).toStrictEqual(
+    new Map([
+      [`parse`, `third-party`],
+      [`main`, `ours`],
+      [`(no call stack)`, `unknown`],
+    ]),
+  )
 })
 
 test(`replaces the marker an origin roots a call stack at with the truncated mark`, () => {

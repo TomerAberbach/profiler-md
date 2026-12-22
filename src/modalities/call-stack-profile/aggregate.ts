@@ -7,7 +7,7 @@ import type {
 import { resolveCountMetric } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
-import { assignCategories } from '../function/index.ts'
+import { categorizeFunctions, sumByCategory } from '../function/index.ts'
 import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
@@ -453,6 +453,7 @@ class ObservationsAggregator {
     }
 
     const functions = this.#functions.functions()
+    categorizeFunctions(functions, this.#options, this.#context)
     const callStacks = this.#callStackInterner.items
 
     return {
@@ -466,11 +467,7 @@ class ObservationsAggregator {
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
       rates,
-      categoryToMetrics: assignCategories(
-        functions,
-        // Runs last, because the option receives every function.
-        this.#options.categorizeFunctions(functions, this.#context),
-      ),
+      categoryToMetrics: sumByCategory(functions),
       functions,
       callStacks,
     }

@@ -14,7 +14,6 @@ import type { FunctionCategory } from './modalities/category-sets.ts'
 import type { HeapSnapshotNodeCategory } from './modalities/heap-snapshot/type.ts'
 import type { EntryCategory } from './modalities/registry.ts'
 import type { TraceEventCategory } from './modalities/trace/type.ts'
-import { STACKLESS_FUNCTION_NAME } from './origins/categorize.ts'
 import { originSpecOf } from './origins/index.ts'
 import type { Origin } from './origins/index.ts'
 import { normalizeSourceMaps, SourceMapResolver } from './source-map.ts'
@@ -193,26 +192,25 @@ export type ProfileToMdOptions = {
   ) => EntryMatch | undefined
 
   /**
-   * Returns a {@link FunctionCategory} per entry of a profile, as an array
-   * aligned with {@link entries} (index `i` categorizes entry `i`).
+   * Returns the category of a function. Return the `category` it receives, which
+   * the package infers from the function's name, location, and module, to keep
+   * it.
    *
    * Used to compute:
    * - A category breakdown in the Markdown output
    * - The `baseURL` when using `baseURL: 'auto'`
-   * - Which entries to show in {@link defaultShowEntry}
+   * - Which functions to show, where {@link showEntry} reads the category
    *
-   * Called once per profile with all its {@link entries}.
+   * Applies to the functions of a call stack profile or call graph, and to those
+   * a trace's events are about. The categories of events and heap snapshot nodes
+   * come from what the input declares.
    *
-   * Applies to the functions a trace's events are about, but not to the events,
-   * which the origin categorizes. Doesn't apply to heap snapshots, which record
-   * their own node categories.
-   *
-   * Defaults to {@link defaultCategorizeFunctions}.
+   * Defaults to keeping every category.
    */
-  categorizeFunctions?: (
-    entries: readonly DeepReadonly<UncategorizedFunctionEntry>[],
+  categorizeFunction?: (
+    func: DeepReadonly<FunctionEntry>,
     context: ProfileToMdContext,
-  ) => readonly FunctionCategory[]
+  ) => FunctionCategory
 
   /**
    * Whether to include the given entry in the Markdown output.
@@ -257,10 +255,10 @@ export type NormalizedProfileToMdOptions = {
     entry: UncategorizedProfileEntry,
     context: ProfileToMdContext,
   ) => EntryMatchKeys
-  categorizeFunctions: (
-    entries: readonly UncategorizedFunctionEntry[],
+  categorizeFunction: (
+    func: DeepReadonly<FunctionEntry>,
     context: ProfileToMdContext,
-  ) => readonly FunctionCategory[]
+  ) => FunctionCategory
   showEntry: (
     entry: DeepReadonly<ProfileEntry>,
     context: ProfileToMdContext,
@@ -456,7 +454,7 @@ export const normalizeProfileToMdOptions = ({
   logger,
   logLevel = `none`,
   matchEntry = defaultMatchEntry,
-  categorizeFunctions = defaultCategorizeFunctions,
+  categorizeFunction = ({ category }) => category,
   showEntry = defaultShowEntry,
 }: ProfileToMdOptions = {}): NormalizedProfileToMdOptions => {
   const normalizedLogger = normalizeLogger(logger, normalizeLogLevel(logLevel))
@@ -470,16 +468,7 @@ export const normalizeProfileToMdOptions = ({
     entryMatchKeys: cacheEntryFunction((entry, context) =>
       entryMatchKeys(entry, context, matchEntry),
     ),
-    categorizeFunctions: (entries, context) => {
-      const categories = categorizeFunctions(entries, context)
-      if (categories.length !== entries.length) {
-        throw new ProfilerMdError(
-          `categorizeFunctions must return one category per entry, aligned by ` +
-            `index, got: ${categories.length} categories for ${entries.length} entries`,
-        )
-      }
-      return categories
-    },
+    categorizeFunction,
     // Looking up a cached result costs more than the default filter.
     showEntry:
       showEntry === defaultShowEntry
@@ -503,24 +492,6 @@ export const defaultMatchEntry = (
   entry: DeepReadonly<UncategorizedProfileEntry>,
   { origin }: ProfileToMdContext,
 ): EntryMatch | undefined => originSpecOf(origin).matchEntry(entry)
-
-/**
- * The default {@link ProfileToMdOptions.categorizeFunctions}.
- *
- * Applies the library's origin-aware categorization to each entry.
- */
-export const defaultCategorizeFunctions = (
-  entries: readonly DeepReadonly<UncategorizedFunctionEntry>[],
-  { origin }: ProfileToMdContext,
-): FunctionCategory[] => {
-  const { categorizeFunction } = originSpecOf(origin)
-  return entries.map(entry =>
-    // The profiler recorded no frame for an origin to categorize.
-    entry.name === STACKLESS_FUNCTION_NAME && !entry.location
-      ? `unknown`
-      : categorizeFunction(entry),
-  )
-}
 
 /**
  * The default {@link ProfileToMdOptions.showEntry}.

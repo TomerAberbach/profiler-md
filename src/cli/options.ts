@@ -5,11 +5,7 @@ import convertSourceMap from 'convert-source-map'
 import { isArray, isRecord, isString } from '../helpers/decode.ts'
 import { formatCount, toOneLine } from '../helpers/format.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
-import {
-  defaultCategorizeFunctions,
-  defaultMatchEntry,
-  defaultShowEntry,
-} from '../index.ts'
+import { defaultMatchEntry, defaultShowEntry } from '../index.ts'
 import type {
   ProfileEntry,
   ProfileToMdOptions,
@@ -74,10 +70,7 @@ export const buildOptions = async ({
     diff,
     normalizedLogger,
   )
-  const categorizeFunctions = buildCategorizeFunctions(
-    category,
-    normalizedLogger,
-  )
+  const categorizeFunction = buildCategorizeFunction(category, normalizedLogger)
   const showEntry = buildShowEntry(
     { hide, show, hideCategory, showCategory },
     normalizedLogger,
@@ -93,14 +86,14 @@ export const buildOptions = async ({
           : resolve(baseURL),
       sourceMaps: await loadSourceMaps(sourceMaps, normalizedLogger),
       matchEntry: matchEntry.option,
-      categorizeFunctions: categorizeFunctions.option,
+      categorizeFunction: categorizeFunction.option,
       showEntry: showEntry.option,
       logger,
       logLevel,
     },
     warnUnmatchedRules: () => {
       matchEntry.warnUnmatched()
-      categorizeFunctions.warnUnmatched()
+      categorizeFunction.warnUnmatched()
       showEntry.warnUnmatched()
     },
   }
@@ -160,10 +153,10 @@ const buildMatchEntry = (
   }
 }
 
-const buildCategorizeFunctions = (
+const buildCategorizeFunction = (
   rules: readonly RegexCategory[],
   logger: Logger,
-): RuleOption<ProfileToMdOptions[`categorizeFunctions`]> => {
+): RuleOption<ProfileToMdOptions[`categorizeFunction`]> => {
   const categoryRules = newFlagRules(`--category`, rules)
   const warnUnmatched = () =>
     warnUnmatchedRules(categoryRules, formatRegexRule, logger)
@@ -172,16 +165,13 @@ const buildCategorizeFunctions = (
   }
 
   return {
-    option: (entries, context) => {
-      const categories = defaultCategorizeFunctions(entries, context)
-      return entries.map((entry, index) => {
-        const rule = rules.find(([regex]) => matchesEntry(regex, entry))
-        if (!rule) {
-          return categories[index]!
-        }
-        categoryRules.matched.add(rule)
-        return rule[1]
-      })
+    option: func => {
+      const rule = rules.find(([regex]) => matchesEntry(regex, func))
+      if (!rule) {
+        return func.category
+      }
+      categoryRules.matched.add(rule)
+      return rule[1]
     },
     warnUnmatched,
   }

@@ -7,7 +7,6 @@ export {
 export type { Format } from './formats/index.ts'
 export { ProfilerMdError } from './error.ts'
 export {
-  defaultCategorizeFunctions,
   defaultMatchEntry,
   defaultShowEntry,
   isSyntheticEntry,

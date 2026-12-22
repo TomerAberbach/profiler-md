@@ -99,13 +99,13 @@ console.log(
 
 ## Options
 
-All functions take an options object as their last argument. The default for
-each callback option is exported so a custom callback can build on it:
+All functions take an options object as their last argument. The defaults of
+`matchEntry` and `showEntry` are exported so a custom callback can build on
+them, and `categorizeFunction` receives a function with its inferred category:
 
 ```js
 import { openAsBlob } from 'node:fs'
 import {
-  defaultCategorizeFunctions,
   defaultMatchEntry,
   defaultShowEntry,
   diffProfilesAsync,
@@ -133,15 +133,12 @@ const options = {
   // to receive any message.
   logger: console,
   logLevel: `info`,
-  categorizeFunctions: (entries, context) => {
-    const categories = defaultCategorizeFunctions(entries, context)
-    return entries.map((entry, index) =>
-      // Treat an additional vendor directory as third-party.
-      entry.location?.url?.pathname.includes(`/vendor/`)
-        ? `third-party`
-        : categories[index],
-    )
-  },
+  categorizeFunction: func =>
+    // Treat an additional vendor directory as third-party, and keep the inferred
+    // category of every other function.
+    func.location?.url?.pathname.includes(`/vendor/`)
+      ? `third-party`
+      : func.category,
   showEntry: entry =>
     defaultShowEntry(entry) &&
     // Exclude entries from a specific file.

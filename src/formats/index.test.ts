@@ -632,15 +632,15 @@ describe(`a failure to read the data escapes unwrapped`, () => {
 })
 
 test.each(INPUTS)(
-  `detection of $scenario data propagates a throwing categorizeFunctions`,
+  `detection of $scenario data propagates a throwing categorizeFunction`,
   ({ base }) => {
     // An error after a format is detected is no detection miss, so it
     // surfaces instead of becoming an unknown-format error.
-    const categorizeFunctions = () => {
+    const categorizeFunction = () => {
       throw new Error(`categorize failed`)
     }
 
-    expect(() => profileToMd(base, { categorizeFunctions })).toThrow(
+    expect(() => profileToMd(base, { categorizeFunction })).toThrow(
       new Error(`categorize failed`),
     )
   },
