@@ -4,7 +4,7 @@ import {
   isRecord,
   object,
   optional,
-} from '../../helpers/decode.ts'
+} from '../../../helpers/decode.ts'
 
 /**
  * Also matches a raw Gecko profile, which Firefox writes and the Firefox

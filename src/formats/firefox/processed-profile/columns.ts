@@ -1,8 +1,4 @@
-import { isArray, isNumber } from '../../helpers/decode.ts'
-
-/** Whether a value is the index of a row of a table of {@link length} rows. */
-export const isIndex = (value: unknown, length: number): value is number =>
-  isNumber(value) && Number.isSafeInteger(value) && value >= 0 && value < length
+import { isArray, isNumber } from '../../../helpers/decode.ts'
 
 /**
  * A row's flags, or every flag in a table from before its column existed, whose

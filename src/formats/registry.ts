@@ -1,7 +1,7 @@
 import { callgrindFormatSpec } from './callgrind/index.ts'
 import { collapsedFormatSpec } from './collapsed/index.ts'
 import { dhatFormatSpec } from './dhat/index.ts'
-import { firefoxProcessedProfileFormatSpec } from './firefox-processed-profile/index.ts'
+import { firefoxProcessedProfileFormatSpec } from './firefox/processed-profile/index.ts'
 import { gcdumpFormatSpec } from './gcdump/index.ts'
 import { ghcEventlogFormatSpec } from './ghc/eventlog/index.ts'
 import { ghcJsonProfileFormatSpec } from './ghc/json-profile/index.ts'

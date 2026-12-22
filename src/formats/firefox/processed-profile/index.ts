@@ -1,5 +1,5 @@
-import { anyIndex } from '../spec.ts'
-import type { JsonFormatSpec } from '../spec.ts'
+import { anyIndex } from '../../spec.ts'
+import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesFirefoxProcessedProfile } from './matches.ts'
 import { parseFirefoxProcessedProfile } from './parse.ts'
 

@@ -1,9 +1,16 @@
-import { isArray, isString, isUnknown, object } from '../../helpers/decode.ts'
-import type { Decoded } from '../../helpers/decode.ts'
-import type { SourcePosition } from '../../location.ts'
-import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { RecordTally } from '../spec.ts'
-import { flagsAt, indexAt, isIndex, positionAt } from './columns.ts'
+import {
+  isArray,
+  isString,
+  isUnknown,
+  object,
+} from '../../../helpers/decode.ts'
+import type { Decoded } from '../../../helpers/decode.ts'
+import type { SourcePosition } from '../../../location.ts'
+import type { StackFrame } from '../../../modalities/stack-frame.ts'
+import type { RecordTally } from '../../spec.ts'
+import { libraryPath } from '../library.ts'
+import { isIndex } from '../thread-tables.ts'
+import { flagsAt, indexAt, positionAt } from './columns.ts'
 
 const isFrameTable = object({
   func: isArray,
@@ -58,8 +65,6 @@ const isSourceLocationTable = object({
   line: isArray,
   column: isArray,
 })
-
-const isLib = object({ name: isUnknown, path: isUnknown })
 
 type FrameTables = {
   frameTable: Decoded<typeof isFrameTable>
@@ -216,7 +221,7 @@ export class FrameReader {
       (flagsAt(frameTable.flags, frame) & FRAME_FLAGS.hasAddress
         ? indexAt(frameTable.lib, frame)
         : undefined) ?? indexAt(resourceTable?.lib, this.#resourceOf(func))
-    return lib === undefined ? undefined : libPath(libs[lib])
+    return lib === undefined ? undefined : libraryPath(libs[lib])
   }
 
   #resourceOf(func: number): number | undefined {
@@ -277,13 +282,3 @@ const makePosition = (
   line === undefined
     ? undefined
     : { line, ...(column !== undefined && { column }) }
-
-const libPath = (lib: unknown): string | undefined => {
-  if (!isLib(lib)) {
-    return undefined
-  }
-  if (isString(lib.path) && lib.path) {
-    return lib.path
-  }
-  return isString(lib.name) && lib.name ? lib.name : undefined
-}
