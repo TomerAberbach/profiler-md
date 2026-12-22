@@ -23,13 +23,12 @@ $ARGUMENTS
 2. Create `src/origins/specs/<origin>.ts` exporting an `OriginSpec`. Each
    field's doc comment in `src/origins/spec.ts` states its contract. In
    addition:
-   - `isMarkerEntry`: when no entry is a marker entry, register the origin
-     markerless (`isMarkerEntry: () => false`, like `gperftools`). If the
-     format's own metadata identifies the writer (a recorder's event-type
-     definitions, a self-identification field like speedscope's `exporter`),
-     have the format's parser set the parsed input's `originHint`: the writer's
-     name as the metadata states it, or the origin's ID where the metadata
-     identifies the writer by its structure
+   - `isMarkerEntry`: when no entry is a marker entry, omit it (like
+     `gperftools`). If the format's own metadata identifies the writer (a
+     recorder's event-type definitions, a self-identification field like
+     speedscope's `exporter`), have the format's parser set the parsed input's
+     `originHint`: the writer's name as the metadata states it, or the origin's
+     ID where the metadata identifies the writer by its structure
    - `isMarkerTraceEvent`: for a trace, when an event contains something only
      the profiler writes (e.g. an argument's key). Prefer it to a check in the
      parser

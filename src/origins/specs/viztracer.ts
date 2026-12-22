@@ -13,7 +13,6 @@ export const viztracerOriginSpec = {
   id: `viztracer`,
   title: `VizTracer`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   categorizeEntry: entry =>
     entry.location?.type === `logical`
       ? `native`

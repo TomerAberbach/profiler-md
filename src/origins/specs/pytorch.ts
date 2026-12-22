@@ -14,7 +14,6 @@ export const pytorchOriginSpec = {
   id: `pytorch`,
   title: `PyTorch profiler`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeCPythonEntry,
   // `user_annotation` is a range of the program's code, and `cpu_op` an
   // operator that code called.

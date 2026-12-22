@@ -15,7 +15,6 @@ export const stackprofOriginSpec = {
   id: `stackprof`,
   title: `StackProf`,
   formats: [`stackprof`],
-  isMarkerEntry: () => false,
   matchEntry: matchRubyEntry,
   categorizeEntry: entry =>
     garbageCollectionPhaseCategory(entry) ??

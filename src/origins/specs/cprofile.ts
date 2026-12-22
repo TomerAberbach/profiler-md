@@ -15,7 +15,6 @@ export const cprofileOriginSpec = {
   id: `cprofile`,
   title: `cProfile`,
   formats: [`pstats`],
-  isMarkerEntry: () => false,
   matchEntry: cpythonMatchEntry,
   categorizeEntry: categorizeCPythonEntry,
 } as const satisfies OriginSpec

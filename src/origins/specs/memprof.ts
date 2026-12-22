@@ -20,7 +20,6 @@ export const memprofOriginSpec = {
   id: `memprof`,
   title: `memprof`,
   formats: [`callgrind`],
-  isMarkerEntry: () => false,
   isOriginHint: hint => hint === `memprof`,
   metric: name => EVENT_METRICS.get(name),
   categorizeEntry: phpFileFunctionCategory,

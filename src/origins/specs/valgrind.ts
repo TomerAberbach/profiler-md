@@ -22,7 +22,6 @@ export const valgrindOriginSpec = {
   id: `valgrind`,
   title: `Valgrind`,
   formats: [`callgrind`, `dhat`, `massif`],
-  isMarkerEntry: () => false,
   // A native frame from Valgrind looks like one from any other native
   // profiler, so only a header identifies it: the versioned `creator:` of
   // callgrind or of an `--xtree-memory` report, or the mode of a DHAT profile.

@@ -17,7 +17,6 @@ export const leanOriginSpec = {
   id: `lean`,
   title: `Lean`,
   formats: [`firefox-processed-profile`],
-  isMarkerEntry: () => false,
   // Lean records no locations, so a missing one is no sign of native code.
   categorizeEntry: entry =>
     entry.location ? `ours` : (traceClassCategory(entry) ?? `unknown`),

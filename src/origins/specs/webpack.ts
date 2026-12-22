@@ -14,7 +14,6 @@ import type { OriginSpec } from '../spec.ts'
 export const webpackOriginSpec = {
   id: `webpack`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   // The plugin imitates a Chrome DevTools trace of a page whose URL is
   // `webpack`.
   isMarkerTraceEvent: event =>

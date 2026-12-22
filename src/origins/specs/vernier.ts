@@ -46,7 +46,6 @@ const VERNIER_LOCATION_MATCH_RULES: readonly EntryMatchRule[] = [
 export const vernierOriginSpec = {
   id: `vernier`,
   formats: [`firefox-processed-profile`],
-  isMarkerEntry: () => false,
   isOriginHint: hint => hint === `Ruby/Vernier`,
   categorizeEntry: entry =>
     protocolCategory(entry, `third-party`, [GEM_PROTOCOL]) ??

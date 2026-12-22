@@ -19,7 +19,6 @@ import { zigStdlibCategory } from '../zig.ts'
 export const gperftoolsOriginSpec = {
   id: `gperftools`,
   formats: [`pprof`],
-  isMarkerEntry: () => false,
   categorizeEntry: entry =>
     zigStdlibCategory(entry) ??
     swiftStdlibCategory(entry) ??

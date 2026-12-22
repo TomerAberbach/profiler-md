@@ -16,7 +16,6 @@ import type { OriginSpec } from '../spec.ts'
 export const simpleperfOriginSpec = {
   id: `simpleperf`,
   formats: [`perf`, `gecko-profile`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeLinuxEntry,
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
