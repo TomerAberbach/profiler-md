@@ -17,7 +17,6 @@ export const rocqOriginSpec = {
   id: `rocq`,
   title: `Rocq`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   // Rocq begins every trace with a span of the whole run, whose `fname`
   // argument is the trace's filename.
   isMarkerTraceEvent: ({ type, name, arguments: args }) =>

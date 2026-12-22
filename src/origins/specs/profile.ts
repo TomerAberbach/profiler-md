@@ -13,7 +13,6 @@ import type { OriginSpec } from '../spec.ts'
 export const profileOriginSpec = {
   id: `profile`,
   formats: [`pstats`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeCPythonEntry,
   normalizeStackFrame: placeholderPathNormalizer(
     // The file of the two calls it simulates around the program: `profiler`,

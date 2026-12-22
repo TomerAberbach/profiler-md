@@ -28,9 +28,10 @@ import type { EntryMatch, ProfileEntry } from '../options.ts'
  * inputs.
  *
  * Origins sharing runtime conventions share helper modules, never a spec. An
- * origin whose inputs contain no marker entries still registers, with
- * `isMarkerEntry: () => false`. Its inputs resolve to the format's fallback
- * origin unless an origin hint names the origin or the caller specifies it.
+ * origin whose inputs contain no markers still registers, without
+ * {@link OriginSpec.isMarkerEntry} and {@link OriginSpec.isMarkerTraceEvent}.
+ * Its inputs resolve to the format's fallback origin unless an origin hint names
+ * the origin or the caller specifies it.
  */
 export type OriginSpec = {
   id: string
@@ -62,8 +63,10 @@ export type OriginSpec = {
    * self-identification field), set `CallStackProfile.originHint` in the
    * format's parser instead. Converting the input to another format drops the
    * hint, so it supplements markers rather than replacing them.
+   *
+   * Defaults to no entry being a marker when omitted.
    */
-  isMarkerEntry: (entry: DeepReadonly<ProfileEntry>) => boolean
+  isMarkerEntry?: (entry: DeepReadonly<ProfileEntry>) => boolean
 
   /**
    * Returns whether {@link event} is a discriminating marker of this origin, the

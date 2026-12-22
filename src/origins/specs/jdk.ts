@@ -20,7 +20,6 @@ export const jdkOriginSpec = {
   id: `jdk`,
   title: `JDK`,
   formats: [`jfr`, `hprof`, `hotspot-gc-log`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeJvmEntry,
   categorizeModules: () => categorizeJvmModule,
   categorizeHeapSnapshotConstructor: jvmConstructorCategory,

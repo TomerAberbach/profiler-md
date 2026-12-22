@@ -21,7 +21,6 @@ export const dartOriginSpec = {
   id: `dart`,
   title: `Dart VM`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   // The VM adds the ID of the isolate or isolate group it recorded an event in.
   isMarkerTraceEvent: ({ arguments: args }) =>
     hasIdOf(args?.isolateId, `isolates`) ||

@@ -30,7 +30,6 @@ export const ghcOriginSpec = {
   id: `ghc`,
   title: `GHC`,
   formats: [`ghc-eventlog`, `ghc-json-profile`],
-  isMarkerEntry: () => false,
   categorizeEntry: entry =>
     runtimeActivityCategory(entry) ??
     moduleCafCategory(entry) ??

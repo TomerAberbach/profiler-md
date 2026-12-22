@@ -74,7 +74,6 @@ const SWIFT_RUNTIME_DIRECTORY = /^\/usr\/lib\/swift\//u
 export const sampleOriginSpec = {
   id: `sample`,
   formats: [`sample`],
-  isMarkerEntry: () => false,
   categorizeEntry,
   matchEntry: nativeMatchEntry,
 } as const satisfies OriginSpec

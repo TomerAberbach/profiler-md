@@ -13,7 +13,6 @@ export const cmakeOriginSpec = {
   id: `cmake`,
   title: `CMake`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   // https://github.com/Kitware/CMake/blob/7eba59971ec8f2efb2f619869a5bcaed9135c2be/Source/cmMakefile.cxx#L532-L550
   isMarkerTraceEvent: ({ declaredCategories, arguments: args }) =>
     declaredCategories?.includes(`script`) === true &&

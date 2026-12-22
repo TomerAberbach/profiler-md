@@ -21,7 +21,6 @@ const CALLABLE_WRAPPER_ADDRESS = /(?<=^\[CCW) 0x[0-9a-f]+/u
 export const dotnetGcdumpOriginSpec = {
   id: `dotnet-gcdump`,
   formats: [`gcdump`],
-  isMarkerEntry: () => false,
   // A dump contains no functions to categorize by .NET's conventions.
   categorizeEntry: categorizeGenericEntry,
   categorizeHeapSnapshotConstructor: name => TYPE_NAME_TO_CATEGORY.get(name),

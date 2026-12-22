@@ -13,6 +13,5 @@ import type { OriginSpec } from '../spec.ts'
 export const memrayOriginSpec = {
   id: `memray`,
   formats: [`memray`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeCPythonEntry,
 } as const satisfies OriginSpec

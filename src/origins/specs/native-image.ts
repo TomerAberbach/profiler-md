@@ -11,7 +11,6 @@ export const nativeImageOriginSpec = {
   id: `native-image`,
   title: `GraalVM Native Image`,
   formats: [`hotspot-gc-log`],
-  isMarkerEntry: () => false,
   isMarkerTraceEvent: ({ name }) => COLLECTION.test(name),
   categorizeEntry: categorizeGenericEntry,
 } as const satisfies OriginSpec

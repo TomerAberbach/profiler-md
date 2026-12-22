@@ -15,7 +15,6 @@ import type { OriginSpec } from '../spec.ts'
 export const wasmtimeOriginSpec = {
   id: `wasmtime`,
   formats: [`firefox-processed-profile`],
-  isMarkerEntry: () => false,
   // Wasmtime records the module a function is in and no source file, and its
   // command line leaves the module unnamed.
   categorizeEntry: entry =>

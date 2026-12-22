@@ -15,7 +15,6 @@ export const clangOriginSpec = {
   id: `clang`,
   title: `Clang`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   isOriginHint: hint => CLANG_EXECUTABLE.test(hint),
   categorizeEntry: categorizeGenericEntry,
   // Every event is the compiler at work. `Source` is the lexing and parsing of

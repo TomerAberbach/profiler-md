@@ -17,7 +17,6 @@ import {
 export const d8OriginSpec = {
   id: `d8`,
   formats: [`trace-event`],
-  isMarkerEntry: () => false,
   categorizeEntry: categorizeGenericEntry,
   categorizeTraceEvent: v8TraceEventCategory,
   normalizeTraceEvent: normalizeV8TraceEvent,

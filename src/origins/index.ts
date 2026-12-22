@@ -296,6 +296,7 @@ export type ResolvedOriginSpec = OriginSpec &
   > & { id: Origin }
 
 const ORIGIN_SPEC_DEFAULTS = {
+  isMarkerEntry: () => false,
   categorizeHeapSnapshotConstructor: () => undefined,
   categorizeHeapSnapshotDeclaredType: () => undefined,
   heapSnapshotDeclaredTypeEntity: () => undefined,

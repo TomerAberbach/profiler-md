@@ -12,7 +12,6 @@ import type { OriginSpec } from '../spec.ts'
 export const yappiOriginSpec = {
   id: `yappi`,
   formats: [`pstats`],
-  isMarkerEntry: () => false,
   matchEntry: cpythonMatchEntry,
   categorizeEntry: entry =>
     entry.location?.type === `logical`
