@@ -34,7 +34,7 @@ export const rbspyOriginSpec = {
   isOriginHint: (hint, format) =>
     format === `speedscope` && hint.startsWith(`rbspy@`),
   matchEntry: matchRubyEntry,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     cFunctionCategory(entry) ??
     rubyLibraryCategory(entry) ??
     // Rbspy records a file for every Ruby method, and normalization strips the

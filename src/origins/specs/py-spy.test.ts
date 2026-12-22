@@ -158,12 +158,12 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = pySpyOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = pySpyOriginSpec
 
   test(`installed packages are third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(
           `f`,
           `file:///app/.venv/lib/python3.12/site-packages/flask/app.py`,

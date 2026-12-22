@@ -20,7 +20,7 @@ import type { OriginSpec } from '../spec.ts'
 export const perfOriginSpec = {
   id: `perf`,
   formats: [`perf`, `gecko-profile`],
-  categorizeEntry: categorizeLinuxEntry,
+  categorizeFunction: categorizeLinuxEntry,
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
 } as const satisfies OriginSpec

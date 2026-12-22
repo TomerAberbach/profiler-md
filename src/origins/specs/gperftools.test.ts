@@ -13,13 +13,13 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = gperftoolsOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = gperftoolsOriginSpec
 
   // A toolchain header is the standard library's own source.
   test(`a system-include source is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(`std::string::size`, `/usr/include/c++/12/string`),
       ),
     ).toBe(`stdlib`)
@@ -27,7 +27,7 @@ describe(`categorizeEntry`, () => {
 
   test(`a Zig toolchain source is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(`mem.copyForwards`, `/opt/zig/lib/std/mem.zig`),
       ),
     ).toBe(`stdlib`)

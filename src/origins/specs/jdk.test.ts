@@ -29,10 +29,12 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
+describe(`categorizeFunction`, () => {
   test(`a method of a standard-library class is stdlib`, () => {
     expect(
-      jdkOriginSpec.categorizeEntry(logicalEntry(`put`, `java.util.HashMap`)),
+      jdkOriginSpec.categorizeFunction(
+        logicalEntry(`put`, `java.util.HashMap`),
+      ),
     ).toBe(`stdlib`)
   })
 })

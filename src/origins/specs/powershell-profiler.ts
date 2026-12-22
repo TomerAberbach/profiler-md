@@ -24,7 +24,7 @@ export const powershellProfilerOriginSpec = {
   // PowerShell traces the statements of scripts alone, so a frame with no
   // location is a statement whose file the module dropped rather than compiled
   // code.
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     pathCategory(entry, `stdlib`, BUNDLED_MODULE) ??
     pathCategory(entry, `third-party`, INSTALLED_MODULE) ??
     oursIfLocatedCategory(entry),

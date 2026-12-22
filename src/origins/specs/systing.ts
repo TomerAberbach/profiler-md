@@ -14,7 +14,7 @@ export const systingOriginSpec = {
   id: `systing`,
   formats: [`systing`],
   isMarkerEntry: entry => NATIVE_FRAME.test(entry.name ?? ``),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     labelModuleCategory(entry) ??
     // Pystacks interleaves CPython frames among the native ones. These rules
     // precede the system-directory rule so Debian's

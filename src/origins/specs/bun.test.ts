@@ -58,24 +58,26 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = bunOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = bunOriginSpec
 
   test(`a regular expression's literal is regexp`, () => {
-    expect(categorizeEntry(relativeEntry(String.raw`/a\/b+/gu`))).toBe(`regexp`)
+    expect(categorizeFunction(relativeEntry(String.raw`/a\/b+/gu`))).toBe(
+      `regexp`,
+    )
   })
 
   test.each([`node:fs`, `bun:sqlite`, `bun:ffi`])(
     `the %s builtin is stdlib`,
     url => {
-      expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(`stdlib`)
+      expect(categorizeFunction(absoluteEntry(`f`, url))).toBe(`stdlib`)
     },
   )
 
   test.each([`internal:primordials`, `internal:fs/streams`])(
     `the %s bundled runtime module is stdlib`,
     url => {
-      expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(`stdlib`)
+      expect(categorizeFunction(absoluteEntry(`f`, url))).toBe(`stdlib`)
     },
   )
 })

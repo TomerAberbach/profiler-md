@@ -23,8 +23,8 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = leanOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = leanOriginSpec
 
   test.each([
     [`runFrontend`, `stdlib`],
@@ -42,7 +42,7 @@ describe(`categorizeEntry`, () => {
     [`Compiler.elimDeadBranches`, `compiler`],
     [`Kernel`, `native`],
   ])(`the trace class %s is %s`, (name, category) => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(category)
+    expect(categorizeFunction(relativeEntry(name))).toBe(category)
   })
 
   test.each([
@@ -52,7 +52,7 @@ describe(`categorizeEntry`, () => {
     `Elab.lint: Lean.Linter.UnusedVariables.unusedVariables`,
     `Elab.lint: _private.Lean.Linter.GlobalAttributeIn.0.Lean.Linter.globalAttributeIn`,
   ])(`a step for Lean's own syntax or linter is stdlib: %s`, name => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(`stdlib`)
+    expect(categorizeFunction(relativeEntry(name))).toBe(`stdlib`)
   })
 
   test.each([
@@ -61,7 +61,7 @@ describe(`categorizeEntry`, () => {
     `Elab.step: «term_=_»`,
     `Elab.step: «term_..._»`,
   ])(`a step for syntax in no namespace is stdlib: %s`, name => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(`stdlib`)
+    expect(categorizeFunction(relativeEntry(name))).toBe(`stdlib`)
   })
 
   test.each([
@@ -72,20 +72,22 @@ describe(`categorizeEntry`, () => {
     `Elab.step: «My-Lib».tacticSolve`,
     `Elab.step: Ω.tacticSolve`,
   ])(`a step for a library's syntax or linter is ours: %s`, name => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(name))).toBe(`ours`)
   })
 
   // `trace.profiler.output.pp` appends what each step was run on.
   test(`a name that contains a step's message is categorized by its trace class`, () => {
     expect(
-      categorizeEntry(relativeEntry(`Meta.isDefEq: Foo.bar x =?= Foo.baz y`)),
+      categorizeFunction(
+        relativeEntry(`Meta.isDefEq: Foo.bar x =?= Foo.baz y`),
+      ),
     ).toBe(`stdlib`)
   })
 
   test.each([`Elaborate.step`, `aesop`, `linarith`, `Tactic.ring`])(
     `a trace class that Lean does not register is unknown: %s`,
     name => {
-      expect(categorizeEntry(relativeEntry(name))).toBe(`unknown`)
+      expect(categorizeFunction(relativeEntry(name))).toBe(`unknown`)
     },
   )
 })

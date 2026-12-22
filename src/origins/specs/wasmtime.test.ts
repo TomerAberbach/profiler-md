@@ -4,8 +4,8 @@ import { wasmtimeOriginSpec } from './wasmtime.ts'
 
 const HASH = `h91e9fba482bc056e`
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = wasmtimeOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = wasmtimeOriginSpec
 
   test.each([
     {
@@ -24,13 +24,13 @@ describe(`categorizeEntry`, () => {
       expected: `native`,
     },
   ])(`$scenario`, ({ name, expected }) => {
-    expect(categorizeEntry(relativeEntry(name))).toBe(expected)
+    expect(categorizeFunction(relativeEntry(name))).toBe(expected)
   })
 })
 
 test(`categorizes a function of a named module as ours`, () => {
   expect(
-    wasmtimeOriginSpec.categorizeEntry(relativeEntry(`work`, `main.wasm`)),
+    wasmtimeOriginSpec.categorizeFunction(relativeEntry(`work`, `main.wasm`)),
   ).toBe(`ours`)
 })
 

@@ -13,7 +13,7 @@ export const tscOriginSpec = {
   id: `tsc`,
   title: `TypeScript compiler`,
   formats: [`trace-event`],
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   // The compiler states each event's phase as its category. Every phase but
   // parsing is the compiler's own work on the parsed program.
   categorizeTraceEvent: ({ declaredCategories }) =>

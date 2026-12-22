@@ -30,7 +30,7 @@ test.each([
   ],
   [`App#work`, `/src/app/lib/work.rb`, `ours`],
 ])(`%s at %s is %s`, (name, path, category) => {
-  expect(stackprofOriginSpec.categorizeEntry(relativeEntry(name, path))).toBe(
-    category,
-  )
+  expect(
+    stackprofOriginSpec.categorizeFunction(relativeEntry(name, path)),
+  ).toBe(category)
 })

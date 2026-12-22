@@ -22,7 +22,7 @@ export const bunOriginSpec = {
     location === undefined &&
     name !== undefined &&
     (JSC_MODULE_LOADER_BUILTINS.has(name) || BUN_RUNTIME_CLASSES.has(name)),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     jscRegExpCategory(entry) ??
     javaScriptCategory(entry) ??
     protocolCategory(entry, `stdlib`, BUN_STDLIB_PROTOCOLS) ??

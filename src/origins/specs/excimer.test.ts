@@ -179,21 +179,21 @@ describe(`countMetric`, () => {
   })
 })
 
-describe(`isTruncationMarker`, () => {
+describe(`isTruncationFrame`, () => {
   test.each([
     { name: `excimer_truncated`, expected: true },
     { name: `run`, expected: false },
   ])(`$name marks a truncated call stack: $expected`, ({ name, expected }) => {
-    expect(excimerOriginSpec.isTruncationMarker({ name })).toBe(expected)
+    expect(excimerOriginSpec.isTruncationFrame({ name })).toBe(expected)
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = excimerOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = excimerOriginSpec
 
   test(`a Composer dependency is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `request`,
           `/var/www/vendor/guzzlehttp/guzzle/src/Client.php`,
@@ -207,13 +207,13 @@ describe(`categorizeEntry`, () => {
   // code.
   test(`a class-located frame is ours`, () => {
     expect(
-      categorizeEntry(logicalEntry(`run`, String.raw`MediaWiki\Setup`)),
+      categorizeFunction(logicalEntry(`run`, String.raw`MediaWiki\Setup`)),
     ).toBe(`ours`)
   })
 
   // Excimer records no compiled code, so a global function whose file the
   // collapsed format left out is unknown rather than native.
   test(`a location-less frame is unknown`, () => {
-    expect(categorizeEntry(relativeEntry(`wfArrayToCgi`))).toBe(`unknown`)
+    expect(categorizeFunction(relativeEntry(`wfArrayToCgi`))).toBe(`unknown`)
   })
 })

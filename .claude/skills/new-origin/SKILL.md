@@ -35,7 +35,7 @@ $ARGUMENTS
    - `isOriginHint`: when the writer's name differs from the origin's ID (e.g.
      `py-spy@0.4.0` or `clang-19`), accept it here, checking the `format` param
      where the writer names itself in several formats
-   - `categorizeEntry`: compose from the `src/origins/categorize.ts` helpers
+   - `categorizeFunction`: compose from the `src/origins/categorize.ts` helpers
      plus profiler-specific rules. Order the chain so every rule with positive
      evidence runs before `locationlessCategory`. Map the profiler's own
      vocabulary onto the categories rather than adding one: an activity the
@@ -62,11 +62,11 @@ $ARGUMENTS
    specifiers)
 
    Add a colocated `src/origins/specs/<origin>.test.ts` for the origin's own
-   logic: detection, `categorizeEntry`, and any `normalizeStackFrame` or
+   logic: detection, `categorizeFunction`, and any `normalizeStackFrame` or
    `matchEntry` rules. Build entries with the `absoluteEntry`, `relativeEntry`,
    and `logicalEntry` helpers from `src/origins/testing.ts`, drive detection
    through its `determineOrigin`, and test categorization against its exported
-   `OriginSpec` (e.g. `nodeOriginSpec.categorizeEntry`)
+   `OriginSpec` (e.g. `nodeOriginSpec.categorizeFunction`)
 
 3. Enable detection: list every format the origin emits in its `formats`. A
    missing entry fails silently (detection falls back). The parameterized

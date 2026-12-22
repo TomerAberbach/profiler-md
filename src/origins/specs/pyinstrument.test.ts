@@ -55,18 +55,18 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = pyinstrumentOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = pyinstrumentOriginSpec
 
   test(`a C function is native`, () => {
-    expect(categorizeEntry(relativeEntry(`compile`, `<built-in>`))).toBe(
+    expect(categorizeFunction(relativeEntry(`compile`, `<built-in>`))).toBe(
       `native`,
     )
   })
 
   test(`an installed package is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `invoke`,
           `/venv/lib/python3.11/site-packages/click/core.py`,

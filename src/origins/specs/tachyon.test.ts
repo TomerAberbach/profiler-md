@@ -141,12 +141,12 @@ describe(`normalizeStackFrame of a --gecko profile`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = tachyonOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = tachyonOriginSpec
 
   test(`an installed package is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `f`,
           `/app/.venv/lib/python3.12/site-packages/flask/app.py`,
@@ -156,13 +156,13 @@ describe(`categorizeEntry`, () => {
   })
 
   test(`the renamed garbage collector frame is garbage-collector`, () => {
-    expect(categorizeEntry(relativeEntry(`(garbage collector)`))).toBe(
+    expect(categorizeFunction(relativeEntry(`(garbage collector)`))).toBe(
       `garbage-collector`,
     )
   })
 
   test(`the renamed native frame is native`, () => {
-    expect(categorizeEntry(relativeEntry(`(native)`))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`(native)`))).toBe(`native`)
   })
 })
 

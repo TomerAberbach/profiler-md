@@ -18,7 +18,7 @@ export const tachyonOriginSpec = {
   formats: [`collapsed`, `firefox-processed-profile`, `pstats`],
   isMarkerEntry: entry => isTachyonStackFrame(entry.name),
   isOriginHint: hint => hint === `Tachyon Sampling Profiler`,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     syntheticFrameCategory(entry) ?? categorizeCPythonEntry(entry),
   // Every stretch of non-Python code is one function, so its arcs would join the
   // Python functions before and after any of them into one recursion cycle.

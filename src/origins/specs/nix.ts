@@ -45,7 +45,7 @@ export const nixOriginSpec = {
   title: `Nix`,
   formats: [`collapsed`],
   isMarkerEntry: ({ name }) => name !== undefined && isNixStackFrame(name),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     primopCategory(entry) ??
     evaluatorSourceCategory(entry) ??
     // The evaluator records a position for every call, and normalization strips

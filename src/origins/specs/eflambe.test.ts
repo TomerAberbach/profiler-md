@@ -81,8 +81,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = eflambeOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = eflambeOriginSpec
 
   test.each([
     [`erlang`, `erlang:apply/2`],
@@ -90,7 +90,7 @@ describe(`categorizeEntry`, () => {
     [`erts_internal`, `erts_internal:trace/3`],
     [`json`, `json:encode/1`],
   ])(`the OTP %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeFunction(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   // The module location arrives with the `Elixir.` prefix already stripped
@@ -99,19 +99,19 @@ describe(`categorizeEntry`, () => {
     [`Enum`, `Elixir.Enum:reduce/3`],
     [`String`, `Elixir.String:split/2`],
   ])(`the Elixir-core %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeFunction(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   test.each([
     [`eflambe`, `eflambe:apply/2`],
     [`eflambe_server`, `eflambe_server:stop_trace/1`],
   ])(`the eflambe profiler's own %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeFunction(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   test(`application modules are ours`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         logicalEntry(`Elixir.Profile:-run/1-fun-0-/2`, `Profile`),
       ),
     ).toBe(`ours`)
@@ -119,18 +119,18 @@ describe(`categorizeEntry`, () => {
 
   test(`hex dependencies fall to ours (no marker distinguishes them)`, () => {
     expect(
-      categorizeEntry(logicalEntry(`Elixir.Jason:encode!/1`, `Jason`)),
+      categorizeFunction(logicalEntry(`Elixir.Jason:encode!/1`, `Jason`)),
     ).toBe(`ours`)
   })
 
   // Eflambe's leaf marker for a process scheduled out, not a function.
   test(`the sleep frame is idle`, () => {
-    expect(categorizeEntry(logicalEntry(`sleep`))).toBe(`idle`)
+    expect(categorizeFunction(logicalEntry(`sleep`))).toBe(`idle`)
   })
 
   // A real function named `sleep` keeps its module and stays categorized by it.
   test(`a module-qualified sleep is not idle`, () => {
-    expect(categorizeEntry(logicalEntry(`timer:sleep/1`, `timer`))).toBe(
+    expect(categorizeFunction(logicalEntry(`timer:sleep/1`, `timer`))).toBe(
       `stdlib`,
     )
   })

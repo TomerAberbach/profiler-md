@@ -32,7 +32,7 @@ export const nodePprofOriginSpec = {
     name === `Garbage Collection` ||
     hasProtocol(location, NODE_PROTOCOLS) ||
     hasNodeModulesPath(location),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     garbageCollectionCategory(entry) ?? nodeJavaScriptCategory(entry),
   normalizeStackFrame: input => {
     // The serializer packs an anonymous function's `Line.line`, and its column

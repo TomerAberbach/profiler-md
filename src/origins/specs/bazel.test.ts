@@ -35,8 +35,8 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = bazelOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = bazelOriginSpec
 
   test.each([
     [
@@ -91,7 +91,7 @@ describe(`categorizeEntry`, () => {
     ],
     [`no file`, relativeEntry(`glob`), `native`],
   ])(`categorizes a function in %s`, (_, entry, category) => {
-    expect(categorizeEntry(entry)).toBe(category)
+    expect(categorizeFunction(entry)).toBe(category)
   })
 })
 

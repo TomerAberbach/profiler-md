@@ -16,5 +16,5 @@ export const cprofileOriginSpec = {
   title: `cProfile`,
   formats: [`pstats`],
   matchEntry: cpythonMatchEntry,
-  categorizeEntry: categorizeCPythonEntry,
+  categorizeFunction: categorizeCPythonEntry,
 } as const satisfies OriginSpec

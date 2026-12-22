@@ -40,7 +40,7 @@ export const nodeOriginSpec = {
     // `http:` or `https:`, which a development server may serve from a
     // `node_modules/` path (Vite's `/node_modules/.vite/deps/`)
     (isFileLocated(location) && hasNodeModulesPath(location)),
-  categorizeEntry: nodeJavaScriptCategory,
+  categorizeFunction: nodeJavaScriptCategory,
   categorizeHeapSnapshotConstructor: javaScriptConstructorCategory,
   heapSnapshotStringValueType: v8StringValueType,
   matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,

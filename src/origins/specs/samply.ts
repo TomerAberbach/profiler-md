@@ -27,7 +27,7 @@ import { ZIG_NAME_MATCH_RULES } from '../zig.ts'
 export const samplyOriginSpec = {
   id: `samply`,
   formats: [`firefox-processed-profile`],
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     rustRepositoryCategory(entry) ??
     rustStdlibCategory(entry) ??
     cargoRegistryCategory(entry) ??

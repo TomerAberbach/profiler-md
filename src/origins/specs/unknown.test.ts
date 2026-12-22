@@ -17,17 +17,17 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = unknownOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = unknownOriginSpec
 
   test(`applies no runtime-specific knowledge`, () => {
     // V8 regexp labels and node_modules need a known runtime, yet appear in
     // undetected profiles. A marker-free pprof profile from a JavaScript
     // runtime, for example, resolves to unknown. A `RegExp:` frame is `native`
     // only because it has no location, not because the label is recognized.
-    expect(categorizeEntry(relativeEntry(`RegExp: /a/`))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`RegExp: /a/`))).toBe(`native`)
     expect(
-      categorizeEntry(
+      categorizeFunction(
         absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
       ),
     ).toBe(`ours`)

@@ -14,8 +14,8 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = samplyOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = samplyOriginSpec
 
   test.each([
     {
@@ -53,6 +53,6 @@ describe(`categorizeEntry`, () => {
       expected: `ours`,
     },
   ])(`$scenario`, ({ entry, expected }) => {
-    expect(categorizeEntry(entry)).toBe(expected)
+    expect(categorizeFunction(entry)).toBe(expected)
   })
 })

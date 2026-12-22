@@ -25,8 +25,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = vernierOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = vernierOriginSpec
 
   test.each([
     {
@@ -55,7 +55,7 @@ describe(`categorizeEntry`, () => {
       expected: `ours`,
     },
   ])(`$scenario`, ({ entry, expected }) => {
-    expect(categorizeEntry(entry)).toBe(expected)
+    expect(categorizeFunction(entry)).toBe(expected)
   })
 })
 

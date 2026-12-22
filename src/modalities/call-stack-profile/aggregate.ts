@@ -374,10 +374,10 @@ class ObservationsAggregator {
       }
     }
 
-    const hasMarker =
+    const hasTruncationFrame =
       frameIndices.length > 0 &&
-      this.#frameFunctions.isTruncationMarker(frameIndices.at(-1)!)
-    const rootEnd = frameIndices.length - (hasMarker ? 1 : 0)
+      this.#frameFunctions.isTruncationFrame(frameIndices.at(-1)!)
+    const rootEnd = frameIndices.length - (hasTruncationFrame ? 1 : 0)
     const frames: AggregatedCallStackProfileFunction[] = []
     for (let i = 0; i < rootEnd; i++) {
       const func = this.#functions.ofFrame(frameIndices[i]!)
@@ -385,16 +385,16 @@ class ObservationsAggregator {
         frames.push(func)
       }
     }
-    if (hasMarker) {
+    if (hasTruncationFrame) {
       if (frames.length > 0) {
         truncated = true
       } else {
-        // A marker with no frame below it is the only record of the call
-        // stack, so it stays a frame rather than joining the stackless
+        // A truncation frame with no frame below it is the only record of the
+        // call stack, so it stays a frame rather than joining the stackless
         // observations.
-        const marker = this.#functions.ofFrame(frameIndices[rootEnd]!)
-        if (marker) {
-          frames.push(marker)
+        const truncationFrame = this.#functions.ofFrame(frameIndices[rootEnd]!)
+        if (truncationFrame) {
+          frames.push(truncationFrame)
         }
       }
     }

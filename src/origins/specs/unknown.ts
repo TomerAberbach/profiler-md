@@ -13,5 +13,5 @@ import type { OriginSpec } from '../spec.ts'
 export const unknownOriginSpec = {
   id: `unknown`,
   formats: [],
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
 } as const satisfies OriginSpec

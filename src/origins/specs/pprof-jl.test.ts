@@ -49,8 +49,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = pprofJlOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = pprofJlOriginSpec
 
   test.each<{
     description: string
@@ -99,7 +99,7 @@ describe(`categorizeEntry`, () => {
       expected: `ours`,
     },
   ])(`$description`, ({ entry, expected }) => {
-    expect(categorizeEntry(entry)).toBe(expected)
+    expect(categorizeFunction(entry)).toBe(expected)
   })
 })
 

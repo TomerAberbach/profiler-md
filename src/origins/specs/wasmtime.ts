@@ -17,7 +17,7 @@ export const wasmtimeOriginSpec = {
   formats: [`firefox-processed-profile`],
   // Wasmtime records the module a function is in and no source file, and its
   // command line leaves the module unnamed.
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     rustStdlibNameCategory(entry) ?? locationlessCategory(entry) ?? `ours`,
   matchEntry: matchEntryFromRules({ name: RUST_NAME_MATCH_RULES }),
 } as const satisfies OriginSpec

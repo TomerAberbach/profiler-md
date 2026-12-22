@@ -23,7 +23,7 @@ export const pprofRsOriginSpec = {
   formats: [`pprof`],
   isMarkerEntry: entry =>
     rustStdlibCategory(entry) !== undefined || isRustName(entry),
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     rustStdlibCategory(entry) ??
     cargoRegistryCategory(entry) ??
     locationlessCategory(entry) ??

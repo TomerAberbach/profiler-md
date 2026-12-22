@@ -286,7 +286,7 @@ test(`replaces the marker an origin roots a call stack at with the truncated mar
   ])
 })
 
-test(`keeps a truncation marker with no frame below it as a frame`, () => {
+test(`keeps a truncation frame with no frame below it as a frame`, () => {
   const md = convertCallStackProfile(
     {
       frames: [{ name: `excimer_truncated` }],

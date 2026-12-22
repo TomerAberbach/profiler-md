@@ -37,11 +37,11 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = profileJlOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = profileJlOriginSpec
 
   test(`a locationless entity is native`, () => {
-    expect(categorizeEntry(relativeEntry(`Task`))).toBe(`native`)
+    expect(categorizeFunction(relativeEntry(`Task`))).toBe(`native`)
   })
 })
 

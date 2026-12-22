@@ -21,7 +21,7 @@ export const pySpyOriginSpec = {
   isMarkerEntry: entry =>
     FRAME.test(entry.name ?? ``) || pythonStdlibCategory(entry) !== undefined,
   isOriginHint: hint => hint.startsWith(`py-spy@`),
-  categorizeEntry: categorizeCPythonEntry,
+  categorizeFunction: categorizeCPythonEntry,
   // A `--native` frame py-spy could not symbolicate is named by its absolute
   // address, which differs per run, so a diff pairs the addresses as one function.
   matchEntry: matchEntryFromRules({

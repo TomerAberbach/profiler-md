@@ -21,7 +21,7 @@ export const rocqOriginSpec = {
   // argument is the trace's filename.
   isMarkerTraceEvent: ({ type, name, arguments: args }) =>
     type === `span` && name === `process` && typeof args?.fname === `string`,
-  categorizeEntry: categorizeGenericEntry,
+  categorizeFunction: categorizeGenericEntry,
   // Every event is Rocq at work on the file.
   categorizeTraceEvent: ({ name }) =>
     name === `parse_command` ? `parsing` : `compilation`,

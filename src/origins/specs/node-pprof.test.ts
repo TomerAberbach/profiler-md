@@ -84,16 +84,16 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = nodePprofOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = nodePprofOriginSpec
 
   test(`the package's Garbage Collection frame is the garbage collector`, () => {
-    expect(categorizeEntry(relativeEntry(`Garbage Collection`))).toBe(
+    expect(categorizeFunction(relativeEntry(`Garbage Collection`))).toBe(
       `garbage-collector`,
     )
   })
 
   test(`node: builtins are stdlib`, () => {
-    expect(categorizeEntry(absoluteEntry(`f`, `node:fs`))).toBe(`stdlib`)
+    expect(categorizeFunction(absoluteEntry(`f`, `node:fs`))).toBe(`stdlib`)
   })
 })

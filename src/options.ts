@@ -442,12 +442,12 @@ export const defaultCategorizeFunctions = (
   entries: readonly DeepReadonly<ProfileEntry>[],
   { origin }: ProfileToMdContext,
 ): FunctionCategory[] => {
-  const { categorizeEntry } = originSpecOf(origin)
+  const { categorizeFunction } = originSpecOf(origin)
   return entries.map(entry =>
     // The profiler recorded no frame for an origin to categorize.
     entry.name === STACKLESS_FUNCTION_NAME && !entry.location
       ? `unknown`
-      : categorizeEntry(entry),
+      : categorizeFunction(entry),
   )
 }
 

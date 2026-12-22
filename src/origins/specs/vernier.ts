@@ -47,7 +47,7 @@ export const vernierOriginSpec = {
   id: `vernier`,
   formats: [`firefox-processed-profile`],
   isOriginHint: hint => hint === `Ruby/Vernier`,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     protocolCategory(entry, `third-party`, [GEM_PROTOCOL]) ??
     protocolCategory(entry, `stdlib`, [STDLIB_PROTOCOL]) ??
     pathCategory(entry, `stdlib`, INTERPRETER_SOURCE) ??

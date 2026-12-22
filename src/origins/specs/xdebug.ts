@@ -31,7 +31,7 @@ export const xdebugOriginSpec = {
     hasProtocol(location, [`php:`]),
   isOriginHint: hint => hint.startsWith(`xdebug `),
   metric: name => EVENT_METRICS.get(name),
-  categorizeEntry: phpFileFunctionCategory,
+  categorizeFunction: phpFileFunctionCategory,
   matchEntry: matchPhpEntry,
   // Xdebug writes the line a PHP function is defined at. A built-in function's is
   // the line it was called from, which normalization drops with the function's file, see

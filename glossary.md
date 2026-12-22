@@ -130,6 +130,7 @@ of any modality.
 | **Leaf frame**           | The first frame in a call stack (callee-to-caller order); the function executing when it was recorded                                                          | top frame, bottom frame      |
 | **Root frame**           | The last frame in a call stack (callee-to-caller order); the outermost caller                                                                                  | top frame, bottom frame      |
 | **Truncated call stack** | A call stack whose outermost frames the profiler dropped                                                                                                       | —                            |
+| **Truncation frame**     | A frame a profiler writes as a call stack's root frame in place of the outermost frames it dropped                                                             | truncation marker            |
 | **Frame pair**           | An adjacent caller–callee pairing within a call stack; the unit of caller/callee attribution                                                                   | edge, call edge              |
 | **Identity key**         | The key a call stack profile or call graph identifies a function by within one input, built from its display name and unresolved source reference and position | function key                 |
 

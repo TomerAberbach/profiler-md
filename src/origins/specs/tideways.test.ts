@@ -23,7 +23,7 @@ describe(`detection`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
+describe(`categorizeFunction`, () => {
   test.each([
     { name: `tideways_xhprof_disable`, category: `native` },
     { name: `main()`, category: `ours` },
@@ -31,7 +31,7 @@ describe(`categorizeEntry`, () => {
     { name: `{closure:pad_rows():5}`, category: `ours` },
     { name: `render_report`, category: `unknown` },
   ])(`$name is $category`, ({ name, category }) => {
-    expect(tidewaysOriginSpec.categorizeEntry(relativeEntry(name))).toBe(
+    expect(tidewaysOriginSpec.categorizeFunction(relativeEntry(name))).toBe(
       category,
     )
   })
@@ -42,6 +42,6 @@ describe(`categorizeEntry`, () => {
       String.raw`App\Profiler`,
     )
 
-    expect(tidewaysOriginSpec.categorizeEntry(entry)).toBe(`ours`)
+    expect(tidewaysOriginSpec.categorizeFunction(entry)).toBe(`ours`)
   })
 })

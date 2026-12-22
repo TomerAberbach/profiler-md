@@ -22,7 +22,7 @@ export const memprofOriginSpec = {
   formats: [`callgrind`],
   isOriginHint: hint => hint === `memprof`,
   metric: name => EVENT_METRICS.get(name),
-  categorizeEntry: phpFileFunctionCategory,
+  categorizeFunction: phpFileFunctionCategory,
   matchEntry: matchPhpEntry,
   // Memprof writes 1 for every line, see
   // https://github.com/arnaud-lb/php-memory-profiler/blob/3.1.0/memprof.c#L1423-L1530.

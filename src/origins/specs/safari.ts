@@ -25,7 +25,7 @@ export const safariOriginSpec = {
   title: `Safari`,
   formats: [`jsc-heap-snapshot`, `webkit-timeline-recording`],
   isMarkerEntry: isInjectedScript,
-  categorizeEntry: entry =>
+  categorizeFunction: entry =>
     javaScriptCategory(entry) ??
     (isInjectedScript(entry) || isBundledAccessoryScript(entry)
       ? `stdlib`

@@ -11,7 +11,9 @@ import { systemFrameworkCategory } from '../macos.ts'
 import { nativeMatchEntry } from '../native.ts'
 import type { OriginSpec } from '../spec.ts'
 
-const categorizeEntry = (entry: DeepReadonly<ProfileEntry>): FunctionCategory =>
+const categorizeFunction = (
+  entry: DeepReadonly<ProfileEntry>,
+): FunctionCategory =>
   waitingCategory(entry) ??
   // The Swift runtime's directory is in a system library directory.
   pathCategory(entry, `stdlib`, SWIFT_RUNTIME_DIRECTORY) ??
@@ -74,6 +76,6 @@ const SWIFT_RUNTIME_DIRECTORY = /^\/usr\/lib\/swift\//u
 export const sampleOriginSpec = {
   id: `sample`,
   formats: [`sample`],
-  categorizeEntry,
+  categorizeFunction,
   matchEntry: nativeMatchEntry,
 } as const satisfies OriginSpec

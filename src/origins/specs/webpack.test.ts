@@ -72,7 +72,7 @@ describe(`isMarkerTraceEvent`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
+describe(`categorizeFunction`, () => {
   test.each([
     {
       scenario: `a Node.js module`,
@@ -90,7 +90,7 @@ describe(`categorizeEntry`, () => {
       expected: `ours`,
     },
   ])(`$scenario is $expected`, ({ entry, expected }) => {
-    expect(webpackOriginSpec.categorizeEntry(entry)).toBe(expected)
+    expect(webpackOriginSpec.categorizeFunction(entry)).toBe(expected)
   })
 })
 

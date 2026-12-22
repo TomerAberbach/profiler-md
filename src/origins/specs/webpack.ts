@@ -18,7 +18,7 @@ export const webpackOriginSpec = {
   // `webpack`.
   isMarkerTraceEvent: event =>
     event.name === `TracingStartedInPage` && pageUrlOf(event) === `webpack`,
-  categorizeEntry: nodeJavaScriptCategory,
+  categorizeFunction: nodeJavaScriptCategory,
   // A span is one call of a plugin's tap on a hook, named after the plugin. The
   // trace leaves out the hook, so a plugin that taps both the parser's hooks and
   // others (e.g. `InnerGraphPlugin`) is compilation.

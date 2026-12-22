@@ -13,19 +13,19 @@ describe(`detection`, () => {
   )
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = safariOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = safariOriginSpec
 
   test(`injected WebKit internals are stdlib`, () => {
-    expect(categorizeEntry(relativeEntry(`f`, `__InjectedScript_1.js`))).toBe(
-      `stdlib`,
-    )
+    expect(
+      categorizeFunction(relativeEntry(`f`, `__InjectedScript_1.js`)),
+    ).toBe(`stdlib`)
   })
 
   test(`bundled accessory scripts are stdlib`, () => {
     // Safari's own scripts (autofill metadata etc.) run in the page as a bare
     // filename; page code always carries a full URL.
-    expect(categorizeEntry(relativeEntry(`f`, `FormMetadata.js`))).toBe(
+    expect(categorizeFunction(relativeEntry(`f`, `FormMetadata.js`))).toBe(
       `stdlib`,
     )
   })
@@ -34,6 +34,6 @@ describe(`categorizeEntry`, () => {
     [`a relative path`, relativeEntry(`f`, `assets/app.js`)],
     [`a full URL`, absoluteEntry(`f`, `https://example.com/app.js`)],
   ])(`page code with %s is ours`, (_description, entry) => {
-    expect(categorizeEntry(entry)).toBe(`ours`)
+    expect(categorizeFunction(entry)).toBe(`ours`)
   })
 })

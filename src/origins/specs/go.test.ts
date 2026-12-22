@@ -51,8 +51,8 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = goOriginSpec
+describe(`categorizeFunction`, () => {
+  const { categorizeFunction } = goOriginSpec
 
   test.each([
     [
@@ -64,7 +64,7 @@ describe(`categorizeEntry`, () => {
       `../../nix/store/abc-go-1.26.3/share/go/src/encoding/json/decode.go`,
     ],
   ])(`the standard-library %s function is stdlib`, (name, path) => {
-    expect(categorizeEntry(relativeEntry(name, path))).toBe(`stdlib`)
+    expect(categorizeFunction(relativeEntry(name, path))).toBe(`stdlib`)
   })
 
   // Go compiles ahead of time with full symbol information, so a frame with no
@@ -72,13 +72,13 @@ describe(`categorizeEntry`, () => {
   test.each([`runtime.goexit`, `gosave_systemstack_switch`])(
     `the unsymbolized %s frame is native`,
     name => {
-      expect(categorizeEntry(relativeEntry(name, undefined))).toBe(`native`)
+      expect(categorizeFunction(relativeEntry(name, undefined))).toBe(`native`)
     },
   )
 
   test(`a stand-in for a stack the runtime lost is unknown`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `runtime._LostContendedRuntimeLock`,
           `/usr/local/go/src/runtime/proc.go`,
@@ -89,7 +89,7 @@ describe(`categorizeEntry`, () => {
 
   test(`domain-prefixed modules are third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `github.com/goccy/go-json.Marshal`,
           `/home/u/go/pkg/mod/github.com/goccy/go-json@v0.10.2/json.go`,
@@ -103,7 +103,7 @@ describe(`categorizeEntry`, () => {
   // `@version` segment.
   test(`a vendored module is third-party`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `github.com/goccy/go-json.Marshal`,
           `/work/vendor/github.com/goccy/go-json/json.go`,
@@ -116,7 +116,7 @@ describe(`categorizeEntry`, () => {
   // start with `vendor/`.
   test(`a package the standard library vendors is stdlib`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `vendor/golang.org/x/net/dns/dnsmessage.(*Parser).Start`,
           `../../nix/store/abc-go-1.26.3/share/go/src/vendor/golang.org/x/net/dns/dnsmessage/message.go`,
@@ -129,7 +129,7 @@ describe(`categorizeEntry`, () => {
   // own, after the package of the function they instantiate.
   test(`a generic instantiation is categorized by its own package`, () => {
     expect(
-      categorizeEntry(
+      categorizeFunction(
         relativeEntry(
           `slices.partitionCmpFunc[go.shape.struct { encoding/json.v reflect.Value }]`,
           `../../nix/store/abc-go-1.26.3/share/go/src/slices/zsortanyfunc.go`,
@@ -144,7 +144,7 @@ describe(`categorizeEntry`, () => {
     [`main.parseWorkload`, `/work/profile.go`],
     [`mypkg.Work`, `/work/mypkg/work.go`],
   ])(`the %s function is ours`, (name, path) => {
-    expect(categorizeEntry(relativeEntry(name, path))).toBe(`ours`)
+    expect(categorizeFunction(relativeEntry(name, path))).toBe(`ours`)
   })
 
   // `-trimpath` strips the GOROOT and module cache prefixes, leaving each file
@@ -155,14 +155,14 @@ describe(`categorizeEntry`, () => {
       [`encoding/json.(*decodeState).value`, `encoding/json/decode.go`],
       [`internal/runtime/maps.Get`, `internal/runtime/maps/map.go`],
     ])(`the standard-library %s function is stdlib`, (name, path) => {
-      expect(categorizeEntry(relativeEntry(name, path))).toBe(`stdlib`)
+      expect(categorizeFunction(relativeEntry(name, path))).toBe(`stdlib`)
     })
 
     test.each([
       [`runtime.gcBgMarkWorker`, `runtime/mgc.go`],
       [`runtime.gcDrainMarkWorkerDedicated`, `runtime/mgcmark.go`],
     ])(`the collector function %s at %s is garbage-collector`, (name, path) => {
-      expect(categorizeEntry(relativeEntry(name, path))).toBe(
+      expect(categorizeFunction(relativeEntry(name, path))).toBe(
         `garbage-collector`,
       )
     })
@@ -174,7 +174,7 @@ describe(`categorizeEntry`, () => {
       [`reflect.typedmemmove`, `runtime/mbarrier.go`],
       [`internal/runtime/maps.typedmemmove`, `runtime/mbarrier.go`],
     ])(`the inlined standard-library %s function is stdlib`, (name, path) => {
-      expect(categorizeEntry(relativeEntry(name, path))).toBe(`stdlib`)
+      expect(categorizeFunction(relativeEntry(name, path))).toBe(`stdlib`)
     })
 
     // The runtime's assembly routines are bare linker symbols, so only their
@@ -185,12 +185,12 @@ describe(`categorizeEntry`, () => {
       [`aeshashbody`, `runtime/asm_arm64.s`, `stdlib`],
       [`myasm`, `github.com/example/subject/asm_arm64.s`, `ours`],
     ])(`the bare %s symbol is %s`, (name, path, category) => {
-      expect(categorizeEntry(relativeEntry(name, path))).toBe(category)
+      expect(categorizeFunction(relativeEntry(name, path))).toBe(category)
     })
 
     test(`a vendored module is third-party`, () => {
       expect(
-        categorizeEntry(
+        categorizeFunction(
           relativeEntry(
             `github.com/goccy/go-json.Marshal`,
             `github.com/example/subject/vendor/github.com/goccy/go-json/json.go`,
@@ -201,7 +201,7 @@ describe(`categorizeEntry`, () => {
 
     test(`a module cache @version segment is third-party`, () => {
       expect(
-        categorizeEntry(
+        categorizeFunction(
           relativeEntry(
             `github.com/goccy/go-json.Marshal`,
             `github.com/goccy/go-json@v0.10.3/json.go`,
@@ -220,7 +220,7 @@ describe(`categorizeEntry`, () => {
       [`main.main`, `github.com/example/subject/main.go`],
       [`mypkg.Work`, `mypkg/work.go`],
     ])(`the %s function is ours`, (name, path) => {
-      expect(categorizeEntry(relativeEntry(name, path))).toBe(`ours`)
+      expect(categorizeFunction(relativeEntry(name, path))).toBe(`ours`)
     })
   })
 })
