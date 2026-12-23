@@ -1,6 +1,6 @@
 import { subtractSums } from '../../../helpers/compare.ts'
 import type { SourceLocation } from '../../../location.ts'
-import type { ShownFrameNotation } from '../table.ts'
+import type { PlaceholderFrames } from '../table.ts'
 
 /** The tree's root, which stands for the profile rather than a function. */
 export type CallTreeRoot = {
@@ -54,20 +54,6 @@ export const NO_DRAWN_CALLEES: CallTreeNode[] = []
 Object.freeze(NO_DRAWN_CALLEES)
 
 export type NodeFunction = TreeFunction | PlaceholderFrames
-
-/**
- * Frames a node stands for that are no function, which its line names with
- * notation the profile section explains.
- */
-export type PlaceholderFrames = {
-  type: `placeholder`
-
-  /** The key a caller's node for the frames is stored under. */
-  key: number
-
-  name: string
-  notation: keyof ShownFrameNotation
-}
 
 /** One {@link NodeFunction}, reached by one path of callers from the root. */
 export type CallTreeNode<Func extends NodeFunction = NodeFunction> =
