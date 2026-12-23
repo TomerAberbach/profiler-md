@@ -38,8 +38,8 @@ import { aggregateInput } from '../../src/formats/index.ts'
 import type { AggregatedCallStackProfile } from '../../src/modalities/call-stack-profile/aggregate.ts'
 import { currentCallStackProfile } from '../../src/modalities/call-stack-profile/diff.ts'
 import {
+  isNegligible,
   measuresOf,
-  NEGLIGIBLE_SHARE,
 } from '../../src/modalities/call-stack-profile/measure.ts'
 import {
   calleesOf,
@@ -171,7 +171,7 @@ const scoreProfile = (
   }
   const { summarized, largestSummary, unaccounted } = undrawnValues(
     tree,
-    NEGLIGIBLE_SHARE * measure.total,
+    measure,
   )
   const nodeSelf = nodeSelfOf(tree, drawnFunctionIds)
 
@@ -215,7 +215,7 @@ const rankPrefixOf = (
 
 const undrawnValues = (
   { root }: CallTree,
-  negligible: number,
+  measure: Measure,
 ): {
   summarized: number
   largestSummary: number
@@ -229,11 +229,11 @@ const undrawnValues = (
     const node = pending.pop()!
     pending.push(...node.drawnCallees)
     const undrawn = undrawnValueOf(node)
-    if (undrawn >= negligible) {
+    if (isNegligible(undrawn, measure)) {
+      unaccounted += undrawn
+    } else {
       summarized += undrawn
       largestSummary = Math.max(largestSummary, undrawn)
-    } else {
-      unaccounted += undrawn
     }
   }
   return { summarized, largestSummary, unaccounted }

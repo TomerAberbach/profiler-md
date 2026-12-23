@@ -69,6 +69,10 @@ export const sideSelfValueOf = (
 export const shareOf = (value: number, { total }: Measure): number =>
   total === 0 ? 0 : value / total
 
+/** Whether a value is less than {@link NEGLIGIBLE_SHARE} of its measure's total. */
+export const isNegligible = (value: number, measure: Measure): boolean =>
+  Math.abs(shareOf(value, measure)) < NEGLIGIBLE_SHARE
+
 /**
  * The scope of a measure's zero total, for the note shown in place of its
  * sections. A count measure ranks the counted things themselves, so nothing

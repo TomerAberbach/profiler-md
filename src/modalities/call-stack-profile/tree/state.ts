@@ -8,7 +8,7 @@ import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import type { Measure } from '../../function/index.ts'
 import type { Metric } from '../../metric.ts'
 import { compareNamed } from '../../ranking.ts'
-import { NEGLIGIBLE_SHARE, shareOf } from '../measure.ts'
+import { isNegligible, shareOf } from '../measure.ts'
 import type { CallTreeInput } from './build.ts'
 import {
   calleesOf,
@@ -46,17 +46,14 @@ export type DrawnCallTree = {
 }
 
 /**
- * Whether {@link values}, one per side of the tree, are each less than
- * {@link NEGLIGIBLE_SHARE} of their side's total, so no line states them.
+ * Whether {@link values}, one per side of the tree, are each
+ * {@link isNegligible} on their side, so no line states them.
  */
 export const areNegligible = (
   { measures }: DrawnCallTree,
   values: readonly number[],
 ): boolean =>
-  values.every(
-    (value, side) =>
-      Math.abs(shareOf(value, measures[side]!)) < NEGLIGIBLE_SHARE,
-  )
+  values.every((value, side) => isNegligible(value, measures[side]!))
 
 /**
  * The size of {@link node}'s {@link field} whatever its sign, or in a diff's
