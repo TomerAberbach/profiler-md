@@ -144,7 +144,7 @@ export const parseDecoded = <Input>(
 ): ParseResult => {
   const recordTally = new RecordTallyCounts(formatSpec, cutShort?.endsBefore)
   const restoreCutRecord =
-    cutShort && formatSpec.type === `json`
+    cutShort?.openPath && formatSpec.type === `json`
       ? dropCutRecord(value, cutShort.openPath, formatSpec.recordPaths)
       : undefined
   try {

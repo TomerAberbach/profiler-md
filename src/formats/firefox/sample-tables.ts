@@ -8,7 +8,6 @@ import {
   optional,
 } from '../../helpers/decode.ts'
 import type { Decoded } from '../../helpers/decode.ts'
-import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
 import type { Observation } from '../../modalities/call-stack-profile/index.ts'
 import type { Metric } from '../../modalities/metric.ts'
 import {
@@ -180,14 +179,10 @@ export function* observations(
       if (count === 0) {
         continue
       }
-      const values = sums.values.map(columns => columns[callStack]!)
+      const values = sums.values.map(columns => columns[callStack]! / count)
       const frameIndices =
         callStack === stackless ? [] : tables.frameIndices(callStack)
-      if (values.length === 0) {
-        yield { count, values, frameIndices }
-      } else {
-        yield* totalObservations({ count, values, frameIndices })
-      }
+      yield { count, values, frameIndices }
     }
   }
   recordTally.skipped(`sample`, `without a weight`, missingWeightCount)

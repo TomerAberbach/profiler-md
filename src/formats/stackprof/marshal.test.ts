@@ -163,7 +163,6 @@ describe(`a dump cut short`, () => {
       value: [true, [true, { size: true }]],
       cutShort: {
         endsBefore: `the end of its Marshal dump`,
-        openPath: [1, 1],
       },
     })
   })
