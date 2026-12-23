@@ -704,6 +704,14 @@ describe(`malformed snapshots`, () => {
     },
   )
 
+  test(`converts a snapshot without locations like one with none`, () => {
+    const { locations, ...snapshot } = makeSnapshot()
+
+    const md = convert(snapshot)
+
+    expect(md).toBe(convert({ ...snapshot, locations: [] }))
+  })
+
   test(`rejects edge counts that don't sum to the edges`, () => {
     expect(() => convert(makeSnapshot({ rootEdgeCount: 0 }))).toThrow(
       `the nodes' edge counts sum to 0 edges, got: 1`,
