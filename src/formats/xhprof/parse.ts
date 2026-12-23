@@ -145,8 +145,7 @@ const readStatistics = (
 class CallGraphBuilder {
   readonly #symbolToIndex = new Map<string, number>()
   readonly #symbols: FunctionSymbol[] = []
-  readonly #nameToFunction = new Map<string, number>()
-  readonly #frames: StackFrame[] = []
+  readonly #functions = new NamedFunctions()
   readonly #calls: Calls[] = []
   readonly #metrics = new Set<Metric>()
   #hasCallCounts = false
@@ -185,7 +184,7 @@ class CallGraphBuilder {
       metrics,
       callCountMetric: this.#hasCallCounts ? CALLS : null,
       arcCosts: `outermost-calls`,
-      frames: this.#frames,
+      frames: this.#functions.frames,
       functions: this.#buildFunctions(metrics),
     }
   }
@@ -197,7 +196,7 @@ class CallGraphBuilder {
    */
   #buildFunctions(metrics: Metric[]): CallGraphFunction[] {
     const zeros = (): number[] => new Array<number>(metrics.length).fill(0)
-    const functions = Array.from(this.#frames, () => ({
+    const functions = Array.from(this.#functions.frames, () => ({
       selfValues: zeros(),
       totalValues: zeros(),
       lineToValues: new Map<number, number[]>(),
@@ -248,22 +247,12 @@ class CallGraphBuilder {
       this.#symbolToIndex.set(symbol, index)
       const { name, recursionDepth } = parseSymbol(symbol)
       this.#symbols.push({
-        func: this.#functionOf(name),
+        func: this.#functions.indexOf(name),
         recursionDepth,
         isCalled: false,
       })
     }
     return this.#symbols[index]!
-  }
-
-  #functionOf(name: string): number {
-    let index = this.#nameToFunction.get(name)
-    if (index === undefined) {
-      index = this.#frames.length
-      this.#nameToFunction.set(name, index)
-      this.#frames.push({ name })
-    }
-    return index
   }
 }
 
@@ -349,8 +338,7 @@ const addTo = (sums: number[], values: number[], sign: 1 | -1): void => {
 }
 
 class SamplesBuilder {
-  readonly #nameToIndex = new Map<string, number>()
-  readonly #frames: StackFrame[] = []
+  readonly #functions = new NamedFunctions()
   readonly #observations: Observation[] = []
 
   public get isEmpty(): boolean {
@@ -364,7 +352,7 @@ class SamplesBuilder {
       .map(symbol => parseSymbol(symbol).name)
     this.#observations.push({
       values: [],
-      frameIndices: names.map(name => this.#indexOf(name)).reverse(),
+      frameIndices: names.map(name => this.#functions.indexOf(name)).reverse(),
       // `xhprof.sampling_depth` keeps only that many of the innermost frames.
       truncated: names[0] !== OUTERMOST_FUNCTION_NAME,
     })
@@ -373,19 +361,24 @@ class SamplesBuilder {
   public build(): CallStackProfile {
     return {
       type: `call-stack-profile`,
-      frames: this.#frames,
+      frames: this.#functions.frames,
       metrics: [],
       countMetric: SAMPLES,
       observations: this.#observations,
     }
   }
+}
 
-  #indexOf(name: string): number {
+/** The functions an input names, whose name is all it records of each. */
+class NamedFunctions {
+  public readonly frames: StackFrame[] = []
+  readonly #nameToIndex = new Map<string, number>()
+
+  public indexOf(name: string): number {
     let index = this.#nameToIndex.get(name)
     if (index === undefined) {
-      index = this.#frames.length
+      index = this.frames.push({ name }) - 1
       this.#nameToIndex.set(name, index)
-      this.#frames.push({ name })
     }
     return index
   }
