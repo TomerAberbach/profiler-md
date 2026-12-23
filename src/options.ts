@@ -266,12 +266,12 @@ export type NormalizedProfileToMdOptions = {
 }
 
 /**
- * Omits the options that only affect formatting, so aggregation cannot depend
- * on them. `baseURL: 'auto'` resolves only from the aggregated entries.
+ * The options parsing and aggregation read. Leave out an option only formatting
+ * applies, such as `topN`, so aggregation cannot depend on it.
  */
-export type AggregationProfileToMdOptions = Omit<
+export type AggregationProfileToMdOptions = Pick<
   NormalizedProfileToMdOptions,
-  `baseURL` | `sourceMaps`
+  `maxDecompressedSize` | `logger` | `entryMatchKeys` | `categorizeFunction`
 >
 
 /**
@@ -279,7 +279,10 @@ export type AggregationProfileToMdOptions = Omit<
  * base URL (or `undefined` when nothing qualified for inference), and the
  * source maps wrapped in a resolver that records one conversion's outcomes.
  */
-export type FormattingProfileToMdOptions = AggregationProfileToMdOptions & {
+export type FormattingProfileToMdOptions = Omit<
+  NormalizedProfileToMdOptions,
+  `baseURL` | `sourceMaps`
+> & {
   baseURL: URL | undefined
 
   /**
@@ -614,7 +617,7 @@ const normalizeMaxDecompressedSize = (maxDecompressedSize: number): number => {
 
 const cacheEntryFunction = <Entry extends object, Context, Value>(
   func: (entry: Entry, context: Context) => Value,
-): ((entry: Entry, context?: Context) => Value) => {
+): ((entry: Entry, context: Context) => Value) => {
   // Cache by entry identity, because an aggregated entity's ID is unique only
   // within a single aggregated input, and the same options apply to every
   // aggregated input of a conversion, whether a raw input yields several or a
@@ -626,7 +629,7 @@ const cacheEntryFunction = <Entry extends object, Context, Value>(
   return (entry, context) => {
     let cached = cache.get(entry)
     if (cached === undefined) {
-      cached = func(entry, context!)
+      cached = func(entry, context)
       cache.set(entry, cached)
     }
     return cached
