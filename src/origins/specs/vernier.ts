@@ -1,21 +1,12 @@
-import {
-  locationlessCategory,
-  pathCategory,
-  protocolCategory,
-} from '../categorize.ts'
-import { RUBY_NAME_MATCH_RULES } from '../ruby.ts'
+import { locationlessCategory, protocolCategory } from '../categorize.ts'
+import type { CategoryRule } from '../categorize.ts'
+import { RUBY_NAME_MATCH_RULES, rubyLibraryCategory } from '../ruby.ts'
 import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
 
 const GEM_PROTOCOL = `gem:`
 
 const STDLIB_PROTOCOL = `rubylib:`
-
-/**
- * A source compiled into the interpreter, e.g. `<internal:kernel>` for methods
- * written in Ruby inside it.
- */
-const INTERPRETER_SOURCE = /^<internal:/u
 
 /**
  * The version of an installed gem, and a platform gem's platform after it, e.g.
@@ -35,6 +26,20 @@ const VERNIER_LOCATION_MATCH_RULES: readonly EntryMatchRule[] = [
 ]
 
 /**
+ * Categorizes a path Vernier leaves as Ruby recorded it, because it is outside
+ * the installed gems and the standard library.
+ *
+ * Vernier strips the working directory, so a relative path is the program's own
+ * even where it has a `gems` directory. The exception is the source of a method
+ * compiled into the interpreter, e.g. `<internal:kernel>`.
+ */
+const outsideLibraryCategory: CategoryRule = entry =>
+  entry.location?.type === `relative` &&
+  !entry.location.path.startsWith(`<internal:`)
+    ? undefined
+    : rubyLibraryCategory(entry)
+
+/**
  * Vernier, the sampling profiler for Ruby that also records the interpreter
  * lock, garbage collection, and allocations.
  *
@@ -50,7 +55,7 @@ export const vernierOriginSpec = {
   categorizeFunction: entry =>
     protocolCategory(entry, `third-party`, [GEM_PROTOCOL]) ??
     protocolCategory(entry, `stdlib`, [STDLIB_PROTOCOL]) ??
-    pathCategory(entry, `stdlib`, INTERPRETER_SOURCE) ??
+    outsideLibraryCategory(entry) ??
     // Normalization strips the placeholder path of a C function, and Vernier
     // records the path of every other function.
     locationlessCategory(entry) ??
