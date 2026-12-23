@@ -18,7 +18,7 @@ import { TRACE_EVENT_CATEGORY_SET } from './modalities/trace/type.ts'
  */
 const UNEMITTED_CATEGORIES: ReadonlyMap<string, string> = new Map([
   [
-    `heap snapshot node unknown`,
+    `Heap snapshot categories: unknown`,
     `JavaScriptCore leaves an ordinary cell unflagged and V8 names every type ` +
       `it declares, so no committed input contains a node its format could ` +
       `not classify. A format that declared a type name it then failed to ` +
@@ -27,7 +27,7 @@ const UNEMITTED_CATEGORIES: ReadonlyMap<string, string> = new Map([
   ...[`style`, `layout`, `paint`].map(
     category =>
       [
-        `trace event ${category}`,
+        `Trace event categories: ${category}`,
         `No committed input traces a browser page, so none records the ` +
           `rendering of one. A Chrome DevTools trace or a WebKit timeline ` +
           `recording's layout records would produce it.`,
@@ -36,7 +36,7 @@ const UNEMITTED_CATEGORIES: ReadonlyMap<string, string> = new Map([
 ])
 
 /**
- * The categories the committed examples emit, by modality.
+ * The categories the committed examples emit, by the title of their set.
  *
  * A heap snapshot's and a trace's categories are sets of their own, and the
  * first shares several names with the function categories, so each set is
@@ -44,21 +44,21 @@ const UNEMITTED_CATEGORIES: ReadonlyMap<string, string> = new Map([
  * generated output rather than by re-running the pipeline, because
  * `pnpm check-examples` already checks that output against the inputs.
  */
-const emittedCategoriesByModality = (): Map<string, Map<string, string>> => {
-  const modalityToCategoryToFilename = new Map(
-    CATEGORY_SETS.map(({ noun }) => [noun, new Map<string, string>()]),
+const emittedCategoriesByTitle = (): Map<string, Map<string, string>> => {
+  const titleToCategoryToFilename = new Map(
+    CATEGORY_SETS.map(({ title }) => [title, new Map<string, string>()]),
   )
   for (const filename of readdirSync(OUTPUT_DIRECTORY)) {
     if (!filename.endsWith(`.md`)) {
       continue
     }
     const output = readFileSync(join(OUTPUT_DIRECTORY, filename), `utf8`)
-    const categoryToFilename = modalityToCategoryToFilename.get(
+    const categoryToFilename = titleToCategoryToFilename.get(
       output.startsWith(`# Heap snapshot`)
-        ? HEAP_SNAPSHOT_NODE_CATEGORY_SET.noun
+        ? HEAP_SNAPSHOT_NODE_CATEGORY_SET.title
         : output.startsWith(`# Trace`)
-          ? TRACE_EVENT_CATEGORY_SET.noun
-          : FUNCTION_CATEGORY_SET.noun,
+          ? TRACE_EVENT_CATEGORY_SET.title
+          : FUNCTION_CATEGORY_SET.title,
     )!
     for (const category of emittedCategories(output)) {
       if (!categoryToFilename.has(category)) {
@@ -66,7 +66,7 @@ const emittedCategoriesByModality = (): Map<string, Map<string, string>> => {
       }
     }
   }
-  return modalityToCategoryToFilename
+  return titleToCategoryToFilename
 }
 
 const OUTPUT_DIRECTORY = `examples/output`
@@ -99,12 +99,12 @@ const CATEGORY_ROW =
   /^\| (?<category>[A-Z](?:[A-Za-z0-9 /-]*[A-Za-z0-9/-])?) +\|/u
 
 describe.each(
-  CATEGORY_SETS.map(({ noun, categories }) => [noun, categories] as const),
-)(`every %s category`, (modality, categories) => {
-  const emitted = emittedCategoriesByModality().get(modality)!
+  CATEGORY_SETS.map(({ title, categories }) => [title, categories] as const),
+)(`%s`, (title, categories) => {
+  const emitted = emittedCategoriesByTitle().get(title)!
 
   test.each(categories)(`%s is emitted by an example, or listed`, category => {
-    const reason = UNEMITTED_CATEGORIES.get(`${modality} ${category}`)
+    const reason = UNEMITTED_CATEGORIES.get(`${title}: ${category}`)
     const filename = emitted.get(formatCategory(category))
 
     expect(

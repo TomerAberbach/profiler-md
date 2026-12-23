@@ -151,7 +151,6 @@ const HEAP_SNAPSHOT_NODE_CATEGORIES = [
 
 export const HEAP_SNAPSHOT_NODE_CATEGORY_SET = {
   title: `Heap snapshot categories`,
-  noun: `heap snapshot node`,
   categories: HEAP_SNAPSHOT_NODE_CATEGORIES,
 } as const satisfies CategorySet
 
