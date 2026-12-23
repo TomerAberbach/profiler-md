@@ -68,14 +68,6 @@ export type AggregatedCallStackProfile = {
    */
   absoluteTotalValues: Float64Array
 
-  /**
-   * The average metric value per counted unit.
-   *
-   * Meaningless, and unreported, for a profile whose counts measure nothing or
-   * that counted nothing.
-   */
-  rates: Float64Array
-
   categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
 
   functions: AggregatedCallStackProfileFunction[]
@@ -445,13 +437,6 @@ class ObservationsAggregator {
   public aggregate(): AggregatedCallStackProfile {
     this.#propagateCallStackMetrics()
 
-    const rates = new Float64Array(this.#metrics.length)
-    if (this.#totalCount !== 0) {
-      for (let i = 0; i < rates.length; i++) {
-        rates[i] = this.#totalValues[i]! / this.#totalCount
-      }
-    }
-
     const functions = this.#functions.functions()
     categorizeFunctions(functions, this.#options, this.#context)
     const callStacks = this.#callStackInterner.items
@@ -466,7 +451,6 @@ class ObservationsAggregator {
       absoluteTotalCount: this.#absoluteTotalCount,
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
-      rates,
       categoryToMetrics: sumByCategory(functions),
       functions,
       callStacks,

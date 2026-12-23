@@ -201,10 +201,11 @@ const formatCounted = (
  * so the other side's rate still states what it measured.
  */
 const formatSideRate = (
-  { totalCount, rates }: AggregatedCallStackProfile,
+  { totalCount, totalValues }: AggregatedCallStackProfile,
   index: number,
   metric: Metric,
-): Phrase => (totalCount === 0 ? `—` : formatRate(rates[index]!, metric))
+): Phrase =>
+  totalCount === 0 ? `—` : formatRate(totalValues[index]! / totalCount, metric)
 
 const formatArrowPhrase = (left: Phrase, right: Phrase): Phrase =>
   phraseText(left) === phraseText(right) ? left : phrasing`${left} → ${right}`
