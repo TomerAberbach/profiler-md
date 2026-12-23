@@ -3,9 +3,9 @@ import type {
   FunctionEntry,
   ProfileToMdContext,
 } from '../../options.ts'
-import { STACKLESS_FUNCTION_NAME } from '../../origins/categorize.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { FunctionCategory } from '../category-sets.ts'
+import { STACKLESS_FUNCTION_NAME } from '../name.ts'
 import type { FunctionMetrics } from './measure.ts'
 
 /**

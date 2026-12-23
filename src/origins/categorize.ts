@@ -2,6 +2,7 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
+import { ANONYMOUS_FUNCTION_NAME } from '../modalities/name.ts'
 import type { ProfileEntryModule } from '../options.ts'
 
 /** What an origin's rules read of an entry, whatever the entry is of. */
@@ -144,12 +145,6 @@ export const locationlessCategory: CategoryRule = ({ name, location }) => {
   }
   return name === ANONYMOUS_FUNCTION_NAME ? `unknown` : `native`
 }
-
-/** The name of the function stackless observations are attributed to. */
-export const STACKLESS_FUNCTION_NAME = `(no call stack)`
-
-/** The name of a function whose frame the profiler left unnamed. */
-export const ANONYMOUS_FUNCTION_NAME = `(anonymous)`
 
 /**
  * A profiler that walks native stacks reports the library (e.g. `libjvm.dylib`,
