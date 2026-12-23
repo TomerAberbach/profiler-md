@@ -267,7 +267,12 @@ const GROUPS: Group[] = [
   },
   {
     name: `build`,
-    steps: [[`build`], [`check-readme`], [`check-demo`]],
+    steps: [
+      [`build`],
+      [`check-declarations`],
+      [`check-readme`],
+      [`check-demo`],
+    ],
     stopsAtFailure: false,
   },
   {
