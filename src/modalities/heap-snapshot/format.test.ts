@@ -840,6 +840,41 @@ describe(`formatHeapSnapshot`, () => {
     })
   })
 
+  test(`shows the internal node through which functions jointly retain a node`, () => {
+    const snapshot = makeHeapSnapshot({
+      nodes: [
+        { name: `render`, type: `function`, selfSize: 64 },
+        { name: `render`, type: `function`, selfSize: 64 },
+        { name: `(internal)`, isInternal: true },
+        { name: `Uint8Array`, selfSize: 128 },
+      ],
+      edges: [
+        [0, 1],
+        [0, 2],
+        [1, 3, `store`],
+        [2, 3, `store`],
+        [3, 4, `data`],
+      ],
+    })
+
+    const md = heapSnapshotToMd(
+      aggregateHeapSnapshot(snapshot, defaultOptions),
+      defaultOptions,
+    )
+
+    expect(retainedNodeTables(md, `render`)).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Self: `128 B`,
+          Retained: `128 B`,
+          Name: `Uint8Array`,
+          Path: `Uint8Array ←.data– (internal) ←(several render paths)– (GC root)`,
+        },
+      ],
+    ])
+  })
+
   describe(`retainer path notes`, () => {
     /** A snapshot of {@link entities}, whose node 0 is retained by {@link edge}. */
     const snapshotOf = (
