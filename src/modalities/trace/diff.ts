@@ -104,9 +104,11 @@ const matchEvents = <
   eventsOf: (trace: AggregatedTrace) => Event[],
   options: FormattingProfileToMdOptions,
 ): AggregatedTraceEventDiff<Event>[] =>
-  matchDiffedInputEntries(base, current, eventsOf, options).map(
-    ({ base, current }) => eventDiffOf(base, current),
-  )
+  matchDiffedInputEntries(
+    { context: base.context, entries: eventsOf(base) },
+    { context: current.context, entries: eventsOf(current) },
+    options,
+  ).map(({ base, current }) => eventDiffOf(base, current))
 
 const eventDiffOf = <
   Event extends AggregatedTraceSpan | AggregatedTraceInstant,

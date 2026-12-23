@@ -8,6 +8,7 @@ import {
 } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import { matchDiffedInputEntries } from '../modalities/diff.ts'
+import type { InputEntries } from '../modalities/diff.ts'
 import { modalitySpecOf } from '../modalities/registry.ts'
 import type { AggregatedInput } from '../modalities/registry.ts'
 import type { EntityLocation } from '../modalities/spec.ts'
@@ -15,7 +16,6 @@ import { ownEntryMatchKey } from '../options.ts'
 import type {
   FormattingProfileToMdOptions,
   NormalizedProfileToMdOptions,
-  ProfileToMdContext,
   UncategorizedProfileEntry,
 } from '../options.ts'
 import { isSameSourceForOrigins } from '../origins/index.ts'
@@ -290,7 +290,6 @@ const differOnlyByMatchEntry = (
     return matchDiffedInputEntries(
       entriesBelow(baseInput, base.baseURL),
       entriesBelow(currentInput, current.baseURL),
-      ({ entries }) => entries,
       options,
     ).some(
       diff =>
@@ -305,7 +304,7 @@ const differOnlyByMatchEntry = (
 const entriesBelow = (
   input: AggregatedInput,
   baseURL: URL,
-): { entries: UncategorizedProfileEntry[]; context: ProfileToMdContext } => ({
+): InputEntries<UncategorizedProfileEntry> => ({
   entries: Iterator.from(modalitySpecOf(input).entries(input))
     .filter(entry => isBelowURL(entry.location, baseURL))
     .toArray(),

@@ -52,10 +52,9 @@ export const evaluate = (
   positionMap: PositionMap,
   sourceReferenceMap?: SourceReferenceMap,
 ): Evaluation => {
-  const diffs = matchDiffedInputEntries(
-    base,
-    current,
-    ({ functions }): Func[] => functions,
+  const diffs = matchDiffedInputEntries<Func>(
+    { context: base.context, entries: base.functions },
+    { context: current.context, entries: current.functions },
     options,
   )
   const evaluation = emptyEvaluation()

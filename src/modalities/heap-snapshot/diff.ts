@@ -16,8 +16,8 @@ import {
   compareOwnKeys,
   copyMergedIdentities,
   matchDiffedEntries,
+  matchDiffedInputEntries,
   matchDiffedMaps,
-  matchLocationOf,
 } from '../diff.ts'
 import type { View } from '../view.ts'
 import type {
@@ -164,10 +164,6 @@ const assignMergedRetentions = (
   }
 }
 
-/**
- * Each side's entities are keyed under that side's own context, because the
- * origin builds their match keys.
- */
 const matchDiffedEntities = (
   base: AggregatedHeapSnapshot,
   current: AggregatedHeapSnapshot,
@@ -176,26 +172,28 @@ const matchDiffedEntities = (
   ) => AggregatedHeapSnapshotRetainingEntity[],
   options: FormattingProfileToMdOptions,
 ): AggregatedHeapSnapshotEntityDiff[] => {
-  const { entryMatchKeys } = options
   const baseEntities = entitiesOf(base)
   const currentEntities = entitiesOf(current)
-  const matches = matchDiffedEntries(
-    mergeLinelessEntities(
-      baseEntities,
-      base.context,
-      linelessOwnKeys(currentEntities, current.context, options),
-      options,
-    ),
-    mergeLinelessEntities(
-      currentEntities,
-      current.context,
-      linelessOwnKeys(baseEntities, base.context, options),
-      options,
-    ),
-    entity => entryMatchKeys(entity, base.context),
-    entity => entryMatchKeys(entity, current.context),
-    compareOwnKeys,
-    matchLocationOf(options),
+  const matches = matchDiffedInputEntries(
+    {
+      context: base.context,
+      entries: mergeLinelessEntities(
+        baseEntities,
+        base.context,
+        linelessOwnKeys(currentEntities, current.context, options),
+        options,
+      ),
+    },
+    {
+      context: current.context,
+      entries: mergeLinelessEntities(
+        currentEntities,
+        current.context,
+        linelessOwnKeys(baseEntities, base.context, options),
+        options,
+      ),
+    },
+    options,
   )
   copyMergedIdentities(matches)
   return matches.map(({ base, current }) => entityDiffOf(base, current))

@@ -72,10 +72,9 @@ const pickEditedSourceReference = (
   random: () => number,
 ): string | undefined => {
   const sourceReferences = new Set<string>()
-  for (const diff of matchDiffedInputEntries(
-    base,
-    current,
-    ({ functions }): Func[] => functions,
+  for (const diff of matchDiffedInputEntries<Func>(
+    { context: base.context, entries: base.functions },
+    { context: current.context, entries: current.functions },
     options,
   )) {
     const sourceReference =
