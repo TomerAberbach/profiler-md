@@ -108,6 +108,31 @@ export type AggregatedTraceThread = AggregatedTraceStats & {
 
 export type AggregatedTraceFunction = RegisteredFunction
 
+/** The milliseconds of one clock within the spans sharing a name. */
+export type AggregatedTraceSpanTimes = {
+  /** The number of spans the clock timed. */
+  count: number
+
+  /**
+   * The summed time within the spans, excluding their children. An async span
+   * adds no wall time, because its time is not a thread's.
+   */
+  self: number
+
+  /** The self time of the span with the most. */
+  maxSelf: number
+
+  /**
+   * The summed time within the spans, including their children. A span nested in
+   * another of the same name adds nothing, because the outer span's duration
+   * already includes it.
+   */
+  total: number
+
+  /** The time of the span with the most. */
+  max: number
+}
+
 /** Every span sharing a name. */
 export type AggregatedTraceSpan = TraceSpanEntry & {
   /** An index that uniquely identifies this entity among spans and instants. */
@@ -122,40 +147,10 @@ export type AggregatedTraceSpan = TraceSpanEntry & {
   /** The number of spans, including those the input never ends. */
   count: number
 
-  timedCount: number
+  time: AggregatedTraceSpanTimes
 
-  cpuTimedCount: number
-
-  /**
-   * The summed milliseconds within the spans, excluding their children. An
-   * async span adds nothing, because its time is not a thread's.
-   */
-  selfTime: number
-
-  /** The milliseconds of the span with the most self time. */
-  maxSelfTime: number
-
-  /**
-   * The summed milliseconds within the spans, including their children. A
-   * span nested in another of the same name adds nothing, because the outer
-   * span's duration already includes it.
-   */
-  totalTime: number
-
-  /** The longest span's milliseconds. */
-  maxTime: number
-
-  /** @see {@link selfTime}, in milliseconds of CPU time. */
-  selfCpuTime: number
-
-  /** @see {@link maxSelfTime}, in milliseconds of CPU time. */
-  maxSelfCpuTime: number
-
-  /** @see {@link maxTime}, in milliseconds of CPU time. */
-  maxCpuTime: number
-
-  /** @see {@link totalTime}, in milliseconds of CPU time. */
-  totalCpuTime: number
+  /** The time the spans' threads spent executing, where the input records it. */
+  cpuTime: AggregatedTraceSpanTimes
 
   /** Attribute key to each of its string or location values' share of the spans. */
   attributeToValues: Map<string, Map<string, AggregatedTraceAttributeValue>>
@@ -534,8 +529,7 @@ class EventsAggregator {
       event.cpuDuration === undefined ? 0 : event.cpuDuration * this.#scale
     if (event.cpuDuration !== undefined) {
       this.#hasCpuTime = true
-      span.cpuTimedCount++
-      span.maxCpuTime = Math.max(span.maxCpuTime, cpuTime)
+      addSpan(span.cpuTime, cpuTime)
     }
     if (start !== undefined && time !== undefined) {
       this.#end = Math.max(this.#end, start + time)
@@ -552,8 +546,7 @@ class EventsAggregator {
       countedStats,
     )
     if (time !== undefined) {
-      span.timedCount++
-      span.maxTime = Math.max(span.maxTime, time)
+      addSpan(span.time, time)
       span.instances.push({
         start,
         time,
@@ -646,8 +639,8 @@ class EventsAggregator {
     // the outer span's time already includes.
     const openCount = this.#openCounts[span.id] ?? 0
     if (openCount === 0) {
-      span.totalTime += time
-      span.totalCpuTime += cpuDuration * this.#scale
+      span.time.total += time
+      span.cpuTime.total += cpuDuration * this.#scale
     }
     // An untimed span has no time to include the spans nested in it.
     if (countedStats) {
@@ -712,13 +705,11 @@ class EventsAggregator {
       : Math.max(duration - childDuration, 0) * this.#scale
     const selfCpuTime =
       Math.max(cpuDuration - childCpuDuration, 0) * this.#scale
-    span.selfTime += selfTime
-    span.maxSelfTime = Math.max(span.maxSelfTime, selfTime)
+    addSelfTime(span.time, selfTime)
     if (parent) {
       this.#addStats(span.parentIdToSelfStats, parent.id, selfTime, undefined)
     }
-    span.selfCpuTime += selfCpuTime
-    span.maxSelfCpuTime = Math.max(span.maxSelfCpuTime, selfCpuTime)
+    addSelfTime(span.cpuTime, selfCpuTime)
     const categoryStats = this.#categoryStats(
       exclusiveCategory ?? span.category,
     )
@@ -911,16 +902,8 @@ class EventsAggregator {
         category: this.#categoryOf(event),
         async,
         count: 0,
-        timedCount: 0,
-        cpuTimedCount: 0,
-        selfTime: 0,
-        maxSelfTime: 0,
-        totalTime: 0,
-        maxTime: 0,
-        selfCpuTime: 0,
-        maxSelfCpuTime: 0,
-        maxCpuTime: 0,
-        totalCpuTime: 0,
+        time: newSpanTimes(),
+        cpuTime: newSpanTimes(),
         attributeToValues: new Map(),
         attributeToAmount: new Map(),
         threadIdToStats: new Map(),
@@ -1166,6 +1149,25 @@ const gaugeTrend = (
     level = lastInPart[part] ?? level
   }
   return trend
+}
+
+const newSpanTimes = (): AggregatedTraceSpanTimes => ({
+  count: 0,
+  self: 0,
+  maxSelf: 0,
+  total: 0,
+  max: 0,
+})
+
+/** Counts a span the clock timed, whose total depends on what it nests in. */
+const addSpan = (times: AggregatedTraceSpanTimes, time: number): void => {
+  times.count++
+  times.max = Math.max(times.max, time)
+}
+
+const addSelfTime = (times: AggregatedTraceSpanTimes, time: number): void => {
+  times.self += time
+  times.maxSelf = Math.max(times.maxSelf, time)
 }
 
 const addTime = (stats: AggregatedTraceStats, time: number): void => {
