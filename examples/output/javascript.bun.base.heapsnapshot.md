@@ -499,196 +499,196 @@ Retained nodes with the largest contribution to each function's retained size.
 
 #### `Function`
 
-|    % |     Self | Retained | Name                        | Path                                                                                                                   |
-| ---: | -------: | -------: | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 3.4% | 2.84 KiB | 3.09 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– WriteStream ←.stdout– url  ←.process– GlobalObject` |
-| 3.3% | 2.75 KiB |    3 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– WriteStream ←.stderr– url  ←.process– GlobalObject` |
-| 2.9% | 2.46 KiB | 2.58 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– (GC root)`                                          |
-| 1.2% |  1,002 B |  1,002 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several Function paths)– (GC root)`                  |
-| 1.1% |    955 B |    955 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several Function paths)– url  ←.process– GlobalObject`                                    |
+|    % |     Self | Retained | Nodes | Name                        | Path                                                                                                                   |
+| ---: | -------: | -------: | ----: | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 3.4% | 2.84 KiB | 3.09 KiB |     1 | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– WriteStream ←.stdout– url  ←.process– GlobalObject` |
+| 3.3% | 2.75 KiB |    3 KiB |     1 | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– WriteStream ←.stderr– url  ←.process– GlobalObject` |
+| 2.9% | 2.46 KiB | 2.58 KiB |     1 | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ←(several Function paths)– (GC root)`                                          |
+| 1.2% |  1,002 B |  1,002 B |     1 | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several Function paths)– (GC root)`                  |
+| 1.1% |    955 B |    955 B |     1 | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several Function paths)– url  ←.process– GlobalObject`                                    |
 
 #### `matchesGlob`
 
-|     % |     Self | Retained | Name                         | Path                                                                                                                                                                                         |
-| ----: | -------: | -------: | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 73.9% | 6.35 KiB | 6.35 KiB | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                         |
-| 15.0% | 1.29 KiB | 1.29 KiB | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
-|  1.5% |    128 B | 8.18 KiB | `FunctionExecutable`         | `FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                                                  |
-|  1.5% |    128 B | 7.96 KiB | `FunctionExecutable`         | `FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                             |
-|  1.1% |     96 B |     96 B | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                     |
+|     % |     Self | Retained | Nodes | Name                         | Path                                                                                                                                                                                         |
+| ----: | -------: | -------: | ----: | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 73.9% | 6.35 KiB | 6.35 KiB |     1 | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                         |
+| 15.0% | 1.29 KiB | 1.29 KiB |     1 | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
+|  1.5% |    128 B | 8.18 KiB |     1 | `FunctionExecutable`         | `FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                                                  |
+|  1.5% |    128 B | 7.96 KiB |     1 | `FunctionExecutable`         | `FunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                             |
+|  1.1% |     96 B |     96 B |     1 | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ← FunctionExecutable ← matchesGlob ←(several paths)– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                     |
 
 #### `SafeIterator`
 
-|    % |  Self | Retained | Name        | Path                                                                                                    |
-| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------------------------------- |
-| 3.0% | 224 B | 1.31 KiB | `Structure` | `Structure ←(several SafeIterator paths)– GlobalObject`                                                 |
-| 3.0% | 224 B |    1 KiB | `Structure` | `Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                                     |
-| 3.0% | 224 B |    704 B | `Structure` | `Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                         |
-| 1.5% | 112 B |    384 B | `Structure` | `Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`             |
-| 1.5% | 112 B |    224 B | `Structure` | `Structure ← Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject` |
+|    % |  Self | Retained | Nodes | Name        | Path                                                                                                    |
+| ---: | ----: | -------: | ----: | ----------- | ------------------------------------------------------------------------------------------------------- |
+| 3.0% | 224 B | 1.31 KiB |     2 | `Structure` | `Structure ←(several SafeIterator paths)– GlobalObject`                                                 |
+| 3.0% | 224 B |    1 KiB |     2 | `Structure` | `Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                                     |
+| 3.0% | 224 B |    704 B |     2 | `Structure` | `Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`                         |
+| 1.5% | 112 B |    384 B |     1 | `Structure` | `Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject`             |
+| 1.5% | 112 B |    224 B |     1 | `Structure` | `Structure ← Structure ← Structure ← Structure ← Structure ←(several SafeIterator paths)– GlobalObject` |
 
 #### `duplexPair`
 
-|     % |     Self | Retained | Name                         | Path                                                                                                                         |
-| ----: | -------: | -------: | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 22.7% | 1.41 KiB | 1.41 KiB | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                         |
-| 14.1% |    896 B |  3.2 KiB | `FunctionExecutable`         | `FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                             |
-| 10.7% |    678 B |    678 B | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject` |
-| 10.6% |    672 B |    672 B | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                     |
-|  2.0% |    128 B |    128 B | `FunctionExecutable`         | `FunctionExecutable ← duplexPair ←(several paths)– GlobalObject`                                                             |
+|     % |     Self | Retained | Nodes | Name                         | Path                                                                                                                         |
+| ----: | -------: | -------: | ----: | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 22.7% | 1.41 KiB | 1.41 KiB |     1 | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                         |
+| 14.1% |    896 B |  3.2 KiB |     7 | `FunctionExecutable`         | `FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                             |
+| 10.7% |    678 B |    678 B |     1 | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject` |
+| 10.6% |    672 B |    672 B |     7 | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ←(several paths)– duplexPair ←(several paths)– GlobalObject`                                     |
+|  2.0% |    128 B |    128 B |     1 | `FunctionExecutable`         | `FunctionExecutable ← duplexPair ←(several paths)– GlobalObject`                                                             |
 
 #### `AsyncFunction`
 
-|    % |  Self | Retained | Name                   | Path                                                                                     |
-| ---: | ----: | -------: | ---------------------- | ---------------------------------------------------------------------------------------- |
-| 7.9% | 480 B |    480 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←(several paths)– GlobalObject`                    |
-| 1.8% | 112 B |    160 B | `Structure`            | `Structure ← AsyncFunction ←.Symbol.asyncDispose– Object ←(several paths)– GlobalObject` |
-| 1.8% | 112 B |    160 B | `Structure`            | `Structure ← AsyncFunction ←.constructor– AsyncFunction ← GlobalObject`                  |
-| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.access– Object ←(several paths)– GlobalObject`   |
-| 0.8% |  48 B |     48 B | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.chmod– Object ←(several paths)– GlobalObject`    |
+|    % |  Self | Retained | Nodes | Name                   | Path                                                                                     |
+| ---: | ----: | -------: | ----: | ---------------------- | ---------------------------------------------------------------------------------------- |
+| 7.9% | 480 B |    480 B |    10 | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←(several paths)– GlobalObject`                    |
+| 1.8% | 112 B |    160 B |     1 | `Structure`            | `Structure ← AsyncFunction ←.Symbol.asyncDispose– Object ←(several paths)– GlobalObject` |
+| 1.8% | 112 B |    160 B |     1 | `Structure`            | `Structure ← AsyncFunction ←.constructor– AsyncFunction ← GlobalObject`                  |
+| 0.8% |  48 B |     48 B |     1 | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.access– Object ←(several paths)– GlobalObject`   |
+| 0.8% |  48 B |     48 B |     1 | `JSLexicalEnvironment` | `JSLexicalEnvironment ← AsyncFunction ←.chmod– Object ←(several paths)– GlobalObject`    |
 
 #### `SafeMap`
 
-|    % |  Self | Retained | Name        | Path                                                                                                                                     |
-| ---: | ----: | -------: | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.1% | 112 B | 1.52 KiB | `Structure` | `Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                  |
-| 2.1% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`             |
-| 2.1% | 112 B | 1.36 KiB | `Structure` | `Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                      |
-| 2.1% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
-| 2.1% | 112 B | 1.25 KiB | `Structure` | `Structure ← Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`          |
+|    % |  Self | Retained | Nodes | Name        | Path                                                                                                                                     |
+| ---: | ----: | -------: | ----: | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1% | 112 B | 1.52 KiB |     1 | `Structure` | `Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                                  |
+| 2.1% | 112 B |    480 B |     1 | `Structure` | `Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`             |
+| 2.1% | 112 B | 1.36 KiB |     1 | `Structure` | `Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`                      |
+| 2.1% | 112 B |    320 B |     1 | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject` |
+| 2.1% | 112 B | 1.25 KiB |     1 | `Structure` | `Structure ← Structure ← Structure ← SafeMap ←.SafeMap– Object ← InternalModuleRegistry ←.internalModuleRegistry– GlobalObject`          |
 
 #### `SafeSet`
 
-|    % |  Self | Retained | Name        | Path                                                                                  |
-| ---: | ----: | -------: | ----------- | ------------------------------------------------------------------------------------- |
-| 2.2% | 112 B |  1.3 KiB | `Structure` | `Structure ← SafeSet ←(several paths)– GlobalObject`                                  |
-| 2.2% | 112 B |    480 B | `Structure` | `Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject`             |
-| 2.2% | 112 B | 1.14 KiB | `Structure` | `Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`                      |
-| 2.2% | 112 B |    320 B | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject` |
-| 2.2% | 112 B | 1.03 KiB | `Structure` | `Structure ← Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`          |
+|    % |  Self | Retained | Nodes | Name        | Path                                                                                  |
+| ---: | ----: | -------: | ----: | ----------- | ------------------------------------------------------------------------------------- |
+| 2.2% | 112 B |  1.3 KiB |     1 | `Structure` | `Structure ← SafeSet ←(several paths)– GlobalObject`                                  |
+| 2.2% | 112 B |    480 B |     1 | `Structure` | `Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject`             |
+| 2.2% | 112 B | 1.14 KiB |     1 | `Structure` | `Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`                      |
+| 2.2% | 112 B |    320 B |     1 | `Structure` | `Structure ← Structure ← Object ←.homeObject– SafeSet ←(several paths)– GlobalObject` |
+| 2.2% | 112 B | 1.03 KiB |     1 | `Structure` | `Structure ← Structure ← Structure ← SafeSet ←(several paths)– GlobalObject`          |
 
 #### `requestInstantiate`
 
-|     % |     Self | Retained | Name                 | Path                                                                                                                                                                                                      |
-| ----: | -------: | -------: | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 57.5% | 2.58 KiB | 2.64 KiB | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject` |
-| 15.8% |    724 B | 3.48 KiB | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                          |
-| 14.9% |    684 B | 4.33 KiB | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                                                   |
-|  2.8% |    128 B | 4.46 KiB | `FunctionExecutable` | `FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                                                                       |
-|  2.8% |    128 B |  3.6 KiB | `FunctionExecutable` | `FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                              |
+|     % |     Self | Retained | Nodes | Name                 | Path                                                                                                                                                                                                      |
+| ----: | -------: | -------: | ----: | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 57.5% | 2.58 KiB | 2.64 KiB |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject` |
+| 15.8% |    724 B | 3.48 KiB |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                          |
+| 14.9% |    684 B | 4.33 KiB |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                                                   |
+|  2.8% |    128 B | 4.46 KiB |     1 | `FunctionExecutable` | `FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                                                                       |
+|  2.8% |    128 B |  3.6 KiB |     1 | `FunctionExecutable` | `FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestInstantiate ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject`                                                              |
 
 #### `requestSatisfyUtil`
 
-|     % |     Self | Retained | Name                 | Path                                                                                                                                                                                                      |
-| ----: | -------: | -------: | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 48.5% | 1.89 KiB | 2.66 KiB | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                          |
-| 23.1% |    924 B | 3.75 KiB | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                                                   |
-| 14.9% |    596 B |    596 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject` |
-|  3.2% |    128 B | 3.88 KiB | `FunctionExecutable` | `FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                                                                       |
-|  3.2% |    128 B | 2.79 KiB | `FunctionExecutable` | `FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                              |
+|     % |     Self | Retained | Nodes | Name                 | Path                                                                                                                                                                                                      |
+| ----: | -------: | -------: | ----: | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 48.5% | 1.89 KiB | 2.66 KiB |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                          |
+| 23.1% |    924 B | 3.75 KiB |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                                                   |
+| 14.9% |    596 B |    596 B |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject` |
+|  3.2% |    128 B | 3.88 KiB |     1 | `FunctionExecutable` | `FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                                                                       |
+|  3.2% |    128 B | 2.79 KiB |     1 | `FunctionExecutable` | `FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← requestSatisfyUtil ←.requestSatisfyUtil– ModuleLoader ←.Loader– GlobalObject`                                                              |
 
 #### `compose`
 
-|     % |     Self | Retained | Name                        | Path                                                                                                                           |
-| ----: | -------: | -------: | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 53.6% | 2.04 KiB | 2.04 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject`                         |
-| 19.8% |    772 B |    772 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject` |
-|  4.1% |    160 B |    160 B | `JSLexicalEnvironment`      | `JSLexicalEnvironment ← compose ←(several paths)– GlobalObject`                                                                |
-|  3.3% |    128 B | 3.38 KiB | `FunctionExecutable`        | `FunctionExecutable ← compose ←(several paths)– GlobalObject`                                                                  |
-|  3.3% |    128 B | 3.16 KiB | `FunctionExecutable`        | `FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject`                                             |
+|     % |     Self | Retained | Nodes | Name                        | Path                                                                                                                           |
+| ----: | -------: | -------: | ----: | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 53.6% | 2.04 KiB | 2.04 KiB |     1 | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject`                         |
+| 19.8% |    772 B |    772 B |     1 | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject` |
+|  4.1% |    160 B |    160 B |     1 | `JSLexicalEnvironment`      | `JSLexicalEnvironment ← compose ←(several paths)– GlobalObject`                                                                |
+|  3.3% |    128 B | 3.38 KiB |     1 | `FunctionExecutable`        | `FunctionExecutable ← compose ←(several paths)– GlobalObject`                                                                  |
+|  3.3% |    128 B | 3.16 KiB |     1 | `FunctionExecutable`        | `FunctionExecutable ← FunctionExecutable ← compose ←(several paths)– GlobalObject`                                             |
 
 #### `Object`
 
-|    % |  Self | Retained | Name                 | Path                                                                                 |
-| ---: | ----: | -------: | -------------------- | ------------------------------------------------------------------------------------ |
-| 3.4% | 128 B |    128 B | `FunctionExecutable` | `FunctionExecutable ← groupBy ←.groupBy– Object ←(several paths)– (GC root)`         |
-| 2.9% | 112 B |  1.3 KiB | `Structure`          | `Structure ← Object ←(several paths)– (GC root)`                                     |
-| 2.9% | 112 B | 1.14 KiB | `Structure`          | `Structure ← Structure ← Object ←(several paths)– (GC root)`                         |
-| 2.9% | 112 B | 1.03 KiB | `Structure`          | `Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)`             |
-| 2.9% | 112 B |    944 B | `Structure`          | `Structure ← Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)` |
+|    % |  Self | Retained | Nodes | Name                 | Path                                                                                 |
+| ---: | ----: | -------: | ----: | -------------------- | ------------------------------------------------------------------------------------ |
+| 3.4% | 128 B |    128 B |     1 | `FunctionExecutable` | `FunctionExecutable ← groupBy ←.groupBy– Object ←(several paths)– (GC root)`         |
+| 2.9% | 112 B |  1.3 KiB |     1 | `Structure`          | `Structure ← Object ←(several paths)– (GC root)`                                     |
+| 2.9% | 112 B | 1.14 KiB |     1 | `Structure`          | `Structure ← Structure ← Object ←(several paths)– (GC root)`                         |
+| 2.9% | 112 B | 1.03 KiB |     1 | `Structure`          | `Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)`             |
+| 2.9% | 112 B |    944 B |     1 | `Structure`          | `Structure ← Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)` |
 
 #### `PassThrough`
 
-|     % |  Self | Retained | Name                         | Path                                                                                                                          |
-| ----: | ----: | -------: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 28.2% | 900 B |    900 B | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                         |
-| 15.1% | 484 B |    484 B | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject` |
-|  8.0% | 256 B |  1.7 KiB | `FunctionExecutable`         | `FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                             |
-|  6.0% | 192 B |    192 B | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                     |
-|  4.0% | 128 B |    128 B | `FunctionExecutable`         | `FunctionExecutable ← PassThrough ←(several paths)– GlobalObject`                                                             |
+|     % |  Self | Retained | Nodes | Name                         | Path                                                                                                                          |
+| ----: | ----: | -------: | ----: | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 28.2% | 900 B |    900 B |     1 | `FunctionCodeBlock`          | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                         |
+| 15.1% | 484 B |    484 B |     1 | `UnlinkedFunctionCodeBlock`  | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject` |
+|  8.0% | 256 B |  1.7 KiB |     2 | `FunctionExecutable`         | `FunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                             |
+|  6.0% | 192 B |    192 B |     2 | `UnlinkedFunctionExecutable` | `UnlinkedFunctionExecutable ←(several paths)– PassThrough ←(several paths)– GlobalObject`                                     |
+|  4.0% | 128 B |    128 B |     1 | `FunctionExecutable`         | `FunctionExecutable ← PassThrough ←(several paths)– GlobalObject`                                                             |
 
 #### `anonymous`
 
-|    % |  Self | Retained | Name               | Path                                                                          |
-| ---: | ----: | -------: | ------------------ | ----------------------------------------------------------------------------- |
-| 5.0% | 160 B |    160 B | `NativeExecutable` | `NativeExecutable ← anonymous ←(several paths)– GlobalObject`                 |
-| 2.5% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createCommonJSModule– GlobalObject`           |
-| 2.5% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createInternalModuleById– GlobalObject`       |
-| 2.5% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.createUninitializedArrayBuffer– GlobalObject` |
-| 2.5% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← anonymous ←.evaluateCommonJSModule– GlobalObject`         |
+|    % |  Self | Retained | Nodes | Name               | Path                                                                          |
+| ---: | ----: | -------: | ----: | ------------------ | ----------------------------------------------------------------------------- |
+| 5.0% | 160 B |    160 B |     2 | `NativeExecutable` | `NativeExecutable ← anonymous ←(several paths)– GlobalObject`                 |
+| 2.5% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← anonymous ←.createCommonJSModule– GlobalObject`           |
+| 2.5% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← anonymous ←.createInternalModuleById– GlobalObject`       |
+| 2.5% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← anonymous ←.createUninitializedArrayBuffer– GlobalObject` |
+| 2.5% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← anonymous ←.evaluateCommonJSModule– GlobalObject`         |
 
 #### `pipeline`
 
-|     % |     Self | Retained | Name                        | Path                                                                                                                                               |
-| ----: | -------: | -------: | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 44.0% | 1.34 KiB | 1.34 KiB | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                         |
-| 19.6% |    611 B |    611 B | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject` |
-|  4.1% |    128 B | 2.56 KiB | `FunctionExecutable`        | `FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                                                                  |
-|  4.1% |    128 B | 2.34 KiB | `FunctionExecutable`        | `FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                                             |
-|  3.6% |    112 B |    160 B | `Structure`                 | `Structure ← pipeline ←(several paths)– GlobalObject`                                                                                              |
+|     % |     Self | Retained | Nodes | Name                        | Path                                                                                                                                               |
+| ----: | -------: | -------: | ----: | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 44.0% | 1.34 KiB | 1.34 KiB |     1 | `FunctionCodeBlock`         | `FunctionCodeBlock ← FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                         |
+| 19.6% |    611 B |    611 B |     1 | `UnlinkedFunctionCodeBlock` | `UnlinkedFunctionCodeBlock ←(several paths)– FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject` |
+|  4.1% |    128 B | 2.56 KiB |     1 | `FunctionExecutable`        | `FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                                                                  |
+|  4.1% |    128 B | 2.34 KiB |     1 | `FunctionExecutable`        | `FunctionExecutable ← FunctionExecutable ← pipeline ←.pipeline– Object ←(several paths)– GlobalObject`                                             |
+|  3.6% |    112 B |    160 B |     1 | `Structure`                 | `Structure ← pipeline ←(several paths)– GlobalObject`                                                                                              |
 
 #### `get`
 
-|    % |  Self | Retained | Name               | Path                                                         |
-| ---: | ----: | -------: | ------------------ | ------------------------------------------------------------ |
-| 5.3% | 160 B |    160 B | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
-| 2.7% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← get ← GetterSetter ←.self– GlobalObject` |
-| 1.1% |  34 B |     34 B | `get`              | `get ←.name– get ←(several paths)– GlobalObject`             |
-| 0.6% |  18 B |     18 B | `get`              | `get ←.name– get ← GetterSetter ←.self– GlobalObject`        |
+|    % |  Self | Retained | Nodes | Name               | Path                                                         |
+| ---: | ----: | -------: | ----: | ------------------ | ------------------------------------------------------------ |
+| 5.3% | 160 B |    160 B |     2 | `NativeExecutable` | `NativeExecutable ← get ←(several paths)– GlobalObject`      |
+| 2.7% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← get ← GetterSetter ←.self– GlobalObject` |
+| 1.1% |  34 B |     34 B |     2 | `get`              | `get ←.name– get ←(several paths)– GlobalObject`             |
+| 0.6% |  18 B |     18 B |     1 | `get`              | `get ←.name– get ← GetterSetter ←.self– GlobalObject`        |
 
 #### `Stream`
 
-|    % |  Self | Retained | Name        | Path                                                                                                |
-| ---: | ----: | -------: | ----------- | --------------------------------------------------------------------------------------------------- |
-| 4.4% | 112 B | 2.34 KiB | `Structure` | `Structure ← Stream ←(several paths)– GlobalObject`                                                 |
-| 4.4% | 112 B | 2.19 KiB | `Structure` | `Structure ← Structure ← Stream ←(several paths)– GlobalObject`                                     |
-| 4.4% | 112 B | 2.08 KiB | `Structure` | `Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject`                         |
-| 4.4% | 112 B | 1.97 KiB | `Structure` | `Structure ← Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject`             |
-| 4.4% | 112 B | 1.86 KiB | `Structure` | `Structure ← Structure ← Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject` |
+|    % |  Self | Retained | Nodes | Name        | Path                                                                                                |
+| ---: | ----: | -------: | ----: | ----------- | --------------------------------------------------------------------------------------------------- |
+| 4.4% | 112 B | 2.34 KiB |     1 | `Structure` | `Structure ← Stream ←(several paths)– GlobalObject`                                                 |
+| 4.4% | 112 B | 2.19 KiB |     1 | `Structure` | `Structure ← Structure ← Stream ←(several paths)– GlobalObject`                                     |
+| 4.4% | 112 B | 2.08 KiB |     1 | `Structure` | `Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject`                         |
+| 4.4% | 112 B | 1.97 KiB |     1 | `Structure` | `Structure ← Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject`             |
+| 4.4% | 112 B | 1.86 KiB |     1 | `Structure` | `Structure ← Structure ← Structure ← Structure ← Structure ← Stream ←(several paths)– GlobalObject` |
 
 #### `forEach`
 
-|     % |  Self | Retained | Name                 | Path                                                                                                 |
-| ----: | ----: | -------: | -------------------- | ---------------------------------------------------------------------------------------------------- |
-| 33.8% | 828 B |    828 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionRareData ← forEach ←(several paths)– GlobalObject` |
-| 24.7% | 604 B |    604 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← forEach ←(several paths)– (GC root)`                       |
-| 10.4% | 256 B | 1.06 KiB | `FunctionExecutable` | `FunctionExecutable ← FunctionRareData ← forEach ←(several paths)– GlobalObject`                     |
-|  5.2% | 128 B |    732 B | `FunctionExecutable` | `FunctionExecutable ← forEach ←(several paths)– (GC root)`                                           |
-|  3.3% |  80 B |     80 B | `NativeExecutable`   | `NativeExecutable ← forEach ←.forEach– Iterator ← GlobalObject`                                      |
+|     % |  Self | Retained | Nodes | Name                 | Path                                                                                                 |
+| ----: | ----: | -------: | ----: | -------------------- | ---------------------------------------------------------------------------------------------------- |
+| 33.8% | 828 B |    828 B |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← FunctionRareData ← forEach ←(several paths)– GlobalObject` |
+| 24.7% | 604 B |    604 B |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← forEach ←(several paths)– (GC root)`                       |
+| 10.4% | 256 B | 1.06 KiB |     2 | `FunctionExecutable` | `FunctionExecutable ← FunctionRareData ← forEach ←(several paths)– GlobalObject`                     |
+|  5.2% | 128 B |    732 B |     1 | `FunctionExecutable` | `FunctionExecutable ← forEach ←(several paths)– (GC root)`                                           |
+|  3.3% |  80 B |     80 B |     1 | `NativeExecutable`   | `NativeExecutable ← forEach ←.forEach– Iterator ← GlobalObject`                                      |
 
 #### `set`
 
-|    % |  Self | Retained | Name               | Path                                                         |
-| ---: | ----: | -------: | ------------------ | ------------------------------------------------------------ |
-| 9.9% | 240 B |    240 B | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
-| 3.3% |  80 B |     80 B | `NativeExecutable` | `NativeExecutable ← set ← GetterSetter ←.self– GlobalObject` |
-| 2.1% |  51 B |     51 B | `set`              | `set ←.name– set ←(several paths)– GlobalObject`             |
-| 0.7% |  18 B |     18 B | `set`              | `set ←.name– set ← GetterSetter ←.self– GlobalObject`        |
+|    % |  Self | Retained | Nodes | Name               | Path                                                         |
+| ---: | ----: | -------: | ----: | ------------------ | ------------------------------------------------------------ |
+| 9.9% | 240 B |    240 B |     3 | `NativeExecutable` | `NativeExecutable ← set ←(several paths)– GlobalObject`      |
+| 3.3% |  80 B |     80 B |     1 | `NativeExecutable` | `NativeExecutable ← set ← GetterSetter ←.self– GlobalObject` |
+| 2.1% |  51 B |     51 B |     3 | `set`              | `set ←.name– set ←(several paths)– GlobalObject`             |
+| 0.7% |  18 B |     18 B |     1 | `set`              | `set ←.name– set ← GetterSetter ←.self– GlobalObject`        |
 
 #### `call`
 
-|     % |  Self | Retained | Name                 | Path                                                                        |
-| ----: | ----: | -------: | -------------------- | --------------------------------------------------------------------------- |
-| 16.9% | 404 B |    404 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← call ←(several paths)– (GC root)` |
-|  5.4% | 128 B |    532 B | `FunctionExecutable` | `FunctionExecutable ← call ←(several paths)– (GC root)`                     |
+|     % |  Self | Retained | Nodes | Name                 | Path                                                                        |
+| ----: | ----: | -------: | ----: | -------------------- | --------------------------------------------------------------------------- |
+| 16.9% | 404 B |    404 B |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← call ←(several paths)– (GC root)` |
+|  5.4% | 128 B |    532 B |     1 | `FunctionExecutable` | `FunctionExecutable ← call ←(several paths)– (GC root)`                     |
 
 #### `newRegistryEntry`
 
-|     % |     Self | Retained | Name                 | Path                                                                       |
-| ----: | -------: | -------: | -------------------- | -------------------------------------------------------------------------- |
-| 62.2% | 1.42 KiB | 1.56 KiB | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
-| 24.8% |    580 B |    580 B | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← newRegistryEntry ← GlobalObject` |
-|  5.5% |    128 B | 2.25 KiB | `FunctionExecutable` | `FunctionExecutable ← newRegistryEntry ← GlobalObject`                     |
+|     % |     Self | Retained | Nodes | Name                 | Path                                                                       |
+| ----: | -------: | -------: | ----: | -------------------- | -------------------------------------------------------------------------- |
+| 62.2% | 1.42 KiB | 1.56 KiB |    13 | `Structure`          | `Structure ← FunctionExecutable ← newRegistryEntry ← GlobalObject`         |
+| 24.8% |    580 B |    580 B |     1 | `FunctionCodeBlock`  | `FunctionCodeBlock ← FunctionExecutable ← newRegistryEntry ← GlobalObject` |
+|  5.5% |    128 B | 2.25 KiB |     1 | `FunctionExecutable` | `FunctionExecutable ← newRegistryEntry ← GlobalObject`                     |
 
 ## Largest strings
 

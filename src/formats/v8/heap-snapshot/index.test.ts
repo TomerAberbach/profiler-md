@@ -427,6 +427,7 @@ describe(`convert`, () => {
           '%': `66.7%`,
           Self: `128 B`,
           Retained: `128 B`,
+          Nodes: `1`,
           Name: `payload`,
           Path: `payload ←../lib/a.ts– myFn`,
         },
