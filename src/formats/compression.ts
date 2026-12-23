@@ -94,14 +94,18 @@ const isOneShot = (
 
 /**
  * Strips {@link data}'s compression and buffers the rest, so it can be read
- * several times. A string is passed through, because a compressed input arrives
- * as bytes.
+ * several times. A string is never compressed, because a compressed input
+ * arrives as bytes.
+ *
+ * Drops a string's leading byte order mark, as decoding the input's bytes would.
  */
 export const bufferDecompressed = (
   data: ProfileData,
   maxSize: number = Number.POSITIVE_INFINITY,
 ): string | Uint8Array =>
-  typeof data === `string` ? data : decompress(dataToBytes(data), maxSize)
+  typeof data === `string`
+    ? data.replace(/^\u{FEFF}/u, ``)
+    : decompress(dataToBytes(data), maxSize)
 
 /**
  * The async version of {@link withDecompressed}, streaming gzip and LZ4 through
