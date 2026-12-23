@@ -875,6 +875,81 @@ describe(`formatHeapSnapshot`, () => {
     ])
   })
 
+  describe(`a function's retained nodes`, () => {
+    test(`merge into one row when they share a name and a path`, () => {
+      const snapshot = makeHeapSnapshot({
+        nodes: [
+          { name: `render`, type: `function`, selfSize: 64 },
+          { name: `render`, type: `function`, selfSize: 64 },
+          { name: `Uint8Array`, selfSize: 128 },
+          { name: `Uint8Array`, selfSize: 32 },
+        ],
+        edges: [
+          [0, 1],
+          [0, 2],
+          [1, 3, `data`],
+          [2, 4, `data`],
+        ],
+      })
+
+      const md = heapSnapshotToMd(
+        aggregateHeapSnapshot(snapshot, defaultOptions),
+        defaultOptions,
+      )
+
+      expect(retainedNodeTables(md, `render`)).toStrictEqual([
+        [
+          {
+            '%': `55.6%`,
+            Self: `160 B`,
+            Retained: `160 B`,
+            Name: `Uint8Array`,
+            Path: `Uint8Array ←.data– render`,
+          },
+        ],
+      ])
+    })
+
+    test(`keep a row per path`, () => {
+      const snapshot = makeHeapSnapshot({
+        nodes: [
+          { name: `render`, type: `function`, selfSize: 64 },
+          { name: `Uint8Array`, selfSize: 128 },
+          { name: `Uint8Array`, selfSize: 64 },
+        ],
+        edges: [
+          [0, 1],
+          [1, 2, `data`],
+          [1, 3, `cache`],
+        ],
+      })
+
+      const md = heapSnapshotToMd(
+        aggregateHeapSnapshot(snapshot, defaultOptions),
+        defaultOptions,
+      )
+
+      expect(retainedNodeTables(md, `render`)).toStrictEqual([
+        [
+          {
+            '%': `50.0%`,
+            Self: `128 B`,
+            Retained: `128 B`,
+            Name: `Uint8Array`,
+            Path: `Uint8Array ←.data– render`,
+          },
+          {
+            '%': `25.0%`,
+            Self: `64 B`,
+            Retained: `64 B`,
+            Name: `Uint8Array`,
+            Path: `Uint8Array ←.cache– render`,
+          },
+        ],
+      ])
+    })
+  })
+
   describe(`retainer path notes`, () => {
     /** A snapshot of {@link entities}, whose node 0 is retained by {@link edge}. */
     const snapshotOf = (

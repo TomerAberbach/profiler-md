@@ -28,7 +28,6 @@ import {
   formatRanking,
   FUNCTION_NOUN,
   selectLargest,
-  selectLargestChanges,
 } from '../ranking.ts'
 import {
   formatCountSides,
@@ -45,16 +44,15 @@ import type {
   NodeStats,
   RetainerPathEdge,
   RetainerPathStep,
-  ShownRetainedNode,
 } from './aggregate.ts'
 import {
   formatRetainerEdgeLabel,
   formatRetainerLabel,
   formatRetainerName,
   GC_ROOT_NAME,
-  shownRetainedNodes,
 } from './aggregate.ts'
 import {
+  groupFunctionRetainedNodesByFullPath,
   hasUnknownValue,
   matchConstructorRetainerGroups,
   matchFunctionRetainedNodeGroups,
@@ -70,7 +68,6 @@ import type {
   DiffedNodeGroup,
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
-  PathSnapshot,
   RetainerGroup,
 } from './diff.ts'
 import {
@@ -233,37 +230,10 @@ class ShownRetainerPaths {
     this.#options = paths.options
   }
 
-  public ofNode(snapshot: PathSnapshot, nodeOrdinal: number): string {
-    return this.ofPath(
-      snapshot.retainerOf(nodeOrdinal),
-      this.paths.pathOfNodeIn(snapshot)(nodeOrdinal),
-    )
-  }
-
   public ofPath(node: NodeLabel, path: number): string {
     return path === RetainerPaths.UNREACHABLE
       ? `${formatRetainerName(node, this.#options)} (unreachable)`
-      : this.ofSteps(node, this.paths.stepsOf(path))
-  }
-
-  /**
-   * Formats the retainer path of a function's retained node, which for a node
-   * through a jointly retained node records the function's several paths.
-   */
-  public ofRetainedNode(
-    snapshot: PathSnapshot,
-    { node, retainingOrdinal, isJointlyRetained }: ShownRetainedNode,
-    functionName: string,
-  ): string {
-    return isJointlyRetained
-      ? this.ofPath(
-          snapshot.retainerOf(node.id),
-          this.paths.pathThroughJointlyRetainedNodeIn(snapshot, functionName)(
-            node.id,
-            retainingOrdinal,
-          ),
-        )
-      : this.ofNode(snapshot, node.id)
+      : this.#ofSteps(node, this.paths.stepsOf(path))
   }
 
   /**
@@ -271,7 +241,7 @@ class ShownRetainerPaths {
    * for a node the GC root holds directly. Each step shows its edge, when it
    * has a label, inside the arrow to its retainer (e.g. `Entry ←.value– Item`).
    */
-  public ofSteps(node: NodeLabel, steps: readonly RetainerPathStep[]): string {
+  #ofSteps(node: NodeLabel, steps: readonly RetainerPathStep[]): string {
     const nodeName = formatRetainerName(node, this.#options)
     return steps.length === 0
       ? `${nodeName} ← ${GC_ROOT_NAME}`
@@ -438,7 +408,8 @@ const compareRetainerGroups = (paths: RetainerPaths) =>
   compareDiffs<RetainerGroup>(
     (left, right) =>
       compareNamed(left.node ?? {}, right.node ?? {}) ||
-      paths.compare(left.path, right.path),
+      paths.compare(left.path, right.path) ||
+      compareStrings(left.node?.category ?? ``, right.node?.category ?? ``),
   )
 
 /**
@@ -567,8 +538,8 @@ const mostSharedPath = (
 }
 
 /**
- * A diff groups the retained nodes by what stays the same across its sides, so
- * a group's path ends at the function.
+ * A diff groups the retained nodes by the part of their paths that stays the same
+ * across its sides, so a group's path ends at the function.
  */
 const formatRetainedNodes = (
   view: HeapSnapshotView,
@@ -589,10 +560,7 @@ const formatRetainedNodes = (
         : sentence,
     entities: functions,
     nameOf: fn => formatEntityName(view, fn),
-    rowsOf: fn =>
-      type === `single`
-        ? retainedNodeRows(view, fn.current!)
-        : retainedNodeGroupRows(view, fn),
+    rowsOf: fn => retainedNodeRows(view, fn),
     columns: retainedColumns(
       type === `single` ? `Path` : `Path to function`,
       hasLocation,
@@ -602,39 +570,26 @@ const formatRetainedNodes = (
 }
 
 const retainedNodeRows = (
-  { sides: { current: snapshot }, shownPaths, options }: HeapSnapshotView,
-  fn: AggregatedHeapSnapshotRetainingEntity,
-): Diff<RetainedRow>[] => {
-  const functionName = formatRetainerName(fn, options)
-  const pathOf = shownPaths.paths.pathOfNodeIn(snapshot)
-  return selectTopN(
-    [...shownRetainedNodes(fn, snapshot, options)],
-    breakdownLimit(options),
-    ({ node }) => node.selfSize,
-    ({ node: left }, { node: right }) =>
-      compareNamed(left, right) ||
-      shownPaths.paths.compare(pathOf(left.id), pathOf(right.id)) ||
-      right.retainedSize - left.retainedSize,
-  ).map(retainedNode => ({
-    current: {
-      entity: retainedNode.node,
-      size: retainedNode.node.selfSize,
-      retainedSize: retainedNode.node.retainedSize,
-      total: fn.retainedSize,
-      path: shownPaths.ofRetainedNode(snapshot, retainedNode, functionName),
-    },
-  }))
-}
-
-const retainedNodeGroupRows = (
-  { sides, shownPaths, options }: HeapSnapshotView,
+  view: HeapSnapshotView,
   fn: AggregatedHeapSnapshotEntityDiff,
-): Diff<RetainedRow>[] =>
-  selectLargestChanges(
-    matchFunctionRetainedNodeGroups(sides, fn, shownPaths.paths, options),
+): Diff<RetainedRow>[] => {
+  const { type, sides, shownPaths, options } = view
+  const { paths } = shownPaths
+  const groups: Diff<DiffedNodeGroup>[] =
+    type === `single`
+      ? groupFunctionRetainedNodesByFullPath(
+          sides.current,
+          fn.current!,
+          paths,
+          options,
+        ).map(current => ({ current }))
+      : matchFunctionRetainedNodeGroups(sides, fn, paths, options)
+  return selectLargest(
+    view,
+    groups,
     breakdownLimit(options),
     ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
-    compareRetainerGroups(shownPaths.paths),
+    compareRetainerGroups(paths),
   ).map(group =>
     mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
       entity: node!,
@@ -642,9 +597,10 @@ const retainedNodeGroupRows = (
       retainedSize,
       // Only a function a side has groups nodes on it.
       total: fn[side]!.retainedSize,
-      path: shownPaths.ofSteps(node!, shownPaths.paths.stepsOf(path)),
+      path: shownPaths.ofPath(node!, path),
     })),
   )
+}
 
 const formatLargestStrings = (view: HeapSnapshotView): Block => {
   const { type, sides, shownPaths, options } = view
