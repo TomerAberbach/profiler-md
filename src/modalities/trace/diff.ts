@@ -1,5 +1,9 @@
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import { matchDiffedInputEntries, matchDiffedMaps } from '../diff.ts'
+import {
+  matchByKey,
+  matchDiffedInputEntries,
+  matchDiffedMaps,
+} from '../diff.ts'
 import type { Diff, FunctionIdIndexes } from '../diff.ts'
 import { diffFunctions } from '../function/index.ts'
 import type { FunctionDiff } from '../function/index.ts'
@@ -145,15 +149,3 @@ const matchGauges = (
       ? [{ base: diff.base }, { current: diff.current }]
       : [diff],
   )
-
-/** Each key must be unique within a side. */
-const matchByKey = <Value>(
-  base: readonly Value[],
-  current: readonly Value[],
-  keyOf: (value: Value) => string,
-): Diff<Value>[] => [
-  ...matchDiffedMaps(
-    base.map(value => [keyOf(value), value] as const),
-    current.map(value => [keyOf(value), value] as const),
-  ).values(),
-]
