@@ -1,4 +1,5 @@
 import { toOneLine } from '../../helpers/format.ts'
+import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { currentFunctionInput } from '../function/index.ts'
 import type { FunctionInputDiff } from '../function/index.ts'
 import { matchDiffedMetric, matchDiffedMetrics } from '../metric.ts'
@@ -76,6 +77,7 @@ const describeCounts = (
 /** {@link profile} as the current side of a diff with an empty base side. */
 export const currentCallStackProfile = (
   profile: AggregatedCallStackProfile,
+  options: FormattingProfileToMdOptions,
 ): AggregatedCallStackProfileDiff => {
   const zeros = new Float64Array(profile.metrics.length)
   return {
@@ -92,6 +94,7 @@ export const currentCallStackProfile = (
         callStacks: [],
       },
       profile,
+      options,
     ),
     countMetric: profile.countMetric,
   }

@@ -143,7 +143,7 @@ const scoreProfile = (
   profile: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
 ): Scores | undefined => {
-  const diff = currentCallStackProfile(profile)
+  const diff = currentCallStackProfile(profile, options)
   const diffMeasure = measuresOf(diff)[0]!
   const measure = diffMeasure.current
   const shownByIndex = profile.functions.map(func =>

@@ -108,24 +108,22 @@ export const diffFunctions = <Func extends RegisteredFunction>(
 export const currentFunctionInput = <Input extends FunctionInput>(
   emptyBase: Input,
   current: Input,
-): FunctionInputDiff<Input> & { metrics: DiffMetric[] } => {
-  const functions = current.functions.map((func: Input[`functions`][number]) =>
-    functionDiffOf(undefined, func),
-  )
-  return {
-    type: `single`,
-    base: emptyBase,
+  options: FormattingProfileToMdOptions,
+): FunctionInputDiff<Input> & { metrics: DiffMetric[] } => ({
+  ...diffFunctionInputs(
+    emptyBase,
     current,
-    metrics: current.metrics.map((metric, index) => ({
-      metric,
-      baseIndex: index,
-      currentIndex: index,
-    })),
-    categoryToMetrics: matchDiffedMaps([], current.categoryToMetrics),
-    functions,
-    functionIdIndexes: functionIdIndexes(functions),
-  }
-}
+    {
+      metrics: current.metrics.map((metric, index) => ({
+        metric,
+        baseIndex: index,
+        currentIndex: index,
+      })),
+    },
+    options,
+  ),
+  type: `single`,
+})
 
 const functionDiffOf = <Func extends RegisteredFunction>(
   base: Func | undefined,

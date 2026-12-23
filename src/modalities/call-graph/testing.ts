@@ -88,7 +88,8 @@ export const diffCallGraphs = (
 export const callGraphToMd = (
   graph: AggregatedCallGraph,
   options: FormattingProfileToMdOptions,
-): string => mdastToMarkdown(formatCallGraph(currentCallGraph(graph), options))
+): string =>
+  mdastToMarkdown(formatCallGraph(currentCallGraph(graph, options), options))
 
 export const selfValuesTables = (md: string, columnNoun: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self ${columnNoun}`)

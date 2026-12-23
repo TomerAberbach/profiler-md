@@ -190,13 +190,15 @@ export const makeMixedProfile = (
 export const callStackProfileToMd = (
   profile: AggregatedCallStackProfile,
   options: ProfileToMdOptions = {},
-): string =>
-  mdastToMarkdown(
+): string => {
+  const resolvedOptions = resolveOptions(options)
+  return mdastToMarkdown(
     formatCallStackProfile(
-      currentCallStackProfile(profile),
-      resolveOptions(options),
+      currentCallStackProfile(profile, resolvedOptions),
+      resolvedOptions,
     ),
   )
+}
 
 export const callStackProfileDiffToMd = (
   base: AggregatedCallStackProfile,
