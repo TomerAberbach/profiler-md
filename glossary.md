@@ -184,7 +184,7 @@ of any modality.
 | **Jointly retained node**       | A node other than an instance that an entity's instances retain, though no single instance dominates it, and whose immediate dominator they do not retain   | shared node                             |
 | **Jointly retained node group** | A constructor's jointly retained nodes that share a name, a category, a location, and a retainer path                                                       | —                                       |
 | **Entity retention**            | An entity's retained size, outermost instances, and jointly retained nodes                                                                                  | —                                       |
-| **Retained node group**         | A function's retained nodes that share a name, a category, a location, and a retainer path within what retains them                                         | —                                       |
+| **Retained node group**         | A function's retained nodes that share a name, a category, a location, and a retainer path, which in a diff ends at what retains them                       | —                                       |
 | **Retainer group**              | One side's nodes of an entity that share a retainer path, summed into one diff row                                                                          | —                                       |
 | **Largest**                     | Describes the entities with the highest size in a heap snapshot                                                                                             | top, hottest                            |
 

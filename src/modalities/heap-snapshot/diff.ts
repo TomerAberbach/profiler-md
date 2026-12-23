@@ -718,24 +718,6 @@ export class RetainerPaths {
     )
   }
 
-  /**
-   * Returns a function that interns the retainer path of a node of
-   * {@link snapshot} that a jointly retained node dominates, or the node itself,
-   * through the path of that jointly retained node.
-   */
-  public pathThroughJointlyRetainedNodeIn(
-    snapshot: PathSnapshot,
-    entityName: string,
-  ): (nodeOrdinal: number, jointlyRetainedOrdinal: number) => number {
-    return this.pathWithinNodeIn(snapshot, jointlyRetainedOrdinal =>
-      this.pathOfJointlyRetainedNodeIn(
-        snapshot,
-        jointlyRetainedOrdinal,
-        entityName,
-      ),
-    )
-  }
-
   /** Interns {@link path} with each element edge as any element. */
   public withAnyElements(path: number): number {
     const unmerged: number[] = []
@@ -1160,12 +1142,56 @@ export const groupFunctionRetainedNodes = (
   options: FormattingProfileToMdOptions,
 ): DiffedNodeGroup[] => {
   const entity = fn[side]
-  if (!entity) {
-    return []
-  }
-  const pathOf = newRetainedNodePathOf(entity, diff[side], paths, options)
-  return groupNodes(
-    Iterator.from(shownRetainedNodes(entity, diff[side], options)).map(
+  return entity
+    ? groupRetainedNodes(
+        entity,
+        diff[side],
+        newRetainedNodePathOf(entity, diff[side], paths, options),
+        paths,
+        options,
+      )
+    : []
+}
+
+/** Groups a function's retained nodes by their paths to the GC root. */
+export const groupFunctionRetainedNodesByFullPath = (
+  snapshot: AggregatedHeapSnapshot,
+  fn: AggregatedHeapSnapshotRetainingEntity,
+  paths: RetainerPaths,
+  options: FormattingProfileToMdOptions,
+): DiffedNodeGroup[] => {
+  const functionName = formatRetainerName(fn, options)
+  const pathOf = paths.pathOfNodeIn(snapshot)
+  const pathThroughJoint = paths.pathWithinNodeIn(
+    snapshot,
+    jointlyRetainedOrdinal =>
+      paths.pathOfJointlyRetainedNodeIn(
+        snapshot,
+        jointlyRetainedOrdinal,
+        functionName,
+      ),
+  )
+  return groupRetainedNodes(
+    fn,
+    snapshot,
+    ({ node, retainingOrdinal, isJointlyRetained }) =>
+      isJointlyRetained
+        ? pathThroughJoint(node.id, retainingOrdinal)
+        : pathOf(node.id),
+    paths,
+    options,
+  )
+}
+
+const groupRetainedNodes = (
+  entity: Parameters<typeof shownRetainedNodes>[0],
+  snapshot: Parameters<typeof shownRetainedNodes>[1],
+  pathOf: (retainedNode: ShownRetainedNode) => number,
+  paths: RetainerPaths,
+  options: FormattingProfileToMdOptions,
+): DiffedNodeGroup[] =>
+  groupNodes(
+    Iterator.from(shownRetainedNodes(entity, snapshot, options)).map(
       retainedNode => ({
         path: pathOf(retainedNode),
         node: retainedNode.node,
@@ -1174,7 +1200,6 @@ export const groupFunctionRetainedNodes = (
     ),
     paths,
   )
-}
 
 /**
  * Returns the function that interns a retained node's path within what retains
