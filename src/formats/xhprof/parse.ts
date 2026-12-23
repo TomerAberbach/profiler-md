@@ -73,8 +73,6 @@ const readEntries = (
       `the serialized PHP data must be an array, as the profiler returns once it has profiled something`,
     )
   }
-  let nonFiniteCount = 0
-  let otherCount = 0
   for (let key = reader.readKey(); key !== arrayEnd; key = reader.readKey()) {
     const value = reader.readValue()
     if (typeof value === `string`) {
@@ -82,22 +80,19 @@ const readEntries = (
     } else if (value === arrayStart) {
       const statistics = readStatistics(reader, recordTally)
       if (!statistics.isFinite) {
-        nonFiniteCount++
+        recordTally.skipped(
+          `entry`,
+          `with a statistic that is not a finite number`,
+        )
       } else if (typeof key === `string` && statistics.values.size > 0) {
         callGraph.add(key, statistics)
       } else {
-        otherCount++
+        recordTally.skipped(`entry`, `without statistics or a call stack`)
       }
     } else {
-      otherCount++
+      recordTally.skipped(`entry`, `without statistics or a call stack`)
     }
   }
-  recordTally.skipped(
-    `entry`,
-    `with a statistic that is not a finite number`,
-    nonFiniteCount,
-  )
-  recordTally.skipped(`entry`, `without statistics or a call stack`, otherCount)
 }
 
 /** What a profile records about the calls of one caller and callee. */

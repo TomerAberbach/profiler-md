@@ -196,7 +196,6 @@ function* timeObservations(
   tickInterval: number,
   recordTally: RecordTally,
 ): Iterable<Observation> {
-  let skippedTickCount = 0
   for (const stack of stacks) {
     const { ticks } = stack.node
     if (ticks === 0) {
@@ -204,18 +203,17 @@ function* timeObservations(
     }
     const frameIndices = frameIndicesOf(stack)
     if (!frameIndices) {
-      skippedTickCount += ticks
+      recordTally.skipped(
+        `sample`,
+        `of a stack referencing a missing cost centre`,
+        ticks,
+      )
       continue
     }
     // The aggregator scales values by the sample count, so a value is what one
     // tick measured.
     yield { values: [tickInterval], frameIndices, count: ticks }
   }
-  recordTally.skipped(
-    `sample`,
-    `of a stack referencing a missing cost centre`,
-    skippedTickCount,
-  )
 }
 
 /**
@@ -227,7 +225,6 @@ function* allocationObservations(
   stacks: readonly CostCentreStack[],
   recordTally: RecordTally,
 ): Iterable<Observation> {
-  let skippedStackCount = 0
   for (const stack of stacks) {
     const { alloc, entries } = stack.node
     if (alloc === 0 && entries === 0) {
@@ -235,16 +232,14 @@ function* allocationObservations(
     }
     const frameIndices = frameIndicesOf(stack)
     if (!frameIndices) {
-      skippedStackCount++
+      recordTally.skipped(
+        `cost-centre stack`,
+        `referencing a missing cost centre`,
+      )
       continue
     }
     yield { values: [alloc, entries], frameIndices }
   }
-  recordTally.skipped(
-    `cost-centre stack`,
-    `referencing a missing cost centre`,
-    skippedStackCount,
-  )
 }
 
 type CostCentreStack = {

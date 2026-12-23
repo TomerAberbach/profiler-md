@@ -144,8 +144,6 @@ export const parseWebKitTimelineRecording = (
   const targets = samples ?? [
     { stackTraces: sampleStackTraces ?? [], durations: sampleDurations ?? [] },
   ]
-  let durationlessSamples = 0
-  let undecodedSamples = 0
   for (const target of targets) {
     if (!isWebKitTarget(target)) {
       recordTally.skipped(`target`, `of another shape`)
@@ -153,16 +151,20 @@ export const parseWebKitTimelineRecording = (
     }
     const { stackTraces, durations } = target
     const sampleCount = Math.min(stackTraces.length, durations.length)
-    durationlessSamples += stackTraces.length - sampleCount
+    recordTally.skipped(
+      `sample`,
+      `without a duration`,
+      stackTraces.length - sampleCount,
+    )
     for (let index = 0; index < sampleCount; index++) {
       const duration = durations[index]
       if (!isNumber(duration)) {
-        durationlessSamples++
+        recordTally.skipped(`sample`, `without a duration`)
         continue
       }
       const stackFrames = decodeStackFrames(stackTraces[index])
       if (!stackFrames) {
-        undecodedSamples++
+        recordTally.skipped(`sample`, `of another shape`)
         continue
       }
       // A sample without frames is a stackless observation, which Web
@@ -176,8 +178,6 @@ export const parseWebKitTimelineRecording = (
     }
   }
   const duration = recordedDuration(recording.recording, recordTally)
-  recordTally.skipped(`sample`, `without a duration`, durationlessSamples)
-  recordTally.skipped(`sample`, `of another shape`, undecodedSamples)
 
   return [
     {

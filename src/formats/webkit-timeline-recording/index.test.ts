@@ -330,9 +330,9 @@ describe(`convert`, () => {
       `Spent 50.0ms over 1 sample (50.0ms per sample).`,
     ])
     expectWarnings([
-      `warn: skipped 1 target of another shape`,
-      `warn: skipped 1 sample without a duration`,
       `warn: skipped 2 samples of another shape`,
+      `warn: skipped 1 sample without a duration`,
+      `warn: skipped 1 target of another shape`,
     ])
   })
 

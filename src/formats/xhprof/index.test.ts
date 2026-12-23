@@ -390,8 +390,8 @@ describe(`skipped records`, () => {
 
     expect(summaryLines(md)).toStrictEqual([`Spent 1.0ms.`])
     expectWarnings([
-      `warn: skipped 1 statistic with an unknown name`,
       `warn: skipped 2 entries without statistics or a call stack`,
+      `warn: skipped 1 statistic with an unknown name`,
     ])
   })
 

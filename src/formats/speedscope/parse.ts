@@ -192,18 +192,20 @@ function* sampledObservations(
   recordTally: RecordTally,
 ): Iterable<Observation> {
   const sampleCount = Math.min(profile.samples.length, profile.weights.length)
-  let undecodedCount = 0
-  let missingFrameCount = 0
-  let missingWeightCount = profile.samples.length - sampleCount
+  recordTally.skipped(
+    `sample`,
+    `without a weight`,
+    profile.samples.length - sampleCount,
+  )
   for (let index = 0; index < sampleCount; index++) {
     const weight = profile.weights[index]
     if (!isNumber(weight)) {
-      missingWeightCount++
+      recordTally.skipped(`sample`, `without a weight`)
       continue
     }
     const sample = profile.samples[index]
     if (!isArray(sample)) {
-      undecodedCount++
+      recordTally.skipped(`sample`, `of another shape`)
       continue
     }
     // A zero-weight or empty-stack record still counts: dropping it would
@@ -212,18 +214,11 @@ function* sampledObservations(
     // empty stack to a shared anonymous function.
     const frameIndices = decodeFrameIndices(sample, frameCount)
     if (!frameIndices) {
-      missingFrameCount++
+      recordTally.skipped(`sample`, `referencing a missing frame`)
       continue
     }
     yield { values: [weight], frameIndices }
   }
-  recordTally.skipped(`sample`, `of another shape`, undecodedCount)
-  recordTally.skipped(
-    `sample`,
-    `referencing a missing frame`,
-    missingFrameCount,
-  )
-  recordTally.skipped(`sample`, `without a weight`, missingWeightCount)
 }
 
 /**

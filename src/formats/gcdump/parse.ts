@@ -406,8 +406,6 @@ const readNodes = (
   let nullOrdinal: number | undefined
   let referenceCount = 0
   let readReferenceCount = 0
-  let unreadableNodeCount = 0
-  let missingReferenceCount = 0
   for (let ordinal = 0; ordinal < nodeCount; ordinal++) {
     const index = swapRoot(ordinal)
     const recordOffset = recordOffsetOf(index)
@@ -426,7 +424,10 @@ const readNodes = (
       const childIndex = index + reader.read()
       readReferenceCount++
       if (childIndex < 0 || childIndex >= nodeCount) {
-        missingReferenceCount++
+        recordTally.skipped(
+          `reference`,
+          `to an object that is not in the input`,
+        )
         continue
       }
 
@@ -438,7 +439,10 @@ const readNodes = (
         ) {
           nullOrdinal = childOrdinal
         } else {
-          missingReferenceCount++
+          recordTally.skipped(
+            `reference`,
+            `to an object that is not in the input`,
+          )
         }
         continue
       }
@@ -458,7 +462,10 @@ const readNodes = (
       // The nodes missing from an input cut short are not counted, because the
       // input's early end already accounts for them.
       if (!(isCutShort && reader.hasOverrun)) {
-        unreadableNodeCount++
+        recordTally.skipped(
+          `object`,
+          `with an unknown type or a record past the end of the records`,
+        )
       }
       continue
     }
@@ -467,16 +474,6 @@ const readNodes = (
     successorCounts[ordinal] = referenceCount - firstReference
   }
 
-  recordTally.skipped(
-    `object`,
-    `with an unknown type or a record past the end of the records`,
-    unreadableNodeCount,
-  )
-  recordTally.skipped(
-    `reference`,
-    `to an object that is not in the input`,
-    missingReferenceCount,
-  )
   return {
     typeIndexes,
     selfSizes,

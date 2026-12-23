@@ -158,7 +158,6 @@ const makeCallTree = (
   recordTally: RecordTally,
 ): CallTree => {
   const indexToParentIndex = new Int32Array(nodes.length).fill(-1)
-  let missingChildren = 0
   for (const [index, { children }] of nodes.entries()) {
     if (!children) {
       continue
@@ -166,13 +165,12 @@ const makeCallTree = (
     for (const childId of children) {
       const childIndex = isNumber(childId) ? idToIndex[childId] : undefined
       if (childIndex === undefined) {
-        missingChildren++
+        recordTally.skipped(`child reference`, `to a missing node`)
         continue
       }
       indexToParentIndex[childIndex] = index
     }
   }
-  recordTally.skipped(`child reference`, `to a missing node`, missingChildren)
   const callTree = new CallTree(indexToParentIndex)
   recordTally.skipped(
     `child reference`,
@@ -206,16 +204,14 @@ const makeIndexToHitCount = (
       `samples must be an array because the nodes have no hitCount`,
     )
   }
-  let skippedSamples = 0
   for (const id of samples) {
     const index = isNumber(id) ? idToIndex[id] : undefined
     if (index === undefined) {
-      skippedSamples++
+      recordTally.skipped(`sample`, `referencing a missing node`)
       continue
     }
     indexToHitCount[index]!++
   }
-  recordTally.skipped(`sample`, `referencing a missing node`, skippedSamples)
   return indexToHitCount
 }
 
@@ -243,8 +239,6 @@ function* cpuLineMetrics(
   tickTime: number,
   recordTally: RecordTally,
 ): Iterable<ObservationLineMetrics> {
-  let skippedTicks = 0
-  let undecodedTicks = 0
   for (const [frame, { positionTicks }] of nodes.entries()) {
     if (!positionTicks) {
       continue
@@ -252,7 +246,11 @@ function* cpuLineMetrics(
     // A line's ticks are among its node's, so a node with none has no function
     // time for its lines to be a share of.
     if (!indexToHitCount[frame]) {
-      skippedTicks += positionTicks.length
+      recordTally.skipped(
+        `position tick`,
+        `on a node with no hits`,
+        positionTicks.length,
+      )
       continue
     }
 
@@ -262,7 +260,7 @@ function* cpuLineMetrics(
     const lines: ObservationLineMetrics[`lines`] = []
     for (const tick of positionTicks) {
       if (!isPositionTick(tick)) {
-        undecodedTicks++
+        recordTally.skipped(`position tick`, `of another shape`)
         continue
       }
       const { line, ticks } = tick
@@ -270,6 +268,4 @@ function* cpuLineMetrics(
     }
     yield { frame, lines }
   }
-  recordTally.skipped(`position tick`, `on a node with no hits`, skippedTicks)
-  recordTally.skipped(`position tick`, `of another shape`, undecodedTicks)
 }

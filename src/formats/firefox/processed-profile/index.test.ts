@@ -510,8 +510,8 @@ describe(`convert`, () => {
     expectWarnings([
       `warn: skipped 1 thread of another shape`,
       `warn: skipped 1 thread without a readable stack table`,
-      `warn: skipped 1 sample without a weight`,
       `warn: skipped 1 sample referencing a missing call stack`,
+      `warn: skipped 1 sample without a weight`,
     ])
   })
 

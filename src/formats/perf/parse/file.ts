@@ -875,7 +875,6 @@ export class PerfFile {
   #readFeatures(): Map<number, FileSection | undefined> {
     const features = new Map<number, FileSection | undefined>()
     let offset = this.#data.offset + this.#data.size
-    let skippedCount = 0
 
     for (let feature = 0; feature < FEATURE_COUNT; feature++) {
       const flags = this.#view.getUint32(
@@ -890,17 +889,15 @@ export class PerfFile {
           ? undefined
           : this.#section(offset)
       if (!section) {
-        skippedCount++
+        this.#recordTally.skipped(
+          `feature section`,
+          `running past the end of the input`,
+        )
       }
       features.set(feature, section)
       offset += SECTION_SIZE
     }
 
-    this.#recordTally.skipped(
-      `feature section`,
-      `running past the end of the input`,
-      skippedCount,
-    )
     return features
   }
 

@@ -205,8 +205,6 @@ class Eventlog {
     values: number[],
     recordTally: RecordTally,
   ): Iterable<Observation> {
-    let skippedSamples = 0
-    let overrunSamples = 0
     samples: for (const { eventType, payload, size } of this.#events()) {
       if (eventType !== TIME_PROFILE_SAMPLE) {
         continue
@@ -220,7 +218,7 @@ class Eventlog {
         depth === undefined ||
         SAMPLE_STACK + depth * COST_CENTRE_ID_SIZE > size
       ) {
-        overrunSamples++
+        recordTally.skipped(`sample`, `whose event ends before its stack`)
         continue
       }
       const frameIndices = new Array<number>(depth)
@@ -232,7 +230,7 @@ class Eventlog {
             )
           ]
         if (frameIndex === undefined) {
-          skippedSamples++
+          recordTally.skipped(`sample`, `referencing a missing cost centre`)
           continue samples
         }
         frameIndices[index] = frameIndex
@@ -240,16 +238,6 @@ class Eventlog {
 
       yield { values, frameIndices }
     }
-    recordTally.skipped(
-      `sample`,
-      `referencing a missing cost centre`,
-      skippedSamples,
-    )
-    recordTally.skipped(
-      `sample`,
-      `whose event ends before its stack`,
-      overrunSamples,
-    )
   }
 
   /**

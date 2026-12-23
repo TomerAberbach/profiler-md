@@ -1249,14 +1249,16 @@ class JfrParser {
     rawEvents: RawEvent[],
   ): void {
     const resolver = this.#chunkResolver(pools, stackPool)
-    let missingStackCount = 0
     for (const { kind, stackKey, value, count } of rawEvents) {
       let stackTraceId = resolver.resolveStack(stackKey)
       if (stackTraceId === undefined) {
         // A key of 0 is a null reference, which an event the JVM recorded
         // without a stack holds.
         if (stackKey !== NULL_REFERENCE) {
-          missingStackCount++
+          this.#recordTally.skipped(
+            `event`,
+            `referencing a missing stack trace`,
+          )
           continue
         }
         stackTraceId = resolver.emptyStack()
@@ -1264,11 +1266,6 @@ class JfrParser {
 
       this.#events.push({ kind, stackTraceId, value, count })
     }
-    this.#recordTally.skipped(
-      `event`,
-      `referencing a missing stack trace`,
-      missingStackCount,
-    )
   }
 
   #chunkResolver(
