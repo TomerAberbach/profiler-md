@@ -25,8 +25,8 @@ import {
   WALL_CLOCK_SAMPLES,
   WALL_TIME_METRIC,
 } from '../../modalities/metrics.ts'
+import { STACKLESS_FUNCTION_NAME } from '../../modalities/name.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import { STACKLESS_FUNCTION_NAME } from '../../origins/categorize.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
 

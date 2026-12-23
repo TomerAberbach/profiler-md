@@ -18,13 +18,10 @@ import type {
   UncategorizedFunctionEntry,
   UncategorizedProfileEntry,
 } from '../options.ts'
-import {
-  ANONYMOUS_FUNCTION_NAME,
-  STACKLESS_FUNCTION_NAME,
-} from '../origins/categorize.ts'
 import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
 import type { FunctionCategory } from './category-sets.ts'
+import { ANONYMOUS_FUNCTION_NAME, STACKLESS_FUNCTION_NAME } from './name.ts'
 
 /**
  * A frame record: a parser's record of one function reference.

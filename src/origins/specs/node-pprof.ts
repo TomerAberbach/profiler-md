@@ -1,5 +1,6 @@
+import { ANONYMOUS_FUNCTION_NAME } from '../../modalities/name.ts'
 import type { CategoryRule } from '../categorize.ts'
-import { ANONYMOUS_FUNCTION_NAME, hasProtocol } from '../categorize.ts'
+import { hasProtocol } from '../categorize.ts'
 import {
   hasNodeModulesPath,
   NODE_PROTOCOLS,
