@@ -45,6 +45,14 @@ describe(`categorizeFunction`, () => {
       expected: `stdlib`,
     },
     {
+      scenario: `an updated RubyGems is stdlib`,
+      entry: absoluteEntry(
+        `Gem::Version#<=>`,
+        `file:///usr/local/lib/ruby/site_ruby/3.4.0/rubygems/version.rb`,
+      ),
+      expected: `stdlib`,
+    },
+    {
       scenario: `a C function is native`,
       entry: relativeEntry(`Hash#merge`),
       expected: `native`,
@@ -52,6 +60,11 @@ describe(`categorizeFunction`, () => {
     {
       scenario: `the application is ours`,
       entry: relativeEntry(`index`, `app/controllers/statuses_controller.rb`),
+      expected: `ours`,
+    },
+    {
+      scenario: `the application's own gems directory is ours`,
+      entry: relativeEntry(`show`, `app/views/gems/show.rb`),
       expected: `ours`,
     },
   ])(`$scenario`, ({ entry, expected }) => {
