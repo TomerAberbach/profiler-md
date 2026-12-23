@@ -1,17 +1,11 @@
 import { categorizeLinuxEntry } from '../linux.ts'
 import { systemFrameworkCategory } from '../macos.ts'
 import {
-  NATIVE_LOCATION_MATCH_RULES,
+  nativeMatchEntry,
   nativeNormalizeStackFrame,
+  nativeToolchainCategory,
 } from '../native.ts'
-import { cargoRegistryCategory, rustStdlibCategory } from '../rust.ts'
-import { matchEntryFromRules } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
-import {
-  rustRepositoryCategory,
-  SYMBOL_SERVER_LOCATION_MATCH_RULES,
-} from '../symbol-servers.ts'
-import { ZIG_NAME_MATCH_RULES } from '../zig.ts'
 
 /**
  * Samply, the sampling profiler for native programs on Linux, macOS, and
@@ -28,17 +22,9 @@ export const samplyOriginSpec = {
   id: `samply`,
   formats: [`firefox-processed-profile`],
   categorizeFunction: entry =>
-    rustRepositoryCategory(entry) ??
-    rustStdlibCategory(entry) ??
-    cargoRegistryCategory(entry) ??
+    nativeToolchainCategory(entry) ??
     systemFrameworkCategory(entry) ??
     categorizeLinuxEntry(entry),
-  matchEntry: matchEntryFromRules({
-    name: ZIG_NAME_MATCH_RULES,
-    location: [
-      ...NATIVE_LOCATION_MATCH_RULES,
-      ...SYMBOL_SERVER_LOCATION_MATCH_RULES,
-    ],
-  }),
+  matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
 } as const satisfies OriginSpec
