@@ -2,7 +2,7 @@ import type {
   CallStackProfile,
   Observation,
 } from '../../modalities/call-stack-profile/index.ts'
-import { qualifiedSamples } from '../../modalities/metrics.ts'
+import { WALL_CLOCK_SAMPLES } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
@@ -156,6 +156,8 @@ export class SampleReportBuilder {
         type: `call-stack-profile`,
         frames: this.#stackFrames(),
         metrics: [],
+        // `sample` suspends the process on a wall-clock schedule and records
+        // every thread, whether it was running or blocked.
         countMetric: WALL_CLOCK_SAMPLES,
         observations: this.#observations,
       },
@@ -192,12 +194,6 @@ type CallTreeNode = {
   /** The node's samples less those of the callees read so far. */
   selfCount: number
 }
-
-/**
- * `sample` suspends the process on a wall-clock schedule and records every
- * thread, whether it was running or blocked.
- */
-const WALL_CLOCK_SAMPLES = qualifiedSamples(`wall clock`)
 
 const CALL_GRAPH_END =
   /^(?:Total number in stack|Sort by top of stack|Binary Images:|Binary images )/u

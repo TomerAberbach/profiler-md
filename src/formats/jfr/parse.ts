@@ -24,6 +24,7 @@ import {
   RETAINED_HEAP_METRIC,
   SAMPLES,
   THREAD_PARK_TIME_METRIC,
+  WALL_CLOCK_SAMPLES,
 } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { jvmMethodFrame, jvmSourceClassName } from '../../origins/jvm.ts'
@@ -142,9 +143,6 @@ const PARKS = countMetricOf(`park`, { improvement: `decrease` })
 
 /** One sample of a thread in native code. */
 const NATIVE_METHOD_SAMPLES = qualifiedSamples(`native method`)
-
-/** One sample of a thread whether or not it was running. */
-const WALL_CLOCK_SAMPLES = qualifiedSamples(`wall clock`)
 
 /**
  * The metric and count metric for each sample kind, in the order profiles are

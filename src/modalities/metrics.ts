@@ -34,6 +34,9 @@ export const qualifiedSamples = (qualifier: string): CountMetric =>
     columnNoun: `${qualifier} samples`,
   })
 
+/** Samples of every thread, whether it was running or blocked. */
+export const WALL_CLOCK_SAMPLES = qualifiedSamples(`wall clock`)
+
 const timeMetric = (milliseconds: number): TimeMetric => ({
   type: `time`,
   milliseconds,
