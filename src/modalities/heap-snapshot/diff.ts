@@ -504,8 +504,13 @@ export class RetainerPaths {
   readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
   readonly #rests: number[] = [-1, -1]
 
-  /** By path ID, its first retainer's label and its number of steps. */
-  readonly #retainerLabels: string[] = [``, ``]
+  /** The ID of each interned string, which is its index in `#strings`. */
+  readonly #stringToId = new Map([[``, 0]])
+  readonly #strings: string[] = [``]
+  readonly #propertyNameToLabelId = new Map<string, number>()
+
+  /** By path ID, the ID of its first retainer's label and its number of steps. */
+  readonly #retainerLabelIds: number[] = [0, 0]
   readonly #lengths: number[] = [0, 0]
 
   /**
@@ -627,7 +632,7 @@ export class RetainerPaths {
   ): (nodeOrdinal: number) => number {
     // Sparse, since a path reaches few of the nodes.
     const ordinalToRetainer: RetainerNode[] = []
-    const ordinalToRetainerLabel: string[] = []
+    const ordinalToRetainerLabelId: number[] = []
     const ordinals: number[] = []
     const hops: RetainerHop[] = []
     return nodeOrdinal => {
@@ -665,15 +670,13 @@ export class RetainerPaths {
               ? GC_ROOT_RETAINER
               : snapshot.retainerOf(dominatorOrdinal)
           const retainer = ordinalToRetainer[dominatorOrdinal]
-          ordinalToRetainerLabel[dominatorOrdinal] ??= formatRetainerLabel(
-            retainer,
-            this.options,
-          )
+          ordinalToRetainerLabelId[dominatorOrdinal] ??=
+            this.#retainerLabelId(retainer)
           path = this.#intern(
             edge,
             retainer,
             path,
-            ordinalToRetainerLabel[dominatorOrdinal],
+            ordinalToRetainerLabelId[dominatorOrdinal],
           )
         }
         memoizePath(ordinals.pop()!, path)
@@ -690,12 +693,7 @@ export class RetainerPaths {
     let path = rest
     for (let index = steps.length - 1; index >= 0; index--) {
       const { edge, retainer } = steps[index]!
-      path = this.#intern(
-        edge,
-        retainer,
-        path,
-        formatRetainerLabel(retainer, this.options),
-      )
+      path = this.#intern(edge, retainer, path)
     }
     return path
   }
@@ -717,7 +715,6 @@ export class RetainerPaths {
       { type: `several-instance-paths`, entityName },
       retainer,
       path === RetainerPaths.ROOT ? path : this.#rests[path]!,
-      formatRetainerLabel(retainer, this.options),
     )
   }
 
@@ -758,7 +755,6 @@ export class RetainerPaths {
               edge.type === `element` ? ANY_ELEMENT_EDGE : edge,
               retainer,
               merged,
-              formatRetainerLabel(retainer, this.options),
             )
       this.#pathToAnyElements[unmergedPath] = merged
     }
@@ -797,8 +793,8 @@ export class RetainerPaths {
     return leftStep && rightStep
       ? this.#compareEdges(leftStep.edge, rightStep.edge) ||
           compareStrings(
-            this.#retainerLabels[left]!,
-            this.#retainerLabels[right]!,
+            this.#strings[this.#retainerLabelIds[left]!]!,
+            this.#strings[this.#retainerLabelIds[right]!]!,
           )
       : // One is the root path and the other an unreachable node's.
         left - right
@@ -894,15 +890,15 @@ export class RetainerPaths {
     edge: RetainerPathEdge,
     retainer: RetainerNode,
     rest: number,
-    retainerLabel: string,
+    retainerLabelId: number = this.#retainerLabelId(retainer),
   ): number {
-    const key = `${rest}\0${formatRetainerEdgeLabel(edge, this.options)}\0${retainerLabel}`
+    const key = `${rest}\0${this.#edgeLabelId(edge)}\0${retainerLabelId}`
     let path = this.#stepKeyToPath.get(key)
     if (path === undefined) {
       path = this.#steps.length
       this.#steps.push({ edge, retainer })
       this.#rests.push(rest)
-      this.#retainerLabels.push(retainerLabel)
+      this.#retainerLabelIds.push(retainerLabelId)
       this.#lengths.push(this.#lengths[rest]! + 1)
       this.#jumps.push(this.#jumpFrom(rest))
       this.#pathToLocated.push(
@@ -913,6 +909,38 @@ export class RetainerPaths {
       this.#stepKeyToPath.set(key, path)
     }
     return path
+  }
+
+  #retainerLabelId(retainer: RetainerNode): number {
+    return this.stringId(formatRetainerLabel(retainer, this.options))
+  }
+
+  #edgeLabelId(edge: RetainerPathEdge): number {
+    if (edge.type !== `property` || edge.nameLocation) {
+      return this.stringId(formatRetainerEdgeLabel(edge, this.options))
+    }
+    // Many edges share one name string, whose hash is computed once, where a
+    // label formatted per edge is hashed each time.
+    let id = this.#propertyNameToLabelId.get(edge.name)
+    if (id === undefined) {
+      id = this.stringId(formatRetainerEdgeLabel(edge, this.options))
+      this.#propertyNameToLabelId.set(edge.name, id)
+    }
+    return id
+  }
+
+  /**
+   * Interns a string. A key built from the ID stays short, where many keys that
+   * each contain one long string take memory quadratic in the input.
+   */
+  public stringId(string: string): number {
+    let id = this.#stringToId.get(string)
+    if (id === undefined) {
+      id = this.#strings.length
+      this.#strings.push(string)
+      this.#stringToId.set(string, id)
+    }
+    return id
   }
 
   #jumpFrom(rest: number): number {
@@ -1013,11 +1041,14 @@ type PathedNode = {
   isInstance: boolean
 }
 
-const groupNodes = (nodes: Iterable<PathedNode>): DiffedNodeGroup[] => {
+const groupNodes = (
+  nodes: Iterable<PathedNode>,
+  paths: RetainerPaths,
+): DiffedNodeGroup[] => {
   const keyToGroup = new Map<number | string, DiffedNodeGroup>()
   for (const { path, node, isInstance } of nodes) {
     const sharedNode = isInstance ? undefined : node
-    const key = retainerGroupKey(path, sharedNode)
+    const key = retainerGroupKey(path, sharedNode, paths)
     let group = keyToGroup.get(key)
     if (!group) {
       group = {
@@ -1082,24 +1113,27 @@ export const groupConstructorNodes = (
   options: FormattingProfileToMdOptions,
 ): DiffedNodeGroup[] => {
   const pathOf = paths.pathOfNodeIn(snapshot)
-  return groupNodes([
-    ...(constructor?.instanceOrdinals ?? [])
-      .map(snapshot.instanceOf)
-      .filter(instance => options.showEntry(instance, snapshot.context))
-      .map(node => ({ path: pathOf(node.id), node, isInstance: true })),
-    ...(constructor?.jointlyRetainedOrdinals ?? [])
-      .map(snapshot.nodeOf)
-      .filter(node => isShownRetainedNode(node, snapshot, options))
-      .map(node => ({
-        path: paths.pathOfJointlyRetainedNodeIn(
-          snapshot,
-          node.id,
-          constructorName,
-        ),
-        node,
-        isInstance: false,
-      })),
-  ])
+  return groupNodes(
+    [
+      ...(constructor?.instanceOrdinals ?? [])
+        .map(snapshot.instanceOf)
+        .filter(instance => options.showEntry(instance, snapshot.context))
+        .map(node => ({ path: pathOf(node.id), node, isInstance: true })),
+      ...(constructor?.jointlyRetainedOrdinals ?? [])
+        .map(snapshot.nodeOf)
+        .filter(node => isShownRetainedNode(node, snapshot, options))
+        .map(node => ({
+          path: paths.pathOfJointlyRetainedNodeIn(
+            snapshot,
+            node.id,
+            constructorName,
+          ),
+          node,
+          isInstance: false,
+        })),
+    ],
+    paths,
+  )
 }
 
 export const matchFunctionRetainedNodeGroups = (
@@ -1138,6 +1172,7 @@ export const groupFunctionRetainedNodes = (
         isInstance: false,
       }),
     ),
+    paths,
   )
 }
 
@@ -1182,9 +1217,10 @@ const newRetainedNodePathOf = (
 const retainerGroupKey = (
   path: number,
   node: AggregatedHeapSnapshotNode | undefined,
+  paths: RetainerPaths,
 ): number | string =>
   node
-    ? `${path}\0${node.category}\0${nodeKey(node.name, node.location)}`
+    ? `${path}\0${node.category}\0${paths.stringId(nodeKey(node.name, node.location))}`
     : path
 
 /**
@@ -1213,7 +1249,7 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
   }
 
   const matched = matchByKey(groups.base, groups.current, ({ path, node }) =>
-    retainerGroupKey(path, node),
+    retainerGroupKey(path, node, paths),
   )
   const paired: EntryDiff<Group>[] = matched
     .filter(({ base, current }) => base && current)
