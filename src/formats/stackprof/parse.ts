@@ -22,6 +22,7 @@ import type { CountMetric } from '../../modalities/metric.ts'
 import {
   qualifiedSamples,
   SAMPLES,
+  WALL_CLOCK_SAMPLES,
   WALL_TIME_METRIC,
 } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
@@ -524,7 +525,6 @@ const countMetricOfMode = ({ mode, interval }: StackprofDump): CountMetric => {
   }
 }
 
-const WALL_CLOCK_SAMPLES = qualifiedSamples(`wall clock`)
 const CPU_SAMPLES = qualifiedSamples(`CPU`)
 const ALLOCATED_OBJECTS = countMetricOf(`allocated object`, {
   improvement: `decrease`,
