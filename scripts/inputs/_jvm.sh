@@ -87,22 +87,12 @@ JDK_JFR_TRUNCATED_CONFIGS=(cpu-stackdepth-64)
 # async-profiler records by default.
 JDK_JFR_STACK_DEPTH=2048
 
-# A JFR recording holds the JVM's command line, so a JFR capture writes to
-# WORKDIR and moves the recording into place, and the recording names no path in
-# the checkout.
-capture_path() {
-  echo "$WORKDIR/$(basename "$1")"
-}
-
 # capture_fn for emit: $1=out  $2=side  $3=config  $4=event-spec
 capture_ap_jfr() {
-  local out=$1 side=$2 cfg=$3 event_spec=$4 capture
-  capture="$(capture_path "$out")"
+  local out=$1 side=$2 cfg=$3 event_spec=$4
   ensure_ap_lib || return 1
   notice "Profiling $JVM_WORKLOAD using async-profiler JFR ($side, $event_spec)"
-  run_jvm_workload "$cfg" jfr "$side" "-agentpath:$ap_lib=start,$event_spec,file=$capture,jfr" \
-    || return 1
-  mv "$capture" "$out"
+  run_jvm_workload "$cfg" jfr "$side" "-agentpath:$ap_lib=start,$event_spec,file=$out,jfr"
 }
 
 # The collapsed format holds one event type, so each config records one.
@@ -196,14 +186,11 @@ capture_jdk_heap_dump() {
 
 # capture_fn for emit: $1=out  $2=side  $3=config  $4=extra StartFlightRecording options
 capture_jdk_jfr() {
-  local out=$1 side=$2 cfg=$3 extra=$4 capture
+  local out=$1 side=$2 cfg=$3 extra=$4
   local depth=${JDK_JFR_TRUNCATED_STACK_DEPTH[$cfg]:-$JDK_JFR_STACK_DEPTH}
-  capture="$(capture_path "$out")"
   notice "Profiling $JVM_WORKLOAD using JDK Flight Recorder ($side, $extra, stackdepth=$depth)"
   run_jvm_workload "$cfg" jfr "$side" "-XX:FlightRecorderOptions:stackdepth=$depth" \
-    "-XX:StartFlightRecording=filename=$capture,$extra" \
-    || return 1
-  mv "$capture" "$out"
+    "-XX:StartFlightRecording=filename=$out,$extra"
 }
 
 declare -A GC_LOG_JVM_ARGS=(
@@ -224,14 +211,11 @@ GC_LOG_MAX_HEAP=400m
 #
 # The default decorators leave out the host's name.
 capture_gc_log() {
-  local out=$1 side=$2 cfg=$3 capture collector_args
-  capture="$(capture_path "$out")"
+  local out=$1 side=$2 cfg=$3 collector_args
   read -ra collector_args <<<"${GC_LOG_JVM_ARGS[$cfg]}"
   notice "Logging $JVM_WORKLOAD's garbage collections ($side, ${collector_args[*]})"
   run_jvm_workload "$cfg" gc.log "$side" "${collector_args[@]}" \
-    "-Xmx$GC_LOG_MAX_HEAP" "-Xlog:gc*,safepoint:file=$capture:uptime,level,tags:filecount=0" \
-    || return 1
-  mv "$capture" "$out"
+    "-Xmx$GC_LOG_MAX_HEAP" "-Xlog:gc*,safepoint:file=$out:uptime,level,tags:filecount=0"
 }
 
 emit_jvm_captures() {

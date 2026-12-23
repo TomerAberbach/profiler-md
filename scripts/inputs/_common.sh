@@ -316,17 +316,17 @@ MAX_INPUT_BYTES=$((100 * 1024 * 1024))
 # the generating machine.
 verify_generated_input() {
   local out=$1 bytes
-  [[ -f "$out" ]] || { echo "  MISSING after capture: $(rel "$out")" >&2; return 1; }
+  [[ -f "$out" ]] || { echo "  MISSING after capture: $(basename "$out")" >&2; return 1; }
   bytes="$(wc -c <"$out")" || return 1
   ((bytes < MAX_INPUT_BYTES)) \
-    || { echo "  TOO LARGE ($((bytes)) bytes; GitHub's limit is 100 MB — shrink the workload): $(rel "$out")" >&2; return 1; }
+    || { echo "  TOO LARGE ($((bytes)) bytes; GitHub's limit is 100 MB — shrink the workload): $(basename "$out")" >&2; return 1; }
   local markdown
-  markdown="$(cli "$out")" || { echo "  FAILED to convert: $(rel "$out")" >&2; return 1; }
+  markdown="$(cli "$out")" || { echo "  FAILED to convert: $(basename "$out")" >&2; return 1; }
   [[ "$markdown" == '# '* ]] \
-    || { echo "  RECORDED nothing (make the workload exercise this configuration): $(rel "$out")" >&2; return 1; }
+    || { echo "  RECORDED nothing (make the workload exercise this configuration): $(basename "$out")" >&2; return 1; }
   node "$REPO/scripts/check-input-privacy.ts" "$out" >/dev/null \
-    || { echo "  CONTAINS sensitive data about this machine (see above; disable it in the profiler, or redact it): $(rel "$out")" >&2; return 1; }
-  echo "Verified $(rel "$out")"
+    || { echo "  CONTAINS sensitive data about this machine (see above; disable it in the profiler, or redact it): $(basename "$out")" >&2; return 1; }
+  echo "Verified $(basename "$out")"
 }
 
 # Verifies an example pair diffs, skipping one with a missing side.
@@ -343,14 +343,20 @@ verify_pair() {
 _emitted_bases=()
 
 # emit <out> <capture_fn> [args...]
-#   Unless should_generate skips <out>, runs `capture_fn "$out" args...`,
-#   which must write to "$out", then verifies the result.
+#   Unless should_generate skips <out>, runs `capture_fn <capture> args...`,
+#   which must write to <capture>, then verifies the capture and moves it to
+#   <out>. <capture> has the name of <out> but is in WORKDIR, because
+#   should_generate skips a file a failed run leaves at <out>, and because a
+#   profiler can record the path it writes to, which must not name the checkout.
 emit() {
-  local out=$1 fn=$2
+  local out=$1 fn=$2 capture
   shift 2
   if should_generate "$out"; then
-    "$fn" "$out" "$@" || return 1
-    verify_generated_input "$out" || return 1
+    capture="$WORKDIR/captures/$(basename "$out")"
+    mkdir -p "$WORKDIR/captures" || return 1
+    "$fn" "$capture" "$@" || return 1
+    verify_generated_input "$capture" || return 1
+    mv "$capture" "$out" || return 1
   fi
   case "$out" in *.base.*) _emitted_bases+=("$out") ;; esac
 }
