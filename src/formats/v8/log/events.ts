@@ -3,14 +3,11 @@ import type {
   TraceInstant,
   TraceSpan,
 } from '../../../modalities/trace/type.ts'
-import {
-  isV8BackgroundTimer,
-  v8TimerCategory,
-} from '../../../origins/v8-trace-events.ts'
 import type { RecordTally } from '../../spec.ts'
 import { attributesOf } from '../common.ts'
 import type { LogFunctions } from './functions.ts'
 import type { FunctionSource } from './scripts.ts'
+import { isV8BackgroundTimer, v8TimerCategory } from './timers.ts'
 
 /** Collects the events of a log's records. Times are in microseconds. */
 export class LogEvents {
