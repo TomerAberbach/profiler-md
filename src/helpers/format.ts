@@ -9,13 +9,22 @@ export const formatCount = (
   plural?: string,
 ): string => {
   const rounded = roundCount(count)
-  const formatted = (countFormatter ??= new Intl.NumberFormat(`en-US`)).format(
-    rounded,
-  )
+  const formatted = formatRoundedCount(rounded)
   return unit
     ? `${formatted} ${plural === undefined ? plur(unit, rounded) : plur(unit, plural, rounded)}`
     : formatted
 }
+
+const formatRoundedCount = (rounded: number): string => {
+  // A nonzero count that formats as `0` would read as absent.
+  if (rounded !== 0 && Math.abs(rounded) < COUNT_RESOLUTION) {
+    return rounded > 0 ? `<0.001` : `>-0.001`
+  }
+  return (countFormatter ??= new Intl.NumberFormat(`en-US`)).format(rounded)
+}
+
+/** The smallest count {@link formatCount} states as more than `<0.001`. */
+const COUNT_RESOLUTION = 0.0005
 
 let countFormatter: Intl.NumberFormat | undefined
 

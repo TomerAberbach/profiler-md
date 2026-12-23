@@ -131,6 +131,15 @@ test.each([
   expect(formatCount(count)).toBe(expected)
 })
 
+test.each([
+  [0.0004, `<0.001`],
+  [-0.0004, `>-0.001`],
+  [0.0005, `0.001`],
+  [0, `0`],
+])(`formatCount tells %f from an absent count`, (count, expected) => {
+  expect(formatCount(count)).toBe(expected)
+})
+
 test(`formatCount and formatCountArrow state sums of the same numbers added in different orders alike`, () => {
   const justBelowOne = 0.7 + 0.2 + 0.1
   const one = 0.1 + 0.2 + 0.7

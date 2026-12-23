@@ -2071,12 +2071,12 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | Gauge                             | Readings |                    Min |     Mean |                    Max |    First |     Last | Trend                  |
 | --------------------------------- | -------: | ---------------------: | -------: | ---------------------: | -------: | -------: | ---------------------- |
 | `action count action`             |   11,582 |            0 at 35.75s |    4.866 |            5 at 57.55s |      0.3 |        0 | `████████████████████` |
-| `action count local action cache` |   11,582 |            0 at 35.55s |        0 |    0.175 at 31m 13.95s |        0 |        0 | `▁▁▁▁▄▁▁▁▇▁▁▃▁▆▁█▁▁▁▁` |
+| `action count local action cache` |   11,582 |            0 at 35.55s |   <0.001 |    0.175 at 31m 13.95s |        0 |        0 | `▁▁▁▁▄▁▁▁▇▁▁▃▁▆▁█▁▁▁▁` |
 | `action count (local)`            |   11,473 |        0 at 39m 10.95s |    4.883 |            5 at 57.55s |     4.77 |        0 | `████████████████████` |
 | `CPU usage (Bazel)`               |    2,342 |         0 at 6m 31.66s |    0.242 |        5.038 at 50.66s |    2.325 |    0.476 | `█▂▄▂▃▄▃▃▃▃▂▃▃▄▂▃▃▃▂▃` |
 | `CPU usage (total)`               |    2,342 |    1.138 at 39m 11.66s |    9.435 |       10 at 18m 19.66s |    2.981 |    1.138 | `████████████████████` |
 | `Memory usage (Bazel)`            |    2,342 | 61.8 MiB at 39m 11.66s |  240 MiB |   395 MiB at 3m 49.66s | 71.8 MiB | 61.8 MiB | `██▆███▅▅▅▅▅▅▅▅▅▅▅▅▅▅` |
 | `Memory usage (total)`            |    2,342 |    1 GiB at 39m 11.66s | 5.75 GiB | 7.33 GiB at 16m 22.66s | 1.43 GiB |    1 GiB | `▄▆▇█▇▇▇██▇▇█▇██▇▇▇▇█` |
-| `Network Down usage (total)`      |    2,342 |            0 at 12.66s |    0.503 |      195.152 at 40.66s |        0 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
+| `Network Down usage (total)`      |    2,342 |            0 at 12.66s |    0.503 |      195.152 at 40.66s |   <0.001 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
 | `System load average`             |    2,342 |    3.254 at 39m 11.66s |   15.643 |    22.854 at 6m 51.66s |     6.35 |    3.254 | `▄▅▆█▇▇▇▆▆▅▅▆▇▇▆▆▆▅▅▆` |
 | `Network Up usage (total)`        |    2,339 |            0 at 18.66s |    0.002 |        0.351 at 23.66s |    0.134 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |

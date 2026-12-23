@@ -2179,7 +2179,7 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | Gauge                             | Readings |                   Min |     Mean |                    Max |    First |     Last | Trend                  |
 | --------------------------------- | -------: | --------------------: | -------: | ---------------------: | -------: | -------: | ---------------------- |
 | `action count action`             |   11,796 |           0 at 36.88s |    4.885 |            5 at 50.88s |    0.475 |        0 | `████████████████████` |
-| `action count local action cache` |   11,796 |           0 at 36.48s |        0 |     0.31 at 31m 49.08s |        0 |        0 | `▃▂▂▁▃▁▁▄▁▁▁▆▁▆▁█▁▁▄▃` |
+| `action count local action cache` |   11,796 |           0 at 36.48s |   <0.001 |     0.31 at 31m 49.08s |        0 |        0 | `▃▂▂▁▃▁▁▄▁▁▁▆▁▆▁█▁▁▄▃` |
 | `action count (local)`            |   11,731 |       0 at 39m 55.28s |    4.887 |            5 at 54.88s |    0.785 |        0 | `████████████████████` |
 | `CPU usage (Bazel)`               |    2,386 |        0 at 7m 11.11s |    0.208 |        6.264 at 42.11s |    2.625 |    0.414 | `█▂▃▂▂▃▂▂▂▂▂▂▂▂▃▃▂▂▂▄` |
 | `CPU usage (total)`               |    2,386 |   0.493 at 39m 55.11s |    9.356 |       10 at 22m 41.11s |    4.379 |    0.493 | `████████████████████` |
