@@ -139,7 +139,10 @@ const callTreeInput = ({
       lineBudgetOf(options),
     ),
     isShown: func => shownByIndex[func.id]!,
-    isSynthetic: ({ id }) => isSyntheticEntry(diff.functions[id]!),
+    isSynthetic: ({ id }) => {
+      const { base, current = base } = diff.functions[id]!
+      return isSyntheticEntry(current!)
+    },
     forEachCallStack: visit => {
       for (const [side, name] of sides.entries()) {
         const sideMeasure = measure[name]

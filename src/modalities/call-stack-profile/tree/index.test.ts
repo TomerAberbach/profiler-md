@@ -183,14 +183,14 @@ describe(`call tree`, () => {
   })
 
   test(`omits a frame the entry filter hides between its caller and callee`, () => {
-    // Main → (module) → leaf, where the profiler's synthetic `(module)` frame
-    // is one the entry filter hides.
+    // Main → hidden → leaf, where the entry filter hides `hidden`.
     expect(
-      treesOf(
+      treesUnder(
+        { showEntry: ({ name }) => name !== `hidden` },
         [MICROSECONDS_METRIC],
         [
           executing(`main`, `main.ts`, 1, 1),
-          passThrough(`(module)`, 5),
+          passThrough(`hidden`, 5),
           executing(`leaf`, `leaf.ts`, 5, 99, [2, 1, 0]),
         ],
       ),
@@ -203,15 +203,16 @@ describe(`call tree`, () => {
   })
 
   test(`marks the callers omitted above a frame whose whole value is negligible`, () => {
-    // Main → hot, and main → (module) → tiny, where the entry filter hides
-    // `(module)` and tiny holds 0.3%.
+    // Main → hot, and main → hidden → tiny, where the entry filter hides
+    // `hidden` and tiny holds 0.3%.
     expect(
-      treesOf(
+      treesUnder(
+        { showEntry: ({ name }) => name !== `hidden` },
         [MICROSECONDS_METRIC],
         [
           passThrough(`main`, 1),
           executing(`hot`, `hot.ts`, 1, 997, [1, 0]),
-          passThrough(`(module)`, 5),
+          passThrough(`hidden`, 5),
           executing(`tiny`, `tiny.ts`, 1, 3, [3, 2, 0]),
         ],
       ),
@@ -268,7 +269,7 @@ describe(`call tree`, () => {
       treesOf(
         [MICROSECONDS_METRIC],
         [
-          passThrough(`(root)`, 1),
+          { name: `(root)`, selfCount: 0, selfValues: [0] },
           executing(`main`, `main.ts`, 5, 100, [1, 0]),
         ],
       ),
@@ -426,15 +427,16 @@ describe(`call tree`, () => {
   })
 
   test(`counts the call stacks ending in a function that differ only in frames the entry filter hides`, () => {
-    // Main → (module) → leaf twice, through two distinct `(module)` frames the
+    // Main → hidden → leaf twice, through two distinct `hidden` frames the
     // entry filter hides, and main → other → leaf.
     expect(
-      treesOf(
+      treesUnder(
+        { showEntry: ({ name }) => name !== `hidden` },
         [MICROSECONDS_METRIC],
         [
           passThrough(`main`, 1),
-          passThrough(`(module)`, 5),
-          passThrough(`(module)`, 6),
+          passThrough(`hidden`, 5),
+          passThrough(`hidden`, 6),
           passThrough(`other`, 20),
           executing(`leaf`, `leaf.ts`, 5, 50, [4, 1, 0]),
           executing(`leaf`, `leaf.ts`, 5, 40, [5, 2, 0]),

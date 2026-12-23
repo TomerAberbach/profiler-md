@@ -5,6 +5,7 @@ import {
   makeAggregatedHeapSnapshotConstructor,
   makeAggregatedHeapSnapshotString,
 } from './modalities/heap-snapshot/testing.ts'
+import { MICROSECONDS_METRIC } from './modalities/metrics.ts'
 import {
   defaultShowEntry,
   isSyntheticEntry,
@@ -236,23 +237,40 @@ const makeSnapshotNode = (name: string) =>
   })
 
 describe(`isSyntheticEntry`, () => {
-  test.each([`(root)`, `<root>`, `(module)`])(
+  test.each([`(root)`, `<root>`])(
     `returns true for a profiler-invented %s entry`,
     name => {
       expect(isSyntheticEntry(makeSnapshotNode(name))).toBe(true)
     },
   )
 
-  test.each([`main`, `(garbage collector)`, `root`])(
+  test.each([`main`, `(garbage collector)`, `(module)`, `root`])(
     `returns false for %s`,
     name => {
       expect(isSyntheticEntry(makeSnapshotNode(name))).toBe(false)
     },
   )
 
+  test(`returns false for a function with a location and a synthetic entry's name`, () => {
+    const [func] = makeAggregatedCallStackProfile(
+      [MICROSECONDS_METRIC],
+      [
+        {
+          name: `(root)`,
+          url: `file:///project/src/main.ts`,
+          line: 1,
+          selfCount: 1,
+          selfValues: [1],
+        },
+      ],
+    ).functions
+
+    expect(isSyntheticEntry(func!)).toBe(false)
+  })
+
   test(`returns false for a string whose value is a synthetic entry's name`, () => {
     const string = makeAggregatedHeapSnapshotString({
-      value: `(module)`,
+      value: `(root)`,
       selfSize: 0,
     })
 
