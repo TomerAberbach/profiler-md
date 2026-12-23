@@ -311,7 +311,7 @@ const formatLargestConstructors = (view: HeapSnapshotView): Block => {
   })
 }
 
-type ConstructorSize = {
+type NodeSize = {
   title: string
   description: string
   sizeOf: (node: { selfSize: number; retainedSize: number }) => number
@@ -319,13 +319,13 @@ type ConstructorSize = {
 
 const RETAINED_DESCRIPTION = `instance bytes, including nodes only the instances keep alive`
 
-const SELF_SIZE: ConstructorSize = {
+const SELF_SIZE: NodeSize = {
   title: `Self size`,
   description: `instance bytes, excluding referenced nodes`,
   sizeOf: ({ selfSize }) => selfSize,
 }
 
-const RETAINED_SIZE: ConstructorSize = {
+const RETAINED_SIZE: NodeSize = {
   title: `Retained size`,
   description: RETAINED_DESCRIPTION,
   sizeOf: ({ retainedSize }) => retainedSize,
@@ -366,7 +366,7 @@ const constructorRetainerGroups = ({
 const formatRetainerPaths = (
   view: HeapSnapshotView,
   constructors: AggregatedHeapSnapshotEntityDiff[],
-  size: ConstructorSize,
+  size: NodeSize,
   retainerGroupsOf: ConstructorRetainerGroups,
 ): Block =>
   formatBreakdown(view, {
@@ -379,16 +379,12 @@ const formatRetainerPaths = (
     entities: constructors,
     nameOf: constructor => formatEntityName(view, constructor),
     rowsOf: constructor =>
-      selectLargest(
+      selectLargestGroups(
         view,
         retainerGroupsOf(constructor).filter(({ base, current = base }) =>
           hasSize(current!, size),
         ),
-        breakdownLimit(view.options),
-        view.type === `single`
-          ? ({ current }) => size.sizeOf(current!)
-          : group => groupChange(group, size),
-        compareRetainerGroups(view.shownPaths.paths),
+        size,
       ).map(group =>
         mapDiff(group, (group, side) => ({
           size: size.sizeOf(group),
@@ -404,6 +400,21 @@ const formatRetainerPaths = (
     columns: constructorRetainerGroupColumns,
   })
 
+const selectLargestGroups = (
+  view: HeapSnapshotView,
+  groups: Diff<DiffedNodeGroup>[],
+  size: NodeSize,
+): Diff<DiffedNodeGroup>[] =>
+  selectLargest(
+    view,
+    groups,
+    breakdownLimit(view.options),
+    view.type === `single`
+      ? ({ current }) => size.sizeOf(current!)
+      : group => groupChange(group, size),
+    compareRetainerGroups(view.shownPaths.paths),
+  )
+
 const compareRetainerGroups = (paths: RetainerPaths) =>
   compareDiffs<RetainerGroup>(
     (left, right) =>
@@ -418,7 +429,7 @@ const compareRetainerGroups = (paths: RetainerPaths) =>
  */
 const groupChange = (
   { base, current }: Diff<DiffedNodeGroup>,
-  { sizeOf }: ConstructorSize,
+  { sizeOf }: NodeSize,
 ): number =>
   (current ? sizeOf(current) : 0) - (base ? sizeOf(base) : 0) ||
   Number.EPSILON * ((current?.nodeCount ?? 0) - (base?.nodeCount ?? 0))
@@ -445,7 +456,7 @@ const retainerGroupLabel = (
 }
 
 /** Jointly retained nodes lack a self size. */
-const hasSize = ({ node }: DiffedNodeGroup, size: ConstructorSize): boolean =>
+const hasSize = ({ node }: DiffedNodeGroup, size: NodeSize): boolean =>
   size === RETAINED_SIZE || node === undefined
 
 const formatLargestFunctions = (view: HeapSnapshotView): Block =>
@@ -584,21 +595,19 @@ const retainedNodeRows = (
           options,
         ).map(current => ({ current }))
       : matchFunctionRetainedNodeGroups(sides, fn, paths, options)
-  return selectLargest(
-    view,
-    groups,
-    breakdownLimit(options),
-    ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
-    compareRetainerGroups(paths),
-  ).map(group =>
-    mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
-      entity: node!,
-      size: selfSize,
-      retainedSize,
-      // Only a function a side has groups nodes on it.
-      total: fn[side]!.retainedSize,
-      path: shownPaths.ofPath(node!, path),
-    })),
+  return selectLargestGroups(view, groups, SELF_SIZE).map(group =>
+    mapDiff(
+      group,
+      ({ node, nodeCount, selfSize, retainedSize, path }, side) => ({
+        entity: node!,
+        size: selfSize,
+        retainedSize,
+        nodeCount,
+        // Only a function a side has groups nodes on it.
+        total: fn[side]!.retainedSize,
+        path: shownPaths.ofPath(node!, path),
+      }),
+    ),
   )
 }
 

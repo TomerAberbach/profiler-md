@@ -44,6 +44,11 @@ const instancesColumn: Column<{ instanceCount: number }> = {
   cellOf: row => countCell(row.instanceCount),
 }
 
+const nodesColumn: Column<{ nodeCount: number }> = {
+  header: { content: `Nodes`, align: `right` },
+  cellOf: row => countCell(row.nodeCount),
+}
+
 const pathsColumn: Column<{ pathCount: number }> = {
   header: { content: `Paths`, align: `right` },
   cellOf: row => countCell(row.pathCount),
@@ -60,10 +65,7 @@ export const categoryColumns: Table<CategoryRow> = [
     cellOf: row => textCell(formatCategory(row.category)),
   },
   ...sizeColumns(`Size`),
-  {
-    header: { content: `Nodes`, align: `right` },
-    cellOf: row => countCell(row.nodeCount),
-  },
+  nodesColumn,
 ]
 
 type ConstructorRow = SizeRow & {
@@ -89,10 +91,7 @@ type ConstructorRetainerGroupRow = SizeRow & {
 export const constructorRetainerGroupColumns: Table<ConstructorRetainerGroupRow> =
   [
     ...sizeColumns(`Size`),
-    {
-      header: { content: `Nodes`, align: `right` },
-      cellOf: row => countCell(row.nodeCount),
-    },
+    nodesColumn,
     { header: `Path`, cellOf: row => codeCell(row.retainerPath) },
   ]
 
@@ -119,10 +118,11 @@ export const functionColumns = (
   examplePathColumn,
 ]
 
-/** A retained node's row, located at its function or constructor. */
+/** A retained node group's row, located at the nodes' function or constructor. */
 export type RetainedRow = SizeRow & {
   entity: LabeledEntity
   retainedSize: number
+  nodeCount: number
   path: string
 }
 
@@ -136,6 +136,7 @@ export const retainedColumns = (
     header: { content: `Retained`, align: `right` },
     cellOf: row => bytesCell(row.retainedSize),
   },
+  nodesColumn,
   ...entityColumns(`Name`, hasLocation, options),
   { header: pathHeader, cellOf: row => codeCell(row.path) },
 ]

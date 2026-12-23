@@ -144,9 +144,9 @@ Retained nodes with the largest change in contribution to each function's retain
 
 #### `isURL` (`node:internal/url:770:15`)
 
-| Change |  Delta |            % |        Self |    Retained | Name                      | Location    | Path to function                                                                                           |
-| -----: | -----: | -----------: | ----------: | ----------: | ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-|    new | +136 B | 0.0% → 60.7% | 0 B → 136 B | 0 B → 136 B | `system / FeedbackVector` | `<unknown>` | `system / FeedbackVector ←.value– system / FeedbackCell ←.feedback_cell– isURL (node:internal/url:770:15)` |
+| Change |  Delta |            % |        Self |    Retained | Nodes | Name                      | Location    | Path to function                                                                                           |
+| -----: | -----: | -----------: | ----------: | ----------: | ----: | ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+|    new | +136 B | 0.0% → 60.7% | 0 B → 136 B | 0 B → 136 B | 0 → 1 | `system / FeedbackVector` | `<unknown>` | `system / FeedbackVector ←.value– system / FeedbackCell ←.feedback_cell– isURL (node:internal/url:770:15)` |
 
 ## Largest strings
 

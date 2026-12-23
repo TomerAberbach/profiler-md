@@ -133,10 +133,10 @@ Retained nodes with the largest change in contribution to each function's retain
 
 #### `Duplex`
 
-|  Change |  Delta |            % |        Self |    Retained | Name        | Path to function                                         |
-| ------: | -----: | -----------: | ----------: | ----------: | ----------- | -------------------------------------------------------- |
-| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 224 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Duplex`             |
-| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 112 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Structure ← Duplex` |
+|  Change |  Delta |            % |        Self |    Retained | Nodes | Name        | Path to function                                         |
+| ------: | -----: | -----------: | ----------: | ----------: | ----: | ----------- | -------------------------------------------------------- |
+| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 224 B → 0 B | 1 → 0 | `Structure` | `Structure ← Structure ← Structure ← Duplex`             |
+| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 112 B → 0 B | 1 → 0 | `Structure` | `Structure ← Structure ← Structure ← Structure ← Duplex` |
 
 ## Largest strings
 
