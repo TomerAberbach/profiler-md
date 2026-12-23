@@ -237,7 +237,7 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   return spliceLeftoverDiffs(matchedByOwnKeys, leftoverMatched)
 }
 
-const unpairedEntries = <Entry>(
+export const unpairedEntries = <Entry>(
   diffs: Diff<Entry>[],
 ): { base: Entry[]; current: Entry[] } => {
   const base: Entry[] = []
@@ -860,6 +860,18 @@ export const matchDiffedMaps = <Key, Value>(
   }
   return matchedMap
 }
+
+/** Each key must be unique within a side. */
+export const matchByKey = <Value>(
+  base: readonly Value[],
+  current: readonly Value[],
+  keyOf: (value: Value) => unknown,
+): Diff<Value>[] => [
+  ...matchDiffedMaps(
+    base.map(value => [keyOf(value), value] as const),
+    current.map(value => [keyOf(value), value] as const),
+  ).values(),
+]
 
 type LineDiffableFunction<Metrics> = {
   location?: SourceLocation

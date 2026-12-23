@@ -15,9 +15,11 @@ import type { Diff, DiffedMatchKeys, EntryDiff } from '../diff.ts'
 import {
   compareOwnKeys,
   copyMergedIdentities,
+  matchByKey,
   matchDiffedEntries,
   matchDiffedInputEntries,
   matchDiffedMaps,
+  unpairedEntries,
 } from '../diff.ts'
 import type { View } from '../view.ts'
 import type {
@@ -497,7 +499,6 @@ export class RetainerPaths {
   public static readonly UNREACHABLE = 1
 
   public readonly options: FormattingProfileToMdOptions
-  readonly #mergesElements: boolean
 
   /** By path ID, each path's first step and the ID of the rest. */
   readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
@@ -543,16 +544,8 @@ export class RetainerPaths {
     (nodeOrdinal: number) => number
   >()
 
-  /**
-   * Merging elements records each element edge as any element, so the elements
-   * of one array share a path.
-   */
-  public constructor(
-    options: FormattingProfileToMdOptions,
-    { mergesElements = false }: { mergesElements?: boolean } = {},
-  ) {
+  public constructor(options: FormattingProfileToMdOptions) {
     this.options = options
-    this.#mergesElements = mergesElements
   }
 
   /**
@@ -911,13 +904,11 @@ export class RetainerPaths {
     rest: number,
     retainerLabel: string,
   ): number {
-    const pathEdge =
-      this.#mergesElements && edge.type === `element` ? ANY_ELEMENT_EDGE : edge
-    const key = `${rest}\0${formatRetainerEdgeLabel(pathEdge, this.options)}\0${retainerLabel}`
+    const key = `${rest}\0${formatRetainerEdgeLabel(edge, this.options)}\0${retainerLabel}`
     let path = this.#stepKeyToPath.get(key)
     if (path === undefined) {
       path = this.#steps.length
-      this.#steps.push({ edge: pathEdge, retainer })
+      this.#steps.push({ edge, retainer })
       this.#rests.push(rest)
       this.#retainerLabels.push(retainerLabel)
       this.#lengths.push(this.#lengths[rest]! + 1)
@@ -1122,22 +1113,16 @@ export const groupConstructorNodes = (
 export const matchFunctionRetainedNodeGroups = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff,
-  withinPaths: RetainerPaths,
+  paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<DiffedNodeGroup>[] =>
   matchRetainerGroups(
     {
-      base: groupFunctionRetainedNodes(diff, fn, `base`, withinPaths, options),
-      current: groupFunctionRetainedNodes(
-        diff,
-        fn,
-        `current`,
-        withinPaths,
-        options,
-      ),
+      base: groupFunctionRetainedNodes(diff, fn, `base`, paths, options),
+      current: groupFunctionRetainedNodes(diff, fn, `current`, paths, options),
     },
     diff,
-    withinPaths,
+    paths,
     options,
   )
 
@@ -1145,14 +1130,14 @@ export const groupFunctionRetainedNodes = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff,
   side: `base` | `current`,
-  withinPaths: RetainerPaths,
+  paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): DiffedNodeGroup[] => {
   const entity = fn[side]
   if (!entity) {
     return []
   }
-  const pathOf = newRetainedNodePathOf(entity, diff[side], withinPaths, options)
+  const pathOf = newRetainedNodePathOf(entity, diff[side], paths, options)
   return groupNodes(
     Iterator.from(shownRetainedNodes(entity, diff[side], options)).map(
       retainedNode => ({
@@ -1174,10 +1159,10 @@ export const groupFunctionRetainedNodes = (
 const newRetainedNodePathOf = (
   fn: DiffedHeapSnapshotEntity,
   snapshot: PathSnapshot,
-  withinPaths: RetainerPaths,
+  paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): ((retainedNode: ShownRetainedNode) => number) => {
-  const pathWithin = withinPaths.pathWithinNodeIn(snapshot)
+  const pathWithin = paths.pathWithinNodeIn(snapshot)
   const stepToFunction: RetainerPathStep = {
     edge: {
       type: `several-instance-paths`,
@@ -1186,10 +1171,8 @@ const newRetainedNodePathOf = (
     retainer: { type: `node`, id: fn.id, name: fn.name, location: fn.location },
   }
   return ({ node, retainingOrdinal, isJointlyRetained }) => {
-    const path = pathWithin(node.id, retainingOrdinal)
-    return isJointlyRetained
-      ? withinPaths.pathEndingWith(path, stepToFunction)
-      : path
+    const path = paths.withAnyElements(pathWithin(node.id, retainingOrdinal))
+    return isJointlyRetained ? paths.pathEndingWith(path, stepToFunction) : path
   }
 }
 
@@ -1226,7 +1209,13 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
     return groups.current.map(current => ({ current, byPosition: false }))
   }
 
-  const { paired, leftovers } = pairGroupsByKey(groups.base, groups.current)
+  const matched = matchByKey(groups.base, groups.current, ({ path, node }) =>
+    retainerGroupKey(path, node),
+  )
+  const paired: EntryDiff<Group>[] = matched
+    .filter(({ base, current }) => base && current)
+    .map(pair => ({ ...pair, byPosition: false }))
+  const leftovers = unpairedEntries(matched)
   if (leftovers.base.length === 0) {
     for (const current of leftovers.current) {
       paired.push({ current, byPosition: false })
@@ -1270,36 +1259,6 @@ const compareGroupNodes = (
     ? compareStrings(left.category, right.category) ||
       compareOwnKeys(left, right)
     : 0
-
-/** A side has one group per key. */
-const pairGroupsByKey = <Group extends RetainerGroup>(
-  baseGroups: Group[],
-  currentGroups: Group[],
-): {
-  paired: EntryDiff<Group>[]
-  leftovers: Record<`base` | `current`, Group[]>
-} => {
-  const paired: EntryDiff<Group>[] = []
-  const keyOf = ({ path, node }: Group) => retainerGroupKey(path, node)
-  const currentByKey = new Map(
-    currentGroups.map(group => [keyOf(group), group]),
-  )
-  const leftoverBase: Group[] = []
-  for (const group of baseGroups) {
-    const key = keyOf(group)
-    const counterpart = currentByKey.get(key)
-    if (counterpart) {
-      paired.push({ base: group, current: counterpart, byPosition: false })
-      currentByKey.delete(key)
-    } else {
-      leftoverBase.push(group)
-    }
-  }
-  return {
-    paired,
-    leftovers: { base: leftoverBase, current: [...currentByKey.values()] },
-  }
-}
 
 type RetainerGroupSide<Group extends RetainerGroup> = {
   groups: Group[]

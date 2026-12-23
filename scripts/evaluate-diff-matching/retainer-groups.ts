@@ -56,7 +56,6 @@ export const retainerGroupInputs = (
 } => {
   const diff = diffAggregatedHeapSnapshots(base, current, options)
   const paths = new RetainerPaths(options)
-  const withinPaths = new RetainerPaths(options, { mergesElements: true })
 
   /** Each entity both sides have, with its groups of each side. */
   const setsOf = <Entity extends { base?: unknown; current?: unknown }, Group>(
@@ -88,9 +87,9 @@ export const retainerGroupInputs = (
     retainedNodeGroups: {
       base,
       current,
-      paths: withinPaths,
+      paths,
       sets: setsOf(diff.functions, (fn, side) =>
-        groupFunctionRetainedNodes(diff, fn, side, withinPaths, options),
+        groupFunctionRetainedNodes(diff, fn, side, paths, options),
       ),
     },
   }

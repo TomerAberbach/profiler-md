@@ -582,7 +582,6 @@ const formatRetainedNodes = (
     `Retained nodes`,
     `each function's retained size`,
   )
-  const withinPaths = new RetainerPaths(options, { mergesElements: true })
   return formatBreakdown(view, {
     title: `Retained nodes`,
     // Only a path within a dominator groups an array's elements.
@@ -595,7 +594,7 @@ const formatRetainedNodes = (
     rowsOf: fn =>
       type === `single`
         ? retainedNodeRows(view, fn.current!)
-        : retainedNodeGroupRows(view, fn, withinPaths),
+        : retainedNodeGroupRows(view, fn),
     columns: retainedColumns(
       type === `single` ? `Path` : `Path to function`,
       hasLocation,
@@ -632,13 +631,12 @@ const retainedNodeRows = (
 const retainedNodeGroupRows = (
   { sides, shownPaths, options }: HeapSnapshotView,
   fn: AggregatedHeapSnapshotEntityDiff,
-  withinPaths: RetainerPaths,
 ): Diff<RetainedRow>[] =>
   selectLargestChanges(
-    matchFunctionRetainedNodeGroups(sides, fn, withinPaths, options),
+    matchFunctionRetainedNodeGroups(sides, fn, shownPaths.paths, options),
     breakdownLimit(options),
     ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
-    compareRetainerGroups(withinPaths),
+    compareRetainerGroups(shownPaths.paths),
   ).map(group =>
     mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
       entity: node!,
@@ -646,7 +644,7 @@ const retainedNodeGroupRows = (
       retainedSize,
       // Only a function a side has groups nodes on it.
       total: fn[side]!.retainedSize,
-      path: shownPaths.ofSteps(node!, withinPaths.stepsOf(path)),
+      path: shownPaths.ofSteps(node!, shownPaths.paths.stepsOf(path)),
     })),
   )
 
