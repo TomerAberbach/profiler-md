@@ -529,6 +529,25 @@ describe(`diff table intensity`, () => {
     expect(maxGreen(highlighted, 10)).toBe(defaultRowGreen)
   })
 
+  test.each([`Improvements`, `Increases`])(
+    `an increase in the breakdown of an entity named %s is red-tinted`,
+    async name => {
+      const highlighted = await highlight(
+        [
+          rankingSection(`Regressions`, [
+            `| +100.0% |  +16ms  | 1.6% → 3.2% |`,
+          ]),
+          ``,
+          `##### \`${name}\``,
+          ``,
+          diffTable([`| +100.0% |  +16ms  | 1.6% → 3.2% |`]),
+        ].join(`\n`),
+      )
+
+      expect(maxRed(highlighted, 10)).toBe(215)
+    },
+  )
+
   test(`a summary table is untinted in a document whose metric's improvement direction is unknown`, async () => {
     // No ranking heading covers the summary table, and the document's
     // `Increases` heading states that its changes are neither better nor worse.

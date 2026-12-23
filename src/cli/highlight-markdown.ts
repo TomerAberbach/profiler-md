@@ -244,7 +244,7 @@ const computeLineToIntensity = (root: Root): Map<number, number> => {
     const sections: HeadingSection[] = []
     for (const [index, node] of nodes.entries()) {
       if (node.type === `heading`) {
-        if (RANKING_REGRESSION_SIGNS.has(nodeText(node))) {
+        if (rankingRegressionSign(node) !== undefined) {
           increaseSign = increaseSignOf(nodes, index)
         }
         visitHeading(node, sections, lineToIntensity)
@@ -282,7 +282,7 @@ const increaseSignOf = (
   for (let index = start; index < nodes.length; index++) {
     const node = nodes[index]!
     if (node.type === `heading`) {
-      rankingSign = RANKING_REGRESSION_SIGNS.get(nodeText(node)) ?? rankingSign
+      rankingSign = rankingRegressionSign(node) ?? rankingSign
       if (rankingSign === 0) {
         return 0
       }
@@ -377,15 +377,22 @@ const visitHeading = (
     profileTotal: null,
     nameLocationToIntensity: new Map(),
     regressionSign:
-      RANKING_REGRESSION_SIGNS.get(nodeText(heading)) ??
-      sections.at(-1)?.regressionSign ??
-      null,
+      rankingRegressionSign(heading) ?? sections.at(-1)?.regressionSign ?? null,
   })
   if (intensity !== null) {
     // ATX headings, the only kind the serializer emits, are single-line.
     lineToIntensity.set(shikiLineIndex(heading), intensity)
   }
 }
+
+/**
+ * The regression sign a ranking heading states, or undefined for any other
+ * heading, such as one naming an entity called `Improvements`.
+ */
+const rankingRegressionSign = (heading: Heading): RegressionSign | undefined =>
+  heading.children.every(({ type }) => type === `text`)
+    ? RANKING_REGRESSION_SIGNS.get(nodeText(heading))
+    : undefined
 
 /**
  * The regression sign each ranking heading a diff emits states about the rows
