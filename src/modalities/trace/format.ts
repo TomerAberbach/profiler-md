@@ -59,6 +59,7 @@ import type {
   AggregatedTraceInstance,
   AggregatedTraceInstant,
   AggregatedTraceSpan,
+  AggregatedTraceSpanTimes,
   AggregatedTraceStats,
 } from './aggregate.ts'
 import type { AggregatedTraceDiff, AggregatedTraceEventDiff } from './diff.ts'
@@ -340,6 +341,9 @@ type EventPopulation<Event extends AggregatedTraceEntity> = {
   measuresOf: (...traces: AggregatedTrace[]) => EventMeasure<Event>[]
 }
 
+/** The mean and the highest of a time across a span's instances. */
+type Distribution = { mean: number; max: number }
+
 /**
  * What a section ranks events by. Each time is in milliseconds, and its `%` is
  * a share of the trace's recorded duration.
@@ -357,8 +361,7 @@ type EventMeasure<Event> = {
   time?: {
     header: string
 
-    /** The mean and the highest of the time across a span's instances. */
-    distributionOf: (event: Event) => { mean: number; max: number }
+    distributionOf: (event: Event) => Distribution
   }
 
   breakdowns: readonly NamedBreakdown<Event>[]
@@ -415,16 +418,31 @@ const COUNT: EventMeasure<AggregatedTraceEntity> = {
   hasDetail: false,
 }
 
+const selfDistributionOf = ({
+  self,
+  count,
+  maxSelf,
+}: AggregatedTraceSpanTimes): Distribution => ({
+  mean: meanOf(self, count),
+  max: maxSelf,
+})
+
+const totalDistributionOf = ({
+  total,
+  count,
+  max,
+}: AggregatedTraceSpanTimes): Distribution => ({
+  mean: meanOf(total, count),
+  max,
+})
+
 const SELF_TIME: EventMeasure<AggregatedTraceSpan> = {
   title: `Self time`,
   description: `time, excluding child spans`,
-  valueOf: ({ selfTime }) => selfTime,
+  valueOf: ({ time }) => time.self,
   time: {
     header: `Time`,
-    distributionOf: span => ({
-      mean: meanOf(span.selfTime, span.timedCount),
-      max: span.maxSelfTime,
-    }),
+    distributionOf: ({ time }) => selfDistributionOf(time),
   },
   breakdowns: [SELF_TIME_PARENTS],
   hasDetail: false,
@@ -433,13 +451,10 @@ const SELF_TIME: EventMeasure<AggregatedTraceSpan> = {
 const ELAPSED_TIME: EventMeasure<AggregatedTraceSpan> = {
   title: `Elapsed time`,
   description: `time elapsed from start to end`,
-  valueOf: ({ totalTime }) => totalTime,
+  valueOf: ({ time }) => time.total,
   time: {
     header: `Time`,
-    distributionOf: span => ({
-      mean: meanOf(span.totalTime, span.timedCount),
-      max: span.maxTime,
-    }),
+    distributionOf: ({ time }) => totalDistributionOf(time),
   },
   breakdowns: [THREADS, PARENTS, CHILDREN],
   hasDetail: true,
@@ -454,13 +469,10 @@ const totalTime = (hasNesting: boolean): EventMeasure<AggregatedTraceSpan> => ({
 const SELF_CPU_TIME: EventMeasure<AggregatedTraceSpan> = {
   title: `Self CPU time`,
   description: `time on a CPU, excluding child spans`,
-  valueOf: ({ selfCpuTime }) => selfCpuTime,
+  valueOf: ({ cpuTime }) => cpuTime.self,
   time: {
     header: `CPU time`,
-    distributionOf: span => ({
-      mean: meanOf(span.selfCpuTime, span.cpuTimedCount),
-      max: span.maxSelfCpuTime,
-    }),
+    distributionOf: ({ cpuTime }) => selfDistributionOf(cpuTime),
   },
   breakdowns: [],
   hasDetail: false,
@@ -473,13 +485,10 @@ const totalCpuTime = (
   description: hasNesting
     ? `time on a CPU, including child spans`
     : `time on a CPU`,
-  valueOf: ({ totalCpuTime }) => totalCpuTime,
+  valueOf: ({ cpuTime }) => cpuTime.total,
   time: {
     header: `CPU time`,
-    distributionOf: span => ({
-      mean: meanOf(span.totalCpuTime, span.cpuTimedCount),
-      max: span.maxCpuTime,
-    }),
+    distributionOf: ({ cpuTime }) => totalDistributionOf(cpuTime),
   },
   breakdowns: [],
   hasDetail: false,
@@ -491,7 +500,7 @@ const THREAD_SPANS: EventPopulation<AggregatedTraceSpan> = {
   noun: { singular: `thread span`, plural: `Thread spans` },
   entity: `Span`,
   diffsOf: ({ spans }) => spans.filter(({ async }) => !async),
-  selfValueOf: ({ selfTime }) => selfTime,
+  selfValueOf: ({ time }) => time.self,
   selfValueNoun: `self time`,
   hasThreadTime: true,
   measuresOf: (...traces) => {
@@ -988,7 +997,7 @@ const instanceRowsOf = (
         start,
         time,
         cpuTime,
-        total: event.totalTime,
+        total: event.time.total,
         thread: threadNameOf(threadId, index),
         attributes: formatAttributes(attributes, options),
       }))
