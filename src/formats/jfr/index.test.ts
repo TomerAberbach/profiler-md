@@ -900,6 +900,25 @@ describe(`malformed recordings`, () => {
     )
   })
 
+  test(`skips an event whose last field runs past its end, with a warning`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `com.example.C` }],
+      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+      events: [
+        { type: `alloc`, stack: 0, value: 12 },
+        { type: `alloc`, stack: 0, value: 12 },
+      ],
+      malformations: { overlongEvents: [0] },
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Allocated 12\u{A0}B over 1 sample (12\u{A0}B per sample).`,
+    ])
+    expectWarnings([`warn: skipped 1 event with fields past its end`])
+  })
+
   test(`skips a stack trace whose frame count runs past its event, with a warning`, () => {
     const bytes = makeJfr({
       methods: [{ name: `a`, className: `com.example.C` }],
@@ -1008,6 +1027,19 @@ describe(`malformed recordings`, () => {
     expect(() => convertBytesToMd(jfrFormatSpec, bytes, options)).toThrow(
       `no usable records because the parser skipped 1 constant pool entry with frames that are not an array and 1 event referencing a missing stack trace`,
     )
+  })
+
+  test(`reads the entries beside a string with a character past Unicode's`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `C` }],
+      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+      events: [{ type: `cpu`, stack: 0 }],
+      malformations: { outOfRangeCharacter: true },
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
   })
 
   test(`skips a constant pool entry with a string of an unknown encoding`, () => {

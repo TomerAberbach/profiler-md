@@ -1096,6 +1096,9 @@ class JfrParser {
           break
       }
     }
+    if (this.#position > this.#recordEnd) {
+      throw new UnreadableRecordError(`fields past its end`)
+    }
 
     const value = valueInTicks ? this.#ticksToNanoseconds(rawValue) : rawValue
     return { kind, stackKey, value, count }
@@ -1178,7 +1181,8 @@ class JfrParser {
         const length = this.#readLength(1)
         let value = ``
         for (let i = 0; i < length; i++) {
-          value += String.fromCodePoint(this.#readVarint())
+          // Each is a Java `char`, which is 16 bits.
+          value += String.fromCodePoint(this.#readVarint() & 0xff_ff)
         }
         return { type: `inline`, value }
       }
