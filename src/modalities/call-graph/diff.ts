@@ -1,3 +1,4 @@
+import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { currentFunctionInput } from '../function/index.ts'
 import type { FunctionInputDiff } from '../function/index.ts'
 import { matchDiffedMetric, matchDiffedMetrics } from '../metric.ts'
@@ -48,6 +49,7 @@ export const matchCallGraphs = (
 /** {@link graph} as the current side of a diff with an empty base side. */
 export const currentCallGraph = (
   graph: AggregatedCallGraph,
+  options: FormattingProfileToMdOptions,
 ): AggregatedCallGraphDiff => {
   const zeros = new Float64Array(graph.metrics.length)
   return {
@@ -60,6 +62,7 @@ export const currentCallGraph = (
         functions: [],
       },
       graph,
+      options,
     ),
     callCountMetric: graph.callCountMetric,
   }
