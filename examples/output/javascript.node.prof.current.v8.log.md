@@ -1260,6 +1260,8 @@ Common call stack: `typeCheckProject` (`./tsc-workload.mjs:3:33`) ← `(anonymou
 
 Recorded 17,386 events over 31.23s.
 
+Paths starting with `./` or `../` are relative to `/zod/`.
+
 | Category                 |     % |    Time |  Count |
 | ------------------------ | ----: | ------: | -----: |
 | Script                   | 93.5% |  29.21s |     20 |

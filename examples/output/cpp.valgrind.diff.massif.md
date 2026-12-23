@@ -142,6 +142,8 @@ Call stacks with the largest decrease in bytes retained in their leaf frame.
 
 Recorded 128 → 144 readings (+16, +12.5%).
 
+Paths starting with `./` or `../` are relative to `/src/fmt/include/fmt/`.
+
 ## Gauges
 
 Gauges with the largest relative change in their last reading.

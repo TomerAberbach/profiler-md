@@ -308,6 +308,8 @@ Call stacks with the most bytes retained in their leaf frame.
 
 Recorded 144 readings.
 
+Paths starting with `./` or `../` are relative to `/src/fmt/include/fmt/`.
+
 ## Gauges
 
 Gauges with the most readings.

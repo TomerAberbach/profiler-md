@@ -2,6 +2,8 @@
 
 Recorded 163,264 events over 5.56s.
 
+Paths starting with `./` or `../` are relative to `/src/todomvc/examples/react/public/`.
+
 | Category    |     % |    Time |  Count |
 | ----------- | ----: | ------: | -----: |
 | Compilation | 90.0% |   5.01s | 73,446 |

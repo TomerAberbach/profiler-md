@@ -28,6 +28,7 @@ import {
   matchDiffedMaps,
 } from '../diff.ts'
 import type { Diff, DiffSides, FunctionIdMatcher } from '../diff.ts'
+import { formatBaseURLNote } from '../format.ts'
 import { compareRowFunctions, matchShownFunctions } from '../function/index.ts'
 import { formatProseValue } from '../measure.ts'
 import { metricsEqual } from '../metric.ts'
@@ -110,6 +111,7 @@ export const formatTrace = (
       title: formatViewTitle(view, `Trace`),
       children: [
         paragraph(formatSummaryLine(view)),
+        formatBaseURLNote(options),
         formatCategoryTable(view, diff),
         formatThreads(view, diff),
         formatPopulation(view, THREAD_SPANS, diff),

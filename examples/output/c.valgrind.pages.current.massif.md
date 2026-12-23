@@ -487,6 +487,8 @@ Call stacks with the most bytes of mapped pages held in their leaf frame.
 
 Recorded 93 readings.
 
+Paths starting with `./` or `../` are relative to `/src/zstd/`.
+
 ## Gauges
 
 Gauges with the most readings.

@@ -2,6 +2,8 @@
 
 Recorded 188,443 events over 12.95s.
 
+Paths starting with `./` or `../` are relative to `/zod/`.
+
 | Category    |     % |    Time |   Count |
 | ----------- | ----: | ------: | ------: |
 | Compilation | 48.3% |   6.26s |   9,285 |

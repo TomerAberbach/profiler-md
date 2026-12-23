@@ -2301,6 +2301,8 @@ Common call stack: `createProgram` (`./node_modules/typescript/lib/typescript.js
 
 Recorded 16,814 → 17,386 events (+572, +3.4%) over 27.95s → 31.23s (+3.280s, +11.7%).
 
+Paths starting with `./` or `../` are relative to `/zod/`.
+
 | Category                 |  Change |     Delta |             % |             Time |           Count |
 | ------------------------ | ------: | --------: | ------------: | ---------------: | --------------: |
 | Script                   |  +10.9% |   +2.870s | 94.2% → 93.5% |  26.34s → 29.21s |              20 |
