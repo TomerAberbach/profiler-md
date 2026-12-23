@@ -1,5 +1,5 @@
 {
   "name": "profiler-md",
   "description": "Generate a performance profile, identify hotspots, and optimize",
-  "version": "0.11.0"
+  "version": "0.12.0"
 }
