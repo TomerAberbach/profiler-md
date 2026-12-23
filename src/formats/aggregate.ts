@@ -69,7 +69,10 @@ export const prepareParsedInput = (
   return { name, inputs, context, recordTally, detectError }
 }
 
-/** Aggregates the inputs a diff pairs, each merging its functions by its pair's. */
+/**
+ * Aggregates the inputs a diff pairs, each merging its functions with no line
+ * that the input it pairs with lacks.
+ */
 export const aggregatePreparedSides = (
   base: PreparedInputs,
   current: PreparedInputs,
@@ -282,10 +285,9 @@ export const aggregatePreparedInputs = (
       aggregator.aggregate(
         options,
         context,
-        otherSide && {
-          aggregator: otherSide.inputs[index]!.aggregator,
-          context: otherSide.context,
-        },
+        otherSide?.inputs[index]!.aggregator.linelessFunctionKeys?.(
+          otherSide.context,
+        ),
       ),
     )
     recordTally.throwOrWarn(options)

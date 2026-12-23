@@ -6,7 +6,7 @@ import type {
 } from '../../options.ts'
 import { resolveCountMetric } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
-import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
+import type { InputAggregator } from '../aggregator.ts'
 import { categorizeFunctions, sumByCategory } from '../function/index.ts'
 import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
@@ -108,7 +108,7 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
   public aggregate(
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSide?: OtherSideInput,
+    otherSideKeys?: ReadonlySet<string>,
   ): AggregatedCallStackProfile {
     const { frames, observations, lineMetrics, duration } = this.#profile
     const { metrics, countMetric } = callStackProfileMeasuresOf(
@@ -124,7 +124,7 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
       functions,
       options,
       context,
-      otherSide,
+      otherSideKeys,
     )
     for (const observation of observations) {
       aggregator.addObservation(observation)
@@ -257,7 +257,7 @@ class ObservationsAggregator {
     frameFunctions: StackFrameFunctionTable,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSide: OtherSideInput | undefined,
+    otherSideKeys: ReadonlySet<string> | undefined,
   ) {
     this.#metrics = metrics
     this.#countMetric = countMetric
@@ -276,7 +276,7 @@ class ObservationsAggregator {
       func => this.#newFunction(func),
       options,
       context,
-      otherSide,
+      otherSideKeys,
     )
   }
 

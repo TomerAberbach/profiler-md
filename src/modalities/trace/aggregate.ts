@@ -12,7 +12,7 @@ import type {
 } from '../../options.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
-import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
+import type { InputAggregator } from '../aggregator.ts'
 import { categorizeFunctions } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import { nameOrUnnamed } from '../name.ts'
@@ -298,7 +298,7 @@ export class TraceAggregator implements InputAggregator<AggregatedTrace> {
   public aggregate(
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSide?: OtherSideInput,
+    otherSideKeys?: ReadonlySet<string>,
   ): AggregatedTrace {
     return new EventsAggregator(
       this.#trace,
@@ -307,7 +307,7 @@ export class TraceAggregator implements InputAggregator<AggregatedTrace> {
         func => func,
         options,
         context,
-        otherSide,
+        otherSideKeys,
       ),
       options,
       context,

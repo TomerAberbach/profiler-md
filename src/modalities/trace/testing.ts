@@ -115,14 +115,16 @@ export const makeAggregatedTraceSides = (
   const baseAggregator = traceAggregator(base.events, base)
   const currentAggregator = traceAggregator(current.events, current)
   return [
-    baseAggregator.aggregate(options, context, {
-      aggregator: currentAggregator,
+    baseAggregator.aggregate(
+      options,
       context,
-    }),
-    currentAggregator.aggregate(options, context, {
-      aggregator: baseAggregator,
+      currentAggregator.linelessFunctionKeys(context),
+    ),
+    currentAggregator.aggregate(
+      options,
       context,
-    }),
+      baseAggregator.linelessFunctionKeys(context),
+    ),
   ]
 }
 
