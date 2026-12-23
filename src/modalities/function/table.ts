@@ -171,7 +171,7 @@ export const categoryColumns = (
   ]
 }
 
-const metricHeader = (metric: Metric): Header => ({
+export const metricHeader = (metric: Metric): Header => ({
   content: capitalizePhrase(phraseOf(metric, `columnNoun`)),
   align: `right`,
 })

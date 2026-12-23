@@ -443,12 +443,16 @@ const functionsOf = (
   arcCosts: CallGraph[`arcCosts`],
 ): CallGraphFunctions => ({
   frames: functions.map(({ key }) => stackFrameOf(key)),
-  functions: functions.map(({ selfSeconds, totalSeconds }) => ({
-    selfValues: [selfSeconds],
-    ...(arcCosts !== `all-calls` && { totalValues: [totalSeconds] }),
-    lineToValues: new Map(),
-    arcs: [],
-  })),
+  functions: functions.map(
+    ({ primitiveCallCount, callCount, selfSeconds, totalSeconds }) => ({
+      selfValues: [selfSeconds],
+      ...(arcCosts !== `all-calls` && { totalValues: [totalSeconds] }),
+      // Yappi writes the two counts in the opposite order.
+      callCount: Math.max(primitiveCallCount, callCount),
+      lineToValues: new Map(),
+      arcs: [],
+    }),
+  ),
   indices: functions.map((_, index) => index),
 })
 

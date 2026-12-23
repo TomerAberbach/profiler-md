@@ -12,7 +12,8 @@ total time, and the time and calls it received from each caller.
 ## Conversion
 
 A file converts to one call graph with a single second metric. It shows each
-function's self and total time plus its callers and callees.
+function's self and total time, its call count where the profiler counts calls,
+and its callers and callees.
 
 ## Reading the output
 

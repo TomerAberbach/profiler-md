@@ -21,6 +21,9 @@ import {
 } from '../function/index.ts'
 import type { FunctionRanking, Measure, Neighbors } from '../function/index.ts'
 import { phraseOf } from '../measure.ts'
+import { matchDiffedMetric } from '../metric.ts'
+import type { Metric } from '../metric.ts'
+import { CALLS } from '../metrics.ts'
 import { EMPTY } from '../table.ts'
 import { formatMeasures, formatViewTitle, resolveViewFilter } from '../view.ts'
 import type {
@@ -29,8 +32,8 @@ import type {
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
 import type { AggregatedCallGraphDiff } from './diff.ts'
-import { arcColumnsOf } from './table.ts'
-import type { ArcNotation } from './table.ts'
+import { arcColumnsOf, calledFunctionColumnsOf } from './table.ts'
+import type { CallGraphNotation } from './table.ts'
 
 export const formatCallGraph = (
   diff: AggregatedCallGraphDiff,
@@ -51,9 +54,11 @@ export const formatCallGraph = (
   const matchers = functionMatchers(diff)
   const showsArcCosts =
     base.arcCosts !== `unrecorded` && current.arcCosts !== `unrecorded`
-  const ranking = functionRanking(diff, showsArcCosts)
-  const notation: ArcNotation = {
+  const functionCallMetric = functionCallMetricOf(diff)
+  const ranking = functionRanking(diff, showsArcCosts, functionCallMetric)
+  const notation: CallGraphNotation = {
     showsMissingCost: false,
+    showsMissingCallCount: false,
     showsOvercount: false,
   }
   return formatBlock(
@@ -66,7 +71,7 @@ export const formatCallGraph = (
         paragraph(phrasing`${formatMetricTotals(view, diff)}.`),
         formatCategoryTable(view, diff, measures),
         formatBaseURLNote(options),
-        () => formatRecursionNotes(notation),
+        () => formatNotationNotes(notation),
         formatMeasures(measures, measure =>
           isZeroTotal(measure)
             ? formatZeroTotalNote(measure.metric, ``)
@@ -75,6 +80,10 @@ export const formatCallGraph = (
                 functions,
                 matchers,
                 measure,
+                columnsOf: calledFunctionColumnsOf(
+                  functionCallMetric,
+                  notation,
+                ),
                 neighborColumnsOf: arcColumnsOf(
                   diff.callCountMetric,
                   showsArcCosts,
@@ -88,13 +97,37 @@ export const formatCallGraph = (
   )
 }
 
-const formatRecursionNotes = ({
+/**
+ * The metric of the calls to each function, or `null` where neither side counts
+ * any.
+ *
+ * Arcs can count samples instead of calls. One sample can count toward several
+ * of a function's incoming arcs, so their sum measures nothing.
+ */
+const functionCallMetricOf = ({
+  callCountMetric,
+  base,
+  current,
+}: AggregatedCallGraphDiff): Metric | null =>
+  [base, current].some(({ functions }) =>
+    functions.some(({ callCount }) => callCount > 0),
+  )
+    ? matchDiffedMetric(callCountMetric, CALLS)
+    : null
+
+const formatNotationNotes = ({
   showsMissingCost,
+  showsMissingCallCount,
   showsOvercount,
-}: ArcNotation): Block => [
-  showsMissingCost
+}: CallGraphNotation): Block => [
+  showsMissingCost || showsMissingCallCount
     ? paragraph(
-        phrasing`${inlineCode(EMPTY)} stands for a recursive call's cost, which may be overcounted.`,
+        phrasing`${inlineCode(EMPTY)} stands for ${[
+          ...(showsMissingCallCount ? [`an unrecorded number of calls`] : []),
+          ...(showsMissingCost
+            ? [`a recursive call's cost, which may be overcounted`]
+            : []),
+        ].join(` or `)}.`,
       )
     : [],
   showsOvercount
@@ -105,6 +138,7 @@ const formatRecursionNotes = ({
 const functionRanking = (
   { base, current, callCountMetric }: AggregatedCallGraphDiff,
   showsArcCosts: boolean,
+  functionCallMetric: Metric | null,
 ): FunctionRanking<AggregatedCallGraphFunction> => ({
   selfNeighbors: [],
   totalNeighbors: showsArcCosts
@@ -115,6 +149,10 @@ const functionRanking = (
       : [],
   totalDescriptionOf: metric =>
     phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees${recursionClause([base, current])}`,
+  totalValuesSentenceOf: () =>
+    functionCallMetric
+      ? `Means divide by every call, including recursive ones.`
+      : undefined,
 })
 
 const recursionClause = (sides: AggregatedCallGraph[]): string => {

@@ -11,7 +11,7 @@ Spent 3.56s and recorded memory growth of 13 MiB.
 
 Paths starting with `./` or `../` are relative to `/tmp/profiler-md-php-workload/composer/`.
 
-`—` stands for a recursive call's cost, which may be overcounted.
+`—` stands for an unrecorded number of calls or a recursive call's cost, which may be overcounted.
 
 ## Wall time
 
@@ -21,28 +21,28 @@ Paths starting with `./` or `../` are relative to `/tmp/profiler-md-php-workload
 
 Functions with the most wall time spent within the function body, excluding callees.
 
-|     % |    Time | Function                                                   | Location                                                                           |
-| ----: | ------: | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 11.3% | 404.1ms | `(anonymous)`                                              | `./vendor/composer/ClassLoader.php:575`                                            |
-|  5.5% | 197.4ms | `JsonSchema\SchemaStorage->expandRefs`                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`           |
-|  5.2% | 185.6ms | `Composer\Pcre\Preg::match`                                | `./vendor/composer/pcre/src/Preg.php:29`                                           |
-|  4.3% | 152.1ms | `Composer\Util\Filesystem->findShortestPath`               | `./src/Composer/Util/Filesystem.php:442`                                           |
-|  3.8% | 135.5ms | `Composer\Pcre\Preg::matchStrictGroups`                    | `./vendor/composer/pcre/src/Preg.php:52`                                           |
-|  3.6% | 129.3ms | `Composer\Command\ConfigCommand->configure`                | `./src/Composer/Command/ConfigCommand.php:84`                                      |
-|  3.1% | 111.3ms | `proc_open`                                                | `<unknown>`                                                                        |
-|  3.1% | 110.5ms | `Composer\Pcre\Preg::isMatchStrictGroups`                  | `./vendor/composer/pcre/src/Preg.php:304`                                          |
-|  3.0% | 106.3ms | `stream_get_contents`                                      | `<unknown>`                                                                        |
-|  2.8% | 100.6ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`         | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                  |
-|  2.6% |  91.6ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`    | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                   |
-|  2.3% |  81.2ms | `Composer\Autoload\ClassLoader->findFile`                  | `./vendor/composer/ClassLoader.php:442`                                            |
-|  1.9% |  68.6ms | `Composer\ClassMapGenerator\PhpFileCleaner->match`         | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                 |
-|  1.8% |  62.8ms | `Symfony\Component\Console\Input\InputOption->__construct` | `./vendor/symfony/console/Input/InputOption.php:62`                                |
-|  1.7% |  60.6ms | `Composer\Autoload\AutoloadGenerator->getPathCode`         | `./src/Composer/Autoload/AutoloadGenerator.php:735`                                |
-|  1.3% |  47.8ms | `next`                                                     | `FilterIterator`                                                                   |
-|  1.3% |  47.5ms | `Symfony\Component\Console\Command\Command->__construct`   | `./vendor/symfony/console/Command/Command.php:99`                                  |
-|  1.2% |  44.4ms | `JsonSchema\Constraints\Constraint->checkUndefined`        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119` |
-|  1.2% |  43.5ms | `file_exists`                                              | `<unknown>`                                                                        |
-|  1.2% |  43.4ms | `Composer\Command\DumpAutoloadCommand->execute`            | `./src/Composer/Command/DumpAutoloadCommand.php:57`                                |
+|     % |    Time | Calls |    Mean | Function                                                   | Location                                                                           |
+| ----: | ------: | ----: | ------: | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 11.3% | 404.1ms |   229 |   1.8ms | `(anonymous)`                                              | `./vendor/composer/ClassLoader.php:575`                                            |
+|  5.5% | 197.4ms | 1,056 |   0.2ms | `JsonSchema\SchemaStorage->expandRefs`                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`           |
+|  5.2% | 185.6ms | 2,322 |   0.1ms | `Composer\Pcre\Preg::match`                                | `./vendor/composer/pcre/src/Preg.php:29`                                           |
+|  4.3% | 152.1ms |    39 |   3.9ms | `Composer\Util\Filesystem->findShortestPath`               | `./src/Composer/Util/Filesystem.php:442`                                           |
+|  3.8% | 135.5ms | 2,084 |   0.1ms | `Composer\Pcre\Preg::matchStrictGroups`                    | `./vendor/composer/pcre/src/Preg.php:52`                                           |
+|  3.6% | 129.3ms |     1 | 129.3ms | `Composer\Command\ConfigCommand->configure`                | `./src/Composer/Command/ConfigCommand.php:84`                                      |
+|  3.1% | 111.3ms |    10 |  11.1ms | `proc_open`                                                | `<unknown>`                                                                        |
+|  3.1% | 110.5ms | 2,084 |   0.1ms | `Composer\Pcre\Preg::isMatchStrictGroups`                  | `./vendor/composer/pcre/src/Preg.php:304`                                          |
+|  3.0% | 106.3ms |    18 |   5.9ms | `stream_get_contents`                                      | `<unknown>`                                                                        |
+|  2.8% | 100.6ms |    41 |   2.5ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`         | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                  |
+|  2.6% |  91.6ms |    41 |   2.2ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`    | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                   |
+|  2.3% |  81.2ms |   230 |   0.4ms | `Composer\Autoload\ClassLoader->findFile`                  | `./vendor/composer/ClassLoader.php:442`                                            |
+|  1.9% |  68.6ms | 1,869 |  36.7µs | `Composer\ClassMapGenerator\PhpFileCleaner->match`         | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                 |
+|  1.8% |  62.8ms |   263 |   0.2ms | `Symfony\Component\Console\Input\InputOption->__construct` | `./vendor/symfony/console/Input/InputOption.php:62`                                |
+|  1.7% |  60.6ms |    40 |   1.5ms | `Composer\Autoload\AutoloadGenerator->getPathCode`         | `./src/Composer/Autoload/AutoloadGenerator.php:735`                                |
+|  1.3% |  47.8ms |   167 |   0.3ms | `next`                                                     | `FilterIterator`                                                                   |
+|  1.3% |  47.5ms |    34 |   1.4ms | `Symfony\Component\Console\Command\Command->__construct`   | `./vendor/symfony/console/Command/Command.php:99`                                  |
+|  1.2% |  44.4ms |    45 |   1.0ms | `JsonSchema\Constraints\Constraint->checkUndefined`        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119` |
+|  1.2% |  43.5ms |   243 |   0.2ms | `file_exists`                                              | `<unknown>`                                                                        |
+|  1.2% |  43.4ms |     1 |  43.4ms | `Composer\Command\DumpAutoloadCommand->execute`            | `./src/Composer/Command/DumpAutoloadCommand.php:57`                                |
 
 ##### Categories
 
@@ -50,105 +50,105 @@ Categories accounting for at least 1.0% of self time.
 
 ###### Third-party
 
-|     % |    Time | Function                                                             | Location                                                                                 |
-| ----: | ------: | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 11.3% | 404.1ms | `(anonymous)`                                                        | `./vendor/composer/ClassLoader.php:575`                                                  |
-|  5.5% | 197.4ms | `JsonSchema\SchemaStorage->expandRefs`                               | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`                 |
-|  5.2% | 185.6ms | `Composer\Pcre\Preg::match`                                          | `./vendor/composer/pcre/src/Preg.php:29`                                                 |
-|  3.8% | 135.5ms | `Composer\Pcre\Preg::matchStrictGroups`                              | `./vendor/composer/pcre/src/Preg.php:52`                                                 |
-|  3.1% | 110.5ms | `Composer\Pcre\Preg::isMatchStrictGroups`                            | `./vendor/composer/pcre/src/Preg.php:304`                                                |
-|  2.8% | 100.6ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`                   | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                        |
-|  2.6% |  91.6ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`              | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                         |
-|  2.3% |  81.2ms | `Composer\Autoload\ClassLoader->findFile`                            | `./vendor/composer/ClassLoader.php:442`                                                  |
-|  1.9% |  68.6ms | `Composer\ClassMapGenerator\PhpFileCleaner->match`                   | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                       |
-|  1.8% |  62.8ms | `Symfony\Component\Console\Input\InputOption->__construct`           | `./vendor/symfony/console/Input/InputOption.php:62`                                      |
-|  1.3% |  47.5ms | `Symfony\Component\Console\Command\Command->__construct`             | `./vendor/symfony/console/Command/Command.php:99`                                        |
-|  1.2% |  44.4ms | `JsonSchema\Constraints\Constraint->checkUndefined`                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`       |
-|  1.1% |  37.5ms | `Symfony\Component\Console\Input\InputDefinition->addOptions`        | `./vendor/symfony/console/Input/InputDefinition.php:219`                                 |
-|  1.0% |  36.4ms | `Composer\Pcre\Preg::isMatch`                                        | `./vendor/composer/pcre/src/Preg.php:289`                                                |
-|  1.0% |  35.7ms | `Composer\Autoload\ClassLoader->loadClass`                           | `./vendor/composer/ClassLoader.php:423`                                                  |
-|  0.9% |  33.2ms | `Composer\Autoload\ClassLoader->findFileWithExtension`               | `./vendor/composer/ClassLoader.php:492`                                                  |
-|  0.8% |  28.0ms | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`                             |
-|  0.8% |  27.0ms | `Symfony\Component\Console\Input\InputOption->setDefault`            | `./vendor/symfony/console/Input/InputOption.php:178`                                     |
-|  0.7% |  24.7ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths`            | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                    |
-|  0.6% |  21.7ms | `JsonSchema\Constraints\ObjectConstraint->getProperty`               | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/ObjectConstraint.php:159` |
+|     % |    Time | Calls |   Mean | Function                                                             | Location                                                                                 |
+| ----: | ------: | ----: | -----: | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 11.3% | 404.1ms |   229 |  1.8ms | `(anonymous)`                                                        | `./vendor/composer/ClassLoader.php:575`                                                  |
+|  5.5% | 197.4ms | 1,056 |  0.2ms | `JsonSchema\SchemaStorage->expandRefs`                               | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`                 |
+|  5.2% | 185.6ms | 2,322 |  0.1ms | `Composer\Pcre\Preg::match`                                          | `./vendor/composer/pcre/src/Preg.php:29`                                                 |
+|  3.8% | 135.5ms | 2,084 |  0.1ms | `Composer\Pcre\Preg::matchStrictGroups`                              | `./vendor/composer/pcre/src/Preg.php:52`                                                 |
+|  3.1% | 110.5ms | 2,084 |  0.1ms | `Composer\Pcre\Preg::isMatchStrictGroups`                            | `./vendor/composer/pcre/src/Preg.php:304`                                                |
+|  2.8% | 100.6ms |    41 |  2.5ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`                   | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                        |
+|  2.6% |  91.6ms |    41 |  2.2ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`              | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                         |
+|  2.3% |  81.2ms |   230 |  0.4ms | `Composer\Autoload\ClassLoader->findFile`                            | `./vendor/composer/ClassLoader.php:442`                                                  |
+|  1.9% |  68.6ms | 1,869 | 36.7µs | `Composer\ClassMapGenerator\PhpFileCleaner->match`                   | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                       |
+|  1.8% |  62.8ms |   263 |  0.2ms | `Symfony\Component\Console\Input\InputOption->__construct`           | `./vendor/symfony/console/Input/InputOption.php:62`                                      |
+|  1.3% |  47.5ms |    34 |  1.4ms | `Symfony\Component\Console\Command\Command->__construct`             | `./vendor/symfony/console/Command/Command.php:99`                                        |
+|  1.2% |  44.4ms |    45 |  1.0ms | `JsonSchema\Constraints\Constraint->checkUndefined`                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`       |
+|  1.1% |  37.5ms |    69 |  0.5ms | `Symfony\Component\Console\Input\InputDefinition->addOptions`        | `./vendor/symfony/console/Input/InputDefinition.php:219`                                 |
+|  1.0% |  36.4ms |   238 |  0.2ms | `Composer\Pcre\Preg::isMatch`                                        | `./vendor/composer/pcre/src/Preg.php:289`                                                |
+|  1.0% |  35.7ms |   230 |  0.2ms | `Composer\Autoload\ClassLoader->loadClass`                           | `./vendor/composer/ClassLoader.php:423`                                                  |
+|  0.9% |  33.2ms |   230 |  0.1ms | `Composer\Autoload\ClassLoader->findFileWithExtension`               | `./vendor/composer/ClassLoader.php:492`                                                  |
+|  0.8% |  28.0ms |    50 |  0.6ms | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap` | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`                             |
+|  0.8% |  27.0ms |   263 |  0.1ms | `Symfony\Component\Console\Input\InputOption->setDefault`            | `./vendor/symfony/console/Input/InputOption.php:178`                                     |
+|  0.7% |  24.7ms |     1 | 24.7ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths`            | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                    |
+|  0.6% |  21.7ms |   100 |  0.2ms | `JsonSchema\Constraints\ObjectConstraint->getProperty`               | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/ObjectConstraint.php:159` |
 
 ###### Ours
 
-|    % |    Time | Function                                                   | Location                                                 |
-| ---: | ------: | ---------------------------------------------------------- | -------------------------------------------------------- |
-| 4.3% | 152.1ms | `Composer\Util\Filesystem->findShortestPath`               | `./src/Composer/Util/Filesystem.php:442`                 |
-| 3.6% | 129.3ms | `Composer\Command\ConfigCommand->configure`                | `./src/Composer/Command/ConfigCommand.php:84`            |
-| 1.7% |  60.6ms | `Composer\Autoload\AutoloadGenerator->getPathCode`         | `./src/Composer/Autoload/AutoloadGenerator.php:735`      |
-| 1.2% |  43.4ms | `Composer\Command\DumpAutoloadCommand->execute`            | `./src/Composer/Command/DumpAutoloadCommand.php:57`      |
-| 1.1% |  38.3ms | `Composer\Util\Filesystem->normalizePath`                  | `./src/Composer/Util/Filesystem.php:574`                 |
-| 1.0% |  35.4ms | `Composer\Autoload\AutoloadGenerator->dump`                | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
-| 0.6% |  20.9ms | `Composer\Config->get`                                     | `./src/Composer/Config.php:279`                          |
-| 0.6% |  20.0ms | `Composer\Util\Filesystem->findShortestPathCode`           | `./src/Composer/Util/Filesystem.php:493`                 |
-| 0.5% |  18.1ms | `Composer\Config->setSourceOfConfigValue`                  | `./src/Composer/Config.php:487`                          |
-| 0.5% |  17.8ms | `Composer\Util\Filesystem->safeCopy`                       | `./src/Composer/Util/Filesystem.php:904`                 |
-| 0.5% |  16.2ms | `Composer\EventDispatcher\EventDispatcher->pushEvent`      | `./src/Composer/EventDispatcher/EventDispatcher.php:624` |
-| 0.4% |  15.5ms | `Composer\EventDispatcher\EventDispatcher->dispatchScript` | `./src/Composer/EventDispatcher/EventDispatcher.php:127` |
-| 0.4% |  14.6ms | `Composer\Console\Input\InputOption->__construct`          | `./src/Composer/Console/Input/InputOption.php:46`        |
-| 0.4% |  14.5ms | `include`                                                  | `./src/Composer/Package/CompletePackage.php:1`           |
-| 0.4% |  13.5ms | `Composer\Factory->createComposer`                         | `./src/Composer/Factory.php:284`                         |
-| 0.4% |  13.2ms | `Composer\Factory::create`                                 | `./src/Composer/Factory.php:617`                         |
-| 0.3% |  12.3ms | `Composer\Util\ProcessExecutor->doExecute`                 | `./src/Composer/Util/ProcessExecutor.php:167`            |
-| 0.3% |  11.7ms | `Composer\Console\Application->__construct`                | `./src/Composer/Console/Application.php:91`              |
-| 0.3% |  11.4ms | `Composer\Package\Locker->__construct`                     | `./src/Composer/Package/Locker.php:65`                   |
-| 0.3% |  10.5ms | `Composer\IO\ConsoleIO->writeError`                        | `./src/Composer/IO/ConsoleIO.php:129`                    |
+|    % |    Time | Calls |    Mean | Function                                                   | Location                                                 |
+| ---: | ------: | ----: | ------: | ---------------------------------------------------------- | -------------------------------------------------------- |
+| 4.3% | 152.1ms |    39 |   3.9ms | `Composer\Util\Filesystem->findShortestPath`               | `./src/Composer/Util/Filesystem.php:442`                 |
+| 3.6% | 129.3ms |     1 | 129.3ms | `Composer\Command\ConfigCommand->configure`                | `./src/Composer/Command/ConfigCommand.php:84`            |
+| 1.7% |  60.6ms |    40 |   1.5ms | `Composer\Autoload\AutoloadGenerator->getPathCode`         | `./src/Composer/Autoload/AutoloadGenerator.php:735`      |
+| 1.2% |  43.4ms |     1 |  43.4ms | `Composer\Command\DumpAutoloadCommand->execute`            | `./src/Composer/Command/DumpAutoloadCommand.php:57`      |
+| 1.1% |  38.3ms |   173 |   0.2ms | `Composer\Util\Filesystem->normalizePath`                  | `./src/Composer/Util/Filesystem.php:574`                 |
+| 1.0% |  35.4ms |     1 |  35.4ms | `Composer\Autoload\AutoloadGenerator->dump`                | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
+| 0.6% |  20.9ms |    50 |   0.4ms | `Composer\Config->get`                                     | `./src/Composer/Config.php:279`                          |
+| 0.6% |  20.0ms |     7 |   2.9ms | `Composer\Util\Filesystem->findShortestPathCode`           | `./src/Composer/Util/Filesystem.php:493`                 |
+| 0.5% |  18.1ms |    64 |   0.3ms | `Composer\Config->setSourceOfConfigValue`                  | `./src/Composer/Config.php:487`                          |
+| 0.5% |  17.8ms |     2 |   8.9ms | `Composer\Util\Filesystem->safeCopy`                       | `./src/Composer/Util/Filesystem.php:904`                 |
+| 0.5% |  16.2ms |     5 |   3.2ms | `Composer\EventDispatcher\EventDispatcher->pushEvent`      | `./src/Composer/EventDispatcher/EventDispatcher.php:624` |
+| 0.4% |  15.5ms |     2 |   7.8ms | `Composer\EventDispatcher\EventDispatcher->dispatchScript` | `./src/Composer/EventDispatcher/EventDispatcher.php:127` |
+| 0.4% |  14.6ms |   213 |   0.1ms | `Composer\Console\Input\InputOption->__construct`          | `./src/Composer/Console/Input/InputOption.php:46`        |
+| 0.4% |  14.5ms |     1 |  14.5ms | `include`                                                  | `./src/Composer/Package/CompletePackage.php:1`           |
+| 0.4% |  13.5ms |     2 |   6.8ms | `Composer\Factory->createComposer`                         | `./src/Composer/Factory.php:284`                         |
+| 0.4% |  13.2ms |     1 |  13.2ms | `Composer\Factory::create`                                 | `./src/Composer/Factory.php:617`                         |
+| 0.3% |  12.3ms |     8 |   1.5ms | `Composer\Util\ProcessExecutor->doExecute`                 | `./src/Composer/Util/ProcessExecutor.php:167`            |
+| 0.3% |  11.7ms |     1 |  11.7ms | `Composer\Console\Application->__construct`                | `./src/Composer/Console/Application.php:91`              |
+| 0.3% |  11.4ms |     1 |  11.4ms | `Composer\Package\Locker->__construct`                     | `./src/Composer/Package/Locker.php:65`                   |
+| 0.3% |  10.5ms |    54 |   0.2ms | `Composer\IO\ConsoleIO->writeError`                        | `./src/Composer/IO/ConsoleIO.php:129`                    |
 
 ###### Standard library
 
-|    % |    Time | Function               | Location         |
-| ---: | ------: | ---------------------- | ---------------- |
-| 3.1% | 111.3ms | `proc_open`            | `<unknown>`      |
-| 3.0% | 106.3ms | `stream_get_contents`  | `<unknown>`      |
-| 1.3% |  47.8ms | `next`                 | `FilterIterator` |
-| 1.2% |  43.5ms | `file_exists`          | `<unknown>`      |
-| 0.8% |  29.4ms | `preg_match`           | `<unknown>`      |
-| 0.7% |  26.6ms | `array_map`            | `<unknown>`      |
-| 0.7% |  25.3ms | `openssl_x509_parse`   | `<unknown>`      |
-| 0.5% |  16.2ms | `preg_match_all`       | `<unknown>`      |
-| 0.4% |  13.4ms | `array_filter`         | `<unknown>`      |
-| 0.4% |  13.3ms | `php_strip_whitespace` | `<unknown>`      |
-| 0.3% |  10.4ms | `file_put_contents`    | `<unknown>`      |
-| 0.3% |   9.9ms | `stream_select`        | `<unknown>`      |
-| 0.3% |   9.4ms | `fwrite`               | `<unknown>`      |
-| 0.1% |   3.8ms | `fopen`                | `<unknown>`      |
-| 0.1% |   3.3ms | `is_dir`               | `<unknown>`      |
-| 0.1% |   3.0ms | `preg_split`           | `<unknown>`      |
-| 0.1% |   2.9ms | `exit`                 | `<unknown>`      |
-| 0.1% |   2.4ms | `strtr`                | `<unknown>`      |
-| 0.1% |   2.2ms | `is_file`              | `<unknown>`      |
-| 0.1% |   2.2ms | `substr`               | `<unknown>`      |
+|    % |    Time | Calls |   Mean | Function               | Location         |
+| ---: | ------: | ----: | -----: | ---------------------- | ---------------- |
+| 3.1% | 111.3ms |    10 | 11.1ms | `proc_open`            | `<unknown>`      |
+| 3.0% | 106.3ms |    18 |  5.9ms | `stream_get_contents`  | `<unknown>`      |
+| 1.3% |  47.8ms |   167 |  0.3ms | `next`                 | `FilterIterator` |
+| 1.2% |  43.5ms |   243 |  0.2ms | `file_exists`          | `<unknown>`      |
+| 0.8% |  29.4ms | 2,504 | 11.7µs | `preg_match`           | `<unknown>`      |
+| 0.7% |  26.6ms |    31 |  0.9ms | `array_map`            | `<unknown>`      |
+| 0.7% |  25.3ms |     1 | 25.3ms | `openssl_x509_parse`   | `<unknown>`      |
+| 0.5% |  16.2ms |   132 |  0.1ms | `preg_match_all`       | `<unknown>`      |
+| 0.4% |  13.4ms |    92 |  0.1ms | `array_filter`         | `<unknown>`      |
+| 0.4% |  13.3ms |    41 |  0.3ms | `php_strip_whitespace` | `<unknown>`      |
+| 0.3% |  10.4ms |     9 |  1.2ms | `file_put_contents`    | `<unknown>`      |
+| 0.3% |   9.9ms |    35 |  0.3ms | `stream_select`        | `<unknown>`      |
+| 0.3% |   9.4ms |    61 |  0.2ms | `fwrite`               | `<unknown>`      |
+| 0.1% |   3.8ms |    20 |  0.2ms | `fopen`                | `<unknown>`      |
+| 0.1% |   3.3ms |    22 |  0.1ms | `is_dir`               | `<unknown>`      |
+| 0.1% |   3.0ms |    89 | 33.9µs | `preg_split`           | `<unknown>`      |
+| 0.1% |   2.9ms |     1 |  2.9ms | `exit`                 | `<unknown>`      |
+| 0.1% |   2.4ms |   785 |  3.0µs | `strtr`                | `<unknown>`      |
+| 0.1% |   2.2ms |    15 |  0.1ms | `is_file`              | `<unknown>`      |
+| 0.1% |   2.2ms | 2,861 |  0.8µs | `substr`               | `<unknown>`      |
 
 #### Total time
 
-Functions with the most wall time spent within the function and its callees, excluding recursive calls.
+Functions with the most wall time spent within the function and its callees, excluding recursive calls. Means divide by every call, including recursive ones.
 
-|      % |    Time | Function                                                  | Location                                                              |
-| -----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------- |
-| 100.0% |   3.56s | `{main}`                                                  | `./bin/composer:1`                                                    |
-|  96.8% |   3.45s | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`                          |
-|  95.5% |   3.41s | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                        |
-|  91.2% |   3.25s | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`                          |
-|  75.1% |   2.68s | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                        |
-|  74.0% |   2.64s | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                        |
-|  73.6% |   2.62s | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                    |
-|  39.4% |   1.41s | `Composer\Command\DumpAutoloadCommand->execute`           | `./src/Composer/Command/DumpAutoloadCommand.php:57`                   |
-|  37.8% |   1.35s | `Composer\Autoload\AutoloadGenerator->dump`               | `./src/Composer/Autoload/AutoloadGenerator.php:176`                   |
-|  33.4% |   1.19s | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`                          |
-|  33.1% |   1.18s | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`                          |
-|  33.1% |   1.18s | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`                          |
-|  33.1% |   1.18s | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                                      |
-|  32.7% |   1.17s | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                                      |
-|  23.0% | 818.2ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104` |
-|  19.4% | 691.0ms | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                               |
-|  19.1% | 681.4ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`   | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`      |
-|  15.8% | 561.9ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`     |
-|  13.8% | 491.3ms | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                        |
-|  13.3% | 473.2ms | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                       |
+|      % |    Time | Calls |    Mean | Function                                                  | Location                                                              |
+| -----: | ------: | ----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| 100.0% |   3.56s |     — |       — | `{main}`                                                  | `./bin/composer:1`                                                    |
+|  96.8% |   3.45s |     1 |   3.45s | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`                          |
+|  95.5% |   3.41s |     1 |   3.41s | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                        |
+|  91.2% |   3.25s |     1 |   3.25s | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`                          |
+|  75.1% |   2.68s |     1 |   2.68s | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                        |
+|  74.0% |   2.64s |     1 |   2.64s | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                        |
+|  73.6% |   2.62s |     1 |   2.62s | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                    |
+|  39.4% |   1.41s |     1 |   1.41s | `Composer\Command\DumpAutoloadCommand->execute`           | `./src/Composer/Command/DumpAutoloadCommand.php:57`                   |
+|  37.8% |   1.35s |     1 |   1.35s | `Composer\Autoload\AutoloadGenerator->dump`               | `./src/Composer/Autoload/AutoloadGenerator.php:176`                   |
+|  33.4% |   1.19s |     1 |   1.19s | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`                          |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`                          |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`                          |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                                      |
+|  32.7% |   1.17s |     2 | 583.1ms | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                                      |
+|  23.0% | 818.2ms |     1 | 818.2ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104` |
+|  19.4% | 691.0ms |   230 |   3.0ms | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                               |
+|  19.1% | 681.4ms |    41 |  16.6ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`   | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`      |
+|  15.8% | 561.9ms |    41 |  13.7ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`     |
+|  13.8% | 491.3ms |     3 | 163.8ms | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                        |
+|  13.3% | 473.2ms |   148 |   3.2ms | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                       |
 
 ##### Categories
 
@@ -156,78 +156,78 @@ Categories accounting for at least 1.0% of self time.
 
 ###### Third-party
 
-|     % |    Time | Function                                                  | Location                                                                                |
-| ----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 95.5% |   3.41s | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                                          |
-| 75.1% |   2.68s | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                                          |
-| 74.0% |   2.64s | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                                          |
-| 73.6% |   2.62s | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                                      |
-| 23.0% | 818.2ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                   |
-| 19.4% | 691.0ms | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                                                 |
-| 19.1% | 681.4ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`   | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                        |
-| 15.8% | 561.9ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                       |
-| 13.8% | 491.3ms | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                                          |
-| 13.3% | 473.2ms | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                                         |
-| 13.2% | 471.9ms | `(anonymous)`                                             | `./vendor/composer/ClassLoader.php:575`                                                 |
-| 12.9% | 458.6ms | `Composer\ClassMapGenerator\PhpFileCleaner->match`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                      |
-| 12.8% | 455.8ms | `Composer\Pcre\Preg::isMatchStrictGroups`                 | `./vendor/composer/pcre/src/Preg.php:304`                                               |
-| 11.8% | 419.0ms | `JsonSchema\Validator->check`                             | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`                    |
-| 11.7% | 417.9ms | `JsonSchema\Validator->validate`                          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
-| 11.7% | 415.4ms | `JsonSchema\Constraints\SchemaConstraint->check`          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
-| 11.6% | 413.4ms | `JsonSchema\Constraints\Constraint->checkUndefined`       | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
-| 11.1% | 394.7ms | `Symfony\Component\Console\Command\Command->__construct`  | `./vendor/symfony/console/Command/Command.php:99`                                       |
-|  9.7% | 345.4ms | `Composer\Pcre\Preg::matchStrictGroups`                   | `./vendor/composer/pcre/src/Preg.php:52`                                                |
-|  6.8% | 240.7ms | `JsonSchema\SchemaStorage->resolveRefSchema`              | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:159`               |
+|     % |    Time | Calls |    Mean | Function                                                  | Location                                                                                |
+| ----: | ------: | ----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 95.5% |   3.41s |     1 |   3.41s | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                                          |
+| 75.1% |   2.68s |     1 |   2.68s | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                                          |
+| 74.0% |   2.64s |     1 |   2.64s | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                                          |
+| 73.6% |   2.62s |     1 |   2.62s | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                                      |
+| 23.0% | 818.2ms |     1 | 818.2ms | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                   |
+| 19.4% | 691.0ms |   230 |   3.0ms | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                                                 |
+| 19.1% | 681.4ms |    41 |  16.6ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses`   | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                        |
+| 15.8% | 561.9ms |    41 |  13.7ms | `Composer\ClassMapGenerator\PhpFileCleaner->clean`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`                       |
+| 13.8% | 491.3ms |     3 | 163.8ms | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                                          |
+| 13.3% | 473.2ms |   148 |   3.2ms | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                                         |
+| 13.2% | 471.9ms |   229 |   2.1ms | `(anonymous)`                                             | `./vendor/composer/ClassLoader.php:575`                                                 |
+| 12.9% | 458.6ms | 1,869 |   0.2ms | `Composer\ClassMapGenerator\PhpFileCleaner->match`        | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:244`                      |
+| 12.8% | 455.8ms | 2,084 |   0.2ms | `Composer\Pcre\Preg::isMatchStrictGroups`                 | `./vendor/composer/pcre/src/Preg.php:304`                                               |
+| 11.8% | 419.0ms |     1 | 419.0ms | `JsonSchema\Validator->check`                             | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`                    |
+| 11.7% | 417.9ms |     1 | 417.9ms | `JsonSchema\Validator->validate`                          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
+| 11.7% | 415.4ms |     1 | 415.4ms | `JsonSchema\Constraints\SchemaConstraint->check`          | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
+| 11.6% | 413.4ms |    45 |   9.2ms | `JsonSchema\Constraints\Constraint->checkUndefined`       | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
+| 11.1% | 394.7ms |    34 |  11.6ms | `Symfony\Component\Console\Command\Command->__construct`  | `./vendor/symfony/console/Command/Command.php:99`                                       |
+|  9.7% | 345.4ms | 2,084 |   0.2ms | `Composer\Pcre\Preg::matchStrictGroups`                   | `./vendor/composer/pcre/src/Preg.php:52`                                                |
+|  6.8% | 240.7ms |    53 |   4.5ms | `JsonSchema\SchemaStorage->resolveRefSchema`              | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:159`               |
 
 ###### Ours
 
-|      % |    Time | Function                                                | Location                                                 |
-| -----: | ------: | ------------------------------------------------------- | -------------------------------------------------------- |
-| 100.0% |   3.56s | `{main}`                                                | `./bin/composer:1`                                       |
-|  96.8% |   3.45s | `Composer\Console\Application->run`                     | `./src/Composer/Console/Application.php:142`             |
-|  91.2% |   3.25s | `Composer\Console\Application->doRun`                   | `./src/Composer/Console/Application.php:151`             |
-|  39.4% |   1.41s | `Composer\Command\DumpAutoloadCommand->execute`         | `./src/Composer/Command/DumpAutoloadCommand.php:57`      |
-|  37.8% |   1.35s | `Composer\Autoload\AutoloadGenerator->dump`             | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
-|  33.4% |   1.19s | `Composer\Command\BaseCommand->initialize`              | `./src/Composer/Command/BaseCommand.php:221`             |
-|  33.1% |   1.18s | `Composer\Command\BaseCommand->tryComposer`             | `./src/Composer/Command/BaseCommand.php:122`             |
-|  33.1% |   1.18s | `Composer\Console\Application->getComposer`             | `./src/Composer/Console/Application.php:539`             |
-|  33.1% |   1.18s | `Composer\Factory::create`                              | `./src/Composer/Factory.php:617`                         |
-|  32.7% |   1.17s | `Composer\Factory->createComposer`                      | `./src/Composer/Factory.php:284`                         |
-|  13.1% | 466.5ms | `Composer\Console\Application->getDefaultCommands`      | `./src/Composer/Console/Application.php:598`             |
-|  13.1% | 465.9ms | `Composer\Json\JsonFile->validateSchema`                | `./src/Composer/Json/JsonFile.php:201`                   |
-|  13.0% | 462.1ms | `Composer\Json\JsonFile::validateJsonSchema`            | `./src/Composer/Json/JsonFile.php:227`                   |
-|  10.3% | 367.9ms | `Composer\Autoload\AutoloadGenerator->getPathCode`      | `./src/Composer/Autoload/AutoloadGenerator.php:735`      |
-|   7.6% | 272.1ms | `Composer\Package\Loader\RootPackageLoader->load`       | `./src/Composer/Package/Loader/RootPackageLoader.php:74` |
-|   6.3% | 223.9ms | `Composer\Util\Filesystem->findShortestPath`            | `./src/Composer/Util/Filesystem.php:442`                 |
-|   6.0% | 215.7ms | `Composer\Package\Version\VersionGuesser->guessVersion` | `./src/Composer/Package/Version/VersionGuesser.php:66`   |
-|   5.7% | 203.7ms | `Composer\Util\ProcessExecutor->execute`                | `./src/Composer/Util/ProcessExecutor.php:80`             |
-|   5.7% | 203.4ms | `Composer\Util\ProcessExecutor->doExecute`              | `./src/Composer/Util/ProcessExecutor.php:167`            |
-|   5.3% | 190.0ms | `Composer\Util\ProcessExecutor->runProcess`             | `./src/Composer/Util/ProcessExecutor.php:110`            |
+|      % |    Time | Calls |    Mean | Function                                                | Location                                                 |
+| -----: | ------: | ----: | ------: | ------------------------------------------------------- | -------------------------------------------------------- |
+| 100.0% |   3.56s |     — |       — | `{main}`                                                | `./bin/composer:1`                                       |
+|  96.8% |   3.45s |     1 |   3.45s | `Composer\Console\Application->run`                     | `./src/Composer/Console/Application.php:142`             |
+|  91.2% |   3.25s |     1 |   3.25s | `Composer\Console\Application->doRun`                   | `./src/Composer/Console/Application.php:151`             |
+|  39.4% |   1.41s |     1 |   1.41s | `Composer\Command\DumpAutoloadCommand->execute`         | `./src/Composer/Command/DumpAutoloadCommand.php:57`      |
+|  37.8% |   1.35s |     1 |   1.35s | `Composer\Autoload\AutoloadGenerator->dump`             | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
+|  33.4% |   1.19s |     1 |   1.19s | `Composer\Command\BaseCommand->initialize`              | `./src/Composer/Command/BaseCommand.php:221`             |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Command\BaseCommand->tryComposer`             | `./src/Composer/Command/BaseCommand.php:122`             |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Console\Application->getComposer`             | `./src/Composer/Console/Application.php:539`             |
+|  33.1% |   1.18s |     1 |   1.18s | `Composer\Factory::create`                              | `./src/Composer/Factory.php:617`                         |
+|  32.7% |   1.17s |     2 | 583.1ms | `Composer\Factory->createComposer`                      | `./src/Composer/Factory.php:284`                         |
+|  13.1% | 466.5ms |     1 | 466.5ms | `Composer\Console\Application->getDefaultCommands`      | `./src/Composer/Console/Application.php:598`             |
+|  13.1% | 465.9ms |     1 | 465.9ms | `Composer\Json\JsonFile->validateSchema`                | `./src/Composer/Json/JsonFile.php:201`                   |
+|  13.0% | 462.1ms |     1 | 462.1ms | `Composer\Json\JsonFile::validateJsonSchema`            | `./src/Composer/Json/JsonFile.php:227`                   |
+|  10.3% | 367.9ms |    40 |   9.2ms | `Composer\Autoload\AutoloadGenerator->getPathCode`      | `./src/Composer/Autoload/AutoloadGenerator.php:735`      |
+|   7.6% | 272.1ms |     1 | 272.1ms | `Composer\Package\Loader\RootPackageLoader->load`       | `./src/Composer/Package/Loader/RootPackageLoader.php:74` |
+|   6.3% | 223.9ms |    39 |   5.7ms | `Composer\Util\Filesystem->findShortestPath`            | `./src/Composer/Util/Filesystem.php:442`                 |
+|   6.0% | 215.7ms |     1 | 215.7ms | `Composer\Package\Version\VersionGuesser->guessVersion` | `./src/Composer/Package/Version/VersionGuesser.php:66`   |
+|   5.7% | 203.7ms |     8 |  25.5ms | `Composer\Util\ProcessExecutor->execute`                | `./src/Composer/Util/ProcessExecutor.php:80`             |
+|   5.7% | 203.4ms |     8 |  25.4ms | `Composer\Util\ProcessExecutor->doExecute`              | `./src/Composer/Util/ProcessExecutor.php:167`            |
+|   5.3% | 190.0ms |     8 |  23.7ms | `Composer\Util\ProcessExecutor->runProcess`             | `./src/Composer/Util/ProcessExecutor.php:110`            |
 
 ###### Standard library
 
-|    % |    Time | Function               | Location         |
-| ---: | ------: | ---------------------- | ---------------- |
-| 3.1% | 111.3ms | `proc_open`            | `<unknown>`      |
-| 3.0% | 106.3ms | `stream_get_contents`  | `<unknown>`      |
-| 1.8% |  64.7ms | `next`                 | `FilterIterator` |
-| 1.2% |  43.5ms | `file_exists`          | `<unknown>`      |
-| 1.0% |  36.4ms | `array_map`            | `<unknown>`      |
-| 0.8% |  29.4ms | `preg_match`           | `<unknown>`      |
-| 0.7% |  25.3ms | `openssl_x509_parse`   | `<unknown>`      |
-| 0.5% |  16.2ms | `preg_match_all`       | `<unknown>`      |
-| 0.4% |  13.4ms | `array_filter`         | `<unknown>`      |
-| 0.4% |  13.3ms | `php_strip_whitespace` | `<unknown>`      |
-| 0.3% |  10.4ms | `file_put_contents`    | `<unknown>`      |
-| 0.3% |   9.9ms | `stream_select`        | `<unknown>`      |
-| 0.3% |   9.4ms | `fwrite`               | `<unknown>`      |
-| 0.1% |   3.8ms | `fopen`                | `<unknown>`      |
-| 0.1% |   3.3ms | `is_dir`               | `<unknown>`      |
-| 0.1% |   3.0ms | `preg_split`           | `<unknown>`      |
-| 0.1% |   2.9ms | `exit`                 | `<unknown>`      |
-| 0.1% |   2.4ms | `strtr`                | `<unknown>`      |
-| 0.1% |   2.2ms | `is_file`              | `<unknown>`      |
-| 0.1% |   2.2ms | `substr`               | `<unknown>`      |
+|    % |    Time | Calls |   Mean | Function               | Location         |
+| ---: | ------: | ----: | -----: | ---------------------- | ---------------- |
+| 3.1% | 111.3ms |    10 | 11.1ms | `proc_open`            | `<unknown>`      |
+| 3.0% | 106.3ms |    18 |  5.9ms | `stream_get_contents`  | `<unknown>`      |
+| 1.8% |  64.7ms |   167 |  0.4ms | `next`                 | `FilterIterator` |
+| 1.2% |  43.5ms |   243 |  0.2ms | `file_exists`          | `<unknown>`      |
+| 1.0% |  36.4ms |    31 |  1.2ms | `array_map`            | `<unknown>`      |
+| 0.8% |  29.4ms | 2,504 | 11.7µs | `preg_match`           | `<unknown>`      |
+| 0.7% |  25.3ms |     1 | 25.3ms | `openssl_x509_parse`   | `<unknown>`      |
+| 0.5% |  16.2ms |   132 |  0.1ms | `preg_match_all`       | `<unknown>`      |
+| 0.4% |  13.4ms |    92 |  0.1ms | `array_filter`         | `<unknown>`      |
+| 0.4% |  13.3ms |    41 |  0.3ms | `php_strip_whitespace` | `<unknown>`      |
+| 0.3% |  10.4ms |     9 |  1.2ms | `file_put_contents`    | `<unknown>`      |
+| 0.3% |   9.9ms |    35 |  0.3ms | `stream_select`        | `<unknown>`      |
+| 0.3% |   9.4ms |    61 |  0.2ms | `fwrite`               | `<unknown>`      |
+| 0.1% |   3.8ms |    20 |  0.2ms | `fopen`                | `<unknown>`      |
+| 0.1% |   3.3ms |    22 |  0.1ms | `is_dir`               | `<unknown>`      |
+| 0.1% |   3.0ms |    89 | 33.9µs | `preg_split`           | `<unknown>`      |
+| 0.1% |   2.9ms |     1 |  2.9ms | `exit`                 | `<unknown>`      |
+| 0.1% |   2.4ms |   785 |  3.0µs | `strtr`                | `<unknown>`      |
+| 0.1% |   2.2ms |    15 |  0.1ms | `is_file`              | `<unknown>`      |
+| 0.1% |   2.2ms | 2,861 |  0.8µs | `substr`               | `<unknown>`      |
 
 ##### Callers
 
@@ -1044,28 +1044,28 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 Functions with the most memory growth within the function body, excluding callees.
 
-|     % | Memory growth | Function                                                                | Location                                                                 |
-| ----: | ------------: | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 67.2% |       8.7 MiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                  |
-|  3.1% |       406 KiB | `preg_match`                                                            | `<unknown>`                                                              |
-|  2.7% |       360 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`     |
-|  2.1% |       277 KiB | `file_get_contents`                                                     | `<unknown>`                                                              |
-|  1.8% |       240 KiB | `json_decode`                                                           | `<unknown>`                                                              |
-|  1.6% |       211 KiB | `preg_match_all`                                                        | `<unknown>`                                                              |
-|  1.4% |       181 KiB | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                 |
-|  1.3% |       171 KiB | `Symfony\Component\Console\Input\InputDefinition->addOption`            | `./vendor/symfony/console/Input/InputDefinition.php:229`                 |
-|  1.1% |       149 KiB | `explode`                                                               | `<unknown>`                                                              |
-|  1.0% |       139 KiB | `substr`                                                                | `<unknown>`                                                              |
-|  1.0% |       134 KiB | `php_strip_whitespace`                                                  | `<unknown>`                                                              |
-|  1.0% |       129 KiB | `fread`                                                                 | `<unknown>`                                                              |
-|  0.7% |      90.7 KiB | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                |
-|  0.6% |      83.9 KiB | `JsonSchema\SchemaStorage->expandRefs`                                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83` |
-|  0.6% |      82.3 KiB | `Composer\Autoload\ClassLoader->findFileWithExtension`                  | `./vendor/composer/ClassLoader.php:492`                                  |
-|  0.5% |      72.4 KiB | `sprintf`                                                               | `<unknown>`                                                              |
-|  0.5% |      63.8 KiB | `Symfony\Component\Console\Input\ArgvInput->parseToken`                 | `./vendor/symfony/console/Input/ArgvInput.php:75`                        |
-|  0.4% |      47.5 KiB | `Symfony\Component\Console\Input\InputOption->acceptValue`              | `./vendor/symfony/console/Input/InputOption.php:135`                     |
-|  0.3% |      44.3 KiB | `ComposerAutoloaderInitComposerPhar1718050272::loadClassLoader`         | `./vendor/composer/autoload_real.php:9`                                  |
-|  0.3% |      33.4 KiB | `require`                                                               | `./vendor/react/promise/src/functions_include.php:1`                     |
+|     % | Memory growth | Calls |     Mean | Function                                                                | Location                                                                 |
+| ----: | ------------: | ----: | -------: | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 67.2% |       8.7 MiB |   229 | 38.9 KiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                  |
+|  3.1% |       406 KiB | 2,504 |    166 B | `preg_match`                                                            | `<unknown>`                                                              |
+|  2.7% |       360 KiB |    44 | 8.19 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`     |
+|  2.1% |       277 KiB |    13 | 21.3 KiB | `file_get_contents`                                                     | `<unknown>`                                                              |
+|  1.8% |       240 KiB |     5 |   48 KiB | `json_decode`                                                           | `<unknown>`                                                              |
+|  1.6% |       211 KiB |   132 |  1.6 KiB | `preg_match_all`                                                        | `<unknown>`                                                              |
+|  1.4% |       181 KiB | 2,322 |     80 B | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                 |
+|  1.3% |       171 KiB |   284 |    617 B | `Symfony\Component\Console\Input\InputDefinition->addOption`            | `./vendor/symfony/console/Input/InputDefinition.php:229`                 |
+|  1.1% |       149 KiB |   469 |    326 B | `explode`                                                               | `<unknown>`                                                              |
+|  1.0% |       139 KiB | 2,861 |   49.8 B | `substr`                                                                | `<unknown>`                                                              |
+|  1.0% |       134 KiB |    41 | 3.26 KiB | `php_strip_whitespace`                                                  | `<unknown>`                                                              |
+|  1.0% |       129 KiB |    30 | 4.31 KiB | `fread`                                                                 | `<unknown>`                                                              |
+|  0.7% |      90.7 KiB | 2,322 |     40 B | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                |
+|  0.6% |      83.9 KiB | 1,056 |   81.3 B | `JsonSchema\SchemaStorage->expandRefs`                                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83` |
+|  0.6% |      82.3 KiB |   230 |    367 B | `Composer\Autoload\ClassLoader->findFileWithExtension`                  | `./vendor/composer/ClassLoader.php:492`                                  |
+|  0.5% |      72.4 KiB |   207 |    358 B | `sprintf`                                                               | `<unknown>`                                                              |
+|  0.5% |      63.8 KiB |     4 | 15.9 KiB | `Symfony\Component\Console\Input\ArgvInput->parseToken`                 | `./vendor/symfony/console/Input/ArgvInput.php:75`                        |
+|  0.4% |      47.5 KiB |   304 |    160 B | `Symfony\Component\Console\Input\InputOption->acceptValue`              | `./vendor/symfony/console/Input/InputOption.php:135`                     |
+|  0.3% |      44.3 KiB |     1 | 44.3 KiB | `ComposerAutoloaderInitComposerPhar1718050272::loadClassLoader`         | `./vendor/composer/autoload_real.php:9`                                  |
+|  0.3% |      33.4 KiB |     1 | 33.4 KiB | `require`                                                               | `./vendor/react/promise/src/functions_include.php:1`                     |
 
 ##### Categories
 
@@ -1073,105 +1073,105 @@ Categories accounting for at least 1.0% of self memory growth.
 
 ###### Third-party
 
-|     % | Memory growth | Function                                                                | Location                                                                   |
-| ----: | ------------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 67.2% |       8.7 MiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                    |
-|  2.7% |       360 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`       |
-|  1.4% |       181 KiB | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                   |
-|  1.3% |       171 KiB | `Symfony\Component\Console\Input\InputDefinition->addOption`            | `./vendor/symfony/console/Input/InputDefinition.php:229`                   |
-|  0.7% |      90.7 KiB | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                  |
-|  0.6% |      83.9 KiB | `JsonSchema\SchemaStorage->expandRefs`                                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`   |
-|  0.6% |      82.3 KiB | `Composer\Autoload\ClassLoader->findFileWithExtension`                  | `./vendor/composer/ClassLoader.php:492`                                    |
-|  0.5% |      63.8 KiB | `Symfony\Component\Console\Input\ArgvInput->parseToken`                 | `./vendor/symfony/console/Input/ArgvInput.php:75`                          |
-|  0.4% |      47.5 KiB | `Symfony\Component\Console\Input\InputOption->acceptValue`              | `./vendor/symfony/console/Input/InputOption.php:135`                       |
-|  0.3% |      44.3 KiB | `ComposerAutoloaderInitComposerPhar1718050272::loadClassLoader`         | `./vendor/composer/autoload_real.php:9`                                    |
-|  0.3% |      33.4 KiB | `require`                                                               | `./vendor/react/promise/src/functions_include.php:1`                       |
-|  0.2% |      30.8 KiB | `Composer\Pcre\Preg::replaceCallback`                                   | `./vendor/composer/pcre/src/Preg.php:177`                                  |
-|  0.2% |      28.3 KiB | `Symfony\Component\Process\Pipes\UnixPipes->readAndWrite`               | `./vendor/symfony/process/Pipes/UnixPipes.php:102`                         |
-|  0.2% |      27.7 KiB | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap`    | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`               |
-|  0.2% |      26.6 KiB | `Composer\ClassMapGenerator\PhpFileCleaner->clean`                      | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`          |
-|  0.2% |        24 KiB | `ComposerAutoloaderInitComposerPhar1718050272::getLoader`               | `./vendor/composer/autoload_real.php:19`                                   |
-|  0.2% |      23.6 KiB | `Symfony\Component\Console\Color->set`                                  | `./vendor/symfony/console/Color.php:75`                                    |
-|  0.2% |      23.5 KiB | `Symfony\Component\Console\Input\InputDefinition->addArgument`          | `./vendor/symfony/console/Input/InputDefinition.php:97`                    |
-|  0.2% |      23.5 KiB | `Symfony\Component\Console\Color->unset`                                | `./vendor/symfony/console/Color.php:94`                                    |
-|  0.2% |      21.3 KiB | `JsonSchema\Uri\UriResolver->parse`                                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/Uri/UriResolver.php:29` |
+|     % | Memory growth | Calls |     Mean | Function                                                                | Location                                                                   |
+| ----: | ------------: | ----: | -------: | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 67.2% |       8.7 MiB |   229 | 38.9 KiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                    |
+|  2.7% |       360 KiB |    44 | 8.19 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`       |
+|  1.4% |       181 KiB | 2,322 |     80 B | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                   |
+|  1.3% |       171 KiB |   284 |    617 B | `Symfony\Component\Console\Input\InputDefinition->addOption`            | `./vendor/symfony/console/Input/InputDefinition.php:229`                   |
+|  0.7% |      90.7 KiB | 2,322 |     40 B | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                  |
+|  0.6% |      83.9 KiB | 1,056 |   81.3 B | `JsonSchema\SchemaStorage->expandRefs`                                  | `./vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php:83`   |
+|  0.6% |      82.3 KiB |   230 |    367 B | `Composer\Autoload\ClassLoader->findFileWithExtension`                  | `./vendor/composer/ClassLoader.php:492`                                    |
+|  0.5% |      63.8 KiB |     4 | 15.9 KiB | `Symfony\Component\Console\Input\ArgvInput->parseToken`                 | `./vendor/symfony/console/Input/ArgvInput.php:75`                          |
+|  0.4% |      47.5 KiB |   304 |    160 B | `Symfony\Component\Console\Input\InputOption->acceptValue`              | `./vendor/symfony/console/Input/InputOption.php:135`                       |
+|  0.3% |      44.3 KiB |     1 | 44.3 KiB | `ComposerAutoloaderInitComposerPhar1718050272::loadClassLoader`         | `./vendor/composer/autoload_real.php:9`                                    |
+|  0.3% |      33.4 KiB |     1 | 33.4 KiB | `require`                                                               | `./vendor/react/promise/src/functions_include.php:1`                       |
+|  0.2% |      30.8 KiB |   266 |    119 B | `Composer\Pcre\Preg::replaceCallback`                                   | `./vendor/composer/pcre/src/Preg.php:177`                                  |
+|  0.2% |      28.3 KiB |    40 |    724 B | `Symfony\Component\Process\Pipes\UnixPipes->readAndWrite`               | `./vendor/symfony/process/Pipes/UnixPipes.php:102`                         |
+|  0.2% |      27.7 KiB |    50 |    568 B | `Symfony\Component\Console\Formatter\OutputFormatter->formatAndWrap`    | `./vendor/symfony/console/Formatter/OutputFormatter.php:143`               |
+|  0.2% |      26.6 KiB |    41 |    664 B | `Composer\ClassMapGenerator\PhpFileCleaner->clean`                      | `./vendor/composer/class-map-generator/src/PhpFileCleaner.php:73`          |
+|  0.2% |        24 KiB |     1 |   24 KiB | `ComposerAutoloaderInitComposerPhar1718050272::getLoader`               | `./vendor/composer/autoload_real.php:19`                                   |
+|  0.2% |      23.6 KiB |   100 |    242 B | `Symfony\Component\Console\Color->set`                                  | `./vendor/symfony/console/Color.php:75`                                    |
+|  0.2% |      23.5 KiB |    34 |    708 B | `Symfony\Component\Console\Input\InputDefinition->addArgument`          | `./vendor/symfony/console/Input/InputDefinition.php:97`                    |
+|  0.2% |      23.5 KiB |   100 |    240 B | `Symfony\Component\Console\Color->unset`                                | `./vendor/symfony/console/Color.php:94`                                    |
+|  0.2% |      21.3 KiB |    40 |    544 B | `JsonSchema\Uri\UriResolver->parse`                                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/Uri/UriResolver.php:29` |
 
 ###### Standard library
 
-|    % | Memory growth | Function               | Location                     |
-| ---: | ------------: | ---------------------- | ---------------------------- |
-| 3.1% |       406 KiB | `preg_match`           | `<unknown>`                  |
-| 2.1% |       277 KiB | `file_get_contents`    | `<unknown>`                  |
-| 1.8% |       240 KiB | `json_decode`          | `<unknown>`                  |
-| 1.6% |       211 KiB | `preg_match_all`       | `<unknown>`                  |
-| 1.1% |       149 KiB | `explode`              | `<unknown>`                  |
-| 1.0% |       139 KiB | `substr`               | `<unknown>`                  |
-| 1.0% |       134 KiB | `php_strip_whitespace` | `<unknown>`                  |
-| 1.0% |       129 KiB | `fread`                | `<unknown>`                  |
-| 0.5% |      72.4 KiB | `sprintf`              | `<unknown>`                  |
-| 0.2% |      28.6 KiB | `implode`              | `<unknown>`                  |
-| 0.2% |      27.1 KiB | `proc_open`            | `<unknown>`                  |
-| 0.2% |      25.4 KiB | `proc_get_status`      | `<unknown>`                  |
-| 0.2% |      24.2 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
-| 0.2% |      23.7 KiB | `getenv`               | `<unknown>`                  |
-| 0.2% |      22.6 KiB | `array_filter`         | `<unknown>`                  |
-| 0.1% |      19.7 KiB | `strtr`                | `<unknown>`                  |
-| 0.1% |      19.2 KiB | `dirname`              | `<unknown>`                  |
-| 0.1% |      19.1 KiB | `preg_split`           | `<unknown>`                  |
-| 0.1% |      16.5 KiB | `stream_get_contents`  | `<unknown>`                  |
-| 0.1% |      16.3 KiB | `ob_start`             | `<unknown>`                  |
+|    % | Memory growth | Calls |     Mean | Function               | Location                     |
+| ---: | ------------: | ----: | -------: | ---------------------- | ---------------------------- |
+| 3.1% |       406 KiB | 2,504 |    166 B | `preg_match`           | `<unknown>`                  |
+| 2.1% |       277 KiB |    13 | 21.3 KiB | `file_get_contents`    | `<unknown>`                  |
+| 1.8% |       240 KiB |     5 |   48 KiB | `json_decode`          | `<unknown>`                  |
+| 1.6% |       211 KiB |   132 |  1.6 KiB | `preg_match_all`       | `<unknown>`                  |
+| 1.1% |       149 KiB |   469 |    326 B | `explode`              | `<unknown>`                  |
+| 1.0% |       139 KiB | 2,861 |   49.8 B | `substr`               | `<unknown>`                  |
+| 1.0% |       134 KiB |    41 | 3.26 KiB | `php_strip_whitespace` | `<unknown>`                  |
+| 1.0% |       129 KiB |    30 | 4.31 KiB | `fread`                | `<unknown>`                  |
+| 0.5% |      72.4 KiB |   207 |    358 B | `sprintf`              | `<unknown>`                  |
+| 0.2% |      28.6 KiB |   583 |   50.3 B | `implode`              | `<unknown>`                  |
+| 0.2% |      27.1 KiB |    10 | 2.71 KiB | `proc_open`            | `<unknown>`                  |
+| 0.2% |      25.4 KiB |    26 |  1,000 B | `proc_get_status`      | `<unknown>`                  |
+| 0.2% |      24.2 KiB |     3 | 8.08 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
+| 0.2% |      23.7 KiB |    77 |    315 B | `getenv`               | `<unknown>`                  |
+| 0.2% |      22.6 KiB |    92 |    252 B | `array_filter`         | `<unknown>`                  |
+| 0.1% |      19.7 KiB |   785 |   25.8 B | `strtr`                | `<unknown>`                  |
+| 0.1% |      19.2 KiB |   241 |   81.5 B | `dirname`              | `<unknown>`                  |
+| 0.1% |      19.1 KiB |    89 |    220 B | `preg_split`           | `<unknown>`                  |
+| 0.1% |      16.5 KiB |    18 |    936 B | `stream_get_contents`  | `<unknown>`                  |
+| 0.1% |      16.3 KiB |     1 | 16.3 KiB | `ob_start`             | `<unknown>`                  |
 
 ###### Ours
 
-|     % | Memory growth | Function                                                          | Location                                                 |
-| ----: | ------------: | ----------------------------------------------------------------- | -------------------------------------------------------- |
-|  0.2% |      26.4 KiB | `Composer\Util\Filesystem->normalizePath`                         | `./src/Composer/Util/Filesystem.php:574`                 |
-|  0.1% |        18 KiB | `Composer\Util\ErrorHandler::handle`                              | `./src/Composer/Util/ErrorHandler.php:38`                |
-|  0.1% |        10 KiB | `include`                                                         | `./src/Composer/Package/RootPackage.php:1`               |
-|  0.1% |      9.53 KiB | `include`                                                         | `./src/Composer/Command/ProhibitsCommand.php:1`          |
-|  0.1% |      9.05 KiB | `include`                                                         | `./src/Composer/Command/RequireCommand.php:1`            |
-|  0.1% |      9.03 KiB | `include`                                                         | `./src/Composer/Command/DependsCommand.php:1`            |
-|  0.1% |      8.84 KiB | `include`                                                         | `./src/Composer/Package/CompletePackage.php:1`           |
-|  0.1% |      8.77 KiB | `include`                                                         | `./src/Composer/Command/InitCommand.php:1`               |
-|  0.1% |      8.41 KiB | `Composer\Factory->createComposer`                                | `./src/Composer/Factory.php:284`                         |
-|  0.1% |      8.24 KiB | `include`                                                         | `./src/Composer/Command/ShowCommand.php:1`               |
-|  0.1% |      7.78 KiB | `Composer\Util\Filesystem->isAbsolutePath`                        | `./src/Composer/Util/Filesystem.php:542`                 |
-|  0.1% |      7.73 KiB | `include`                                                         | `./src/Composer/Console/Application.php:1`               |
-|  0.1% |      6.94 KiB | `include`                                                         | `./src/Composer/Package/CompletePackageInterface.php:1`  |
-|  0.1% |      6.91 KiB | `include`                                                         | `./src/Composer/Package/RootPackageInterface.php:1`      |
-| <0.1% |      6.41 KiB | `Composer\Util\Platform::getEnv`                                  | `./src/Composer/Util/Platform.php:62`                    |
-| <0.1% |      6.34 KiB | `Composer\EventDispatcher\EventDispatcher->getListeners`          | `./src/Composer/EventDispatcher/EventDispatcher.php:535` |
-| <0.1% |      5.72 KiB | `Composer\Config->setSourceOfConfigValue`                         | `./src/Composer/Config.php:487`                          |
-| <0.1% |      4.66 KiB | `Composer\Util\ProcessExecutor->runProcess`                       | `./src/Composer/Util/ProcessExecutor.php:110`            |
-| <0.1% |      4.22 KiB | `Composer\EventDispatcher\EventDispatcher->getCallbackIdentifier` | `./src/Composer/EventDispatcher/EventDispatcher.php:667` |
-| <0.1% |      3.98 KiB | `include`                                                         | `./src/Composer/Command/HomeCommand.php:1`               |
+|     % | Memory growth | Calls |     Mean | Function                                                          | Location                                                 |
+| ----: | ------------: | ----: | -------: | ----------------------------------------------------------------- | -------------------------------------------------------- |
+|  0.2% |      26.4 KiB |   173 |    156 B | `Composer\Util\Filesystem->normalizePath`                         | `./src/Composer/Util/Filesystem.php:574`                 |
+|  0.1% |        18 KiB |    55 |    334 B | `Composer\Util\ErrorHandler::handle`                              | `./src/Composer/Util/ErrorHandler.php:38`                |
+|  0.1% |        10 KiB |     1 |   10 KiB | `include`                                                         | `./src/Composer/Package/RootPackage.php:1`               |
+|  0.1% |      9.53 KiB |     1 | 9.53 KiB | `include`                                                         | `./src/Composer/Command/ProhibitsCommand.php:1`          |
+|  0.1% |      9.05 KiB |     1 | 9.05 KiB | `include`                                                         | `./src/Composer/Command/RequireCommand.php:1`            |
+|  0.1% |      9.03 KiB |     1 | 9.03 KiB | `include`                                                         | `./src/Composer/Command/DependsCommand.php:1`            |
+|  0.1% |      8.84 KiB |     1 | 8.84 KiB | `include`                                                         | `./src/Composer/Package/CompletePackage.php:1`           |
+|  0.1% |      8.77 KiB |     1 | 8.77 KiB | `include`                                                         | `./src/Composer/Command/InitCommand.php:1`               |
+|  0.1% |      8.41 KiB |     2 |  4.2 KiB | `Composer\Factory->createComposer`                                | `./src/Composer/Factory.php:284`                         |
+|  0.1% |      8.24 KiB |     1 | 8.24 KiB | `include`                                                         | `./src/Composer/Command/ShowCommand.php:1`               |
+|  0.1% |      7.78 KiB |   171 |   46.6 B | `Composer\Util\Filesystem->isAbsolutePath`                        | `./src/Composer/Util/Filesystem.php:542`                 |
+|  0.1% |      7.73 KiB |     1 | 7.73 KiB | `include`                                                         | `./src/Composer/Console/Application.php:1`               |
+|  0.1% |      6.94 KiB |     1 | 6.94 KiB | `include`                                                         | `./src/Composer/Package/CompletePackageInterface.php:1`  |
+|  0.1% |      6.91 KiB |     1 | 6.91 KiB | `include`                                                         | `./src/Composer/Package/RootPackageInterface.php:1`      |
+| <0.1% |      6.41 KiB |    55 |    119 B | `Composer\Util\Platform::getEnv`                                  | `./src/Composer/Util/Platform.php:62`                    |
+| <0.1% |      6.34 KiB |     5 | 1.27 KiB | `Composer\EventDispatcher\EventDispatcher->getListeners`          | `./src/Composer/EventDispatcher/EventDispatcher.php:535` |
+| <0.1% |      5.72 KiB |    64 |   91.5 B | `Composer\Config->setSourceOfConfigValue`                         | `./src/Composer/Config.php:487`                          |
+| <0.1% |      4.66 KiB |     8 |    597 B | `Composer\Util\ProcessExecutor->runProcess`                       | `./src/Composer/Util/ProcessExecutor.php:110`            |
+| <0.1% |      4.22 KiB |    15 |    288 B | `Composer\EventDispatcher\EventDispatcher->getCallbackIdentifier` | `./src/Composer/EventDispatcher/EventDispatcher.php:667` |
+| <0.1% |      3.98 KiB |     1 | 3.98 KiB | `include`                                                         | `./src/Composer/Command/HomeCommand.php:1`               |
 
 #### Total memory growth
 
-Functions with the most memory growth within the function and its callees, excluding recursive calls.
+Functions with the most memory growth within the function and its callees, excluding recursive calls. Means divide by every call, including recursive ones.
 
-|     % | Memory growth | Function                                                  | Location                                                              |
-| ----: | ------------: | --------------------------------------------------------- | --------------------------------------------------------------------- |
-| 73.6% |      9.53 MiB | `{main}`                                                  | `./bin/composer:1`                                                    |
-| 68.6% |      8.89 MiB | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                               |
-| 67.9% |      8.79 MiB | `(anonymous)`                                             | `./vendor/composer/ClassLoader.php:575`                               |
-| 65.7% |      8.52 MiB | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`                          |
-| 63.7% |      8.25 MiB | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                        |
-| 62.5% |      8.09 MiB | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`                          |
-| 40.7% |      5.27 MiB | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                        |
-| 40.2% |      5.21 MiB | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                    |
-| 40.1% |      5.19 MiB | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                        |
-| 37.8% |       4.9 MiB | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                                      |
-| 37.7% |      4.88 MiB | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`                          |
-| 37.7% |      4.88 MiB | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                                      |
-| 37.6% |      4.87 MiB | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`                          |
-| 37.6% |      4.87 MiB | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`                          |
-| 19.6% |      2.53 MiB | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                        |
-| 19.4% |      2.52 MiB | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                       |
-| 19.2% |      2.48 MiB | `Composer\Console\Application->getDefaultCommands`        | `./src/Composer/Console/Application.php:598`                          |
-|  9.7% |      1.26 MiB | `Composer\Package\Loader\RootPackageLoader->load`         | `./src/Composer/Package/Loader/RootPackageLoader.php:74`              |
-|  6.0% |       799 KiB | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104` |
-|  6.0% |       797 KiB | `Composer\Factory::createHttpDownloader`                  | `./src/Composer/Factory.php:639`                                      |
+|     % | Memory growth | Calls |     Mean | Function                                                  | Location                                                              |
+| ----: | ------------: | ----: | -------: | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| 73.6% |      9.53 MiB |     — |        — | `{main}`                                                  | `./bin/composer:1`                                                    |
+| 68.6% |      8.89 MiB |   230 | 39.6 KiB | `Composer\Autoload\ClassLoader->loadClass`                | `./vendor/composer/ClassLoader.php:423`                               |
+| 67.9% |      8.79 MiB |   229 | 39.3 KiB | `(anonymous)`                                             | `./vendor/composer/ClassLoader.php:575`                               |
+| 65.7% |      8.52 MiB |     1 | 8.52 MiB | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`                          |
+| 63.7% |      8.25 MiB |     1 | 8.25 MiB | `Symfony\Component\Console\Application->run`              | `./vendor/symfony/console/Application.php:137`                        |
+| 62.5% |      8.09 MiB |     1 | 8.09 MiB | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`                          |
+| 40.7% |      5.27 MiB |     1 | 5.27 MiB | `Symfony\Component\Console\Application->doRun`            | `./vendor/symfony/console/Application.php:220`                        |
+| 40.2% |      5.21 MiB |     1 | 5.21 MiB | `Symfony\Component\Console\Command\Command->run`          | `./vendor/symfony/console/Command/Command.php:250`                    |
+| 40.1% |      5.19 MiB |     1 | 5.19 MiB | `Symfony\Component\Console\Application->doRunCommand`     | `./vendor/symfony/console/Application.php:990`                        |
+| 37.8% |       4.9 MiB |     2 | 2.45 MiB | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                                      |
+| 37.7% |      4.88 MiB |     1 | 4.88 MiB | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`                          |
+| 37.7% |      4.88 MiB |     1 | 4.88 MiB | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                                      |
+| 37.6% |      4.87 MiB |     1 | 4.87 MiB | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`                          |
+| 37.6% |      4.87 MiB |     1 | 4.87 MiB | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`                          |
+| 19.6% |      2.53 MiB |     3 |  865 KiB | `Symfony\Component\Console\Application->find`             | `./vendor/symfony/console/Application.php:671`                        |
+| 19.4% |      2.52 MiB |   148 | 17.4 KiB | `Symfony\Component\Console\Application->init`             | `./vendor/symfony/console/Application.php:1290`                       |
+| 19.2% |      2.48 MiB |     1 | 2.48 MiB | `Composer\Console\Application->getDefaultCommands`        | `./src/Composer/Console/Application.php:598`                          |
+|  9.7% |      1.26 MiB |     1 | 1.26 MiB | `Composer\Package\Loader\RootPackageLoader->load`         | `./src/Composer/Package/Loader/RootPackageLoader.php:74`              |
+|  6.0% |       799 KiB |     1 |  799 KiB | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths` | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104` |
+|  6.0% |       797 KiB |     1 |  797 KiB | `Composer\Factory::createHttpDownloader`                  | `./src/Composer/Factory.php:639`                                      |
 
 ##### Categories
 
@@ -1179,78 +1179,78 @@ Categories accounting for at least 1.0% of self memory growth.
 
 ###### Third-party
 
-|     % | Memory growth | Function                                                                | Location                                                                                |
-| ----: | ------------: | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 68.6% |      8.89 MiB | `Composer\Autoload\ClassLoader->loadClass`                              | `./vendor/composer/ClassLoader.php:423`                                                 |
-| 67.9% |      8.79 MiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                                 |
-| 63.7% |      8.25 MiB | `Symfony\Component\Console\Application->run`                            | `./vendor/symfony/console/Application.php:137`                                          |
-| 40.7% |      5.27 MiB | `Symfony\Component\Console\Application->doRun`                          | `./vendor/symfony/console/Application.php:220`                                          |
-| 40.2% |      5.21 MiB | `Symfony\Component\Console\Command\Command->run`                        | `./vendor/symfony/console/Command/Command.php:250`                                      |
-| 40.1% |      5.19 MiB | `Symfony\Component\Console\Application->doRunCommand`                   | `./vendor/symfony/console/Application.php:990`                                          |
-| 19.6% |      2.53 MiB | `Symfony\Component\Console\Application->find`                           | `./vendor/symfony/console/Application.php:671`                                          |
-| 19.4% |      2.52 MiB | `Symfony\Component\Console\Application->init`                           | `./vendor/symfony/console/Application.php:1290`                                         |
-|  6.0% |       799 KiB | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths`               | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                   |
-|  4.9% |       654 KiB | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                                |
-|  4.8% |       638 KiB | `JsonSchema\Validator->check`                                           | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`                    |
-|  4.8% |       638 KiB | `JsonSchema\Validator->validate`                                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
-|  4.7% |       625 KiB | `Composer\Pcre\Preg::matchStrictGroups`                                 | `./vendor/composer/pcre/src/Preg.php:52`                                                |
-|  4.1% |       547 KiB | `JsonSchema\Constraints\Constraint->checkUndefined`                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
-|  4.1% |       547 KiB | `JsonSchema\Constraints\SchemaConstraint->check`                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
-|  3.7% |       486 KiB | `Composer\ClassMapGenerator\PhpFileParser::findClasses`                 | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                        |
-|  3.6% |       473 KiB | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                               |
-|  2.8% |       375 KiB | `Composer\Pcre\Preg::isMatchStrictGroups`                               | `./vendor/composer/pcre/src/Preg.php:304`                                               |
-|  2.8% |       375 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`                    |
-|  2.8% |       374 KiB | `Symfony\Component\Console\Command\Command->__construct`                | `./vendor/symfony/console/Command/Command.php:99`                                       |
+|     % | Memory growth | Calls |     Mean | Function                                                                | Location                                                                                |
+| ----: | ------------: | ----: | -------: | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 68.6% |      8.89 MiB |   230 | 39.6 KiB | `Composer\Autoload\ClassLoader->loadClass`                              | `./vendor/composer/ClassLoader.php:423`                                                 |
+| 67.9% |      8.79 MiB |   229 | 39.3 KiB | `(anonymous)`                                                           | `./vendor/composer/ClassLoader.php:575`                                                 |
+| 63.7% |      8.25 MiB |     1 | 8.25 MiB | `Symfony\Component\Console\Application->run`                            | `./vendor/symfony/console/Application.php:137`                                          |
+| 40.7% |      5.27 MiB |     1 | 5.27 MiB | `Symfony\Component\Console\Application->doRun`                          | `./vendor/symfony/console/Application.php:220`                                          |
+| 40.2% |      5.21 MiB |     1 | 5.21 MiB | `Symfony\Component\Console\Command\Command->run`                        | `./vendor/symfony/console/Command/Command.php:250`                                      |
+| 40.1% |      5.19 MiB |     1 | 5.19 MiB | `Symfony\Component\Console\Application->doRunCommand`                   | `./vendor/symfony/console/Application.php:990`                                          |
+| 19.6% |      2.53 MiB |     3 |  865 KiB | `Symfony\Component\Console\Application->find`                           | `./vendor/symfony/console/Application.php:671`                                          |
+| 19.4% |      2.52 MiB |   148 | 17.4 KiB | `Symfony\Component\Console\Application->init`                           | `./vendor/symfony/console/Application.php:1290`                                         |
+|  6.0% |       799 KiB |     1 |  799 KiB | `Composer\ClassMapGenerator\ClassMapGenerator->scanPaths`               | `./vendor/composer/class-map-generator/src/ClassMapGenerator.php:104`                   |
+|  4.9% |       654 KiB | 2,322 |    288 B | `Composer\Pcre\Preg::match`                                             | `./vendor/composer/pcre/src/Preg.php:29`                                                |
+|  4.8% |       638 KiB |     1 |  638 KiB | `JsonSchema\Validator->check`                                           | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:76`                    |
+|  4.8% |       638 KiB |     1 |  638 KiB | `JsonSchema\Validator->validate`                                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php:39`                    |
+|  4.7% |       625 KiB | 2,084 |    307 B | `Composer\Pcre\Preg::matchStrictGroups`                                 | `./vendor/composer/pcre/src/Preg.php:52`                                                |
+|  4.1% |       547 KiB |    45 | 12.2 KiB | `JsonSchema\Constraints\Constraint->checkUndefined`                     | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php:119`      |
+|  4.1% |       547 KiB |     1 |  547 KiB | `JsonSchema\Constraints\SchemaConstraint->check`                        | `./vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php:31` |
+|  3.7% |       486 KiB |    41 | 11.9 KiB | `Composer\ClassMapGenerator\PhpFileParser::findClasses`                 | `./vendor/composer/class-map-generator/src/PhpFileParser.php:29`                        |
+|  3.6% |       473 KiB | 2,322 |    208 B | `Composer\Pcre\Preg::pregMatch`                                         | `./vendor/composer/pcre/src/Preg.php:427`                                               |
+|  2.8% |       375 KiB | 2,084 |    184 B | `Composer\Pcre\Preg::isMatchStrictGroups`                               | `./vendor/composer/pcre/src/Preg.php:304`                                               |
+|  2.8% |       375 KiB |    44 | 8.52 KiB | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator->current` | `./vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php:62`                    |
+|  2.8% |       374 KiB |    34 |   11 KiB | `Symfony\Component\Console\Command\Command->__construct`                | `./vendor/symfony/console/Command/Command.php:99`                                       |
 
 ###### Standard library
 
-|    % | Memory growth | Function               | Location                     |
-| ---: | ------------: | ---------------------- | ---------------------------- |
-| 3.2% |       424 KiB | `next`                 | `FilterIterator`             |
-| 3.1% |       406 KiB | `preg_match`           | `<unknown>`                  |
-| 2.1% |       277 KiB | `file_get_contents`    | `<unknown>`                  |
-| 1.8% |       240 KiB | `json_decode`          | `<unknown>`                  |
-| 1.6% |       211 KiB | `preg_match_all`       | `<unknown>`                  |
-| 1.1% |       149 KiB | `explode`              | `<unknown>`                  |
-| 1.0% |       139 KiB | `substr`               | `<unknown>`                  |
-| 1.0% |       134 KiB | `php_strip_whitespace` | `<unknown>`                  |
-| 1.0% |       129 KiB | `fread`                | `<unknown>`                  |
-| 0.5% |      72.4 KiB | `sprintf`              | `<unknown>`                  |
-| 0.3% |      43.3 KiB | `rewind`               | `FilterIterator`             |
-| 0.2% |      28.6 KiB | `implode`              | `<unknown>`                  |
-| 0.2% |      27.1 KiB | `proc_open`            | `<unknown>`                  |
-| 0.2% |      25.4 KiB | `proc_get_status`      | `<unknown>`                  |
-| 0.2% |      25.2 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
-| 0.2% |      23.7 KiB | `getenv`               | `<unknown>`                  |
-| 0.2% |      22.6 KiB | `array_filter`         | `<unknown>`                  |
-| 0.1% |      19.7 KiB | `strtr`                | `<unknown>`                  |
-| 0.1% |      19.2 KiB | `dirname`              | `<unknown>`                  |
-| 0.1% |      19.1 KiB | `preg_split`           | `<unknown>`                  |
+|    % | Memory growth | Calls |     Mean | Function               | Location                     |
+| ---: | ------------: | ----: | -------: | ---------------------- | ---------------------------- |
+| 3.2% |       424 KiB |   167 | 2.54 KiB | `next`                 | `FilterIterator`             |
+| 3.1% |       406 KiB | 2,504 |    166 B | `preg_match`           | `<unknown>`                  |
+| 2.1% |       277 KiB |    13 | 21.3 KiB | `file_get_contents`    | `<unknown>`                  |
+| 1.8% |       240 KiB |     5 |   48 KiB | `json_decode`          | `<unknown>`                  |
+| 1.6% |       211 KiB |   132 |  1.6 KiB | `preg_match_all`       | `<unknown>`                  |
+| 1.1% |       149 KiB |   469 |    326 B | `explode`              | `<unknown>`                  |
+| 1.0% |       139 KiB | 2,861 |   49.8 B | `substr`               | `<unknown>`                  |
+| 1.0% |       134 KiB |    41 | 3.26 KiB | `php_strip_whitespace` | `<unknown>`                  |
+| 1.0% |       129 KiB |    30 | 4.31 KiB | `fread`                | `<unknown>`                  |
+| 0.5% |      72.4 KiB |   207 |    358 B | `sprintf`              | `<unknown>`                  |
+| 0.3% |      43.3 KiB |     7 | 6.18 KiB | `rewind`               | `FilterIterator`             |
+| 0.2% |      28.6 KiB |   583 |   50.3 B | `implode`              | `<unknown>`                  |
+| 0.2% |      27.1 KiB |    10 | 2.71 KiB | `proc_open`            | `<unknown>`                  |
+| 0.2% |      25.4 KiB |    26 |  1,000 B | `proc_get_status`      | `<unknown>`                  |
+| 0.2% |      25.2 KiB |     3 | 8.39 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
+| 0.2% |      23.7 KiB |    77 |    315 B | `getenv`               | `<unknown>`                  |
+| 0.2% |      22.6 KiB |    92 |    252 B | `array_filter`         | `<unknown>`                  |
+| 0.1% |      19.7 KiB |   785 |   25.8 B | `strtr`                | `<unknown>`                  |
+| 0.1% |      19.2 KiB |   241 |   81.5 B | `dirname`              | `<unknown>`                  |
+| 0.1% |      19.1 KiB |    89 |    220 B | `preg_split`           | `<unknown>`                  |
 
 ###### Ours
 
-|     % | Memory growth | Function                                                  | Location                                                 |
-| ----: | ------------: | --------------------------------------------------------- | -------------------------------------------------------- |
-| 73.6% |      9.53 MiB | `{main}`                                                  | `./bin/composer:1`                                       |
-| 65.7% |      8.52 MiB | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`             |
-| 62.5% |      8.09 MiB | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`             |
-| 37.8% |       4.9 MiB | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                         |
-| 37.7% |      4.88 MiB | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`             |
-| 37.7% |      4.88 MiB | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                         |
-| 37.6% |      4.87 MiB | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`             |
-| 37.6% |      4.87 MiB | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`             |
-| 19.2% |      2.48 MiB | `Composer\Console\Application->getDefaultCommands`        | `./src/Composer/Console/Application.php:598`             |
-|  9.7% |      1.26 MiB | `Composer\Package\Loader\RootPackageLoader->load`         | `./src/Composer/Package/Loader/RootPackageLoader.php:74` |
-|  6.0% |       797 KiB | `Composer\Factory::createHttpDownloader`                  | `./src/Composer/Factory.php:639`                         |
-|  5.9% |       777 KiB | `Composer\Json\JsonFile->validateSchema`                  | `./src/Composer/Json/JsonFile.php:201`                   |
-|  5.8% |       776 KiB | `Composer\Json\JsonFile::validateJsonSchema`              | `./src/Composer/Json/JsonFile.php:227`                   |
-|  5.0% |       662 KiB | `Composer\Util\HttpDownloader->__construct`               | `./src/Composer/Util/HttpDownloader.php:69`              |
-|  4.8% |       633 KiB | `Composer\Factory->createDownloadManager`                 | `./src/Composer/Factory.php:506`                         |
-|  3.5% |       458 KiB | `Composer\Autoload\AutoloadGenerator->dump`               | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
-|  3.2% |       422 KiB | `Composer\Repository\RepositoryManager->createRepository` | `./src/Composer/Repository/RepositoryManager.php:124`    |
-|  3.2% |       421 KiB | `Composer\Repository\RepositoryFactory::createRepos`      | `./src/Composer/Repository/RepositoryFactory.php:152`    |
-|  3.2% |       421 KiB | `Composer\Repository\RepositoryFactory::defaultRepos`     | `./src/Composer/Repository/RepositoryFactory.php:80`     |
-|  3.0% |       401 KiB | `Composer\Package\Version\VersionGuesser->guessVersion`   | `./src/Composer/Package/Version/VersionGuesser.php:66`   |
+|     % | Memory growth | Calls |     Mean | Function                                                  | Location                                                 |
+| ----: | ------------: | ----: | -------: | --------------------------------------------------------- | -------------------------------------------------------- |
+| 73.6% |      9.53 MiB |     — |        — | `{main}`                                                  | `./bin/composer:1`                                       |
+| 65.7% |      8.52 MiB |     1 | 8.52 MiB | `Composer\Console\Application->run`                       | `./src/Composer/Console/Application.php:142`             |
+| 62.5% |      8.09 MiB |     1 | 8.09 MiB | `Composer\Console\Application->doRun`                     | `./src/Composer/Console/Application.php:151`             |
+| 37.8% |       4.9 MiB |     2 | 2.45 MiB | `Composer\Factory->createComposer`                        | `./src/Composer/Factory.php:284`                         |
+| 37.7% |      4.88 MiB |     1 | 4.88 MiB | `Composer\Command\BaseCommand->initialize`                | `./src/Composer/Command/BaseCommand.php:221`             |
+| 37.7% |      4.88 MiB |     1 | 4.88 MiB | `Composer\Factory::create`                                | `./src/Composer/Factory.php:617`                         |
+| 37.6% |      4.87 MiB |     1 | 4.87 MiB | `Composer\Command\BaseCommand->tryComposer`               | `./src/Composer/Command/BaseCommand.php:122`             |
+| 37.6% |      4.87 MiB |     1 | 4.87 MiB | `Composer\Console\Application->getComposer`               | `./src/Composer/Console/Application.php:539`             |
+| 19.2% |      2.48 MiB |     1 | 2.48 MiB | `Composer\Console\Application->getDefaultCommands`        | `./src/Composer/Console/Application.php:598`             |
+|  9.7% |      1.26 MiB |     1 | 1.26 MiB | `Composer\Package\Loader\RootPackageLoader->load`         | `./src/Composer/Package/Loader/RootPackageLoader.php:74` |
+|  6.0% |       797 KiB |     1 |  797 KiB | `Composer\Factory::createHttpDownloader`                  | `./src/Composer/Factory.php:639`                         |
+|  5.9% |       777 KiB |     1 |  777 KiB | `Composer\Json\JsonFile->validateSchema`                  | `./src/Composer/Json/JsonFile.php:201`                   |
+|  5.8% |       776 KiB |     1 |  776 KiB | `Composer\Json\JsonFile::validateJsonSchema`              | `./src/Composer/Json/JsonFile.php:227`                   |
+|  5.0% |       662 KiB |     1 |  662 KiB | `Composer\Util\HttpDownloader->__construct`               | `./src/Composer/Util/HttpDownloader.php:69`              |
+|  4.8% |       633 KiB |     1 |  633 KiB | `Composer\Factory->createDownloadManager`                 | `./src/Composer/Factory.php:506`                         |
+|  3.5% |       458 KiB |     1 |  458 KiB | `Composer\Autoload\AutoloadGenerator->dump`               | `./src/Composer/Autoload/AutoloadGenerator.php:176`      |
+|  3.2% |       422 KiB |     1 |  422 KiB | `Composer\Repository\RepositoryManager->createRepository` | `./src/Composer/Repository/RepositoryManager.php:124`    |
+|  3.2% |       421 KiB |     1 |  421 KiB | `Composer\Repository\RepositoryFactory::createRepos`      | `./src/Composer/Repository/RepositoryFactory.php:152`    |
+|  3.2% |       421 KiB |     1 |  421 KiB | `Composer\Repository\RepositoryFactory::defaultRepos`     | `./src/Composer/Repository/RepositoryFactory.php:80`     |
+|  3.0% |       401 KiB |     1 |  401 KiB | `Composer\Package\Version\VersionGuesser->guessVersion`   | `./src/Composer/Package/Version/VersionGuesser.php:66`   |
 
 ##### Callers
 

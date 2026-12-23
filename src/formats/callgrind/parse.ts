@@ -31,6 +31,9 @@ type CallgrindFunction = {
   file: string
   object: string
   selfValues: number[]
+
+  /** Every call to the function, including those it makes itself. */
+  callCount: number
   lineToValues: Map<number, number[]>
 
   /** Each other file code was inlined from, to its lines' self costs. */
@@ -462,6 +465,9 @@ export class CallgrindProfileBuilder {
       this.#callFile ?? this.#costFile,
       pendingCall.calleeName,
     )
+    // Valgrind on ARM64 records a jump within a function as a call from the
+    // function to itself, see https://bugs.kde.org/show_bug.cgi?id=529455.
+    callee.callCount += pendingCall.callCount
     // Callgrind folds recursion into a function's own costs, so a direct
     // self-call arc's inclusive cost is already counted in them. Keeping it
     // would double count.
@@ -491,6 +497,7 @@ export class CallgrindProfileBuilder {
         file,
         object,
         selfValues: [],
+        callCount: 0,
         lineToValues: new Map(),
         fileToInlinedLineToValues: new Map(),
         calleeToCalls: new Map(),
@@ -945,6 +952,7 @@ const UNKNOWN = `???`
 
 const callGraphFunction = (func: CallgrindFunction): CallGraphFunction => ({
   selfValues: func.selfValues,
+  callCount: func.callCount,
   lineToValues: func.lineToValues,
   ...(func.fileToInlinedLineToValues.size > 0
     ? { inlinedLines: inlinedLinesOf(func) }

@@ -37,6 +37,7 @@ import {
   functionMatchers,
   isZeroTotal,
   selfValueOf,
+  showsCountBesideMetric,
   totalValueOf,
 } from '../function/index.ts'
 import type {
@@ -130,6 +131,7 @@ export const formatCallStackProfile = (
                   functions,
                   matchers,
                   measure,
+                  columnsOf: functionColumns,
                   neighborColumnsOf: functionColumns,
                 }),
                 formatHottestCallStacks(
@@ -391,6 +393,10 @@ const FUNCTION_RANKING: FunctionRanking<AggregatedCallStackProfileFunction> = {
   ],
   totalDescriptionOf: metric =>
     phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
+  totalValuesSentenceOf: measure =>
+    showsCountBesideMetric(measure)
+      ? `Every value includes callees.`
+      : undefined,
 }
 
 /**

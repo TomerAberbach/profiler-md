@@ -7,7 +7,10 @@ import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import { compareSourceLocations } from '../../location.ts'
 import type { SourceLocation } from '../../location.ts'
-import type { FunctionEntry } from '../../options.ts'
+import type {
+  FormattingProfileToMdOptions,
+  FunctionEntry,
+} from '../../options.ts'
 import type { FunctionCategory } from '../category-sets.ts'
 import { subsectionCategories } from '../category.ts'
 import {
@@ -35,18 +38,20 @@ import {
   FUNCTION_NOUN,
   selectLargestChanges,
 } from '../ranking.ts'
+import type { Table } from '../table.ts'
 import { formatRows, showsEntity } from '../view.ts'
 import type { View } from '../view.ts'
 import { selfValueOf, totalValueOf } from './measure.ts'
-import type { DiffMeasure, FunctionMetrics, Measure } from './measure.ts'
+import type {
+  DiffMeasure,
+  FunctionMetrics,
+  Measure,
+  MeasureColumns,
+} from './measure.ts'
 import { formatNeighbors } from './neighbors.ts'
 import type { NeighborColumnsOf, Neighbors } from './neighbors.ts'
-import {
-  formatFunctionName,
-  functionColumns,
-  lineColumns,
-  showsCountBesideMetric,
-} from './table.ts'
+import { formatFunctionName, lineColumns } from './table.ts'
+import type { MeasureRow } from './table.ts'
 
 export type FunctionRanking<Func> = {
   /** The neighbors each function's self value is attributed to. */
@@ -57,6 +62,12 @@ export type FunctionRanking<Func> = {
 
   /** What a total value of {@link metric} measures. */
   totalDescriptionOf: (metric: Metric) => Phrase
+
+  /**
+   * A sentence about the columns beside a total value, which its description
+   * omits.
+   */
+  totalValuesSentenceOf: (measure: MeasureColumns) => Phrase | undefined
 }
 
 type RankedFunction = DeepReadonly<FunctionEntry> &
@@ -83,6 +94,11 @@ type FunctionSection<Func> = {
   functions: readonly RankedFunctionDiff<Func>[]
   matchers: FunctionMatchers
   measure: DiffMeasure
+  columnsOf: (
+    measure: MeasureColumns,
+    entity: string,
+    options: FormattingProfileToMdOptions,
+  ) => Table<MeasureRow & { func: Func }>
   neighborColumnsOf: NeighborColumnsOf<Func>
 }
 
@@ -143,15 +159,14 @@ type FunctionDirection<Func> = {
   neighbors: readonly Neighbors<Func>[]
   valueOf: (measure: Measure, func: RankedFunction) => number
   countOf: (func: RankedFunction) => number
-
-  /** What a count beside the metric includes, which its description omits. */
-  countSentence?: Phrase
+  valuesSentenceOf?: (measure: MeasureColumns) => Phrase | undefined
 }
 
 const directionsOf = <Func>({
   selfNeighbors,
   totalNeighbors,
   totalDescriptionOf,
+  totalValuesSentenceOf,
 }: FunctionRanking<Func>): FunctionDirection<Func>[] => [
   {
     type: `self`,
@@ -166,25 +181,31 @@ const directionsOf = <Func>({
     neighbors: totalNeighbors,
     valueOf: totalValueOf,
     countOf: ({ totalCount = 0 }) => totalCount,
-    countSentence: `Every value includes callees.`,
+    valuesSentenceOf: totalValuesSentenceOf,
   },
 ]
 
 const formatDirectionFunctions = <Func extends RankedFunction>(
   view: View,
-  { functions, matchers, measure, neighborColumnsOf }: FunctionSection<Func>,
+  {
+    functions,
+    matchers,
+    measure,
+    columnsOf,
+    neighborColumnsOf,
+  }: FunctionSection<Func>,
   {
     type,
     descriptionOf,
     neighbors,
     valueOf,
     countOf,
-    countSentence,
+    valuesSentenceOf,
   }: FunctionDirection<Func>,
   categories: FunctionCategory[],
 ): Block => {
   const { metric } = measure
-  const columns = functionColumns(measure, `Function`, view.options)
+  const columns = columnsOf(measure, `Function`, view.options)
   const rowOf = (func: Func, side: keyof DiffSides) => ({
     func,
     value: valueOf(measure[side], func),
@@ -196,7 +217,7 @@ const formatDirectionFunctions = <Func extends RankedFunction>(
     title: phrasing`${capitalizeFirst(type)} ${phraseOf(metric, `columnNoun`)}`,
     nouns: FUNCTION_NOUN,
     description: descriptionOf(metric),
-    ...(showsCountBesideMetric(measure) && { valuesSentence: countSentence }),
+    valuesSentence: valuesSentenceOf?.(measure),
     improvement: metric.improvement,
     entities: functions,
     valueOf: (func: Func, side) => valueOf(measure[side], func),

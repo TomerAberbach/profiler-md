@@ -85,6 +85,13 @@ export type CallGraphFunction = {
   totalValues?: number[]
 
   /**
+   * The number of recorded calls to the function, including recursive ones. Omit
+   * it only where the function's incoming arcs sum to that number, which the
+   * aggregator then sums.
+   */
+  callCount?: number
+
+  /**
    * The self cost recorded at each 1-based line, which is an executing line
    * unless the origin's `selfCostLine` states otherwise.
    */

@@ -151,7 +151,7 @@ of any modality.
 | Term                     | Definition                                                                                                             | Aliases to avoid |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | **Arc**                  | A directed caller→callee record of the calls' count, and of their total cost where the profiler records one            | edge, call       |
-| **Call count**           | The number of calls an arc records                                                                                     | —                |
+| **Call count**           | The number of calls an arc records, or the number of calls to a function                                               | —                |
 | **Recursion cycle**      | A strongly connected component of the parsed call graph                                                                | —                |
 | **Runtime-inserted arc** | An arc an origin marks as coming from the runtime rather than the profiled program                                     | —                |
 | **Self cost line**       | The line a call graph records a function's self cost at, which is an executing line unless the origin states otherwise | —                |

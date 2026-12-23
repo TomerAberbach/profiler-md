@@ -190,6 +190,7 @@ class CallGraphBuilder {
     const functions = Array.from(this.#functions.frames, () => ({
       selfValues: zeros(),
       totalValues: zeros(),
+      callCount: 0,
       lineToValues: new Map<number, number[]>(),
       arcs: [] as CallGraphFunction[`arcs`],
     }))
@@ -204,7 +205,9 @@ class CallGraphBuilder {
     for (const calls of this.#calls) {
       const { caller, callee, callCount } = calls
       const values = metrics.map(metric => calls.values.get(metric) ?? 0)
-      const { selfValues, totalValues } = functions[callee.func]!
+      const calleeFunction = functions[callee.func]!
+      const { selfValues, totalValues } = calleeFunction
+      calleeFunction.callCount += callCount
       addTo(selfValues, values, 1)
       if (isOutermost(callee)) {
         addTo(totalValues, values, 1)

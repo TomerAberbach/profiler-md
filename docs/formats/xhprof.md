@@ -16,9 +16,9 @@ no lines but those of closures since PHP 8.4.
 
 ## Conversion
 
-A file converts to one call graph with a metric per recorded value. A file from
-the sampling mode converts to one profile, which shows sample counts and a call
-tree.
+A file converts to one call graph with a metric per recorded value, and shows
+each function's call count. A file from the sampling mode converts to one
+profile, which shows sample counts and a call tree.
 
 ## Reading the output
 

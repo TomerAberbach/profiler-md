@@ -137,10 +137,11 @@ describe(`parse`, () => {
     expect(graph!.functions).toStrictEqual([
       {
         selfValues: [],
+        callCount: 0,
         lineToValues: new Map(),
         arcs: [{ callee: 1, callCount: 5, totalValues: [10] }],
       },
-      { selfValues: [], lineToValues: new Map(), arcs: [] },
+      { selfValues: [], callCount: 5, lineToValues: new Map(), arcs: [] },
     ])
   })
 
@@ -161,6 +162,7 @@ describe(`parse`, () => {
     expect(graph!.functions).toStrictEqual([
       {
         selfValues: [40],
+        callCount: 0,
         lineToValues: new Map([
           [3, [10]],
           [2, [30]],
@@ -179,6 +181,7 @@ describe(`parse`, () => {
     expect(graph!.functions).toStrictEqual([
       {
         selfValues: [30],
+        callCount: 0,
         lineToValues: new Map([
           [1, [10]],
           [2, [20]],
@@ -232,10 +235,11 @@ describe(`parse`, () => {
     expect(graph!.functions).toStrictEqual([
       {
         selfValues: [10],
+        callCount: 0,
         lineToValues: new Map([[1, [10]]]),
         arcs: [{ callee: 1, callCount: 3, totalValues: [700] }],
       },
-      { selfValues: [], lineToValues: new Map(), arcs: [] },
+      { selfValues: [], callCount: 3, lineToValues: new Map(), arcs: [] },
     ])
   })
 
@@ -258,8 +262,18 @@ describe(`parse`, () => {
     )
 
     expect(graph!.functions).toStrictEqual([
-      { selfValues: [10], lineToValues: new Map([[1, [10]]]), arcs: [] },
-      { selfValues: [20], lineToValues: new Map([[2, [20]]]), arcs: [] },
+      {
+        selfValues: [10],
+        callCount: 0,
+        lineToValues: new Map([[1, [10]]]),
+        arcs: [],
+      },
+      {
+        selfValues: [20],
+        callCount: 0,
+        lineToValues: new Map([[2, [20]]]),
+        arcs: [],
+      },
     ])
   })
 })
@@ -466,18 +480,24 @@ describe(`convert`, () => {
         {
           '%': `64.7%`,
           Instructions: `550`,
+          Calls: `2`,
+          Mean: `275`,
           Function: `compress`,
           Location: `/src/compress.c`,
         },
         {
           '%': `17.6%`,
           Instructions: `150`,
+          Calls: `—`,
+          Mean: `—`,
           Function: `main`,
           Location: `/src/main.c`,
         },
         {
           '%': `17.6%`,
           Instructions: `150`,
+          Calls: `10`,
+          Mean: `15`,
           Function: `memcpy`,
           Location: `/usr/lib/libc.so.6`,
         },
@@ -590,6 +610,48 @@ describe(`convert`, () => {
     expect(calleesTables(md, `recur`)).toStrictEqual([])
   })
 
+  test(`counts a function's calls to itself`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      encodeLines([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 10`,
+        `cfn=recur`,
+        `calls=1 5`,
+        `1 100`,
+        `fn=recur`,
+        `5 100`,
+        `cfn=recur`,
+        `calls=3 5`,
+        `5 80`,
+      ]),
+      options,
+    )
+
+    expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+      [
+        {
+          '%': `90.9%`,
+          Instructions: `100`,
+          Calls: `4`,
+          Mean: `25`,
+          Function: `recur`,
+          Location: `/app/a.c`,
+        },
+        {
+          '%': `9.1%`,
+          Instructions: `10`,
+          Calls: `—`,
+          Mean: `—`,
+          Function: `main`,
+          Location: `/app/a.c`,
+        },
+      ],
+    ])
+  })
+
   test(`reads recursion levels Valgrind separated as one function`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
@@ -612,6 +674,8 @@ describe(`convert`, () => {
         {
           '%': `100.0%`,
           Instructions: `90`,
+          Calls: `1`,
+          Mean: `90`,
           Function: `work`,
           Location: `/app/a.c`,
         },

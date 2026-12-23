@@ -17,28 +17,28 @@ Paths starting with `./` or `../` are relative to `/src/black/src/`.
 
 Functions with the most time spent within the function body, excluding callees.
 
-|    % |    Time | Function                         | Location                           |
-| ---: | ------: | -------------------------------- | ---------------------------------- |
-| 7.0% |   1.37s | `_stringify_ast`                 | `./black/parsing.py:174`           |
-| 5.0% | 980.8ms | `_stringify_ast_with_new_parent` | `./black/parsing.py:166`           |
-| 4.7% | 930.3ms | `_addtoken`                      | `./blib2to3/pgen2/parse.py:290`    |
-| 4.7% | 913.2ms | `pre_order`                      | `./blib2to3/pytree.py:314`         |
-| 3.8% | 738.8ms | `pop`                            | `./blib2to3/pgen2/parse.py:398`    |
-| 3.4% | 659.5ms | `leaves`                         | `./blib2to3/pytree.py:221`         |
-| 2.7% | 538.3ms | `convert`                        | `./blib2to3/pytree.py:486`         |
-| 2.5% | 493.2ms | `append`                         | `./black/lines.py:63`              |
-| 2.5% | 489.9ms | `visit_default`                  | `./black/linegen.py:134`           |
-| 2.2% | 437.1ms | `generate_tokens`                | `./blib2to3/pgen2/tokenize.py:565` |
-| 2.2% | 430.4ms | `changed`                        | `./blib2to3/pytree.py:171`         |
-| 2.1% | 416.2ms | `append`                         | `<unknown>`                        |
-| 2.0% | 383.9ms | `push`                           | `./blib2to3/pgen2/parse.py:386`    |
-| 1.9% | 380.2ms | `visit`                          | `./black/nodes.py:163`             |
-| 1.9% | 368.0ms | `mark`                           | `./black/brackets.py:70`           |
-| 1.7% | 341.3ms | `len`                            | `<unknown>`                        |
-| 1.7% | 338.2ms | `isinstance`                     | `<unknown>`                        |
-| 1.7% | 329.5ms | `parse_tokens`                   | `./blib2to3/pgen2/driver.py:114`   |
-| 1.6% | 321.5ms | `prefix`                         | `./blib2to3/pytree.py:480`         |
-| 1.4% | 266.1ms | `get_features_used`              | `./black/__init__.py:1307`         |
+|    % |    Time |     Calls |    Mean | Function                         | Location                           |
+| ---: | ------: | --------: | ------: | -------------------------------- | ---------------------------------- |
+| 7.0% |   1.37s | 1,302,758 |   1.0µs | `_stringify_ast`                 | `./black/parsing.py:174`           |
+| 5.0% | 980.8ms | 1,107,184 |   0.9µs | `_stringify_ast_with_new_parent` | `./black/parsing.py:166`           |
+| 4.7% | 930.3ms |    78,271 |  11.9µs | `_addtoken`                      | `./blib2to3/pgen2/parse.py:290`    |
+| 4.7% | 913.2ms | 1,065,663 |   0.9µs | `pre_order`                      | `./blib2to3/pytree.py:314`         |
+| 3.8% | 738.8ms |   352,370 |   2.1µs | `pop`                            | `./blib2to3/pgen2/parse.py:398`    |
+| 3.4% | 659.5ms |   728,522 |   0.9µs | `leaves`                         | `./blib2to3/pytree.py:221`         |
+| 2.7% | 538.3ms |   430,641 |   1.3µs | `convert`                        | `./blib2to3/pytree.py:486`         |
+| 2.5% | 493.2ms |    96,059 |   5.1µs | `append`                         | `./black/lines.py:63`              |
+| 2.5% | 489.9ms |   172,187 |   2.8µs | `visit_default`                  | `./black/linegen.py:134`           |
+| 2.2% | 437.1ms |    87,191 |   5.0µs | `generate_tokens`                | `./blib2to3/pgen2/tokenize.py:565` |
+| 2.2% | 430.4ms |   381,743 |   1.1µs | `changed`                        | `./blib2to3/pytree.py:171`         |
+| 2.1% | 416.2ms | 1,018,338 |   0.4µs | `append`                         | `<unknown>`                        |
+| 2.0% | 383.9ms |   352,367 |   1.1µs | `push`                           | `./blib2to3/pgen2/parse.py:386`    |
+| 1.9% | 380.2ms |   217,805 |   1.7µs | `visit`                          | `./black/nodes.py:163`             |
+| 1.9% | 368.0ms |    86,695 |   4.2µs | `mark`                           | `./black/brackets.py:70`           |
+| 1.7% | 341.3ms |   865,089 |   0.4µs | `len`                            | `<unknown>`                        |
+| 1.7% | 338.2ms |   780,440 |   0.4µs | `isinstance`                     | `<unknown>`                        |
+| 1.7% | 329.5ms |         3 | 109.8ms | `parse_tokens`                   | `./blib2to3/pgen2/driver.py:114`   |
+| 1.6% | 321.5ms |   237,450 |   1.4µs | `prefix`                         | `./blib2to3/pytree.py:480`         |
+| 1.4% | 266.1ms |         3 |  88.7ms | `get_features_used`              | `./black/__init__.py:1307`         |
 
 #### Categories
 
@@ -46,105 +46,105 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Ours
 
-|    % |    Time | Function                         | Location                           |
-| ---: | ------: | -------------------------------- | ---------------------------------- |
-| 7.0% |   1.37s | `_stringify_ast`                 | `./black/parsing.py:174`           |
-| 5.0% | 980.8ms | `_stringify_ast_with_new_parent` | `./black/parsing.py:166`           |
-| 4.7% | 930.3ms | `_addtoken`                      | `./blib2to3/pgen2/parse.py:290`    |
-| 4.7% | 913.2ms | `pre_order`                      | `./blib2to3/pytree.py:314`         |
-| 3.8% | 738.8ms | `pop`                            | `./blib2to3/pgen2/parse.py:398`    |
-| 3.4% | 659.5ms | `leaves`                         | `./blib2to3/pytree.py:221`         |
-| 2.7% | 538.3ms | `convert`                        | `./blib2to3/pytree.py:486`         |
-| 2.5% | 493.2ms | `append`                         | `./black/lines.py:63`              |
-| 2.5% | 489.9ms | `visit_default`                  | `./black/linegen.py:134`           |
-| 2.2% | 437.1ms | `generate_tokens`                | `./blib2to3/pgen2/tokenize.py:565` |
-| 2.2% | 430.4ms | `changed`                        | `./blib2to3/pytree.py:171`         |
-| 2.0% | 383.9ms | `push`                           | `./blib2to3/pgen2/parse.py:386`    |
-| 1.9% | 380.2ms | `visit`                          | `./black/nodes.py:163`             |
-| 1.9% | 368.0ms | `mark`                           | `./black/brackets.py:70`           |
-| 1.7% | 329.5ms | `parse_tokens`                   | `./blib2to3/pgen2/driver.py:114`   |
-| 1.6% | 321.5ms | `prefix`                         | `./blib2to3/pytree.py:480`         |
-| 1.4% | 266.1ms | `get_features_used`              | `./black/__init__.py:1307`         |
-| 1.4% | 265.4ms | `normalize_trailing_prefix`      | `./black/comments.py:127`          |
-| 1.3% | 257.9ms | `generate_comments`              | `./black/comments.py:52`           |
-| 1.2% | 232.2ms | `visit_default`                  | `./black/nodes.py:187`             |
+|    % |    Time |     Calls |    Mean | Function                         | Location                           |
+| ---: | ------: | --------: | ------: | -------------------------------- | ---------------------------------- |
+| 7.0% |   1.37s | 1,302,758 |   1.0µs | `_stringify_ast`                 | `./black/parsing.py:174`           |
+| 5.0% | 980.8ms | 1,107,184 |   0.9µs | `_stringify_ast_with_new_parent` | `./black/parsing.py:166`           |
+| 4.7% | 930.3ms |    78,271 |  11.9µs | `_addtoken`                      | `./blib2to3/pgen2/parse.py:290`    |
+| 4.7% | 913.2ms | 1,065,663 |   0.9µs | `pre_order`                      | `./blib2to3/pytree.py:314`         |
+| 3.8% | 738.8ms |   352,370 |   2.1µs | `pop`                            | `./blib2to3/pgen2/parse.py:398`    |
+| 3.4% | 659.5ms |   728,522 |   0.9µs | `leaves`                         | `./blib2to3/pytree.py:221`         |
+| 2.7% | 538.3ms |   430,641 |   1.3µs | `convert`                        | `./blib2to3/pytree.py:486`         |
+| 2.5% | 493.2ms |    96,059 |   5.1µs | `append`                         | `./black/lines.py:63`              |
+| 2.5% | 489.9ms |   172,187 |   2.8µs | `visit_default`                  | `./black/linegen.py:134`           |
+| 2.2% | 437.1ms |    87,191 |   5.0µs | `generate_tokens`                | `./blib2to3/pgen2/tokenize.py:565` |
+| 2.2% | 430.4ms |   381,743 |   1.1µs | `changed`                        | `./blib2to3/pytree.py:171`         |
+| 2.0% | 383.9ms |   352,367 |   1.1µs | `push`                           | `./blib2to3/pgen2/parse.py:386`    |
+| 1.9% | 380.2ms |   217,805 |   1.7µs | `visit`                          | `./black/nodes.py:163`             |
+| 1.9% | 368.0ms |    86,695 |   4.2µs | `mark`                           | `./black/brackets.py:70`           |
+| 1.7% | 329.5ms |         3 | 109.8ms | `parse_tokens`                   | `./blib2to3/pgen2/driver.py:114`   |
+| 1.6% | 321.5ms |   237,450 |   1.4µs | `prefix`                         | `./blib2to3/pytree.py:480`         |
+| 1.4% | 266.1ms |         3 |  88.7ms | `get_features_used`              | `./black/__init__.py:1307`         |
+| 1.4% | 265.4ms |    91,763 |   2.9µs | `normalize_trailing_prefix`      | `./black/comments.py:127`          |
+| 1.3% | 257.9ms |    93,779 |   2.8µs | `generate_comments`              | `./black/comments.py:52`           |
+| 1.2% | 232.2ms |   170,201 |   1.4µs | `visit_default`                  | `./black/nodes.py:187`             |
 
 ##### Native
 
-|    % |    Time | Function        | Location    |
-| ---: | ------: | --------------- | ----------- |
-| 2.1% | 416.2ms | `append`        | `<unknown>` |
-| 1.7% | 341.3ms | `len`           | `<unknown>` |
-| 1.7% | 338.2ms | `isinstance`    | `<unknown>` |
-| 1.1% | 224.3ms | `__new__`       | `<unknown>` |
-| 1.0% | 196.1ms | `compile`       | `<unknown>` |
-| 0.9% | 173.9ms | `pop`           | `<unknown>` |
-| 0.9% | 171.5ms | `id`            | `<unknown>` |
-| 0.8% | 157.6ms | `match`         | `<unknown>` |
-| 0.7% | 141.1ms | `getattr`       | `<unknown>` |
-| 0.5% | 100.9ms | `join`          | `<unknown>` |
-| 0.5% |  96.6ms | `next`          | `<unknown>` |
-| 0.4% |  86.8ms | `any`           | `<unknown>` |
-| 0.4% |  80.3ms | `from_iterable` | `<unknown>` |
-| 0.4% |  75.6ms | `get`           | `<unknown>` |
-| 0.3% |  68.1ms | `startswith`    | `<unknown>` |
-| 0.3% |  57.7ms | `count`         | `<unknown>` |
-| 0.3% |  52.0ms | `strip`         | `<unknown>` |
-| 0.2% |  45.4ms | `endswith`      | `<unknown>` |
-| 0.2% |  34.2ms | `sub`           | `<unknown>` |
-| 0.2% |  31.6ms | `span`          | `<unknown>` |
+|    % |    Time |     Calls |   Mean | Function        | Location    |
+| ---: | ------: | --------: | -----: | --------------- | ----------- |
+| 2.1% | 416.2ms | 1,018,338 |  0.4µs | `append`        | `<unknown>` |
+| 1.7% | 341.3ms |   865,089 |  0.4µs | `len`           | `<unknown>` |
+| 1.7% | 338.2ms |   780,440 |  0.4µs | `isinstance`    | `<unknown>` |
+| 1.1% | 224.3ms |   148,101 |  1.5µs | `__new__`       | `<unknown>` |
+| 1.0% | 196.1ms |       122 |  1.6ms | `compile`       | `<unknown>` |
+| 0.9% | 173.9ms |   417,380 |  0.4µs | `pop`           | `<unknown>` |
+| 0.9% | 171.5ms |   407,805 |  0.4µs | `id`            | `<unknown>` |
+| 0.8% | 157.6ms |    85,029 |  1.9µs | `match`         | `<unknown>` |
+| 0.7% | 141.1ms |   216,705 |  0.7µs | `getattr`       | `<unknown>` |
+| 0.5% | 100.9ms |     7,141 | 14.1µs | `join`          | `<unknown>` |
+| 0.5% |  96.6ms |   124,424 |  0.8µs | `next`          | `<unknown>` |
+| 0.4% |  86.8ms |    15,547 |  5.6µs | `any`           | `<unknown>` |
+| 0.4% |  80.3ms |    24,389 |  3.3µs | `from_iterable` | `<unknown>` |
+| 0.4% |  75.6ms |   168,840 |  0.4µs | `get`           | `<unknown>` |
+| 0.3% |  68.1ms |   153,297 |  0.4µs | `startswith`    | `<unknown>` |
+| 0.3% |  57.7ms |   105,521 |  0.5µs | `count`         | `<unknown>` |
+| 0.3% |  52.0ms |   109,698 |  0.5µs | `strip`         | `<unknown>` |
+| 0.2% |  45.4ms |    89,749 |  0.5µs | `endswith`      | `<unknown>` |
+| 0.2% |  34.2ms |     8,994 |  3.8µs | `sub`           | `<unknown>` |
+| 0.2% |  31.6ms |    74,416 |  0.4µs | `span`          | `<unknown>` |
 
 ##### Standard library
 
-|     % |   Time | Function            | Location                                       |
-| ----: | -----: | ------------------- | ---------------------------------------------- |
-|  0.4% | 73.9ms | `debug`             | `/usr/lib/python3.11/logging/__init__.py:1467` |
-|  0.2% | 39.2ms | `isEnabledFor`      | `/usr/lib/python3.11/logging/__init__.py:1734` |
-|  0.2% | 38.4ms | `__hash__`          | `/usr/lib/python3.11/enum.py:1229`             |
-|  0.2% | 30.8ms | `cast`              | `/usr/lib/python3.11/typing.py:2214`           |
-|  0.1% | 14.2ms | `_parse`            | `/usr/lib/python3.11/re/_parser.py:507`        |
-| <0.1% |  8.5ms | `_compile`          | `/usr/lib/python3.11/re/_compiler.py:37`       |
-| <0.1% |  8.1ms | `_subx`             | `/usr/lib/python3.11/re/__init__.py:315`       |
-| <0.1% |  7.7ms | `get`               | `/usr/lib/python3.11/re/_parser.py:252`        |
-| <0.1% |  6.5ms | `__getitem__`       | `/usr/lib/python3.11/re/_parser.py:162`        |
-| <0.1% |  5.4ms | `__next`            | `/usr/lib/python3.11/re/_parser.py:231`        |
-| <0.1% |  4.5ms | `inner`             | `/usr/lib/python3.11/typing.py:338`            |
-| <0.1% |  4.4ms | `_compile`          | `/usr/lib/python3.11/re/__init__.py:272`       |
-| <0.1% |  4.2ms | `find_spec`         | `<frozen importlib._bootstrap_external>:1604`  |
-| <0.1% |  3.1ms | `getwidth`          | `/usr/lib/python3.11/re/_parser.py:172`        |
-| <0.1% |  3.1ms | `<listcomp>`        | `<frozen importlib._bootstrap_external>:128`   |
-| <0.1% |  3.0ms | `_path_join`        | `<frozen importlib._bootstrap_external>:126`   |
-| <0.1% |  2.6ms | `__getitem__`       | `/usr/lib/python3.11/typing.py:467`            |
-| <0.1% |  2.6ms | `_is_dunder`        | `/usr/lib/python3.11/typing.py:1226`           |
-| <0.1% |  2.5ms | `_optimize_charset` | `/usr/lib/python3.11/re/_compiler.py:241`      |
-| <0.1% |  2.4ms | `_parse_sub`        | `/usr/lib/python3.11/re/_parser.py:447`        |
+|     % |   Time |  Calls |   Mean | Function            | Location                                       |
+| ----: | -----: | -----: | -----: | ------------------- | ---------------------------------------------- |
+|  0.4% | 73.9ms | 78,274 |  0.9µs | `debug`             | `/usr/lib/python3.11/logging/__init__.py:1467` |
+|  0.2% | 39.2ms | 78,274 |  0.5µs | `isEnabledFor`      | `/usr/lib/python3.11/logging/__init__.py:1734` |
+|  0.2% | 38.4ms | 38,154 |  1.0µs | `__hash__`          | `/usr/lib/python3.11/enum.py:1229`             |
+|  0.2% | 30.8ms | 78,353 |  0.4µs | `cast`              | `/usr/lib/python3.11/typing.py:2214`           |
+|  0.1% | 14.2ms |    625 | 22.8µs | `_parse`            | `/usr/lib/python3.11/re/_parser.py:507`        |
+| <0.1% |  8.5ms |    979 |  8.7µs | `_compile`          | `/usr/lib/python3.11/re/_compiler.py:37`       |
+| <0.1% |  8.1ms |  8,982 |  0.9µs | `_subx`             | `/usr/lib/python3.11/re/__init__.py:315`       |
+| <0.1% |  7.7ms |  8,453 |  0.9µs | `get`               | `/usr/lib/python3.11/re/_parser.py:252`        |
+| <0.1% |  6.5ms |  6,428 |  1.0µs | `__getitem__`       | `/usr/lib/python3.11/re/_parser.py:162`        |
+| <0.1% |  5.4ms |  9,711 |  0.6µs | `__next`            | `/usr/lib/python3.11/re/_parser.py:231`        |
+| <0.1% |  4.5ms |  4,291 |  1.0µs | `inner`             | `/usr/lib/python3.11/typing.py:338`            |
+| <0.1% |  4.4ms |  2,479 |  1.8µs | `_compile`          | `/usr/lib/python3.11/re/__init__.py:272`       |
+| <0.1% |  4.2ms |    384 | 10.9µs | `find_spec`         | `<frozen importlib._bootstrap_external>:1604`  |
+| <0.1% |  3.1ms |  1,115 |  2.8µs | `getwidth`          | `/usr/lib/python3.11/re/_parser.py:172`        |
+| <0.1% |  3.1ms |  2,056 |  1.5µs | `<listcomp>`        | `<frozen importlib._bootstrap_external>:128`   |
+| <0.1% |  3.0ms |  2,056 |  1.4µs | `_path_join`        | `<frozen importlib._bootstrap_external>:126`   |
+| <0.1% |  2.6ms |  1,242 |  2.1µs | `__getitem__`       | `/usr/lib/python3.11/typing.py:467`            |
+| <0.1% |  2.6ms |  2,112 |  1.2µs | `_is_dunder`        | `/usr/lib/python3.11/typing.py:1226`           |
+| <0.1% |  2.5ms |    332 |  7.5µs | `_optimize_charset` | `/usr/lib/python3.11/re/_compiler.py:241`      |
+| <0.1% |  2.4ms |    368 |  6.6µs | `_parse_sub`        | `/usr/lib/python3.11/re/_parser.py:447`        |
 
 ### Total time
 
-Functions with the most time spent within the function and its callees, counting recursive calls once.
+Functions with the most time spent within the function and its callees, counting recursive calls once. Means divide by every call, including recursive ones.
 
-|      % |   Time | Function                          | Location                                                    |
-| -----: | -----: | --------------------------------- | ----------------------------------------------------------- |
-| 100.0% | 19.62s | `<code object <module>>`          | `<unknown>`                                                 |
-| 100.0% | 19.62s | `exec`                            | `<unknown>`                                                 |
-| 100.0% | 19.62s | `<module>`                        | `/venv/bin/black:1`                                         |
-|  98.2% | 19.27s | `patched_main`                    | `./black/__init__.py:1594`                                  |
-|  98.2% | 19.27s | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py:1651`     |
-|  98.2% | 19.27s | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py:1483`     |
-|  98.2% | 19.26s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:1400`     |
-|  98.2% | 19.26s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:861`      |
-|  98.2% | 19.26s | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
-|  98.2% | 19.26s | `main`                            | `./black/__init__.py:244`                                   |
-|  98.2% | 19.26s | `reformat_one`                    | `./black/__init__.py:860`                                   |
-|  98.2% | 19.26s | `format_file_in_place`            | `./black/__init__.py:917`                                   |
-|  98.2% | 19.26s | `format_file_contents`            | `./black/__init__.py:1054`                                  |
-|  83.0% | 16.28s | `_format_str_once`                | `./black/__init__.py:1236`                                  |
-|  55.5% | 10.89s | `format_str`                      | `./black/__init__.py:1189`                                  |
-|  42.7% |  8.37s | `check_stability_and_equivalence` | `./black/__init__.py:1037`                                  |
-|  31.0% |  6.08s | `visit`                           | `./black/nodes.py:163`                                      |
-|  30.9% |  6.07s | `visit_default`                   | `./black/linegen.py:134`                                    |
-|  30.9% |  6.06s | `visit_default`                   | `./black/nodes.py:187`                                      |
-|  30.4% |  5.96s | `lib2to3_parse`                   | `./black/parsing.py:55`                                     |
+|      % |   Time |   Calls |   Mean | Function                          | Location                                                    |
+| -----: | -----: | ------: | -----: | --------------------------------- | ----------------------------------------------------------- |
+| 100.0% | 19.62s |       1 | 19.62s | `<code object <module>>`          | `<unknown>`                                                 |
+| 100.0% | 19.62s |     226 | 86.8ms | `exec`                            | `<unknown>`                                                 |
+| 100.0% | 19.62s |       1 | 19.62s | `<module>`                        | `/venv/bin/black:1`                                         |
+|  98.2% | 19.27s |       1 | 19.27s | `patched_main`                    | `./black/__init__.py:1594`                                  |
+|  98.2% | 19.27s |       1 | 19.27s | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py:1651`     |
+|  98.2% | 19.27s |       1 | 19.27s | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py:1483`     |
+|  98.2% | 19.26s |       1 | 19.26s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:1400`     |
+|  98.2% | 19.26s |       1 | 19.26s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:861`      |
+|  98.2% | 19.26s |       1 | 19.26s | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
+|  98.2% | 19.26s |       1 | 19.26s | `main`                            | `./black/__init__.py:244`                                   |
+|  98.2% | 19.26s |       1 | 19.26s | `reformat_one`                    | `./black/__init__.py:860`                                   |
+|  98.2% | 19.26s |       1 | 19.26s | `format_file_in_place`            | `./black/__init__.py:917`                                   |
+|  98.2% | 19.26s |       1 | 19.26s | `format_file_contents`            | `./black/__init__.py:1054`                                  |
+|  83.0% | 16.28s |       3 |  5.43s | `_format_str_once`                | `./black/__init__.py:1236`                                  |
+|  55.5% | 10.89s |       1 | 10.89s | `format_str`                      | `./black/__init__.py:1189`                                  |
+|  42.7% |  8.37s |       1 |  8.37s | `check_stability_and_equivalence` | `./black/__init__.py:1037`                                  |
+|  31.0% |  6.08s | 217,805 | 27.9µs | `visit`                           | `./black/nodes.py:163`                                      |
+|  30.9% |  6.07s | 172,187 | 35.2µs | `visit_default`                   | `./black/linegen.py:134`                                    |
+|  30.9% |  6.06s | 170,201 | 35.6µs | `visit_default`                   | `./black/nodes.py:187`                                      |
+|  30.4% |  5.96s |       3 |  1.99s | `lib2to3_parse`                   | `./black/parsing.py:55`                                     |
 
 #### Categories
 
@@ -152,78 +152,78 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Ours
 
-|      % |   Time | Function                          | Location                         |
-| -----: | -----: | --------------------------------- | -------------------------------- |
-| 100.0% | 19.62s | `<module>`                        | `/venv/bin/black:1`              |
-|  98.2% | 19.27s | `patched_main`                    | `./black/__init__.py:1594`       |
-|  98.2% | 19.26s | `main`                            | `./black/__init__.py:244`        |
-|  98.2% | 19.26s | `reformat_one`                    | `./black/__init__.py:860`        |
-|  98.2% | 19.26s | `format_file_in_place`            | `./black/__init__.py:917`        |
-|  98.2% | 19.26s | `format_file_contents`            | `./black/__init__.py:1054`       |
-|  83.0% | 16.28s | `_format_str_once`                | `./black/__init__.py:1236`       |
-|  55.5% | 10.89s | `format_str`                      | `./black/__init__.py:1189`       |
-|  42.7% |  8.37s | `check_stability_and_equivalence` | `./black/__init__.py:1037`       |
-|  31.0% |  6.08s | `visit`                           | `./black/nodes.py:163`           |
-|  30.9% |  6.07s | `visit_default`                   | `./black/linegen.py:134`         |
-|  30.9% |  6.06s | `visit_default`                   | `./black/nodes.py:187`           |
-|  30.4% |  5.96s | `lib2to3_parse`                   | `./black/parsing.py:55`          |
-|  30.4% |  5.95s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198` |
-|  30.4% |  5.95s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114` |
-|  30.2% |  5.92s | `visit_stmt`                      | `./black/linegen.py:199`         |
-|  29.7% |  5.83s | `visit_suite`                     | `./black/linegen.py:288`         |
-|  29.4% |  5.78s | `visit_funcdef`                   | `./black/linegen.py:254`         |
-|  27.5% |  5.40s | `assert_stable`                   | `./black/__init__.py:1557`       |
-|  21.6% |  4.24s | `addtoken`                        | `./blib2to3/pgen2/parse.py:242`  |
+|      % |   Time |   Calls |   Mean | Function                          | Location                         |
+| -----: | -----: | ------: | -----: | --------------------------------- | -------------------------------- |
+| 100.0% | 19.62s |       1 | 19.62s | `<module>`                        | `/venv/bin/black:1`              |
+|  98.2% | 19.27s |       1 | 19.27s | `patched_main`                    | `./black/__init__.py:1594`       |
+|  98.2% | 19.26s |       1 | 19.26s | `main`                            | `./black/__init__.py:244`        |
+|  98.2% | 19.26s |       1 | 19.26s | `reformat_one`                    | `./black/__init__.py:860`        |
+|  98.2% | 19.26s |       1 | 19.26s | `format_file_in_place`            | `./black/__init__.py:917`        |
+|  98.2% | 19.26s |       1 | 19.26s | `format_file_contents`            | `./black/__init__.py:1054`       |
+|  83.0% | 16.28s |       3 |  5.43s | `_format_str_once`                | `./black/__init__.py:1236`       |
+|  55.5% | 10.89s |       1 | 10.89s | `format_str`                      | `./black/__init__.py:1189`       |
+|  42.7% |  8.37s |       1 |  8.37s | `check_stability_and_equivalence` | `./black/__init__.py:1037`       |
+|  31.0% |  6.08s | 217,805 | 27.9µs | `visit`                           | `./black/nodes.py:163`           |
+|  30.9% |  6.07s | 172,187 | 35.2µs | `visit_default`                   | `./black/linegen.py:134`         |
+|  30.9% |  6.06s | 170,201 | 35.6µs | `visit_default`                   | `./black/nodes.py:187`           |
+|  30.4% |  5.96s |       3 |  1.99s | `lib2to3_parse`                   | `./black/parsing.py:55`          |
+|  30.4% |  5.95s |       3 |  1.98s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198` |
+|  30.4% |  5.95s |       3 |  1.98s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114` |
+|  30.2% |  5.92s |  26,757 |  0.2ms | `visit_stmt`                      | `./black/linegen.py:199`         |
+|  29.7% |  5.83s |  30,966 |  0.2ms | `visit_suite`                     | `./black/linegen.py:288`         |
+|  29.4% |  5.78s |  10,968 |  0.5ms | `visit_funcdef`                   | `./black/linegen.py:254`         |
+|  27.5% |  5.40s |       1 |  5.40s | `assert_stable`                   | `./black/__init__.py:1557`       |
+|  21.6% |  4.24s |  78,271 |  0.1ms | `addtoken`                        | `./blib2to3/pgen2/parse.py:242`  |
 
 ##### Native
 
-|      % |    Time | Function                 | Location    |
-| -----: | ------: | ------------------------ | ----------- |
-| 100.0% |  19.62s | `<code object <module>>` | `<unknown>` |
-| 100.0% |  19.62s | `exec`                   | `<unknown>` |
-|  14.2% |   2.78s | `join`                   | `<unknown>` |
-|   6.3% |   1.24s | `next`                   | `<unknown>` |
-|   2.1% | 416.2ms | `append`                 | `<unknown>` |
-|   1.7% | 342.3ms | `len`                    | `<unknown>` |
-|   1.7% | 338.5ms | `isinstance`             | `<unknown>` |
-|   1.6% | 318.6ms | `any`                    | `<unknown>` |
-|   1.2% | 226.5ms | `extend`                 | `<unknown>` |
-|   1.2% | 226.0ms | `__new__`                | `<unknown>` |
-|   1.0% | 196.1ms | `compile`                | `<unknown>` |
-|   0.9% | 173.9ms | `pop`                    | `<unknown>` |
-|   0.9% | 171.5ms | `id`                     | `<unknown>` |
-|   0.8% | 157.6ms | `match`                  | `<unknown>` |
-|   0.7% | 141.2ms | `getattr`                | `<unknown>` |
-|   0.4% |  80.3ms | `from_iterable`          | `<unknown>` |
-|   0.4% |  75.6ms | `get`                    | `<unknown>` |
-|   0.3% |  68.1ms | `startswith`             | `<unknown>` |
-|   0.3% |  59.8ms | `__import__`             | `<unknown>` |
-|   0.3% |  57.7ms | `count`                  | `<unknown>` |
+|      % |    Time |     Calls |   Mean | Function                 | Location    |
+| -----: | ------: | --------: | -----: | ------------------------ | ----------- |
+| 100.0% |  19.62s |         1 | 19.62s | `<code object <module>>` | `<unknown>` |
+| 100.0% |  19.62s |       226 | 86.8ms | `exec`                   | `<unknown>` |
+|  14.2% |   2.78s |     7,141 |  0.4ms | `join`                   | `<unknown>` |
+|   6.3% |   1.24s |   124,424 | 10.0µs | `next`                   | `<unknown>` |
+|   2.1% | 416.2ms | 1,018,338 |  0.4µs | `append`                 | `<unknown>` |
+|   1.7% | 342.3ms |   865,089 |  0.4µs | `len`                    | `<unknown>` |
+|   1.7% | 338.5ms |   780,440 |  0.4µs | `isinstance`             | `<unknown>` |
+|   1.6% | 318.6ms |    15,547 | 20.5µs | `any`                    | `<unknown>` |
+|   1.2% | 226.5ms |    12,301 | 18.4µs | `extend`                 | `<unknown>` |
+|   1.2% | 226.0ms |   148,101 |  1.5µs | `__new__`                | `<unknown>` |
+|   1.0% | 196.1ms |       122 |  1.6ms | `compile`                | `<unknown>` |
+|   0.9% | 173.9ms |   417,380 |  0.4µs | `pop`                    | `<unknown>` |
+|   0.9% | 171.5ms |   407,805 |  0.4µs | `id`                     | `<unknown>` |
+|   0.8% | 157.6ms |    85,029 |  1.9µs | `match`                  | `<unknown>` |
+|   0.7% | 141.2ms |   216,705 |  0.7µs | `getattr`                | `<unknown>` |
+|   0.4% |  80.3ms |    24,389 |  3.3µs | `from_iterable`          | `<unknown>` |
+|   0.4% |  75.6ms |   168,840 |  0.4µs | `get`                    | `<unknown>` |
+|   0.3% |  68.1ms |   153,297 |  0.4µs | `startswith`             | `<unknown>` |
+|   0.3% |  59.8ms |        24 |  2.5ms | `__import__`             | `<unknown>` |
+|   0.3% |  57.7ms |   105,521 |  0.5µs | `count`                  | `<unknown>` |
 
 ##### Standard library
 
-|    % |    Time | Function                    | Location                                       |
-| ---: | ------: | --------------------------- | ---------------------------------------------- |
-| 1.8% | 346.9ms | `_find_and_load`            | `<frozen importlib._bootstrap>:1167`           |
-| 1.8% | 346.9ms | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>:1122`           |
-| 1.8% | 346.4ms | `_load_unlocked`            | `<frozen importlib._bootstrap>:666`            |
-| 1.8% | 346.3ms | `exec_module`               | `<frozen importlib._bootstrap_external>:934`   |
-| 1.8% | 346.0ms | `_call_with_frames_removed` | `<frozen importlib._bootstrap>:233`            |
-| 1.0% | 194.5ms | `parse`                     | `/usr/lib/python3.11/ast.py:33`                |
-| 0.6% | 113.1ms | `debug`                     | `/usr/lib/python3.11/logging/__init__.py:1467` |
-| 0.5% |  88.6ms | `_compile`                  | `/usr/lib/python3.11/re/__init__.py:272`       |
-| 0.4% |  81.2ms | `compile`                   | `/usr/lib/python3.11/re/_compiler.py:738`      |
-| 0.4% |  80.6ms | `compile`                   | `/usr/lib/python3.11/re/__init__.py:225`       |
-| 0.3% |  55.9ms | `__hash__`                  | `/usr/lib/python3.11/enum.py:1229`             |
-| 0.3% |  55.4ms | `_handle_fromlist`          | `<frozen importlib._bootstrap>:1209`           |
-| 0.3% |  52.3ms | `parse`                     | `/usr/lib/python3.11/re/_parser.py:970`        |
-| 0.3% |  51.6ms | `_parse_sub`                | `/usr/lib/python3.11/re/_parser.py:447`        |
-| 0.3% |  51.1ms | `_parse`                    | `/usr/lib/python3.11/re/_parser.py:507`        |
-| 0.2% |  39.2ms | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py:1734` |
-| 0.2% |  30.8ms | `cast`                      | `/usr/lib/python3.11/typing.py:2214`           |
-| 0.1% |  27.9ms | `_code`                     | `/usr/lib/python3.11/re/_compiler.py:571`      |
-| 0.1% |  26.5ms | `get_code`                  | `<frozen importlib._bootstrap_external>:1007`  |
-| 0.1% |  26.2ms | `_find_spec`                | `<frozen importlib._bootstrap>:1056`           |
+|    % |    Time |  Calls |   Mean | Function                    | Location                                       |
+| ---: | ------: | -----: | -----: | --------------------------- | ---------------------------------------------- |
+| 1.8% | 346.9ms |    182 |  1.9ms | `_find_and_load`            | `<frozen importlib._bootstrap>:1167`           |
+| 1.8% | 346.9ms |    182 |  1.9ms | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>:1122`           |
+| 1.8% | 346.4ms |    159 |  2.2ms | `_load_unlocked`            | `<frozen importlib._bootstrap>:666`            |
+| 1.8% | 346.3ms |    137 |  2.5ms | `exec_module`               | `<frozen importlib._bootstrap_external>:934`   |
+| 1.8% | 346.0ms |    365 |  0.9ms | `_call_with_frames_removed` | `<frozen importlib._bootstrap>:233`            |
+| 1.0% | 194.5ms |      2 | 97.3ms | `parse`                     | `/usr/lib/python3.11/ast.py:33`                |
+| 0.6% | 113.1ms | 78,274 |  1.4µs | `debug`                     | `/usr/lib/python3.11/logging/__init__.py:1467` |
+| 0.5% |  88.6ms |  2,479 | 35.8µs | `_compile`                  | `/usr/lib/python3.11/re/__init__.py:272`       |
+| 0.4% |  81.2ms |     64 |  1.3ms | `compile`                   | `/usr/lib/python3.11/re/_compiler.py:738`      |
+| 0.4% |  80.6ms |     59 |  1.4ms | `compile`                   | `/usr/lib/python3.11/re/__init__.py:225`       |
+| 0.3% |  55.9ms | 38,154 |  1.5µs | `__hash__`                  | `/usr/lib/python3.11/enum.py:1229`             |
+| 0.3% |  55.4ms |     45 |  1.2ms | `_handle_fromlist`          | `<frozen importlib._bootstrap>:1209`           |
+| 0.3% |  52.3ms |     64 |  0.8ms | `parse`                     | `/usr/lib/python3.11/re/_parser.py:970`        |
+| 0.3% |  51.6ms |    368 |  0.1ms | `_parse_sub`                | `/usr/lib/python3.11/re/_parser.py:447`        |
+| 0.3% |  51.1ms |    625 |  0.1ms | `_parse`                    | `/usr/lib/python3.11/re/_parser.py:507`        |
+| 0.2% |  39.2ms | 78,274 |  0.5µs | `isEnabledFor`              | `/usr/lib/python3.11/logging/__init__.py:1734` |
+| 0.2% |  30.8ms | 78,353 |  0.4µs | `cast`                      | `/usr/lib/python3.11/typing.py:2214`           |
+| 0.1% |  27.9ms |     64 |  0.4ms | `_code`                     | `/usr/lib/python3.11/re/_compiler.py:571`      |
+| 0.1% |  26.5ms |    137 |  0.2ms | `get_code`                  | `<frozen importlib._bootstrap_external>:1007`  |
+| 0.1% |  26.2ms |    176 |  0.1ms | `_find_spec`                | `<frozen importlib._bootstrap>:1056`           |
 
 #### Callers
 
