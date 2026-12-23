@@ -21,31 +21,47 @@ type CallStackRow = MeasureRow & {
   frames: ShownFrame[]
 }
 
-export type ShownFrame =
-  | AggregatedCallStackProfileFunction
-  | typeof HIDDEN_FRAMES
-  | typeof TRUNCATED_FRAMES
+export type ShownFrame = AggregatedCallStackProfileFunction | PlaceholderFrames
 
-/** Stands in for a run of callers of a shown frame that `showEntry` hides. */
-export const HIDDEN_FRAMES = { type: `hidden` } as const
+/**
+ * Frames that are no function, which a call stack or call tree names with
+ * notation the profile section explains.
+ */
+export type PlaceholderFrames = {
+  type: `placeholder`
+
+  /** Identifies the frames beside function IDs, which are never negative. */
+  key: number
+
+  /** Shown as plain text, so it reads apart from the functions' names. */
+  name: string
+  notation: keyof ShownFrameNotation
+}
+
+/** How a call stack or call tree shows the frames it omits. */
+export const OMITTED_FRAMES_NAME = `…`
+
+/** Stands in for frames that `showEntry` hides. */
+export const HIDDEN_FRAMES: PlaceholderFrames = {
+  type: `placeholder`,
+  key: -1,
+  name: OMITTED_FRAMES_NAME,
+  notation: `omitsFrames`,
+}
 
 /**
  * Stands in for the outermost frames the profiler dropped from a truncated
  * call stack, after its root frame.
  */
-export const TRUNCATED_FRAMES = { type: `truncated` } as const
+export const TRUNCATED_FRAMES: PlaceholderFrames = {
+  type: `placeholder`,
+  key: -2,
+  name: `truncated`,
+  notation: `showsTruncated`,
+}
 
 /**
- * How a call stack shows {@link TRUNCATED_FRAMES}, as plain text so it reads
- * apart from the functions' names, which are code.
- */
-export const TRUNCATED_FRAMES_NAME = `truncated`
-
-/** How a call stack or call tree shows the frames it omits. */
-export const OMITTED_FRAMES_NAME = `…`
-
-/**
- * Which of {@link OMITTED_FRAMES_NAME} and {@link TRUNCATED_FRAMES_NAME} a
+ * Which of {@link HIDDEN_FRAMES} and {@link TRUNCATED_FRAMES} a
  * profile section shows, so {@link formatFrameNotationNote} explains those
  * alone.
  */
@@ -69,7 +85,7 @@ export const formatFrameNotationNote = ({
       : []),
     ...(omitsFrames && showsTruncated ? [text(` `)] : []),
     ...(showsTruncated
-      ? phrasing`${inlineCode(TRUNCATED_FRAMES_NAME)} stands for missing outermost callers.`
+      ? phrasing`${inlineCode(TRUNCATED_FRAMES.name)} stands for missing outermost callers.`
       : []),
   ]
   return notes.length === 0 ? [] : [paragraph(notes)]
@@ -107,12 +123,8 @@ export const formatCallStack = (
   let previousFunction: AggregatedCallStackProfileFunction | undefined
   return frames.flatMap((frame, index) => {
     const parts: PhrasingContent[] = index === 0 ? [] : [text(` ← `)]
-    if (frame.type === `hidden`) {
-      parts.push(text(OMITTED_FRAMES_NAME))
-      return parts
-    }
-    if (frame.type === `truncated`) {
-      parts.push(text(TRUNCATED_FRAMES_NAME))
+    if (frame.type === `placeholder`) {
+      parts.push(text(frame.name))
       return parts
     }
 

@@ -553,16 +553,13 @@ type ShownCallStack = {
 
 /**
  * Identifies a call stack by a number per shown frame, its function's, or
- * {@link HIDDEN_FRAME_KEY} for a run of hidden frames, followed by
- * {@link TRUNCATED_FRAME_KEY} for a truncated call stack.
+ * {@link HIDDEN_FRAMES} for a run of hidden frames, followed by
+ * {@link TRUNCATED_FRAMES} for a truncated call stack.
  */
 type CallStackKey = readonly number[]
 
-const HIDDEN_FRAME_KEY = -1
-const TRUNCATED_FRAME_KEY = -2
-
 const isTruncatedKey = (key: CallStackKey): boolean =>
-  key.at(-1) === TRUNCATED_FRAME_KEY
+  key.at(-1) === TRUNCATED_FRAMES.key
 
 /**
  * Replaces each call stack with the key of its shown frames and merges the
@@ -574,7 +571,7 @@ const isTruncatedKey = (key: CallStackKey): boolean =>
  * duplicate rows, and each row would show only its own part of the value.
  * The merged row attributes the values of hidden frames, mostly hidden
  * leaves, to the nearest shown frame. It drops call stacks with fewer than two
- * shown frames, counting {@link TRUNCATED_FRAME_KEY} as one, because such a row
+ * shown frames, counting {@link TRUNCATED_FRAMES} as one, because such a row
  * repeats its function's self value unless the entry filter hides the
  * function's callers.
  */
@@ -607,9 +604,9 @@ const mergeShownCallStacks = (
 
 /**
  * Returns the key of {@link frames} with each run of hidden callers of a shown
- * frame replaced by {@link HIDDEN_FRAME_KEY}, or `null` when fewer than two
+ * frame replaced by {@link HIDDEN_FRAMES}, or `null` when fewer than two
  * frames are shown. A truncated call stack's key ends in
- * {@link TRUNCATED_FRAME_KEY}, which counts as a shown frame, so it never
+ * {@link TRUNCATED_FRAMES}, which counts as a shown frame, so it never
  * merges with a complete one.
  *
  * Hidden frames below the innermost shown frame are dropped, because the row
@@ -632,7 +629,7 @@ const shownCallStackKeyOf = (
     }
 
     if (hidAnyFrame && shownCount > 0) {
-      key.push(HIDDEN_FRAME_KEY)
+      key.push(HIDDEN_FRAMES.key)
     }
     key.push(frameKeyOf(frame))
     shownCount++
@@ -642,10 +639,10 @@ const shownCallStackKeyOf = (
   // The program's execution starts at the outermost shown frame when only
   // synthetic entries are above it.
   if (hidAnyFunction && shownCount > 0) {
-    key.push(HIDDEN_FRAME_KEY)
+    key.push(HIDDEN_FRAMES.key)
   }
   if (truncated && shownCount > 0) {
-    key.push(TRUNCATED_FRAME_KEY)
+    key.push(TRUNCATED_FRAMES.key)
     shownCount++
   }
   return shownCount < 2 ? null : key
@@ -716,7 +713,7 @@ const findCommonCallStack = (
   }
 
   const suffix = firstKey.slice(firstKey.length - suffixLength)
-  return suffix.every(frameKey => frameKey === HIDDEN_FRAME_KEY)
+  return suffix.every(frameKey => frameKey === HIDDEN_FRAMES.key)
     ? []
     : shownFramesOf(suffix, functionOf)
 }
@@ -726,9 +723,9 @@ const shownFramesOf = (
   functionOf: FunctionOf,
 ): ShownFrame[] =>
   key.map(frameKey =>
-    frameKey === HIDDEN_FRAME_KEY
+    frameKey === HIDDEN_FRAMES.key
       ? HIDDEN_FRAMES
-      : frameKey === TRUNCATED_FRAME_KEY
+      : frameKey === TRUNCATED_FRAMES.key
         ? TRUNCATED_FRAMES
         : functionOf(frameKey),
   )
@@ -737,8 +734,9 @@ const recordCallStackNotation = (
   callStacks: { key: CallStackKey }[],
   notation: ShownFrameNotation,
 ): void => {
-  notation.omitsFrames ||= callStacks.some(({ key }) =>
-    key.includes(HIDDEN_FRAME_KEY),
-  )
-  notation.showsTruncated ||= callStacks.some(({ key }) => isTruncatedKey(key))
+  for (const frames of [HIDDEN_FRAMES, TRUNCATED_FRAMES]) {
+    notation[frames.notation] ||= callStacks.some(({ key }) =>
+      key.includes(frames.key),
+    )
+  }
 }

@@ -1,6 +1,7 @@
 import type { Measure } from '../../function/index.ts'
 import type { AggregatedCallStackProfileFunction } from '../aggregate.ts'
-import { OMITTED_FRAMES_NAME, TRUNCATED_FRAMES_NAME } from '../table.ts'
+import { HIDDEN_FRAMES, TRUNCATED_FRAMES } from '../table.ts'
+import type { PlaceholderFrames } from '../table.ts'
 import {
   isCallTreeNode,
   isFunctionNode,
@@ -12,7 +13,6 @@ import type {
   CallTreeRoot,
   FunctionNode,
   NodeFunction,
-  PlaceholderFrames,
   SideValues,
   TreeFunction,
 } from './node.ts'
@@ -101,37 +101,18 @@ export const buildCallTree = (
     stack.side = side
     stack.value = value
     const start = truncated
-      ? addPlaceholder(root, TRUNCATED_STACKS, stack, build)
+      ? addPlaceholder(root, TRUNCATED_FRAMES, stack, build)
       : root
     const node = mergeFrames(start, frames, stack, input, build, path)
     if (isCallTreeNode(node)) {
       addStackEnd(node, frames[0], stack)
     } else {
-      hiddenStacks = addPlaceholder(root, HIDDEN_STACKS, stack, build)
+      hiddenStacks = addPlaceholder(root, HIDDEN_FRAMES, stack, build)
       addTo(hiddenStacks, `selfValue`, stack)
     }
   })
 
   return { root, hiddenStacks, nodesOfHottest }
-}
-
-/**
- * The outermost frames the profiler dropped from the truncated call stacks,
- * which the tree draws the stacks under.
- */
-const TRUNCATED_STACKS: PlaceholderFrames = {
-  type: `placeholder`,
-  key: -1,
-  name: TRUNCATED_FRAMES_NAME,
-  notation: `showsTruncated`,
-}
-
-/** The frames of the call stacks the entry filter hides whole. */
-const HIDDEN_STACKS: PlaceholderFrames = {
-  type: `placeholder`,
-  key: -2,
-  name: OMITTED_FRAMES_NAME,
-  notation: `omitsFrames`,
 }
 
 /**
