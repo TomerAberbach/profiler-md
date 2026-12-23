@@ -160,20 +160,18 @@ const computeNodeAdjacencyGraph = (
 ): NodeAdjacencyGraph => {
   const ordinalToSuccessorCount = new Int32Array(nodeCount)
   let edgeCount = 0
-  let skippedEdgeCount = 0
   for (let edge = 0; edge < edges.length; edge += EDGE_FIELD_COUNT) {
     const fromOrdinal = idToOrdinal[edges[edge + EDGE_FROM_OFFSET]!]
     if (
       fromOrdinal === undefined ||
       idToOrdinal[edges[edge + EDGE_TO_OFFSET]!] === undefined
     ) {
-      skippedEdgeCount++
+      recordTally.skipped(`edge`, `referencing a missing node`)
     } else {
       ordinalToSuccessorCount[fromOrdinal]!++
       edgeCount++
     }
   }
-  recordTally.skipped(`edge`, `referencing a missing node`, skippedEdgeCount)
 
   const offsetToSuccessorOrdinal = new Int32Array(edgeCount)
   const offsetToSuccessorEdgeIndex = new Int32Array(edgeCount)
@@ -207,14 +205,16 @@ function* jscSnapshotNodes(
   const nodeCount = nodes.length / NODE_FIELD_COUNT
   const stringClassNameIndex = nodeClassNames.indexOf(`string`)
 
-  let missingClassNameCount = 0
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     const nodeIndex = nodeOrdinal * NODE_FIELD_COUNT
     const classNameIndex = nodes[nodeIndex + NODE_CLASS_OFFSET]!
 
     const name = nodeClassNames[classNameIndex]
     if (!isString(name)) {
-      missingClassNameCount++
+      recordTally.skipped(
+        `class name reference`,
+        `matching no entry in nodeClassNames`,
+      )
     }
     yield classNameIndex === stringClassNameIndex
       ? { type: `string` }
@@ -222,11 +222,6 @@ function* jscSnapshotNodes(
         ? { type: `constructor`, name }
         : {}
   }
-  recordTally.skipped(
-    `class name reference`,
-    `matching no entry in nodeClassNames`,
-    missingClassNameCount,
-  )
 }
 
 /**

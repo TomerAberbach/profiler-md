@@ -136,8 +136,6 @@ export function* observations(
 ): Iterable<Observation> {
   const tablesToSources = Map.groupBy(sources, ({ tables }) => tables)
 
-  let missingWeightCount = 0
-  let missingStackCount = 0
   for (const [tables, tablesSources] of tablesToSources) {
     // The slot after the last call stack is for rows without one.
     const stackless = tables.callStackCount
@@ -152,7 +150,7 @@ export function* observations(
       for (let row = 0; row < table.stack.length; row++) {
         const weight = weights ? weights[row] : 1
         if (!isNumber(weight)) {
-          missingWeightCount++
+          recordTally.skipped(`sample`, `without a weight`)
           continue
         }
         const callStack = table.stack[row] ?? stackless
@@ -160,7 +158,7 @@ export function* observations(
           !isNumber(callStack) ||
           (callStack !== stackless && !tables.hasCallStack(callStack))
         ) {
-          missingStackCount++
+          recordTally.skipped(`sample`, `referencing a missing call stack`)
           continue
         }
         isObserved[callStack] = 1
@@ -185,12 +183,6 @@ export function* observations(
       yield { count, values, frameIndices }
     }
   }
-  recordTally.skipped(`sample`, `without a weight`, missingWeightCount)
-  recordTally.skipped(
-    `sample`,
-    `referencing a missing call stack`,
-    missingStackCount,
-  )
 }
 
 /**

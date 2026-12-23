@@ -162,11 +162,9 @@ function* heapObservations(
 ): Iterable<Observation> {
   let missingNodeSamples = 0
   let missingNodeBytes = 0
-  let sizelessSamples = 0
-  let undecodedSamples = 0
   for (const sample of profile.samples) {
     if (!isV8HeapProfileSample(sample)) {
-      undecodedSamples++
+      recordTally.skipped(`sample`, `of another shape`)
       continue
     }
     const { size, nodeId } = sample
@@ -180,7 +178,7 @@ function* heapObservations(
       continue
     }
     if (!isNumber(size)) {
-      sizelessSamples++
+      recordTally.skipped(`sample`, `without a size`)
       continue
     }
 
@@ -197,6 +195,4 @@ function* heapObservations(
     `referencing a missing node, whose ${formatBytes(missingNodeBytes)} stay out of the totals`,
     missingNodeSamples,
   )
-  recordTally.skipped(`sample`, `without a size`, sizelessSamples)
-  recordTally.skipped(`sample`, `of another shape`, undecodedSamples)
 }

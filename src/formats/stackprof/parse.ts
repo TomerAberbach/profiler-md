@@ -284,7 +284,6 @@ function* runObservations(
   recordTally: RecordTally,
 ): Iterable<Observation> {
   let sampleIndex = 0
-  let missingFrameSampleCount = 0
   for (const { rootIndex, leafIndex, sampleCount } of sampleRuns(raw)) {
     let wallTime = 0
     if (wallDeltas) {
@@ -300,7 +299,7 @@ function* runObservations(
       idToIndex,
     )
     if (!frameIndices) {
-      missingFrameSampleCount += sampleCount
+      recordTally.skipped(`sample`, `referencing a missing frame`, sampleCount)
       continue
     }
 
@@ -315,11 +314,6 @@ function* runObservations(
       executingLine: leafLine === 0 ? undefined : leafLine,
     }
   }
-  recordTally.skipped(
-    `sample`,
-    `referencing a missing frame`,
-    missingFrameSampleCount,
-  )
   if (runsEnd < raw.length && !recordTally.isCutShort) {
     recordTally.skipped(`call stack`, `missing its end`)
   }

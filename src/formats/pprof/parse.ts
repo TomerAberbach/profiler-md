@@ -371,13 +371,11 @@ const parseStackFrames = (
 
   const frames: StackFrame[] = []
   const framesByLocationId = new Map<number | bigint, number[]>()
-  let missingFunctionLines = 0
-  let missingMappingLocations = 0
   for (const location of profile.location) {
     const { mappingId } = location
     const mapping = mappingById.get(mappingId) ?? unmapped
     if (mapping === unmapped && mappingId !== 0 && mappingId !== 0n) {
-      missingMappingLocations++
+      recordTally.skipped(`location`, `referencing a missing mapping`)
     }
     if (
       location.line.every(
@@ -393,7 +391,7 @@ const parseStackFrames = (
     for (const { functionId, line, column } of location.line) {
       const func = functionById.get(functionId)
       if (func === undefined) {
-        missingFunctionLines++
+        recordTally.skipped(`location line`, `referencing a missing function`)
       } else {
         frameIndices.push(
           func.frameFor(mapping, knownPprofPosition(line, column), frames),
@@ -402,16 +400,6 @@ const parseStackFrames = (
     }
     framesByLocationId.set(location.id, frameIndices)
   }
-  recordTally.skipped(
-    `location line`,
-    `referencing a missing function`,
-    missingFunctionLines,
-  )
-  recordTally.skipped(
-    `location`,
-    `referencing a missing mapping`,
-    missingMappingLocations,
-  )
   return { frames, framesByLocationId }
 }
 
@@ -616,16 +604,17 @@ function* parseObservations(
   recordTally: RecordTally | undefined,
 ): Iterable<Observation> {
   const valueCount = profile.sampleType.length
-  let skippedSamples = 0
-  let shortSamples = 0
   for (const { locationId, value } of profile.sample) {
     if (value.length < valueCount) {
-      shortSamples++
+      recordTally?.skipped(
+        `sample`,
+        `with fewer values than the profile has sample types`,
+      )
       continue
     }
     const frameIndices = resolveCallStack(locationId, framesByLocationId)
     if (frameIndices === undefined) {
-      skippedSamples++
+      recordTally?.skipped(`sample`, `referencing a missing location`)
       continue
     }
     const recordedCount =
@@ -648,16 +637,6 @@ function* parseObservations(
     }
     yield { values, frameIndices, count }
   }
-  recordTally?.skipped(
-    `sample`,
-    `referencing a missing location`,
-    skippedSamples,
-  )
-  recordTally?.skipped(
-    `sample`,
-    `with fewer values than the profile has sample types`,
-    shortSamples,
-  )
 }
 
 /** The sample's frames, or `undefined` if it references a missing location. */
