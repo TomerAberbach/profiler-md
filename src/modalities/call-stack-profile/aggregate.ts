@@ -167,7 +167,7 @@ type AggregatedCallStackProfileLineMetrics = {
 }
 
 /** The observations whose call stacks contain {@link caller}'s call to {@link callee}. */
-type AggregatedCallStackProfileFramePair = {
+export type AggregatedCallStackProfileFramePair = {
   caller: AggregatedCallStackProfileFunction
   callee: AggregatedCallStackProfileFunction
 
