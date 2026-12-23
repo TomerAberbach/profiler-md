@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { determineOrigin, relativeEntry } from '../testing.ts'
+import { determineOrigin, logicalEntry, relativeEntry } from '../testing.ts'
 import { GO_STDLIB_PACKAGES, goOriginSpec } from './go.ts'
 
 describe(`detection`, () => {
@@ -75,6 +75,10 @@ describe(`categorizeFunction`, () => {
       expect(categorizeFunction(relativeEntry(name, undefined))).toBe(`native`)
     },
   )
+
+  test(`an address in the vDSO is kernel`, () => {
+    expect(categorizeFunction(logicalEntry(`0x1000`, `[vdso]`))).toBe(`kernel`)
+  })
 
   test(`a stand-in for a stack the runtime lost is unknown`, () => {
     expect(

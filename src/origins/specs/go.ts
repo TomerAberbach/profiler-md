@@ -4,6 +4,7 @@ import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import type { CategoryRule, EntryIdentity } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import { GO_LOCATION_MATCH_RULES } from '../go.ts'
+import { linuxMappingCategory } from '../linux.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -27,6 +28,7 @@ export const goOriginSpec = {
     lostStackCategory(entry) ??
     goCollectorCategory(entry) ??
     goDependencyCategory(entry) ??
+    linuxMappingCategory(entry) ??
     // Go compiles ahead of time with full symbol information, so a frame with
     // no location is a raw address the profiler never symbolized.
     locationlessCategory(entry) ??

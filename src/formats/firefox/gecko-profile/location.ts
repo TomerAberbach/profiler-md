@@ -1,10 +1,7 @@
 import { isString } from '../../../helpers/decode.ts'
-import type {
-  SourcePosition,
-  UnresolvedSourceReference,
-} from '../../../location.ts'
+import type { SourcePosition } from '../../../location.ts'
 import type { StackFrame } from '../../../modalities/stack-frame.ts'
-import { isAnonymousMapping } from '../../../origins/linux.ts'
+import { mappingReference } from '../../../origins/linux.ts'
 import { isIndex } from '../thread-tables.ts'
 import type { Libraries } from './libraries.ts'
 import { isGeckoTable, readColumn } from './table.ts'
@@ -99,7 +96,7 @@ const parseLibraryFunction = (text: string): StackFrame | undefined => {
   return {
     ...(name !== UNKNOWN && { name }),
     ...(library !== UNKNOWN && {
-      definition: libraryReference(library),
+      definition: mappingReference(library),
       module: library,
     }),
   }
@@ -109,12 +106,6 @@ const LIBRARY_START = ` (in `
 
 /** What `perf` writes for a symbol or a library it did not resolve. */
 const UNKNOWN = `[unknown]`
-
-/** A name such as `[kernel.kallsyms]` is of a mapping no file backs. */
-const libraryReference = (library: string): UnresolvedSourceReference =>
-  /[/\\]/u.test(library) && !isAnonymousMapping(library)
-    ? { type: `file`, urlOrPath: library }
-    : { type: `logical`, name: library }
 
 const SCRIPT_INDEX = /\[(?<index>\d+)\]$/u
 

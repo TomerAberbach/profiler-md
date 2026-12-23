@@ -2,6 +2,7 @@ import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
 import type { UnresolvedSourceReference } from '../../location.ts'
 import { moduleFileName } from '../../modalities/stack-frame.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
+import { mappingReference } from '../../origins/linux.ts'
 import type { RecordTally } from '../spec.ts'
 import { AddressRanges } from './address-ranges.ts'
 import type { NettraceEvent } from './stream.ts'
@@ -145,7 +146,12 @@ export class TraceCode {
     const fileOffset = cursor.varInt64()
     const name = cursor.utf8(cursor.uint16())
     const process = this.process(event.thread.process)
-    const mapping = { source: mappedSource(name), start, fileOffset, process }
+    const mapping = {
+      source: mappingReference(name),
+      start,
+      fileOffset,
+      process,
+    }
     this.#mappings.set(id, mapping)
     process.mappings.add(start, end, event.time, mapping)
   }
@@ -289,16 +295,6 @@ const unnamedFrame = (
 /** Formats an address, whose upper half is negative. */
 const hexAddress = (address: number): string =>
   `0x${BigInt.asUintN(64, BigInt(address)).toString(16)}`
-
-/** A mapping backed by no file states what it is, e.g. `vmlinux` or `[vdso]`. */
-const mappedSource = (name: string): UnresolvedSourceReference | undefined => {
-  if (!name) {
-    return undefined
-  }
-  return name.startsWith(`/`)
-    ? { type: `file`, urlOrPath: name }
-    : { type: `logical`, name }
-}
 
 /** Returns the name of the assembly at a path, without its extension. */
 const assemblyName = (path = ``): string =>

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import {
   categorizeLinuxEntry,
   isAnonymousMapping,
-  isKernelMapping,
+  mappingReference,
 } from './linux.ts'
 import { logicalEntry, relativeEntry } from './testing.ts'
 
@@ -64,18 +64,37 @@ describe(`categorizeLinuxEntry`, () => {
   })
 })
 
-describe(`isKernelMapping`, () => {
-  test.each([
-    { mapping: `[kernel.kallsyms]`, expected: true },
-    { mapping: `[kernel.kallsyms]_text`, expected: true },
-    { mapping: `[vdso]`, expected: false },
-    { mapping: `/usr/lib/libc.so.6`, expected: false },
-  ])(
-    `$mapping is the kernel's own text: $expected`,
-    ({ mapping, expected }) => {
-      expect(isKernelMapping(mapping)).toBe(expected)
+describe(`mappingReference`, () => {
+  test.each([`/usr/lib/libc.so.6`, `/src/anon`, `C:\\app\\workload.exe`])(
+    `references the file %s`,
+    name => {
+      expect(mappingReference(name)).toStrictEqual({
+        type: `file`,
+        urlOrPath: name,
+      })
     },
   )
+
+  test.each([`[vdso]`, `vmlinux`, `//anon`, `[anon:v8/code]`])(
+    `references %s, which no file backs, by its name`,
+    name => {
+      expect(mappingReference(name)).toStrictEqual({ type: `logical`, name })
+    },
+  )
+
+  test.each([`[kernel.kallsyms]`, `[kernel.kallsyms]_text`])(
+    `references %s, which is the kernel's own text, by one name`,
+    name => {
+      expect(mappingReference(name)).toStrictEqual({
+        type: `logical`,
+        name: `[kernel.kallsyms]`,
+      })
+    },
+  )
+
+  test(`references nothing for a mapping with no name`, () => {
+    expect(mappingReference(``)).toBeUndefined()
+  })
 })
 
 describe(`isAnonymousMapping`, () => {

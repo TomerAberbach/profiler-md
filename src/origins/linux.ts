@@ -1,5 +1,6 @@
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
+import type { UnresolvedSourceReference } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import {
@@ -12,9 +13,7 @@ import { nodeModulesCategory } from './javascript.ts'
 export const categorizeLinuxEntry = (
   entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
-  // The kernel also brackets the names of a process's own memory.
-  anonymousMappingCategory(entry) ??
-  kernelMappingCategory(entry) ??
+  linuxMappingCategory(entry) ??
   // A global npm install is in a system directory.
   nodeModulesCategory(entry) ??
   systemDirectoryCategory(entry) ??
@@ -22,6 +21,14 @@ export const categorizeLinuxEntry = (
   // every other address came from, so one no mapping covered is code it
   // recorded nothing about.
   oursIfLocatedCategory(entry)
+
+/**
+ * Categorizes an address in a mapping no file of the program backs, which
+ * {@link mappingReference} references by name.
+ */
+export const linuxMappingCategory: CategoryRule = entry =>
+  // The kernel also brackets the names of a process's own memory.
+  anonymousMappingCategory(entry) ?? kernelMappingCategory(entry)
 
 /**
  * Categorizes the code a Linux kernel maps into a process rather than the
@@ -44,20 +51,6 @@ const kernelMappingCategory: CategoryRule = entry =>
  * `tools/perf/util/dso.c`).
  */
 const KERNEL_MAPPING = /^\[.*\]$|^vmlinux$|\.ko(?:\.(?:gz|xz|zst))?$/u
-
-/**
- * The name the kernel's own mappings share, whatever section each covers,
- * after {@link isKernelMapping} matches the section suffix off.
- */
-export const KERNEL_MAPPING_NAME = `[kernel.kallsyms]`
-
-/**
- * Returns whether a mapping is the kernel's own text, which `perf` names after
- * the symbol table it would be symbolized from, with the section it covers
- * appended: `[kernel.kallsyms]_text`, `[kernel.kallsyms]_stext`.
- */
-export const isKernelMapping = (path: string): boolean =>
-  path === KERNEL_MAPPING_NAME || path.startsWith(`${KERNEL_MAPPING_NAME}_`)
 
 /**
  * Categorizes an address in memory a program obtained without a file, under
@@ -84,3 +77,34 @@ export const isAnonymousMapping = (path: string): boolean =>
   path === `[stack]` ||
   path.startsWith(`[stack:`) ||
   path.startsWith(`[anon:`)
+
+/**
+ * References what a process's address range was mapped from, by the name the
+ * kernel or `perf` gives the mapping: the file, or the name itself where no file
+ * backs the mapping, e.g. `[vdso]`, `vmlinux`, or `//anon`.
+ *
+ * Returns `undefined` for a mapping with no name.
+ */
+export const mappingReference = (
+  name: string,
+): UnresolvedSourceReference | undefined => {
+  if (!name) {
+    return undefined
+  }
+  if (isKernelMapping(name)) {
+    return { type: `logical`, name: KERNEL_MAPPING_NAME }
+  }
+  return /[/\\]/u.test(name) && !isAnonymousMapping(name)
+    ? { type: `file`, urlOrPath: name }
+    : { type: `logical`, name }
+}
+
+/**
+ * Returns whether a mapping is the kernel's own text, which `perf` names after
+ * the symbol table it would be symbolized from, with the section it covers
+ * appended: `[kernel.kallsyms]_text`, `[kernel.kallsyms]_stext`.
+ */
+const isKernelMapping = (name: string): boolean =>
+  name === KERNEL_MAPPING_NAME || name.startsWith(`${KERNEL_MAPPING_NAME}_`)
+
+const KERNEL_MAPPING_NAME = `[kernel.kallsyms]`
