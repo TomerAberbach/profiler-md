@@ -579,20 +579,24 @@ export class RetainerPaths {
 
   /**
    * Returns a function that interns the retainer path of a node of
-   * {@link snapshot} up to one of its dominators, memoized per node while the
-   * dominator stays the same.
+   * {@link snapshot} up to one of its dominators, followed by the path
+   * {@link dominatorPathOf} returns, which is empty by default. The path is
+   * memoized per node while the dominator stays the same.
    */
   public pathWithinNodeIn(
     snapshot: PathSnapshot,
+    dominatorPathOf: (dominatorOrdinal: number) => number = () =>
+      RetainerPaths.ROOT,
   ): (nodeOrdinal: number, dominatorOrdinal: number) => number {
     // Sparse, since it holds the paths within one dominator.
     const ordinalToPath = new Map<number, number>()
     let dominatorOrdinal = -1
+    let dominatorPath: number = RetainerPaths.ROOT
     const walk = this.#pathWalker(
       snapshot,
       ordinal =>
         ordinal === dominatorOrdinal
-          ? RetainerPaths.ROOT
+          ? dominatorPath
           : (ordinalToPath.get(ordinal) ?? -1),
       (ordinal, path) => {
         ordinalToPath.set(ordinal, path)
@@ -603,6 +607,7 @@ export class RetainerPaths {
       if (withinOrdinal !== dominatorOrdinal) {
         ordinalToPath.clear()
         dominatorOrdinal = withinOrdinal
+        dominatorPath = dominatorPathOf(withinOrdinal)
       }
       return walk(nodeOrdinal)
     }
@@ -647,9 +652,9 @@ export class RetainerPaths {
       while (hops.length > 0) {
         const { dominatorOrdinal, edge, internal } = hops.pop()!
         // A path drops its trailing steps through internal nodes, which are VM
-        // bookkeeping that never points to user code. A path within a
-        // dominator ends before the internal nodes near the GC root, so it
-        // keeps every step.
+        // bookkeeping that never points to user code. The part of
+        // a path within a dominator ends before the internal nodes near the GC
+        // root, so it keeps every step.
         const isRestEmpty = path === RetainerPaths.ROOT && !isWithinDominator
         if (!(isRestEmpty && internal)) {
           // A dominator retains many nodes, so it's read and its label
@@ -717,34 +722,21 @@ export class RetainerPaths {
   }
 
   /**
-   * Interns the retainer path of a node of {@link snapshot} that
-   * {@link jointlyRetainedOrdinal} dominates, or the node itself, through the
-   * path of that jointly retained node.
+   * Returns a function that interns the retainer path of a node of
+   * {@link snapshot} that a jointly retained node dominates, or the node itself,
+   * through the path of that jointly retained node.
    */
   public pathThroughJointlyRetainedNodeIn(
     snapshot: PathSnapshot,
-    nodeOrdinal: number,
-    jointlyRetainedOrdinal: number,
     entityName: string,
-  ): number {
-    const pathOf = this.pathOfNodeIn(snapshot)
-    const steps = this.stepsOf(pathOf(nodeOrdinal))
-    return this.pathOfSteps(
-      steps.slice(
-        0,
-        steps.length - this.stepsOf(pathOf(jointlyRetainedOrdinal)).length,
-      ),
+  ): (nodeOrdinal: number, jointlyRetainedOrdinal: number) => number {
+    return this.pathWithinNodeIn(snapshot, jointlyRetainedOrdinal =>
       this.pathOfJointlyRetainedNodeIn(
         snapshot,
         jointlyRetainedOrdinal,
         entityName,
       ),
     )
-  }
-
-  /** Interns {@link path} extended by {@link step} at its outer end. */
-  public pathEndingWith(path: number, step: RetainerPathStep): number {
-    return this.pathOfSteps([...this.stepsOf(path), step])
   }
 
   /** Interns {@link path} with each element edge as any element. */
@@ -1162,17 +1154,28 @@ const newRetainedNodePathOf = (
   paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): ((retainedNode: ShownRetainedNode) => number) => {
-  const pathWithin = paths.pathWithinNodeIn(snapshot)
-  const stepToFunction: RetainerPathStep = {
-    edge: {
-      type: `several-instance-paths`,
-      entityName: formatRetainerName(fn, options),
+  const pathWithinInstance = paths.pathWithinNodeIn(snapshot)
+  const stepToFunction = paths.pathOfSteps([
+    {
+      edge: {
+        type: `several-instance-paths`,
+        entityName: formatRetainerName(fn, options),
+      },
+      retainer: {
+        type: `node`,
+        id: fn.id,
+        name: fn.name,
+        location: fn.location,
+      },
     },
-    retainer: { type: `node`, id: fn.id, name: fn.name, location: fn.location },
-  }
+  ])
+  const pathThroughJoint = paths.pathWithinNodeIn(
+    snapshot,
+    () => stepToFunction,
+  )
   return ({ node, retainingOrdinal, isJointlyRetained }) => {
-    const path = paths.withAnyElements(pathWithin(node.id, retainingOrdinal))
-    return isJointlyRetained ? paths.pathEndingWith(path, stepToFunction) : path
+    const pathOf = isJointlyRetained ? pathThroughJoint : pathWithinInstance
+    return paths.withAnyElements(pathOf(node.id, retainingOrdinal))
   }
 }
 

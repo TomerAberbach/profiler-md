@@ -258,11 +258,9 @@ class ShownRetainerPaths {
     return isJointlyRetained
       ? this.ofPath(
           snapshot.retainerOf(node.id),
-          this.paths.pathThroughJointlyRetainedNodeIn(
-            snapshot,
+          this.paths.pathThroughJointlyRetainedNodeIn(snapshot, functionName)(
             node.id,
             retainingOrdinal,
-            functionName,
           ),
         )
       : this.ofNode(snapshot, node.id)
