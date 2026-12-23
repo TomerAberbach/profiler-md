@@ -1,3 +1,5 @@
+import { lastIndexWhere } from '../../helpers/array.ts'
+
 /** A value that applied to an address range of one process at some time. */
 type AddressRange<Value> = {
   start: number
@@ -68,17 +70,7 @@ export class AddressRanges<Value> {
 
   /** Returns the index of the last range that starts at or before an address. */
   #lastStartingBy(address: number): number {
-    let low = 0
-    let high = this.#ranges.length
-    while (low < high) {
-      const middle = (low + high) >>> 1
-      if (this.#ranges[middle]!.start <= address) {
-        low = middle + 1
-      } else {
-        high = middle
-      }
-    }
-    return low - 1
+    return lastIndexWhere(this.#ranges, ({ start }) => start <= address)
   }
 }
 

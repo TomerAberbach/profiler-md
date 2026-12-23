@@ -1,4 +1,5 @@
 import { alignPositions } from '../helpers/align.ts'
+import { lastIndexWhere } from '../helpers/array.ts'
 import { compareNumbered } from '../helpers/compare.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
@@ -648,33 +649,15 @@ const anchorOffsetsAt = (
   anchors: readonly Anchor[],
   position: number,
 ): number[] => {
-  const after = anchorIndexAtOrAfter(anchors, position)
+  const before = lastIndexWhere(anchors, ({ base }) => base < position)
   const offsets: number[] = []
-  for (const anchor of [anchors[after - 1], anchors[after]]) {
+  for (const anchor of [anchors[before], anchors[before + 1]]) {
     const offset = anchor && anchor.current - anchor.base
     if (offset !== undefined && !offsets.includes(offset)) {
       offsets.push(offset)
     }
   }
   return offsets
-}
-
-/** Returns the anchors' length when none is at or after the position. */
-const anchorIndexAtOrAfter = (
-  anchors: readonly Anchor[],
-  position: number,
-): number => {
-  let low = 0
-  let high = anchors.length
-  while (low < high) {
-    const middle = (low + high) >> 1
-    if (anchors[middle]!.base < position) {
-      low = middle + 1
-    } else {
-      high = middle
-    }
-  }
-  return low
 }
 
 /**

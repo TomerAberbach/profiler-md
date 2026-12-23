@@ -6,6 +6,7 @@ import type {
   RawSourceMapInput,
 } from 'source-map-js'
 import { ProfilerMdError, reasonOf } from './error.ts'
+import { lastIndexWhere } from './helpers/array.ts'
 import { isRecord, isString } from './helpers/decode.ts'
 import { formatCount, toOneLine } from './helpers/format.ts'
 import { makeFileReference, sourceReferenceId } from './location.ts'
@@ -428,22 +429,14 @@ const findSection = (
   sections: readonly MappingsSection[],
   { line, column }: Position,
 ): MappingsSection | undefined => {
-  let low = 0
-  let high = sections.length
-  while (low < high) {
-    const middle = (low + high) >> 1
-    const { offset } = sections[middle]!
-    // A section offset's lines are 0-based, but a position's are 1-based.
-    if (
+  // A section offset's lines are 0-based, but a position's are 1-based.
+  const index = lastIndexWhere(
+    sections,
+    ({ offset }) =>
       offset.line < line - 1 ||
-      (offset.line === line - 1 && offset.column <= column)
-    ) {
-      low = middle + 1
-    } else {
-      high = middle
-    }
-  }
-  return sections[low - 1]
+      (offset.line === line - 1 && offset.column <= column),
+  )
+  return sections[index]
 }
 
 const invalidMappingsReasonOf = ({
