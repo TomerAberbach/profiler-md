@@ -270,7 +270,7 @@ const resolveCallStacks = (
     if (!callStack) {
       const frameIndices = isUnmanaged ? [code.unmanagedFrame] : []
       for (const address of readAddresses(cursor, stack, pointerSize)) {
-        frameIndices.push(code.process(process).frameAt(address, time))
+        frameIndices.push(code.frameAt(process, address, time))
       }
       callStack = { id: callStackCount++, frameIndices }
       callStacks.set(stack, callStack)
