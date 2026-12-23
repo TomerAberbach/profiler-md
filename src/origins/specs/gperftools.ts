@@ -1,8 +1,10 @@
 import { categorizeGenericEntry } from '../categorize.ts'
-import { nativeMatchEntry, nativeNormalizeStackFrame } from '../native.ts'
+import {
+  nativeMatchEntry,
+  nativeNormalizeStackFrame,
+  nativeToolchainCategory,
+} from '../native.ts'
 import type { OriginSpec } from '../spec.ts'
-import { swiftStdlibCategory } from '../swift.ts'
-import { zigStdlibCategory } from '../zig.ts'
 
 /**
  * The gperftools CPU profiler for native programs.
@@ -13,16 +15,14 @@ import { zigStdlibCategory } from '../zig.ts'
  * the `drop_frames`/`keep_frames` regexes that the conversion fills with
  * gperftools' internal function names.
  *
- * Categorization is generic apart from the observed toolchain's own
- * conventions, because gperftools observes native binaries of any language.
+ * Categorization is generic apart from the toolchains' own conventions, because
+ * gperftools observes native binaries of any language.
  */
 export const gperftoolsOriginSpec = {
   id: `gperftools`,
   formats: [`pprof`],
   categorizeFunction: entry =>
-    zigStdlibCategory(entry) ??
-    swiftStdlibCategory(entry) ??
-    categorizeGenericEntry(entry),
+    nativeToolchainCategory(entry) ?? categorizeGenericEntry(entry),
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
 } as const satisfies OriginSpec

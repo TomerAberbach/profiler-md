@@ -1,7 +1,11 @@
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import type { CategoryRule } from '../categorize.ts'
 import { categorizeGenericEntry, pathCategory } from '../categorize.ts'
-import { nativeMatchEntry, nativeNormalizeStackFrame } from '../native.ts'
+import {
+  nativeMatchEntry,
+  nativeNormalizeStackFrame,
+  nativeToolchainCategory,
+} from '../native.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -15,8 +19,8 @@ import type { OriginSpec } from '../spec.ts'
  * profiler could emit. An input with no other origin's marker resolves here
  * anyway, because Valgrind defines these formats and is their fallback origin.
  *
- * Categorization is generic, because Valgrind observes native binaries of any
- * language.
+ * Categorization is generic apart from the toolchains' own conventions, because
+ * Valgrind observes native binaries of any language.
  */
 export const valgrindOriginSpec = {
   id: `valgrind`,
@@ -28,7 +32,9 @@ export const valgrindOriginSpec = {
   isOriginHint: hint =>
     hint.startsWith(`callgrind`) || hint.startsWith(`xtree-`),
   categorizeFunction: entry =>
-    glibcCategory(entry) ?? categorizeGenericEntry(entry),
+    glibcCategory(entry) ??
+    nativeToolchainCategory(entry) ??
+    categorizeGenericEntry(entry),
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: (frame, format) =>
     format === `dhat` && isReplacementFunction(frame)

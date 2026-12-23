@@ -129,6 +129,14 @@ describe(`categorizeFunction`, () => {
     expect(categorizeFunction(relativeEntry(`f`, path))).toBe(`ours`)
   })
 
+  test(`a toolchain's standard library in a system directory is stdlib`, () => {
+    expect(
+      categorizeFunction(
+        relativeEntry(`mem.eql`, `/usr/lib/zig/lib/std/mem.zig`),
+      ),
+    ).toBe(`stdlib`)
+  })
+
   // `below main` names where the frame is on the stack rather than what the
   // code is, so it categorizes by location like any other frame.
   test(`the below main pseudo-frame is not a category of its own`, () => {

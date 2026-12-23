@@ -4,11 +4,12 @@ import { locationlessCategory, systemDirectoryCategory } from '../categorize.ts'
 import { pythonStdlibCategory, pythonThirdPartyCategory } from '../cpython.ts'
 import {
   NATIVE_LOCATION_MATCH_RULES,
+  NATIVE_NAME_MATCH_RULES,
   nativeNormalizeStackFrame,
+  nativeToolchainCategory,
 } from '../native.ts'
 import { matchEntryFromRules, packedLocationNormalizer } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
-import { ZIG_NAME_MATCH_RULES, zigStdlibCategory } from '../zig.ts'
 
 export const systingOriginSpec = {
   id: `systing`,
@@ -21,9 +22,7 @@ export const systingOriginSpec = {
     // /usr/lib/python3/dist-packages/ counts as third-party, not stdlib.
     pythonThirdPartyCategory(entry) ??
     pythonStdlibCategory(entry) ??
-    // A statically linked Zig binary is one of the native binaries systing
-    // observes, and its toolchain sources are outside the system directories.
-    zigStdlibCategory(entry) ??
+    nativeToolchainCategory(entry) ??
     systemDirectoryCategory(entry) ??
     // Unlike runtime profilers, a locationless frame here is not necessarily
     // a runtime internal: any native code without debug info (the app's own
@@ -33,7 +32,7 @@ export const systingOriginSpec = {
     `ours`,
   matchEntry: matchEntryFromRules({
     name: [
-      ...ZIG_NAME_MATCH_RULES,
+      ...NATIVE_NAME_MATCH_RULES,
       // An unsymbolized address differs per run, so a diff pairs a module's
       // addresses as one function.
       [/^0x[0-9a-f]+ (?<module>\([^()]*\))$/u, `unknown $<module>`],

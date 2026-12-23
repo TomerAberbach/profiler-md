@@ -1,5 +1,9 @@
 import { categorizeLinuxEntry } from '../linux.ts'
-import { nativeMatchEntry, nativeNormalizeStackFrame } from '../native.ts'
+import {
+  nativeMatchEntry,
+  nativeNormalizeStackFrame,
+  nativeToolchainCategory,
+} from '../native.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -16,7 +20,8 @@ import type { OriginSpec } from '../spec.ts'
 export const simpleperfOriginSpec = {
   id: `simpleperf`,
   formats: [`perf`, `gecko-profile`],
-  categorizeFunction: categorizeLinuxEntry,
+  categorizeFunction: entry =>
+    nativeToolchainCategory(entry) ?? categorizeLinuxEntry(entry),
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
 } as const satisfies OriginSpec

@@ -1,4 +1,14 @@
+import { pathCategory } from './categorize.ts'
+import type { CategoryRule } from './categorize.ts'
 import type { EntryMatchRule } from './spec.ts'
+
+/**
+ * Categorizes a source in the module cache. The `go` command also downloads Go
+ * itself there, as the module `golang.org/toolchain`.
+ */
+export const goModuleCategory: CategoryRule = entry =>
+  pathCategory(entry, `stdlib`, /golang\.org\/toolchain@v/u) ??
+  pathCategory(entry, `third-party`, MODULE_VERSION_REGEX)
 
 /**
  * The version of a module's directory in the module cache, e.g. the `@v1.9.1`

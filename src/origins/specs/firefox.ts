@@ -19,10 +19,7 @@ import { rustStdlibCategory } from '../rust.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
 import { spiderMonkeyConstructorCategory } from '../spidermonkey.ts'
-import {
-  rustRepositoryCategory,
-  SYMBOL_SERVER_LOCATION_MATCH_RULES,
-} from '../symbol-servers.ts'
+import { rustRepositoryCategory } from '../symbol-servers.ts'
 
 /**
  * Firefox, whose built-in profiler samples the JavaScript of pages and of the
@@ -134,10 +131,7 @@ const matchGeneratedCode = (
   isGeneratedCode(entry) ? { name: GENERATED_CODE_NAME } : undefined
 
 const matchNativeEntry = matchEntryFromRules({
-  location: [
-    ...NATIVE_LOCATION_MATCH_RULES,
-    ...SYMBOL_SERVER_LOCATION_MATCH_RULES,
-  ],
+  location: NATIVE_LOCATION_MATCH_RULES,
 })
 
 /** The protocols Firefox loads its own interface's scripts over. */
