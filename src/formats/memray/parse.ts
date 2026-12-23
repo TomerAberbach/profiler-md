@@ -1,3 +1,4 @@
+import { lastIndexWhere } from '../../helpers/array.ts'
 import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
 import { concatUint8Arrays, streamChunks } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
@@ -1156,19 +1157,8 @@ class HeapHistory {
 type LiveRange = { start: number; end: number; stack: number }
 
 /** The position of the first range ending after {@link address}. */
-const firstEndingAfter = (ranges: LiveRange[], address: number): number => {
-  let low = 0
-  let high = ranges.length
-  while (low < high) {
-    const middle = (low + high) >>> 1
-    if (ranges[middle]!.end <= address) {
-      low = middle + 1
-    } else {
-      high = middle
-    }
-  }
-  return low
-}
+const firstEndingAfter = (ranges: LiveRange[], address: number): number =>
+  lastIndexWhere(ranges, ({ end }) => end <= address) + 1
 
 /**
  * The live allocations' sizes and stacks, by address.
