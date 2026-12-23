@@ -19,157 +19,159 @@ Spent 1.02s → 1.05s (+27.39ms, +2.7%), kept the CPU busy for 1.01s → 1.04s (
 
 Functions with the largest increase in wall time spent within the function body, excluding callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |             % |              Time | Function                | Location                                       |
-| -----: | ------: | ------------: | ----------------: | ----------------------- | ---------------------------------------------- |
-|  +5.1% | +5.73ms | 11.1% → 11.4% | 113.2ms → 119.0ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +4.2% | +5.55ms | 12.8% → 13.0% | 131.1ms → 136.6ms | `match`                 | `Composer\Pcre\Preg`                           |
-|  +3.8% | +4.69ms | 12.1% → 12.2% | 123.2ms → 127.9ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
-|  +5.3% | +4.04ms |   7.5% → 7.7% |   76.9ms → 80.9ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +4.8% | +3.87ms |   7.9% → 8.1% |   80.7ms → 84.6ms | `pregMatch`             | `Composer\Pcre\Preg`                           |
-|  +4.7% | +3.73ms |   7.8% → 7.9% |   79.4ms → 83.1ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
-|  +5.9% | +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
-|  +5.1% | +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
-|  +4.2% | +1.26ms |          3.0% |   30.3ms → 31.6ms | `{closure}`             | `Composer\Autoload`                            |
-|  +3.6% | +1.13ms |   3.0% → 3.1% |   30.9ms → 32.0ms | `strlen`                | `<unknown>`                                    |
-|  +5.6% | +0.61ms |          1.1% |   11.0ms → 11.6ms | `substr`                | `<unknown>`                                    |
-|  +1.1% | +0.56ms |   4.9% → 4.8% |   49.9ms → 50.5ms | `preg_match`            | `<unknown>`                                    |
-|  +8.2% | +0.43ms |          0.5% |     5.3ms → 5.7ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
-|  +2.6% | +0.40ms |          1.5% |   15.6ms → 16.0ms | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-| +13.9% | +0.22ms |          0.2% |     1.6ms → 1.8ms | `current`               | `IteratorIterator`                             |
-|  +2.4% | +0.22ms |          0.9% |     9.0ms → 9.2ms | `normalizePath`         | `Composer\Util\Filesystem`                     |
-|  +1.8% | +0.19ms |          1.0% |   10.6ms → 10.7ms | `preg_match_all`        | `<unknown>`                                    |
-|  +5.9% | +0.17ms |          0.3% |     2.9ms → 3.1ms | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  +3.4% | +0.17ms |          0.5% |     5.0ms → 5.1ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  +6.0% | +0.16ms |          0.3% |     2.7ms → 2.9ms | `matchAll`              | `Composer\Pcre\Preg`                           |
+| Change |   Delta |             % |              Time |             Calls |          Mean | Function                | Location                                       |
+| -----: | ------: | ------------: | ----------------: | ----------------: | ------------: | ----------------------- | ---------------------------------------------- |
+|  +5.1% | +5.73ms | 11.1% → 11.4% | 113.2ms → 119.0ms |         654 → 660 |         0.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +4.2% | +5.55ms | 12.8% → 13.0% | 131.1ms → 136.6ms | 114,742 → 116,846 | 1.1µs → 1.2µs | `match`                 | `Composer\Pcre\Preg`                           |
+|  +3.8% | +4.69ms | 12.1% → 12.2% | 123.2ms → 127.9ms | 110,607 → 112,666 |         1.1µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
+|  +5.3% | +4.04ms |   7.5% → 7.7% |   76.9ms → 80.9ms | 107,467 → 109,496 |         0.7µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +4.8% | +3.87ms |   7.9% → 8.1% |   80.7ms → 84.6ms | 114,742 → 116,846 |         0.7µs | `pregMatch`             | `Composer\Pcre\Preg`                           |
+|  +4.7% | +3.73ms |   7.8% → 7.9% |   79.4ms → 83.1ms | 110,607 → 112,666 |         0.7µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
+|  +5.9% | +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | 116,050 → 118,166 | 0.3µs → 0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
+|  +5.1% | +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | 110,607 → 112,666 | 0.3µs → 0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
+|  +4.2% | +1.26ms |          3.0% |   30.3ms → 31.6ms |               225 |         0.1ms | `{closure}`             | `Composer\Autoload`                            |
+|  +3.6% | +1.13ms |   3.0% → 3.1% |   30.9ms → 32.0ms |   92,933 → 94,500 |         0.3µs | `strlen`                | `<unknown>`                                    |
+|  +5.6% | +0.61ms |          1.1% |   11.0ms → 11.6ms |   31,418 → 31,859 | 0.3µs → 0.4µs | `substr`                | `<unknown>`                                    |
+|  +1.1% | +0.56ms |   4.9% → 4.8% |   49.9ms → 50.5ms | 116,194 → 118,310 |         0.4µs | `preg_match`            | `<unknown>`                                    |
+|  +8.2% | +0.43ms |          0.5% |     5.3ms → 5.7ms |         654 → 660 | 8.1µs → 8.6µs | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
+|  +2.6% | +0.40ms |          1.5% |   15.6ms → 16.0ms |   23,541 → 23,586 |         0.7µs | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+| +13.9% | +0.22ms |          0.2% |     1.6ms → 1.8ms |     5,012 → 5,056 | 0.3µs → 0.4µs | `current`               | `IteratorIterator`                             |
+|  +2.4% | +0.22ms |          0.9% |     9.0ms → 9.2ms |     2,485 → 2,509 | 3.6µs → 3.7µs | `normalizePath`         | `Composer\Util\Filesystem`                     |
+|  +1.8% | +0.19ms |          1.0% |   10.6ms → 10.7ms |     1,319 → 1,331 | 8.0µs → 8.1µs | `preg_match_all`        | `<unknown>`                                    |
+|  +5.9% | +0.17ms |          0.3% |     2.9ms → 3.1ms |         654 → 660 | 4.5µs → 4.7µs | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  +3.4% | +0.17ms |          0.5% |     5.0ms → 5.1ms |                 3 |         1.7ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  +6.0% | +0.16ms |          0.3% |     2.7ms → 2.9ms |     1,308 → 1,320 | 2.1µs → 2.2µs | `matchAll`              | `Composer\Pcre\Preg`                           |
 
 ###### Ours
 
-| Change |   Delta |             % |              Time | Function                | Location                                                   |
-| -----: | ------: | ------------: | ----------------: | ----------------------- | ---------------------------------------------------------- |
-|  +5.1% | +5.73ms | 11.1% → 11.4% | 113.2ms → 119.0ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                |
-|  +4.2% | +5.55ms | 12.8% → 13.0% | 131.1ms → 136.6ms | `match`                 | `Composer\Pcre\Preg`                                       |
-|  +3.8% | +4.69ms | 12.1% → 12.2% | 123.2ms → 127.9ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                                       |
-|  +5.3% | +4.04ms |   7.5% → 7.7% |   76.9ms → 80.9ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                |
-|  +4.8% | +3.87ms |   7.9% → 8.1% |   80.7ms → 84.6ms | `pregMatch`             | `Composer\Pcre\Preg`                                       |
-|  +4.7% | +3.73ms |   7.8% → 7.9% |   79.4ms → 83.1ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                       |
-|  +5.9% | +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                       |
-|  +5.1% | +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                       |
-|  +4.2% | +1.26ms |          3.0% |   30.3ms → 31.6ms | `{closure}`             | `Composer\Autoload`                                        |
-|  +8.2% | +0.43ms |          0.5% |     5.3ms → 5.7ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                 |
-|  +2.6% | +0.40ms |          1.5% |   15.6ms → 16.0ms | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                |
-|  +2.4% | +0.22ms |          0.9% |     9.0ms → 9.2ms | `normalizePath`         | `Composer\Util\Filesystem`                                 |
-|  +5.9% | +0.17ms |          0.3% |     2.9ms → 3.1ms | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`             |
-|  +3.4% | +0.17ms |          0.5% |     5.0ms → 5.1ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`             |
-|  +6.0% | +0.16ms |          0.3% |     2.7ms → 2.9ms | `matchAll`              | `Composer\Pcre\Preg`                                       |
-|  +1.6% | +0.16ms |          1.0% |    9.8ms → 10.0ms | `findShortestPath`      | `Composer\Util\Filesystem`                                 |
-| +41.8% | +0.14ms |         <0.1% |     0.3ms → 0.5ms | `run`                   | `Symfony\Component\Process\Process`                        |
-|  +4.2% | +0.13ms |          0.3% |     3.0ms → 3.2ms | `isMatch`               | `Composer\Pcre\Preg`                                       |
-| +16.1% | +0.11ms |          0.1% |     0.7ms → 0.8ms | `__construct`           | `Symfony\Component\Console\Input\InputOption`              |
-|  +9.9% | +0.11ms |          0.1% |     1.1ms → 1.2ms | `accept`                | `Symfony\Component\Finder\Iterator\FilenameFilterIterator` |
+| Change |   Delta |             % |              Time |             Calls |            Mean | Function                | Location                                                   |
+| -----: | ------: | ------------: | ----------------: | ----------------: | --------------: | ----------------------- | ---------------------------------------------------------- |
+|  +5.1% | +5.73ms | 11.1% → 11.4% | 113.2ms → 119.0ms |         654 → 660 |           0.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                |
+|  +4.2% | +5.55ms | 12.8% → 13.0% | 131.1ms → 136.6ms | 114,742 → 116,846 |   1.1µs → 1.2µs | `match`                 | `Composer\Pcre\Preg`                                       |
+|  +3.8% | +4.69ms | 12.1% → 12.2% | 123.2ms → 127.9ms | 110,607 → 112,666 |           1.1µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                                       |
+|  +5.3% | +4.04ms |   7.5% → 7.7% |   76.9ms → 80.9ms | 107,467 → 109,496 |           0.7µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                |
+|  +4.8% | +3.87ms |   7.9% → 8.1% |   80.7ms → 84.6ms | 114,742 → 116,846 |           0.7µs | `pregMatch`             | `Composer\Pcre\Preg`                                       |
+|  +4.7% | +3.73ms |   7.8% → 7.9% |   79.4ms → 83.1ms | 110,607 → 112,666 |           0.7µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                       |
+|  +5.9% | +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | 116,050 → 118,166 |   0.3µs → 0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                       |
+|  +5.1% | +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | 110,607 → 112,666 |   0.3µs → 0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                       |
+|  +4.2% | +1.26ms |          3.0% |   30.3ms → 31.6ms |               225 |           0.1ms | `{closure}`             | `Composer\Autoload`                                        |
+|  +8.2% | +0.43ms |          0.5% |     5.3ms → 5.7ms |         654 → 660 |   8.1µs → 8.6µs | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                 |
+|  +2.6% | +0.40ms |          1.5% |   15.6ms → 16.0ms |   23,541 → 23,586 |           0.7µs | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                |
+|  +2.4% | +0.22ms |          0.9% |     9.0ms → 9.2ms |     2,485 → 2,509 |   3.6µs → 3.7µs | `normalizePath`         | `Composer\Util\Filesystem`                                 |
+|  +5.9% | +0.17ms |          0.3% |     2.9ms → 3.1ms |         654 → 660 |   4.5µs → 4.7µs | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`             |
+|  +3.4% | +0.17ms |          0.5% |     5.0ms → 5.1ms |                 3 |           1.7ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`             |
+|  +6.0% | +0.16ms |          0.3% |     2.7ms → 2.9ms |     1,308 → 1,320 |   2.1µs → 2.2µs | `matchAll`              | `Composer\Pcre\Preg`                                       |
+|  +1.6% | +0.16ms |          1.0% |    9.8ms → 10.0ms |         617 → 623 | 15.9µs → 16.0µs | `findShortestPath`      | `Composer\Util\Filesystem`                                 |
+| +41.8% | +0.14ms |         <0.1% |     0.3ms → 0.5ms |                 8 |  40.4µs → 0.1ms | `run`                   | `Symfony\Component\Process\Process`                        |
+|  +4.2% | +0.13ms |          0.3% |     3.0ms → 3.2ms |     4,135 → 4,180 |   0.7µs → 0.8µs | `isMatch`               | `Composer\Pcre\Preg`                                       |
+| +16.1% | +0.11ms |          0.1% |     0.7ms → 0.8ms |               263 |   2.7µs → 3.1µs | `__construct`           | `Symfony\Component\Console\Input\InputOption`              |
+|  +9.9% | +0.11ms |          0.1% |     1.1ms → 1.2ms |         688 → 694 |   1.6µs → 1.7µs | `accept`                | `Symfony\Component\Finder\Iterator\FilenameFilterIterator` |
 
 ###### Standard library
 
-| Change |    Delta |           % |            Time | Function          | Location             |
-| -----: | -------: | ----------: | --------------: | ----------------- | -------------------- |
-|  +3.6% |  +1.13ms | 3.0% → 3.1% | 30.9ms → 32.0ms | `strlen`          | `<unknown>`          |
-|  +5.6% |  +0.61ms |        1.1% | 11.0ms → 11.6ms | `substr`          | `<unknown>`          |
-|  +1.1% |  +0.56ms | 4.9% → 4.8% | 49.9ms → 50.5ms | `preg_match`      | `<unknown>`          |
-| +13.9% |  +0.22ms |        0.2% |   1.6ms → 1.8ms | `current`         | `IteratorIterator`   |
-|  +1.8% |  +0.19ms |        1.0% | 10.6ms → 10.7ms | `preg_match_all`  | `<unknown>`          |
-|  +5.5% |  +0.09ms |        0.2% |   1.7ms → 1.8ms | `dirname`         | `<unknown>`          |
-| +12.5% |  +0.08ms |        0.1% |   0.6ms → 0.7ms | `getFilename`     | `DirectoryIterator`  |
-| +17.5% |  +0.08ms |       <0.1% |   0.4ms → 0.5ms | `is_object`       | `<unknown>`          |
-|  +1.2% |  +0.08ms |        0.6% |   6.1ms → 6.2ms | `strpos`          | `<unknown>`          |
-| +24.1% |  +0.07ms |       <0.1% |   0.3ms → 0.4ms | `property_exists` | `<unknown>`          |
-| +16.5% |  +0.07ms |       <0.1% |   0.4ms → 0.5ms | `str_replace`     | `<unknown>`          |
-|  +9.4% |  +0.07ms |        0.1% |   0.7ms → 0.8ms | `key`             | `IteratorIterator`   |
-| +21.3% |  +0.06ms |       <0.1% |           0.3ms | `preg_replace`    | `<unknown>`          |
-| +11.8% |  +0.05ms |       <0.1% |   0.4ms → 0.5ms | `in_array`        | `<unknown>`          |
-|  +4.9% |  +0.05ms |        0.1% |           1.1ms | `is_scalar`       | `<unknown>`          |
-|  +4.2% |  +0.05ms |        0.1% |           1.3ms | `implode`         | `<unknown>`          |
-|  +9.5% | +35.00µs |       <0.1% |           0.4ms | `key`             | `FilesystemIterator` |
-| +82.5% | +33.00µs |       <0.1% |  40.0µs → 0.1ms | `curl_multi_init` | `<unknown>`          |
-|  +9.5% | +33.00µs |       <0.1% |   0.3ms → 0.4ms | `valid`           | `DirectoryIterator`  |
-|  +2.1% | +32.00µs |        0.1% |           1.5ms | `explode`         | `<unknown>`          |
+| Change |    Delta |           % |            Time |             Calls |           Mean | Function          | Location             |
+| -----: | -------: | ----------: | --------------: | ----------------: | -------------: | ----------------- | -------------------- |
+|  +3.6% |  +1.13ms | 3.0% → 3.1% | 30.9ms → 32.0ms |   92,933 → 94,500 |          0.3µs | `strlen`          | `<unknown>`          |
+|  +5.6% |  +0.61ms |        1.1% | 11.0ms → 11.6ms |   31,418 → 31,859 |  0.3µs → 0.4µs | `substr`          | `<unknown>`          |
+|  +1.1% |  +0.56ms | 4.9% → 4.8% | 49.9ms → 50.5ms | 116,194 → 118,310 |          0.4µs | `preg_match`      | `<unknown>`          |
+| +13.9% |  +0.22ms |        0.2% |   1.6ms → 1.8ms |     5,012 → 5,056 |  0.3µs → 0.4µs | `current`         | `IteratorIterator`   |
+|  +1.8% |  +0.19ms |        1.0% | 10.6ms → 10.7ms |     1,319 → 1,331 |  8.0µs → 8.1µs | `preg_match_all`  | `<unknown>`          |
+|  +5.5% |  +0.09ms |        0.2% |   1.7ms → 1.8ms |     4,732 → 4,786 |          0.4µs | `dirname`         | `<unknown>`          |
+| +12.5% |  +0.08ms |        0.1% |   0.6ms → 0.7ms |     1,674 → 1,688 |          0.4µs | `getFilename`     | `DirectoryIterator`  |
+| +17.5% |  +0.08ms |       <0.1% |   0.4ms → 0.5ms |     1,425 → 1,430 |  0.3µs → 0.4µs | `is_object`       | `<unknown>`          |
+|  +1.2% |  +0.08ms |        0.6% |   6.1ms → 6.2ms |   16,713 → 16,881 |          0.4µs | `strpos`          | `<unknown>`          |
+| +24.1% |  +0.07ms |       <0.1% |   0.3ms → 0.4ms |         866 → 868 |  0.3µs → 0.4µs | `property_exists` | `<unknown>`          |
+| +16.5% |  +0.07ms |       <0.1% |   0.4ms → 0.5ms |         621 → 627 |  0.7µs → 0.8µs | `str_replace`     | `<unknown>`          |
+|  +9.4% |  +0.07ms |        0.1% |   0.7ms → 0.8ms |     2,179 → 2,198 |  0.3µs → 0.4µs | `key`             | `IteratorIterator`   |
+| +21.3% |  +0.06ms |       <0.1% |           0.3ms |                45 |  6.2µs → 7.5µs | `preg_replace`    | `<unknown>`          |
+| +11.8% |  +0.05ms |       <0.1% |   0.4ms → 0.5ms |     1,032 → 1,041 |  0.4µs → 0.5µs | `in_array`        | `<unknown>`          |
+|  +4.9% |  +0.05ms |        0.1% |           1.1ms |     3,197 → 3,227 |  0.3µs → 0.4µs | `is_scalar`       | `<unknown>`          |
+|  +4.2% |  +0.05ms |        0.1% |           1.3ms |     3,272 → 3,302 |          0.4µs | `implode`         | `<unknown>`          |
+|  +9.5% | +35.00µs |       <0.1% |           0.4ms |         837 → 844 |  0.4µs → 0.5µs | `key`             | `FilesystemIterator` |
+| +82.5% | +33.00µs |       <0.1% |  40.0µs → 0.1ms |                 1 | 40.0µs → 0.1ms | `curl_multi_init` | `<unknown>`          |
+|  +9.5% | +33.00µs |       <0.1% |   0.3ms → 0.4ms |         989 → 997 |          0.4µs | `valid`           | `DirectoryIterator`  |
+|  +2.1% | +32.00µs |        0.1% |           1.5ms |     3,392 → 3,422 |          0.4µs | `explode`         | `<unknown>`          |
 
 ##### Improvements
 
 Functions with the largest decrease in wall time spent within the function body, excluding callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |           % |            Time | Function               | Location                                                           |
-| -----: | ------: | ----------: | --------------: | ---------------------- | ------------------------------------------------------------------ |
-| -22.1% | -8.73ms | 3.9% → 2.9% | 39.6ms → 30.9ms | `php_strip_whitespace` | `<unknown>`                                                        |
-| -29.6% | -0.71ms |        0.2% |   2.4ms → 1.7ms | `__construct`          | `RecursiveDirectoryIterator`                                       |
-| -16.7% | -0.53ms |        0.3% |   3.2ms → 2.6ms | `proc_open`            | `<unknown>`                                                        |
-| -13.2% | -0.45ms |        0.3% |   3.4ms → 2.9ms | `hasChildren`          | `RecursiveDirectoryIterator`                                       |
-| -13.3% | -0.43ms |        0.3% |   3.2ms → 2.8ms | `stream_select`        | `<unknown>`                                                        |
-| -13.0% | -0.33ms | 0.3% → 0.2% |   2.6ms → 2.2ms | `realpath`             | `<unknown>`                                                        |
-| -24.5% | -0.31ms |        0.1% |   1.3ms → 1.0ms | `{closure}`            | `<unknown>`                                                        |
-| -32.9% | -0.14ms |       <0.1% |   0.4ms → 0.3ms | `file_get_contents`    | `<unknown>`                                                        |
-| -10.5% | -0.13ms |        0.1% |   1.2ms → 1.1ms | `accept`               | `Symfony\Component\Finder\Iterator\FileTypeFilterIterator`         |
-|  -8.5% | -0.12ms |        0.1% |   1.4ms → 1.3ms | `valid`                | `IteratorIterator`                                                 |
-|  -0.9% | -0.09ms | 1.0% → 0.9% |           9.7ms | `next`                 | `FilterIterator`                                                   |
-|  -6.9% | -0.08ms |        0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                                                        |
-|  -3.0% | -0.07ms |        0.2% |           2.3ms | `getPathCode`          | `Composer\Autoload\AutoloadGenerator`                              |
-|  -8.6% | -0.07ms |        0.1% |   0.8ms → 0.7ms | `count`                | `<unknown>`                                                        |
-| -22.1% | -0.07ms |       <0.1% |   0.3ms → 0.2ms | `getChildren`          | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -4.2% | -0.07ms | 0.2% → 0.1% |   1.6ms → 1.5ms | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  -6.8% | -0.06ms |        0.1% |           0.9ms | `next`                 | `DirectoryIterator`                                                |
-|  -8.2% | -0.06ms |        0.1% |           0.7ms | `hasChildren`          | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -13.0% | -0.06ms |       <0.1% |           0.4ms | `rtrim`                | `<unknown>`                                                        |
-|  -1.3% | -0.05ms |        0.4% |   3.9ms → 3.8ms | `replaceCallback`      | `Composer\Pcre\Preg`                                               |
+| Change |   Delta |           % |            Time |         Calls |            Mean | Function               | Location                                                           |
+| -----: | ------: | ----------: | --------------: | ------------: | --------------: | ---------------------- | ------------------------------------------------------------------ |
+| -22.1% | -8.73ms | 3.9% → 2.9% | 39.6ms → 30.9ms |     654 → 660 |  0.1ms → 46.8µs | `php_strip_whitespace` | `<unknown>`                                                        |
+| -29.6% | -0.71ms |        0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.7µs → 11.0µs | `__construct`          | `RecursiveDirectoryIterator`                                       |
+| -16.7% | -0.53ms |        0.3% |   3.2ms → 2.6ms |            10 |           0.3ms | `proc_open`            | `<unknown>`                                                        |
+| -13.2% | -0.45ms |        0.3% |   3.4ms → 2.9ms |     837 → 844 |   4.0µs → 3.5µs | `hasChildren`          | `RecursiveDirectoryIterator`                                       |
+| -13.3% | -0.43ms |        0.3% |   3.2ms → 2.8ms |       47 → 46 |           0.1ms | `stream_select`        | `<unknown>`                                                        |
+| -13.0% | -0.33ms | 0.3% → 0.2% |   2.6ms → 2.2ms |     675 → 681 |   3.8µs → 3.3µs | `realpath`             | `<unknown>`                                                        |
+| -24.5% | -0.31ms |        0.1% |   1.3ms → 1.0ms |            10 |           0.1ms | `{closure}`            | `<unknown>`                                                        |
+| -32.9% | -0.14ms |       <0.1% |   0.4ms → 0.3ms |            13 | 32.3µs → 21.7µs | `file_get_contents`    | `<unknown>`                                                        |
+| -10.5% | -0.13ms |        0.1% |   1.2ms → 1.1ms |     837 → 844 |   1.5µs → 1.3µs | `accept`               | `Symfony\Component\Finder\Iterator\FileTypeFilterIterator`         |
+|  -8.5% | -0.12ms |        0.1% |   1.4ms → 1.3ms | 3,834 → 3,867 |   0.4µs → 0.3µs | `valid`                | `IteratorIterator`                                                 |
+|  -0.9% | -0.09ms | 1.0% → 0.9% |           9.7ms | 2,833 → 2,858 |           3.4µs | `next`                 | `FilterIterator`                                                   |
+|  -6.9% | -0.08ms |        0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                                                        |
+|  -3.0% | -0.07ms |        0.2% |           2.3ms |     618 → 624 |   3.8µs → 3.6µs | `getPathCode`          | `Composer\Autoload\AutoloadGenerator`                              |
+|  -8.6% | -0.07ms |        0.1% |   0.8ms → 0.7ms | 2,118 → 2,136 |   0.4µs → 0.3µs | `count`                | `<unknown>`                                                        |
+| -22.1% | -0.07ms |       <0.1% |   0.3ms → 0.2ms |     149 → 150 |   2.1µs → 1.6µs | `getChildren`          | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -4.2% | -0.07ms | 0.2% → 0.1% |   1.6ms → 1.5ms |     837 → 844 |   1.9µs → 1.8µs | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  -6.8% | -0.06ms |        0.1% |           0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                 | `DirectoryIterator`                                                |
+|  -8.2% | -0.06ms |        0.1% |           0.7ms |     837 → 844 |   0.9µs → 0.8µs | `hasChildren`          | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -13.0% | -0.06ms |       <0.1% |           0.4ms | 1,331 → 1,343 |           0.3µs | `rtrim`                | `<unknown>`                                                        |
+|  -1.3% | -0.05ms |        0.4% |   3.9ms → 3.8ms | 3,191 → 3,221 |           1.2µs | `replaceCallback`      | `Composer\Pcre\Preg`                                               |
 
 ###### Ours
 
-|  Change |    Delta |            % |           Time | Function              | Location                                                           |
-| ------: | -------: | -----------: | -------------: | --------------------- | ------------------------------------------------------------------ |
-|  -24.5% |  -0.31ms |         0.1% |  1.3ms → 1.0ms | `{closure}`           | `<unknown>`                                                        |
-|  -10.5% |  -0.13ms |         0.1% |  1.2ms → 1.1ms | `accept`              | `Symfony\Component\Finder\Iterator\FileTypeFilterIterator`         |
-|   -3.0% |  -0.07ms |         0.2% |          2.3ms | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
-|  -22.1% |  -0.07ms |        <0.1% |  0.3ms → 0.2ms | `getChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|   -4.2% |  -0.07ms |  0.2% → 0.1% |  1.6ms → 1.5ms | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   -8.2% |  -0.06ms |         0.1% |          0.7ms | `hasChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|   -1.3% |  -0.05ms |         0.4% |  3.9ms → 3.8ms | `replaceCallback`     | `Composer\Pcre\Preg`                                               |
-|   -6.0% | -49.00µs |         0.1% |          0.8ms | `next`                | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   -6.0% | -47.00µs |         0.1% |  0.8ms → 0.7ms | `getStaticFile`       | `Composer\Autoload\AutoloadGenerator`                              |
-|  -15.9% | -45.00µs |        <0.1% |  0.3ms → 0.2ms | `isNegatable`         | `Symfony\Component\Console\Input\InputOption`                      |
-|  -15.9% | -39.00µs |        <0.1% |          0.2ms | `getRelativePathname` | `Symfony\Component\Finder\SplFileInfo`                             |
-|   -4.7% | -39.00µs |         0.1% |          0.8ms | `hasChildren`         | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| removed | -35.00µs | <0.1% → 0.0% |   35.0µs → 0ms | `push`                | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack`    |
-|   -3.6% | -26.00µs |         0.1% |          0.7ms | `skipToPhp`           | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
-|   -3.0% | -25.00µs |         0.1% |          0.8ms | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -48.0% | -24.00µs |        <0.1% | 0.1ms → 26.0µs | `configureIO`         | `Symfony\Component\Console\Application`                            |
-|  -46.2% | -24.00µs |        <0.1% | 0.1ms → 28.0µs | `getDescriptors`      | `Symfony\Component\Process\Process`                                |
-|   -4.6% | -23.00µs |        <0.1% |          0.5ms | `checkSetOrder`       | `Composer\Pcre\Preg`                                               |
-|  -19.7% | -23.00µs |        <0.1% |          0.1ms | `main()`              | `<unknown>`                                                        |
-|   -5.7% | -22.00µs |        <0.1% |          0.4ms | `start`               | `Symfony\Component\Process\Process`                                |
+|  Change |    Delta |            % |           Time |         Calls |            Mean | Function              | Location                                                           |
+| ------: | -------: | -----------: | -------------: | ------------: | --------------: | --------------------- | ------------------------------------------------------------------ |
+|  -24.5% |  -0.31ms |         0.1% |  1.3ms → 1.0ms |            10 |           0.1ms | `{closure}`           | `<unknown>`                                                        |
+|  -10.5% |  -0.13ms |         0.1% |  1.2ms → 1.1ms |     837 → 844 |   1.5µs → 1.3µs | `accept`              | `Symfony\Component\Finder\Iterator\FileTypeFilterIterator`         |
+|   -3.0% |  -0.07ms |         0.2% |          2.3ms |     618 → 624 |   3.8µs → 3.6µs | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
+|  -22.1% |  -0.07ms |        <0.1% |  0.3ms → 0.2ms |     149 → 150 |   2.1µs → 1.6µs | `getChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|   -4.2% |  -0.07ms |  0.2% → 0.1% |  1.6ms → 1.5ms |     837 → 844 |   1.9µs → 1.8µs | `current`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   -8.2% |  -0.06ms |         0.1% |          0.7ms |     837 → 844 |   0.9µs → 0.8µs | `hasChildren`         | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|   -1.3% |  -0.05ms |         0.4% |  3.9ms → 3.8ms | 3,191 → 3,221 |           1.2µs | `replaceCallback`     | `Composer\Pcre\Preg`                                               |
+|   -6.0% | -49.00µs |         0.1% |          0.8ms |     837 → 844 |   1.0µs → 0.9µs | `next`                | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   -6.0% | -47.00µs |         0.1% |  0.8ms → 0.7ms |             1 |   0.8ms → 0.7ms | `getStaticFile`       | `Composer\Autoload\AutoloadGenerator`                              |
+|  -15.9% | -45.00µs |        <0.1% |  0.3ms → 0.2ms |           748 |   0.4µs → 0.3µs | `isNegatable`         | `Symfony\Component\Console\Input\InputOption`                      |
+|  -15.9% | -39.00µs |        <0.1% |          0.2ms |     654 → 660 |   0.4µs → 0.3µs | `getRelativePathname` | `Symfony\Component\Finder\SplFileInfo`                             |
+|   -4.7% | -39.00µs |         0.1% |          0.8ms |     837 → 844 |   1.0µs → 0.9µs | `hasChildren`         | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| removed | -35.00µs | <0.1% → 0.0% |   35.0µs → 0ms |             2 |    17.5µs → 0ms | `push`                | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack`    |
+|   -3.6% | -26.00µs |         0.1% |          0.7ms |     654 → 660 |   1.1µs → 1.0µs | `skipToPhp`           | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|   -3.0% | -25.00µs |         0.1% |          0.8ms |     837 → 844 |           1.0µs | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -48.0% | -24.00µs |        <0.1% | 0.1ms → 26.0µs |             1 |  0.1ms → 26.0µs | `configureIO`         | `Symfony\Component\Console\Application`                            |
+|  -46.2% | -24.00µs |        <0.1% | 0.1ms → 28.0µs |             8 |   6.5µs → 3.5µs | `getDescriptors`      | `Symfony\Component\Process\Process`                                |
+|   -4.6% | -23.00µs |        <0.1% |          0.5ms | 1,308 → 1,320 |           0.4µs | `checkSetOrder`       | `Composer\Pcre\Preg`                                               |
+|  -19.7% | -23.00µs |        <0.1% |          0.1ms |             1 |           0.1ms | `main()`              | `<unknown>`                                                        |
+|   -5.7% | -22.00µs |        <0.1% |          0.4ms |             8 | 48.3µs → 45.5µs | `start`               | `Symfony\Component\Process\Process`                                |
 
 ###### Standard library
 
-| Change |    Delta |            % |            Time | Function               | Location                     |
-| -----: | -------: | -----------: | --------------: | ---------------------- | ---------------------------- |
-| -22.1% |  -8.73ms |  3.9% → 2.9% | 39.6ms → 30.9ms | `php_strip_whitespace` | `<unknown>`                  |
-| -29.6% |  -0.71ms |         0.2% |   2.4ms → 1.7ms | `__construct`          | `RecursiveDirectoryIterator` |
-| -16.7% |  -0.53ms |         0.3% |   3.2ms → 2.6ms | `proc_open`            | `<unknown>`                  |
-| -13.2% |  -0.45ms |         0.3% |   3.4ms → 2.9ms | `hasChildren`          | `RecursiveDirectoryIterator` |
-| -13.3% |  -0.43ms |         0.3% |   3.2ms → 2.8ms | `stream_select`        | `<unknown>`                  |
-| -13.0% |  -0.33ms |  0.3% → 0.2% |   2.6ms → 2.2ms | `realpath`             | `<unknown>`                  |
-| -32.9% |  -0.14ms |        <0.1% |   0.4ms → 0.3ms | `file_get_contents`    | `<unknown>`                  |
-|  -8.5% |  -0.12ms |         0.1% |   1.4ms → 1.3ms | `valid`                | `IteratorIterator`           |
-|  -0.9% |  -0.09ms |  1.0% → 0.9% |           9.7ms | `next`                 | `FilterIterator`             |
-|  -6.9% |  -0.08ms |         0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                  |
-|  -8.6% |  -0.07ms |         0.1% |   0.8ms → 0.7ms | `count`                | `<unknown>`                  |
-|  -6.8% |  -0.06ms |         0.1% |           0.9ms | `next`                 | `DirectoryIterator`          |
-| -13.0% |  -0.06ms |        <0.1% |           0.4ms | `rtrim`                | `<unknown>`                  |
-| -62.2% |  -0.05ms |        <0.1% |  0.1ms → 31.0µs | `is_readable`          | `<unknown>`                  |
-|  -5.3% | -42.00µs |         0.1% |   0.8ms → 0.7ms | `var_export`           | `<unknown>`                  |
-| -13.1% | -41.00µs |        <0.1% |           0.3ms | `strtolower`           | `<unknown>`                  |
-|  -1.5% | -37.00µs |         0.2% |           2.5ms | `stream_get_contents`  | `<unknown>`                  |
-|  -6.9% | -36.00µs | 0.1% → <0.1% |           0.5ms | `is_int`               | `<unknown>`                  |
-|  -1.2% | -36.00µs |         0.3% |           2.9ms | `strtr`                | `<unknown>`                  |
-|  -7.8% | -35.00µs |        <0.1% |   0.5ms → 0.4ms | `file_put_contents`    | `<unknown>`                  |
+| Change |    Delta |            % |            Time |         Calls |            Mean | Function               | Location                     |
+| -----: | -------: | -----------: | --------------: | ------------: | --------------: | ---------------------- | ---------------------------- |
+| -22.1% |  -8.73ms |  3.9% → 2.9% | 39.6ms → 30.9ms |     654 → 660 |  0.1ms → 46.8µs | `php_strip_whitespace` | `<unknown>`                  |
+| -29.6% |  -0.71ms |         0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.7µs → 11.0µs | `__construct`          | `RecursiveDirectoryIterator` |
+| -16.7% |  -0.53ms |         0.3% |   3.2ms → 2.6ms |            10 |           0.3ms | `proc_open`            | `<unknown>`                  |
+| -13.2% |  -0.45ms |         0.3% |   3.4ms → 2.9ms |     837 → 844 |   4.0µs → 3.5µs | `hasChildren`          | `RecursiveDirectoryIterator` |
+| -13.3% |  -0.43ms |         0.3% |   3.2ms → 2.8ms |       47 → 46 |           0.1ms | `stream_select`        | `<unknown>`                  |
+| -13.0% |  -0.33ms |  0.3% → 0.2% |   2.6ms → 2.2ms |     675 → 681 |   3.8µs → 3.3µs | `realpath`             | `<unknown>`                  |
+| -32.9% |  -0.14ms |        <0.1% |   0.4ms → 0.3ms |            13 | 32.3µs → 21.7µs | `file_get_contents`    | `<unknown>`                  |
+|  -8.5% |  -0.12ms |         0.1% |   1.4ms → 1.3ms | 3,834 → 3,867 |   0.4µs → 0.3µs | `valid`                | `IteratorIterator`           |
+|  -0.9% |  -0.09ms |  1.0% → 0.9% |           9.7ms | 2,833 → 2,858 |           3.4µs | `next`                 | `FilterIterator`             |
+|  -6.9% |  -0.08ms |         0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                  |
+|  -8.6% |  -0.07ms |         0.1% |   0.8ms → 0.7ms | 2,118 → 2,136 |   0.4µs → 0.3µs | `count`                | `<unknown>`                  |
+|  -6.8% |  -0.06ms |         0.1% |           0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                 | `DirectoryIterator`          |
+| -13.0% |  -0.06ms |        <0.1% |           0.4ms | 1,331 → 1,343 |           0.3µs | `rtrim`                | `<unknown>`                  |
+| -62.2% |  -0.05ms |        <0.1% |  0.1ms → 31.0µs |             7 |  11.7µs → 4.4µs | `is_readable`          | `<unknown>`                  |
+|  -5.3% | -42.00µs |         0.1% |   0.8ms → 0.7ms | 1,242 → 1,254 |           0.6µs | `var_export`           | `<unknown>`                  |
+| -13.1% | -41.00µs |        <0.1% |           0.3ms |     645 → 651 |   0.5µs → 0.4µs | `strtolower`           | `<unknown>`                  |
+|  -1.5% | -37.00µs |         0.2% |           2.5ms |            18 |           0.1ms | `stream_get_contents`  | `<unknown>`                  |
+|  -6.9% | -36.00µs | 0.1% → <0.1% |           0.5ms | 1,436 → 1,448 |   0.4µs → 0.3µs | `is_int`               | `<unknown>`                  |
+|  -1.2% | -36.00µs |         0.3% |           2.9ms | 7,577 → 7,655 |           0.4µs | `strtr`                | `<unknown>`                  |
+|  -7.8% | -35.00µs |        <0.1% |   0.5ms → 0.4ms |             9 |  0.1ms → 46.2µs | `file_put_contents`    | `<unknown>`                  |
 
 #### Total time
+
+Means divide by every call, including recursive ones.
 
 ##### Regressions
 
@@ -177,130 +179,130 @@ Functions with the largest increase in wall time spent within the function and i
 
 ###### Ours
 
-| Change |    Delta |             % |              Time | Function                | Location                                       |
-| -----: | -------: | ------------: | ----------------: | ----------------------- | ---------------------------------------------- |
-|  +4.5% | +34.28ms | 74.8% → 76.1% | 763.2ms → 797.5ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +2.8% | +27.95ms | 99.1% → 99.2% |     1.01s → 1.04s | `doRun`                 | `Composer\Console\Application`                 |
-|  +2.7% | +27.72ms |         99.5% |     1.01s → 1.04s | `run`                   | `Composer\Console\Application`                 |
-|  +2.7% | +27.72ms |         99.5% |     1.01s → 1.04s | `run`                   | `Symfony\Component\Console\Application`        |
-|  +2.7% | +27.39ms |        100.0% |     1.02s → 1.05s | `main()`                | `<unknown>`                                    |
-|  +4.5% | +26.47ms | 57.9% → 58.9% | 590.2ms → 616.7ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +3.2% | +26.43ms | 81.1% → 81.5% | 827.2ms → 853.6ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
-|  +2.6% | +26.12ms | 97.4% → 97.3% |   993.3ms → 1.02s | `doRun`                 | `Symfony\Component\Console\Application`        |
-|  +2.6% | +26.00ms |         97.3% |   992.9ms → 1.02s | `doRunCommand`          | `Symfony\Component\Console\Application`        |
-|  +2.6% | +25.97ms |         97.3% |   992.9ms → 1.02s | `run`                   | `Symfony\Component\Console\Command\Command`    |
-|  +2.7% | +25.84ms |         93.7% | 955.7ms → 981.6ms | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
-|  +2.7% | +25.79ms |         93.7% | 956.1ms → 981.9ms | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
-|  +2.9% | +25.30ms | 86.9% → 87.0% | 886.0ms → 911.3ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  +4.3% | +22.64ms | 51.8% → 52.7% | 528.9ms → 551.5ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
-|  +4.2% | +18.91ms | 44.1% → 44.7% | 449.5ms → 468.4ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
-|  +4.2% | +12.52ms | 29.3% → 29.8% | 299.2ms → 311.7ms | `match`                 | `Composer\Pcre\Preg`                           |
-|  +3.6% |  +4.64ms | 12.7% → 12.8% | 129.1ms → 133.8ms | `pregMatch`             | `Composer\Pcre\Preg`                           |
-|  +5.9% |  +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
-|  +5.1% |  +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
-| +11.4% |  +1.70ms |   1.5% → 1.6% |   14.9ms → 16.6ms | `find`                  | `Symfony\Component\Console\Application`        |
+| Change |    Delta |             % |              Time |             Calls |              Mean | Function                | Location                                       |
+| -----: | -------: | ------------: | ----------------: | ----------------: | ----------------: | ----------------------- | ---------------------------------------------- |
+|  +4.5% | +34.28ms | 74.8% → 76.1% | 763.2ms → 797.5ms |         654 → 660 |             1.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +2.8% | +27.95ms | 99.1% → 99.2% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `doRun`                 | `Composer\Console\Application`                 |
+|  +2.7% | +27.72ms |         99.5% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `run`                   | `Composer\Console\Application`                 |
+|  +2.7% | +27.72ms |         99.5% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `run`                   | `Symfony\Component\Console\Application`        |
+|  +2.7% | +27.39ms |        100.0% |     1.02s → 1.05s |                 1 |     1.02s → 1.05s | `main()`                | `<unknown>`                                    |
+|  +4.5% | +26.47ms | 57.9% → 58.9% | 590.2ms → 616.7ms | 107,467 → 109,496 |     5.5µs → 5.6µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +3.2% | +26.43ms | 81.1% → 81.5% | 827.2ms → 853.6ms |         654 → 660 |             1.3ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
+|  +2.6% | +26.12ms | 97.4% → 97.3% |   993.3ms → 1.02s |                 1 |   993.3ms → 1.02s | `doRun`                 | `Symfony\Component\Console\Application`        |
+|  +2.6% | +26.00ms |         97.3% |   992.9ms → 1.02s |                 1 |   992.9ms → 1.02s | `doRunCommand`          | `Symfony\Component\Console\Application`        |
+|  +2.6% | +25.97ms |         97.3% |   992.9ms → 1.02s |                 1 |   992.9ms → 1.02s | `run`                   | `Symfony\Component\Console\Command\Command`    |
+|  +2.7% | +25.84ms |         93.7% | 955.7ms → 981.6ms |                 1 | 955.7ms → 981.6ms | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
+|  +2.7% | +25.79ms |         93.7% | 956.1ms → 981.9ms |                 1 | 956.1ms → 981.9ms | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
+|  +2.9% | +25.30ms | 86.9% → 87.0% | 886.0ms → 911.3ms |                 3 | 295.3ms → 303.8ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  +4.3% | +22.64ms | 51.8% → 52.7% | 528.9ms → 551.5ms | 110,607 → 112,666 |     4.8µs → 4.9µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
+|  +4.2% | +18.91ms | 44.1% → 44.7% | 449.5ms → 468.4ms | 110,607 → 112,666 |     4.1µs → 4.2µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
+|  +4.2% | +12.52ms | 29.3% → 29.8% | 299.2ms → 311.7ms | 114,742 → 116,846 |     2.6µs → 2.7µs | `match`                 | `Composer\Pcre\Preg`                           |
+|  +3.6% |  +4.64ms | 12.7% → 12.8% | 129.1ms → 133.8ms | 114,742 → 116,846 |             1.1µs | `pregMatch`             | `Composer\Pcre\Preg`                           |
+|  +5.9% |  +2.34ms |   3.9% → 4.0% |   39.5ms → 41.8ms | 116,050 → 118,166 |     0.3µs → 0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
+|  +5.1% |  +1.94ms |   3.7% → 3.8% |   38.2ms → 40.1ms | 110,607 → 112,666 |     0.3µs → 0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
+| +11.4% |  +1.70ms |   1.5% → 1.6% |   14.9ms → 16.6ms |                 3 |     5.0ms → 5.5ms | `find`                  | `Symfony\Component\Console\Application`        |
 
 ###### Standard library
 
-| Change |    Delta |           % |            Time | Function          | Location             |
-| -----: | -------: | ----------: | --------------: | ----------------- | -------------------- |
-|  +3.6% |  +1.13ms | 3.0% → 3.1% | 30.9ms → 32.0ms | `strlen`          | `<unknown>`          |
-|  +5.6% |  +0.61ms |        1.1% | 11.0ms → 11.6ms | `substr`          | `<unknown>`          |
-|  +1.1% |  +0.56ms | 4.9% → 4.8% | 49.9ms → 50.5ms | `preg_match`      | `<unknown>`          |
-| +13.9% |  +0.22ms |        0.2% |   1.6ms → 1.8ms | `current`         | `IteratorIterator`   |
-|  +1.8% |  +0.19ms |        1.0% | 10.6ms → 10.7ms | `preg_match_all`  | `<unknown>`          |
-|  +5.5% |  +0.09ms |        0.2% |   1.7ms → 1.8ms | `dirname`         | `<unknown>`          |
-| +12.5% |  +0.08ms |        0.1% |   0.6ms → 0.7ms | `getFilename`     | `DirectoryIterator`  |
-| +17.5% |  +0.08ms |       <0.1% |   0.4ms → 0.5ms | `is_object`       | `<unknown>`          |
-|  +1.2% |  +0.08ms |        0.6% |   6.1ms → 6.2ms | `strpos`          | `<unknown>`          |
-| +24.1% |  +0.07ms |       <0.1% |   0.3ms → 0.4ms | `property_exists` | `<unknown>`          |
-| +16.5% |  +0.07ms |       <0.1% |   0.4ms → 0.5ms | `str_replace`     | `<unknown>`          |
-|  +9.4% |  +0.07ms |        0.1% |   0.7ms → 0.8ms | `key`             | `IteratorIterator`   |
-| +21.3% |  +0.06ms |       <0.1% |           0.3ms | `preg_replace`    | `<unknown>`          |
-| +11.8% |  +0.05ms |       <0.1% |   0.4ms → 0.5ms | `in_array`        | `<unknown>`          |
-|  +4.9% |  +0.05ms |        0.1% |           1.1ms | `is_scalar`       | `<unknown>`          |
-|  +4.2% |  +0.05ms |        0.1% |           1.3ms | `implode`         | `<unknown>`          |
-|  +9.5% | +35.00µs |       <0.1% |           0.4ms | `key`             | `FilesystemIterator` |
-| +82.5% | +33.00µs |       <0.1% |  40.0µs → 0.1ms | `curl_multi_init` | `<unknown>`          |
-|  +9.5% | +33.00µs |       <0.1% |   0.3ms → 0.4ms | `valid`           | `DirectoryIterator`  |
-|  +2.1% | +32.00µs |        0.1% |           1.5ms | `explode`         | `<unknown>`          |
+| Change |    Delta |           % |            Time |             Calls |           Mean | Function          | Location             |
+| -----: | -------: | ----------: | --------------: | ----------------: | -------------: | ----------------- | -------------------- |
+|  +3.6% |  +1.13ms | 3.0% → 3.1% | 30.9ms → 32.0ms |   92,933 → 94,500 |          0.3µs | `strlen`          | `<unknown>`          |
+|  +5.6% |  +0.61ms |        1.1% | 11.0ms → 11.6ms |   31,418 → 31,859 |  0.3µs → 0.4µs | `substr`          | `<unknown>`          |
+|  +1.1% |  +0.56ms | 4.9% → 4.8% | 49.9ms → 50.5ms | 116,194 → 118,310 |          0.4µs | `preg_match`      | `<unknown>`          |
+| +13.9% |  +0.22ms |        0.2% |   1.6ms → 1.8ms |     5,012 → 5,056 |  0.3µs → 0.4µs | `current`         | `IteratorIterator`   |
+|  +1.8% |  +0.19ms |        1.0% | 10.6ms → 10.7ms |     1,319 → 1,331 |  8.0µs → 8.1µs | `preg_match_all`  | `<unknown>`          |
+|  +5.5% |  +0.09ms |        0.2% |   1.7ms → 1.8ms |     4,732 → 4,786 |          0.4µs | `dirname`         | `<unknown>`          |
+| +12.5% |  +0.08ms |        0.1% |   0.6ms → 0.7ms |     1,674 → 1,688 |          0.4µs | `getFilename`     | `DirectoryIterator`  |
+| +17.5% |  +0.08ms |       <0.1% |   0.4ms → 0.5ms |     1,425 → 1,430 |  0.3µs → 0.4µs | `is_object`       | `<unknown>`          |
+|  +1.2% |  +0.08ms |        0.6% |   6.1ms → 6.2ms |   16,713 → 16,881 |          0.4µs | `strpos`          | `<unknown>`          |
+| +24.1% |  +0.07ms |       <0.1% |   0.3ms → 0.4ms |         866 → 868 |  0.3µs → 0.4µs | `property_exists` | `<unknown>`          |
+| +16.5% |  +0.07ms |       <0.1% |   0.4ms → 0.5ms |         621 → 627 |  0.7µs → 0.8µs | `str_replace`     | `<unknown>`          |
+|  +9.4% |  +0.07ms |        0.1% |   0.7ms → 0.8ms |     2,179 → 2,198 |  0.3µs → 0.4µs | `key`             | `IteratorIterator`   |
+| +21.3% |  +0.06ms |       <0.1% |           0.3ms |                45 |  6.2µs → 7.5µs | `preg_replace`    | `<unknown>`          |
+| +11.8% |  +0.05ms |       <0.1% |   0.4ms → 0.5ms |     1,032 → 1,041 |  0.4µs → 0.5µs | `in_array`        | `<unknown>`          |
+|  +4.9% |  +0.05ms |        0.1% |           1.1ms |     3,197 → 3,227 |  0.3µs → 0.4µs | `is_scalar`       | `<unknown>`          |
+|  +4.2% |  +0.05ms |        0.1% |           1.3ms |     3,272 → 3,302 |          0.4µs | `implode`         | `<unknown>`          |
+|  +9.5% | +35.00µs |       <0.1% |           0.4ms |         837 → 844 |  0.4µs → 0.5µs | `key`             | `FilesystemIterator` |
+| +82.5% | +33.00µs |       <0.1% |  40.0µs → 0.1ms |                 1 | 40.0µs → 0.1ms | `curl_multi_init` | `<unknown>`          |
+|  +9.5% | +33.00µs |       <0.1% |   0.3ms → 0.4ms |         989 → 997 |          0.4µs | `valid`           | `DirectoryIterator`  |
+|  +2.1% | +32.00µs |        0.1% |           1.5ms |     3,392 → 3,422 |          0.4µs | `explode`         | `<unknown>`          |
 
 ##### Improvements
 
 Functions with the largest decrease in wall time spent within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |           % |            Time | Function                | Location                                                           |
-| -----: | ------: | ----------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
-| -22.1% | -8.73ms | 3.9% → 2.9% | 39.6ms → 30.9ms | `php_strip_whitespace`  | `<unknown>`                                                        |
-|  -4.4% | -1.54ms | 3.4% → 3.2% | 35.0ms → 33.5ms | `next`                  | `FilterIterator`                                                   |
-| -24.3% | -0.85ms |        0.3% |   3.5ms → 2.6ms | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -26.4% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -27.9% | -0.76ms | 0.3% → 0.2% |   2.7ms → 1.9ms | `getChildren`           | `RecursiveDirectoryIterator`                                       |
-| -30.6% | -0.75ms |        0.2% |   2.4ms → 1.7ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
-| -27.8% | -0.72ms | 0.3% → 0.2% |   2.6ms → 1.9ms | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -29.6% | -0.71ms |        0.2% |   2.4ms → 1.7ms | `__construct`           | `RecursiveDirectoryIterator`                                       |
-|  -7.5% | -0.64ms |        0.8% |   8.5ms → 7.9ms | `run`                   | `Symfony\Component\Process\Process`                                |
-|  -6.2% | -0.60ms |        0.9% |   9.6ms → 9.0ms | `runProcess`            | `Composer\Util\ProcessExecutor`                                    |
-|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms | `doExecute`             | `Composer\Util\ProcessExecutor`                                    |
-|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms | `execute`               | `Composer\Util\ProcessExecutor`                                    |
-| -11.0% | -0.55ms | 0.5% → 0.4% |   4.9ms → 4.4ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -16.7% | -0.53ms |        0.3% |   3.2ms → 2.6ms | `proc_open`             | `<unknown>`                                                        |
-|  -5.0% | -0.53ms |        1.0% | 10.6ms → 10.1ms | `guessVersion`          | `Composer\Package\Version\VersionGuesser`                          |
-| -11.5% | -0.49ms |        0.4% |   4.2ms → 3.7ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -13.2% | -0.45ms |        0.3% |   3.4ms → 2.9ms | `hasChildren`           | `RecursiveDirectoryIterator`                                       |
-| -13.3% | -0.43ms |        0.3% |   3.2ms → 2.8ms | `stream_select`         | `<unknown>`                                                        |
-| -10.5% | -0.43ms | 0.4% → 0.3% |   4.1ms → 3.7ms | `wait`                  | `Symfony\Component\Process\Process`                                |
-| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
+| Change |   Delta |           % |            Time |         Calls |            Mean | Function                | Location                                                           |
+| -----: | ------: | ----------: | --------------: | ------------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
+| -22.1% | -8.73ms | 3.9% → 2.9% | 39.6ms → 30.9ms |     654 → 660 |  0.1ms → 46.8µs | `php_strip_whitespace`  | `<unknown>`                                                        |
+|  -4.4% | -1.54ms | 3.4% → 3.2% | 35.0ms → 33.5ms | 2,833 → 2,858 | 12.4µs → 11.7µs | `next`                  | `FilterIterator`                                                   |
+| -24.3% | -0.85ms |        0.3% |   3.5ms → 2.6ms |     149 → 150 | 23.3µs → 17.5µs | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -26.4% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms |     149 → 150 | 19.3µs → 14.1µs | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -27.9% | -0.76ms | 0.3% → 0.2% |   2.7ms → 1.9ms |     149 → 150 | 18.1µs → 13.0µs | `getChildren`           | `RecursiveDirectoryIterator`                                       |
+| -30.6% | -0.75ms |        0.2% |   2.4ms → 1.7ms |             1 |   2.4ms → 1.7ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
+| -27.8% | -0.72ms | 0.3% → 0.2% |   2.6ms → 1.9ms |     152 → 153 | 17.1µs → 12.3µs | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -29.6% | -0.71ms |        0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.7µs → 11.0µs | `__construct`           | `RecursiveDirectoryIterator`                                       |
+|  -7.5% | -0.64ms |        0.8% |   8.5ms → 7.9ms |             8 |   1.1ms → 1.0ms | `run`                   | `Symfony\Component\Process\Process`                                |
+|  -6.2% | -0.60ms |        0.9% |   9.6ms → 9.0ms |             8 |   1.2ms → 1.1ms | `runProcess`            | `Composer\Util\ProcessExecutor`                                    |
+|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms |             8 |           1.2ms | `doExecute`             | `Composer\Util\ProcessExecutor`                                    |
+|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms |             8 |           1.2ms | `execute`               | `Composer\Util\ProcessExecutor`                                    |
+| -11.0% | -0.55ms | 0.5% → 0.4% |   4.9ms → 4.4ms |     837 → 844 |   5.9µs → 5.2µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -16.7% | -0.53ms |        0.3% |   3.2ms → 2.6ms |            10 |           0.3ms | `proc_open`             | `<unknown>`                                                        |
+|  -5.0% | -0.53ms |        1.0% | 10.6ms → 10.1ms |             1 | 10.6ms → 10.1ms | `guessVersion`          | `Composer\Package\Version\VersionGuesser`                          |
+| -11.5% | -0.49ms |        0.4% |   4.2ms → 3.7ms |     837 → 844 |   5.0µs → 4.4µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -13.2% | -0.45ms |        0.3% |   3.4ms → 2.9ms |     837 → 844 |   4.0µs → 3.5µs | `hasChildren`           | `RecursiveDirectoryIterator`                                       |
+| -13.3% | -0.43ms |        0.3% |   3.2ms → 2.8ms |       47 → 46 |           0.1ms | `stream_select`         | `<unknown>`                                                        |
+| -10.5% | -0.43ms | 0.4% → 0.3% |   4.1ms → 3.7ms |             8 |           0.5ms | `wait`                  | `Symfony\Component\Process\Process`                                |
+| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms |             1 |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
 
 ###### Ours
 
-| Change |   Delta |           % |            Time | Function                | Location                                                           |
-| -----: | ------: | ----------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
-| -24.3% | -0.85ms |        0.3% |   3.5ms → 2.6ms | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -26.4% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -30.6% | -0.75ms |        0.2% |   2.4ms → 1.7ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
-| -27.8% | -0.72ms | 0.3% → 0.2% |   2.6ms → 1.9ms | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  -7.5% | -0.64ms |        0.8% |   8.5ms → 7.9ms | `run`                   | `Symfony\Component\Process\Process`                                |
-|  -6.2% | -0.60ms |        0.9% |   9.6ms → 9.0ms | `runProcess`            | `Composer\Util\ProcessExecutor`                                    |
-|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms | `doExecute`             | `Composer\Util\ProcessExecutor`                                    |
-|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms | `execute`               | `Composer\Util\ProcessExecutor`                                    |
-| -11.0% | -0.55ms | 0.5% → 0.4% |   4.9ms → 4.4ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -5.0% | -0.53ms |        1.0% | 10.6ms → 10.1ms | `guessVersion`          | `Composer\Package\Version\VersionGuesser`                          |
-| -11.5% | -0.49ms |        0.4% |   4.2ms → 3.7ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -10.5% | -0.43ms | 0.4% → 0.3% |   4.1ms → 3.7ms | `wait`                  | `Symfony\Component\Process\Process`                                |
-| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
-|  -9.8% | -0.38ms | 0.4% → 0.3% |   3.9ms → 3.5ms | `readAndWrite`          | `Symfony\Component\Process\Pipes\UnixPipes`                        |
-|  -9.3% | -0.38ms |        0.4% |   4.1ms → 3.7ms | `readPipes`             | `Symfony\Component\Process\Process`                                |
-|  -8.4% | -0.34ms |        0.4% |   4.1ms → 3.8ms | `start`                 | `Symfony\Component\Process\Process`                                |
-| -24.9% | -0.33ms |        0.1% |   1.3ms → 1.0ms | `{closure}`             | `<unknown>`                                                        |
-|  -1.7% | -0.25ms |        1.4% | 14.7ms → 14.5ms | `load`                  | `Composer\Package\Loader\RootPackageLoader`                        |
-|  -6.3% | -0.21ms |        0.3% |   3.4ms → 3.2ms | `readFromProcess`       | `Symfony\Component\Console\Terminal`                               |
-|  -9.8% | -0.21ms |        0.2% |   2.1ms → 1.9ms | `createRepository`      | `Composer\Repository\RepositoryManager`                            |
+| Change |   Delta |           % |            Time |     Calls |            Mean | Function                | Location                                                           |
+| -----: | ------: | ----------: | --------------: | --------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
+| -24.3% | -0.85ms |        0.3% |   3.5ms → 2.6ms | 149 → 150 | 23.3µs → 17.5µs | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -26.4% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms | 149 → 150 | 19.3µs → 14.1µs | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -30.6% | -0.75ms |        0.2% |   2.4ms → 1.7ms |         1 |   2.4ms → 1.7ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
+| -27.8% | -0.72ms | 0.3% → 0.2% |   2.6ms → 1.9ms | 152 → 153 | 17.1µs → 12.3µs | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  -7.5% | -0.64ms |        0.8% |   8.5ms → 7.9ms |         8 |   1.1ms → 1.0ms | `run`                   | `Symfony\Component\Process\Process`                                |
+|  -6.2% | -0.60ms |        0.9% |   9.6ms → 9.0ms |         8 |   1.2ms → 1.1ms | `runProcess`            | `Composer\Util\ProcessExecutor`                                    |
+|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms |         8 |           1.2ms | `doExecute`             | `Composer\Util\ProcessExecutor`                                    |
+|  -5.8% | -0.57ms | 1.0% → 0.9% |   9.8ms → 9.2ms |         8 |           1.2ms | `execute`               | `Composer\Util\ProcessExecutor`                                    |
+| -11.0% | -0.55ms | 0.5% → 0.4% |   4.9ms → 4.4ms | 837 → 844 |   5.9µs → 5.2µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -5.0% | -0.53ms |        1.0% | 10.6ms → 10.1ms |         1 | 10.6ms → 10.1ms | `guessVersion`          | `Composer\Package\Version\VersionGuesser`                          |
+| -11.5% | -0.49ms |        0.4% |   4.2ms → 3.7ms | 837 → 844 |   5.0µs → 4.4µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -10.5% | -0.43ms | 0.4% → 0.3% |   4.1ms → 3.7ms |         8 |           0.5ms | `wait`                  | `Symfony\Component\Process\Process`                                |
+| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms |         1 |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
+|  -9.8% | -0.38ms | 0.4% → 0.3% |   3.9ms → 3.5ms |        48 |           0.1ms | `readAndWrite`          | `Symfony\Component\Process\Pipes\UnixPipes`                        |
+|  -9.3% | -0.38ms |        0.4% |   4.1ms → 3.7ms |        48 |           0.1ms | `readPipes`             | `Symfony\Component\Process\Process`                                |
+|  -8.4% | -0.34ms |        0.4% |   4.1ms → 3.8ms |         8 |           0.5ms | `start`                 | `Symfony\Component\Process\Process`                                |
+| -24.9% | -0.33ms |        0.1% |   1.3ms → 1.0ms |        10 |           0.1ms | `{closure}`             | `<unknown>`                                                        |
+|  -1.7% | -0.25ms |        1.4% | 14.7ms → 14.5ms |         1 | 14.7ms → 14.5ms | `load`                  | `Composer\Package\Loader\RootPackageLoader`                        |
+|  -6.3% | -0.21ms |        0.3% |   3.4ms → 3.2ms |         2 |   1.7ms → 1.6ms | `readFromProcess`       | `Symfony\Component\Console\Terminal`                               |
+|  -9.8% | -0.21ms |        0.2% |   2.1ms → 1.9ms |         1 |   2.1ms → 1.9ms | `createRepository`      | `Composer\Repository\RepositoryManager`                            |
 
 ###### Standard library
 
-| Change |    Delta |            % |            Time | Function               | Location                     |
-| -----: | -------: | -----------: | --------------: | ---------------------- | ---------------------------- |
-| -22.1% |  -8.73ms |  3.9% → 2.9% | 39.6ms → 30.9ms | `php_strip_whitespace` | `<unknown>`                  |
-|  -4.4% |  -1.54ms |  3.4% → 3.2% | 35.0ms → 33.5ms | `next`                 | `FilterIterator`             |
-| -27.9% |  -0.76ms |  0.3% → 0.2% |   2.7ms → 1.9ms | `getChildren`          | `RecursiveDirectoryIterator` |
-| -29.6% |  -0.71ms |         0.2% |   2.4ms → 1.7ms | `__construct`          | `RecursiveDirectoryIterator` |
-| -16.7% |  -0.53ms |         0.3% |   3.2ms → 2.6ms | `proc_open`            | `<unknown>`                  |
-| -13.2% |  -0.45ms |         0.3% |   3.4ms → 2.9ms | `hasChildren`          | `RecursiveDirectoryIterator` |
-| -13.3% |  -0.43ms |         0.3% |   3.2ms → 2.8ms | `stream_select`        | `<unknown>`                  |
-| -13.0% |  -0.33ms |  0.3% → 0.2% |   2.6ms → 2.2ms | `realpath`             | `<unknown>`                  |
-| -32.7% |  -0.14ms |        <0.1% |   0.4ms → 0.3ms | `file_get_contents`    | `<unknown>`                  |
-|  -8.5% |  -0.12ms |         0.1% |   1.4ms → 1.3ms | `valid`                | `IteratorIterator`           |
-|  -6.9% |  -0.08ms |         0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                  |
-|  -8.4% |  -0.07ms |         0.1% |   0.8ms → 0.7ms | `count`                | `<unknown>`                  |
-|  -6.8% |  -0.06ms |         0.1% |           0.9ms | `next`                 | `DirectoryIterator`          |
-| -13.0% |  -0.06ms |        <0.1% |           0.4ms | `rtrim`                | `<unknown>`                  |
-| -62.2% |  -0.05ms |        <0.1% |  0.1ms → 31.0µs | `is_readable`          | `<unknown>`                  |
-|  -5.3% | -42.00µs |         0.1% |   0.8ms → 0.7ms | `var_export`           | `<unknown>`                  |
-| -13.1% | -41.00µs |        <0.1% |           0.3ms | `strtolower`           | `<unknown>`                  |
-|  -1.5% | -37.00µs |         0.2% |           2.5ms | `stream_get_contents`  | `<unknown>`                  |
-|  -6.9% | -36.00µs | 0.1% → <0.1% |           0.5ms | `is_int`               | `<unknown>`                  |
-|  -1.2% | -36.00µs |         0.3% |           2.9ms | `strtr`                | `<unknown>`                  |
+| Change |    Delta |            % |            Time |         Calls |            Mean | Function               | Location                     |
+| -----: | -------: | -----------: | --------------: | ------------: | --------------: | ---------------------- | ---------------------------- |
+| -22.1% |  -8.73ms |  3.9% → 2.9% | 39.6ms → 30.9ms |     654 → 660 |  0.1ms → 46.8µs | `php_strip_whitespace` | `<unknown>`                  |
+|  -4.4% |  -1.54ms |  3.4% → 3.2% | 35.0ms → 33.5ms | 2,833 → 2,858 | 12.4µs → 11.7µs | `next`                 | `FilterIterator`             |
+| -27.9% |  -0.76ms |  0.3% → 0.2% |   2.7ms → 1.9ms |     149 → 150 | 18.1µs → 13.0µs | `getChildren`          | `RecursiveDirectoryIterator` |
+| -29.6% |  -0.71ms |         0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.7µs → 11.0µs | `__construct`          | `RecursiveDirectoryIterator` |
+| -16.7% |  -0.53ms |         0.3% |   3.2ms → 2.6ms |            10 |           0.3ms | `proc_open`            | `<unknown>`                  |
+| -13.2% |  -0.45ms |         0.3% |   3.4ms → 2.9ms |     837 → 844 |   4.0µs → 3.5µs | `hasChildren`          | `RecursiveDirectoryIterator` |
+| -13.3% |  -0.43ms |         0.3% |   3.2ms → 2.8ms |       47 → 46 |           0.1ms | `stream_select`        | `<unknown>`                  |
+| -13.0% |  -0.33ms |  0.3% → 0.2% |   2.6ms → 2.2ms |     675 → 681 |   3.8µs → 3.3µs | `realpath`             | `<unknown>`                  |
+| -32.7% |  -0.14ms |        <0.1% |   0.4ms → 0.3ms |            13 | 33.2µs → 22.3µs | `file_get_contents`    | `<unknown>`                  |
+|  -8.5% |  -0.12ms |         0.1% |   1.4ms → 1.3ms | 3,834 → 3,867 |   0.4µs → 0.3µs | `valid`                | `IteratorIterator`           |
+|  -6.9% |  -0.08ms |         0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`   | `<unknown>`                  |
+|  -8.4% |  -0.07ms |         0.1% |   0.8ms → 0.7ms | 2,118 → 2,136 |   0.4µs → 0.3µs | `count`                | `<unknown>`                  |
+|  -6.8% |  -0.06ms |         0.1% |           0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                 | `DirectoryIterator`          |
+| -13.0% |  -0.06ms |        <0.1% |           0.4ms | 1,331 → 1,343 |           0.3µs | `rtrim`                | `<unknown>`                  |
+| -62.2% |  -0.05ms |        <0.1% |  0.1ms → 31.0µs |             7 |  11.7µs → 4.4µs | `is_readable`          | `<unknown>`                  |
+|  -5.3% | -42.00µs |         0.1% |   0.8ms → 0.7ms | 1,242 → 1,254 |           0.6µs | `var_export`           | `<unknown>`                  |
+| -13.1% | -41.00µs |        <0.1% |           0.3ms |     645 → 651 |   0.5µs → 0.4µs | `strtolower`           | `<unknown>`                  |
+|  -1.5% | -37.00µs |         0.2% |           2.5ms |            18 |           0.1ms | `stream_get_contents`  | `<unknown>`                  |
+|  -6.9% | -36.00µs | 0.1% → <0.1% |           0.5ms | 1,436 → 1,448 |   0.4µs → 0.3µs | `is_int`               | `<unknown>`                  |
+|  -1.2% | -36.00µs |         0.3% |           2.9ms | 7,577 → 7,655 |           0.4µs | `strtr`                | `<unknown>`                  |
 
 ##### Callers
 
@@ -1244,157 +1246,159 @@ Callees with the largest change in contribution to each function's total time. I
 
 Functions with the largest increase in CPU time spent within the function body, excluding callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |             % |          CPU time | Function                | Location                                    |
-| -----: | ------: | ------------: | ----------------: | ----------------------- | ------------------------------------------- |
-|  +5.1% | +5.55ms | 10.7% → 10.9% | 108.1ms → 113.6ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  +4.1% | +5.27ms | 12.6% → 12.8% | 127.8ms → 133.1ms | `match`                 | `Composer\Pcre\Preg`                        |
-|  +3.6% | +4.35ms | 11.9% → 12.0% | 120.9ms → 125.2ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                        |
-|  +5.0% | +3.83ms |   7.5% → 7.7% |   76.4ms → 80.3ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  +4.4% | +3.59ms |   8.0% → 8.2% |   81.5ms → 85.1ms | `pregMatch`             | `Composer\Pcre\Preg`                        |
-|  +8.1% | +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                        |
-|  +4.1% | +3.29ms |   7.9% → 8.0% |   80.2ms → 83.5ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                        |
-|  +4.9% | +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                        |
-|  +4.9% | +1.58ms |   3.2% → 3.3% |   32.5ms → 34.1ms | `strlen`                | `<unknown>`                                 |
-|  +4.3% | +1.31ms |          3.0% |   30.4ms → 31.7ms | `{closure}`             | `Composer\Autoload`                         |
-|  +1.8% | +0.92ms |          5.1% |   52.0ms → 52.9ms | `preg_match`            | `<unknown>`                                 |
-|  +8.8% | +0.42ms |          0.5% |     4.8ms → 5.2ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`  |
-|  +2.9% | +0.34ms |          1.2% |   11.8ms → 12.1ms | `substr`                | `<unknown>`                                 |
-|  +2.0% | +0.32ms |          1.6% |   16.2ms → 16.5ms | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  +3.0% | +0.20ms |          0.6% |     6.5ms → 6.7ms | `strpos`                | `<unknown>`                                 |
-| +10.2% | +0.19ms |          0.2% |     1.9ms → 2.1ms | `current`               | `IteratorIterator`                          |
-|  +1.8% | +0.19ms |          1.0% |   10.6ms → 10.8ms | `preg_match_all`        | `<unknown>`                                 |
-|  +7.5% | +0.19ms |          0.3% |     2.5ms → 2.7ms | `matchAll`              | `Composer\Pcre\Preg`                        |
-|  +7.9% | +0.14ms |          0.2% |     1.8ms → 1.9ms | `dirname`               | `<unknown>`                                 |
-|  +8.5% | +0.14ms |          0.2% |     1.6ms → 1.7ms | `expandRefs`            | `JsonSchema\SchemaStorage`                  |
+| Change |   Delta |             % |          CPU time |             Calls |          Mean | Function                | Location                                    |
+| -----: | ------: | ------------: | ----------------: | ----------------: | ------------: | ----------------------- | ------------------------------------------- |
+|  +5.1% | +5.55ms | 10.7% → 10.9% | 108.1ms → 113.6ms |         654 → 660 |         0.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  +4.1% | +5.27ms | 12.6% → 12.8% | 127.8ms → 133.1ms | 114,742 → 116,846 |         1.1µs | `match`                 | `Composer\Pcre\Preg`                        |
+|  +3.6% | +4.35ms | 11.9% → 12.0% | 120.9ms → 125.2ms | 110,607 → 112,666 |         1.1µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                        |
+|  +5.0% | +3.83ms |   7.5% → 7.7% |   76.4ms → 80.3ms | 107,467 → 109,496 |         0.7µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  +4.4% | +3.59ms |   8.0% → 8.2% |   81.5ms → 85.1ms | 114,742 → 116,846 |         0.7µs | `pregMatch`             | `Composer\Pcre\Preg`                        |
+|  +8.1% | +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | 116,050 → 118,166 |         0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                        |
+|  +4.1% | +3.29ms |   7.9% → 8.0% |   80.2ms → 83.5ms | 110,607 → 112,666 |         0.7µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                        |
+|  +4.9% | +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | 110,607 → 112,666 |         0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                        |
+|  +4.9% | +1.58ms |   3.2% → 3.3% |   32.5ms → 34.1ms |   92,933 → 94,500 |         0.4µs | `strlen`                | `<unknown>`                                 |
+|  +4.3% | +1.31ms |          3.0% |   30.4ms → 31.7ms |               225 |         0.1ms | `{closure}`             | `Composer\Autoload`                         |
+|  +1.8% | +0.92ms |          5.1% |   52.0ms → 52.9ms | 116,194 → 118,310 |         0.4µs | `preg_match`            | `<unknown>`                                 |
+|  +8.8% | +0.42ms |          0.5% |     4.8ms → 5.2ms |         654 → 660 | 7.4µs → 7.9µs | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`  |
+|  +2.9% | +0.34ms |          1.2% |   11.8ms → 12.1ms |   31,418 → 31,859 |         0.4µs | `substr`                | `<unknown>`                                 |
+|  +2.0% | +0.32ms |          1.6% |   16.2ms → 16.5ms |   23,541 → 23,586 |         0.7µs | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  +3.0% | +0.20ms |          0.6% |     6.5ms → 6.7ms |   16,713 → 16,881 |         0.4µs | `strpos`                | `<unknown>`                                 |
+| +10.2% | +0.19ms |          0.2% |     1.9ms → 2.1ms |     5,012 → 5,056 |         0.4µs | `current`               | `IteratorIterator`                          |
+|  +1.8% | +0.19ms |          1.0% |   10.6ms → 10.8ms |     1,319 → 1,331 |         8.1µs | `preg_match_all`        | `<unknown>`                                 |
+|  +7.5% | +0.19ms |          0.3% |     2.5ms → 2.7ms |     1,308 → 1,320 | 1.9µs → 2.1µs | `matchAll`              | `Composer\Pcre\Preg`                        |
+|  +7.9% | +0.14ms |          0.2% |     1.8ms → 1.9ms |     4,732 → 4,786 |         0.4µs | `dirname`               | `<unknown>`                                 |
+|  +8.5% | +0.14ms |          0.2% |     1.6ms → 1.7ms |     1,056 → 1,061 | 1.5µs → 1.6µs | `expandRefs`            | `JsonSchema\SchemaStorage`                  |
 
 ###### Ours
 
-|  Change |   Delta |             % |          CPU time | Function                | Location                                                       |
-| ------: | ------: | ------------: | ----------------: | ----------------------- | -------------------------------------------------------------- |
-|   +5.1% | +5.55ms | 10.7% → 10.9% | 108.1ms → 113.6ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|   +4.1% | +5.27ms | 12.6% → 12.8% | 127.8ms → 133.1ms | `match`                 | `Composer\Pcre\Preg`                                           |
-|   +3.6% | +4.35ms | 11.9% → 12.0% | 120.9ms → 125.2ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                                           |
-|   +5.0% | +3.83ms |   7.5% → 7.7% |   76.4ms → 80.3ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|   +4.4% | +3.59ms |   8.0% → 8.2% |   81.5ms → 85.1ms | `pregMatch`             | `Composer\Pcre\Preg`                                           |
-|   +8.1% | +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                           |
-|   +4.1% | +3.29ms |   7.9% → 8.0% |   80.2ms → 83.5ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
-|   +4.9% | +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
-|   +4.3% | +1.31ms |          3.0% |   30.4ms → 31.7ms | `{closure}`             | `Composer\Autoload`                                            |
-|   +8.8% | +0.42ms |          0.5% |     4.8ms → 5.2ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|   +2.0% | +0.32ms |          1.6% |   16.2ms → 16.5ms | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|   +7.5% | +0.19ms |          0.3% |     2.5ms → 2.7ms | `matchAll`              | `Composer\Pcre\Preg`                                           |
-|   +8.5% | +0.14ms |          0.2% |     1.6ms → 1.7ms | `expandRefs`            | `JsonSchema\SchemaStorage`                                     |
-|  +40.8% | +0.13ms |         <0.1% |     0.3ms → 0.5ms | `run`                   | `Symfony\Component\Process\Process`                            |
-|   +4.2% | +0.13ms |          0.3% |     3.1ms → 3.2ms | `isMatch`               | `Composer\Pcre\Preg`                                           |
-|   +8.7% | +0.10ms |          0.1% |     1.2ms → 1.3ms | `isAccepted`            | `Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator` |
-| +395.8% | +0.10ms |         <0.1% |    24.0µs → 0.1ms | `isArray`               | `Symfony\Component\Console\Input\InputArgument`                |
-|   +2.3% | +0.09ms |          0.4% |     3.7ms → 3.8ms | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
-|   +3.0% | +0.09ms |          0.3% |     2.9ms → 3.0ms | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
-|   +5.7% | +0.08ms |          0.1% |             1.5ms | `peek`                  | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|  Change |   Delta |             % |          CPU time |             Calls |           Mean | Function                | Location                                                       |
+| ------: | ------: | ------------: | ----------------: | ----------------: | -------------: | ----------------------- | -------------------------------------------------------------- |
+|   +5.1% | +5.55ms | 10.7% → 10.9% | 108.1ms → 113.6ms |         654 → 660 |          0.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|   +4.1% | +5.27ms | 12.6% → 12.8% | 127.8ms → 133.1ms | 114,742 → 116,846 |          1.1µs | `match`                 | `Composer\Pcre\Preg`                                           |
+|   +3.6% | +4.35ms | 11.9% → 12.0% | 120.9ms → 125.2ms | 110,607 → 112,666 |          1.1µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                                           |
+|   +5.0% | +3.83ms |   7.5% → 7.7% |   76.4ms → 80.3ms | 107,467 → 109,496 |          0.7µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|   +4.4% | +3.59ms |   8.0% → 8.2% |   81.5ms → 85.1ms | 114,742 → 116,846 |          0.7µs | `pregMatch`             | `Composer\Pcre\Preg`                                           |
+|   +8.1% | +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | 116,050 → 118,166 |          0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                           |
+|   +4.1% | +3.29ms |   7.9% → 8.0% |   80.2ms → 83.5ms | 110,607 → 112,666 |          0.7µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
+|   +4.9% | +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | 110,607 → 112,666 |          0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
+|   +4.3% | +1.31ms |          3.0% |   30.4ms → 31.7ms |               225 |          0.1ms | `{closure}`             | `Composer\Autoload`                                            |
+|   +8.8% | +0.42ms |          0.5% |     4.8ms → 5.2ms |         654 → 660 |  7.4µs → 7.9µs | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                     |
+|   +2.0% | +0.32ms |          1.6% |   16.2ms → 16.5ms |   23,541 → 23,586 |          0.7µs | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|   +7.5% | +0.19ms |          0.3% |     2.5ms → 2.7ms |     1,308 → 1,320 |  1.9µs → 2.1µs | `matchAll`              | `Composer\Pcre\Preg`                                           |
+|   +8.5% | +0.14ms |          0.2% |     1.6ms → 1.7ms |     1,056 → 1,061 |  1.5µs → 1.6µs | `expandRefs`            | `JsonSchema\SchemaStorage`                                     |
+|  +40.8% | +0.13ms |         <0.1% |     0.3ms → 0.5ms |                 8 | 40.8µs → 0.1ms | `run`                   | `Symfony\Component\Process\Process`                            |
+|   +4.2% | +0.13ms |          0.3% |     3.1ms → 3.2ms |     4,135 → 4,180 |  0.7µs → 0.8µs | `isMatch`               | `Composer\Pcre\Preg`                                           |
+|   +8.7% | +0.10ms |          0.1% |     1.2ms → 1.3ms |     1,342 → 1,354 |          0.9µs | `isAccepted`            | `Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator` |
+| +395.8% | +0.10ms |         <0.1% |    24.0µs → 0.1ms |                67 |  0.4µs → 1.8µs | `isArray`               | `Symfony\Component\Console\Input\InputArgument`                |
+|   +2.3% | +0.09ms |          0.4% |     3.7ms → 3.8ms |     3,191 → 3,221 |          1.2µs | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
+|   +3.0% | +0.09ms |          0.3% |     2.9ms → 3.0ms |         654 → 660 |  4.4µs → 4.5µs | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
+|   +5.7% | +0.08ms |          0.1% |             1.5ms |     3,470 → 3,507 |          0.4µs | `peek`                  | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
 
 ###### Standard library
 
-| Change |    Delta |            % |        CPU time | Function         | Location           |
-| -----: | -------: | -----------: | --------------: | ---------------- | ------------------ |
-|  +4.9% |  +1.58ms |  3.2% → 3.3% | 32.5ms → 34.1ms | `strlen`         | `<unknown>`        |
-|  +1.8% |  +0.92ms |         5.1% | 52.0ms → 52.9ms | `preg_match`     | `<unknown>`        |
-|  +2.9% |  +0.34ms |         1.2% | 11.8ms → 12.1ms | `substr`         | `<unknown>`        |
-|  +3.0% |  +0.20ms |         0.6% |   6.5ms → 6.7ms | `strpos`         | `<unknown>`        |
-| +10.2% |  +0.19ms |         0.2% |   1.9ms → 2.1ms | `current`        | `IteratorIterator` |
-|  +1.8% |  +0.19ms |         1.0% | 10.6ms → 10.8ms | `preg_match_all` | `<unknown>`        |
-|  +7.9% |  +0.14ms |         0.2% |   1.8ms → 1.9ms | `dirname`        | `<unknown>`        |
-|  +7.3% |  +0.10ms |         0.1% |   1.3ms → 1.4ms | `implode`        | `<unknown>`        |
-|  +2.8% |  +0.09ms |         0.3% |   3.1ms → 3.2ms | `strtr`          | `<unknown>`        |
-|  +5.5% |  +0.09ms |         0.2% |   1.5ms → 1.6ms | `explode`        | `<unknown>`        |
-| +16.1% |  +0.08ms | <0.1% → 0.1% |   0.5ms → 0.6ms | `in_array`       | `<unknown>`        |
-| +26.5% |  +0.07ms |        <0.1% |           0.3ms | `preg_replace`   | `<unknown>`        |
-| +15.0% |  +0.06ms |        <0.1% |           0.4ms | `is_array`       | `<unknown>`        |
-| +11.6% |  +0.05ms |        <0.1% |           0.5ms | `is_object`      | `<unknown>`        |
-|  +4.3% |  +0.05ms |         0.1% |           1.2ms | `is_scalar`      | `<unknown>`        |
-| +17.2% | +47.00µs |        <0.1% |           0.3ms | `assert`         | `<unknown>`        |
-|  +9.7% | +43.00µs |        <0.1% |   0.4ms → 0.5ms | `pathinfo`       | `<unknown>`        |
-| +15.3% | +40.00µs |        <0.1% |           0.3ms | `getPathname`    | `SplFileInfo`      |
-|  +4.8% | +40.00µs |         0.1% |   0.8ms → 0.9ms | `key`            | `IteratorIterator` |
-|  +6.8% | +38.00µs |         0.1% |           0.6ms | `__construct`    | `SplFileInfo`      |
+| Change |    Delta |            % |        CPU time |             Calls |          Mean | Function         | Location           |
+| -----: | -------: | -----------: | --------------: | ----------------: | ------------: | ---------------- | ------------------ |
+|  +4.9% |  +1.58ms |  3.2% → 3.3% | 32.5ms → 34.1ms |   92,933 → 94,500 |         0.4µs | `strlen`         | `<unknown>`        |
+|  +1.8% |  +0.92ms |         5.1% | 52.0ms → 52.9ms | 116,194 → 118,310 |         0.4µs | `preg_match`     | `<unknown>`        |
+|  +2.9% |  +0.34ms |         1.2% | 11.8ms → 12.1ms |   31,418 → 31,859 |         0.4µs | `substr`         | `<unknown>`        |
+|  +3.0% |  +0.20ms |         0.6% |   6.5ms → 6.7ms |   16,713 → 16,881 |         0.4µs | `strpos`         | `<unknown>`        |
+| +10.2% |  +0.19ms |         0.2% |   1.9ms → 2.1ms |     5,012 → 5,056 |         0.4µs | `current`        | `IteratorIterator` |
+|  +1.8% |  +0.19ms |         1.0% | 10.6ms → 10.8ms |     1,319 → 1,331 |         8.1µs | `preg_match_all` | `<unknown>`        |
+|  +7.9% |  +0.14ms |         0.2% |   1.8ms → 1.9ms |     4,732 → 4,786 |         0.4µs | `dirname`        | `<unknown>`        |
+|  +7.3% |  +0.10ms |         0.1% |   1.3ms → 1.4ms |     3,272 → 3,302 |         0.4µs | `implode`        | `<unknown>`        |
+|  +2.8% |  +0.09ms |         0.3% |   3.1ms → 3.2ms |     7,577 → 7,655 |         0.4µs | `strtr`          | `<unknown>`        |
+|  +5.5% |  +0.09ms |         0.2% |   1.5ms → 1.6ms |     3,392 → 3,422 |         0.5µs | `explode`        | `<unknown>`        |
+| +16.1% |  +0.08ms | <0.1% → 0.1% |   0.5ms → 0.6ms |     1,032 → 1,041 | 0.5µs → 0.6µs | `in_array`       | `<unknown>`        |
+| +26.5% |  +0.07ms |        <0.1% |           0.3ms |                45 | 6.1µs → 7.7µs | `preg_replace`   | `<unknown>`        |
+| +15.0% |  +0.06ms |        <0.1% |           0.4ms |     1,080 → 1,084 |         0.4µs | `is_array`       | `<unknown>`        |
+| +11.6% |  +0.05ms |        <0.1% |           0.5ms |     1,425 → 1,430 | 0.3µs → 0.4µs | `is_object`      | `<unknown>`        |
+|  +4.3% |  +0.05ms |         0.1% |           1.2ms |     3,197 → 3,227 |         0.4µs | `is_scalar`      | `<unknown>`        |
+| +17.2% | +47.00µs |        <0.1% |           0.3ms |         630 → 633 | 0.4µs → 0.5µs | `assert`         | `<unknown>`        |
+|  +9.7% | +43.00µs |        <0.1% |   0.4ms → 0.5ms |         655 → 661 |         0.7µs | `pathinfo`       | `<unknown>`        |
+| +15.3% | +40.00µs |        <0.1% |           0.3ms |         654 → 660 | 0.4µs → 0.5µs | `getPathname`    | `SplFileInfo`      |
+|  +4.8% | +40.00µs |         0.1% |   0.8ms → 0.9ms |     2,179 → 2,198 |         0.4µs | `key`            | `IteratorIterator` |
+|  +6.8% | +38.00µs |         0.1% |           0.6ms |         837 → 844 |         0.7µs | `__construct`    | `SplFileInfo`      |
 
 ##### Improvements
 
 Functions with the largest decrease in CPU time spent within the function body, excluding callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-|  Change |    Delta |            % |        CPU time | Function                | Location                                                        |
-| ------: | -------: | -----------: | --------------: | ----------------------- | --------------------------------------------------------------- |
-|  -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms | `php_strip_whitespace`  | `<unknown>`                                                     |
-|  -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms | `__construct`           | `RecursiveDirectoryIterator`                                    |
-|  -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms | `proc_open`             | `<unknown>`                                                     |
-|  -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms | `hasChildren`           | `RecursiveDirectoryIterator`                                    |
-|  -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms | `realpath`              | `<unknown>`                                                     |
-|  -25.0% |  -0.32ms |         0.1% |   1.3ms → 1.0ms | `{closure}`             | `<unknown>`                                                     |
-|   -3.4% |  -0.31ms |         0.9% |   9.3ms → 9.0ms | `next`                  | `FilterIterator`                                                |
-|  -31.3% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms | `file_get_contents`     | `<unknown>`                                                     |
-|   -7.1% |  -0.12ms |         0.2% |   1.7ms → 1.6ms | `preg_replace_callback` | `<unknown>`                                                     |
-|  -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms | `isDir`                 | `SplFileInfo`                                                   |
-|   -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms | `next`                  | `DirectoryIterator`                                             |
-|   -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                                                     |
-|  -10.6% |  -0.07ms |         0.1% |           0.6ms | `is_int`                | `<unknown>`                                                     |
-|  -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs | `is_readable`           | `<unknown>`                                                     |
-|   -6.4% |  -0.05ms |         0.1% |   0.8ms → 0.7ms | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`                           |
-|   -1.0% | -47.00µs |         0.4% |   4.6ms → 4.5ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`                  |
-|   -5.1% | -41.00µs |         0.1% |           0.8ms | `__construct`           | `Symfony\Component\Finder\SplFileInfo`                          |
-|   -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms | `file_put_contents`     | `<unknown>`                                                     |
-| removed | -39.00µs | <0.1% → 0.0% |    39.0µs → 0ms | `push`                  | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack` |
-|   -0.4% | -37.00µs |         0.9% |           9.2ms | `findShortestPath`      | `Composer\Util\Filesystem`                                      |
+|  Change |    Delta |            % |        CPU time |         Calls |            Mean | Function                | Location                                                        |
+| ------: | -------: | -----------: | --------------: | ------------: | --------------: | ----------------------- | --------------------------------------------------------------- |
+|  -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms |     654 → 660 |  0.1ms → 46.9µs | `php_strip_whitespace`  | `<unknown>`                                                     |
+|  -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.9µs → 11.1µs | `__construct`           | `RecursiveDirectoryIterator`                                    |
+|  -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms |            10 |           0.3ms | `proc_open`             | `<unknown>`                                                     |
+|  -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms |     837 → 844 |   4.1µs → 3.5µs | `hasChildren`           | `RecursiveDirectoryIterator`                                    |
+|  -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms |     675 → 681 |   3.9µs → 3.3µs | `realpath`              | `<unknown>`                                                     |
+|  -25.0% |  -0.32ms |         0.1% |   1.3ms → 1.0ms |            10 |           0.1ms | `{closure}`             | `<unknown>`                                                     |
+|   -3.4% |  -0.31ms |         0.9% |   9.3ms → 9.0ms | 2,833 → 2,858 |   3.3µs → 3.1µs | `next`                  | `FilterIterator`                                                |
+|  -31.3% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms |            13 | 32.2µs → 22.1µs | `file_get_contents`     | `<unknown>`                                                     |
+|   -7.1% |  -0.12ms |         0.2% |   1.7ms → 1.6ms | 3,198 → 3,228 |           0.5µs | `preg_replace_callback` | `<unknown>`                                                     |
+|  -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms |     837 → 844 |   0.7µs → 0.5µs | `isDir`                 | `SplFileInfo`                                                   |
+|   -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                  | `DirectoryIterator`                                             |
+|   -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                                                     |
+|  -10.6% |  -0.07ms |         0.1% |           0.6ms | 1,436 → 1,448 |           0.4µs | `is_int`                | `<unknown>`                                                     |
+|  -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs |             7 |  13.6µs → 5.7µs | `is_readable`           | `<unknown>`                                                     |
+|   -6.4% |  -0.05ms |         0.1% |   0.8ms → 0.7ms |             1 |   0.8ms → 0.7ms | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`                           |
+|   -1.0% | -47.00µs |         0.4% |   4.6ms → 4.5ms |             3 |           1.5ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`                  |
+|   -5.1% | -41.00µs |         0.1% |           0.8ms |     837 → 844 |   1.0µs → 0.9µs | `__construct`           | `Symfony\Component\Finder\SplFileInfo`                          |
+|   -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms |             9 |  0.1ms → 46.6µs | `file_put_contents`     | `<unknown>`                                                     |
+| removed | -39.00µs | <0.1% → 0.0% |    39.0µs → 0ms |             2 |    19.5µs → 0ms | `push`                  | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack` |
+|   -0.4% | -37.00µs |         0.9% |           9.2ms |     617 → 623 | 14.9µs → 14.7µs | `findShortestPath`      | `Composer\Util\Filesystem`                                      |
 
 ###### Ours
 
-|  Change |    Delta |            % |        CPU time | Function           | Location                                                           |
-| ------: | -------: | -----------: | --------------: | ------------------ | ------------------------------------------------------------------ |
-|  -25.0% |  -0.32ms |         0.1% |   1.3ms → 1.0ms | `{closure}`        | `<unknown>`                                                        |
-|   -6.4% |  -0.05ms |         0.1% |   0.8ms → 0.7ms | `getStaticFile`    | `Composer\Autoload\AutoloadGenerator`                              |
-|   -1.0% | -47.00µs |         0.4% |   4.6ms → 4.5ms | `scanPaths`        | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
-|   -5.1% | -41.00µs |         0.1% |           0.8ms | `__construct`      | `Symfony\Component\Finder\SplFileInfo`                             |
-| removed | -39.00µs | <0.1% → 0.0% |    39.0µs → 0ms | `push`             | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack`    |
-|   -0.4% | -37.00µs |         0.9% |           9.2ms | `findShortestPath` | `Composer\Util\Filesystem`                                         |
-|  -12.5% | -36.00µs |        <0.1% |           0.3ms | `isNegatable`      | `Symfony\Component\Console\Input\InputOption`                      |
-|  -26.8% | -33.00µs |        <0.1% |           0.1ms | `checkUndefined`   | `JsonSchema\Constraints\Constraint`                                |
-|   -2.0% | -30.00µs |         0.1% |           1.5ms | `current`          | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   -0.3% | -26.00µs |  0.9% → 0.8% |           8.8ms | `normalizePath`    | `Composer\Util\Filesystem`                                         |
-|  -13.7% | -25.00µs |        <0.1% |           0.2ms | `getChildren`      | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  -11.5% | -24.00µs |        <0.1% |           0.2ms | `__construct`      | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|   -7.5% | -23.00µs |        <0.1% |           0.3ms | `skipHeredoc`      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
-|  -19.3% | -22.00µs |        <0.1% |           0.1ms | `main()`           | `<unknown>`                                                        |
-|  -10.4% | -19.00µs |        <0.1% |           0.2ms | `updateStatus`     | `Symfony\Component\Process\Process`                                |
-|  -47.4% | -18.00µs |        <0.1% | 38.0µs → 20.0µs | `configureIO`      | `Symfony\Component\Console\Application`                            |
-|   -5.2% | -18.00µs |        <0.1% |           0.3ms | `start`            | `Symfony\Component\Process\Process`                                |
-|   -2.1% | -17.00µs |         0.1% |           0.8ms | `next`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   -5.0% | -15.00µs |        <0.1% |           0.3ms | `acceptValue`      | `Symfony\Component\Console\Input\InputOption`                      |
-|   -2.5% | -14.00µs |         0.1% |           0.6ms | `__construct`      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  Change |    Delta |            % |        CPU time |         Calls |            Mean | Function           | Location                                                           |
+| ------: | -------: | -----------: | --------------: | ------------: | --------------: | ------------------ | ------------------------------------------------------------------ |
+|  -25.0% |  -0.32ms |         0.1% |   1.3ms → 1.0ms |            10 |           0.1ms | `{closure}`        | `<unknown>`                                                        |
+|   -6.4% |  -0.05ms |         0.1% |   0.8ms → 0.7ms |             1 |   0.8ms → 0.7ms | `getStaticFile`    | `Composer\Autoload\AutoloadGenerator`                              |
+|   -1.0% | -47.00µs |         0.4% |   4.6ms → 4.5ms |             3 |           1.5ms | `scanPaths`        | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
+|   -5.1% | -41.00µs |         0.1% |           0.8ms |     837 → 844 |   1.0µs → 0.9µs | `__construct`      | `Symfony\Component\Finder\SplFileInfo`                             |
+| removed | -39.00µs | <0.1% → 0.0% |    39.0µs → 0ms |             2 |    19.5µs → 0ms | `push`             | `Symfony\Component\Console\Formatter\OutputFormatterStyleStack`    |
+|   -0.4% | -37.00µs |         0.9% |           9.2ms |     617 → 623 | 14.9µs → 14.7µs | `findShortestPath` | `Composer\Util\Filesystem`                                         |
+|  -12.5% | -36.00µs |        <0.1% |           0.3ms |           748 |   0.4µs → 0.3µs | `isNegatable`      | `Symfony\Component\Console\Input\InputOption`                      |
+|  -26.8% | -33.00µs |        <0.1% |           0.1ms |            45 |   2.7µs → 2.0µs | `checkUndefined`   | `JsonSchema\Constraints\Constraint`                                |
+|   -2.0% | -30.00µs |         0.1% |           1.5ms |     837 → 844 |   1.8µs → 1.7µs | `current`          | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   -0.3% | -26.00µs |  0.9% → 0.8% |           8.8ms | 2,485 → 2,509 |   3.6µs → 3.5µs | `normalizePath`    | `Composer\Util\Filesystem`                                         |
+|  -13.7% | -25.00µs |        <0.1% |           0.2ms |     149 → 150 |   1.2µs → 1.1µs | `getChildren`      | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  -11.5% | -24.00µs |        <0.1% |           0.2ms |     152 → 153 |   1.4µs → 1.2µs | `__construct`      | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|   -7.5% | -23.00µs |        <0.1% |           0.3ms |            30 |  10.2µs → 9.4µs | `skipHeredoc`      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  -19.3% | -22.00µs |        <0.1% |           0.1ms |             1 |           0.1ms | `main()`           | `<unknown>`                                                        |
+|  -10.4% | -19.00µs |        <0.1% |           0.2ms |            56 |   3.3µs → 2.9µs | `updateStatus`     | `Symfony\Component\Process\Process`                                |
+|  -47.4% | -18.00µs |        <0.1% | 38.0µs → 20.0µs |             1 | 38.0µs → 20.0µs | `configureIO`      | `Symfony\Component\Console\Application`                            |
+|   -5.2% | -18.00µs |        <0.1% |           0.3ms |             8 | 42.9µs → 40.6µs | `start`            | `Symfony\Component\Process\Process`                                |
+|   -2.1% | -17.00µs |         0.1% |           0.8ms |     837 → 844 |   1.0µs → 0.9µs | `next`             | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   -5.0% | -15.00µs |        <0.1% |           0.3ms |           303 |   1.0µs → 0.9µs | `acceptValue`      | `Symfony\Component\Console\Input\InputOption`                      |
+|   -2.5% | -14.00µs |         0.1% |           0.6ms |     654 → 660 |   0.9µs → 0.8µs | `__construct`      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
 
 ###### Standard library
 
-| Change |    Delta |            % |        CPU time | Function                | Location                     |
-| -----: | -------: | -----------: | --------------: | ----------------------- | ---------------------------- |
-| -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms | `php_strip_whitespace`  | `<unknown>`                  |
-| -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms | `__construct`           | `RecursiveDirectoryIterator` |
-| -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms | `proc_open`             | `<unknown>`                  |
-| -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms | `hasChildren`           | `RecursiveDirectoryIterator` |
-| -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms | `realpath`              | `<unknown>`                  |
-|  -3.4% |  -0.31ms |         0.9% |   9.3ms → 9.0ms | `next`                  | `FilterIterator`             |
-| -31.3% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms | `file_get_contents`     | `<unknown>`                  |
-|  -7.1% |  -0.12ms |         0.2% |   1.7ms → 1.6ms | `preg_replace_callback` | `<unknown>`                  |
-| -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms | `isDir`                 | `SplFileInfo`                |
-|  -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms | `next`                  | `DirectoryIterator`          |
-|  -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                  |
-| -10.6% |  -0.07ms |         0.1% |           0.6ms | `is_int`                | `<unknown>`                  |
-| -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs | `is_readable`           | `<unknown>`                  |
-|  -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms | `file_put_contents`     | `<unknown>`                  |
-|  -7.3% | -24.00µs |        <0.1% |           0.3ms | `ltrim`                 | `<unknown>`                  |
-|  -8.9% | -22.00µs |        <0.1% |           0.2ms | `str_repeat`            | `<unknown>`                  |
-|  -1.5% | -18.00µs |         0.1% |           1.2ms | `file_exists`           | `<unknown>`                  |
-| -30.8% | -16.00µs |        <0.1% |  0.1ms → 36.0µs | `microtime`             | `<unknown>`                  |
-|  -9.7% | -13.00µs |        <0.1% |           0.1ms | `fclose`                | `<unknown>`                  |
-| -59.1% | -13.00µs |        <0.1% |  22.0µs → 9.0µs | `is_numeric`            | `<unknown>`                  |
+| Change |    Delta |            % |        CPU time |         Calls |            Mean | Function                | Location                     |
+| -----: | -------: | -----------: | --------------: | ------------: | --------------: | ----------------------- | ---------------------------- |
+| -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms |     654 → 660 |  0.1ms → 46.9µs | `php_strip_whitespace`  | `<unknown>`                  |
+| -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.9µs → 11.1µs | `__construct`           | `RecursiveDirectoryIterator` |
+| -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms |            10 |           0.3ms | `proc_open`             | `<unknown>`                  |
+| -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms |     837 → 844 |   4.1µs → 3.5µs | `hasChildren`           | `RecursiveDirectoryIterator` |
+| -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms |     675 → 681 |   3.9µs → 3.3µs | `realpath`              | `<unknown>`                  |
+|  -3.4% |  -0.31ms |         0.9% |   9.3ms → 9.0ms | 2,833 → 2,858 |   3.3µs → 3.1µs | `next`                  | `FilterIterator`             |
+| -31.3% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms |            13 | 32.2µs → 22.1µs | `file_get_contents`     | `<unknown>`                  |
+|  -7.1% |  -0.12ms |         0.2% |   1.7ms → 1.6ms | 3,198 → 3,228 |           0.5µs | `preg_replace_callback` | `<unknown>`                  |
+| -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms |     837 → 844 |   0.7µs → 0.5µs | `isDir`                 | `SplFileInfo`                |
+|  -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                  | `DirectoryIterator`          |
+|  -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                  |
+| -10.6% |  -0.07ms |         0.1% |           0.6ms | 1,436 → 1,448 |           0.4µs | `is_int`                | `<unknown>`                  |
+| -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs |             7 |  13.6µs → 5.7µs | `is_readable`           | `<unknown>`                  |
+|  -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms |             9 |  0.1ms → 46.6µs | `file_put_contents`     | `<unknown>`                  |
+|  -7.3% | -24.00µs |        <0.1% |           0.3ms |     710 → 716 |   0.5µs → 0.4µs | `ltrim`                 | `<unknown>`                  |
+|  -8.9% | -22.00µs |        <0.1% |           0.2ms |     625 → 631 |           0.4µs | `str_repeat`            | `<unknown>`                  |
+|  -1.5% | -18.00µs |         0.1% |           1.2ms |           240 |   5.0µs → 4.9µs | `file_exists`           | `<unknown>`                  |
+| -30.8% | -16.00µs |        <0.1% |  0.1ms → 36.0µs |       49 → 48 |   1.1µs → 0.8µs | `microtime`             | `<unknown>`                  |
+|  -9.7% | -13.00µs |        <0.1% |           0.1ms |            32 |   4.2µs → 3.8µs | `fclose`                | `<unknown>`                  |
+| -59.1% | -13.00µs |        <0.1% |  22.0µs → 9.0µs |            47 |   0.5µs → 0.2µs | `is_numeric`            | `<unknown>`                  |
 
 #### Total CPU time
+
+Means divide by every call, including recursive ones.
 
 ##### Regressions
 
@@ -1402,130 +1406,130 @@ Functions with the largest increase in CPU time spent within the function and it
 
 ###### Ours
 
-| Change |    Delta |             % |          CPU time | Function                | Location                                       |
-| -----: | -------: | ------------: | ----------------: | ----------------------- | ---------------------------------------------- |
-|  +4.5% | +34.30ms | 75.2% → 76.5% | 763.2ms → 797.5ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +2.8% | +28.37ms |         99.4% |     1.01s → 1.04s | `doRun`                 | `Composer\Console\Application`                 |
-|  +2.8% | +28.19ms |         99.5% |     1.01s → 1.04s | `run`                   | `Composer\Console\Application`                 |
-|  +2.8% | +28.19ms |         99.5% |     1.01s → 1.04s | `run`                   | `Symfony\Component\Console\Application`        |
-|  +2.7% | +27.87ms |        100.0% |     1.01s → 1.04s | `main()`                | `<unknown>`                                    |
-|  +2.7% | +26.54ms | 97.6% → 97.5% |   990.2ms → 1.02s | `doRun`                 | `Symfony\Component\Console\Application`        |
-|  +2.7% | +26.42ms | 97.6% → 97.5% |   989.8ms → 1.02s | `doRunCommand`          | `Symfony\Component\Console\Application`        |
-|  +3.2% | +26.41ms | 81.5% → 81.9% | 827.2ms → 853.6ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
-|  +2.7% | +26.39ms | 97.6% → 97.5% |   989.8ms → 1.02s | `run`                   | `Symfony\Component\Console\Command\Command`    |
-|  +4.4% | +26.31ms | 58.4% → 59.4% | 592.7ms → 619.0ms | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  +2.7% | +25.80ms |         94.2% | 955.7ms → 981.5ms | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
-|  +2.7% | +25.76ms |         94.2% | 956.0ms → 981.8ms | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
-|  +2.9% | +25.26ms | 87.3% → 87.4% | 886.0ms → 911.2ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  +4.3% | +22.78ms | 52.4% → 53.2% | 531.8ms → 554.6ms | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
-|  +4.3% | +19.49ms | 44.5% → 45.2% | 451.6ms → 471.1ms | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
-|  +4.5% | +13.44ms | 29.7% → 30.2% | 301.3ms → 314.7ms | `match`                 | `Composer\Pcre\Preg`                           |
-|  +3.6% |  +4.76ms | 13.0% → 13.1% | 131.9ms → 136.6ms | `pregMatch`             | `Composer\Pcre\Preg`                           |
-|  +8.1% |  +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
-|  +4.9% |  +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
-| +11.4% |  +1.70ms |   1.5% → 1.6% |   14.9ms → 16.6ms | `find`                  | `Symfony\Component\Console\Application`        |
+| Change |    Delta |             % |          CPU time |             Calls |              Mean | Function                | Location                                       |
+| -----: | -------: | ------------: | ----------------: | ----------------: | ----------------: | ----------------------- | ---------------------------------------------- |
+|  +4.5% | +34.30ms | 75.2% → 76.5% | 763.2ms → 797.5ms |         654 → 660 |             1.2ms | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +2.8% | +28.37ms |         99.4% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `doRun`                 | `Composer\Console\Application`                 |
+|  +2.8% | +28.19ms |         99.5% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `run`                   | `Composer\Console\Application`                 |
+|  +2.8% | +28.19ms |         99.5% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `run`                   | `Symfony\Component\Console\Application`        |
+|  +2.7% | +27.87ms |        100.0% |     1.01s → 1.04s |                 1 |     1.01s → 1.04s | `main()`                | `<unknown>`                                    |
+|  +2.7% | +26.54ms | 97.6% → 97.5% |   990.2ms → 1.02s |                 1 |   990.2ms → 1.02s | `doRun`                 | `Symfony\Component\Console\Application`        |
+|  +2.7% | +26.42ms | 97.6% → 97.5% |   989.8ms → 1.02s |                 1 |   989.8ms → 1.02s | `doRunCommand`          | `Symfony\Component\Console\Application`        |
+|  +3.2% | +26.41ms | 81.5% → 81.9% | 827.2ms → 853.6ms |         654 → 660 |             1.3ms | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
+|  +2.7% | +26.39ms | 97.6% → 97.5% |   989.8ms → 1.02s |                 1 |   989.8ms → 1.02s | `run`                   | `Symfony\Component\Console\Command\Command`    |
+|  +4.4% | +26.31ms | 58.4% → 59.4% | 592.7ms → 619.0ms | 107,467 → 109,496 |     5.5µs → 5.7µs | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`    |
+|  +2.7% | +25.80ms |         94.2% | 955.7ms → 981.5ms |                 1 | 955.7ms → 981.5ms | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
+|  +2.7% | +25.76ms |         94.2% | 956.0ms → 981.8ms |                 1 | 956.0ms → 981.8ms | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
+|  +2.9% | +25.26ms | 87.3% → 87.4% | 886.0ms → 911.2ms |                 3 | 295.3ms → 303.7ms | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  +4.3% | +22.78ms | 52.4% → 53.2% | 531.8ms → 554.6ms | 110,607 → 112,666 |     4.8µs → 4.9µs | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                           |
+|  +4.3% | +19.49ms | 44.5% → 45.2% | 451.6ms → 471.1ms | 110,607 → 112,666 |     4.1µs → 4.2µs | `matchStrictGroups`     | `Composer\Pcre\Preg`                           |
+|  +4.5% | +13.44ms | 29.7% → 30.2% | 301.3ms → 314.7ms | 114,742 → 116,846 |     2.6µs → 2.7µs | `match`                 | `Composer\Pcre\Preg`                           |
+|  +3.6% |  +4.76ms | 13.0% → 13.1% | 131.9ms → 136.6ms | 114,742 → 116,846 |     1.1µs → 1.2µs | `pregMatch`             | `Composer\Pcre\Preg`                           |
+|  +8.1% |  +3.40ms |   4.2% → 4.4% |   42.2ms → 45.6ms | 116,050 → 118,166 |             0.4µs | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
+|  +4.9% |  +2.00ms |   4.0% → 4.1% |   40.6ms → 42.6ms | 110,607 → 112,666 |             0.4µs | `enforceNonNullMatches` | `Composer\Pcre\Preg`                           |
+| +11.4% |  +1.70ms |   1.5% → 1.6% |   14.9ms → 16.6ms |                 3 |     5.0ms → 5.5ms | `find`                  | `Symfony\Component\Console\Application`        |
 
 ###### Standard library
 
-| Change |    Delta |            % |        CPU time | Function         | Location           |
-| -----: | -------: | -----------: | --------------: | ---------------- | ------------------ |
-|  +4.9% |  +1.58ms |  3.2% → 3.3% | 32.5ms → 34.1ms | `strlen`         | `<unknown>`        |
-|  +1.8% |  +0.92ms |         5.1% | 52.0ms → 52.9ms | `preg_match`     | `<unknown>`        |
-|  +2.9% |  +0.34ms |         1.2% | 11.8ms → 12.1ms | `substr`         | `<unknown>`        |
-|  +3.0% |  +0.20ms |         0.6% |   6.5ms → 6.7ms | `strpos`         | `<unknown>`        |
-| +10.2% |  +0.19ms |         0.2% |   1.9ms → 2.1ms | `current`        | `IteratorIterator` |
-|  +1.8% |  +0.19ms |         1.0% | 10.6ms → 10.8ms | `preg_match_all` | `<unknown>`        |
-|  +7.9% |  +0.14ms |         0.2% |   1.8ms → 1.9ms | `dirname`        | `<unknown>`        |
-|  +7.3% |  +0.10ms |         0.1% |   1.3ms → 1.4ms | `implode`        | `<unknown>`        |
-|  +2.8% |  +0.09ms |         0.3% |   3.1ms → 3.2ms | `strtr`          | `<unknown>`        |
-|  +5.5% |  +0.09ms |         0.2% |   1.5ms → 1.6ms | `explode`        | `<unknown>`        |
-| +16.1% |  +0.08ms | <0.1% → 0.1% |   0.5ms → 0.6ms | `in_array`       | `<unknown>`        |
-| +26.5% |  +0.07ms |        <0.1% |           0.3ms | `preg_replace`   | `<unknown>`        |
-| +15.0% |  +0.06ms |        <0.1% |           0.4ms | `is_array`       | `<unknown>`        |
-| +11.6% |  +0.05ms |        <0.1% |           0.5ms | `is_object`      | `<unknown>`        |
-|  +4.3% |  +0.05ms |         0.1% |           1.2ms | `is_scalar`      | `<unknown>`        |
-| +17.2% | +47.00µs |        <0.1% |           0.3ms | `assert`         | `<unknown>`        |
-|  +9.7% | +43.00µs |        <0.1% |   0.4ms → 0.5ms | `pathinfo`       | `<unknown>`        |
-| +15.3% | +40.00µs |        <0.1% |           0.3ms | `getPathname`    | `SplFileInfo`      |
-|  +4.8% | +40.00µs |         0.1% |   0.8ms → 0.9ms | `key`            | `IteratorIterator` |
-|  +6.8% | +38.00µs |         0.1% |           0.6ms | `__construct`    | `SplFileInfo`      |
+| Change |    Delta |            % |        CPU time |             Calls |          Mean | Function         | Location           |
+| -----: | -------: | -----------: | --------------: | ----------------: | ------------: | ---------------- | ------------------ |
+|  +4.9% |  +1.58ms |  3.2% → 3.3% | 32.5ms → 34.1ms |   92,933 → 94,500 |         0.4µs | `strlen`         | `<unknown>`        |
+|  +1.8% |  +0.92ms |         5.1% | 52.0ms → 52.9ms | 116,194 → 118,310 |         0.4µs | `preg_match`     | `<unknown>`        |
+|  +2.9% |  +0.34ms |         1.2% | 11.8ms → 12.1ms |   31,418 → 31,859 |         0.4µs | `substr`         | `<unknown>`        |
+|  +3.0% |  +0.20ms |         0.6% |   6.5ms → 6.7ms |   16,713 → 16,881 |         0.4µs | `strpos`         | `<unknown>`        |
+| +10.2% |  +0.19ms |         0.2% |   1.9ms → 2.1ms |     5,012 → 5,056 |         0.4µs | `current`        | `IteratorIterator` |
+|  +1.8% |  +0.19ms |         1.0% | 10.6ms → 10.8ms |     1,319 → 1,331 |         8.1µs | `preg_match_all` | `<unknown>`        |
+|  +7.9% |  +0.14ms |         0.2% |   1.8ms → 1.9ms |     4,732 → 4,786 |         0.4µs | `dirname`        | `<unknown>`        |
+|  +7.3% |  +0.10ms |         0.1% |   1.3ms → 1.4ms |     3,272 → 3,302 |         0.4µs | `implode`        | `<unknown>`        |
+|  +2.8% |  +0.09ms |         0.3% |   3.1ms → 3.2ms |     7,577 → 7,655 |         0.4µs | `strtr`          | `<unknown>`        |
+|  +5.5% |  +0.09ms |         0.2% |   1.5ms → 1.6ms |     3,392 → 3,422 |         0.5µs | `explode`        | `<unknown>`        |
+| +16.1% |  +0.08ms | <0.1% → 0.1% |   0.5ms → 0.6ms |     1,032 → 1,041 | 0.5µs → 0.6µs | `in_array`       | `<unknown>`        |
+| +26.5% |  +0.07ms |        <0.1% |           0.3ms |                45 | 6.1µs → 7.7µs | `preg_replace`   | `<unknown>`        |
+| +15.0% |  +0.06ms |        <0.1% |           0.4ms |     1,080 → 1,084 |         0.4µs | `is_array`       | `<unknown>`        |
+| +11.6% |  +0.05ms |        <0.1% |           0.5ms |     1,425 → 1,430 | 0.3µs → 0.4µs | `is_object`      | `<unknown>`        |
+|  +4.3% |  +0.05ms |         0.1% |           1.2ms |     3,197 → 3,227 |         0.4µs | `is_scalar`      | `<unknown>`        |
+| +17.2% | +47.00µs |        <0.1% |           0.3ms |         630 → 633 | 0.4µs → 0.5µs | `assert`         | `<unknown>`        |
+|  +9.7% | +43.00µs |        <0.1% |   0.4ms → 0.5ms |         655 → 661 |         0.7µs | `pathinfo`       | `<unknown>`        |
+| +15.3% | +40.00µs |        <0.1% |           0.3ms |         654 → 660 | 0.4µs → 0.5µs | `getPathname`    | `SplFileInfo`      |
+|  +4.8% | +40.00µs |         0.1% |   0.8ms → 0.9ms |     2,179 → 2,198 |         0.4µs | `key`            | `IteratorIterator` |
+|  +6.8% | +38.00µs |         0.1% |           0.6ms |         837 → 844 |         0.7µs | `__construct`    | `SplFileInfo`      |
 
 ##### Improvements
 
 Functions with the largest decrease in CPU time spent within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |           % |        CPU time | Function                | Location                                                           |
-| -----: | ------: | ----------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
-| -22.0% | -8.74ms | 3.9% → 3.0% | 39.7ms → 31.0ms | `php_strip_whitespace`  | `<unknown>`                                                        |
-|  -4.5% | -1.56ms | 3.5% → 3.2% | 35.1ms → 33.5ms | `next`                  | `FilterIterator`                                                   |
-| -22.8% | -0.78ms |        0.3% |   3.4ms → 2.6ms | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -26.3% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -28.1% | -0.73ms | 0.3% → 0.2% |   2.6ms → 1.9ms | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -27.1% | -0.73ms | 0.3% → 0.2% |   2.7ms → 2.0ms | `getChildren`           | `RecursiveDirectoryIterator`                                       |
-| -29.9% | -0.73ms |        0.2% |   2.4ms → 1.7ms | `__construct`           | `RecursiveDirectoryIterator`                                       |
-| -16.8% | -0.54ms |        0.3% |   3.2ms → 2.7ms | `proc_open`             | `<unknown>`                                                        |
-| -14.3% | -0.50ms |        0.3% |   3.5ms → 3.0ms | `hasChildren`           | `RecursiveDirectoryIterator`                                       |
-|  -9.7% | -0.48ms | 0.5% → 0.4% |   4.9ms → 4.4ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -11.0% | -0.47ms |        0.4% |   4.3ms → 3.8ms | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
-| -13.3% | -0.35ms | 0.3% → 0.2% |   2.6ms → 2.3ms | `realpath`              | `<unknown>`                                                        |
-|  -8.3% | -0.34ms |        0.4% |   4.1ms → 3.8ms | `start`                 | `Symfony\Component\Process\Process`                                |
-| -24.9% | -0.33ms |        0.1% |   1.3ms → 1.0ms | `{closure}`             | `<unknown>`                                                        |
-| -20.0% | -0.32ms | 0.2% → 0.1% |   1.6ms → 1.3ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
-|  -9.8% | -0.21ms |        0.2% |   2.1ms → 1.9ms | `createRepository`      | `Composer\Repository\RepositoryManager`                            |
-| -12.5% | -0.21ms | 0.2% → 0.1% |   1.7ms → 1.5ms | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316`                     |
-| -11.8% | -0.21ms | 0.2% → 0.1% |   1.8ms → 1.5ms | `includeIfExists`       | `<unknown>`                                                        |
-|  -9.6% | -0.20ms |        0.2% |   2.1ms → 1.9ms | `createRepos`           | `Composer\Repository\RepositoryFactory`                            |
+| Change |   Delta |           % |        CPU time |         Calls |            Mean | Function                | Location                                                           |
+| -----: | ------: | ----------: | --------------: | ------------: | --------------: | ----------------------- | ------------------------------------------------------------------ |
+| -22.0% | -8.74ms | 3.9% → 3.0% | 39.7ms → 31.0ms |     654 → 660 |  0.1ms → 46.9µs | `php_strip_whitespace`  | `<unknown>`                                                        |
+|  -4.5% | -1.56ms | 3.5% → 3.2% | 35.1ms → 33.5ms | 2,833 → 2,858 | 12.4µs → 11.7µs | `next`                  | `FilterIterator`                                                   |
+| -22.8% | -0.78ms |        0.3% |   3.4ms → 2.6ms |     149 → 150 | 23.0µs → 17.6µs | `getChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -26.3% | -0.76ms | 0.3% → 0.2% |   2.9ms → 2.1ms |     149 → 150 | 19.3µs → 14.2µs | `getChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -28.1% | -0.73ms | 0.3% → 0.2% |   2.6ms → 1.9ms |     152 → 153 | 17.2µs → 12.3µs | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -27.1% | -0.73ms | 0.3% → 0.2% |   2.7ms → 2.0ms |     149 → 150 | 18.1µs → 13.1µs | `getChildren`           | `RecursiveDirectoryIterator`                                       |
+| -29.9% | -0.73ms |        0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.9µs → 11.1µs | `__construct`           | `RecursiveDirectoryIterator`                                       |
+| -16.8% | -0.54ms |        0.3% |   3.2ms → 2.7ms |            10 |           0.3ms | `proc_open`             | `<unknown>`                                                        |
+| -14.3% | -0.50ms |        0.3% |   3.5ms → 3.0ms |     837 → 844 |   4.1µs → 3.5µs | `hasChildren`           | `RecursiveDirectoryIterator`                                       |
+|  -9.7% | -0.48ms | 0.5% → 0.4% |   4.9ms → 4.4ms |     837 → 844 |   5.9µs → 5.3µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -11.0% | -0.47ms |        0.4% |   4.3ms → 3.8ms |     837 → 844 |   5.1µs → 4.5µs | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -15.2% | -0.43ms | 0.3% → 0.2% |   2.8ms → 2.4ms |             1 |   2.8ms → 2.4ms | `createDownloadManager` | `Composer\Factory`                                                 |
+| -13.3% | -0.35ms | 0.3% → 0.2% |   2.6ms → 2.3ms |     675 → 681 |   3.9µs → 3.3µs | `realpath`              | `<unknown>`                                                        |
+|  -8.3% | -0.34ms |        0.4% |   4.1ms → 3.8ms |             8 |           0.5ms | `start`                 | `Symfony\Component\Process\Process`                                |
+| -24.9% | -0.33ms |        0.1% |   1.3ms → 1.0ms |            10 |           0.1ms | `{closure}`             | `<unknown>`                                                        |
+| -20.0% | -0.32ms | 0.2% → 0.1% |   1.6ms → 1.3ms |             1 |   1.6ms → 1.3ms | `guessFossilVersion`    | `Composer\Package\Version\VersionGuesser`                          |
+|  -9.8% | -0.21ms |        0.2% |   2.1ms → 1.9ms |             1 |   2.1ms → 1.9ms | `createRepository`      | `Composer\Repository\RepositoryManager`                            |
+| -12.5% | -0.21ms | 0.2% → 0.1% |   1.7ms → 1.5ms |             1 |   1.7ms → 1.5ms | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316`                     |
+| -11.8% | -0.21ms | 0.2% → 0.1% |   1.8ms → 1.5ms |             1 |   1.8ms → 1.5ms | `includeIfExists`       | `<unknown>`                                                        |
+|  -9.6% | -0.20ms |        0.2% |   2.1ms → 1.9ms |             1 |   2.1ms → 1.9ms | `createRepos`           | `Composer\Repository\RepositoryFactory`                            |
 
 ###### Ours
 
-| Change |   Delta |           % |      CPU time | Function                    | Location                                                           |
-| -----: | ------: | ----------: | ------------: | --------------------------- | ------------------------------------------------------------------ |
-| -22.8% | -0.78ms |        0.3% | 3.4ms → 2.6ms | `getChildren`               | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -26.3% | -0.76ms | 0.3% → 0.2% | 2.9ms → 2.1ms | `getChildren`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -28.1% | -0.73ms | 0.3% → 0.2% | 2.6ms → 1.9ms | `__construct`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  -9.7% | -0.48ms | 0.5% → 0.4% | 4.9ms → 4.4ms | `hasChildren`               | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-| -11.0% | -0.47ms |        0.4% | 4.3ms → 3.8ms | `hasChildren`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-| -15.2% | -0.43ms | 0.3% → 0.2% | 2.8ms → 2.4ms | `createDownloadManager`     | `Composer\Factory`                                                 |
-|  -8.3% | -0.34ms |        0.4% | 4.1ms → 3.8ms | `start`                     | `Symfony\Component\Process\Process`                                |
-| -24.9% | -0.33ms |        0.1% | 1.3ms → 1.0ms | `{closure}`                 | `<unknown>`                                                        |
-| -20.0% | -0.32ms | 0.2% → 0.1% | 1.6ms → 1.3ms | `guessFossilVersion`        | `Composer\Package\Version\VersionGuesser`                          |
-|  -9.8% | -0.21ms |        0.2% | 2.1ms → 1.9ms | `createRepository`          | `Composer\Repository\RepositoryManager`                            |
-| -12.5% | -0.21ms | 0.2% → 0.1% | 1.7ms → 1.5ms | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1724333316`                     |
-|  -9.6% | -0.20ms |        0.2% | 2.1ms → 1.9ms | `createRepos`               | `Composer\Repository\RepositoryFactory`                            |
-|  -9.5% | -0.20ms |        0.2% | 2.1ms → 1.9ms | `defaultRepos`              | `Composer\Repository\RepositoryFactory`                            |
-|  -3.6% | -0.20ms |        0.5% | 5.4ms → 5.2ms | `run`                       | `Symfony\Component\Process\Process`                                |
-| -12.6% | -0.17ms |        0.1% | 1.4ms → 1.2ms | `validateCaFile`            | `Composer\CaBundle\CaBundle`                                       |
-| -11.2% | -0.17ms | 0.2% → 0.1% | 1.5ms → 1.4ms | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`                                       |
-| -11.3% | -0.17ms |        0.1% | 1.5ms → 1.3ms | `caFileUsable`              | `Composer\CaBundle\CaBundle`                                       |
-| -18.0% | -0.16ms |        0.1% | 0.9ms → 0.7ms | `readFromProcess`           | `Symfony\Component\Console\Terminal`                               |
-| -58.9% | -0.16ms |       <0.1% | 0.3ms → 0.1ms | `__construct`               | `JsonSchema\SchemaStorage`                                         |
-|  -2.4% | -0.16ms |        0.6% | 6.5ms → 6.3ms | `runProcess`                | `Composer\Util\ProcessExecutor`                                    |
+| Change |   Delta |           % |      CPU time |     Calls |            Mean | Function                    | Location                                                           |
+| -----: | ------: | ----------: | ------------: | --------: | --------------: | --------------------------- | ------------------------------------------------------------------ |
+| -22.8% | -0.78ms |        0.3% | 3.4ms → 2.6ms | 149 → 150 | 23.0µs → 17.6µs | `getChildren`               | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -26.3% | -0.76ms | 0.3% → 0.2% | 2.9ms → 2.1ms | 149 → 150 | 19.3µs → 14.2µs | `getChildren`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -28.1% | -0.73ms | 0.3% → 0.2% | 2.6ms → 1.9ms | 152 → 153 | 17.2µs → 12.3µs | `__construct`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  -9.7% | -0.48ms | 0.5% → 0.4% | 4.9ms → 4.4ms | 837 → 844 |   5.9µs → 5.3µs | `hasChildren`               | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| -11.0% | -0.47ms |        0.4% | 4.3ms → 3.8ms | 837 → 844 |   5.1µs → 4.5µs | `hasChildren`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+| -15.2% | -0.43ms | 0.3% → 0.2% | 2.8ms → 2.4ms |         1 |   2.8ms → 2.4ms | `createDownloadManager`     | `Composer\Factory`                                                 |
+|  -8.3% | -0.34ms |        0.4% | 4.1ms → 3.8ms |         8 |           0.5ms | `start`                     | `Symfony\Component\Process\Process`                                |
+| -24.9% | -0.33ms |        0.1% | 1.3ms → 1.0ms |        10 |           0.1ms | `{closure}`                 | `<unknown>`                                                        |
+| -20.0% | -0.32ms | 0.2% → 0.1% | 1.6ms → 1.3ms |         1 |   1.6ms → 1.3ms | `guessFossilVersion`        | `Composer\Package\Version\VersionGuesser`                          |
+|  -9.8% | -0.21ms |        0.2% | 2.1ms → 1.9ms |         1 |   2.1ms → 1.9ms | `createRepository`          | `Composer\Repository\RepositoryManager`                            |
+| -12.5% | -0.21ms | 0.2% → 0.1% | 1.7ms → 1.5ms |         1 |   1.7ms → 1.5ms | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1724333316`                     |
+|  -9.6% | -0.20ms |        0.2% | 2.1ms → 1.9ms |         1 |   2.1ms → 1.9ms | `createRepos`               | `Composer\Repository\RepositoryFactory`                            |
+|  -9.5% | -0.20ms |        0.2% | 2.1ms → 1.9ms |         1 |   2.1ms → 1.9ms | `defaultRepos`              | `Composer\Repository\RepositoryFactory`                            |
+|  -3.6% | -0.20ms |        0.5% | 5.4ms → 5.2ms |         8 |           0.7ms | `run`                       | `Symfony\Component\Process\Process`                                |
+| -12.6% | -0.17ms |        0.1% | 1.4ms → 1.2ms |         3 |   0.5ms → 0.4ms | `validateCaFile`            | `Composer\CaBundle\CaBundle`                                       |
+| -11.2% | -0.17ms | 0.2% → 0.1% | 1.5ms → 1.4ms |         2 |   0.8ms → 0.7ms | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`                                       |
+| -11.3% | -0.17ms |        0.1% | 1.5ms → 1.3ms |         2 |           0.7ms | `caFileUsable`              | `Composer\CaBundle\CaBundle`                                       |
+| -18.0% | -0.16ms |        0.1% | 0.9ms → 0.7ms |         2 |   0.5ms → 0.4ms | `readFromProcess`           | `Symfony\Component\Console\Terminal`                               |
+| -58.9% | -0.16ms |       <0.1% | 0.3ms → 0.1ms |         1 |   0.3ms → 0.1ms | `__construct`               | `JsonSchema\SchemaStorage`                                         |
+|  -2.4% | -0.16ms |        0.6% | 6.5ms → 6.3ms |         8 |           0.8ms | `runProcess`                | `Composer\Util\ProcessExecutor`                                    |
 
 ###### Standard library
 
-| Change |    Delta |            % |        CPU time | Function                | Location                     |
-| -----: | -------: | -----------: | --------------: | ----------------------- | ---------------------------- |
-| -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms | `php_strip_whitespace`  | `<unknown>`                  |
-|  -4.5% |  -1.56ms |  3.5% → 3.2% | 35.1ms → 33.5ms | `next`                  | `FilterIterator`             |
-| -27.1% |  -0.73ms |  0.3% → 0.2% |   2.7ms → 2.0ms | `getChildren`           | `RecursiveDirectoryIterator` |
-| -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms | `__construct`           | `RecursiveDirectoryIterator` |
-| -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms | `proc_open`             | `<unknown>`                  |
-| -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms | `hasChildren`           | `RecursiveDirectoryIterator` |
-| -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms | `realpath`              | `<unknown>`                  |
-| -31.2% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms | `file_get_contents`     | `<unknown>`                  |
-|  -6.8% |  -0.12ms |         0.2% |   1.8ms → 1.7ms | `preg_replace_callback` | `<unknown>`                  |
-| -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms | `isDir`                 | `SplFileInfo`                |
-|  -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms | `next`                  | `DirectoryIterator`          |
-|  -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                  |
-| -10.6% |  -0.07ms |         0.1% |           0.6ms | `is_int`                | `<unknown>`                  |
-| -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs | `is_readable`           | `<unknown>`                  |
-|  -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms | `file_put_contents`     | `<unknown>`                  |
-|  -7.3% | -24.00µs |        <0.1% |           0.3ms | `ltrim`                 | `<unknown>`                  |
-|  -8.9% | -22.00µs |        <0.1% |           0.2ms | `str_repeat`            | `<unknown>`                  |
-|  -1.5% | -18.00µs |         0.1% |           1.2ms | `file_exists`           | `<unknown>`                  |
-| -30.8% | -16.00µs |        <0.1% |  0.1ms → 36.0µs | `microtime`             | `<unknown>`                  |
-|  -9.7% | -13.00µs |        <0.1% |           0.1ms | `fclose`                | `<unknown>`                  |
+| Change |    Delta |            % |        CPU time |         Calls |            Mean | Function                | Location                     |
+| -----: | -------: | -----------: | --------------: | ------------: | --------------: | ----------------------- | ---------------------------- |
+| -22.0% |  -8.74ms |  3.9% → 3.0% | 39.7ms → 31.0ms |     654 → 660 |  0.1ms → 46.9µs | `php_strip_whitespace`  | `<unknown>`                  |
+|  -4.5% |  -1.56ms |  3.5% → 3.2% | 35.1ms → 33.5ms | 2,833 → 2,858 | 12.4µs → 11.7µs | `next`                  | `FilterIterator`             |
+| -27.1% |  -0.73ms |  0.3% → 0.2% |   2.7ms → 2.0ms |     149 → 150 | 18.1µs → 13.1µs | `getChildren`           | `RecursiveDirectoryIterator` |
+| -29.9% |  -0.73ms |         0.2% |   2.4ms → 1.7ms |     152 → 153 | 15.9µs → 11.1µs | `__construct`           | `RecursiveDirectoryIterator` |
+| -16.8% |  -0.54ms |         0.3% |   3.2ms → 2.7ms |            10 |           0.3ms | `proc_open`             | `<unknown>`                  |
+| -14.3% |  -0.50ms |         0.3% |   3.5ms → 3.0ms |     837 → 844 |   4.1µs → 3.5µs | `hasChildren`           | `RecursiveDirectoryIterator` |
+| -13.3% |  -0.35ms |  0.3% → 0.2% |   2.6ms → 2.3ms |     675 → 681 |   3.9µs → 3.3µs | `realpath`              | `<unknown>`                  |
+| -31.2% |  -0.13ms |        <0.1% |   0.4ms → 0.3ms |            13 | 33.1µs → 22.8µs | `file_get_contents`     | `<unknown>`                  |
+|  -6.8% |  -0.12ms |         0.2% |   1.8ms → 1.7ms | 3,198 → 3,228 |   0.6µs → 0.5µs | `preg_replace_callback` | `<unknown>`                  |
+| -18.8% |  -0.10ms | 0.1% → <0.1% |   0.6ms → 0.4ms |     837 → 844 |   0.7µs → 0.5µs | `isDir`                 | `SplFileInfo`                |
+|  -8.4% |  -0.08ms |         0.1% |   1.0ms → 0.9ms |     837 → 844 |   1.1µs → 1.0µs | `next`                  | `DirectoryIterator`          |
+|  -6.8% |  -0.07ms |         0.1% |   1.1ms → 1.0ms |             1 |   1.1ms → 1.0ms | `openssl_x509_parse`    | `<unknown>`                  |
+| -10.6% |  -0.07ms |         0.1% |           0.6ms | 1,436 → 1,448 |           0.4µs | `is_int`                | `<unknown>`                  |
+| -57.9% |  -0.06ms |        <0.1% |  0.1ms → 40.0µs |             7 |  13.6µs → 5.7µs | `is_readable`           | `<unknown>`                  |
+|  -8.5% | -39.00µs |        <0.1% |   0.5ms → 0.4ms |             9 |  0.1ms → 46.6µs | `file_put_contents`     | `<unknown>`                  |
+|  -7.3% | -24.00µs |        <0.1% |           0.3ms |     710 → 716 |   0.5µs → 0.4µs | `ltrim`                 | `<unknown>`                  |
+|  -8.9% | -22.00µs |        <0.1% |           0.2ms |     625 → 631 |           0.4µs | `str_repeat`            | `<unknown>`                  |
+|  -1.5% | -18.00µs |         0.1% |           1.2ms |           240 |   5.0µs → 4.9µs | `file_exists`           | `<unknown>`                  |
+| -30.8% | -16.00µs |        <0.1% |  0.1ms → 36.0µs |       49 → 48 |   1.1µs → 0.8µs | `microtime`             | `<unknown>`                  |
+|  -9.7% | -13.00µs |        <0.1% |           0.1ms |            32 |   4.2µs → 3.8µs | `fclose`                | `<unknown>`                  |
 
 ##### Callers
 
@@ -2460,284 +2464,286 @@ Callees with the largest change in contribution to each function's total time. I
 
 Functions with the largest increase in memory growth within the function body, excluding callees. Categories account for at least 1.0% of self memory growth on the base or the current side.
 
-|    Change |        Delta |             % |         Memory growth | Function               | Location                                                       |
-| --------: | -----------: | ------------: | --------------------: | ---------------------- | -------------------------------------------------------------- |
-|     +1.7% | +638.468 KiB | 30.7% → 30.8% |   35.8 MiB → 36.4 MiB | `preg_match`           | `<unknown>`                                                    |
-| +13003.2% |      +64 KiB |  <0.1% → 0.1% |      504 B → 64.5 KiB | `createRepos`          | `Composer\Repository\RepositoryFactory`                        |
-|     +0.8% |  +57.226 KiB |          5.7% |   6.66 MiB → 6.72 MiB | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|     +1.1% |  +30.875 KiB |          2.4% |   2.85 MiB → 2.88 MiB | `php_strip_whitespace` | `<unknown>`                                                    |
-|     +1.0% |  +18.031 KiB |          1.6% |   1.85 MiB → 1.87 MiB | `explode`              | `<unknown>`                                                    |
-|     +0.9% |  +17.632 KiB |          1.6% |   1.83 MiB → 1.84 MiB | `preg_match_all`       | `<unknown>`                                                    |
-|     +1.4% |   +15.75 KiB |          1.0% |   1.12 MiB → 1.14 MiB | `substr`               | `<unknown>`                                                    |
-|     +0.7% |   +8.054 KiB |          1.0% |   1.17 MiB → 1.18 MiB | `getChildren`          | `RecursiveDirectoryIterator`                                   |
-|     +4.7% |       +4 KiB |          0.1% |   84.6 KiB → 88.6 KiB | `ltrim`                | `<unknown>`                                                    |
-|     +4.7% |       +4 KiB |          0.1% |   85.6 KiB → 89.6 KiB | `preg_replace`         | `<unknown>`                                                    |
-|     +4.1% |       +4 KiB |          0.1% |    97.5 KiB → 101 KiB | `strtr`                | `<unknown>`                                                    |
-|     +1.2% |   +3.953 KiB |          0.3% |     326 KiB → 330 KiB | `dirname`              | `<unknown>`                                                    |
-|     +0.8% |       +3 KiB |          0.3% |     387 KiB → 390 KiB | `var_export`           | `<unknown>`                                                    |
-|     +1.1% |   +2.687 KiB |          0.2% |     248 KiB → 250 KiB | `implode`              | `<unknown>`                                                    |
-|   +402.9% |    +2.14 KiB |         <0.1% |      544 B → 2.67 KiB | `createObject`         | `Composer\Package\Loader\ArrayLoader`                          |
-|     +6.3% |   +1.796 KiB |        >-0.1% | -28.5 KiB → -26.8 KiB | `getStaticFile`        | `Composer\Autoload\AutoloadGenerator`                          |
-|     +1.2% |   +1.312 KiB |          0.1% |     112 KiB → 113 KiB | `isMatch`              | `Composer\Pcre\Preg`                                           |
-|     +2.4% |   +1.296 KiB |         <0.1% |     53 KiB → 54.3 KiB | `{closure}`            | `<unknown>`                                                    |
-|     +0.7% |   +1.046 KiB |         -0.1% |   -158 KiB → -157 KiB | `clean`                | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|     +0.9% |       +960 B |          0.1% |     101 KiB → 102 KiB | `replaceCallback`      | `Composer\Pcre\Preg`                                           |
+|    Change |        Delta |             % |         Memory growth |             Calls |                  Mean | Function               | Location                                                       |
+| --------: | -----------: | ------------: | --------------------: | ----------------: | --------------------: | ---------------------- | -------------------------------------------------------------- |
+|     +1.7% | +638.468 KiB | 30.7% → 30.8% |   35.8 MiB → 36.4 MiB | 116,194 → 118,310 |                 323 B | `preg_match`           | `<unknown>`                                                    |
+| +13003.2% |      +64 KiB |  <0.1% → 0.1% |      504 B → 64.5 KiB |                 1 |      504 B → 64.5 KiB | `createRepos`          | `Composer\Repository\RepositoryFactory`                        |
+|     +0.8% |  +57.226 KiB |          5.7% |   6.66 MiB → 6.72 MiB |         837 → 844 |              8.15 KiB | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+|     +1.1% |  +30.875 KiB |          2.4% |   2.85 MiB → 2.88 MiB |         654 → 660 |   4.47 KiB → 4.48 KiB | `php_strip_whitespace` | `<unknown>`                                                    |
+|     +1.0% |  +18.031 KiB |          1.6% |   1.85 MiB → 1.87 MiB |     3,392 → 3,422 |                 573 B | `explode`              | `<unknown>`                                                    |
+|     +0.9% |  +17.632 KiB |          1.6% |   1.83 MiB → 1.84 MiB |     1,319 → 1,331 |              1.42 KiB | `preg_match_all`       | `<unknown>`                                                    |
+|     +1.4% |   +15.75 KiB |          1.0% |   1.12 MiB → 1.14 MiB |   31,418 → 31,859 |                37.4 B | `substr`               | `<unknown>`                                                    |
+|     +0.7% |   +8.054 KiB |          1.0% |   1.17 MiB → 1.18 MiB |         149 → 150 |              8.05 KiB | `getChildren`          | `RecursiveDirectoryIterator`                                   |
+|     +4.7% |       +4 KiB |          0.1% |   84.6 KiB → 88.6 KiB |         710 → 716 |         122 B → 127 B | `ltrim`                | `<unknown>`                                                    |
+|     +4.7% |       +4 KiB |          0.1% |   85.6 KiB → 89.6 KiB |                45 |    1.9 KiB → 1.99 KiB | `preg_replace`         | `<unknown>`                                                    |
+|     +4.1% |       +4 KiB |          0.1% |    97.5 KiB → 101 KiB |     7,577 → 7,655 |       13.2 B → 13.6 B | `strtr`                | `<unknown>`                                                    |
+|     +1.2% |   +3.953 KiB |          0.3% |     326 KiB → 330 KiB |     4,732 → 4,786 |       70.5 B → 70.6 B | `dirname`              | `<unknown>`                                                    |
+|     +0.8% |       +3 KiB |          0.3% |     387 KiB → 390 KiB |     1,242 → 1,254 |         319 B → 318 B | `var_export`           | `<unknown>`                                                    |
+|     +1.1% |   +2.687 KiB |          0.2% |     248 KiB → 250 KiB |     3,272 → 3,302 |       77.5 B → 77.7 B | `implode`              | `<unknown>`                                                    |
+|   +402.9% |    +2.14 KiB |         <0.1% |      544 B → 2.67 KiB |                 1 |      544 B → 2.67 KiB | `createObject`         | `Composer\Package\Loader\ArrayLoader`                          |
+|     +6.3% |   +1.796 KiB |        >-0.1% | -28.5 KiB → -26.8 KiB |                 1 | -28.5 KiB → -26.8 KiB | `getStaticFile`        | `Composer\Autoload\AutoloadGenerator`                          |
+|     +1.2% |   +1.312 KiB |          0.1% |     112 KiB → 113 KiB |     4,135 → 4,180 |                27.7 B | `isMatch`              | `Composer\Pcre\Preg`                                           |
+|     +2.4% |   +1.296 KiB |         <0.1% |     53 KiB → 54.3 KiB |                10 |    5.3 KiB → 5.43 KiB | `{closure}`            | `<unknown>`                                                    |
+|     +0.7% |   +1.046 KiB |         -0.1% |   -158 KiB → -157 KiB |         654 → 660 |       -248 B → -244 B | `clean`                | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
+|     +0.9% |       +960 B |          0.1% |     101 KiB → 102 KiB |     3,191 → 3,221 |                32.3 B | `replaceCallback`      | `Composer\Pcre\Preg`                                           |
 
 ###### Ours
 
-|    Change |       Delta |              % |         Memory growth | Function                     | Location                                                           |
-| --------: | ----------: | -------------: | --------------------: | ---------------------------- | ------------------------------------------------------------------ |
-| +13003.2% |     +64 KiB |   <0.1% → 0.1% |      504 B → 64.5 KiB | `createRepos`                | `Composer\Repository\RepositoryFactory`                            |
-|     +0.8% | +57.226 KiB |           5.7% |   6.66 MiB → 6.72 MiB | `current`                    | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   +402.9% |   +2.14 KiB |          <0.1% |      544 B → 2.67 KiB | `createObject`               | `Composer\Package\Loader\ArrayLoader`                              |
-|     +6.3% |  +1.796 KiB |         >-0.1% | -28.5 KiB → -26.8 KiB | `getStaticFile`              | `Composer\Autoload\AutoloadGenerator`                              |
-|     +1.2% |  +1.312 KiB |           0.1% |     112 KiB → 113 KiB | `isMatch`                    | `Composer\Pcre\Preg`                                               |
-|     +2.4% |  +1.296 KiB |          <0.1% |     53 KiB → 54.3 KiB | `{closure}`                  | `<unknown>`                                                        |
-|     +0.7% |  +1.046 KiB |          -0.1% |   -158 KiB → -157 KiB | `clean`                      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
-|     +0.9% |      +960 B |           0.1% |     101 KiB → 102 KiB | `replaceCallback`            | `Composer\Pcre\Preg`                                               |
-|     +3.7% |      +504 B |         >-0.1% | -13.3 KiB → -12.8 KiB | `readPipes`                  | `Symfony\Component\Process\Process`                                |
-|     +2.1% |      +376 B |         >-0.1% | -17.1 KiB → -16.8 KiB | `updateStatus`               | `Symfony\Component\Process\Process`                                |
-|     +0.7% |      +256 B |          <0.1% |   37.5 KiB → 37.8 KiB | `getChildren`                | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|       new |      +256 B |   0.0% → <0.1% |           0 B → 256 B | `loadComposerAuthEnv`        | `Composer\Factory`                                                 |
-|     +1.0% |      +240 B |          <0.1% |   22.6 KiB → 22.8 KiB | `normalizePath`              | `Composer\Util\Filesystem`                                         |
-|   +112.5% |      +216 B | >-0.1% → <0.1% |         -192 B → 24 B | `Composer\Console\{closure}` | `Composer\Console\Application`                                     |
-|     +0.9% |      +192 B |          <0.1% |   20.6 KiB → 20.8 KiB | `matchAllStrictGroups`       | `Composer\Pcre\Preg`                                               |
-|       new |      +176 B |   0.0% → <0.1% |           0 B → 176 B | `isDocker`                   | `Composer\Util\Platform`                                           |
-|     +4.3% |      +160 B |         >-0.1% | -3.63 KiB → -3.48 KiB | `expandRefs`                 | `JsonSchema\SchemaStorage`                                         |
-|     +0.4% |       +24 B |          <0.1% |    5.78 KiB → 5.8 KiB | `call`                       | `Composer\Util\Silencer`                                           |
+|    Change |       Delta |              % |         Memory growth |         Calls |                  Mean | Function                     | Location                                                           |
+| --------: | ----------: | -------------: | --------------------: | ------------: | --------------------: | ---------------------------- | ------------------------------------------------------------------ |
+| +13003.2% |     +64 KiB |   <0.1% → 0.1% |      504 B → 64.5 KiB |             1 |      504 B → 64.5 KiB | `createRepos`                | `Composer\Repository\RepositoryFactory`                            |
+|     +0.8% | +57.226 KiB |           5.7% |   6.66 MiB → 6.72 MiB |     837 → 844 |              8.15 KiB | `current`                    | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   +402.9% |   +2.14 KiB |          <0.1% |      544 B → 2.67 KiB |             1 |      544 B → 2.67 KiB | `createObject`               | `Composer\Package\Loader\ArrayLoader`                              |
+|     +6.3% |  +1.796 KiB |         >-0.1% | -28.5 KiB → -26.8 KiB |             1 | -28.5 KiB → -26.8 KiB | `getStaticFile`              | `Composer\Autoload\AutoloadGenerator`                              |
+|     +1.2% |  +1.312 KiB |           0.1% |     112 KiB → 113 KiB | 4,135 → 4,180 |                27.7 B | `isMatch`                    | `Composer\Pcre\Preg`                                               |
+|     +2.4% |  +1.296 KiB |          <0.1% |     53 KiB → 54.3 KiB |            10 |    5.3 KiB → 5.43 KiB | `{closure}`                  | `<unknown>`                                                        |
+|     +0.7% |  +1.046 KiB |          -0.1% |   -158 KiB → -157 KiB |     654 → 660 |       -248 B → -244 B | `clean`                      | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|     +0.9% |      +960 B |           0.1% |     101 KiB → 102 KiB | 3,191 → 3,221 |                32.3 B | `replaceCallback`            | `Composer\Pcre\Preg`                                               |
+|     +3.7% |      +504 B |         >-0.1% | -13.3 KiB → -12.8 KiB |            48 |       -284 B → -274 B | `readPipes`                  | `Symfony\Component\Process\Process`                                |
+|     +2.1% |      +376 B |         >-0.1% | -17.1 KiB → -16.8 KiB |            56 |       -313 B → -307 B | `updateStatus`               | `Symfony\Component\Process\Process`                                |
+|     +0.7% |      +256 B |          <0.1% |   37.5 KiB → 37.8 KiB |     149 → 150 |                 258 B | `getChildren`                | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|       new |      +256 B |   0.0% → <0.1% |           0 B → 256 B |         0 → 2 |           0 B → 128 B | `loadComposerAuthEnv`        | `Composer\Factory`                                                 |
+|     +1.0% |      +240 B |          <0.1% |   22.6 KiB → 22.8 KiB | 2,485 → 2,509 |                 9.3 B | `normalizePath`              | `Composer\Util\Filesystem`                                         |
+|   +112.5% |      +216 B | >-0.1% → <0.1% |         -192 B → 24 B |             1 |         -192 B → 24 B | `Composer\Console\{closure}` | `Composer\Console\Application`                                     |
+|     +0.9% |      +192 B |          <0.1% |   20.6 KiB → 20.8 KiB |     654 → 660 |                32.2 B | `matchAllStrictGroups`       | `Composer\Pcre\Preg`                                               |
+|       new |      +176 B |   0.0% → <0.1% |           0 B → 176 B |         0 → 1 |           0 B → 176 B | `isDocker`                   | `Composer\Util\Platform`                                           |
+|     +4.3% |      +160 B |         >-0.1% | -3.63 KiB → -3.48 KiB | 1,056 → 1,061 |     -3.52 B → -3.36 B | `expandRefs`                 | `JsonSchema\SchemaStorage`                                         |
+|     +0.4% |       +24 B |          <0.1% |    5.78 KiB → 5.8 KiB |            16 |         370 B → 372 B | `call`                       | `Composer\Util\Silencer`                                           |
 
 ###### Standard library
 
-| Change |        Delta |             % |       Memory growth | Function               | Location                     |
-| -----: | -----------: | ------------: | ------------------: | ---------------------- | ---------------------------- |
-|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | `preg_match`           | `<unknown>`                  |
-|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB | `php_strip_whitespace` | `<unknown>`                  |
-|  +1.0% |  +18.031 KiB |          1.6% | 1.85 MiB → 1.87 MiB | `explode`              | `<unknown>`                  |
-|  +0.9% |  +17.632 KiB |          1.6% | 1.83 MiB → 1.84 MiB | `preg_match_all`       | `<unknown>`                  |
-|  +1.4% |   +15.75 KiB |          1.0% | 1.12 MiB → 1.14 MiB | `substr`               | `<unknown>`                  |
-|  +0.7% |   +8.054 KiB |          1.0% | 1.17 MiB → 1.18 MiB | `getChildren`          | `RecursiveDirectoryIterator` |
-|  +4.7% |       +4 KiB |          0.1% | 84.6 KiB → 88.6 KiB | `ltrim`                | `<unknown>`                  |
-|  +4.7% |       +4 KiB |          0.1% | 85.6 KiB → 89.6 KiB | `preg_replace`         | `<unknown>`                  |
-|  +4.1% |       +4 KiB |          0.1% |  97.5 KiB → 101 KiB | `strtr`                | `<unknown>`                  |
-|  +1.2% |   +3.953 KiB |          0.3% |   326 KiB → 330 KiB | `dirname`              | `<unknown>`                  |
-|  +0.8% |       +3 KiB |          0.3% |   387 KiB → 390 KiB | `var_export`           | `<unknown>`                  |
-|  +1.1% |   +2.687 KiB |          0.2% |   248 KiB → 250 KiB | `implode`              | `<unknown>`                  |
-|  +0.3% |       +816 B |          0.2% |   256 KiB → 257 KiB | `json_decode`          | `<unknown>`                  |
-|  +1.1% |       +800 B |          0.1% | 73.9 KiB → 74.7 KiB | `getFilename`          | `DirectoryIterator`          |
-|  +1.0% |       +720 B |          0.1% | 69.7 KiB → 70.4 KiB | `key`                  | `FilesystemIterator`         |
-|  +1.1% |       +704 B |          0.1% | 65.4 KiB → 66.1 KiB | `realpath`             | `<unknown>`                  |
-|  +1.0% |       +544 B |         <0.1% |   53.5 KiB → 54 KiB | `__construct`          | `SplFileInfo`                |
-|    new |       +384 B |  0.0% → <0.1% |         0 B → 384 B | `hash`                 | `<unknown>`                  |
-|    new |       +368 B |  0.0% → <0.1% |         0 B → 368 B | `bin2hex`              | `<unknown>`                  |
-|  +1.1% |       +368 B |         <0.1% |   31.6 KiB → 32 KiB | `getFilename`          | `SplFileInfo`                |
+| Change |        Delta |             % |       Memory growth |             Calls |                Mean | Function               | Location                     |
+| -----: | -----------: | ------------: | ------------------: | ----------------: | ------------------: | ---------------------- | ---------------------------- |
+|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | 116,194 → 118,310 |               323 B | `preg_match`           | `<unknown>`                  |
+|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB |         654 → 660 | 4.47 KiB → 4.48 KiB | `php_strip_whitespace` | `<unknown>`                  |
+|  +1.0% |  +18.031 KiB |          1.6% | 1.85 MiB → 1.87 MiB |     3,392 → 3,422 |               573 B | `explode`              | `<unknown>`                  |
+|  +0.9% |  +17.632 KiB |          1.6% | 1.83 MiB → 1.84 MiB |     1,319 → 1,331 |            1.42 KiB | `preg_match_all`       | `<unknown>`                  |
+|  +1.4% |   +15.75 KiB |          1.0% | 1.12 MiB → 1.14 MiB |   31,418 → 31,859 |              37.4 B | `substr`               | `<unknown>`                  |
+|  +0.7% |   +8.054 KiB |          1.0% | 1.17 MiB → 1.18 MiB |         149 → 150 |            8.05 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
+|  +4.7% |       +4 KiB |          0.1% | 84.6 KiB → 88.6 KiB |         710 → 716 |       122 B → 127 B | `ltrim`                | `<unknown>`                  |
+|  +4.7% |       +4 KiB |          0.1% | 85.6 KiB → 89.6 KiB |                45 |  1.9 KiB → 1.99 KiB | `preg_replace`         | `<unknown>`                  |
+|  +4.1% |       +4 KiB |          0.1% |  97.5 KiB → 101 KiB |     7,577 → 7,655 |     13.2 B → 13.6 B | `strtr`                | `<unknown>`                  |
+|  +1.2% |   +3.953 KiB |          0.3% |   326 KiB → 330 KiB |     4,732 → 4,786 |     70.5 B → 70.6 B | `dirname`              | `<unknown>`                  |
+|  +0.8% |       +3 KiB |          0.3% |   387 KiB → 390 KiB |     1,242 → 1,254 |       319 B → 318 B | `var_export`           | `<unknown>`                  |
+|  +1.1% |   +2.687 KiB |          0.2% |   248 KiB → 250 KiB |     3,272 → 3,302 |     77.5 B → 77.7 B | `implode`              | `<unknown>`                  |
+|  +0.3% |       +816 B |          0.2% |   256 KiB → 257 KiB |                 5 | 51.2 KiB → 51.4 KiB | `json_decode`          | `<unknown>`                  |
+|  +1.1% |       +800 B |          0.1% | 73.9 KiB → 74.7 KiB |     1,674 → 1,688 |     45.2 B → 45.3 B | `getFilename`          | `DirectoryIterator`          |
+|  +1.0% |       +720 B |          0.1% | 69.7 KiB → 70.4 KiB |         837 → 844 |     85.3 B → 85.5 B | `key`                  | `FilesystemIterator`         |
+|  +1.1% |       +704 B |          0.1% | 65.4 KiB → 66.1 KiB |         675 → 681 |     99.2 B → 99.3 B | `realpath`             | `<unknown>`                  |
+|  +1.0% |       +544 B |         <0.1% |   53.5 KiB → 54 KiB |         837 → 844 |     65.5 B → 65.6 B | `__construct`          | `SplFileInfo`                |
+|    new |       +384 B |  0.0% → <0.1% |         0 B → 384 B |             0 → 2 |         0 B → 192 B | `hash`                 | `<unknown>`                  |
+|    new |       +368 B |  0.0% → <0.1% |         0 B → 368 B |             0 → 2 |         0 B → 184 B | `bin2hex`              | `<unknown>`                  |
+|  +1.1% |       +368 B |         <0.1% |   31.6 KiB → 32 KiB |         688 → 694 |       47 B → 47.2 B | `getFilename`          | `SplFileInfo`                |
 
 ##### Improvements
 
 Functions with the largest decrease in memory growth within the function body, excluding callees. Categories account for at least 1.0% of self memory growth on the base or the current side.
 
-|  Change |        Delta |               % |         Memory growth | Function              | Location                                                           |
-| ------: | -----------: | --------------: | --------------------: | --------------------- | ------------------------------------------------------------------ |
-|   -1.7% | -567.687 KiB | -27.2% → -27.3% | -31.7 MiB → -32.3 MiB | `matchStrictGroups`   | `Composer\Pcre\Preg`                                               |
-|   -1.0% |  -88.968 KiB |           -7.3% | -8.52 MiB → -8.61 MiB | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
-|   -1.9% |  -64.343 KiB |           -2.9% | -3.37 MiB → -3.44 MiB | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
-|   -0.6% |   -47.07 KiB |     6.6% → 6.5% |   7.76 MiB → 7.71 MiB | `{closure}`           | `Composer\Autoload`                                                |
-|   -1.0% |  -30.875 KiB |           -2.5% | -2.89 MiB → -2.92 MiB | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                         |
-|   -0.6% |  -16.992 KiB |   -2.4% → -2.3% | -2.75 MiB → -2.76 MiB | `next`                | `FilterIterator`                                                   |
-|   -1.1% |  -15.671 KiB |           -1.2% | -1.39 MiB → -1.41 MiB | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
-|   -2.6% |  -15.312 KiB |           -0.5% |   -583 KiB → -598 KiB | `dump`                | `Composer\Autoload\AutoloadGenerator`                              |
-|   -1.0% |  -12.812 KiB |           -1.0% | -1.21 MiB → -1.22 MiB | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
-|  -60.4% |    -2.14 KiB |           <0.1% |   3.55 KiB → 1.41 KiB | `configure`           | `Composer\Command\InitCommand`                                     |
-|   -0.8% |   -1.171 KiB |           -0.1% |   -144 KiB → -145 KiB | `run`                 | `Symfony\Component\Console\Command\Command`                        |
-| removed |       -768 B |    <0.1% → 0.0% |           768 B → 0 B | `md5`                 | `<unknown>`                                                        |
-|   -2.0% |       -760 B |           <0.1% |     37 KiB → 36.3 KiB | `readAndWrite`        | `Symfony\Component\Process\Pipes\UnixPipes`                        |
-|   -0.4% |       -704 B |           -0.2% |   -182 KiB → -183 KiB | `execute`             | `Composer\Command\DumpAutoloadCommand`                             |
-|   -1.1% |       -640 B |          >-0.1% | -56.5 KiB → -57.1 KiB | `hasChildren`         | `RecursiveDirectoryIterator`                                       |
-|   -1.1% |       -400 B |          >-0.1% | -36.5 KiB → -36.8 KiB | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -42.9% |       -384 B |           <0.1% |         896 B → 512 B | `microtime`           | `<unknown>`                                                        |
-| removed |       -384 B |    <0.1% → 0.0% |           384 B → 0 B | `uniqid`              | `<unknown>`                                                        |
-|   -1.2% |       -368 B |          >-0.1% | -31.2 KiB → -31.6 KiB | `accept`              | `Symfony\Component\Finder\Iterator\FilenameFilterIterator`         |
-|  -20.0% |       -128 B |           <0.1% |         640 B → 512 B | `assert`              | `<unknown>`                                                        |
+|  Change |        Delta |               % |         Memory growth |             Calls |                  Mean | Function              | Location                                                           |
+| ------: | -----------: | --------------: | --------------------: | ----------------: | --------------------: | --------------------- | ------------------------------------------------------------------ |
+|   -1.7% | -567.687 KiB | -27.2% → -27.3% | -31.7 MiB → -32.3 MiB | 110,607 → 112,666 |       -301 B → -300 B | `matchStrictGroups`   | `Composer\Pcre\Preg`                                               |
+|   -1.0% |  -88.968 KiB |           -7.3% | -8.52 MiB → -8.61 MiB |                 3 | -2.84 MiB → -2.87 MiB | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
+|   -1.9% |  -64.343 KiB |           -2.9% | -3.37 MiB → -3.44 MiB | 110,607 → 112,666 |                 -32 B | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
+|   -0.6% |   -47.07 KiB |     6.6% → 6.5% |   7.76 MiB → 7.71 MiB |               225 |   35.3 KiB → 35.1 KiB | `{closure}`           | `Composer\Autoload`                                                |
+|   -1.0% |  -30.875 KiB |           -2.5% | -2.89 MiB → -2.92 MiB |         654 → 660 |             -4.53 KiB | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                         |
+|   -0.6% |  -16.992 KiB |   -2.4% → -2.3% | -2.75 MiB → -2.76 MiB |     2,833 → 2,858 |   -1,017 B → -1,014 B | `next`                | `FilterIterator`                                                   |
+|   -1.1% |  -15.671 KiB |           -1.2% | -1.39 MiB → -1.41 MiB |         617 → 623 | -2.31 KiB → -2.32 KiB | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
+|   -2.6% |  -15.312 KiB |           -0.5% |   -583 KiB → -598 KiB |                 1 |   -583 KiB → -598 KiB | `dump`                | `Composer\Autoload\AutoloadGenerator`                              |
+|   -1.0% |  -12.812 KiB |           -1.0% | -1.21 MiB → -1.22 MiB |         618 → 624 |    -2 KiB → -2.01 KiB | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
+|  -60.4% |    -2.14 KiB |           <0.1% |   3.55 KiB → 1.41 KiB |                 1 |   3.55 KiB → 1.41 KiB | `configure`           | `Composer\Command\InitCommand`                                     |
+|   -0.8% |   -1.171 KiB |           -0.1% |   -144 KiB → -145 KiB |                 1 |   -144 KiB → -145 KiB | `run`                 | `Symfony\Component\Console\Command\Command`                        |
+| removed |       -768 B |    <0.1% → 0.0% |           768 B → 0 B |             4 → 0 |           192 B → 0 B | `md5`                 | `<unknown>`                                                        |
+|   -2.0% |       -760 B |           <0.1% |     37 KiB → 36.3 KiB |                48 |         790 B → 774 B | `readAndWrite`        | `Symfony\Component\Process\Pipes\UnixPipes`                        |
+|   -0.4% |       -704 B |           -0.2% |   -182 KiB → -183 KiB |                 1 |   -182 KiB → -183 KiB | `execute`             | `Composer\Command\DumpAutoloadCommand`                             |
+|   -1.1% |       -640 B |          >-0.1% | -56.5 KiB → -57.1 KiB |         837 → 844 |     -69.1 B → -69.3 B | `hasChildren`         | `RecursiveDirectoryIterator`                                       |
+|   -1.1% |       -400 B |          >-0.1% | -36.5 KiB → -36.8 KiB |         837 → 844 |     -44.6 B → -44.7 B | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -42.9% |       -384 B |           <0.1% |         896 B → 512 B |           49 → 48 |       18.3 B → 10.7 B | `microtime`           | `<unknown>`                                                        |
+| removed |       -384 B |    <0.1% → 0.0% |           384 B → 0 B |             1 → 0 |           384 B → 0 B | `uniqid`              | `<unknown>`                                                        |
+|   -1.2% |       -368 B |          >-0.1% | -31.2 KiB → -31.6 KiB |         688 → 694 |     -46.5 B → -46.6 B | `accept`              | `Symfony\Component\Finder\Iterator\FilenameFilterIterator`         |
+|  -20.0% |       -128 B |           <0.1% |         640 B → 512 B |         630 → 633 |      1.02 B → 0.809 B | `assert`              | `<unknown>`                                                        |
 
 ###### Ours
 
-| Change |        Delta |               % |         Memory growth | Function              | Location                                                           |
-| -----: | -----------: | --------------: | --------------------: | --------------------- | ------------------------------------------------------------------ |
-|  -1.7% | -567.687 KiB | -27.2% → -27.3% | -31.7 MiB → -32.3 MiB | `matchStrictGroups`   | `Composer\Pcre\Preg`                                               |
-|  -1.0% |  -88.968 KiB |           -7.3% | -8.52 MiB → -8.61 MiB | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
-|  -1.9% |  -64.343 KiB |           -2.9% | -3.37 MiB → -3.44 MiB | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
-|  -0.6% |   -47.07 KiB |     6.6% → 6.5% |   7.76 MiB → 7.71 MiB | `{closure}`           | `Composer\Autoload`                                                |
-|  -1.0% |  -30.875 KiB |           -2.5% | -2.89 MiB → -2.92 MiB | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                         |
-|  -1.1% |  -15.671 KiB |           -1.2% | -1.39 MiB → -1.41 MiB | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
-|  -2.6% |  -15.312 KiB |           -0.5% |   -583 KiB → -598 KiB | `dump`                | `Composer\Autoload\AutoloadGenerator`                              |
-|  -1.0% |  -12.812 KiB |           -1.0% | -1.21 MiB → -1.22 MiB | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
-| -60.4% |    -2.14 KiB |           <0.1% |   3.55 KiB → 1.41 KiB | `configure`           | `Composer\Command\InitCommand`                                     |
-|  -0.8% |   -1.171 KiB |           -0.1% |   -144 KiB → -145 KiB | `run`                 | `Symfony\Component\Console\Command\Command`                        |
-|  -2.0% |       -760 B |           <0.1% |     37 KiB → 36.3 KiB | `readAndWrite`        | `Symfony\Component\Process\Pipes\UnixPipes`                        |
-|  -0.4% |       -704 B |           -0.2% |   -182 KiB → -183 KiB | `execute`             | `Composer\Command\DumpAutoloadCommand`                             |
-|  -1.1% |       -400 B |          >-0.1% | -36.5 KiB → -36.8 KiB | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -1.2% |       -368 B |          >-0.1% | -31.2 KiB → -31.6 KiB | `accept`              | `Symfony\Component\Finder\Iterator\FilenameFilterIterator`         |
+| Change |        Delta |               % |         Memory growth |             Calls |                  Mean | Function              | Location                                                           |
+| -----: | -----------: | --------------: | --------------------: | ----------------: | --------------------: | --------------------- | ------------------------------------------------------------------ |
+|  -1.7% | -567.687 KiB | -27.2% → -27.3% | -31.7 MiB → -32.3 MiB | 110,607 → 112,666 |       -301 B → -300 B | `matchStrictGroups`   | `Composer\Pcre\Preg`                                               |
+|  -1.0% |  -88.968 KiB |           -7.3% | -8.52 MiB → -8.61 MiB |                 3 | -2.84 MiB → -2.87 MiB | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
+|  -1.9% |  -64.343 KiB |           -2.9% | -3.37 MiB → -3.44 MiB | 110,607 → 112,666 |                 -32 B | `isMatchStrictGroups` | `Composer\Pcre\Preg`                                               |
+|  -0.6% |   -47.07 KiB |     6.6% → 6.5% |   7.76 MiB → 7.71 MiB |               225 |   35.3 KiB → 35.1 KiB | `{closure}`           | `Composer\Autoload`                                                |
+|  -1.0% |  -30.875 KiB |           -2.5% | -2.89 MiB → -2.92 MiB |         654 → 660 |             -4.53 KiB | `findClasses`         | `Composer\ClassMapGenerator\PhpFileParser`                         |
+|  -1.1% |  -15.671 KiB |           -1.2% | -1.39 MiB → -1.41 MiB |         617 → 623 | -2.31 KiB → -2.32 KiB | `findShortestPath`    | `Composer\Util\Filesystem`                                         |
+|  -2.6% |  -15.312 KiB |           -0.5% |   -583 KiB → -598 KiB |                 1 |   -583 KiB → -598 KiB | `dump`                | `Composer\Autoload\AutoloadGenerator`                              |
+|  -1.0% |  -12.812 KiB |           -1.0% | -1.21 MiB → -1.22 MiB |         618 → 624 |    -2 KiB → -2.01 KiB | `getPathCode`         | `Composer\Autoload\AutoloadGenerator`                              |
+| -60.4% |    -2.14 KiB |           <0.1% |   3.55 KiB → 1.41 KiB |                 1 |   3.55 KiB → 1.41 KiB | `configure`           | `Composer\Command\InitCommand`                                     |
+|  -0.8% |   -1.171 KiB |           -0.1% |   -144 KiB → -145 KiB |                 1 |   -144 KiB → -145 KiB | `run`                 | `Symfony\Component\Console\Command\Command`                        |
+|  -2.0% |       -760 B |           <0.1% |     37 KiB → 36.3 KiB |                48 |         790 B → 774 B | `readAndWrite`        | `Symfony\Component\Process\Pipes\UnixPipes`                        |
+|  -0.4% |       -704 B |           -0.2% |   -182 KiB → -183 KiB |                 1 |   -182 KiB → -183 KiB | `execute`             | `Composer\Command\DumpAutoloadCommand`                             |
+|  -1.1% |       -400 B |          >-0.1% | -36.5 KiB → -36.8 KiB |         837 → 844 |     -44.6 B → -44.7 B | `accept`              | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -1.2% |       -368 B |          >-0.1% | -31.2 KiB → -31.6 KiB |         688 → 694 |     -46.5 B → -46.6 B | `accept`              | `Symfony\Component\Finder\Iterator\FilenameFilterIterator`         |
 
 ###### Standard library
 
-|  Change |       Delta |             % |         Memory growth | Function        | Location                     |
-| ------: | ----------: | ------------: | --------------------: | --------------- | ---------------------------- |
-|   -0.6% | -16.992 KiB | -2.4% → -2.3% | -2.75 MiB → -2.76 MiB | `next`          | `FilterIterator`             |
-| removed |      -768 B |  <0.1% → 0.0% |           768 B → 0 B | `md5`           | `<unknown>`                  |
-|   -1.1% |      -640 B |        >-0.1% | -56.5 KiB → -57.1 KiB | `hasChildren`   | `RecursiveDirectoryIterator` |
-|  -42.9% |      -384 B |         <0.1% |         896 B → 512 B | `microtime`     | `<unknown>`                  |
-| removed |      -384 B |  <0.1% → 0.0% |           384 B → 0 B | `uniqid`        | `<unknown>`                  |
-|  -20.0% |      -128 B |         <0.1% |         640 B → 512 B | `assert`        | `<unknown>`                  |
-|   -8.5% |      -128 B |         <0.1% |   1.47 KiB → 1.34 KiB | `trim`          | `<unknown>`                  |
-|   -0.8% |       -80 B |        >-0.1% |   -10 KiB → -10.1 KiB | `next`          | `DirectoryIterator`          |
-|     ~0% |       -64 B |          0.1% |               129 KiB | `fread`         | `<unknown>`                  |
-|   -1.3% |       -56 B |        >-0.1% |  -4.24 KiB → -4.3 KiB | `stream_select` | `<unknown>`                  |
-|   -0.8% |       -48 B |        >-0.1% |  -5.7 KiB → -5.75 KiB | `rewind`        | `FilterIterator`             |
+|  Change |       Delta |             % |         Memory growth |         Calls |                Mean | Function        | Location                     |
+| ------: | ----------: | ------------: | --------------------: | ------------: | ------------------: | --------------- | ---------------------------- |
+|   -0.6% | -16.992 KiB | -2.4% → -2.3% | -2.75 MiB → -2.76 MiB | 2,833 → 2,858 | -1,017 B → -1,014 B | `next`          | `FilterIterator`             |
+| removed |      -768 B |  <0.1% → 0.0% |           768 B → 0 B |         4 → 0 |         192 B → 0 B | `md5`           | `<unknown>`                  |
+|   -1.1% |      -640 B |        >-0.1% | -56.5 KiB → -57.1 KiB |     837 → 844 |   -69.1 B → -69.3 B | `hasChildren`   | `RecursiveDirectoryIterator` |
+|  -42.9% |      -384 B |         <0.1% |         896 B → 512 B |       49 → 48 |     18.3 B → 10.7 B | `microtime`     | `<unknown>`                  |
+| removed |      -384 B |  <0.1% → 0.0% |           384 B → 0 B |         1 → 0 |         384 B → 0 B | `uniqid`        | `<unknown>`                  |
+|  -20.0% |      -128 B |         <0.1% |         640 B → 512 B |     630 → 633 |    1.02 B → 0.809 B | `assert`        | `<unknown>`                  |
+|   -8.5% |      -128 B |         <0.1% |   1.47 KiB → 1.34 KiB |       26 → 24 |     57.8 B → 57.3 B | `trim`          | `<unknown>`                  |
+|   -0.8% |       -80 B |        >-0.1% |   -10 KiB → -10.1 KiB |     837 → 844 |             -12.2 B | `next`          | `DirectoryIterator`          |
+|     ~0% |       -64 B |          0.1% |               129 KiB |       28 → 26 | 4.61 KiB → 4.96 KiB | `fread`         | `<unknown>`                  |
+|   -1.3% |       -56 B |        >-0.1% |  -4.24 KiB → -4.3 KiB |       47 → 46 |   -92.4 B → -95.7 B | `stream_select` | `<unknown>`                  |
+|   -0.8% |       -48 B |        >-0.1% |  -5.7 KiB → -5.75 KiB |     161 → 162 |             -36.3 B | `rewind`        | `FilterIterator`             |
 
 #### Total memory growth
+
+Means divide by every call, including recursive ones.
 
 ##### Regressions
 
 Functions with the largest increase in memory growth within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self memory growth on the base or the current side.
 
-| Change |        Delta |             % |       Memory growth | Function               | Location                                                       |
-| -----: | -----------: | ------------: | ------------------: | ---------------------- | -------------------------------------------------------------- |
-|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | `match`                | `Composer\Pcre\Preg`                                           |
-|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | `pregMatch`            | `Composer\Pcre\Preg`                                           |
-|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | `preg_match`           | `<unknown>`                                                    |
-|  +1.7% |   +68.39 KiB |          3.3% |  3.83 MiB → 3.9 MiB | `matchStrictGroups`    | `Composer\Pcre\Preg`                                           |
-|  +0.8% |  +58.148 KiB |          5.8% | 6.76 MiB → 6.81 MiB | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  +0.9% |  +49.773 KiB |          4.4% | 5.19 MiB → 5.24 MiB | `next`                 | `FilterIterator`                                               |
-|  +1.2% |  +34.289 KiB |          2.4% | 2.79 MiB → 2.82 MiB | `findClasses`          | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB | `php_strip_whitespace` | `<unknown>`                                                    |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.93 MiB → 4.95 MiB | `doRun`                | `Symfony\Component\Console\Application`                        |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB | `doRunCommand`         | `Symfony\Component\Console\Application`                        |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB | `run`                  | `Symfony\Component\Console\Command\Command`                    |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `create`               | `Composer\Factory`                                             |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `createComposer`       | `Composer\Factory`                                             |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `getComposer`          | `Composer\Console\Application`                                 |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% | 4.51 MiB → 4.53 MiB | `initialize`           | `Composer\Command\BaseCommand`                                 |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `tryComposer`          | `Composer\Command\BaseCommand`                                 |
-|  +0.3% |  +23.437 KiB |          6.7% |  7.87 MiB → 7.9 MiB | `doRun`                | `Composer\Console\Application`                                 |
-|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB | `run`                  | `Composer\Console\Application`                                 |
-|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB | `run`                  | `Symfony\Component\Console\Application`                        |
-|  +0.2% |  +20.585 KiB |   7.5% → 7.4% |  8.78 MiB → 8.8 MiB | `main()`               | `<unknown>`                                                    |
+| Change |        Delta |             % |       Memory growth |             Calls |                Mean | Function               | Location                                                       |
+| -----: | -----------: | ------------: | ------------------: | ----------------: | ------------------: | ---------------------- | -------------------------------------------------------------- |
+|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | 114,742 → 116,846 |       327 B → 326 B | `match`                | `Composer\Pcre\Preg`                                           |
+|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | 114,742 → 116,846 |       327 B → 326 B | `pregMatch`            | `Composer\Pcre\Preg`                                           |
+|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | 116,194 → 118,310 |               323 B | `preg_match`           | `<unknown>`                                                    |
+|  +1.7% |   +68.39 KiB |          3.3% |  3.83 MiB → 3.9 MiB | 110,607 → 112,666 |     36.4 B → 36.3 B | `matchStrictGroups`    | `Composer\Pcre\Preg`                                           |
+|  +0.8% |  +58.148 KiB |          5.8% | 6.76 MiB → 6.81 MiB |         837 → 844 |            8.27 KiB | `current`              | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+|  +0.9% |  +49.773 KiB |          4.4% | 5.19 MiB → 5.24 MiB |     2,833 → 2,858 |            1.88 KiB | `next`                 | `FilterIterator`                                               |
+|  +1.2% |  +34.289 KiB |          2.4% | 2.79 MiB → 2.82 MiB |         654 → 660 | 4.37 KiB → 4.38 KiB | `findClasses`          | `Composer\ClassMapGenerator\PhpFileParser`                     |
+|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB |         654 → 660 | 4.47 KiB → 4.48 KiB | `php_strip_whitespace` | `<unknown>`                                                    |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.93 MiB → 4.95 MiB |                 1 | 4.93 MiB → 4.95 MiB | `doRun`                | `Symfony\Component\Console\Application`                        |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB |                 1 | 4.91 MiB → 4.94 MiB | `doRunCommand`         | `Symfony\Component\Console\Application`                        |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB |                 1 | 4.91 MiB → 4.94 MiB | `run`                  | `Symfony\Component\Console\Command\Command`                    |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `create`               | `Composer\Factory`                                             |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 2 | 2.25 MiB → 2.26 MiB | `createComposer`       | `Composer\Factory`                                             |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `getComposer`          | `Composer\Console\Application`                                 |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% | 4.51 MiB → 4.53 MiB |                 1 | 4.51 MiB → 4.53 MiB | `initialize`           | `Composer\Command\BaseCommand`                                 |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `tryComposer`          | `Composer\Command\BaseCommand`                                 |
+|  +0.3% |  +23.437 KiB |          6.7% |  7.87 MiB → 7.9 MiB |                 1 |  7.87 MiB → 7.9 MiB | `doRun`                | `Composer\Console\Application`                                 |
+|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB |                 1 |  7.88 MiB → 7.9 MiB | `run`                  | `Composer\Console\Application`                                 |
+|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB |                 1 |  7.88 MiB → 7.9 MiB | `run`                  | `Symfony\Component\Console\Application`                        |
+|  +0.2% |  +20.585 KiB |   7.5% → 7.4% |  8.78 MiB → 8.8 MiB |                 1 |  8.78 MiB → 8.8 MiB | `main()`               | `<unknown>`                                                    |
 
 ###### Ours
 
-| Change |        Delta |             % |       Memory growth | Function            | Location                                                       |
-| -----: | -----------: | ------------: | ------------------: | ------------------- | -------------------------------------------------------------- |
-|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | `match`             | `Composer\Pcre\Preg`                                           |
-|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | `pregMatch`         | `Composer\Pcre\Preg`                                           |
-|  +1.7% |   +68.39 KiB |          3.3% |  3.83 MiB → 3.9 MiB | `matchStrictGroups` | `Composer\Pcre\Preg`                                           |
-|  +0.8% |  +58.148 KiB |          5.8% | 6.76 MiB → 6.81 MiB | `current`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  +1.2% |  +34.289 KiB |          2.4% | 2.79 MiB → 2.82 MiB | `findClasses`       | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.93 MiB → 4.95 MiB | `doRun`             | `Symfony\Component\Console\Application`                        |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB | `doRunCommand`      | `Symfony\Component\Console\Application`                        |
-|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB | `run`               | `Symfony\Component\Console\Command\Command`                    |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `create`            | `Composer\Factory`                                             |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `createComposer`    | `Composer\Factory`                                             |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `getComposer`       | `Composer\Console\Application`                                 |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% | 4.51 MiB → 4.53 MiB | `initialize`        | `Composer\Command\BaseCommand`                                 |
-|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB | `tryComposer`       | `Composer\Command\BaseCommand`                                 |
-|  +0.3% |  +23.437 KiB |          6.7% |  7.87 MiB → 7.9 MiB | `doRun`             | `Composer\Console\Application`                                 |
-|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB | `run`               | `Composer\Console\Application`                                 |
-|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB | `run`               | `Symfony\Component\Console\Application`                        |
-|  +0.2% |  +20.585 KiB |   7.5% → 7.4% |  8.78 MiB → 8.8 MiB | `main()`            | `<unknown>`                                                    |
-|  +1.0% |   +19.89 KiB |          1.6% | 1.89 MiB → 1.91 MiB | `normalizePath`     | `Composer\Util\Filesystem`                                     |
-|  +1.6% |  +17.945 KiB |          0.9% |  1.08 MiB → 1.1 MiB | `load`              | `Composer\Package\Loader\RootPackageLoader`                    |
-|  +1.0% |  +17.632 KiB |          1.5% | 1.81 MiB → 1.82 MiB | `matchAll`          | `Composer\Pcre\Preg`                                           |
+| Change |        Delta |             % |       Memory growth |             Calls |                Mean | Function            | Location                                                       |
+| -----: | -----------: | ------------: | ------------------: | ----------------: | ------------------: | ------------------- | -------------------------------------------------------------- |
+|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | 114,742 → 116,846 |       327 B → 326 B | `match`             | `Composer\Pcre\Preg`                                           |
+|  +1.7% | +638.468 KiB | 30.6% → 30.8% | 35.8 MiB → 36.4 MiB | 114,742 → 116,846 |       327 B → 326 B | `pregMatch`         | `Composer\Pcre\Preg`                                           |
+|  +1.7% |   +68.39 KiB |          3.3% |  3.83 MiB → 3.9 MiB | 110,607 → 112,666 |     36.4 B → 36.3 B | `matchStrictGroups` | `Composer\Pcre\Preg`                                           |
+|  +0.8% |  +58.148 KiB |          5.8% | 6.76 MiB → 6.81 MiB |         837 → 844 |            8.27 KiB | `current`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+|  +1.2% |  +34.289 KiB |          2.4% | 2.79 MiB → 2.82 MiB |         654 → 660 | 4.37 KiB → 4.38 KiB | `findClasses`       | `Composer\ClassMapGenerator\PhpFileParser`                     |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.93 MiB → 4.95 MiB |                 1 | 4.93 MiB → 4.95 MiB | `doRun`             | `Symfony\Component\Console\Application`                        |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB |                 1 | 4.91 MiB → 4.94 MiB | `doRunCommand`      | `Symfony\Component\Console\Application`                        |
+|  +0.5% |  +25.296 KiB |          4.2% | 4.91 MiB → 4.94 MiB |                 1 | 4.91 MiB → 4.94 MiB | `run`               | `Symfony\Component\Console\Command\Command`                    |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `create`            | `Composer\Factory`                                             |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 2 | 2.25 MiB → 2.26 MiB | `createComposer`    | `Composer\Factory`                                             |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `getComposer`       | `Composer\Console\Application`                                 |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% | 4.51 MiB → 4.53 MiB |                 1 | 4.51 MiB → 4.53 MiB | `initialize`        | `Composer\Command\BaseCommand`                                 |
+|  +0.5% |  +24.062 KiB |   3.9% → 3.8% |  4.5 MiB → 4.52 MiB |                 1 |  4.5 MiB → 4.52 MiB | `tryComposer`       | `Composer\Command\BaseCommand`                                 |
+|  +0.3% |  +23.437 KiB |          6.7% |  7.87 MiB → 7.9 MiB |                 1 |  7.87 MiB → 7.9 MiB | `doRun`             | `Composer\Console\Application`                                 |
+|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB |                 1 |  7.88 MiB → 7.9 MiB | `run`               | `Composer\Console\Application`                                 |
+|  +0.3% |  +23.437 KiB |   6.8% → 6.7% |  7.88 MiB → 7.9 MiB |                 1 |  7.88 MiB → 7.9 MiB | `run`               | `Symfony\Component\Console\Application`                        |
+|  +0.2% |  +20.585 KiB |   7.5% → 7.4% |  8.78 MiB → 8.8 MiB |                 1 |  8.78 MiB → 8.8 MiB | `main()`            | `<unknown>`                                                    |
+|  +1.0% |   +19.89 KiB |          1.6% | 1.89 MiB → 1.91 MiB |     2,485 → 2,509 |       799 B → 800 B | `normalizePath`     | `Composer\Util\Filesystem`                                     |
+|  +1.6% |  +17.945 KiB |          0.9% |  1.08 MiB → 1.1 MiB |                 1 |  1.08 MiB → 1.1 MiB | `load`              | `Composer\Package\Loader\RootPackageLoader`                    |
+|  +1.0% |  +17.632 KiB |          1.5% | 1.81 MiB → 1.82 MiB |     1,308 → 1,320 |            1.41 KiB | `matchAll`          | `Composer\Pcre\Preg`                                           |
 
 ###### Standard library
 
-| Change |        Delta |             % |       Memory growth | Function               | Location                     |
-| -----: | -----------: | ------------: | ------------------: | ---------------------- | ---------------------------- |
-|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | `preg_match`           | `<unknown>`                  |
-|  +0.9% |  +49.773 KiB |          4.4% | 5.19 MiB → 5.24 MiB | `next`                 | `FilterIterator`             |
-|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB | `php_strip_whitespace` | `<unknown>`                  |
-|  +1.0% |  +18.031 KiB |          1.6% | 1.85 MiB → 1.87 MiB | `explode`              | `<unknown>`                  |
-|  +0.9% |  +17.632 KiB |          1.6% | 1.83 MiB → 1.84 MiB | `preg_match_all`       | `<unknown>`                  |
-|  +1.4% |   +15.75 KiB |          1.0% | 1.12 MiB → 1.14 MiB | `substr`               | `<unknown>`                  |
-|  +0.6% |   +8.343 KiB |          1.1% | 1.27 MiB → 1.28 MiB | `rewind`               | `FilterIterator`             |
-|  +0.7% |   +8.304 KiB |          1.0% | 1.21 MiB → 1.22 MiB | `getChildren`          | `RecursiveDirectoryIterator` |
-|  +4.7% |       +4 KiB |          0.1% | 84.6 KiB → 88.6 KiB | `ltrim`                | `<unknown>`                  |
-|  +4.7% |       +4 KiB |          0.1% | 85.6 KiB → 89.6 KiB | `preg_replace`         | `<unknown>`                  |
-|  +4.1% |       +4 KiB |          0.1% |  97.5 KiB → 101 KiB | `strtr`                | `<unknown>`                  |
-|  +1.2% |   +3.953 KiB |          0.3% |   326 KiB → 330 KiB | `dirname`              | `<unknown>`                  |
-|  +0.8% |       +3 KiB |          0.3% |   387 KiB → 390 KiB | `var_export`           | `<unknown>`                  |
-|  +1.1% |   +2.687 KiB |          0.2% |   248 KiB → 250 KiB | `implode`              | `<unknown>`                  |
-|  +0.3% |       +816 B |          0.2% |   256 KiB → 257 KiB | `json_decode`          | `<unknown>`                  |
-|  +1.1% |       +800 B |          0.1% | 73.9 KiB → 74.7 KiB | `getFilename`          | `DirectoryIterator`          |
-|  +1.0% |       +720 B |          0.1% | 69.7 KiB → 70.4 KiB | `key`                  | `FilesystemIterator`         |
-|  +1.1% |       +704 B |          0.1% | 65.4 KiB → 66.1 KiB | `realpath`             | `<unknown>`                  |
-|  +1.0% |       +544 B |         <0.1% |   53.5 KiB → 54 KiB | `__construct`          | `SplFileInfo`                |
-|    new |       +384 B |  0.0% → <0.1% |         0 B → 384 B | `hash`                 | `<unknown>`                  |
+| Change |        Delta |             % |       Memory growth |             Calls |                Mean | Function               | Location                     |
+| -----: | -----------: | ------------: | ------------------: | ----------------: | ------------------: | ---------------------- | ---------------------------- |
+|  +1.7% | +638.468 KiB | 30.7% → 30.8% | 35.8 MiB → 36.4 MiB | 116,194 → 118,310 |               323 B | `preg_match`           | `<unknown>`                  |
+|  +0.9% |  +49.773 KiB |          4.4% | 5.19 MiB → 5.24 MiB |     2,833 → 2,858 |            1.88 KiB | `next`                 | `FilterIterator`             |
+|  +1.1% |  +30.875 KiB |          2.4% | 2.85 MiB → 2.88 MiB |         654 → 660 | 4.47 KiB → 4.48 KiB | `php_strip_whitespace` | `<unknown>`                  |
+|  +1.0% |  +18.031 KiB |          1.6% | 1.85 MiB → 1.87 MiB |     3,392 → 3,422 |               573 B | `explode`              | `<unknown>`                  |
+|  +0.9% |  +17.632 KiB |          1.6% | 1.83 MiB → 1.84 MiB |     1,319 → 1,331 |            1.42 KiB | `preg_match_all`       | `<unknown>`                  |
+|  +1.4% |   +15.75 KiB |          1.0% | 1.12 MiB → 1.14 MiB |   31,418 → 31,859 |              37.4 B | `substr`               | `<unknown>`                  |
+|  +0.6% |   +8.343 KiB |          1.1% | 1.27 MiB → 1.28 MiB |         161 → 162 |            8.09 KiB | `rewind`               | `FilterIterator`             |
+|  +0.7% |   +8.304 KiB |          1.0% | 1.21 MiB → 1.22 MiB |         149 → 150 |             8.3 KiB | `getChildren`          | `RecursiveDirectoryIterator` |
+|  +4.7% |       +4 KiB |          0.1% | 84.6 KiB → 88.6 KiB |         710 → 716 |       122 B → 127 B | `ltrim`                | `<unknown>`                  |
+|  +4.7% |       +4 KiB |          0.1% | 85.6 KiB → 89.6 KiB |                45 |  1.9 KiB → 1.99 KiB | `preg_replace`         | `<unknown>`                  |
+|  +4.1% |       +4 KiB |          0.1% |  97.5 KiB → 101 KiB |     7,577 → 7,655 |     13.2 B → 13.6 B | `strtr`                | `<unknown>`                  |
+|  +1.2% |   +3.953 KiB |          0.3% |   326 KiB → 330 KiB |     4,732 → 4,786 |     70.5 B → 70.6 B | `dirname`              | `<unknown>`                  |
+|  +0.8% |       +3 KiB |          0.3% |   387 KiB → 390 KiB |     1,242 → 1,254 |       319 B → 318 B | `var_export`           | `<unknown>`                  |
+|  +1.1% |   +2.687 KiB |          0.2% |   248 KiB → 250 KiB |     3,272 → 3,302 |     77.5 B → 77.7 B | `implode`              | `<unknown>`                  |
+|  +0.3% |       +816 B |          0.2% |   256 KiB → 257 KiB |                 5 | 51.2 KiB → 51.4 KiB | `json_decode`          | `<unknown>`                  |
+|  +1.1% |       +800 B |          0.1% | 73.9 KiB → 74.7 KiB |     1,674 → 1,688 |     45.2 B → 45.3 B | `getFilename`          | `DirectoryIterator`          |
+|  +1.0% |       +720 B |          0.1% | 69.7 KiB → 70.4 KiB |         837 → 844 |     85.3 B → 85.5 B | `key`                  | `FilesystemIterator`         |
+|  +1.1% |       +704 B |          0.1% | 65.4 KiB → 66.1 KiB |         675 → 681 |     99.2 B → 99.3 B | `realpath`             | `<unknown>`                  |
+|  +1.0% |       +544 B |         <0.1% |   53.5 KiB → 54 KiB |         837 → 844 |     65.5 B → 65.6 B | `__construct`          | `SplFileInfo`                |
+|    new |       +384 B |  0.0% → <0.1% |         0 B → 384 B |             0 → 2 |         0 B → 192 B | `hash`                 | `<unknown>`                  |
 
 ##### Improvements
 
 Functions with the largest decrease in memory growth within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self memory growth on the base or the current side.
 
-|  Change |       Delta |            % |         Memory growth | Function             | Location                                                           |
-| ------: | ----------: | -----------: | --------------------: | -------------------- | ------------------------------------------------------------------ |
-|  -18.0% | -64.718 KiB |  0.3% → 0.2% |     359 KiB → 295 KiB | `createRepository`   | `Composer\Repository\RepositoryManager`                            |
-|   -0.6% |  -47.07 KiB |  6.7% → 6.5% |   7.79 MiB → 7.75 MiB | `loadClass`          | `Composer\Autoload\ClassLoader`                                    |
-|   -0.6% |  -47.07 KiB |  6.7% → 6.5% |   7.77 MiB → 7.72 MiB | `{closure}`          | `Composer\Autoload`                                                |
-|  -18.2% | -10.039 KiB |        <0.1% |       55 KiB → 45 KiB | `configure`          | `Composer\Command\InitCommand`                                     |
-|   -2.9% |     -10 KiB |         0.3% |     341 KiB → 331 KiB | `__construct`        | `Symfony\Component\Console\Command\Command`                        |
-|   -0.4% |  -9.937 KiB |         2.0% |   2.34 MiB → 2.33 MiB | `find`               | `Symfony\Component\Console\Application`                            |
-|   -0.4% |  -9.937 KiB |  2.0% → 1.9% |    2.3 MiB → 2.29 MiB | `getDefaultCommands` | `Composer\Console\Application`                                     |
-|   -0.4% |  -9.937 KiB |         2.0% |   2.34 MiB → 2.33 MiB | `init`               | `Symfony\Component\Console\Application`                            |
-|   -2.0% |      -4 KiB |         0.2% |     199 KiB → 195 KiB | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                                   |
-|   -7.5% |      -880 B |        <0.1% |   11.5 KiB → 10.6 KiB | `readAndWrite`       | `Symfony\Component\Process\Pipes\UnixPipes`                        |
-| removed |      -768 B | <0.1% → 0.0% |           768 B → 0 B | `md5`                | `<unknown>`                                                        |
-|   -1.1% |      -736 B |         0.1% |   67.1 KiB → 66.4 KiB | `__construct`        | `Composer\Repository\ComposerRepository`                           |
-|   -0.2% |      -736 B |         0.3% |               360 KiB | `createRepos`        | `Composer\Repository\RepositoryFactory`                            |
-|   -0.2% |      -736 B |         0.3% |     361 KiB → 360 KiB | `defaultRepos`       | `Composer\Repository\RepositoryFactory`                            |
-|   -1.1% |      -640 B |       >-0.1% | -56.5 KiB → -57.1 KiB | `hasChildren`        | `RecursiveDirectoryIterator`                                       |
-|   -1.1% |      -640 B |       >-0.1% | -56.1 KiB → -56.8 KiB | `hasChildren`        | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|   -1.1% |      -640 B |       >-0.1% |   -56.4 KiB → -57 KiB | `hasChildren`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|   -1.1% |      -568 B |        <0.1% |     52.6 KiB → 52 KiB | `loadConfiguration`  | `Composer\IO\BaseIO`                                               |
-|  -42.9% |      -384 B |        <0.1% |         896 B → 512 B | `microtime`          | `<unknown>`                                                        |
-| removed |      -384 B | <0.1% → 0.0% |           384 B → 0 B | `uniqid`             | `<unknown>`                                                        |
+|  Change |       Delta |            % |         Memory growth |     Calls |                Mean | Function             | Location                                                           |
+| ------: | ----------: | -----------: | --------------------: | --------: | ------------------: | -------------------- | ------------------------------------------------------------------ |
+|  -18.0% | -64.718 KiB |  0.3% → 0.2% |     359 KiB → 295 KiB |         1 |   359 KiB → 295 KiB | `createRepository`   | `Composer\Repository\RepositoryManager`                            |
+|   -0.6% |  -47.07 KiB |  6.7% → 6.5% |   7.79 MiB → 7.75 MiB |       226 | 35.3 KiB → 35.1 KiB | `loadClass`          | `Composer\Autoload\ClassLoader`                                    |
+|   -0.6% |  -47.07 KiB |  6.7% → 6.5% |   7.77 MiB → 7.72 MiB |       225 | 35.3 KiB → 35.1 KiB | `{closure}`          | `Composer\Autoload`                                                |
+|  -18.2% | -10.039 KiB |        <0.1% |       55 KiB → 45 KiB |         1 |     55 KiB → 45 KiB | `configure`          | `Composer\Command\InitCommand`                                     |
+|   -2.9% |     -10 KiB |         0.3% |     341 KiB → 331 KiB |        34 |   10 KiB → 9.72 KiB | `__construct`        | `Symfony\Component\Console\Command\Command`                        |
+|   -0.4% |  -9.937 KiB |         2.0% |   2.34 MiB → 2.33 MiB |         3 |   798 KiB → 794 KiB | `find`               | `Symfony\Component\Console\Application`                            |
+|   -0.4% |  -9.937 KiB |  2.0% → 1.9% |    2.3 MiB → 2.29 MiB |         1 |  2.3 MiB → 2.29 MiB | `getDefaultCommands` | `Composer\Console\Application`                                     |
+|   -0.4% |  -9.937 KiB |         2.0% |   2.34 MiB → 2.33 MiB |       148 | 16.2 KiB → 16.1 KiB | `init`               | `Symfony\Component\Console\Application`                            |
+|   -2.0% |      -4 KiB |         0.2% |     199 KiB → 195 KiB |       105 |  1.9 KiB → 1.86 KiB | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                                   |
+|   -7.5% |      -880 B |        <0.1% |   11.5 KiB → 10.6 KiB |        48 |       245 B → 227 B | `readAndWrite`       | `Symfony\Component\Process\Pipes\UnixPipes`                        |
+| removed |      -768 B | <0.1% → 0.0% |           768 B → 0 B |     4 → 0 |         192 B → 0 B | `md5`                | `<unknown>`                                                        |
+|   -1.1% |      -736 B |         0.1% |   67.1 KiB → 66.4 KiB |         1 | 67.1 KiB → 66.4 KiB | `__construct`        | `Composer\Repository\ComposerRepository`                           |
+|   -0.2% |      -736 B |         0.3% |               360 KiB |         1 |             360 KiB | `createRepos`        | `Composer\Repository\RepositoryFactory`                            |
+|   -0.2% |      -736 B |         0.3% |     361 KiB → 360 KiB |         1 |   361 KiB → 360 KiB | `defaultRepos`       | `Composer\Repository\RepositoryFactory`                            |
+|   -1.1% |      -640 B |       >-0.1% | -56.5 KiB → -57.1 KiB | 837 → 844 |   -69.1 B → -69.3 B | `hasChildren`        | `RecursiveDirectoryIterator`                                       |
+|   -1.1% |      -640 B |       >-0.1% | -56.1 KiB → -56.8 KiB | 837 → 844 |   -68.7 B → -68.9 B | `hasChildren`        | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|   -1.1% |      -640 B |       >-0.1% |   -56.4 KiB → -57 KiB | 837 → 844 |     -69 B → -69.2 B | `hasChildren`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|   -1.1% |      -568 B |        <0.1% |     52.6 KiB → 52 KiB |         1 |   52.6 KiB → 52 KiB | `loadConfiguration`  | `Composer\IO\BaseIO`                                               |
+|  -42.9% |      -384 B |        <0.1% |         896 B → 512 B |   49 → 48 |     18.3 B → 10.7 B | `microtime`          | `<unknown>`                                                        |
+| removed |      -384 B | <0.1% → 0.0% |           384 B → 0 B |     1 → 0 |         384 B → 0 B | `uniqid`             | `<unknown>`                                                        |
 
 ###### Ours
 
-| Change |       Delta |           % |         Memory growth | Function             | Location                                                           |
-| -----: | ----------: | ----------: | --------------------: | -------------------- | ------------------------------------------------------------------ |
-| -18.0% | -64.718 KiB | 0.3% → 0.2% |     359 KiB → 295 KiB | `createRepository`   | `Composer\Repository\RepositoryManager`                            |
-|  -0.6% |  -47.07 KiB | 6.7% → 6.5% |   7.79 MiB → 7.75 MiB | `loadClass`          | `Composer\Autoload\ClassLoader`                                    |
-|  -0.6% |  -47.07 KiB | 6.7% → 6.5% |   7.77 MiB → 7.72 MiB | `{closure}`          | `Composer\Autoload`                                                |
-| -18.2% | -10.039 KiB |       <0.1% |       55 KiB → 45 KiB | `configure`          | `Composer\Command\InitCommand`                                     |
-|  -2.9% |     -10 KiB |        0.3% |     341 KiB → 331 KiB | `__construct`        | `Symfony\Component\Console\Command\Command`                        |
-|  -0.4% |  -9.937 KiB |        2.0% |   2.34 MiB → 2.33 MiB | `find`               | `Symfony\Component\Console\Application`                            |
-|  -0.4% |  -9.937 KiB | 2.0% → 1.9% |    2.3 MiB → 2.29 MiB | `getDefaultCommands` | `Composer\Console\Application`                                     |
-|  -0.4% |  -9.937 KiB |        2.0% |   2.34 MiB → 2.33 MiB | `init`               | `Symfony\Component\Console\Application`                            |
-|  -2.0% |      -4 KiB |        0.2% |     199 KiB → 195 KiB | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                                   |
-|  -7.5% |      -880 B |       <0.1% |   11.5 KiB → 10.6 KiB | `readAndWrite`       | `Symfony\Component\Process\Pipes\UnixPipes`                        |
-|  -1.1% |      -736 B |        0.1% |   67.1 KiB → 66.4 KiB | `__construct`        | `Composer\Repository\ComposerRepository`                           |
-|  -0.2% |      -736 B |        0.3% |               360 KiB | `createRepos`        | `Composer\Repository\RepositoryFactory`                            |
-|  -0.2% |      -736 B |        0.3% |     361 KiB → 360 KiB | `defaultRepos`       | `Composer\Repository\RepositoryFactory`                            |
-|  -1.1% |      -640 B |      >-0.1% | -56.1 KiB → -56.8 KiB | `hasChildren`        | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
-|  -1.1% |      -640 B |      >-0.1% |   -56.4 KiB → -57 KiB | `hasChildren`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
-|  -1.1% |      -568 B |       <0.1% |     52.6 KiB → 52 KiB | `loadConfiguration`  | `Composer\IO\BaseIO`                                               |
-| -64.4% |      -376 B |      >-0.1% |       -584 B → -960 B | `readPipes`          | `Symfony\Component\Process\Process`                                |
-| -11.5% |      -256 B |       <0.1% |   2.17 KiB → 1.92 KiB | `Composer\{closure}` | `Composer\Config`                                                  |
-|  -3.2% |      -256 B |       <0.1% |    7.7 KiB → 7.45 KiB | `get`                | `Composer\Config`                                                  |
-|  -9.3% |      -256 B |       <0.1% |   2.69 KiB → 2.44 KiB | `process`            | `Composer\Config`                                                  |
+| Change |       Delta |           % |         Memory growth |     Calls |                Mean | Function             | Location                                                           |
+| -----: | ----------: | ----------: | --------------------: | --------: | ------------------: | -------------------- | ------------------------------------------------------------------ |
+| -18.0% | -64.718 KiB | 0.3% → 0.2% |     359 KiB → 295 KiB |         1 |   359 KiB → 295 KiB | `createRepository`   | `Composer\Repository\RepositoryManager`                            |
+|  -0.6% |  -47.07 KiB | 6.7% → 6.5% |   7.79 MiB → 7.75 MiB |       226 | 35.3 KiB → 35.1 KiB | `loadClass`          | `Composer\Autoload\ClassLoader`                                    |
+|  -0.6% |  -47.07 KiB | 6.7% → 6.5% |   7.77 MiB → 7.72 MiB |       225 | 35.3 KiB → 35.1 KiB | `{closure}`          | `Composer\Autoload`                                                |
+| -18.2% | -10.039 KiB |       <0.1% |       55 KiB → 45 KiB |         1 |     55 KiB → 45 KiB | `configure`          | `Composer\Command\InitCommand`                                     |
+|  -2.9% |     -10 KiB |        0.3% |     341 KiB → 331 KiB |        34 |   10 KiB → 9.72 KiB | `__construct`        | `Symfony\Component\Console\Command\Command`                        |
+|  -0.4% |  -9.937 KiB |        2.0% |   2.34 MiB → 2.33 MiB |         3 |   798 KiB → 794 KiB | `find`               | `Symfony\Component\Console\Application`                            |
+|  -0.4% |  -9.937 KiB | 2.0% → 1.9% |    2.3 MiB → 2.29 MiB |         1 |  2.3 MiB → 2.29 MiB | `getDefaultCommands` | `Composer\Console\Application`                                     |
+|  -0.4% |  -9.937 KiB |        2.0% |   2.34 MiB → 2.33 MiB |       148 | 16.2 KiB → 16.1 KiB | `init`               | `Symfony\Component\Console\Application`                            |
+|  -2.0% |      -4 KiB |        0.2% |     199 KiB → 195 KiB |       105 |  1.9 KiB → 1.86 KiB | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                                   |
+|  -7.5% |      -880 B |       <0.1% |   11.5 KiB → 10.6 KiB |        48 |       245 B → 227 B | `readAndWrite`       | `Symfony\Component\Process\Pipes\UnixPipes`                        |
+|  -1.1% |      -736 B |        0.1% |   67.1 KiB → 66.4 KiB |         1 | 67.1 KiB → 66.4 KiB | `__construct`        | `Composer\Repository\ComposerRepository`                           |
+|  -0.2% |      -736 B |        0.3% |               360 KiB |         1 |             360 KiB | `createRepos`        | `Composer\Repository\RepositoryFactory`                            |
+|  -0.2% |      -736 B |        0.3% |     361 KiB → 360 KiB |         1 |   361 KiB → 360 KiB | `defaultRepos`       | `Composer\Repository\RepositoryFactory`                            |
+|  -1.1% |      -640 B |      >-0.1% | -56.1 KiB → -56.8 KiB | 837 → 844 |   -68.7 B → -68.9 B | `hasChildren`        | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  -1.1% |      -640 B |      >-0.1% |   -56.4 KiB → -57 KiB | 837 → 844 |     -69 B → -69.2 B | `hasChildren`        | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  -1.1% |      -568 B |       <0.1% |     52.6 KiB → 52 KiB |         1 |   52.6 KiB → 52 KiB | `loadConfiguration`  | `Composer\IO\BaseIO`                                               |
+| -64.4% |      -376 B |      >-0.1% |       -584 B → -960 B |        48 |     -12.2 B → -20 B | `readPipes`          | `Symfony\Component\Process\Process`                                |
+| -11.5% |      -256 B |       <0.1% |   2.17 KiB → 1.92 KiB |         3 |       741 B → 656 B | `Composer\{closure}` | `Composer\Config`                                                  |
+|  -3.2% |      -256 B |       <0.1% |    7.7 KiB → 7.45 KiB |        50 |       158 B → 152 B | `get`                | `Composer\Config`                                                  |
+|  -9.3% |      -256 B |       <0.1% |   2.69 KiB → 2.44 KiB |        40 |     68.8 B → 62.4 B | `process`            | `Composer\Config`                                                  |
 
 ###### Standard library
 
-|  Change |  Delta |            % |         Memory growth | Function                | Location                     |
-| ------: | -----: | -----------: | --------------------: | ----------------------- | ---------------------------- |
-| removed | -768 B | <0.1% → 0.0% |           768 B → 0 B | `md5`                   | `<unknown>`                  |
-|   -1.1% | -640 B |       >-0.1% | -56.5 KiB → -57.1 KiB | `hasChildren`           | `RecursiveDirectoryIterator` |
-|  -42.9% | -384 B |        <0.1% |         896 B → 512 B | `microtime`             | `<unknown>`                  |
-| removed | -384 B | <0.1% → 0.0% |           384 B → 0 B | `uniqid`                | `<unknown>`                  |
-|   -6.3% | -256 B |        <0.1% |   3.97 KiB → 3.72 KiB | `preg_replace_callback` | `<unknown>`                  |
-|  -20.0% | -128 B |        <0.1% |         640 B → 512 B | `assert`                | `<unknown>`                  |
-|   -8.5% | -128 B |        <0.1% |   1.47 KiB → 1.34 KiB | `trim`                  | `<unknown>`                  |
-|   -0.8% |  -80 B |       >-0.1% |   -10 KiB → -10.1 KiB | `next`                  | `DirectoryIterator`          |
-|     ~0% |  -64 B |         0.1% |               129 KiB | `fread`                 | `<unknown>`                  |
-|   -1.3% |  -56 B |       >-0.1% |  -4.24 KiB → -4.3 KiB | `stream_select`         | `<unknown>`                  |
+|  Change |  Delta |            % |         Memory growth |         Calls |                Mean | Function                | Location                     |
+| ------: | -----: | -----------: | --------------------: | ------------: | ------------------: | ----------------------- | ---------------------------- |
+| removed | -768 B | <0.1% → 0.0% |           768 B → 0 B |         4 → 0 |         192 B → 0 B | `md5`                   | `<unknown>`                  |
+|   -1.1% | -640 B |       >-0.1% | -56.5 KiB → -57.1 KiB |     837 → 844 |   -69.1 B → -69.3 B | `hasChildren`           | `RecursiveDirectoryIterator` |
+|  -42.9% | -384 B |        <0.1% |         896 B → 512 B |       49 → 48 |     18.3 B → 10.7 B | `microtime`             | `<unknown>`                  |
+| removed | -384 B | <0.1% → 0.0% |           384 B → 0 B |         1 → 0 |         384 B → 0 B | `uniqid`                | `<unknown>`                  |
+|   -6.3% | -256 B |        <0.1% |   3.97 KiB → 3.72 KiB | 3,198 → 3,228 |     1.27 B → 1.18 B | `preg_replace_callback` | `<unknown>`                  |
+|  -20.0% | -128 B |        <0.1% |         640 B → 512 B |     630 → 633 |    1.02 B → 0.809 B | `assert`                | `<unknown>`                  |
+|   -8.5% | -128 B |        <0.1% |   1.47 KiB → 1.34 KiB |       26 → 24 |     57.8 B → 57.3 B | `trim`                  | `<unknown>`                  |
+|   -0.8% |  -80 B |       >-0.1% |   -10 KiB → -10.1 KiB |     837 → 844 |             -12.2 B | `next`                  | `DirectoryIterator`          |
+|     ~0% |  -64 B |         0.1% |               129 KiB |       28 → 26 | 4.61 KiB → 4.96 KiB | `fread`                 | `<unknown>`                  |
+|   -1.3% |  -56 B |       >-0.1% |  -4.24 KiB → -4.3 KiB |       47 → 46 |   -92.4 B → -95.7 B | `stream_select`         | `<unknown>`                  |
 
 ##### Callers
 
@@ -3491,36 +3497,36 @@ Callees with the largest change in contribution to each function's total memory 
 
 Functions with the largest increase in peak memory growth within the function body, excluding callees. Categories account for at least 1.0% of self peak memory growth on the base or the current side.
 
-| Change |       Delta |            % |  Peak memory growth | Function                | Location                                |
-| -----: | ----------: | -----------: | ------------------: | ----------------------- | --------------------------------------- |
-|    new | +27.992 KiB |  0.0% → 0.3% |        0 B → 28 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory` |
-|  +1.0% |  +4.093 KiB |         4.4% |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`   |
-|  +2.2% |  +3.078 KiB |         1.4% |   138 KiB → 141 KiB | `{closure}`             | `<unknown>`                             |
-|  +0.3% |      +816 B |         2.4% |             230 KiB | `json_decode`           | `<unknown>`                             |
-| +84.6% |      +176 B |        <0.1% |       208 B → 384 B | `findFileWithExtension` | `Composer\Autoload\ClassLoader`         |
-|  +0.7% |      +160 B |         0.2% | 23.2 KiB → 23.4 KiB | `expandRefs`            | `JsonSchema\SchemaStorage`              |
-| +85.7% |       +96 B |        <0.1% |       112 B → 208 B | `substr`                | `<unknown>`                             |
-|    new |       +64 B | 0.0% → <0.1% |          0 B → 64 B | `createRepository`      | `Composer\Repository\RepositoryManager` |
-| +17.8% |       +64 B |        <0.1% |       360 B → 424 B | `strtr`                 | `<unknown>`                             |
+| Change |       Delta |            % |  Peak memory growth |           Calls |                  Mean | Function                | Location                                |
+| -----: | ----------: | -----------: | ------------------: | --------------: | --------------------: | ----------------------- | --------------------------------------- |
+|    new | +27.992 KiB |  0.0% → 0.3% |        0 B → 28 KiB |               1 |          0 B → 28 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory` |
+|  +1.0% |  +4.093 KiB |         4.4% |   429 KiB → 433 KiB |               1 |     429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`   |
+|  +2.2% |  +3.078 KiB |         1.4% |   138 KiB → 141 KiB |              10 |   13.8 KiB → 14.1 KiB | `{closure}`             | `<unknown>`                             |
+|  +0.3% |      +816 B |         2.4% |             230 KiB |               5 |   45.9 KiB → 46.1 KiB | `json_decode`           | `<unknown>`                             |
+| +84.6% |      +176 B |        <0.1% |       208 B → 384 B |             226 |        0.92 B → 1.7 B | `findFileWithExtension` | `Composer\Autoload\ClassLoader`         |
+|  +0.7% |      +160 B |         0.2% | 23.2 KiB → 23.4 KiB |   1,056 → 1,061 |                22.5 B | `expandRefs`            | `JsonSchema\SchemaStorage`              |
+| +85.7% |       +96 B |        <0.1% |       112 B → 208 B | 31,418 → 31,859 | 0.00356 B → 0.00653 B | `substr`                | `<unknown>`                             |
+|    new |       +64 B | 0.0% → <0.1% |          0 B → 64 B |               1 |            0 B → 64 B | `createRepository`      | `Composer\Repository\RepositoryManager` |
+| +17.8% |       +64 B |        <0.1% |       360 B → 424 B |   7,577 → 7,655 |   0.0475 B → 0.0554 B | `strtr`                 | `<unknown>`                             |
 
 ###### Ours
 
-| Change |       Delta |            % |  Peak memory growth | Function                | Location                                |
-| -----: | ----------: | -----------: | ------------------: | ----------------------- | --------------------------------------- |
-|    new | +27.992 KiB |  0.0% → 0.3% |        0 B → 28 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory` |
-|  +1.0% |  +4.093 KiB |         4.4% |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`   |
-|  +2.2% |  +3.078 KiB |         1.4% |   138 KiB → 141 KiB | `{closure}`             | `<unknown>`                             |
-| +84.6% |      +176 B |        <0.1% |       208 B → 384 B | `findFileWithExtension` | `Composer\Autoload\ClassLoader`         |
-|  +0.7% |      +160 B |         0.2% | 23.2 KiB → 23.4 KiB | `expandRefs`            | `JsonSchema\SchemaStorage`              |
-|    new |       +64 B | 0.0% → <0.1% |          0 B → 64 B | `createRepository`      | `Composer\Repository\RepositoryManager` |
+| Change |       Delta |            % |  Peak memory growth |         Calls |                Mean | Function                | Location                                |
+| -----: | ----------: | -----------: | ------------------: | ------------: | ------------------: | ----------------------- | --------------------------------------- |
+|    new | +27.992 KiB |  0.0% → 0.3% |        0 B → 28 KiB |             1 |        0 B → 28 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory` |
+|  +1.0% |  +4.093 KiB |         4.4% |   429 KiB → 433 KiB |             1 |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`   |
+|  +2.2% |  +3.078 KiB |         1.4% |   138 KiB → 141 KiB |            10 | 13.8 KiB → 14.1 KiB | `{closure}`             | `<unknown>`                             |
+| +84.6% |      +176 B |        <0.1% |       208 B → 384 B |           226 |      0.92 B → 1.7 B | `findFileWithExtension` | `Composer\Autoload\ClassLoader`         |
+|  +0.7% |      +160 B |         0.2% | 23.2 KiB → 23.4 KiB | 1,056 → 1,061 |              22.5 B | `expandRefs`            | `JsonSchema\SchemaStorage`              |
+|    new |       +64 B | 0.0% → <0.1% |          0 B → 64 B |             1 |          0 B → 64 B | `createRepository`      | `Composer\Repository\RepositoryManager` |
 
 ###### Standard library
 
-| Change |  Delta |     % | Peak memory growth | Function      | Location    |
-| -----: | -----: | ----: | -----------------: | ------------- | ----------- |
-|  +0.3% | +816 B |  2.4% |            230 KiB | `json_decode` | `<unknown>` |
-| +85.7% |  +96 B | <0.1% |      112 B → 208 B | `substr`      | `<unknown>` |
-| +17.8% |  +64 B | <0.1% |      360 B → 424 B | `strtr`       | `<unknown>` |
+| Change |  Delta |     % | Peak memory growth |           Calls |                  Mean | Function      | Location    |
+| -----: | -----: | ----: | -----------------: | --------------: | --------------------: | ------------- | ----------- |
+|  +0.3% | +816 B |  2.4% |            230 KiB |               5 |   45.9 KiB → 46.1 KiB | `json_decode` | `<unknown>` |
+| +85.7% |  +96 B | <0.1% |      112 B → 208 B | 31,418 → 31,859 | 0.00356 B → 0.00653 B | `substr`      | `<unknown>` |
+| +17.8% |  +64 B | <0.1% |      360 B → 424 B |   7,577 → 7,655 |   0.0475 B → 0.0554 B | `strtr`       | `<unknown>` |
 
 ##### Improvements
 
@@ -3528,71 +3534,73 @@ Functions with the largest decrease in peak memory growth within the function bo
 
 ###### Ours
 
-| Change |       Delta |             % |  Peak memory growth | Function    | Location            |
-| -----: | ----------: | ------------: | ------------------: | ----------- | ------------------- |
-|  -0.2% | -12.937 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB | `{closure}` | `Composer\Autoload` |
+| Change |       Delta |             % |  Peak memory growth | Calls |                Mean | Function    | Location            |
+| -----: | ----------: | ------------: | ------------------: | ----: | ------------------: | ----------- | ------------------- |
+|  -0.2% | -12.937 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB |   225 | 36.6 KiB → 36.5 KiB | `{closure}` | `Composer\Autoload` |
 
 #### Total peak memory growth
+
+Means divide by every call, including recursive ones.
 
 ##### Regressions
 
 Functions with the largest increase in peak memory growth within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self peak memory growth on the base or the current side.
 
-| Change |       Delta |             % |  Peak memory growth | Function                | Location                                       |
-| -----: | ----------: | ------------: | ------------------: | ----------------------- | ---------------------------------------------- |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `doRun`                 | `Composer\Console\Application`                 |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `run`                   | `Composer\Console\Application`                 |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `run`                   | `Symfony\Component\Console\Application`        |
-|  +0.2% |  +23.57 KiB |        100.0% |  9.5 MiB → 9.52 MiB | `main()`                | `<unknown>`                                    |
-|  +1.4% | +18.664 KiB | 13.6% → 13.7% | 1.29 MiB → 1.31 MiB | `load`                  | `Composer\Package\Loader\RootPackageLoader`    |
-|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB | `guessGitVersion`       | `Composer\Package\Version\VersionGuesser`      |
-|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB | `guessVersion`          | `Composer\Package\Version\VersionGuesser`      |
-|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory`        |
-|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB | `defaultRepos`          | `Composer\Repository\RepositoryFactory`        |
-|  +1.4% |  +6.625 KiB |          4.9% |   475 KiB → 482 KiB | `createDownloadManager` | `Composer\Factory`                             |
-|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
-|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
-|  +1.0% |  +4.093 KiB |          4.4% |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
-|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB | `createObject`          | `Composer\Package\Loader\ArrayLoader`          |
-|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB | `load`                  | `Composer\Package\Loader\ArrayLoader`          |
-|  +1.4% |  +3.078 KiB |          2.3% |   222 KiB → 225 KiB | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316` |
-|  +1.3% |  +3.078 KiB |          2.4% |   234 KiB → 237 KiB | `includeIfExists`       | `<unknown>`                                    |
-|  +2.2% |  +3.078 KiB |          1.4% |   138 KiB → 141 KiB | `{closure}`             | `<unknown>`                                    |
-|  +3.5% |  +1.164 KiB |          0.3% |   32.9 KiB → 34 KiB | `__construct`           | `Composer\Json\JsonFile`                       |
-|  +0.3% |      +976 B |          2.9% |   282 KiB → 283 KiB | `addSchema`             | `JsonSchema\SchemaStorage`                     |
+| Change |       Delta |             % |  Peak memory growth | Calls |                Mean | Function                | Location                                       |
+| -----: | ----------: | ------------: | ------------------: | ----: | ------------------: | ----------------------- | ---------------------------------------------- |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `doRun`                 | `Composer\Console\Application`                 |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `run`                   | `Composer\Console\Application`                 |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `run`                   | `Symfony\Component\Console\Application`        |
+|  +0.2% |  +23.57 KiB |        100.0% |  9.5 MiB → 9.52 MiB |     1 |  9.5 MiB → 9.52 MiB | `main()`                | `<unknown>`                                    |
+|  +1.4% | +18.664 KiB | 13.6% → 13.7% | 1.29 MiB → 1.31 MiB |     1 | 1.29 MiB → 1.31 MiB | `load`                  | `Composer\Package\Loader\RootPackageLoader`    |
+|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB |     1 |   244 KiB → 252 KiB | `guessGitVersion`       | `Composer\Package\Version\VersionGuesser`      |
+|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB |     1 |   244 KiB → 252 KiB | `guessVersion`          | `Composer\Package\Version\VersionGuesser`      |
+|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB |     1 |   627 KiB → 634 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory`        |
+|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB |     1 |   627 KiB → 634 KiB | `defaultRepos`          | `Composer\Repository\RepositoryFactory`        |
+|  +1.4% |  +6.625 KiB |          4.9% |   475 KiB → 482 KiB |     1 |   475 KiB → 482 KiB | `createDownloadManager` | `Composer\Factory`                             |
+|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB |     1 | 1.02 MiB → 1.03 MiB | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
+|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB |     1 | 1.02 MiB → 1.03 MiB | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
+|  +1.0% |  +4.093 KiB |          4.4% |   429 KiB → 433 KiB |     1 |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
+|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB |     1 | 77.6 KiB → 81.2 KiB | `createObject`          | `Composer\Package\Loader\ArrayLoader`          |
+|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB |     1 | 77.6 KiB → 81.2 KiB | `load`                  | `Composer\Package\Loader\ArrayLoader`          |
+|  +1.4% |  +3.078 KiB |          2.3% |   222 KiB → 225 KiB |     1 |   222 KiB → 225 KiB | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316` |
+|  +1.3% |  +3.078 KiB |          2.4% |   234 KiB → 237 KiB |     1 |   234 KiB → 237 KiB | `includeIfExists`       | `<unknown>`                                    |
+|  +2.2% |  +3.078 KiB |          1.4% |   138 KiB → 141 KiB |    10 | 13.8 KiB → 14.1 KiB | `{closure}`             | `<unknown>`                                    |
+|  +3.5% |  +1.164 KiB |          0.3% |   32.9 KiB → 34 KiB |     9 | 3.65 KiB → 3.78 KiB | `__construct`           | `Composer\Json\JsonFile`                       |
+|  +0.3% |      +976 B |          2.9% |   282 KiB → 283 KiB |     2 |   141 KiB → 142 KiB | `addSchema`             | `JsonSchema\SchemaStorage`                     |
 
 ###### Ours
 
-| Change |       Delta |             % |  Peak memory growth | Function                | Location                                       |
-| -----: | ----------: | ------------: | ------------------: | ----------------------- | ---------------------------------------------- |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `doRun`                 | `Composer\Console\Application`                 |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `run`                   | `Composer\Console\Application`                 |
-|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB | `run`                   | `Symfony\Component\Console\Application`        |
-|  +0.2% |  +23.57 KiB |        100.0% |  9.5 MiB → 9.52 MiB | `main()`                | `<unknown>`                                    |
-|  +1.4% | +18.664 KiB | 13.6% → 13.7% | 1.29 MiB → 1.31 MiB | `load`                  | `Composer\Package\Loader\RootPackageLoader`    |
-|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB | `guessGitVersion`       | `Composer\Package\Version\VersionGuesser`      |
-|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB | `guessVersion`          | `Composer\Package\Version\VersionGuesser`      |
-|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory`        |
-|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB | `defaultRepos`          | `Composer\Repository\RepositoryFactory`        |
-|  +1.4% |  +6.625 KiB |          4.9% |   475 KiB → 482 KiB | `createDownloadManager` | `Composer\Factory`                             |
-|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
-|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
-|  +1.0% |  +4.093 KiB |          4.4% |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
-|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB | `createObject`          | `Composer\Package\Loader\ArrayLoader`          |
-|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB | `load`                  | `Composer\Package\Loader\ArrayLoader`          |
-|  +1.4% |  +3.078 KiB |          2.3% |   222 KiB → 225 KiB | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316` |
-|  +2.2% |  +3.078 KiB |          1.4% |   138 KiB → 141 KiB | `{closure}`             | `<unknown>`                                    |
-|  +3.5% |  +1.164 KiB |          0.3% |   32.9 KiB → 34 KiB | `__construct`           | `Composer\Json\JsonFile`                       |
-|  +0.3% |      +976 B |          2.9% |   282 KiB → 283 KiB | `addSchema`             | `JsonSchema\SchemaStorage`                     |
-|  +0.2% |      +976 B |          5.9% |   570 KiB → 571 KiB | `check`                 | `JsonSchema\Constraints\SchemaConstraint`      |
+| Change |       Delta |             % |  Peak memory growth | Calls |                Mean | Function                | Location                                       |
+| -----: | ----------: | ------------: | ------------------: | ----: | ------------------: | ----------------------- | ---------------------------------------------- |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `doRun`                 | `Composer\Console\Application`                 |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `run`                   | `Composer\Console\Application`                 |
+|  +0.3% | +26.421 KiB | 90.4% → 90.5% | 8.59 MiB → 8.62 MiB |     1 | 8.59 MiB → 8.62 MiB | `run`                   | `Symfony\Component\Console\Application`        |
+|  +0.2% |  +23.57 KiB |        100.0% |  9.5 MiB → 9.52 MiB |     1 |  9.5 MiB → 9.52 MiB | `main()`                | `<unknown>`                                    |
+|  +1.4% | +18.664 KiB | 13.6% → 13.7% | 1.29 MiB → 1.31 MiB |     1 | 1.29 MiB → 1.31 MiB | `load`                  | `Composer\Package\Loader\RootPackageLoader`    |
+|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB |     1 |   244 KiB → 252 KiB | `guessGitVersion`       | `Composer\Package\Version\VersionGuesser`      |
+|  +3.1% |   +7.57 KiB |   2.5% → 2.6% |   244 KiB → 252 KiB |     1 |   244 KiB → 252 KiB | `guessVersion`          | `Composer\Package\Version\VersionGuesser`      |
+|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB |     1 |   627 KiB → 634 KiB | `createRepos`           | `Composer\Repository\RepositoryFactory`        |
+|  +1.1% |   +6.89 KiB |   6.4% → 6.5% |   627 KiB → 634 KiB |     1 |   627 KiB → 634 KiB | `defaultRepos`          | `Composer\Repository\RepositoryFactory`        |
+|  +1.4% |  +6.625 KiB |          4.9% |   475 KiB → 482 KiB |     1 |   475 KiB → 482 KiB | `createDownloadManager` | `Composer\Factory`                             |
+|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB |     1 | 1.02 MiB → 1.03 MiB | `dump`                  | `Composer\Autoload\AutoloadGenerator`          |
+|  +0.4% |  +4.218 KiB |         10.8% | 1.02 MiB → 1.03 MiB |     1 | 1.02 MiB → 1.03 MiB | `execute`               | `Composer\Command\DumpAutoloadCommand`         |
+|  +1.0% |  +4.093 KiB |          4.4% |   429 KiB → 433 KiB |     1 |   429 KiB → 433 KiB | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
+|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB |     1 | 77.6 KiB → 81.2 KiB | `createObject`          | `Composer\Package\Loader\ArrayLoader`          |
+|  +4.6% |  +3.593 KiB |          0.8% | 77.6 KiB → 81.2 KiB |     1 | 77.6 KiB → 81.2 KiB | `load`                  | `Composer\Package\Loader\ArrayLoader`          |
+|  +1.4% |  +3.078 KiB |          2.3% |   222 KiB → 225 KiB |     1 |   222 KiB → 225 KiB | `getLoader`             | `ComposerAutoloaderInitComposerPhar1724333316` |
+|  +2.2% |  +3.078 KiB |          1.4% |   138 KiB → 141 KiB |    10 | 13.8 KiB → 14.1 KiB | `{closure}`             | `<unknown>`                                    |
+|  +3.5% |  +1.164 KiB |          0.3% |   32.9 KiB → 34 KiB |     9 | 3.65 KiB → 3.78 KiB | `__construct`           | `Composer\Json\JsonFile`                       |
+|  +0.3% |      +976 B |          2.9% |   282 KiB → 283 KiB |     2 |   141 KiB → 142 KiB | `addSchema`             | `JsonSchema\SchemaStorage`                     |
+|  +0.2% |      +976 B |          5.9% |   570 KiB → 571 KiB |     1 |   570 KiB → 571 KiB | `check`                 | `JsonSchema\Constraints\SchemaConstraint`      |
 
 ###### Standard library
 
-| Change |  Delta |     % | Peak memory growth | Function      | Location    |
-| -----: | -----: | ----: | -----------------: | ------------- | ----------- |
-|  +0.3% | +816 B |  2.4% |            230 KiB | `json_decode` | `<unknown>` |
-| +85.7% |  +96 B | <0.1% |      112 B → 208 B | `substr`      | `<unknown>` |
-| +17.8% |  +64 B | <0.1% |      360 B → 424 B | `strtr`       | `<unknown>` |
+| Change |  Delta |     % | Peak memory growth |           Calls |                  Mean | Function      | Location    |
+| -----: | -----: | ----: | -----------------: | --------------: | --------------------: | ------------- | ----------- |
+|  +0.3% | +816 B |  2.4% |            230 KiB |               5 |   45.9 KiB → 46.1 KiB | `json_decode` | `<unknown>` |
+| +85.7% |  +96 B | <0.1% |      112 B → 208 B | 31,418 → 31,859 | 0.00356 B → 0.00653 B | `substr`      | `<unknown>` |
+| +17.8% |  +64 B | <0.1% |      360 B → 424 B |   7,577 → 7,655 |   0.0475 B → 0.0554 B | `strtr`       | `<unknown>` |
 
 ##### Improvements
 
@@ -3600,25 +3608,25 @@ Functions with the largest decrease in peak memory growth within the function an
 
 ###### Ours
 
-| Change |       Delta |             % |  Peak memory growth | Function              | Location                                    |
-| -----: | ----------: | ------------: | ------------------: | --------------------- | ------------------------------------------- |
-|  -3.4% | -21.101 KiB |   6.4% → 6.2% |   627 KiB → 606 KiB | `createRepository`    | `Composer\Repository\RepositoryManager`     |
-|  -0.2% | -12.937 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB | `{closure}`           | `Composer\Autoload`                         |
-|  -0.2% | -12.609 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB | `loadClass`           | `Composer\Autoload\ClassLoader`             |
-|  -0.4% |  -9.937 KiB | 24.1% → 23.9% | 2.29 MiB → 2.28 MiB | `find`                | `Symfony\Component\Console\Application`     |
-|  -0.4% |  -9.937 KiB | 23.9% → 23.7% | 2.27 MiB → 2.26 MiB | `getDefaultCommands`  | `Composer\Console\Application`              |
-|  -0.4% |  -9.937 KiB | 24.1% → 23.9% | 2.29 MiB → 2.28 MiB | `init`                | `Symfony\Component\Console\Application`     |
-|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB | `create`              | `Composer\Factory`                          |
-|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB | `createComposer`      | `Composer\Factory`                          |
-|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB | `getComposer`         | `Composer\Console\Application`              |
-|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB | `initialize`          | `Composer\Command\BaseCommand`              |
-|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB | `tryComposer`         | `Composer\Command\BaseCommand`              |
-|  -2.5% |  -4.343 KiB |   1.8% → 1.7% |   172 KiB → 168 KiB | `createPluginManager` | `Composer\Factory`                          |
-|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB | `doRun`               | `Symfony\Component\Console\Application`     |
-|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB | `doRunCommand`        | `Symfony\Component\Console\Application`     |
-|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB | `run`                 | `Symfony\Component\Console\Command\Command` |
-|  -0.9% |      -672 B |          0.7% | 70.5 KiB → 69.9 KiB | `loadConfiguration`   | `Composer\IO\BaseIO`                        |
-|  -0.2% |      -320 B |          1.4% |             138 KiB | `__construct`         | `JsonSchema\Constraints\BaseConstraint`     |
+| Change |       Delta |             % |  Peak memory growth | Calls |                Mean | Function              | Location                                    |
+| -----: | ----------: | ------------: | ------------------: | ----: | ------------------: | --------------------- | ------------------------------------------- |
+|  -3.4% | -21.101 KiB |   6.4% → 6.2% |   627 KiB → 606 KiB |     1 |   627 KiB → 606 KiB | `createRepository`    | `Composer\Repository\RepositoryManager`     |
+|  -0.2% | -12.937 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB |   225 | 36.6 KiB → 36.5 KiB | `{closure}`           | `Composer\Autoload`                         |
+|  -0.2% | -12.609 KiB | 84.6% → 84.2% | 8.03 MiB → 8.02 MiB |   226 | 36.4 KiB → 36.3 KiB | `loadClass`           | `Composer\Autoload\ClassLoader`             |
+|  -0.4% |  -9.937 KiB | 24.1% → 23.9% | 2.29 MiB → 2.28 MiB |     3 |   781 KiB → 777 KiB | `find`                | `Symfony\Component\Console\Application`     |
+|  -0.4% |  -9.937 KiB | 23.9% → 23.7% | 2.27 MiB → 2.26 MiB |     1 | 2.27 MiB → 2.26 MiB | `getDefaultCommands`  | `Composer\Console\Application`              |
+|  -0.4% |  -9.937 KiB | 24.1% → 23.9% | 2.29 MiB → 2.28 MiB |   148 |            15.8 KiB | `init`                | `Symfony\Component\Console\Application`     |
+|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB |     1 | 4.52 MiB → 4.51 MiB | `create`              | `Composer\Factory`                          |
+|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB |     2 |            2.26 MiB | `createComposer`      | `Composer\Factory`                          |
+|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB |     1 | 4.52 MiB → 4.51 MiB | `getComposer`         | `Composer\Console\Application`              |
+|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB |     1 | 4.52 MiB → 4.51 MiB | `initialize`          | `Composer\Command\BaseCommand`              |
+|  -0.2% |  -8.257 KiB | 47.6% → 47.4% | 4.52 MiB → 4.51 MiB |     1 | 4.52 MiB → 4.51 MiB | `tryComposer`         | `Composer\Command\BaseCommand`              |
+|  -2.5% |  -4.343 KiB |   1.8% → 1.7% |   172 KiB → 168 KiB |     1 |   172 KiB → 168 KiB | `createPluginManager` | `Composer\Factory`                          |
+|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB |     1 | 5.55 MiB → 5.54 MiB | `doRun`               | `Symfony\Component\Console\Application`     |
+|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB |     1 | 5.55 MiB → 5.54 MiB | `doRunCommand`        | `Symfony\Component\Console\Application`     |
+|  -0.1% |  -4.039 KiB | 58.4% → 58.2% | 5.55 MiB → 5.54 MiB |     1 | 5.55 MiB → 5.54 MiB | `run`                 | `Symfony\Component\Console\Command\Command` |
+|  -0.9% |      -672 B |          0.7% | 70.5 KiB → 69.9 KiB |     1 | 70.5 KiB → 69.9 KiB | `loadConfiguration`   | `Composer\IO\BaseIO`                        |
+|  -0.2% |      -320 B |          1.4% |             138 KiB |     9 |            15.3 KiB | `__construct`         | `JsonSchema\Constraints\BaseConstraint`     |
 
 ##### Callers
 

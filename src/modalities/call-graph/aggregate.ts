@@ -85,6 +85,12 @@ export type AggregatedCallGraphFunction = RegisteredFunction & {
    */
   mayOvercountTotal: boolean
 
+  /**
+   * The number of recorded calls to the function, including recursive ones, or 0
+   * where the profiler recorded none, as for the program's entry point.
+   */
+  callCount: number
+
   /** Keyed by 1-based line number. */
   lineToMetrics: Map<number, FunctionMetrics>
 
@@ -273,6 +279,7 @@ class FunctionsAggregator {
       selfValues: new Float64Array(this.#metrics.length),
       totalValues: new Float64Array(this.#metrics.length),
       mayOvercountTotal: false,
+      callCount: 0,
       lineToMetrics: new Map(),
       inlinedLines: [],
       callerIdToMetrics: new Map(),
@@ -346,6 +353,7 @@ class FunctionsAggregator {
       addValues(func.selfValues, parsed.selfValues)
       addValues(this.#totalValues, parsed.selfValues)
       addAbsoluteValues(this.#absoluteTotalValues, parsed.selfValues)
+      func.callCount += parsed.callCount ?? 0
       if (recordsExecutingLines) {
         this.#aggregateLines(func, parsed)
       }
@@ -420,6 +428,9 @@ class FunctionsAggregator {
       (isRecounted && !this.#hasRecordedTotals)
     const metrics = this.#arcOf(func, callee)
     metrics.callCount += arc.callCount
+    if (this.#functions[arc.callee]!.callCount === undefined) {
+      callee.callCount += arc.callCount
+    }
     if (!lacksCost) {
       metrics.lacksCost = false
       metrics.mayOvercount ||= isRecounted

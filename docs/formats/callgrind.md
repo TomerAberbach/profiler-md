@@ -15,8 +15,8 @@ and inclusive cost of each call from one function to another.
 ## Conversion
 
 A file converts to one call graph, with a metric in any unit per event. It shows
-each function's self cost, its self cost per line, and its callers and callees
-with their call counts and inclusive costs.
+each function's self cost, its call count, its self cost per line, and its
+callers and callees with their call counts and inclusive costs.
 
 ## Reading the output
 

@@ -9,7 +9,7 @@ Recorded 39,557,650 instructions.
 
 Paths starting with `./` or `../` are relative to `/src/zstd/`.
 
-`—` stands for a recursive call's cost, which may be overcounted.
+`—` stands for an unrecorded number of calls or a recursive call's cost, which may be overcounted.
 
 ## Hottest functions
 
@@ -17,28 +17,28 @@ Paths starting with `./` or `../` are relative to `/src/zstd/`.
 
 Functions with the most instructions recorded within the function body, excluding callees.
 
-|     % | Instructions | Function                                          | Location                                  |
-| ----: | -----------: | ------------------------------------------------- | ----------------------------------------- |
-| 30.6% |   12,117,184 | `ZSTD_encodeSequences`                            | `./lib/common/bitstream.h`                |
-| 29.6% |   11,716,441 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_double_fast.c`       |
-| 21.0% |    8,326,805 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_compress_internal.h` |
-|  5.0% |    1,959,721 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                   |
-|  3.8% |    1,507,463 | `ZSTD_XXH64_update`                               | `./lib/common/xxhash.h`                   |
-|  3.5% |    1,370,282 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h` |
-|  3.1% |    1,224,426 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress.c`          |
-|  1.1% |      428,664 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`           |
-|  0.6% |      224,938 | `FSE_buildCTable_wksp`                            | `./lib/compress/fse_compress.c`           |
-|  0.5% |      183,023 | `__GI_memcpy`                                     | `sysdeps/aarch64/memcpy.S`                |
-|  0.2% |       98,005 | `HUF_buildCTable_wksp`                            | `./lib/compress/huf_compress.c`           |
-|  0.2% |       76,590 | `__GI_memset`                                     | `sysdeps/aarch64/memset.S`                |
-|  0.1% |       28,664 | `do_lookup_x`                                     | `elf/elf/dl-lookup.c`                     |
-|  0.1% |       24,175 | `FSE_writeNCount_generic`                         | `./lib/compress/fse_compress.c`           |
-|  0.1% |       22,361 | `_dl_lookup_symbol_x`                             | `elf/elf/dl-lookup.c`                     |
-| <0.1% |       19,193 | `FSE_compress_usingCTable_generic`                | `./lib/compress/fse_compress.c`           |
-| <0.1% |       16,343 | `FSE_normalizeCount`                              | `./lib/compress/fse_compress.c`           |
-| <0.1% |       13,490 | `HUF_writeCTable_wksp`                            | `./lib/compress/huf_compress.c`           |
-| <0.1% |       12,385 | `_int_malloc`                                     | `malloc/malloc/malloc.c`                  |
-| <0.1% |       12,356 | `_dl_relocate_object`                             | `sysdeps/generic/ldsodefs.h`              |
+|     % | Instructions |   Calls |        Mean | Function                                          | Location                                  |
+| ----: | -----------: | ------: | ----------: | ------------------------------------------------- | ----------------------------------------- |
+| 30.6% |   12,117,184 | 122,397 |      98.999 | `ZSTD_encodeSequences`                            | `./lib/common/bitstream.h`                |
+| 29.6% |   11,716,441 | 460,678 |      25.433 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_double_fast.c`       |
+| 21.0% |    8,326,805 | 122,230 |      68.124 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_compress_internal.h` |
+|  5.0% |    1,959,721 |      32 |  61,241.281 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                   |
+|  3.8% |    1,507,463 |       3 | 502,487.667 | `ZSTD_XXH64_update`                               | `./lib/common/xxhash.h`                   |
+|  3.5% |    1,370,282 |       8 |  171,285.25 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h` |
+|  3.1% |    1,224,426 |       8 |  153,053.25 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress.c`          |
+|  1.1% |      428,664 |      67 |    6,397.97 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`           |
+|  0.6% |      224,938 |   1,052 |     213.819 | `FSE_buildCTable_wksp`                            | `./lib/compress/fse_compress.c`           |
+|  0.5% |      183,023 |      38 |   4,816.395 | `__GI_memcpy`                                     | `sysdeps/aarch64/memcpy.S`                |
+|  0.2% |       98,005 |     324 |     302.485 | `HUF_buildCTable_wksp`                            | `./lib/compress/huf_compress.c`           |
+|  0.2% |       76,590 |      63 |   1,215.714 | `__GI_memset`                                     | `sysdeps/aarch64/memset.S`                |
+|  0.1% |       28,664 |     395 |      72.567 | `do_lookup_x`                                     | `elf/elf/dl-lookup.c`                     |
+|  0.1% |       24,175 |     737 |      32.802 | `FSE_writeNCount_generic`                         | `./lib/compress/fse_compress.c`           |
+|  0.1% |       22,361 |     327 |      68.382 | `_dl_lookup_symbol_x`                             | `elf/elf/dl-lookup.c`                     |
+| <0.1% |       19,193 |       9 |   2,132.556 | `FSE_compress_usingCTable_generic`                | `./lib/compress/fse_compress.c`           |
+| <0.1% |       16,343 |      64 |     255.359 | `FSE_normalizeCount`                              | `./lib/compress/fse_compress.c`           |
+| <0.1% |       13,490 |      16 |     843.125 | `HUF_writeCTable_wksp`                            | `./lib/compress/huf_compress.c`           |
+| <0.1% |       12,385 |     475 |      26.074 | `_int_malloc`                                     | `malloc/malloc/malloc.c`                  |
+| <0.1% |       12,356 |       3 |   4,118.667 | `_dl_relocate_object`                             | `sysdeps/generic/ldsodefs.h`              |
 
 #### Categories
 
@@ -46,53 +46,53 @@ Categories accounting for at least 1.0% of self instructions.
 
 ##### Ours
 
-|     % | Instructions | Function                                          | Location                                   |
-| ----: | -----------: | ------------------------------------------------- | ------------------------------------------ |
-| 30.6% |   12,117,184 | `ZSTD_encodeSequences`                            | `./lib/common/bitstream.h`                 |
-| 29.6% |   11,716,441 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_double_fast.c`        |
-| 21.0% |    8,326,805 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_compress_internal.h`  |
-|  5.0% |    1,959,721 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                    |
-|  3.8% |    1,507,463 | `ZSTD_XXH64_update`                               | `./lib/common/xxhash.h`                    |
-|  3.5% |    1,370,282 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h`  |
-|  3.1% |    1,224,426 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress.c`           |
-|  1.1% |      428,664 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`            |
-|  0.6% |      224,938 | `FSE_buildCTable_wksp`                            | `./lib/compress/fse_compress.c`            |
-|  0.2% |       98,005 | `HUF_buildCTable_wksp`                            | `./lib/compress/huf_compress.c`            |
-|  0.1% |       24,175 | `FSE_writeNCount_generic`                         | `./lib/compress/fse_compress.c`            |
-| <0.1% |       19,193 | `FSE_compress_usingCTable_generic`                | `./lib/compress/fse_compress.c`            |
-| <0.1% |       16,343 | `FSE_normalizeCount`                              | `./lib/compress/fse_compress.c`            |
-| <0.1% |       13,490 | `HUF_writeCTable_wksp`                            | `./lib/compress/huf_compress.c`            |
-| <0.1% |        9,792 | `HUF_simpleQuickSort`                             | `./lib/compress/huf_compress.c`            |
-| <0.1% |        6,866 | `HIST_count_simple`                               | `./lib/compress/hist.c`                    |
-| <0.1% |        5,152 | `FSE_buildCTable_wksp`                            | `./lib/common/mem.h`                       |
-| <0.1% |        1,557 | `ZSTDMT_compressStream_generic`                   | `./lib/compress/zstdmt_compress.c`         |
-| <0.1% |        1,432 | `ZSTD_buildCTable`                                | `./lib/compress/zstd_compress_sequences.c` |
-| <0.1% |        1,257 | `ZSTD_buildSeqStore`                              | `./lib/compress/zstd_compress.c`           |
+|     % | Instructions |   Calls |        Mean | Function                                          | Location                                   |
+| ----: | -----------: | ------: | ----------: | ------------------------------------------------- | ------------------------------------------ |
+| 30.6% |   12,117,184 | 122,397 |      98.999 | `ZSTD_encodeSequences`                            | `./lib/common/bitstream.h`                 |
+| 29.6% |   11,716,441 | 460,678 |      25.433 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_double_fast.c`        |
+| 21.0% |    8,326,805 | 122,230 |      68.124 | `ZSTD_compressBlock_doubleFast`                   | `./lib/compress/zstd_compress_internal.h`  |
+|  5.0% |    1,959,721 |      32 |  61,241.281 | `HIST_count_parallel_wksp`                        | `./lib/compress/hist.c`                    |
+|  3.8% |    1,507,463 |       3 | 502,487.667 | `ZSTD_XXH64_update`                               | `./lib/common/xxhash.h`                    |
+|  3.5% |    1,370,282 |       8 |  171,285.25 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h`  |
+|  3.1% |    1,224,426 |       8 |  153,053.25 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress.c`           |
+|  1.1% |      428,664 |      67 |    6,397.97 | `HUF_compress1X_usingCTable_internal.constprop.0` | `./lib/compress/huf_compress.c`            |
+|  0.6% |      224,938 |   1,052 |     213.819 | `FSE_buildCTable_wksp`                            | `./lib/compress/fse_compress.c`            |
+|  0.2% |       98,005 |     324 |     302.485 | `HUF_buildCTable_wksp`                            | `./lib/compress/huf_compress.c`            |
+|  0.1% |       24,175 |     737 |      32.802 | `FSE_writeNCount_generic`                         | `./lib/compress/fse_compress.c`            |
+| <0.1% |       19,193 |       9 |   2,132.556 | `FSE_compress_usingCTable_generic`                | `./lib/compress/fse_compress.c`            |
+| <0.1% |       16,343 |      64 |     255.359 | `FSE_normalizeCount`                              | `./lib/compress/fse_compress.c`            |
+| <0.1% |       13,490 |      16 |     843.125 | `HUF_writeCTable_wksp`                            | `./lib/compress/huf_compress.c`            |
+| <0.1% |        9,792 |      57 |     171.789 | `HUF_simpleQuickSort`                             | `./lib/compress/huf_compress.c`            |
+| <0.1% |        6,866 |       8 |      858.25 | `HIST_count_simple`                               | `./lib/compress/hist.c`                    |
+| <0.1% |        5,152 |       8 |         644 | `FSE_buildCTable_wksp`                            | `./lib/common/mem.h`                       |
+| <0.1% |        1,557 |      31 |      50.226 | `ZSTDMT_compressStream_generic`                   | `./lib/compress/zstdmt_compress.c`         |
+| <0.1% |        1,432 |      48 |      29.833 | `ZSTD_buildCTable`                                | `./lib/compress/zstd_compress_sequences.c` |
+| <0.1% |        1,257 |      16 |      78.563 | `ZSTD_buildSeqStore`                              | `./lib/compress/zstd_compress.c`           |
 
 ##### Native
 
-|     % | Instructions | Function                          | Location                               |
-| ----: | -----------: | --------------------------------- | -------------------------------------- |
-|  0.5% |      183,023 | `__GI_memcpy`                     | `sysdeps/aarch64/memcpy.S`             |
-|  0.2% |       76,590 | `__GI_memset`                     | `sysdeps/aarch64/memset.S`             |
-|  0.1% |       28,664 | `do_lookup_x`                     | `elf/elf/dl-lookup.c`                  |
-|  0.1% |       22,361 | `_dl_lookup_symbol_x`             | `elf/elf/dl-lookup.c`                  |
-| <0.1% |       12,385 | `_int_malloc`                     | `malloc/malloc/malloc.c`               |
-| <0.1% |       12,356 | `_dl_relocate_object`             | `sysdeps/generic/ldsodefs.h`           |
-| <0.1% |       11,492 | `strcmp (ld-linux-aarch64.so.1)`  | `sysdeps/aarch64/strcmp.S`             |
-| <0.1% |        8,444 | `__pthread_mutex_unlock_usercnt`  | `nptl/nptl/pthread_mutex_unlock.c`     |
-| <0.1% |        6,442 | `pthread_mutex_lock@@GLIBC_2.17`  | `nptl/nptl/pthread_mutex_lock.c`       |
-| <0.1% |        6,431 | `check_match`                     | `elf/elf/dl-lookup.c`                  |
-| <0.1% |        5,124 | `_int_free`                       | `malloc/malloc/malloc.c`               |
-| <0.1% |        4,590 | `__GI___tunables_init`            | `elf/elf/dl-tunables.c`                |
-| <0.1% |        4,027 | `_dl_fixup`                       | `elf/elf/dl-runtime.c`                 |
-| <0.1% |        3,908 | `pthread_cond_signal@@GLIBC_2.17` | `nptl/nptl/pthread_cond_signal.c`      |
-| <0.1% |        3,484 | `do_lookup_x`                     | `sysdeps/generic/ldsodefs.h`           |
-| <0.1% |        3,399 | `malloc`                          | `malloc/malloc/malloc.c`               |
-| <0.1% |        3,278 | `free`                            | `malloc/malloc/malloc.c`               |
-| <0.1% |        2,850 | `__aarch64_cas4_acq`              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| <0.1% |        2,523 | `_dl_relocate_object`             | `elf/elf/do-rel.h`                     |
-| <0.1% |        2,391 | `calloc`                          | `malloc/malloc/malloc.c`               |
+|     % | Instructions | Calls |      Mean | Function                          | Location                               |
+| ----: | -----------: | ----: | --------: | --------------------------------- | -------------------------------------- |
+|  0.5% |      183,023 |    38 | 4,816.395 | `__GI_memcpy`                     | `sysdeps/aarch64/memcpy.S`             |
+|  0.2% |       76,590 |    63 | 1,215.714 | `__GI_memset`                     | `sysdeps/aarch64/memset.S`             |
+|  0.1% |       28,664 |   395 |    72.567 | `do_lookup_x`                     | `elf/elf/dl-lookup.c`                  |
+|  0.1% |       22,361 |   327 |    68.382 | `_dl_lookup_symbol_x`             | `elf/elf/dl-lookup.c`                  |
+| <0.1% |       12,385 |   475 |    26.074 | `_int_malloc`                     | `malloc/malloc/malloc.c`               |
+| <0.1% |       12,356 |     3 | 4,118.667 | `_dl_relocate_object`             | `sysdeps/generic/ldsodefs.h`           |
+| <0.1% |       11,492 |   387 |    29.695 | `strcmp (ld-linux-aarch64.so.1)`  | `sysdeps/aarch64/strcmp.S`             |
+| <0.1% |        8,444 |   384 |     21.99 | `__pthread_mutex_unlock_usercnt`  | `nptl/nptl/pthread_mutex_unlock.c`     |
+| <0.1% |        6,442 |   181 |    35.591 | `pthread_mutex_lock@@GLIBC_2.17`  | `nptl/nptl/pthread_mutex_lock.c`       |
+| <0.1% |        6,431 |   129 |    49.853 | `check_match`                     | `elf/elf/dl-lookup.c`                  |
+| <0.1% |        5,124 |   112 |     45.75 | `_int_free`                       | `malloc/malloc/malloc.c`               |
+| <0.1% |        4,590 |    25 |     183.6 | `__GI___tunables_init`            | `elf/elf/dl-tunables.c`                |
+| <0.1% |        4,027 |   132 |    30.508 | `_dl_fixup`                       | `elf/elf/dl-runtime.c`                 |
+| <0.1% |        3,908 |    96 |    40.708 | `pthread_cond_signal@@GLIBC_2.17` | `nptl/nptl/pthread_cond_signal.c`      |
+| <0.1% |        3,484 |   125 |    27.872 | `do_lookup_x`                     | `sysdeps/generic/ldsodefs.h`           |
+| <0.1% |        3,399 |    82 |    41.451 | `malloc`                          | `malloc/malloc/malloc.c`               |
+| <0.1% |        3,278 |   159 |    20.616 | `free`                            | `malloc/malloc/malloc.c`               |
+| <0.1% |        2,850 |   475 |         6 | `__aarch64_cas4_acq`              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| <0.1% |        2,523 |    21 |   120.143 | `_dl_relocate_object`             | `elf/elf/do-rel.h`                     |
+| <0.1% |        2,391 |    42 |    56.929 | `calloc`                          | `malloc/malloc/malloc.c`               |
 
 #### Lines
 
@@ -490,7 +490,7 @@ Lines with the largest contribution to each function's self instructions.
 
 ### Total instructions
 
-Functions with the most instructions recorded within the function and its callees, excluding recursive calls.
+Functions with the most instructions recorded within the function and its callees, excluding recursive calls. Means divide by every call, including recursive ones.
 
 #### Categories
 
@@ -498,53 +498,53 @@ Categories accounting for at least 1.0% of self instructions.
 
 ##### Ours
 
-|     % | Instructions | Function                        | Location                                   |
-| ----: | -----------: | ------------------------------- | ------------------------------------------ |
-| 96.9% |   38,347,827 | `ZSTD_compress_frameChunk`      | `./lib/compress/zstd_compress.c`           |
-| 50.7% |   20,044,985 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`           |
-| 50.7% |   20,043,888 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`        |
-| 50.7% |   20,043,157 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h`  |
-| 49.8% |   19,696,431 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress.c`           |
-| 49.8% |   19,696,318 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress_internal.h`  |
-| 47.2% |   18,651,635 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress.c`           |
-| 47.2% |   18,651,568 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
-| 30.6% |   12,119,320 | `ZSTD_encodeSequences`          | `./lib/compress/zstd_compress_sequences.c` |
-| 30.6% |   12,118,064 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
-| 30.6% |   12,117,184 | `ZSTD_encodeSequences`          | `./lib/common/bitstream.h`                 |
-| 11.5% |    4,530,626 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`           |
-|  7.2% |    2,829,254 | `HIST_count_parallel_wksp`      | `./lib/compress/hist.c`                    |
-|  6.6% |    2,594,708 | `ZSTD_seqToCodes`               | `./lib/compress/zstd_compress.c`           |
-|  4.9% |    1,935,430 | `HIST_countFast_wksp`           | `./lib/compress/hist.c`                    |
-|  3.8% |    1,507,463 | `ZSTD_XXH64_update`             | `./lib/common/xxhash.h`                    |
-|  3.5% |    1,376,670 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
-|  3.5% |    1,370,282 | `ZSTD_seqToCodes`               | `./lib/compress/zstd_compress_internal.h`  |
-|  2.3% |      897,920 | `ZSTD_compressLiterals`         | `./lib/compress/zstd_compress_literals.c`  |
-|  2.3% |      894,944 | `HUF_compress4X_repeat`         | `./lib/compress/huf_compress.c`            |
+|     % | Instructions |   Calls |          Mean | Function                        | Location                                   |
+| ----: | -----------: | ------: | ------------: | ------------------------------- | ------------------------------------------ |
+| 96.9% |   38,347,827 |      16 | 2,396,739.188 | `ZSTD_compress_frameChunk`      | `./lib/compress/zstd_compress.c`           |
+| 50.7% |   20,044,985 |      16 | 1,252,811.563 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`           |
+| 50.7% |   20,043,888 | 460,678 |         43.51 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`        |
+| 50.7% |   20,043,157 | 122,230 |       163.979 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h`  |
+| 49.8% |   19,696,431 |       2 |   9,848,215.5 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress.c`           |
+| 49.8% |   19,696,318 |       1 |    19,696,318 | `ZSTD_compressContinue_public`  | `./lib/compress/zstd_compress_internal.h`  |
+| 47.2% |   18,651,635 |       2 |   9,325,817.5 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress.c`           |
+| 47.2% |   18,651,568 |       1 |    18,651,568 | `ZSTD_compressEnd_public`       | `./lib/compress/zstd_compress_internal.h`  |
+| 30.6% |   12,119,320 |       8 |     1,514,915 | `ZSTD_encodeSequences`          | `./lib/compress/zstd_compress_sequences.c` |
+| 30.6% |   12,118,064 |       8 |     1,514,758 | `ZSTD_encodeSequences`          | `./lib/common/mem.h`                       |
+| 30.6% |   12,117,184 | 122,397 |        98.999 | `ZSTD_encodeSequences`          | `./lib/common/bitstream.h`                 |
+| 11.5% |    4,530,626 |       8 |    566,328.25 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`           |
+|  7.2% |    2,829,254 |      32 |    88,414.188 | `HIST_count_parallel_wksp`      | `./lib/compress/hist.c`                    |
+|  6.6% |    2,594,708 |       8 |     324,338.5 | `ZSTD_seqToCodes`               | `./lib/compress/zstd_compress.c`           |
+|  4.9% |    1,935,430 |      24 |    80,642.917 | `HIST_countFast_wksp`           | `./lib/compress/hist.c`                    |
+|  3.8% |    1,507,463 |       3 |   502,487.667 | `ZSTD_XXH64_update`             | `./lib/common/xxhash.h`                    |
+|  3.5% |    1,376,670 |      48 |    28,680.625 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
+|  3.5% |    1,370,282 |       8 |    171,285.25 | `ZSTD_seqToCodes`               | `./lib/compress/zstd_compress_internal.h`  |
+|  2.3% |      897,920 |      24 |    37,413.333 | `ZSTD_compressLiterals`         | `./lib/compress/zstd_compress_literals.c`  |
+|  2.3% |      894,944 |       8 |       111,868 | `HUF_compress4X_repeat`         | `./lib/compress/huf_compress.c`            |
 
 ##### Native
 
-|    % | Instructions | Function                        | Location                                         |
-| ---: | -----------: | ------------------------------- | ------------------------------------------------ |
-| 0.9% |      363,941 | `(below main)`                  | `sysdeps/aarch64/dl-start.S`                     |
-| 0.9% |      363,936 | `_dl_start`                     | `elf/elf/rtld.c`                                 |
-| 0.7% |      283,536 | `_dl_runtime_resolve`           | `sysdeps/aarch64/dl-trampoline.S`                |
-| 0.7% |      277,173 | `_dl_init`                      | `elf/elf/dl-init.c`                              |
-| 0.7% |      275,441 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c`                               |
-| 0.7% |      275,425 | `__cxa_atexit`                  | `stdlib/stdlib/cxa_atexit.c`                     |
-| 0.7% |      275,422 | `__internal_atexit`             | `stdlib/stdlib/cxa_atexit.c`                     |
-| 0.7% |      274,544 | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h`            |
-| 0.5% |      183,023 | `__GI_memcpy`                   | `sysdeps/aarch64/memcpy.S`                       |
-| 0.2% |       86,681 | `_dl_start`                     | `elf/get-dynamic-info.h`                         |
-| 0.2% |       86,446 | `_dl_start`                     | `elf/elf/do-rel.h`                               |
-| 0.2% |       86,003 | `_dl_sysdep_start`              | `sysdeps/unix/sysv/linux/dl-sysdep.c`            |
-| 0.2% |       85,718 | `__GI___tunables_init`          | `elf/elf/dl-tunables.c`                          |
-| 0.2% |       80,883 | `_dl_sysdep_start`              | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
-| 0.2% |       80,782 | `dl_main`                       | `elf/elf/rtld.c`                                 |
-| 0.2% |       76,590 | `__GI_memset`                   | `sysdeps/aarch64/memset.S`                       |
-| 0.2% |       64,415 | `malloc`                        | `malloc/malloc/malloc.c`                         |
-| 0.1% |       48,428 | `do_lookup_x`                   | `elf/elf/dl-lookup.c`                            |
-| 0.1% |       30,048 | `_dl_fixup`                     | `elf/elf/dl-runtime.c`                           |
-| 0.1% |       22,361 | `_dl_lookup_symbol_x`           | `elf/elf/dl-lookup.c`                            |
+|    % | Instructions | Calls |       Mean | Function                        | Location                                         |
+| ---: | -----------: | ----: | ---------: | ------------------------------- | ------------------------------------------------ |
+| 0.9% |      363,941 |     — |          — | `(below main)`                  | `sysdeps/aarch64/dl-start.S`                     |
+| 0.9% |      363,936 |     2 |    181,968 | `_dl_start`                     | `elf/elf/rtld.c`                                 |
+| 0.7% |      283,536 |    49 |  5,786.449 | `_dl_runtime_resolve`           | `sysdeps/aarch64/dl-trampoline.S`                |
+| 0.7% |      277,173 |     2 |  138,586.5 | `_dl_init`                      | `elf/elf/dl-init.c`                              |
+| 0.7% |      275,441 |     3 | 91,813.667 | `__libc_start_main@@GLIBC_2.34` | `csu/libc-start.c`                               |
+| 0.7% |      275,425 |     1 |    275,425 | `__cxa_atexit`                  | `stdlib/stdlib/cxa_atexit.c`                     |
+| 0.7% |      275,422 |     1 |    275,422 | `__internal_atexit`             | `stdlib/stdlib/cxa_atexit.c`                     |
+| 0.7% |      274,544 |     1 |    274,544 | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h`            |
+| 0.5% |      183,023 |    38 |  4,816.395 | `__GI_memcpy`                   | `sysdeps/aarch64/memcpy.S`                       |
+| 0.2% |       86,681 |     6 | 14,446.833 | `_dl_start`                     | `elf/get-dynamic-info.h`                         |
+| 0.2% |       86,446 |     2 |     43,223 | `_dl_start`                     | `elf/elf/do-rel.h`                               |
+| 0.2% |       86,003 |     1 |     86,003 | `_dl_sysdep_start`              | `sysdeps/unix/sysv/linux/dl-sysdep.c`            |
+| 0.2% |       85,718 |    25 |   3,428.72 | `__GI___tunables_init`          | `elf/elf/dl-tunables.c`                          |
+| 0.2% |       80,883 |     1 |     80,883 | `_dl_sysdep_start`              | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
+| 0.2% |       80,782 |    23 |  3,512.261 | `dl_main`                       | `elf/elf/rtld.c`                                 |
+| 0.2% |       76,590 |    63 |  1,215.714 | `__GI_memset`                   | `sysdeps/aarch64/memset.S`                       |
+| 0.2% |       64,415 |    82 |    785.549 | `malloc`                        | `malloc/malloc/malloc.c`                         |
+| 0.1% |       48,428 |   395 |    122.603 | `do_lookup_x`                   | `elf/elf/dl-lookup.c`                            |
+| 0.1% |       30,048 |   132 |    227.636 | `_dl_fixup`                     | `elf/elf/dl-runtime.c`                           |
+| 0.1% |       22,361 |   327 |     68.382 | `_dl_lookup_symbol_x`           | `elf/elf/dl-lookup.c`                            |
 
 #### Callers
 

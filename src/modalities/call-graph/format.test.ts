@@ -22,7 +22,9 @@ import type { ArcCosts } from './type.ts'
 
 const options = resolveProfileToMdOptions({ baseURL: `/project` })
 
-const RECURSION_NOTE = `\`—\` stands for a recursive call's cost, which may be overcounted.`
+const RECURSION_NOTE = `\`—\` stands for an unrecorded number of calls or a recursive call's cost, which may be overcounted.`
+
+const UNRECORDED_CALLS_NOTE = `\`—\` stands for an unrecorded number of calls.`
 
 const OVERCOUNT_NOTE = `The cost of recursive calls may be overcounted.`
 
@@ -80,6 +82,8 @@ test(`splits the self and total rankings into the same category subsections`, ()
     {
       '%': `40.0%`,
       Instructions: `400`,
+      Calls: `1`,
+      Mean: `400`,
       Function: `malloc`,
       Location: `/usr/lib/libc.so`,
     },
@@ -89,6 +93,8 @@ test(`splits the self and total rankings into the same category subsections`, ()
       {
         '%': `60.0%`,
         Instructions: `600`,
+        Calls: `—`,
+        Mean: `—`,
         Function: `main`,
         Location: `./src/a.c`,
       },
@@ -100,12 +106,113 @@ test(`splits the self and total rankings into the same category subsections`, ()
       {
         '%': `100.0%`,
         Instructions: `1,000`,
+        Calls: `—`,
+        Mean: `—`,
         Function: `main`,
         Location: `./src/a.c`,
       },
     ],
     Native: nativeRows,
   })
+})
+
+test(`shows the calls to each function and its mean cost per call`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [100],
+      arcs: [
+        { callee: 1, callCount: 2, totalValues: [120] },
+        { callee: 2, callCount: 1, totalValues: [200] },
+      ],
+    },
+    {
+      name: `parse`,
+      selfValues: [40],
+      arcs: [{ callee: 2, callCount: 3, totalValues: [80] }],
+    },
+    { name: `read`, selfValues: [280] },
+  ])
+
+  const md = callGraphToMd(graph, options)
+
+  expect(paragraphsUnderTitle(md)).toContain(UNRECORDED_CALLS_NOTE)
+  expect(md).toContain(`Means divide by every call, including recursive ones.`)
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `66.7%`,
+        Instructions: `280`,
+        Calls: `4`,
+        Mean: `70`,
+        Function: `read`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `23.8%`,
+        Instructions: `100`,
+        Calls: `—`,
+        Mean: `—`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `9.5%`,
+        Instructions: `40`,
+        Calls: `2`,
+        Mean: `20`,
+        Function: `parse`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `420`,
+        Calls: `—`,
+        Mean: `—`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `66.7%`,
+        Instructions: `280`,
+        Calls: `4`,
+        Mean: `70`,
+        Function: `read`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `28.6%`,
+        Instructions: `120`,
+        Calls: `2`,
+        Mean: `60`,
+        Function: `parse`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`omits the calls of a graph that records none`, () => {
+  const graph = makeAggregatedCallGraph([{ name: `main`, selfValues: [100] }])
+
+  const md = callGraphToMd(graph, options)
+
+  expect(paragraphsUnderTitle(md)).not.toContain(UNRECORDED_CALLS_NOTE)
+  expect(md).not.toContain(`Means`)
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
 })
 
 describe(`recursion cycles`, () => {
@@ -189,7 +296,7 @@ describe(`recursion cycles`, () => {
 
     const md = callGraphToMd(graph, options)
 
-    expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
+    expect(paragraphsUnderTitle(md)).toContain(UNRECORDED_CALLS_NOTE)
   })
 
   test(`shows a recursive call's cost, ranked by it, when the graph records totals`, () => {
@@ -376,7 +483,7 @@ describe(`a graph whose arcs sum the cost of outermost calls`, () => {
 
     const md = callGraphToMd(graph, options)
 
-    expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
+    expect(paragraphsUnderTitle(md)).toContain(UNRECORDED_CALLS_NOTE)
     expect(md).toContain(
       `the function and its callees, counting recursive calls once.`,
     )
@@ -385,12 +492,16 @@ describe(`a graph whose arcs sum the cost of outermost calls`, () => {
         {
           '%': `100.0%`,
           Instructions: `100`,
+          Calls: `—`,
+          Mean: `—`,
           Function: `main`,
           Location: `./src/a.c`,
         },
         {
           '%': `90.0%`,
           Instructions: `90`,
+          Calls: `5`,
+          Mean: `18`,
           Function: `visit`,
           Location: `./src/a.c`,
         },

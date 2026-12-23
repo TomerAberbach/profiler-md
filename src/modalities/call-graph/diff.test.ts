@@ -57,6 +57,8 @@ test(`pairs each function and its calls across the sides`, () => {
         Delta: `+100`,
         '%': `66.7% → 78.9%`,
         Instructions: `200 → 300`,
+        Calls: `1`,
+        Mean: `200 → 300`,
         Function: `compress`,
         Location: `./src/compress.c`,
       },
@@ -69,6 +71,8 @@ test(`pairs each function and its calls across the sides`, () => {
         Delta: `-20`,
         '%': `33.3% → 21.1%`,
         Instructions: `100 → 80`,
+        Calls: `—`,
+        Mean: `—`,
         Function: `main`,
         Location: `./src/a.c`,
       },
@@ -97,6 +101,57 @@ test(`pairs each function and its calls across the sides`, () => {
         Calls: `1`,
         Callee: `compress`,
         Location: `./src/compress.c`,
+      },
+    ],
+  ])
+})
+
+test(`tells a function called more often from one whose calls cost more`, () => {
+  const makeGraph = (
+    lex: { calls: number; self: number },
+    parse: { calls: number; self: number },
+  ) =>
+    makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [10],
+        arcs: [
+          { callee: 1, callCount: lex.calls, totalValues: [lex.self] },
+          { callee: 2, callCount: parse.calls, totalValues: [parse.self] },
+        ],
+      },
+      { name: `lex`, selfValues: [lex.self] },
+      { name: `parse`, selfValues: [parse.self] },
+    ])
+
+  const diff = diffCallGraphs(
+    makeGraph({ calls: 2, self: 20 }, { calls: 5, self: 50 }),
+    makeGraph({ calls: 6, self: 60 }, { calls: 5, self: 80 }),
+    options,
+  )
+  const md = mdastToMarkdown(formatCallGraph(diff, options))
+
+  expect(rankingTables(md, `Self instructions`, `Regressions`)).toStrictEqual([
+    [
+      {
+        Change: `+200.0%`,
+        Delta: `+40`,
+        '%': `25.0% → 40.0%`,
+        Instructions: `20 → 60`,
+        Calls: `2 → 6`,
+        Mean: `10`,
+        Function: `lex`,
+        Location: `./src/a.c`,
+      },
+      {
+        Change: `+60.0%`,
+        Delta: `+30`,
+        '%': `62.5% → 53.3%`,
+        Instructions: `50 → 80`,
+        Calls: `5`,
+        Mean: `10 → 16`,
+        Function: `parse`,
+        Location: `./src/a.c`,
       },
     ],
   ])
