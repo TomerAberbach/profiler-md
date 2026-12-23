@@ -155,6 +155,12 @@ describe(`withDecompressed`, () => {
 })
 
 describe(`bufferDecompressed`, () => {
+  test(`drops a string's leading byte order mark alone`, () => {
+    expect(bufferDecompressed(`\u{FEFF}\u{FEFF}a\u{FEFF}`)).toBe(
+      `\u{FEFF}a\u{FEFF}`,
+    )
+  })
+
   test(`strips brotli from a one-shot iterable`, () => {
     expect(bufferDecompressed(oneShot(brotlied))).toStrictEqual(text)
   })
