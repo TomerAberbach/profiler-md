@@ -124,6 +124,9 @@ type JfrMalformations = {
    */
   unreadableEventTypes?: string[]
 
+  /** Event indexes whose last number continues into the bytes of the next event. */
+  overlongEvents?: number[]
+
   /**
    * Stack trace indexes whose frame count claims one more frame than is
    * written, running past the end of the constant pool event.
@@ -132,6 +135,9 @@ type JfrMalformations = {
 
   /** Appends a symbol pool entry whose string has an unknown encoding. */
   unknownStringEncoding?: boolean
+
+  /** Appends a symbol pool entry whose string has a character past Unicode's. */
+  outOfRangeCharacter?: boolean
 
   /**
    * Appends a pool of a type with no fields, which has one entry and claims
@@ -175,8 +181,10 @@ export const makeJfr = ({
   malformations: {
     emptyUnknownPools = [],
     unreadableEventTypes = [],
+    overlongEvents = [],
     overlongStackTraces = [],
     unknownStringEncoding = false,
+    outOfRangeCharacter = false,
     overlongEmptyPool = false,
     doublingTypes,
     emptyElementArrays = 0,
@@ -247,10 +255,20 @@ export const makeJfr = ({
   }
 
   pool.leb128(SYMBOL)
-  pool.leb128(symbolKeys.size + (unknownStringEncoding ? 1 : 0))
+  pool.leb128(
+    symbolKeys.size +
+      (unknownStringEncoding ? 1 : 0) +
+      (outOfRangeCharacter ? 1 : 0),
+  )
   for (const [string, key] of symbolKeys) {
     pool.leb128(key)
     pool.string(string)
+  }
+  if (outOfRangeCharacter) {
+    pool.leb128(symbolKeys.size + 1)
+    pool.byte(4) // Character array encoding
+    pool.leb128(1) // Length
+    pool.leb128(0x11_00_00)
   }
   if (unknownStringEncoding) {
     pool.leb128(symbolKeys.size + 1)
@@ -424,7 +442,13 @@ export const makeJfr = ({
   const bodyParts = [
     metadata.toBytes(),
     constantPool.toBytes(),
-    ...eventWriters.map(writer => writer.toBytes()),
+    ...eventWriters.map((writer, index) => {
+      const event = writer.toBytes()
+      if (overlongEvents.includes(index)) {
+        event[event.length - 1]! |= 0x80 // LEB128 continuation bit
+      }
+      return event
+    }),
     Uint8Array.from(trailingBytes),
   ]
   const bodyLength = bodyParts.reduce((sum, part) => sum + part.length, 0)
