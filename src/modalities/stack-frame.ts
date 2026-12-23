@@ -24,7 +24,6 @@ import {
 } from '../origins/categorize.ts'
 import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
-import type { OtherSideInput } from './aggregator.ts'
 import type { FunctionCategory } from './category-sets.ts'
 
 /**
@@ -474,17 +473,11 @@ export class FunctionRegistry<Func extends RegisteredFunction> {
     newFunction: (func: RegisteredFunction) => Func,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSide?: OtherSideInput,
+    otherSideKeys?: ReadonlySet<string>,
   ) {
     this.#frameFunctions = frameFunctions
     this.#newFunction = newFunction
-    this.#merger = new FunctionMerger(
-      options,
-      context,
-      otherSide &&
-        (otherSide.aggregator.linelessFunctionKeys?.(otherSide.context) ??
-          new Set()),
-    )
+    this.#merger = new FunctionMerger(options, context, otherSideKeys)
   }
 
   public get size(): number {

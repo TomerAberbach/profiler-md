@@ -15,13 +15,13 @@ export type InputAggregator<Aggregated> = {
 
   /**
    * Aggregates the input under the raw input's resolved context. On a side of
-   * a diff, {@link otherSide} is the other side's input that the diff pairs
-   * with this one.
+   * a diff, {@link otherSideKeys} is the {@link linelessFunctionKeys} of the
+   * input that the diff pairs with this one.
    */
   aggregate: (
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSide?: OtherSideInput,
+    otherSideKeys?: ReadonlySet<string>,
   ) => Aggregated
 
   /**
@@ -30,10 +30,4 @@ export type InputAggregator<Aggregated> = {
    * modality merges none.
    */
   linelessFunctionKeys?: (context: ProfileToMdContext) => ReadonlySet<string>
-}
-
-/** An input's aggregator, under the context of the raw input it is part of. */
-export type OtherSideInput = {
-  aggregator: InputAggregator<unknown>
-  context: ProfileToMdContext
 }

@@ -126,8 +126,8 @@ const aggregateInputAsync = async (
   aggregatePreparedInputs(await prepareInputAsync(input, options), options)
 
 /**
- * Aggregates the inputs a diff pairs after preparing both sides, so each input
- * merges its functions by its pair's.
+ * Aggregates the inputs a diff pairs after preparing both sides, because each
+ * input merges its functions with no line that the input it pairs with lacks.
  */
 export const aggregateDiffSides = (
   base: ProfileInput<ProfileData>,
