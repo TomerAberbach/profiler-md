@@ -205,6 +205,27 @@ describe(`compressed inputs`, () => {
     },
   )
 
+  test.each([
+    {
+      scenario: `profileToMd`,
+      convert: (data: Uint8Array<ArrayBuffer>) => profileToMd(data),
+    },
+    {
+      scenario: `profileToMdAsync`,
+      convert: (data: Uint8Array<ArrayBuffer>) =>
+        profileToMdAsync(new Blob([data])),
+    },
+  ])(
+    `$scenario strips one codec from an input compressed twice`,
+    async ({ convert }) => {
+      const gzippedTwice = new Uint8Array(gzipSync(gzipped))
+
+      await expect(Promise.resolve(gzippedTwice).then(convert)).rejects.toThrow(
+        `could not detect the profile format`,
+      )
+    },
+  )
+
   // Each format's parser skips the compressed bytes as malformed records
   // instead of throwing.
   test.each([

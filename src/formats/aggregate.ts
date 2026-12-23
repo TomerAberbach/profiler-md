@@ -18,52 +18,86 @@ import type {
 } from '../options.ts'
 import { OriginDetector } from '../origins/index.ts'
 import type { Origin, OriginEvidence, OriginMarker } from '../origins/index.ts'
+import { withFallbackRejection } from './detect.ts'
+import type { ParsedAsFormat } from './detect.ts'
+import type { AggregatedInputPair } from './format.ts'
 import type { ParseResult } from './parse.ts'
 import { formatToSpec } from './registry.ts'
-import type { Format } from './registry.ts'
 
 /**
- * A raw input's parsed inputs and their aggregators, under the context its
+ * A raw input's parsed inputs with their aggregators, under the context its
  * origin detection resolved.
  */
 export type PreparedInputs = {
-  parsed: ParsedInput[]
-  aggregators: InputAggregator<AggregatedInput>[]
+  /** What the caller calls the raw input, if anything. */
+  name: string | undefined
+  inputs: PreparedInput[]
   context: ProfileToMdContext
   recordTally: ParseResult[`recordTally`]
+  detectError: ParsedAsFormat[`detectError`]
+}
 
-  /** Why no format accepted the content, when the format is the fallback format. */
-  detectError?: unknown
+type PreparedInput = {
+  input: ParsedInput
+  aggregator: InputAggregator<AggregatedInput>
 }
 
 /** Creates each parsed input's aggregator and detects the origin across them. */
-export const prepareParseResult = (
-  { parsed, recordTally }: ParseResult,
+export const prepareParsedInput = (
+  { parsed, recordTally, format, detectError }: ParsedAsFormat,
   options: AggregationProfileToMdOptions,
-  format: Format,
 
-  /** The origin the caller specified, if any. */
-  origin?: Origin,
+  /** The origin and the name the caller specified, if any. */
+  { origin, name }: { origin?: Origin; name?: string } = {},
 ): PreparedInputs => {
-  const aggregators = parsed.map(input =>
-    modalitySpecOf(input).aggregator(input, recordTally),
-  )
+  const inputs = parsed.map(input => ({
+    input,
+    aggregator: modalitySpecOf(input).aggregator(input, recordTally),
+  }))
 
   const detector = new OriginDetector(formatToSpec[format], origin)
-  for (const aggregator of aggregators) {
+  for (const { aggregator } of inputs) {
     aggregator.detectOrigin(detector)
   }
 
-  const resolvedContext: ProfileToMdContext = {
-    format,
-    origin: detector.resolve(),
-  }
+  const context: ProfileToMdContext = { format, origin: detector.resolve() }
   // An input with no profiles has no entries to detect an origin from, and no
   // functions for the origin to categorize.
-  if (aggregators.length > 0) {
-    logOrigin(detector, resolvedContext, options)
+  if (inputs.length > 0) {
+    logOrigin(detector, context, options)
   }
-  return { parsed, aggregators, context: resolvedContext, recordTally }
+  return { name, inputs, context, recordTally, detectError }
+}
+
+/** Aggregates the inputs a diff pairs, each merging its functions by its pair's. */
+export const aggregatePreparedSides = (
+  base: PreparedInputs,
+  current: PreparedInputs,
+  options: AggregationProfileToMdOptions,
+): AggregatedInputPair[] => {
+  const paired = pairPreparedSides(base, current, options)
+  if (paired.type === `unpaired`) {
+    // A side's parse failure explains why nothing pairs, so its rejection takes
+    // precedence. Aggregating every input reads the records its tally checks.
+    aggregatePreparedInputs(base, options)
+    aggregatePreparedInputs(current, options)
+    throw paired.error
+  }
+
+  const { pairs } = paired
+  const pairedBase = { ...base, inputs: pairs.map(pair => pair.base) }
+  const pairedCurrent = { ...current, inputs: pairs.map(pair => pair.current) }
+  const baseInputs = aggregatePreparedInputs(pairedBase, options, pairedCurrent)
+  const currentInputs = aggregatePreparedInputs(
+    pairedCurrent,
+    options,
+    pairedBase,
+  )
+  return pairs.map(({ match }, index) => ({
+    base: baseInputs[index]!,
+    current: currentInputs[index]!,
+    match,
+  }))
 }
 
 /**
@@ -77,37 +111,29 @@ export const prepareParseResult = (
  * has one, and naming each side's inputs otherwise. Logs why each unpaired
  * input matched none of the other side's at debug level.
  */
-export const pairPreparedSides = (
+const pairPreparedSides = (
   base: PreparedInputs,
   current: PreparedInputs,
   { logger }: AggregationProfileToMdOptions,
 ): PairedInputs => {
   const candidates: InputPair[] = []
-  type UnmatchedInputs = {
-    baseIndex: number
-    currentIndex: number
-    reason: string
-  }
-  const unmatched: UnmatchedInputs[] = []
-  for (const [baseIndex, baseInput] of base.parsed.entries()) {
-    for (const [currentIndex, currentInput] of current.parsed.entries()) {
+  const unmatched: (Omit<InputPair, `match`> & { reason: string })[] = []
+  for (const baseInput of base.inputs) {
+    for (const currentInput of current.inputs) {
       const match = matchDiffedInputs(
-        { input: baseInput, context: base.context },
-        { input: currentInput, context: current.context },
+        { input: baseInput.input, context: base.context },
+        { input: currentInput.input, context: current.context },
       )
+      const pair = { base: baseInput, current: currentInput }
       if (match.type === `matched`) {
-        candidates.push({ baseIndex, currentIndex, match: match.match })
+        candidates.push({ ...pair, match: match.match })
       } else {
-        unmatched.push({ baseIndex, currentIndex, reason: match.reason })
+        unmatched.push({ ...pair, reason: match.reason })
       }
     }
   }
 
-  const { pairs, isPairedBase, isPairedCurrent } = pairCandidates(
-    candidates,
-    base.parsed.length,
-    current.parsed.length,
-  )
+  const { pairs, paired } = pairCandidates(candidates, base.inputs)
 
   // With no pairs, a single unmatched pair means each side has one input.
   if (pairs.length === 0 && unmatched.length === 1) {
@@ -118,10 +144,14 @@ export const pairPreparedSides = (
   }
 
   if (logger.debug) {
-    for (const { baseIndex, currentIndex, reason } of unmatched) {
-      if (!isPairedBase[baseIndex] || !isPairedCurrent[currentIndex]) {
+    for (const {
+      base: baseInput,
+      current: currentInput,
+      reason,
+    } of unmatched) {
+      if (!paired.has(baseInput) || !paired.has(currentInput)) {
         logger.debug(
-          `the base ${inputName(base.parsed[baseIndex]!, base.context)} and the current ${inputName(current.parsed[currentIndex]!, current.context)} do not pair: ${reason}`,
+          `the base ${inputName(baseInput, base.context)} and the current ${inputName(currentInput, current.context)} do not pair: ${reason}`,
         )
       }
     }
@@ -129,7 +159,7 @@ export const pairPreparedSides = (
 
   if (
     pairs.length === 0 &&
-    (base.parsed.length > 0 || current.parsed.length > 0)
+    (base.inputs.length > 0 || current.inputs.length > 0)
   ) {
     return {
       type: `unpaired`,
@@ -139,8 +169,8 @@ export const pairPreparedSides = (
     }
   }
 
-  warnUnpairedInputs(`base`, base, isPairedBase, logger)
-  warnUnpairedInputs(`current`, current, isPairedCurrent, logger)
+  warnUnpairedInputs(`base`, base, paired, logger)
+  warnUnpairedInputs(`current`, current, paired, logger)
   return { type: `paired`, pairs }
 }
 
@@ -148,13 +178,10 @@ type PairedInputs =
   | { type: `paired`; pairs: InputPair[] }
   | { type: `unpaired`; error: ProfilerMdError }
 
-/**
- * The indexes of a base input and a current input a diff can compare by
- * {@link match}.
- */
+/** A base input and a current input a diff can compare by {@link match}. */
 type InputPair = {
-  baseIndex: number
-  currentIndex: number
+  base: PreparedInput
+  current: PreparedInput
   match: unknown
 }
 
@@ -175,65 +202,56 @@ const modalityName = (modality: Modality): string =>
 /**
  * Pairs each candidate that is the only one for its base and its current
  * input, then each remaining candidate in order whose inputs are both unpaired.
- * Returns the pairs in base order, with which inputs they pair.
+ * Returns the pairs in base order, with the inputs they pair.
  */
 const pairCandidates = (
-  candidates: InputPair[],
-  baseLength: number,
-  currentLength: number,
-): {
-  pairs: InputPair[]
-  isPairedBase: Uint8Array
-  isPairedCurrent: Uint8Array
-} => {
-  const baseCandidateCounts = new Uint32Array(baseLength)
-  const currentCandidateCounts = new Uint32Array(currentLength)
-  for (const { baseIndex, currentIndex } of candidates) {
-    baseCandidateCounts[baseIndex]!++
-    currentCandidateCounts[currentIndex]!++
+  candidates: readonly InputPair[],
+  baseInputs: readonly PreparedInput[],
+): { pairs: InputPair[]; paired: ReadonlySet<PreparedInput> } => {
+  const candidateCounts = new Map<PreparedInput, number>()
+  for (const { base, current } of candidates) {
+    candidateCounts.set(base, (candidateCounts.get(base) ?? 0) + 1)
+    candidateCounts.set(current, (candidateCounts.get(current) ?? 0) + 1)
   }
 
-  const isPairedBase = new Uint8Array(baseLength)
-  const isPairedCurrent = new Uint8Array(currentLength)
-  const pairs: InputPair[] = []
+  const paired = new Set<PreparedInput>()
+  const baseToPair = new Map<PreparedInput, InputPair>()
   const addPair = (pair: InputPair): void => {
-    pairs.push(pair)
-    isPairedBase[pair.baseIndex] = 1
-    isPairedCurrent[pair.currentIndex] = 1
+    baseToPair.set(pair.base, pair)
+    paired.add(pair.base).add(pair.current)
   }
   for (const candidate of candidates) {
     if (
-      baseCandidateCounts[candidate.baseIndex] === 1 &&
-      currentCandidateCounts[candidate.currentIndex] === 1
+      candidateCounts.get(candidate.base) === 1 &&
+      candidateCounts.get(candidate.current) === 1
     ) {
       addPair(candidate)
     }
   }
   for (const candidate of candidates) {
-    if (
-      !isPairedBase[candidate.baseIndex] &&
-      !isPairedCurrent[candidate.currentIndex]
-    ) {
+    if (!paired.has(candidate.base) && !paired.has(candidate.current)) {
       addPair(candidate)
     }
   }
-  pairs.sort((pair1, pair2) => pair1.baseIndex - pair2.baseIndex)
-  return { pairs, isPairedBase, isPairedCurrent }
+  return {
+    pairs: baseInputs.flatMap(input => baseToPair.get(input) ?? []),
+    paired,
+  }
 }
 
-const describeInputs = ({ parsed, context }: PreparedInputs): string =>
-  parsed.length > 0
-    ? formatConjunction(parsed.map(input => inputName(input, context)))
+const describeInputs = ({ inputs, context }: PreparedInputs): string =>
+  inputs.length > 0
+    ? formatConjunction(inputs.map(input => inputName(input, context)))
     : `no profiles`
 
 const warnUnpairedInputs = (
   side: string,
-  { parsed, context }: PreparedInputs,
-  isPaired: Uint8Array,
+  { inputs, context }: PreparedInputs,
+  paired: ReadonlySet<PreparedInput>,
   logger: Logger,
 ): void => {
-  const unpairedNames = parsed
-    .filter((_, index) => !isPaired[index])
+  const unpairedNames = inputs
+    .filter(input => !paired.has(input))
     .map(input => inputName(input, context))
   if (unpairedNames.length > 0) {
     logger.warn?.(
@@ -242,34 +260,54 @@ const warnUnpairedInputs = (
   }
 }
 
-const inputName = (input: ParsedInput, context: ProfileToMdContext): string =>
-  toOneLine(modalitySpecOf(input).name({ input, context }))
+const inputName = (
+  { input }: PreparedInput,
+  context: ProfileToMdContext,
+): string => toOneLine(modalitySpecOf(input).name({ input, context }))
 
 /**
  * Aggregates each prepared input, then rejects the raw input if the parse left
  * it with no records, or warns about what the parse skipped.
  *
- * On a side of a diff, {@link otherSide} is the other side's prepared inputs.
+ * On a side of a diff, {@link otherSide} is the other side's prepared inputs,
+ * each at the index of the input it pairs with.
  */
 export const aggregatePreparedInputs = (
-  { aggregators, context, recordTally }: PreparedInputs,
+  { name, inputs, context, recordTally, detectError }: PreparedInputs,
   options: AggregationProfileToMdOptions,
   otherSide?: PreparedInputs,
 ): AggregatedInput[] => {
-  const aggregated = aggregators.map((aggregator, index) => {
-    const otherSideAggregator = otherSide?.aggregators[index]
-    return aggregator.aggregate(
-      options,
-      context,
-      otherSideAggregator && {
-        aggregator: otherSideAggregator,
-        context: otherSide.context,
-      },
+  try {
+    const aggregated = inputs.map(({ aggregator }, index) =>
+      aggregator.aggregate(
+        options,
+        context,
+        otherSide && {
+          aggregator: otherSide.inputs[index]!.aggregator,
+          context: otherSide.context,
+        },
+      ),
     )
-  })
-  recordTally.throwOrWarn(options)
-  return aggregated
+    recordTally.throwOrWarn(options)
+    return aggregated
+  } catch (error: unknown) {
+    throw prefixInputName(withFallbackRejection(detectError, error), name)
+  }
 }
+
+/**
+ * Prefixes an error's message with the name of the input it came from, so a
+ * diff states which of its two inputs failed. It returns an error the caller's
+ * data threw unchanged, because the caller already knows which data it was
+ * reading.
+ */
+export const prefixInputName = (
+  error: unknown,
+  name: string | undefined,
+): unknown =>
+  name === undefined || !(error instanceof ProfilerMdError)
+    ? error
+    : new ProfilerMdError(`${name}: ${error.message}`, { cause: error })
 
 const logOrigin = (
   detector: OriginDetector,

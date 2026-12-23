@@ -5,7 +5,7 @@ import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts
 import { SAMPLES } from '../modalities/metrics.ts'
 import type { NormalizedProfileToMdOptions } from '../options.ts'
 import { ORIGIN_CANDIDATES_LOG } from '../testing.ts'
-import { aggregatePreparedInputs, prepareParseResult } from './aggregate.ts'
+import { aggregatePreparedInputs, prepareParsedInput } from './aggregate.ts'
 import { parseExampleFilename } from './examples.ts'
 import { formatAggregatedInputs } from './format.ts'
 import type { Format } from './index.ts'
@@ -192,7 +192,10 @@ const convertParseResultToMd = (
 ): string =>
   formatAggregatedInputs(
     aggregatePreparedInputs(
-      prepareParseResult(result, options, format ?? (formatSpec.id as Format)),
+      prepareParsedInput(
+        { ...result, format: format ?? (formatSpec.id as Format) },
+        options,
+      ),
       options,
     ),
     options,
