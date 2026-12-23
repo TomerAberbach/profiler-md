@@ -39,15 +39,13 @@ export const resolveCountMetric = (
 export const resolveMetrics = (
   parsed: Metric[],
   names: string[] | undefined,
-  { origin, format }: ProfileToMdContext,
+  { origin }: ProfileToMdContext,
 ): Metric[] => {
   if (!names) {
     return parsed
   }
   const { metric: originMetric } = originSpecOf(origin)
-  return parsed.map(
-    (metric, index) => originMetric(names[index]!, format) ?? metric,
-  )
+  return parsed.map((metric, index) => originMetric(names[index]!) ?? metric)
 }
 
 /**
