@@ -87,7 +87,6 @@ export const currentCallStackProfile = (
         absoluteTotalCount: 0,
         totalValues: zeros,
         absoluteTotalValues: zeros,
-        rates: zeros,
         categoryToMetrics: new Map(),
         functions: [],
         callStacks: [],
