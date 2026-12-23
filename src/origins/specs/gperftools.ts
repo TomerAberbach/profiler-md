@@ -1,4 +1,5 @@
 import { categorizeGenericEntry } from '../categorize.ts'
+import { linuxMappingCategory } from '../linux.ts'
 import {
   nativeMatchEntry,
   nativeNormalizeStackFrame,
@@ -22,7 +23,9 @@ export const gperftoolsOriginSpec = {
   id: `gperftools`,
   formats: [`pprof`],
   categorizeFunction: entry =>
-    nativeToolchainCategory(entry) ?? categorizeGenericEntry(entry),
+    nativeToolchainCategory(entry) ??
+    linuxMappingCategory(entry) ??
+    categorizeGenericEntry(entry),
   matchEntry: nativeMatchEntry,
   normalizeStackFrame: nativeNormalizeStackFrame,
 } as const satisfies OriginSpec

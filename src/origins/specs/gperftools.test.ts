@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { determineOrigin, relativeEntry } from '../testing.ts'
+import { determineOrigin, logicalEntry, relativeEntry } from '../testing.ts'
 import { gperftoolsOriginSpec } from './gperftools.ts'
 
 describe(`detection`, () => {
@@ -24,6 +24,16 @@ describe(`categorizeFunction`, () => {
       ),
     ).toBe(`stdlib`)
   })
+
+  test.each([
+    { mapping: `[vdso]`, expected: `kernel` },
+    { mapping: `[anon:jit]`, expected: `jit` },
+  ])(
+    `an address in the $mapping mapping is $expected`,
+    ({ mapping, expected }) => {
+      expect(categorizeFunction(logicalEntry(`0x1000`, mapping))).toBe(expected)
+    },
+  )
 
   test(`a Zig toolchain source is stdlib`, () => {
     expect(

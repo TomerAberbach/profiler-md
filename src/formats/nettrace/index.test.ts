@@ -8,6 +8,7 @@ import {
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
+  categoryTables,
   expectWarnings,
   profileTitles,
   rankingTables,
@@ -397,6 +398,32 @@ describe(`Linux perf events`, () => {
       name: `int32 [App] App.Work::Hot(class [System.Runtime]System.String)[OptimizedTier1]`,
     }),
   ]
+
+  test(`reference anonymous memory by its name`, () => {
+    const md = convert(
+      makeNettrace({
+        version: 6,
+        events: [
+          mapping({ id: 1, start: 0x1000, end: 0x2000, path: `//anon` }),
+          cpuSample({ stack: [0x1010] }),
+        ],
+      }),
+    )
+
+    expect(selfSamplesTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Samples: `1`,
+          Function: `0x10`,
+          Location: `//anon`,
+        },
+      ],
+    ])
+    expect(categoryTables(md)).toStrictEqual([
+      [{ Category: `JIT`, '%': `100.0%`, Samples: `1` }],
+    ])
+  })
 
   test(`resolve compiled methods by symbol and library code by its offset in the file`, () => {
     const md = convert(

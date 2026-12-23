@@ -1,6 +1,9 @@
 import { Profile as PprofProto } from 'pprof-format'
 import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
-import type { SourcePosition } from '../../location.ts'
+import type {
+  SourcePosition,
+  UnresolvedSourceReference,
+} from '../../location.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -9,6 +12,7 @@ import { countMetricOf } from '../../modalities/metric.ts'
 import type { CountMetric, Metric } from '../../modalities/metric.ts'
 import { parseMetric, SAMPLES } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
+import { isAnonymousMapping, mappingReference } from '../../origins/linux.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
 
@@ -542,8 +546,10 @@ const signedPprofInt64 = (value: number | bigint): number =>
  * same offset into two anonymous mappings is two different pieces of code.
  */
 class PprofMapping {
-  /** The mapped file, or `undefined` for an anonymous mapping. */
+  /** The mapping's name, or `undefined` where the profile records none. */
   public readonly module: string | undefined
+
+  readonly #source: UnresolvedSourceReference | undefined
 
   /**
    * Subtracted from an address to give its offset into the file, or `0n` for
@@ -561,9 +567,10 @@ class PprofMapping {
     const filename = mapping ? string(mapping.filename) : ``
     this.module = filename === `` ? undefined : filename
     this.#offsetDelta =
-      mapping && this.module !== undefined
+      mapping && filename !== `` && !isAnonymousMapping(filename)
         ? BigInt(mapping.memoryStart) - BigInt(mapping.fileOffset)
         : 0n
+    this.#source = mappingReference(filename)
   }
 
   public frameFor(address: number | bigint, frames: StackFrame[]): number {
@@ -573,8 +580,8 @@ class PprofMapping {
       index = frames.length
       frames.push({
         name: `0x${key.toString(16)}`,
-        ...(this.module !== undefined && {
-          definition: { type: `file`, urlOrPath: this.module },
+        ...(this.#source && {
+          definition: this.#source,
           module: this.module,
         }),
       })

@@ -1,11 +1,7 @@
 import { FreeIndices } from '../../../helpers/free-indices.ts'
 import type { UnresolvedSourceReference } from '../../../location.ts'
 import type { StackFrame } from '../../../modalities/stack-frame.ts'
-import {
-  isAnonymousMapping,
-  isKernelMapping,
-  KERNEL_MAPPING_NAME,
-} from '../../../origins/linux.ts'
+import { mappingReference } from '../../../origins/linux.ts'
 
 /**
  * One file mapped over one address range of one process.
@@ -507,7 +503,7 @@ export class MappedFile {
    * mapping covers.
    */
   public constructor(path: string | undefined) {
-    this.#source = path === undefined ? undefined : mappedFileSource(path)
+    this.#source = path === undefined ? undefined : mappingReference(path)
   }
 
   public frameFor(high: number, low: number, frames: StackFrame[]): number {
@@ -529,27 +525,6 @@ export class MappedFile {
     return index
   }
 }
-
-/**
- * Where the code at a mapped address was defined, as far as the file states it:
- * the mapped file. A mapping backed by no file (the kernel, the vDSO, an
- * anonymous region) names what it is rather than a path, so it becomes a
- * logical reference to that name.
- */
-const mappedFileSource = (
-  path: string,
-): UnresolvedSourceReference | undefined => {
-  if (isKernelMapping(path)) {
-    return { type: `logical`, name: KERNEL_MAPPING_NAME }
-  }
-  if (PSEUDO_FILE.test(path) || isAnonymousMapping(path)) {
-    return { type: `logical`, name: path }
-  }
-  return path ? { type: `file`, urlOrPath: path } : undefined
-}
-
-/** A name `perf` gives a mapping backed by no file, e.g. `[vdso]`. */
-const PSEUDO_FILE = /^\[[^\][]+\]$/u
 
 /** Formats an address from its halves, the name an unsymbolized frame takes. */
 const addressName = (high: number, low: number): string =>

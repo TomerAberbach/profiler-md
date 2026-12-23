@@ -1019,6 +1019,50 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`names an unsymbolized location in named anonymous memory by its address`, () => {
+    // Both addresses are 0x1234 past their mapping's start.
+    const data = makePprof({
+      functions: [],
+      mappings: [
+        { id: 1, memoryStart: 0x10_00_00, filename: `[anon:jit]` },
+        { id: 2, memoryStart: 0x20_00_00, filename: `[anon:jit]` },
+      ],
+      locations: [
+        { id: 1, mappingId: 1, address: 0x10_12_34, lines: [] },
+        { id: 2, mappingId: 2, address: 0x20_12_34, lines: [] },
+      ],
+      samples: [
+        { locationIds: [1], values: [100_000] },
+        { locationIds: [2], values: [100_000] },
+      ],
+    })
+
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      data,
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Time: `0.1ms`,
+          Samples: `1`,
+          Function: `0x101234`,
+          Location: `[anon:jit]`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `0.1ms`,
+          Samples: `1`,
+          Function: `0x201234`,
+          Location: `[anon:jit]`,
+        },
+      ],
+    ])
+  })
+
   test(`skips a sample referencing an absent location, with a warning`, () => {
     // The first sample references a location missing from the table alongside
     // a valid one.
