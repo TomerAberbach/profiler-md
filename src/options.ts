@@ -507,15 +507,19 @@ export const defaultShowEntry = (entry: DeepReadonly<ProfileEntry>): boolean =>
  * Returns whether the profiler invented the entry, so that it corresponds to
  * nothing in code or at runtime (e.g. a heap snapshot's `(root)` node).
  *
+ * An entry with a location is code, whatever its name.
+ *
  * A heap snapshot node holding text takes the text as its name, so a string
  * whose value equals a synthetic name is not a synthetic entry.
  */
 export const isSyntheticEntry = ({
   name,
+  location,
   category,
-}: Pick<DeepReadonly<ProfileEntry>, `name` | `category`>): boolean =>
+}: DeepReadonly<ProfileEntry>): boolean =>
+  location === undefined &&
   !TEXT_CATEGORIES.has(category) &&
-  (name === `(root)` || name === `<root>` || name === `(module)`)
+  (name === `(root)` || name === `<root>`)
 
 /** The categories of a heap snapshot node named by the text it holds. */
 const TEXT_CATEGORIES = new Set<EntryCategory>([
