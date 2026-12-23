@@ -62,14 +62,14 @@ export type { TraceEventCategory } from './modalities/trace/type.ts'
 
 export type ProfileToMdOptions = {
   /**
-   * The number of entries to display when computing the "top N" by some metric.
+   * The number of entities to display when computing the "top N" by some metric.
    *
    * Applies to each ranking rather than to the output as a whole, so a ranking
-   * split into per-category subsections displays up to this many entries in
+   * split into per-category subsections displays up to this many entities in
    * every one of them. See {@link minCategoryShare}.
    *
    * A quarter of this value, rounded up, limits the lists nested under each
-   * entry, such as its hottest lines.
+   * entity, such as its hottest lines.
    *
    * Must be a positive integer. Defaults to 20.
    */
