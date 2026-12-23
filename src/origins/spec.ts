@@ -212,7 +212,7 @@ export type OriginSpec = {
   countMetric?: (format: Format) => Metric | null | undefined
 
   /**
-   * What the values {@link format} records under {@link name} measure, or
+   * What the values a format records under {@link name} measure, or
    * `undefined` to keep the format's own answer, for an origin that writes
    * metric names the format's specification leaves undefined.
    *
@@ -220,7 +220,7 @@ export type OriginSpec = {
    *
    * Defaults to keeping the format's metrics when omitted.
    */
-  metric?: (name: string, format: Format) => Metric | undefined
+  metric?: (name: string) => Metric | undefined
 
   /**
    * What the line of a function's self cost is in this origin's call graphs.
