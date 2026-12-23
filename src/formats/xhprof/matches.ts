@@ -1,9 +1,6 @@
-import {
-  arrayStart,
-  PhpSerializeError,
-  PhpSerializeReader,
-} from '../../helpers/php-serialize.ts'
+import { FormatParseError } from '../error.ts'
 import { isStatisticKey } from './parse.ts'
+import { arrayStart, PhpSerializeReader } from './php-serialize.ts'
 
 /**
  * Recognizes a serialized PHP array whose first entry is a function pair's
@@ -24,7 +21,7 @@ export const matchesXhprof = (bytes: Uint8Array): boolean => {
       ? isStatisticKey(reader.readKey())
       : typeof value === `string` && SAMPLE_TIME.test(key)
   } catch (error: unknown) {
-    if (error instanceof PhpSerializeError) {
+    if (error instanceof FormatParseError) {
       return false
     }
     throw error

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest'
+import { FormatParseError } from '../error.ts'
 import {
   arrayEnd,
   arrayStart,
   PhpSerializeEndError,
-  PhpSerializeError,
   PhpSerializeReader,
 } from './php-serialize.ts'
 
@@ -49,7 +49,7 @@ describe(`readValue`, () => {
     { scenario: `a negative length`, text: `s:-1:"";` },
     { scenario: `other text`, text: `hello` },
   ])(`throws for $scenario`, ({ text }) => {
-    expect(() => readerOf(text).readValue()).toThrow(PhpSerializeError)
+    expect(() => readerOf(text).readValue()).toThrow(FormatParseError)
     expect(() => readerOf(text).readValue()).not.toThrow(PhpSerializeEndError)
   })
 
