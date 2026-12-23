@@ -37,6 +37,10 @@ import type {
 
 export type HeapSnapshotGraphNode = {
   name: string
+
+  /** The file reference the name parses as where the node is a retainer. */
+  nameLocation?: FileReference
+
   type?: `constructor` | `function` | `string`
   category?: HeapSnapshotNodeCategory
   selfSize?: number
@@ -87,6 +91,7 @@ export const makeHeapSnapshot = ({
       type: `node`,
       id: ordinal,
       name: allNodes[ordinal]!.name,
+      nameLocation: allNodes[ordinal]!.nameLocation,
     }),
     isInternalNode: ordinal => allNodes[ordinal]!.isInternal ?? false,
     unresolvedCategoryOf: ordinal => {

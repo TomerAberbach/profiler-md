@@ -684,6 +684,32 @@ describe(`formatHeapSnapshot`, () => {
       },
     )
 
+    test(`receives a retained node's name as the input records it`, () => {
+      const name = `file:///project/src/mod.js`
+      const names = new Set<string | undefined>()
+      const options = resolveProfileToMdOptions({
+        baseURL: `/project`,
+        showEntry: entry => {
+          names.add(entry.name)
+          return true
+        },
+      })
+      const snapshot = makeHeapSnapshot({
+        nodes: [
+          { name: `render`, type: `function`, selfSize: 64 },
+          { name, nameLocation: makeFileReference(name), selfSize: 128 },
+        ],
+        edges: [
+          [0, 1],
+          [1, 2, `module`],
+        ],
+      })
+
+      heapSnapshotToMd(aggregateHeapSnapshot(snapshot, options), options)
+
+      expect(names).toStrictEqual(new Set([`render`, name]))
+    })
+
     test(`hides a function's retained nodes without changing its retained size`, () => {
       const snapshot = makeHeapSnapshot({
         nodes: [

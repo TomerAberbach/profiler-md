@@ -91,19 +91,13 @@ export type AggregatedHeapSnapshot = {
 
   retainedSizeOf: (nodeOrdinal: number) => number
 
-  nodeOf: (
-    nodeOrdinal: number,
-    options: FormattingProfileToMdOptions,
-  ) => AggregatedHeapSnapshotNode
+  nodeOf: (nodeOrdinal: number) => AggregatedHeapSnapshotNode
 
   /** A constructor's instance, named by the constructor. */
   instanceOf: (nodeOrdinal: number) => AggregatedHeapSnapshotNode
 
   /** The nodes the node dominates. */
-  retainedNodesOf: (
-    nodeOrdinal: number,
-    options: FormattingProfileToMdOptions,
-  ) => AggregatedHeapSnapshotNode[]
+  retainedNodesOf: (nodeOrdinal: number) => AggregatedHeapSnapshotNode[]
 
   /** Whether the node is a bookkeeping node that never points to user code. */
   isInternalNode: (nodeOrdinal: number) => boolean
@@ -175,6 +169,8 @@ export type AggregatedHeapSnapshotNode = {
 
   /** The node's label, which for an instance is its constructor's name. */
   name: string
+
+  nameLocation?: FileReference
 
   selfSize: number
 
@@ -489,21 +485,20 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
 
     const namedNodeOf = (
       ordinal: number,
-      name: string,
+      { name, nameLocation }: { name: string; nameLocation?: FileReference },
     ): AggregatedHeapSnapshotNode => ({
       type: `node`,
       id: ordinal,
       name,
+      nameLocation,
       category: categoryOf(ordinal),
       selfSize: this.#selfSizeOf(ordinal),
       retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
       location:
         this.#entities[this.#nodeOrdinalToEntityIndex[ordinal]!]?.location,
     })
-    const nodeOf: AggregatedHeapSnapshot[`nodeOf`] = (ordinal, options) => {
-      const { name, nameLocation } = this.#retainerOf(ordinal)
-      return namedNodeOf(ordinal, formatName(name, nameLocation, options))
-    }
+    const nodeOf: AggregatedHeapSnapshot[`nodeOf`] = ordinal =>
+      namedNodeOf(ordinal, this.#retainerOf(ordinal))
 
     return {
       type: `heap-snapshot`,
@@ -529,13 +524,13 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       instanceOf: ordinal =>
         namedNodeOf(
           ordinal,
-          this.#entities[this.#nodeOrdinalToEntityIndex[ordinal]!]!.name,
+          this.#entities[this.#nodeOrdinalToEntityIndex[ordinal]!]!,
         ),
-      retainedNodesOf: (nodeOrdinal, options) =>
+      retainedNodesOf: nodeOrdinal =>
         computeRetainedNodes(
           nodeOrdinal,
           this.#immediateDominatorGraph,
-          ordinal => nodeOf(ordinal, options),
+          nodeOf,
         ),
       isInternalNode: this.#isInternalNode,
     }
@@ -880,7 +875,7 @@ export function* shownRetainedNodes(
   options: FormattingProfileToMdOptions,
 ): Iterable<ShownRetainedNode> {
   for (const retainingOrdinal of outermostInstanceOrdinals) {
-    for (const node of snapshot.retainedNodesOf(retainingOrdinal, options)) {
+    for (const node of snapshot.retainedNodesOf(retainingOrdinal)) {
       if (isShownRetainedNode(node, snapshot, options)) {
         yield { node, retainingOrdinal, isJointlyRetained: false }
       }
@@ -888,8 +883,8 @@ export function* shownRetainedNodes(
   }
   for (const retainingOrdinal of jointlyRetainedOrdinals) {
     for (const node of [
-      snapshot.nodeOf(retainingOrdinal, options),
-      ...snapshot.retainedNodesOf(retainingOrdinal, options),
+      snapshot.nodeOf(retainingOrdinal),
+      ...snapshot.retainedNodesOf(retainingOrdinal),
     ]) {
       if (isShownRetainedNode(node, snapshot, options)) {
         yield { node, retainingOrdinal, isJointlyRetained: true }
