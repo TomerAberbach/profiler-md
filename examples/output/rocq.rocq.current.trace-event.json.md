@@ -399,7 +399,7 @@ Attribute amounts with the largest contribution to each span's total time.
 | -----: | -----: | ----: | --------------- | --------: | --------: | ------: |
 | 100.0% | 71.3ms | 2,845 | `major_collect` |         0 |         0 |       0 |
 | 100.0% | 71.3ms | 2,845 | `major_words`   |    99,572 |    34.999 |  80,500 |
-| 100.0% | 71.3ms | 2,845 | `minor_collect` |         1 |         0 |       1 |
+| 100.0% | 71.3ms | 2,845 | `minor_collect` |         1 |    <0.001 |       1 |
 | 100.0% | 71.3ms | 2,845 | `minor_words`   | 5,529,837 | 1,943.704 | 122,000 |
 
 ##### `intern`
