@@ -1,10 +1,9 @@
 /**
  * A closed set of categories an entity is drawn from, with the title `--help`
- * lists it under and the noun for the entities it categorizes.
+ * lists it under.
  */
 export type CategorySet = {
   readonly title: string
-  readonly noun: string
   readonly categories: readonly string[]
 }
 
@@ -50,6 +49,5 @@ const FUNCTION_CATEGORIES = [
 
 export const FUNCTION_CATEGORY_SET = {
   title: `Function categories`,
-  noun: `function`,
   categories: FUNCTION_CATEGORIES,
 } as const satisfies CategorySet

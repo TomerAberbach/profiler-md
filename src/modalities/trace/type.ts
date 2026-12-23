@@ -203,7 +203,6 @@ const TRACE_EVENT_CATEGORIES = [
 
 export const TRACE_EVENT_CATEGORY_SET = {
   title: `Trace event categories`,
-  noun: `trace event`,
   categories: TRACE_EVENT_CATEGORIES,
 } as const satisfies CategorySet
 
