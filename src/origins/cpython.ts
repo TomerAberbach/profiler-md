@@ -23,6 +23,13 @@ export const categorizeCPythonEntry = (
   locationlessCategory(entry) ??
   `ours`
 
+/**
+ * Categorizes a C function where the profiler locates one by its module or
+ * type, and a Python function by its file.
+ */
+export const cFunctionCategory: CategoryRule = ({ location }) =>
+  location?.type === `logical` ? `native` : undefined
+
 export const pythonThirdPartyCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, /\/(?:site|dist)-packages\//u)
 
