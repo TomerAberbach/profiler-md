@@ -382,6 +382,8 @@ Call stacks with the largest decrease in bytes retained in their leaf frame.
 
 Recorded 177 → 219 readings (+42, +23.7%) over 263.0ms → 302.0ms (+39.00ms, +14.8%).
 
+Paths starting with `./` or `../` are relative to `/src/zstd/`.
+
 ## Gauges
 
 Gauges with the largest relative change in their last reading. Means are weighted by how long each level lasted.

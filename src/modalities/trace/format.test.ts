@@ -79,6 +79,17 @@ describe(`summary`, () => {
     expect(summaryLines(md)).toStrictEqual([`Recorded 1 event over 30.0ms.`])
   })
 
+  test(`states what relative paths are relative to`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([instant(`mark`)]),
+      resolveProfileToMdOptions({ baseURL: `/project` }),
+    )
+
+    expect(md).toContain(
+      `Paths starting with \`./\` or \`../\` are relative to \`/project/\`.`,
+    )
+  })
+
   test(`counts no events in an empty trace`, () => {
     const md = traceMd(makeAggregatedTrace([]))
 

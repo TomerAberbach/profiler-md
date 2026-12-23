@@ -332,6 +332,8 @@ Call stacks with the largest increase in bytes of mapped pages held in their lea
 
 Recorded 92 → 93 readings (+1, +1.1%).
 
+Paths starting with `./` or `../` are relative to `/src/zstd/`.
+
 ## Gauges
 
 Gauges with the largest relative change in their last reading.

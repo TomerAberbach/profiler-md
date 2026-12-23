@@ -451,6 +451,8 @@ Call stacks with the most bytes retained in their leaf frame.
 
 Recorded 177 readings over 263.0ms.
 
+Paths starting with `./` or `../` are relative to `/src/zstd/`.
+
 ## Gauges
 
 Gauges with the most readings. Means are weighted by how long each level lasted.
