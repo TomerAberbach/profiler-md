@@ -7,7 +7,6 @@ import {
   optional,
 } from '../../helpers/decode.ts'
 import type { Decoded } from '../../helpers/decode.ts'
-import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -192,12 +191,9 @@ function* observationsOf(
     if (units === 0 && blocks === 0) {
       continue
     }
-    yield* totalObservations({
-      id,
-      values: [units],
-      frameIndices,
-      count: blocks,
-    })
+    // A profile can state units for no blocks, which is still a record of them.
+    const count = Math.max(blocks, 1)
+    yield { id, values: [units / count], frameIndices, count }
   }
 }
 

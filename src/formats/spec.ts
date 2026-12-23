@@ -51,9 +51,10 @@ export type DecodedInput<Input> = {
 
     /**
      * The keys and indexes from {@link DecodedInput.value} to the innermost
-     * array or object that the cut left open.
+     * array or object that the cut left open. Absent where the decoder doesn't
+     * record it, so the format reads the record the cut is inside.
      */
-    openPath: readonly (string | number)[]
+    openPath?: readonly (string | number)[]
   }
 }
 

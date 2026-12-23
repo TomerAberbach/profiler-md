@@ -1,7 +1,6 @@
 import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
 import { concatUint8Arrays, streamChunks } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
-import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -856,7 +855,14 @@ function* observationsOf(
       continue
     }
 
-    yield* totalObservations({ id, values: [bytes], frameIndices, count })
+    // A damaged capture can state bytes that no allocation made.
+    const countedAllocations = Math.max(count, 1)
+    yield {
+      id,
+      values: [bytes / countedAllocations],
+      frameIndices,
+      count: countedAllocations,
+    }
   }
 }
 

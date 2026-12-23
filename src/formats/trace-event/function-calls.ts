@@ -1,5 +1,4 @@
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
-import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
 import type { CallStackProfile } from '../../modalities/call-stack-profile/index.ts'
 import { metricWithPhrases } from '../../modalities/metric.ts'
 import { CALLS, MICROSECONDS_METRIC } from '../../modalities/metrics.ts'
@@ -94,12 +93,12 @@ class CallTree {
       observations: {
         *[Symbol.iterator]() {
           for (const [index, { count, selfTime }] of nodes.entries()) {
-            yield* totalObservations({
+            yield {
               id: index,
-              values: [selfTime],
+              values: [selfTime / count],
               frameIndices: callStackOf(nodes, index),
               count,
-            })
+            }
           }
         },
       },

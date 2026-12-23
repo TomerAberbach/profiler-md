@@ -37,12 +37,6 @@ type OpenValue = {
   finish?: () => void
 
   /**
-   * For an array or an object, the index or key of the contained value received
-   * last.
-   */
-  lastKey?: () => string | number
-
-  /**
    * For a value read for its parent, the numbers of the objects that decode to
    * it.
    */
@@ -89,20 +83,10 @@ class MarshalReader {
       }
       return {
         value: root,
-        cutShort: {
-          endsBefore: `the end of its Marshal dump`,
-          openPath: this.#openPath(),
-        },
+        cutShort: { endsBefore: `the end of its Marshal dump` },
       }
     }
     return { value: root }
-  }
-
-  #openPath(): (string | number)[] {
-    return this.#openValues
-      .flatMap(({ lastKey }) => lastKey ?? [])
-      .slice(0, -1)
-      .map(lastKey => lastKey())
   }
 
   #readOpenValues(): void {
@@ -198,7 +182,6 @@ class MarshalReader {
     this.#openValues.push({
       remaining,
       receive: value => array.push(value),
-      lastKey: () => array.length - 1,
     })
   }
 
@@ -337,7 +320,6 @@ class MarshalReader {
     this.#openValues.push({
       ...recordEntries(variables, this.#readCount() * 2),
       finish: () => onText(decodeText(bytes, variables.encoding)),
-      lastKey: undefined,
     })
   }
 
@@ -432,10 +414,7 @@ const createRecord = (): MarshalRecord =>
   Object.create(null) as MarshalRecord
 
 /** Receives alternating keys and values into {@link record}. */
-const recordEntries = (
-  record: MarshalRecord,
-  remaining: number,
-): OpenValue & Required<Pick<OpenValue, `lastKey`>> => {
+const recordEntries = (record: MarshalRecord, remaining: number): OpenValue => {
   let key = ``
   let isKey = true
   return {
@@ -448,7 +427,6 @@ const recordEntries = (
       }
       isKey = !isKey
     },
-    lastKey: () => key,
   }
 }
 
