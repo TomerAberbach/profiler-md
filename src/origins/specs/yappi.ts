@@ -1,5 +1,9 @@
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import { categorizeCPythonEntry, cpythonMatchEntry } from '../cpython.ts'
+import {
+  categorizeCPythonEntry,
+  cFunctionCategory,
+  cpythonMatchEntry,
+} from '../cpython.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -14,9 +18,7 @@ export const yappiOriginSpec = {
   formats: [`pstats`],
   matchEntry: cpythonMatchEntry,
   categorizeFunction: entry =>
-    entry.location?.type === `logical`
-      ? `native`
-      : categorizeCPythonEntry(entry),
+    cFunctionCategory(entry) ?? categorizeCPythonEntry(entry),
   normalizeStackFrame: input => locateInModule(input),
 } as const satisfies OriginSpec
 

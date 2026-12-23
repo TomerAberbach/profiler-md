@@ -1,5 +1,5 @@
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import { categorizeCPythonEntry } from '../cpython.ts'
+import { categorizeCPythonEntry, cFunctionCategory } from '../cpython.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -14,9 +14,7 @@ export const viztracerOriginSpec = {
   title: `VizTracer`,
   formats: [`trace-event`],
   categorizeFunction: entry =>
-    entry.location?.type === `logical`
-      ? `native`
-      : categorizeCPythonEntry(entry),
+    cFunctionCategory(entry) ?? categorizeCPythonEntry(entry),
   normalizeStackFrame: input => unpackName(input),
 } as const satisfies OriginSpec
 
