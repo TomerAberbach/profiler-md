@@ -5,7 +5,7 @@
 ```
 origins
 ├── <runtime>.ts          # A runtime's, toolchain's, or OS's conventions shared across origins (e.g. jvm.ts, linux.ts)
-├── native.ts             # Match rules every native profiler applies, from each compiled language's conventions
+├── native.ts             # Rules every native profiler applies, from each compiled language's conventions
 ├── specs/
 │   ├── <name>.ts         # One file per origin (e.g. node, node-pprof, jdk)
 │   └── index.ts          # Exports originSpecs in detection-priority order
