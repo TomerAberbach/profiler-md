@@ -1107,7 +1107,7 @@ export const groupConstructorNodes = (
       .filter(instance => options.showEntry(instance, snapshot.context))
       .map(node => ({ path: pathOf(node.id), node, isInstance: true })),
     ...(constructor?.jointlyRetainedOrdinals ?? [])
-      .map(ordinal => snapshot.nodeOf(ordinal, options))
+      .map(snapshot.nodeOf)
       .filter(node => isShownRetainedNode(node, snapshot, options))
       .map(node => ({
         path: paths.pathOfJointlyRetainedNodeIn(
