@@ -28,6 +28,8 @@ import {
   formatZeroTotalNote,
 } from '../format.ts'
 import {
+  callees,
+  callers,
   formatCategoryTable,
   formatHottestFunctions,
   formatMetricTotals,
@@ -41,7 +43,6 @@ import type {
   DiffMeasure,
   FunctionRanking,
   Measure,
-  Neighbors,
 } from '../function/index.ts'
 import {
   formatProseCount,
@@ -66,6 +67,7 @@ import type { View } from '../view.ts'
 import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileCallStack,
+  AggregatedCallStackProfileFramePair,
   AggregatedCallStackProfileFunction,
 } from './aggregate.ts'
 import type { AggregatedCallStackProfileDiff } from './diff.ts'
@@ -357,58 +359,36 @@ const formatCallTreeSection = (
         }),
       })
 
-const SELF_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
-  entity: `Caller`,
-  caveat: ``,
-  rowsOf: (func, measure) =>
-    func.callerIdToMetrics.entries().map(([id, metrics]) => [
-      id,
-      {
-        func: metrics.caller,
-        value: selfValueOf(measure, metrics),
-        count: metrics.selfCount,
-        total: selfValueOf(measure, func),
-      },
-    ]),
-}
+const selfRowOf = (
+  func: AggregatedCallStackProfileFunction,
+  pair: AggregatedCallStackProfileFramePair,
+  measure: Measure,
+) => ({
+  value: selfValueOf(measure, pair),
+  count: pair.selfCount,
+  total: selfValueOf(measure, func),
+})
+
+const totalRowOf = (
+  func: AggregatedCallStackProfileFunction,
+  pair: AggregatedCallStackProfileFramePair,
+  measure: Measure,
+) => ({
+  value: totalValueOf(measure, pair),
+  count: pair.totalCount,
+  total: totalValueOf(measure, func),
+})
 
 // One observation counts toward each frame pair its call stack repeats the
 // function in.
 const TOTAL_CAVEAT = `, and percentages can sum to more than 100% for recursive calls`
 
-const TOTAL_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
-  entity: `Caller`,
-  caveat: TOTAL_CAVEAT,
-  rowsOf: (func, measure) =>
-    func.callerIdToMetrics.entries().map(([id, metrics]) => [
-      id,
-      {
-        func: metrics.caller,
-        value: totalValueOf(measure, metrics),
-        count: metrics.totalCount,
-        total: totalValueOf(measure, func),
-      },
-    ]),
-}
-
-const CALLEES: Neighbors<AggregatedCallStackProfileFunction> = {
-  entity: `Callee`,
-  caveat: TOTAL_CAVEAT,
-  rowsOf: (func, measure) =>
-    func.calleeIdToMetrics.entries().map(([id, metrics]) => [
-      id,
-      {
-        func: metrics.callee,
-        value: totalValueOf(measure, metrics),
-        count: metrics.totalCount,
-        total: totalValueOf(measure, func),
-      },
-    ]),
-}
-
 const FUNCTION_RANKING: FunctionRanking<AggregatedCallStackProfileFunction> = {
-  selfNeighbors: [SELF_CALLERS],
-  totalNeighbors: [TOTAL_CALLERS, CALLEES],
+  selfNeighbors: [{ ...callers(selfRowOf), caveat: `` }],
+  totalNeighbors: [
+    { ...callers(totalRowOf), caveat: TOTAL_CAVEAT },
+    { ...callees(totalRowOf), caveat: TOTAL_CAVEAT },
+  ],
   totalDescriptionOf: metric =>
     phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
 }

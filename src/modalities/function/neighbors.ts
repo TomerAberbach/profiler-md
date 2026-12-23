@@ -57,6 +57,46 @@ export type NeighborRow<Func> = MeasureRow & {
   mayOvercount?: boolean
 }
 
+type NeighborRowOf<Func, Pair> = (
+  func: Func,
+  pair: Pair,
+  measure: Measure,
+) => Omit<NeighborRow<Func>, `func`>
+
+/** A function's callers, each with the row {@link rowOf} gives its pair. */
+export const callers = <
+  Func extends { callerIdToMetrics: ReadonlyMap<number, Pair> },
+  Pair extends { caller: Func },
+>(
+  rowOf: NeighborRowOf<Func, Pair>,
+): Pick<Neighbors<Func>, `entity` | `rowsOf`> => ({
+  entity: `Caller`,
+  rowsOf: (func, measure) =>
+    func.callerIdToMetrics
+      .entries()
+      .map(([id, pair]) => [
+        id,
+        { func: pair.caller, ...rowOf(func, pair, measure) },
+      ]),
+})
+
+/** Like {@link callers}, for a function's callees. */
+export const callees = <
+  Func extends { calleeIdToMetrics: ReadonlyMap<number, Pair> },
+  Pair extends { callee: Func },
+>(
+  rowOf: NeighborRowOf<Func, Pair>,
+): Pick<Neighbors<Func>, `entity` | `rowsOf`> => ({
+  entity: `Callee`,
+  rowsOf: (func, measure) =>
+    func.calleeIdToMetrics
+      .entries()
+      .map(([id, pair]) => [
+        id,
+        { func: pair.callee, ...rowOf(func, pair, measure) },
+      ]),
+})
+
 export type NeighborColumnsOf<Func> = (
   measure: MeasureColumns,
   entity: Neighbors<Func>[`entity`],
