@@ -794,9 +794,8 @@ const pairAttributeValues = (
   return [
     ...pairByKey(view, baseStrings, currentStrings),
     ...matchDiffedInputEntries(
-      { context: view.sides.base.context, values: baseLocations },
-      { context: view.sides.current.context, values: currentLocations },
-      ({ values }) => values,
+      { context: view.sides.base.context, entries: baseLocations },
+      { context: view.sides.current.context, entries: currentLocations },
       view.options,
     ).map((pair): [string, Diff<AggregatedTraceAttributeValue>] => [
       (pair.current ?? pair.base)!.value,

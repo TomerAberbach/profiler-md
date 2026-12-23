@@ -48,21 +48,25 @@ export type DiffSides = {
   current: { context: ProfileToMdContext }
 }
 
+/** Entries of an input, whose origin builds their match keys. */
+export type InputEntries<Entry> = {
+  context: ProfileToMdContext
+  entries: Entry[]
+}
+
 export const matchDiffedInputEntries = <
-  Input extends { context: ProfileToMdContext },
   Entry extends UncategorizedProfileEntry,
 >(
-  base: Input,
-  current: Input,
-  entriesOf: (input: Input) => Entry[],
+  base: InputEntries<Entry>,
+  current: InputEntries<Entry>,
   options: Pick<
     FormattingProfileToMdOptions,
     `entryMatchKeys` | `resolveMatchLocation`
   >,
 ): EntryDiff<Entry>[] =>
   matchDiffedEntries(
-    entriesOf(base),
-    entriesOf(current),
+    base.entries,
+    current.entries,
     entry => options.entryMatchKeys(entry, base.context),
     entry => options.entryMatchKeys(entry, current.context),
     compareOwnKeys,
@@ -91,7 +95,7 @@ export const compareOwnKeys = <
  * Returns the location of an entry that {@link matchDiffedEntries} pairs it by
  * across generated files, or `undefined` when no source map applies.
  */
-export const matchLocationOf = ({
+const matchLocationOf = ({
   resolveMatchLocation,
 }: Pick<FormattingProfileToMdOptions, `resolveMatchLocation`>):
   | ((entry: UncategorizedProfileEntry) => SourceLocation | undefined)

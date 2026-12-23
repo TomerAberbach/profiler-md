@@ -90,9 +90,8 @@ export const diffFunctions = <Func extends RegisteredFunction>(
   functionIdIndexes: FunctionIdIndexes
 } => {
   const matches = matchDiffedInputEntries(
-    base,
-    current,
-    ({ functions }) => functions,
+    { context: base.context, entries: base.functions },
+    { context: current.context, entries: current.functions },
     options,
   )
   copyMergedIdentities(matches)
