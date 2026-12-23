@@ -98,10 +98,37 @@ export class TraceCode {
     return this.#unmanagedFrame
   }
 
-  public process(id: number): ProcessCode {
+  /** Returns the index in {@link frames} of the frame at a process's address. */
+  public frameAt(processId: number, address: number, time: number): number {
+    const process = this.#process(processId)
+    const code = process.code.find(address, time)
+    if (code) {
+      return this.#frameOf(code, process.modules)
+    }
+
+    const mapping = process.mappings.find(address, time)
+    let frames = process.unnamedFrames.get(mapping)
+    if (!frames) {
+      frames = new Map()
+      process.unnamedFrames.set(mapping, frames)
+    }
+    let index = frames.get(address)
+    if (index === undefined) {
+      index = this.frames.push(unnamedFrame(address, mapping)) - 1
+      frames.set(address, index)
+    }
+    return index
+  }
+
+  #process(id: number): ProcessCode {
     let process = this.#processes.get(id)
     if (!process) {
-      process = new ProcessCode(this)
+      process = {
+        code: new AddressRanges(),
+        mappings: new AddressRanges(),
+        modules: new Map(),
+        unnamedFrames: new Map(),
+      }
       this.#processes.set(id, process)
     }
     return process
@@ -114,7 +141,7 @@ export class TraceCode {
     const size = cursor.uint32()
     cursor.skip(4) // Metadata token
     const flags = cursor.uint32()
-    this.process(event.thread.process).code.add(
+    this.#process(event.thread.process).code.add(
       start,
       start + size,
       event.time,
@@ -133,7 +160,7 @@ export class TraceCode {
     const id = cursor.int64()
     cursor.skip(8 + 4 + 4) // Assembly ID, flags, and reserved
     const ilPath = cursor.nullTerminatedUtf16()
-    this.process(event.thread.process).modules.set(
+    this.#process(event.thread.process).modules.set(
       id,
       ilPath || cursor.nullTerminatedUtf16(),
     )
@@ -145,7 +172,7 @@ export class TraceCode {
     const end = cursor.varInt64()
     const fileOffset = cursor.varInt64()
     const name = cursor.utf8(cursor.uint16())
-    const process = this.process(event.thread.process)
+    const process = this.#process(event.thread.process)
     const mapping = {
       source: mappingReference(name),
       start,
@@ -175,8 +202,7 @@ export class TraceCode {
     })
   }
 
-  /** Returns the index of the frame of some code in {@link frames}. */
-  public frameOf(code: Code, modules: ReadonlyMap<number, string>): number {
+  #frameOf(code: Code, modules: ReadonlyMap<number, string>): number {
     code.frameIndex ??=
       this.frames.push(
         code.type === `method`
@@ -232,46 +258,19 @@ export class TraceCode {
 const METHOD_IS_HELPER = 0x10
 
 /** The code of one process, by address. */
-export class ProcessCode {
-  public readonly code = new AddressRanges<Code>()
-  public readonly mappings = new AddressRanges<Mapping>()
+type ProcessCode = {
+  code: AddressRanges<Code>
+  mappings: AddressRanges<Mapping>
 
   /** Each module's ID to its path or, for one with no file, its name. */
-  public readonly modules = new Map<number, string>()
-
-  readonly #trace: TraceCode
+  modules: Map<number, string>
 
   /**
    * The frames of the addresses no method or symbol contains, by the mapping
    * that contains the address, because a process reuses the addresses of a file
    * it unmapped.
    */
-  readonly #unnamedFrames = new Map<Mapping | undefined, Map<number, number>>()
-
-  public constructor(trace: TraceCode) {
-    this.#trace = trace
-  }
-
-  /** Returns the index of the frame at an address in {@link TraceCode.frames}. */
-  public frameAt(address: number, time: number): number {
-    const code = this.code.find(address, time)
-    if (code) {
-      return this.#trace.frameOf(code, this.modules)
-    }
-
-    const mapping = this.mappings.find(address, time)
-    let frames = this.#unnamedFrames.get(mapping)
-    if (!frames) {
-      frames = new Map()
-      this.#unnamedFrames.set(mapping, frames)
-    }
-    let index = frames.get(address)
-    if (index === undefined) {
-      index = this.#trace.frames.push(unnamedFrame(address, mapping)) - 1
-      frames.set(address, index)
-    }
-    return index
-  }
+  unnamedFrames: Map<Mapping | undefined, Map<number, number>>
 }
 
 /**
