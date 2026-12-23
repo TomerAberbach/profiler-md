@@ -1,3 +1,5 @@
+import { FormatParseError } from '../error.ts'
+
 export const arrayStart = Symbol(`arrayStart`)
 export const arrayEnd = Symbol(`arrayEnd`)
 
@@ -12,7 +14,7 @@ export type PhpScalar = string | number | boolean | null
  * alone bound every read, because the reader ignores the number of elements an
  * array declares.
  *
- * Throws {@link PhpSerializeError} for malformed data, an object, or a
+ * Throws a {@link FormatParseError} for malformed data, an object, or a
  * reference, and its subclass {@link PhpSerializeEndError} where the bytes end
  * too early.
  */
@@ -165,22 +167,15 @@ export class PhpSerializeReader {
     return byte
   }
 
-  #malformed(expected: string): PhpSerializeError {
-    return new PhpSerializeError(
+  #malformed(expected: string): FormatParseError {
+    return new FormatParseError(
       `the serialized PHP data must have ${expected} at byte ${this.#offset}`,
     )
   }
 }
 
-export class PhpSerializeError extends Error {
-  public constructor(message: string, options?: ErrorOptions) {
-    super(message, options)
-    this.name = `PhpSerializeError`
-  }
-}
-
 /** Thrown where the bytes end inside a value or before an array's end. */
-export class PhpSerializeEndError extends PhpSerializeError {
+export class PhpSerializeEndError extends FormatParseError {
   public constructor(options?: ErrorOptions) {
     super(`the serialized PHP data ends early`, options)
     this.name = `PhpSerializeEndError`

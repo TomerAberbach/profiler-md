@@ -1,10 +1,3 @@
-import {
-  arrayEnd,
-  arrayStart,
-  PhpSerializeEndError,
-  PhpSerializeError,
-  PhpSerializeReader,
-} from '../../helpers/php-serialize.ts'
 import type {
   CallGraph,
   CallGraphFunction,
@@ -28,6 +21,12 @@ import type { ParsedInput } from '../../modalities/registry.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
+import {
+  arrayEnd,
+  arrayStart,
+  PhpSerializeEndError,
+  PhpSerializeReader,
+} from './php-serialize.ts'
 
 /**
  * Parses the serialized array `xhprof_disable()` or `xhprof_sample_disable()`
@@ -47,9 +46,6 @@ export const parseXhprof = (
   try {
     readEntries(reader, callGraph, samples, recordTally)
   } catch (error: unknown) {
-    if (!(error instanceof PhpSerializeError)) {
-      throw error
-    }
     // Each sample stands alone, but a function's self cost needs every pair
     // that the function is in.
     if (
@@ -57,7 +53,7 @@ export const parseXhprof = (
       samples.isEmpty ||
       !callGraph.isEmpty
     ) {
-      throw new FormatParseError(error.message, { cause: error })
+      throw error
     }
     recordTally.endsBefore(`the end of the array`)
   }
