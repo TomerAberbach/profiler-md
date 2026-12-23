@@ -424,6 +424,9 @@ const readLocations = (
   { locations, snapshot: { meta } }: V8HeapSnapshot,
   recordTally: RecordTally,
 ): Locations | undefined => {
+  if (locations === undefined) {
+    return undefined
+  }
   if (!isNumberArray(locations)) {
     recordTally.skipped(`location list`, `that is not an array of numbers`)
     return undefined
